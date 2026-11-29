@@ -8,15 +8,124 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>solid.chamfer — 0.43.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/solid.chamfer.html" itemprop="url" />
+<title>solid.chamfer – CAD Reference</title>
+  <meta name="description" content="Chamfer
+Registry JSON Exact engine.describe JSON Input JSON Schema Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or along the first face with `distance2` along the second, or with the bevel at `angle` from the first. Giving both `distance2` and `angle` is the handler’s to refuse.
+Field Type Required here Description / constraints distance LengthExpr Yes How far the bevel cuts back from the edge: along both faces, or along the first face when `distance2` or `angle` is given. edges EdgeRefs Yes The edges to bevel: a point on each, or `{body, index}`. angle AngleExpr | null No The bevel’s angle from the first face. Not with `distance2`. body string | null No The body whose edges the points pick. Default: whichever body has an edge there.; default: null body_name string | null No The new body’s name.; default: null body_names StringList | null No Names for the new bodies, in order. distance2 LengthExpr | null No How far the bevel cuts back along the second face. Not with `angle`. flip boolean | null No Which face is first: by default the one facing up most; true takes the other. Default: false.; default: null name string | null No The feature’s name in the timeline.; default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. tangent_chain boolean | null No Cut each picked edge’s tangent chain with it. Default: true; false cuts exactly the picked edges.; default: null Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Referenced types AngleExpr number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/solid.chamfer.html" itemprop="url" />
 
-<meta property="og:title" content="solid.chamfer — 0.43.0">
+<meta property="og:title" content="solid.chamfer">
 <meta
   property="og:description"
   content="
     
-      
+      Chamfer
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or along the first face with `distance2` along the second, or with the bevel at `angle` from the first. Giving both `distance2` and `angle` is the handler&rsquo;s to refuse.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					distance
+					LengthExpr
+					Yes
+					How far the bevel cuts back from the edge: along both faces, or along the first face when `distance2` or `angle` is given.
+			
+			
+					edges
+					EdgeRefs
+					Yes
+					The edges to bevel: a point on each, or `{body, index}`.
+			
+			
+					angle
+					AngleExpr | null
+					No
+					The bevel&rsquo;s angle from the first face. Not with `distance2`.
+			
+			
+					body
+					string | null
+					No
+					The body whose edges the points pick. Default: whichever body has an edge there.; default: null
+			
+			
+					body_name
+					string | null
+					No
+					The new body&rsquo;s name.; default: null
+			
+			
+					body_names
+					StringList | null
+					No
+					Names for the new bodies, in order.
+			
+			
+					distance2
+					LengthExpr | null
+					No
+					How far the bevel cuts back along the second face. Not with `angle`.
+			
+			
+					flip
+					boolean | null
+					No
+					Which face is first: by default the one facing up most; true takes the other. Default: false.; default: null
+			
+			
+					name
+					string | null
+					No
+					The feature&rsquo;s name in the timeline.; default: null
+			
+			
+					participants
+					StringList | null
+					No
+					The bodies taking part, each an existing body or `*`; what that changes depends on the feature.
+			
+			
+					tangent_chain
+					boolean | null
+					No
+					Cut each picked edge&rsquo;s tangent chain with it. Default: true; false cuts exactly the picked edges.; default: null
+			
+	
+
+Structure: angle
+    
+anyOf 1 — AngleExpr
+anyOf 2 — null
+
+Structure: body_names
+    
+anyOf 1 — StringList
+anyOf 2 — null
+
+Structure: distance2
+    
+anyOf 1 — LengthExpr
+anyOf 2 — null
+
+Structure: participants
+    
+anyOf 1 — StringList
+anyOf 2 — null
+
+Referenced types
+    AngleExpr
+    number \| string
     
   ">
 <meta
@@ -29,12 +138,19 @@
 
 
 
-	<meta itemprop="name" content="solid.chamfer — 0.43.0">
+	<meta itemprop="name" content="solid.chamfer">
+	<meta itemprop="description" content="Chamfer
+Registry JSON Exact engine.describe JSON Input JSON Schema Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or along the first face with `distance2` along the second, or with the bevel at `angle` from the first. Giving both `distance2` and `angle` is the handler’s to refuse.
+Field Type Required here Description / constraints distance LengthExpr Yes How far the bevel cuts back from the edge: along both faces, or along the first face when `distance2` or `angle` is given. edges EdgeRefs Yes The edges to bevel: a point on each, or `{body, index}`. angle AngleExpr | null No The bevel’s angle from the first face. Not with `distance2`. body string | null No The body whose edges the points pick. Default: whichever body has an edge there.; default: null body_name string | null No The new body’s name.; default: null body_names StringList | null No Names for the new bodies, in order. distance2 LengthExpr | null No How far the bevel cuts back along the second face. Not with `angle`. flip boolean | null No Which face is first: by default the one facing up most; true takes the other. Default: false.; default: null name string | null No The feature’s name in the timeline.; default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. tangent_chain boolean | null No Cut each picked edge’s tangent chain with it. Default: true; false cuts exactly the picked edges.; default: null Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Referenced types AngleExpr number \| string">
+	<meta itemprop="wordCount" content="2170">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="solid.chamfer — 0.43.0">
+	<meta name="twitter:title" content="solid.chamfer">
+	<meta name="twitter:description" content="Chamfer
+Registry JSON Exact engine.describe JSON Input JSON Schema Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or along the first face with `distance2` along the second, or with the bevel at `angle` from the first. Giving both `distance2` and `angle` is the handler’s to refuse.
+Field Type Required here Description / constraints distance LengthExpr Yes How far the bevel cuts back from the edge: along both faces, or along the first face when `distance2` or `angle` is given. edges EdgeRefs Yes The edges to bevel: a point on each, or `{body, index}`. angle AngleExpr | null No The bevel’s angle from the first face. Not with `distance2`. body string | null No The body whose edges the points pick. Default: whichever body has an edge there.; default: null body_name string | null No The new body’s name.; default: null body_names StringList | null No Names for the new bodies, in order. distance2 LengthExpr | null No How far the bevel cuts back along the second face. Not with `angle`. flip boolean | null No Which face is first: by default the one facing up most; true takes the other. Default: false.; default: null name string | null No The feature’s name in the timeline.; default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. tangent_chain boolean | null No Cut each picked edge’s tangent chain with it. Default: true; false cuts exactly the picked edges.; default: null Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Referenced types AngleExpr number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,384 +259,1075 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.43.0</a> / solid</nav><h1><code>solid.chamfer</code></h1><p class="api-subtitle">Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or
-along the first face with `distance2` along the second, or with the bevel at `angle` from the
-first. Giving both `distance2` and `angle` is the handler&#x27;s to refuse.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/solid.chamfer.json">Exact engine.describe JSON</a> · <a href="solid.chamfer.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>distance</code><br><span class="required-badge">Required</span></td><td><code>LengthExpr</code></td><td>How far the bevel cuts back from the edge: along both faces, or along the first face when<br>`distance2` or `angle` is given.</td></tr><tr><td><code>edges</code><br><span class="required-badge">Required</span></td><td><code>EdgeRefs</code></td><td>The edges to bevel: a point on each, or `{body, index}`.</td></tr><tr><td><code>angle</code><br><span class="optional-badge">Not required here</span></td><td><code>AngleExpr | null</code></td><td>The bevel&#x27;s angle from the first face. Not with `distance2`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>AngleExpr</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>body</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The body whose edges the points pick. Default: whichever body has an edge there.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>body_name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The new body&#x27;s name.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>body_names</code><br><span class="optional-badge">Not required here</span></td><td><code>StringList | null</code></td><td>Names for the new bodies, in order.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>StringList</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>distance2</code><br><span class="optional-badge">Not required here</span></td><td><code>LengthExpr | null</code></td><td>How far the bevel cuts back along the second face. Not with `angle`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>LengthExpr</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>flip</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Which face is first: by default the one facing up most; true takes the other. Default:<br>false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The feature&#x27;s name in the timeline.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>participants</code><br><span class="optional-badge">Not required here</span></td><td><code>StringList | null</code></td><td>The bodies taking part, each an existing body or `*`; what that changes depends on the<br>feature.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>StringList</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>tangent_chain</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Cut each picked edge&#x27;s tangent chain with it. Default: true; false cuts exactly the picked<br>edges.<div class="field-notes">Default: <code>null</code></div></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (6)</summary><h3><code>AngleExpr</code></h3><p><code>number | string</code></p><p>An angle: a number of degrees, or an expression such as &quot;30 deg&quot; or &quot;a / 2&quot;.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>number</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>EdgeRef</code></h3><p><code>Point3 | object | object</code></p><p>An edge: a point in mm on it ([x, y, z], {&quot;x&quot;, &quot;y&quot;, &quot;z&quot;} or {&quot;point&quot;: [x, y, z]}), or {&quot;body&quot;, &quot;index&quot;} in the body&#x27;s edge order (an index written without a fraction).</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Point3</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>point</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li></ul></li><li><code>anyOf 3</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>body</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>index</code> <span class="nested-type"><code>integer</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul><h3><code>EdgeRefs</code></h3><p><code>array&lt;EdgeRef&gt;</code></p><p>The edges, 1 to 1000.</p><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>EdgeRef</code></span> </li></ul><h3><code>LengthExpr</code></h3><p><code>number | string</code></p><p>A length: a number in the design&#x27;s length unit, or an expression such as &quot;w / 2&quot; or &quot;30 mm&quot;.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>number</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>Point3</code></h3><p><code>array&lt;number&gt; | object</code></p><p>A point in mm: [x, y, z] or {&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul><h3><code>StringList</code></h3><p><code>string | array&lt;string&gt;</code></p><p>A name, or a list of names.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;AngleExpr&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;exclusiveMaximum&quot;: 1000000000.0,
-          &quot;exclusiveMinimum&quot;: -1000000000.0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        {
-          &quot;maxLength&quot;: 4096,
-          &quot;minLength&quot;: 1,
-          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;An angle: a number of degrees, or an expression such as \&quot;30 deg\&quot; or \&quot;a / 2\&quot;.&quot;
-    },
-    &quot;EdgeRef&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;point&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;point&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;body&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;index&quot;: {
-              &quot;maximum&quot;: 18446744073709551615,
-              &quot;minimum&quot;: 0,
-              &quot;type&quot;: &quot;integer&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;body&quot;,
-            &quot;index&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;An edge: a point in mm on it ([x, y, z], {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;} or {\&quot;point\&quot;: [x, y, z]}), or {\&quot;body\&quot;, \&quot;index\&quot;} in the body&#x27;s edge order (an index written without a fraction).&quot;
-    },
-    &quot;EdgeRefs&quot;: {
-      &quot;description&quot;: &quot;The edges, 1 to 1000.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/EdgeRef&quot;
-      },
-      &quot;maxItems&quot;: 1000,
-      &quot;minItems&quot;: 1,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;LengthExpr&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;exclusiveMaximum&quot;: 1000000000.0,
-          &quot;exclusiveMinimum&quot;: -1000000000.0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        {
-          &quot;maxLength&quot;: 4096,
-          &quot;minLength&quot;: 1,
-          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
-    },
-    &quot;Point3&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;exclusiveMaximum&quot;: 1000000000.0,
-            &quot;exclusiveMinimum&quot;: -1000000000.0,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;x&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;y&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;z&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x&quot;,
-            &quot;y&quot;,
-            &quot;z&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
-    },
-    &quot;StringList&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;maxItems&quot;: 10000,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A name, or a list of names.&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or\nalong the first face with `distance2` along the second, or with the bevel at `angle` from the\nfirst. Giving both `distance2` and `angle` is the handler&#x27;s to refuse.&quot;,
-  &quot;properties&quot;: {
-    &quot;angle&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/AngleExpr&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The bevel&#x27;s angle from the first face. Not with `distance2`.&quot;
-    },
-    &quot;body&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The body whose edges the points pick. Default: whichever body has an edge there.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;body_name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The new body&#x27;s name.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;body_names&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;Names for the new bodies, in order.&quot;
-    },
-    &quot;distance&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;,
-      &quot;description&quot;: &quot;How far the bevel cuts back from the edge: along both faces, or along the first face when\n`distance2` or `angle` is given.&quot;
-    },
-    &quot;distance2&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;How far the bevel cuts back along the second face. Not with `angle`.&quot;
-    },
-    &quot;edges&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/EdgeRefs&quot;,
-      &quot;description&quot;: &quot;The edges to bevel: a point on each, or `{body, index}`.&quot;
-    },
-    &quot;flip&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Which face is first: by default the one facing up most; true takes the other. Default:\nfalse.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;participants&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature.&quot;
-    },
-    &quot;tangent_chain&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Cut each picked edge&#x27;s tangent chain with it. Default: true; false cuts exactly the picked\nedges.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;edges&quot;,
-    &quot;distance&quot;
-  ],
-  &quot;title&quot;: &quot;ChamferParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What a feature command returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>bodies</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>Every body after the feature.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>changed_bodies</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>Bodies that were there before and now have other geometry.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>created_bodies</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>The bodies the feature made.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>feature</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The new feature&#x27;s id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>ms</code><br><span class="required-badge">Required</span></td><td><code>number | null</code></td><td>How long the feature took to evaluate, in milliseconds.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The new feature&#x27;s name.</td></tr><tr><td><code>removed_bodies</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>Bodies that are gone.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>warning</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>A warning from the evaluation (a Boolean that needed a retry, a reference found again<br>elsewhere), or `null`.</td></tr><tr><td><code>notice</code><br><span class="optional-badge">Not required here</span></td><td><code>FeatureNotice | null</code></td><td>A join that split pieces into bodies of their own because they touch the others only along<br>an edge or at a point (its `touching: separate`): what to tell the user, and the edit that<br>makes them one body instead. Left out otherwise, also when the join kept pieces that touch<br>nothing in one body.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>FeatureNotice</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (2)</summary><h3><code>FeatureNotice</code></h3><p><code>object</code></p><p>Something a feature&#x27;s result tells the user without stopping them, with an action to take.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>action</code><br><span class="required-badge">Required</span></td><td><code>NoticeAction</code></td><td>The command that changes the feature as the notice offers.</td></tr><tr><td><code>contact</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along<br>a line or at a point their boundaries don&#x27;t hold).</td></tr><tr><td><code>message</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The text to show.</td></tr></tbody></table></div><h3><code>NoticeAction</code></h3><p><code>object</code></p><p>A command a notice offers to run.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>command</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The command&#x27;s id.</td></tr><tr><td><code>label</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The action&#x27;s label.</td></tr><tr><td><code>params</code><br><span class="required-badge">Required</span></td><td><code>not specified</code></td><td>Its parameters.</td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;FeatureNotice&quot;: {
-      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
-      &quot;properties&quot;: {
-        &quot;action&quot;: {
-          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
-          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
-        },
-        &quot;contact&quot;: {
-          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;message&quot;: {
-          &quot;description&quot;: &quot;The text to show.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;message&quot;,
-        &quot;contact&quot;,
-        &quot;action&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;NoticeAction&quot;: {
-      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
-      &quot;properties&quot;: {
-        &quot;command&quot;: {
-          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;label&quot;: {
-          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;params&quot;: {
-          &quot;description&quot;: &quot;Its parameters.&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;label&quot;,
-        &quot;command&quot;,
-        &quot;params&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What a feature command returns.&quot;,
-  &quot;properties&quot;: {
-    &quot;bodies&quot;: {
-      &quot;description&quot;: &quot;Every body after the feature.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;changed_bodies&quot;: {
-      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;created_bodies&quot;: {
-      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;feature&quot;: {
-      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;ms&quot;: {
-      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;notice&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;removed_bodies&quot;: {
-      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;warning&quot;: {
-      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;feature&quot;,
-    &quot;name&quot;,
-    &quot;bodies&quot;,
-    &quot;created_bodies&quot;,
-    &quot;changed_bodies&quot;,
-    &quot;removed_bodies&quot;,
-    &quot;warning&quot;,
-    &quot;ms&quot;
-  ],
-  &quot;title&quot;: &quot;FeatureResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>edges: [[x,y,z] | {body, index}] ; distance: expr; tangent_chain?: bool (default true: each picked edge&#x27;s tangent chain is cut with it; false: exactly the picked edges); distance2?: expr (along the second face) | angle?: expr (from the first face); flip?: bool (which face is first: by default the one facing up most); body?: the body the edges are on (without it, each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them)</pre><p><a href="solid.chamfer.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;chamfer&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/solid.chamfer.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/solid.chamfer.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/solid.chamfer.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/solid.chamfer.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.43.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/solid.chamfer.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/solid.chamfer.html">0.42.0</a></li><li><a href="../../0.45.0/commands/solid.chamfer.html">0.45.0</a></li><li><a href="../../0.48.1/commands/solid.chamfer.html">0.48.1</a></li><li><a href="../../0.49.0/commands/solid.chamfer.html">0.49.0</a></li><li><a href="../../0.50.0/commands/solid.chamfer.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.43.0/" aria-current="true">0.43.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=assembly#commands"><span>assembly</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=body#commands"><span>body</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=browser#commands"><span>browser</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=canvas#commands"><span>canvas</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=config#commands"><span>config</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=construct#commands"><span>construct</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=document#commands"><span>document</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=file#commands"><span>file</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=frame#commands"><span>frame</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=inspect#commands"><span>inspect</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=mesh#commands"><span>mesh</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=motion#commands"><span>motion</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=occurrence#commands"><span>occurrence</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=parts#commands"><span>parts</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=plugin#commands"><span>plugin</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=select#commands"><span>select</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=sheet#commands"><span>sheet</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=sketch#commands"><span>sketch</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=solid#commands" aria-current="true"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=tab#commands"><span>tab</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=ui#commands"><span>ui</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=view#commands"><span>view</span><small>45</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/dev/solidcraft/0.43.0/">0.43.0</a></nav>
+  <h1>solid.chamfer</h1>
+  
+  
+  <div class="reference-markdown"><p>Chamfer</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/solid.chamfer.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/describe/solid.chamfer.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or along the first face with `distance2` along the second, or with the bevel at `angle` from the first. Giving both `distance2` and `angle` is the handler&rsquo;s to refuse.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>distance</code></td>
+					<td><code>LengthExpr</code></td>
+					<td>Yes</td>
+					<td>How far the bevel cuts back from the edge: along both faces, or along the first face when `distance2` or `angle` is given.</td>
+			</tr>
+			<tr>
+					<td><code>edges</code></td>
+					<td><code>EdgeRefs</code></td>
+					<td>Yes</td>
+					<td>The edges to bevel: a point on each, or `{body, index}`.</td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>AngleExpr | null</code></td>
+					<td>No</td>
+					<td>The bevel&rsquo;s angle from the first face. Not with `distance2`.</td>
+			</tr>
+			<tr>
+					<td><code>body</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The body whose edges the points pick. Default: whichever body has an edge there.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>body_name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The new body&rsquo;s name.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>body_names</code></td>
+					<td><code>StringList | null</code></td>
+					<td>No</td>
+					<td>Names for the new bodies, in order.</td>
+			</tr>
+			<tr>
+					<td><code>distance2</code></td>
+					<td><code>LengthExpr | null</code></td>
+					<td>No</td>
+					<td>How far the bevel cuts back along the second face. Not with `angle`.</td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Which face is first: by default the one facing up most; true takes the other. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The feature&rsquo;s name in the timeline.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>participants</code></td>
+					<td><code>StringList | null</code></td>
+					<td>No</td>
+					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+			</tr>
+			<tr>
+					<td><code>tangent_chain</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Cut each picked edge&rsquo;s tangent chain with it. Default: true; false cuts exactly the picked edges.; default: <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-angle">Structure: <code>angle</code><span class="hx:absolute hx:-mt-20" id="structure-angle"></span>
+    <a href="#structure-angle" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>AngleExpr</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-body_names">Structure: <code>body_names</code><span class="hx:absolute hx:-mt-20" id="structure-body_names"></span>
+    <a href="#structure-body_names" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>StringList</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-distance2">Structure: <code>distance2</code><span class="hx:absolute hx:-mt-20" id="structure-distance2"></span>
+    <a href="#structure-distance2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>LengthExpr</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-participants">Structure: <code>participants</code><span class="hx:absolute hx:-mt-20" id="structure-participants"></span>
+    <a href="#structure-participants" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>StringList</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="angleexpr"><code>AngleExpr</code><span class="hx:absolute hx:-mt-20" id="angleexpr"></span>
+    <a href="#angleexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>An angle: a number of degrees, or an expression such as &ldquo;30 deg&rdquo; or &ldquo;a / 2&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
+</ul>
+<h4 data-hextra-search-id="edgeref"><code>EdgeRef</code><span class="hx:absolute hx:-mt-20" id="edgeref"></span>
+    <a href="#edgeref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>Point3 \| object \| object</code></p>
+<p>An edge: a point in mm on it ([x, y, z], {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;} or {&ldquo;point&rdquo;: [x, y, z]}), or {&ldquo;body&rdquo;, &ldquo;index&rdquo;} in the body&rsquo;s edge order (an index written without a fraction).</p>
+<ul>
+<li><code>anyOf 1</code> — <code>Point3</code></li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>point</code> — <code>Point3</code> (required in this object)</li>
+</ul>
+</li>
+<li><code>anyOf 3</code> — <code>object</code>
+<ul>
+<li><code>body</code> — <code>string</code> (required in this object)</li>
+<li><code>index</code> — <code>integer</code> (required in this object): minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="edgerefs"><code>EdgeRefs</code><span class="hx:absolute hx:-mt-20" id="edgerefs"></span>
+    <a href="#edgerefs" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;EdgeRef&gt;</code></p>
+<p>The edges, 1 to 1000.; minItems: <code>1</code>; maxItems: <code>1000</code></p>
+<ul>
+<li><code>Array item</code> — <code>EdgeRef</code></li>
+</ul>
+<h4 data-hextra-search-id="lengthexpr"><code>LengthExpr</code><span class="hx:absolute hx:-mt-20" id="lengthexpr"></span>
+    <a href="#lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A length: a number in the design&rsquo;s length unit, or an expression such as &ldquo;w / 2&rdquo; or &ldquo;30 mm&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
+</ul>
+<h4 data-hextra-search-id="point3"><code>Point3</code><span class="hx:absolute hx:-mt-20" id="point3"></span>
+    <a href="#point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>y</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>z</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="stringlist"><code>StringList</code><span class="hx:absolute hx:-mt-20" id="stringlist"></span>
+    <a href="#stringlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| array&lt;string&gt;</code></p>
+<p>A name, or a list of names.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code></li>
+<li><code>anyOf 2</code> — <code>array&lt;string&gt;</code>: maxItems: <code>10000</code>
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;AngleExpr&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An angle: a number of degrees, or an expression such as \&#34;30 deg\&#34; or \&#34;a / 2\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;EdgeRef&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;point&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;point&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;index&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">18446744073709551615</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;index&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An edge: a point in mm on it ([x, y, z], {\&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;} or {\&#34;point\&#34;: [x, y, z]}), or {\&#34;body\&#34;, \&#34;index\&#34;} in the body&#39;s edge order (an index written without a fraction).&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;EdgeRefs&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The edges, 1 to 1000.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/EdgeRef&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">1000</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LengthExpr&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A length: a number in the design&#39;s length unit, or an expression such as \&#34;w / 2\&#34; or \&#34;30 mm\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Point3&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point in mm: [x, y, z] or {\&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;}.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;StringList&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">10000</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A name, or a list of names.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Bevel edges of a body with a flat face: `distance` back from each edge along both faces, or\nalong the first face with `distance2` along the second, or with the bevel at `angle` from the\nfirst. Giving both `distance2` and `angle` is the handler&#39;s to refuse.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/AngleExpr&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bevel&#39;s angle from the first face. Not with `distance2`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The body whose edges the points pick. Default: whichever body has an edge there.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body_name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new body&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body_names&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/StringList&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Names for the new bodies, in order.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;distance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the bevel cuts back from the edge: along both faces, or along the first face when\n`distance2` or `angle` is given.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;distance2&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the bevel cuts back along the second face. Not with `angle`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edges&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/EdgeRefs&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The edges to bevel: a point on each, or `{body, index}`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which face is first: by default the one facing up most; true takes the other. Default:\nfalse.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The feature&#39;s name in the timeline.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;participants&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/StringList&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tangent_chain&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Cut each picked edge&#39;s tangent chain with it. Default: true; false cuts exactly the picked\nedges.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;edges&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;distance&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ChamferParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What a feature command returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>Every body after the feature.</td>
+			</tr>
+			<tr>
+					<td><code>changed_bodies</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>Bodies that were there before and now have other geometry.</td>
+			</tr>
+			<tr>
+					<td><code>created_bodies</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>The bodies the feature made.</td>
+			</tr>
+			<tr>
+					<td><code>feature</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The new feature&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>ms</code></td>
+					<td><code>number | null</code></td>
+					<td>Yes</td>
+					<td>How long the feature took to evaluate, in milliseconds.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The new feature&rsquo;s name.</td>
+			</tr>
+			<tr>
+					<td><code>removed_bodies</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>Bodies that are gone.</td>
+			</tr>
+			<tr>
+					<td><code>warning</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+			</tr>
+			<tr>
+					<td><code>notice</code></td>
+					<td><code>FeatureNotice | null</code></td>
+					<td>No</td>
+					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
+    <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-changed_bodies">Structure: <code>changed_bodies</code><span class="hx:absolute hx:-mt-20" id="structure-changed_bodies"></span>
+    <a href="#structure-changed_bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-created_bodies">Structure: <code>created_bodies</code><span class="hx:absolute hx:-mt-20" id="structure-created_bodies"></span>
+    <a href="#structure-created_bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-notice">Structure: <code>notice</code><span class="hx:absolute hx:-mt-20" id="structure-notice"></span>
+    <a href="#structure-notice" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>FeatureNotice</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-removed_bodies">Structure: <code>removed_bodies</code><span class="hx:absolute hx:-mt-20" id="structure-removed_bodies"></span>
+    <a href="#structure-removed_bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="featurenotice"><code>FeatureNotice</code><span class="hx:absolute hx:-mt-20" id="featurenotice"></span>
+    <a href="#featurenotice" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Something a feature&rsquo;s result tells the user without stopping them, with an action to take.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>action</code></td>
+					<td><code>NoticeAction</code></td>
+					<td>Yes</td>
+					<td>The command that changes the feature as the notice offers.</td>
+			</tr>
+			<tr>
+					<td><code>contact</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+			</tr>
+			<tr>
+					<td><code>message</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The text to show.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="noticeaction"><code>NoticeAction</code><span class="hx:absolute hx:-mt-20" id="noticeaction"></span>
+    <a href="#noticeaction" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A command a notice offers to run.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>command</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The command&rsquo;s id.</td>
+			</tr>
+			<tr>
+					<td><code>label</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The action&rsquo;s label.</td>
+			</tr>
+			<tr>
+					<td><code>params</code></td>
+					<td><code>not specified</code></td>
+					<td>Yes</td>
+					<td>Its parameters.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;FeatureNotice&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Something a feature&#39;s result tells the user without stopping them, with an action to take.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;action&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/NoticeAction&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The command that changes the feature as the notice offers.&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;contact&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#39;t hold).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;message&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The text to show.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;message&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;contact&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;action&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;NoticeAction&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A command a notice offers to run.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;command&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The command&#39;s id.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;label&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The action&#39;s label.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;params&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its parameters.&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;label&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;command&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;params&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What a feature command returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Every body after the feature.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;changed_bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Bodies that were there before and now have other geometry.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;created_bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies the feature made.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;feature&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new feature&#39;s id.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ms&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How long the feature took to evaluate, in milliseconds.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new feature&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;notice&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/FeatureNotice&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;removed_bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Bodies that are gone.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;warning&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;feature&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;bodies&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;created_bodies&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;changed_bodies&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;removed_bodies&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;warning&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;ms&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;FeatureResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>edges: [[x,y,z] | {body, index}] ; distance: expr; tangent_chain?: bool (default true: each picked edge&#39;s tangent chain is cut with it; false: exactly the picked edges); distance2?: expr (along the second face) | angle?: expr (from the first face); flip?: bool (which face is first: by default the one facing up most); body?: the body the edges are on (without it, each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them)</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;solid.chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;MODIFY&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;edges: [[x,y,z] | {body, index}] ; distance: expr; tangent_chain?: bool (default true: each picked edge&#39;s tangent chain is cut with it; false: exactly the picked edges); distance2?: expr (along the second face) | angle?: expr (from the first face); flip?: bool (which face is first: by default the one facing up most); body?: the body the edges are on (without it, each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them)&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;SOLID&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.50.0/commands/solid.chamfer.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.49.0/commands/solid.chamfer.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.48.1/commands/solid.chamfer.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.45.0/commands/solid.chamfer.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.43.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.42.0/commands/solid.chamfer.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

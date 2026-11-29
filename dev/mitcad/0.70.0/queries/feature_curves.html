@@ -8,15 +8,60 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad feature_curves – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/feature_curves.html" itemprop="url" />
+<title>feature_curves – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Intersection Curve
+Native reference text Intersection Curve The feature. intersection_curve makes the 3D curve whose views along two sketches’ normals are curves of those sketches: each chain is swept along its own sketch’s normal, through the other chain’s extent, and the curve is where the two surfaces cross.
+{&#34;type&#34;: &#34;intersection_curve&#34;, &#34;first&#34;: {&#34;sketch&#34;: &#34;F1&#34;, &#34;curves&#34;: [&#34;c1&#34;], &#34;chain&#34;: true}, &#34;second&#34;: {&#34;sketch&#34;: &#34;F2&#34;, &#34;curves&#34;: [&#34;c1&#34;]}} first, second: curves of one sketch each, in the form of a sweep’s path ({&#34;sketch&#34;, &#34;curves&#34;, &#34;chain&#34;}, Paths ); each must be a chain that does not branch. The two are curves of different sketches. Since mitcad#1777 both may instead be faces and bodies, {&#34;geometry&#34;: [...]} (Curve tools ). The curve’s pieces come from the geometry kernel (Kernel::intersection_curves, geometry/src/intersection_curve.cpp: the chains swept both ways past the box of both, crossed by OCCT’s section), and are joined here into one curve, in order, each running along it, from the end nearer to where the first chain starts; its pieces are named F5:curve1, F5:curve2, … in that order. The curve follows both sketches: an edit, a dimension or a parameter of either evaluates it again, and the features that take it with it. It makes no body. It has a light bulb as construction geometry has (set_feature_visible; View › Show’s construction hides it too), and its results are not kept in the result store. Refusals say why: the two chains of one sketch (both chains are curves of Sketch1); sketches in parallel planes (Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve); no crossing (the curves do not cross); a result that branches (the curve branches at (x, y, z), each point where more than two pieces meet); a result in pieces apart (the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…)))." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/feature_curves.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad feature_curves">
+<meta property="og:title" content="feature_curves">
 <meta
   property="og:description"
   content="
     
-      
+      Queries · headless MCP
+Native JSON
+
+Intersection Curve
+Native reference text
+    Intersection Curve
+    The feature. intersection_curve makes the 3D curve whose views
+along two sketches&rsquo; normals are curves of those sketches: each chain is
+swept along its own sketch&rsquo;s normal, through the other chain&rsquo;s extent, and
+the curve is where the two surfaces cross.
+
+
+{&#34;type&#34;: &#34;intersection_curve&#34;,
+ &#34;first&#34;: {&#34;sketch&#34;: &#34;F1&#34;, &#34;curves&#34;: [&#34;c1&#34;], &#34;chain&#34;: true},
+ &#34;second&#34;: {&#34;sketch&#34;: &#34;F2&#34;, &#34;curves&#34;: [&#34;c1&#34;]}}
+  
+    
+
+  
+
+
+
+first, second: curves of one sketch each, in the form of a sweep&rsquo;s
+path ({&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}, Paths
+); each must be a
+chain that does not branch. The two are curves of different sketches.
+Since mitcad#1777 both may instead be faces and bodies, {&quot;geometry&quot;: [...]} (Curve tools
+).
+The curve&rsquo;s pieces come from the geometry kernel (Kernel::intersection_curves,
+geometry/src/intersection_curve.cpp: the chains swept both ways past
+the box of both, crossed by OCCT&rsquo;s section), and are joined here into
+one curve, in order, each running along it, from the end nearer to where
+the first chain starts; its pieces are named F5:curve1, F5:curve2,
+&hellip; in that order.
+The curve follows both sketches: an edit, a dimension or a parameter of
+either evaluates it again, and the features that take it with it.
+It makes no body. It has a light bulb as construction geometry has
+(set_feature_visible; View › Show&rsquo;s construction hides it too), and
+its results are not kept in the result store.
+
+Refusals say why: the two chains of one sketch (both chains are curves of Sketch1); sketches in parallel planes (Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve); no crossing (the curves do not cross); a result that branches
+(the curve branches at (x, y, z), each point where more than two pieces
+meet); a result in pieces apart (the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…))).
     
   ">
 <meta
@@ -29,12 +74,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad feature_curves">
+	<meta itemprop="name" content="feature_curves">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Intersection Curve
+Native reference text Intersection Curve The feature. intersection_curve makes the 3D curve whose views along two sketches’ normals are curves of those sketches: each chain is swept along its own sketch’s normal, through the other chain’s extent, and the curve is where the two surfaces cross.
+{&#34;type&#34;: &#34;intersection_curve&#34;, &#34;first&#34;: {&#34;sketch&#34;: &#34;F1&#34;, &#34;curves&#34;: [&#34;c1&#34;], &#34;chain&#34;: true}, &#34;second&#34;: {&#34;sketch&#34;: &#34;F2&#34;, &#34;curves&#34;: [&#34;c1&#34;]}} first, second: curves of one sketch each, in the form of a sweep’s path ({&#34;sketch&#34;, &#34;curves&#34;, &#34;chain&#34;}, Paths ); each must be a chain that does not branch. The two are curves of different sketches. Since mitcad#1777 both may instead be faces and bodies, {&#34;geometry&#34;: [...]} (Curve tools ). The curve’s pieces come from the geometry kernel (Kernel::intersection_curves, geometry/src/intersection_curve.cpp: the chains swept both ways past the box of both, crossed by OCCT’s section), and are joined here into one curve, in order, each running along it, from the end nearer to where the first chain starts; its pieces are named F5:curve1, F5:curve2, … in that order. The curve follows both sketches: an edit, a dimension or a parameter of either evaluates it again, and the features that take it with it. It makes no body. It has a light bulb as construction geometry has (set_feature_visible; View › Show’s construction hides it too), and its results are not kept in the result store. Refusals say why: the two chains of one sketch (both chains are curves of Sketch1); sketches in parallel planes (Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve); no crossing (the curves do not cross); a result that branches (the curve branches at (x, y, z), each point where more than two pieces meet); a result in pieces apart (the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…))).">
+	<meta itemprop="wordCount" content="1065">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad feature_curves">
+	<meta name="twitter:title" content="feature_curves">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Intersection Curve
+Native reference text Intersection Curve The feature. intersection_curve makes the 3D curve whose views along two sketches’ normals are curves of those sketches: each chain is swept along its own sketch’s normal, through the other chain’s extent, and the curve is where the two surfaces cross.
+{&#34;type&#34;: &#34;intersection_curve&#34;, &#34;first&#34;: {&#34;sketch&#34;: &#34;F1&#34;, &#34;curves&#34;: [&#34;c1&#34;], &#34;chain&#34;: true}, &#34;second&#34;: {&#34;sketch&#34;: &#34;F2&#34;, &#34;curves&#34;: [&#34;c1&#34;]}} first, second: curves of one sketch each, in the form of a sweep’s path ({&#34;sketch&#34;, &#34;curves&#34;, &#34;chain&#34;}, Paths ); each must be a chain that does not branch. The two are curves of different sketches. Since mitcad#1777 both may instead be faces and bodies, {&#34;geometry&#34;: [...]} (Curve tools ). The curve’s pieces come from the geometry kernel (Kernel::intersection_curves, geometry/src/intersection_curve.cpp: the chains swept both ways past the box of both, crossed by OCCT’s section), and are joined here into one curve, in order, each running along it, from the end nearer to where the first chain starts; its pieces are named F5:curve1, F5:curve2, … in that order. The curve follows both sketches: an edit, a dimension or a parameter of either evaluates it again, and the features that take it with it. It makes no body. It has a light bulb as construction geometry has (set_feature_visible; View › Show’s construction hides it too), and its results are not kept in the result store. Refusals say why: the two chains of one sketch (both chains are curves of Sketch1); sketches in parallel planes (Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve); no crossing (the curves do not cross); a result that branches (the curve branches at (x, y, z), each point where more than two pieces meet); a result in pieces apart (the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…))).">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,76 +197,146 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="feature_curves.json">Native JSON</a></nav><h1>feature_curves</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Intersection Curve</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Intersection Curve</h2>
-<p><strong>The feature.</strong> <code>intersection_curve</code> makes the 3D curve whose views
-along two sketches' normals are curves of those sketches: each chain is
-swept along its own sketch's normal, through the other chain's extent, and
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries" aria-current="true"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>feature_curves</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/queries/feature_curves.json">Native JSON</a>
+</p>
+<p>Intersection Curve</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="intersection-curve">Intersection Curve<span class="hx:absolute hx:-mt-20" id="intersection-curve"></span>
+    <a href="#intersection-curve" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The feature.</strong> <code>intersection_curve</code> makes the 3D curve whose views
+along two sketches&rsquo; normals are curves of those sketches: each chain is
+swept along its own sketch&rsquo;s normal, through the other chain&rsquo;s extent, and
 the curve is where the two surfaces cross.</p>
-<pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;,
- &quot;first&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true},
- &quot;second&quot;: {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;]}}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;intersection_curve&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;first&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>], <span style="color:#f92672">&#34;chain&#34;</span>: <span style="color:#66d9ef">true</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;second&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F2&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>]}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
-<li><code>first</code>, <code>second</code>: curves of one sketch each, in the form of a sweep's
-path (<code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>, <a href="#paths">Paths</a>); each must be a
+<li><code>first</code>, <code>second</code>: curves of one sketch each, in the form of a sweep&rsquo;s
+path (<code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>, <a href="#paths">Paths</a>
+); each must be a
 chain that does not branch. The two are curves of different sketches.
-Since mitcad#1777 both may instead be faces and bodies, <code>{&quot;geometry&quot;: [...]}</code> (<a href="#curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix-mitcad1777">Curve tools</a>).</li>
-<li>The curve's pieces come from the geometry kernel (<code>Kernel::intersection_curves</code>,
+Since mitcad#1777 both may instead be faces and bodies, <code>{&quot;geometry&quot;: [...]}</code> (<a href="#curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix-mitcad1777">Curve tools</a>
+).</li>
+<li>The curve&rsquo;s pieces come from the geometry kernel (<code>Kernel::intersection_curves</code>,
 <code>geometry/src/intersection_curve.cpp</code>: the chains swept both ways past
-the box of both, crossed by OCCT's section), and are joined here into
+the box of both, crossed by OCCT&rsquo;s section), and are joined here into
 one curve, in order, each running along it, from the end nearer to where
 the first chain starts; its pieces are named <code>F5:curve1</code>, <code>F5:curve2</code>,
-... in that order.</li>
+&hellip; in that order.</li>
 <li>The curve follows both sketches: an edit, a dimension or a parameter of
 either evaluates it again, and the features that take it with it.</li>
 <li>It makes no body. It has a light bulb as construction geometry has
-(<code>set_feature_visible</code>; View › Show's construction hides it too), and
+(<code>set_feature_visible</code>; View › Show&rsquo;s construction hides it too), and
 its results are not kept in the result store.</li>
 </ul>
 <p><strong>Refusals</strong> say why: the two chains of one sketch (<code>both chains are curves of Sketch1</code>); sketches in parallel planes (<code>Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve</code>); no crossing (<code>the curves do not cross</code>); a result that branches
 (<code>the curve branches at (x, y, z)</code>, each point where more than two pieces
 meet); a result in pieces apart (<code>the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…))</code>).</p>
-<p><strong>As a path.</strong> <code>{&quot;feature&quot;: &quot;F5&quot;}</code> is a <a href="#paths">path</a> wherever one is
-taken: a sweep's path and guide rails, a pipe's path, a loft's centre line
-and rails, a path pattern's path (copies moved along it, and with
+<p><strong>As a path.</strong> <code>{&quot;feature&quot;: &quot;F5&quot;}</code> is a <a href="#paths">path</a>
+ wherever one is
+taken: a sweep&rsquo;s path and guide rails, a pipe&rsquo;s path, a loft&rsquo;s centre line
+and rails, a path pattern&rsquo;s path (copies moved along it, and with
 <code>along_path</code> turned as its tangent turns), and the path of a construction
 plane or point along a path. The feature it names must be an
 Intersection Curve before the feature, in the same component. A path
 pattern and the construction along a path measure it along its length
-(<code>CurveChain</code>): along its exact pieces, each piece's speed integrated
-(Gauss-Legendre between samples, within a B-spline's knot spans) and a
-length's parameter found by Newton's method on the same integral, so a
+(<code>CurveChain</code>): along its exact pieces, each piece&rsquo;s speed integrated
+(Gauss-Legendre between samples, within a B-spline&rsquo;s knot spans) and a
+length&rsquo;s parameter found by Newton&rsquo;s method on the same integral, so a
 point at a length or a fraction lies on the curve at that length to
 rounding (mitcad#1417; within 1e-6 mm on a curve of 1 m, where chords
 were some 2e-8 of the length off).</p>
 <p><strong>Ribs and webs</strong> (mitcad#1417) grow from it when it lies in one plane:
-<code>&quot;curves&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> (<a href="#rib-web">rib, web</a>).</p>
-<p><strong>In another component</strong> (mitcad#1417). The curve is in its component's
+<code>&quot;curves&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> (<a href="#rib-web">rib, web</a>
+).</p>
+<p><strong>In another component</strong> (mitcad#1417). The curve is in its component&rsquo;s
 coordinates, as sketches and construction geometry are: a feature of
 another component that names it without a link is refused (<code>… is in Motor; a feature of Frame cannot use it</code>). A construction plane, axis or
-point takes it through its <code>datum_links</code> (<code>{&quot;F5&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>), and a sketch's projection through the occurrence that
+point takes it through its <code>datum_links</code> (<code>{&quot;F5&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>), and a sketch&rsquo;s projection through the occurrence that
 shows it (<code>sketch.project</code> with <code>occurrence</code>, and <code>context</code>): the curve is
-moved into the feature's coordinates by the placements at its point of
+moved into the feature&rsquo;s coordinates by the placements at its point of
 the timeline and follows when the occurrences move.</p>
-<p><strong>Projected into a sketch.</strong> <code>sketch.project</code> with <code>&quot;source&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> projects the curve along the sketch's normal, its ends with it; with
-<code>&quot;section&quot;: true</code> the points where the sketch's plane crosses it instead.
+<p><strong>Projected into a sketch.</strong> <code>sketch.project</code> with <code>&quot;source&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> projects the curve along the sketch&rsquo;s normal, its ends with it; with
+<code>&quot;section&quot;: true</code> the points where the sketch&rsquo;s plane crosses it instead.
 Linked (the default for Project and Intersect), the projection records the
 source <code>{&quot;feature&quot;: &quot;F5&quot;}</code> and follows the curve; the Intersection Curve
 comes before the sketch, in its component, or in another one through
-<code>occurrence</code> (and <code>context</code>) as another component's sketch geometry is
+<code>occurrence</code> (and <code>context</code>) as another component&rsquo;s sketch geometry is
 (mitcad#1417; the projection records the <code>link</code>). It takes no <code>body</code>. The
-sketch's Project and Intersect pick it in the view, on its Browser row or
-on the timeline (<code>app/COMMANDS.md</code>, &quot;Intersection Curve&quot;).</p>
+sketch&rsquo;s Project and Intersect pick it in the view, on its Browser row or
+on the timeline (<code>app/COMMANDS.md</code>, &ldquo;Intersection Curve&rdquo;).</p>
 <p><strong>Drawn.</strong> The <code>feature_curves</code> query lists the curves of the Intersection
 Curves before the marker: <code>[{&quot;uid&quot;, &quot;name&quot;, &quot;points&quot;}]</code>, each curve one
-polyline in its component's coordinates (a line's ends, other pieces at 64
-points each). The view draws them as the construction geometry's lines;
+polyline in its component&rsquo;s coordinates (a line&rsquo;s ends, other pieces at 64
+points each). The view draws them as the construction geometry&rsquo;s lines;
 a click picks the feature, which path inputs take (<code>app/COMMANDS.md</code>,
-&quot;Intersection Curve&quot;).</p>
+&ldquo;Intersection Curve&rdquo;).</p>
 <p><strong>Previewed</strong> (mitcad#1496). The <code>preview</code> of an Intersection Curve (added
 or edited) adds its <code>curve</code>: <code>{&quot;points&quot;: [[x, y, z], …]}</code>, the polyline the
-<code>feature_curves</code> query gives the finished curve, in its component's
+<code>feature_curves</code> query gives the finished curve, in its component&rsquo;s
 coordinates (<code>Document::preview_curve</code>). A preview that fails (<code>status</code>
 <code>error</code>, e.g. curves that do not cross) and the previews of other features
 have none.</p>
@@ -223,28 +347,33 @@ swept along it following a dimension of each sketch, construction along
 it, projection, the refusals; mitcad#1417: a rib and a web grown from it
 following it, a curve off any plane refused, construction along a 1 m
 curve of a line and an arc within 1e-6 mm, a construction point and a
-section in another component through Motor:1; mitcad#1496: the preview's
+section in another component through Motor:1; mitcad#1496: the preview&rsquo;s
 <code>curve</code>, added and edited, as <code>feature_curves</code> gives it, none for a
 failure or a sweep), <code>geometry/tests/test_intersection_curve.cpp</code>
 (<code>geometry.intersection_curve</code>: an arc and a line, two cylinders whose
 crossing branches), <code>tools/ui-intersection-curve-test.sh</code> (mitcad#1417:
 Project and Intersect take the curve, whole sketches as before).</p>
-<h2>Curve tools: Helix Curve, Intersection Curve of faces and bodies, Surface Helix</h2>
-<p>A helix that keeps its radius is exact (one <code>Curve3::Helix</code> piece,
+<h2 data-hextra-search-id="curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix">Curve tools: Helix Curve, Intersection Curve of faces and bodies, Surface Helix<span class="hx:absolute hx:-mt-20" id="curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix"></span>
+    <a href="#curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A helix that keeps its radius is exact (one <code>Curve3::Helix</code> piece,
 <code>F5:curve1</code>); a growing one comes from the geometry kernel
 (<code>Kernel::helix_curve</code>, <code>geometry/src/intersection_curve.cpp</code>: a line on
 the cone its turns lie on, made 3D within 1e-7 mm), its pieces
-<code>F5:curve1</code>, <code>F5:curve2</code>, ... in order. Everything the curve of an
-<a href="#intersection-curve-mitcad1405">Intersection Curve</a> does, the helix
-curve does: it is a <a href="#paths">path</a> as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep, Pipe,
-Loft's rails and centre line, Pattern on Path, construction along a
+<code>F5:curve1</code>, <code>F5:curve2</code>, &hellip; in order. Everything the curve of an
+<a href="#intersection-curve-mitcad1405">Intersection Curve</a>
+ does, the helix
+curve does: it is a <a href="#paths">path</a>
+ as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep, Pipe,
+Loft&rsquo;s rails and centre line, Pattern on Path, construction along a
 path), Project and Intersect take it, the <code>feature_curves</code> query lists it
 and the view draws it in the Construction folder with a light bulb, and
-the preview's report carries its <code>curve</code>. A rib or a web refuses it, as it
+the preview&rsquo;s report carries its <code>curve</code>. A rib or a web refuses it, as it
 lies in no one plane. Refusals: a face neither cylindrical nor conical
 without a <code>radius</code>, an axis without a face and without a <code>radius</code>.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

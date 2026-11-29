@@ -8,15 +8,191 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>render.library.list — 0.50.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/render.library.list.html" itemprop="url" />
+<title>render.library.list – CAD Reference</title>
+  <meta name="description" content="Browse Render Library
+Registry JSON Exact engine.describe JSON Input JSON Schema List a page of one catalog of the built-in render library: each resource’s id and name, its family, its source’s status, and what the app can do with it. Nothing is changed, read from a file or rendered.
+Field Type Required here Description / constraints availability string | null No Which resources: `all`, `usable` (the app can use them now), `specification` (described, not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other catalogs don’t take `null`. Default: all.; default: null; enum: [&#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null] kind string No The catalog. Default: surfaces.; default: &#34;surfaces&#34;; enum: [&#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34;] limit integer No The most resources on the page: 1 to 128. Default: 48.; default: 48; minimum: 1; maximum: 128; format: &#34;uint&#34; offset integer No How many matching resources to skip: at most 4096. Default: 0.; default: 0; minimum: 0; maximum: 4096; format: &#34;uint&#34; query string No Text to look for, ignoring case: in a resource’s id, name, family, description, domains, process, intended use and tags, or a physical profile’s id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource.; default: &#34;&#34; Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, null ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;physical_profiles&#34; ] } }, &#34;required&#34;: [ &#34;kind&#34; ] }, { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ] } } } ], &#34;description&#34;: &#34;List a page of one catalog of the built-in render library: each resource&#39;s id and name, its\nfamily, its source&#39;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&#34;, &#34;properties&#34;: { &#34;availability&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#39;t take `null`. Default: all.&#34;, &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;kind&#34;: { &#34;default&#34;: &#34;surfaces&#34;, &#34;description&#34;: &#34;The catalog. Default: surfaces.&#34;, &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;limit&#34;: { &#34;default&#34;: 48, &#34;description&#34;: &#34;The most resources on the page: 1 to 128. Default: 48.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 128, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How many matching resources to skip: at most 4096. Default: 0.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 4096, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;query&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Text to look for, ignoring case: in a resource&#39;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#39;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;title&#34;: &#34;LibraryListParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/render.library.list.html" itemprop="url" />
 
-<meta property="og:title" content="render.library.list — 0.50.0">
+<meta property="og:title" content="render.library.list">
 <meta
   property="og:description"
   content="
     
-      
+      Browse Render Library
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    List a page of one catalog of the built-in render library: each resource&rsquo;s id and name, its family, its source&rsquo;s status, and what the app can do with it. Nothing is changed, read from a file or rendered.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					availability
+					string | null
+					No
+					Which resources: `all`, `usable` (the app can use them now), `specification` (described, not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other catalogs don&rsquo;t take `null`. Default: all.; default: null; enum: [&quot;all&quot;, &quot;usable&quot;, &quot;specification&quot;, &quot;blocked&quot;, null]
+			
+			
+					kind
+					string
+					No
+					The catalog. Default: surfaces.; default: &quot;surfaces&quot;; enum: [&quot;capabilities&quot;, &quot;environments&quot;, &quot;hdr&quot;, &quot;lighting&quot;, &quot;materials&quot;, &quot;native_scenes&quot;, &quot;physical_profiles&quot;, &quot;quality&quot;, &quot;rigs&quot;, &quot;scenes&quot;, &quot;selene_appearances&quot;, &quot;selene_shots&quot;, &quot;surface_manifest&quot;, &quot;surfaces&quot;]
+			
+			
+					limit
+					integer
+					No
+					The most resources on the page: 1 to 128. Default: 48.; default: 48; minimum: 1; maximum: 128; format: &quot;uint&quot;
+			
+			
+					offset
+					integer
+					No
+					How many matching resources to skip: at most 4096. Default: 0.; default: 0; minimum: 0; maximum: 4096; format: &quot;uint&quot;
+			
+			
+					query
+					string
+					No
+					Text to look for, ignoring case: in a resource&rsquo;s id, name, family, description, domains, process, intended use and tags, or a physical profile&rsquo;s id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource.; default: &quot;&quot;
+			
+	
+
+Exact Input JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;anyOf&#34;: [
+    {
+      &#34;properties&#34;: {
+        &#34;availability&#34;: {
+          &#34;enum&#34;: [
+            &#34;all&#34;,
+            &#34;usable&#34;,
+            null
+          ]
+        },
+        &#34;kind&#34;: {
+          &#34;enum&#34;: [
+            &#34;physical_profiles&#34;
+          ]
+        }
+      },
+      &#34;required&#34;: [
+        &#34;kind&#34;
+      ]
+    },
+    {
+      &#34;properties&#34;: {
+        &#34;availability&#34;: {
+          &#34;enum&#34;: [
+            &#34;all&#34;,
+            &#34;usable&#34;,
+            &#34;specification&#34;,
+            &#34;blocked&#34;
+          ]
+        },
+        &#34;kind&#34;: {
+          &#34;enum&#34;: [
+            &#34;capabilities&#34;,
+            &#34;environments&#34;,
+            &#34;hdr&#34;,
+            &#34;lighting&#34;,
+            &#34;materials&#34;,
+            &#34;native_scenes&#34;,
+            &#34;quality&#34;,
+            &#34;rigs&#34;,
+            &#34;scenes&#34;,
+            &#34;selene_appearances&#34;,
+            &#34;selene_shots&#34;,
+            &#34;surface_manifest&#34;,
+            &#34;surfaces&#34;
+          ]
+        }
+      }
+    }
+  ],
+  &#34;description&#34;: &#34;List a page of one catalog of the built-in render library: each resource&#39;s id and name, its\nfamily, its source&#39;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&#34;,
+  &#34;properties&#34;: {
+    &#34;availability&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#39;t take `null`. Default: all.&#34;,
+      &#34;enum&#34;: [
+        &#34;all&#34;,
+        &#34;usable&#34;,
+        &#34;specification&#34;,
+        &#34;blocked&#34;,
+        null
+      ],
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;kind&#34;: {
+      &#34;default&#34;: &#34;surfaces&#34;,
+      &#34;description&#34;: &#34;The catalog. Default: surfaces.&#34;,
+      &#34;enum&#34;: [
+        &#34;capabilities&#34;,
+        &#34;environments&#34;,
+        &#34;hdr&#34;,
+        &#34;lighting&#34;,
+        &#34;materials&#34;,
+        &#34;native_scenes&#34;,
+        &#34;physical_profiles&#34;,
+        &#34;quality&#34;,
+        &#34;rigs&#34;,
+        &#34;scenes&#34;,
+        &#34;selene_appearances&#34;,
+        &#34;selene_shots&#34;,
+        &#34;surface_manifest&#34;,
+        &#34;surfaces&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;limit&#34;: {
+      &#34;default&#34;: 48,
+      &#34;description&#34;: &#34;The most resources on the page: 1 to 128. Default: 48.&#34;,
+      &#34;format&#34;: &#34;uint&#34;,
+      &#34;maximum&#34;: 128,
+      &#34;minimum&#34;: 1,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;offset&#34;: {
+      &#34;default&#34;: 0,
+      &#34;description&#34;: &#34;How many matching resources to skip: at most 4096. Default: 0.&#34;,
+      &#34;format&#34;: &#34;uint&#34;,
+      &#34;maximum&#34;: 4096,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;query&#34;: {
+      &#34;default&#34;: &#34;&#34;,
+      &#34;description&#34;: &#34;Text to look for, ignoring case: in a resource&#39;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#39;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;title&#34;: &#34;LibraryListParams&#34;,
+  &#34;type&#34;: &#34;object&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +205,19 @@
 
 
 
-	<meta itemprop="name" content="render.library.list — 0.50.0">
+	<meta itemprop="name" content="render.library.list">
+	<meta itemprop="description" content="Browse Render Library
+Registry JSON Exact engine.describe JSON Input JSON Schema List a page of one catalog of the built-in render library: each resource’s id and name, its family, its source’s status, and what the app can do with it. Nothing is changed, read from a file or rendered.
+Field Type Required here Description / constraints availability string | null No Which resources: `all`, `usable` (the app can use them now), `specification` (described, not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other catalogs don’t take `null`. Default: all.; default: null; enum: [&#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null] kind string No The catalog. Default: surfaces.; default: &#34;surfaces&#34;; enum: [&#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34;] limit integer No The most resources on the page: 1 to 128. Default: 48.; default: 48; minimum: 1; maximum: 128; format: &#34;uint&#34; offset integer No How many matching resources to skip: at most 4096. Default: 0.; default: 0; minimum: 0; maximum: 4096; format: &#34;uint&#34; query string No Text to look for, ignoring case: in a resource’s id, name, family, description, domains, process, intended use and tags, or a physical profile’s id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource.; default: &#34;&#34; Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, null ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;physical_profiles&#34; ] } }, &#34;required&#34;: [ &#34;kind&#34; ] }, { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ] } } } ], &#34;description&#34;: &#34;List a page of one catalog of the built-in render library: each resource&#39;s id and name, its\nfamily, its source&#39;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&#34;, &#34;properties&#34;: { &#34;availability&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#39;t take `null`. Default: all.&#34;, &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;kind&#34;: { &#34;default&#34;: &#34;surfaces&#34;, &#34;description&#34;: &#34;The catalog. Default: surfaces.&#34;, &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;limit&#34;: { &#34;default&#34;: 48, &#34;description&#34;: &#34;The most resources on the page: 1 to 128. Default: 48.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 128, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How many matching resources to skip: at most 4096. Default: 0.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 4096, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;query&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Text to look for, ignoring case: in a resource&#39;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#39;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;title&#34;: &#34;LibraryListParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1695">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="render.library.list — 0.50.0">
+	<meta name="twitter:title" content="render.library.list">
+	<meta name="twitter:description" content="Browse Render Library
+Registry JSON Exact engine.describe JSON Input JSON Schema List a page of one catalog of the built-in render library: each resource’s id and name, its family, its source’s status, and what the app can do with it. Nothing is changed, read from a file or rendered.
+Field Type Required here Description / constraints availability string | null No Which resources: `all`, `usable` (the app can use them now), `specification` (described, not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other catalogs don’t take `null`. Default: all.; default: null; enum: [&#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null] kind string No The catalog. Default: surfaces.; default: &#34;surfaces&#34;; enum: [&#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34;] limit integer No The most resources on the page: 1 to 128. Default: 48.; default: 48; minimum: 1; maximum: 128; format: &#34;uint&#34; offset integer No How many matching resources to skip: at most 4096. Default: 0.; default: 0; minimum: 0; maximum: 4096; format: &#34;uint&#34; query string No Text to look for, ignoring case: in a resource’s id, name, family, description, domains, process, intended use and tags, or a physical profile’s id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource.; default: &#34;&#34; Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, null ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;physical_profiles&#34; ] } }, &#34;required&#34;: [ &#34;kind&#34; ] }, { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ] } } } ], &#34;description&#34;: &#34;List a page of one catalog of the built-in render library: each resource&#39;s id and name, its\nfamily, its source&#39;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&#34;, &#34;properties&#34;: { &#34;availability&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#39;t take `null`. Default: all.&#34;, &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;kind&#34;: { &#34;default&#34;: &#34;surfaces&#34;, &#34;description&#34;: &#34;The catalog. Default: surfaces.&#34;, &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;limit&#34;: { &#34;default&#34;: 48, &#34;description&#34;: &#34;The most resources on the page: 1 to 128. Default: 48.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 128, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How many matching resources to skip: at most 4096. Default: 0.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 4096, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;query&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Text to look for, ignoring case: in a resource&#39;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#39;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;title&#34;: &#34;LibraryListParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,359 +326,963 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.50.0</a> / render</nav><h1><code>render.library.list</code></h1><p class="api-subtitle">List a page of one catalog of the built-in render library: each resource&#x27;s id and name, its
-family, its source&#x27;s status, and what the app can do with it. Nothing is changed, read from a
-file or rendered.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/render.library.list.json">Exact engine.describe JSON</a> · <a href="render.library.list.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>availability</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Which resources: `all`, `usable` (the app can use them now), `specification` (described,<br>not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other<br>catalogs don&#x27;t take `null`. Default: all.<div class="field-notes">Default: <code>null</code><br>Values: <code>&quot;all&quot;</code>, <code>&quot;usable&quot;</code>, <code>&quot;specification&quot;</code>, <code>&quot;blocked&quot;</code>, <code>null</code></div></td></tr><tr><td><code>kind</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The catalog. Default: surfaces.<div class="field-notes">Default: <code>&quot;surfaces&quot;</code><br>Values: <code>&quot;capabilities&quot;</code>, <code>&quot;environments&quot;</code>, <code>&quot;hdr&quot;</code>, <code>&quot;lighting&quot;</code>, <code>&quot;materials&quot;</code>, <code>&quot;native_scenes&quot;</code>, <code>&quot;physical_profiles&quot;</code>, <code>&quot;quality&quot;</code>, <code>&quot;rigs&quot;</code>, <code>&quot;scenes&quot;</code>, <code>&quot;selene_appearances&quot;</code>, <code>&quot;selene_shots&quot;</code>, <code>&quot;surface_manifest&quot;</code>, <code>&quot;surfaces&quot;</code></div></td></tr><tr><td><code>limit</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>The most resources on the page: 1 to 128. Default: 48.<div class="field-notes">Default: <code>48</code><br>minimum: <code>1</code><br>maximum: <code>128</code><br>format: <code>uint</code></div></td></tr><tr><td><code>offset</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>How many matching resources to skip: at most 4096. Default: 0.<div class="field-notes">Default: <code>0</code><br>minimum: <code>0</code><br>maximum: <code>4096</code><br>format: <code>uint</code></div></td></tr><tr><td><code>query</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Text to look for, ignoring case: in a resource&#x27;s id, name, family, description, domains,<br>process, intended use and tags, or a physical profile&#x27;s id, designation, family and<br>material form. At most 256 bytes, without control characters. Default: every resource.<div class="field-notes">Default: <code>&quot;&quot;</code></div></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;anyOf&quot;: [
-    {
-      &quot;properties&quot;: {
-        &quot;availability&quot;: {
-          &quot;enum&quot;: [
-            &quot;all&quot;,
-            &quot;usable&quot;,
-            null
-          ]
-        },
-        &quot;kind&quot;: {
-          &quot;enum&quot;: [
-            &quot;physical_profiles&quot;
-          ]
-        }
-      },
-      &quot;required&quot;: [
-        &quot;kind&quot;
-      ]
-    },
-    {
-      &quot;properties&quot;: {
-        &quot;availability&quot;: {
-          &quot;enum&quot;: [
-            &quot;all&quot;,
-            &quot;usable&quot;,
-            &quot;specification&quot;,
-            &quot;blocked&quot;
-          ]
-        },
-        &quot;kind&quot;: {
-          &quot;enum&quot;: [
-            &quot;capabilities&quot;,
-            &quot;environments&quot;,
-            &quot;hdr&quot;,
-            &quot;lighting&quot;,
-            &quot;materials&quot;,
-            &quot;native_scenes&quot;,
-            &quot;quality&quot;,
-            &quot;rigs&quot;,
-            &quot;scenes&quot;,
-            &quot;selene_appearances&quot;,
-            &quot;selene_shots&quot;,
-            &quot;surface_manifest&quot;,
-            &quot;surfaces&quot;
-          ]
-        }
-      }
-    }
-  ],
-  &quot;description&quot;: &quot;List a page of one catalog of the built-in render library: each resource&#x27;s id and name, its\nfamily, its source&#x27;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&quot;,
-  &quot;properties&quot;: {
-    &quot;availability&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#x27;t take `null`. Default: all.&quot;,
-      &quot;enum&quot;: [
-        &quot;all&quot;,
-        &quot;usable&quot;,
-        &quot;specification&quot;,
-        &quot;blocked&quot;,
-        null
-      ],
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;kind&quot;: {
-      &quot;default&quot;: &quot;surfaces&quot;,
-      &quot;description&quot;: &quot;The catalog. Default: surfaces.&quot;,
-      &quot;enum&quot;: [
-        &quot;capabilities&quot;,
-        &quot;environments&quot;,
-        &quot;hdr&quot;,
-        &quot;lighting&quot;,
-        &quot;materials&quot;,
-        &quot;native_scenes&quot;,
-        &quot;physical_profiles&quot;,
-        &quot;quality&quot;,
-        &quot;rigs&quot;,
-        &quot;scenes&quot;,
-        &quot;selene_appearances&quot;,
-        &quot;selene_shots&quot;,
-        &quot;surface_manifest&quot;,
-        &quot;surfaces&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;limit&quot;: {
-      &quot;default&quot;: 48,
-      &quot;description&quot;: &quot;The most resources on the page: 1 to 128. Default: 48.&quot;,
-      &quot;format&quot;: &quot;uint&quot;,
-      &quot;maximum&quot;: 128,
-      &quot;minimum&quot;: 1,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;offset&quot;: {
-      &quot;default&quot;: 0,
-      &quot;description&quot;: &quot;How many matching resources to skip: at most 4096. Default: 0.&quot;,
-      &quot;format&quot;: &quot;uint&quot;,
-      &quot;maximum&quot;: 4096,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;query&quot;: {
-      &quot;default&quot;: &quot;&quot;,
-      &quot;description&quot;: &quot;Text to look for, ignoring case: in a resource&#x27;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#x27;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;title&quot;: &quot;LibraryListParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `render.library.list` returns: a page of one catalog.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>items</code><br><span class="required-badge">Required</span></td><td><code>array&lt;LibraryItem&gt;</code></td><td>The page&#x27;s resources. A physical profile&#x27;s has its own fields.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>LibraryItem</code></span> </li></ul></details></td></tr><tr><td><code>kind</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The catalog listed.</td></tr><tr><td><code>next_offset</code><br><span class="required-badge">Required</span></td><td><code>integer | null</code></td><td>The `offset` of the next page; `null` on the last page.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>offset</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>How many matching resources come before this page.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>total</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>How many resources match, on all pages together.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (3)</summary><h3><code>LibraryItem</code></h3><p><code>ResourceSummary | ProfileSummary</code></p><p>A resource on a page: of a catalog, or a physical profile.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>ResourceSummary</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>ProfileSummary</code></span> </li></ul><h3><code>ProfileSummary</code></h3><p><code>object</code></p><p>A physical profile, as a page lists it: a reference material&#x27;s measured properties to choose
-from. It is never assigned to a body by itself.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>family</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Its designation.</td></tr><tr><td><code>projection</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>status</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.</div><div class="field-notes">Values: <code>&quot;implemented_pending_batch_validation&quot;</code>, <code>&quot;native_composition&quot;</code>, <code>&quot;blocked&quot;</code>, <code>&quot;specification_only&quot;</code>, <code>&quot;reference_only&quot;</code></div></li><li><code>omitted</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">What the app leaves out of it.</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>reason</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Why it is blocked or only a specification.</div></li><li><code>variants</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">The forms it can be used in.</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>property_count</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>How many properties it gives.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>source_status</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Always `reference_selection_required`: someone has to choose it.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>ResourceSummary</code></h3><p><code>object</code></p><p>A resource of a catalog, as a page lists it.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>domains</code><br><span class="required-badge">Required</span></td><td><code>array | null</code></td><td>The kinds of product it suits; `null` when its catalog gives none.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>family</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>Its family; `null` when its catalog gives none.</td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>projection</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>status</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.</div><div class="field-notes">Values: <code>&quot;implemented_pending_batch_validation&quot;</code>, <code>&quot;native_composition&quot;</code>, <code>&quot;blocked&quot;</code>, <code>&quot;specification_only&quot;</code>, <code>&quot;reference_only&quot;</code></div></li><li><code>omitted</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">What the app leaves out of it.</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>reason</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Why it is blocked or only a specification.</div></li><li><code>variants</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">The forms it can be used in.</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>source_status</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>The status its source gives it; `null` when the source gives none.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;LibraryItem&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/ResourceSummary&quot;
-        },
-        {
-          &quot;$ref&quot;: &quot;#/$defs/ProfileSummary&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A resource on a page: of a catalog, or a physical profile.&quot;
-    },
-    &quot;ProfileSummary&quot;: {
-      &quot;description&quot;: &quot;A physical profile, as a page lists it: a reference material&#x27;s measured properties to choose\nfrom. It is never assigned to a body by itself.&quot;,
-      &quot;properties&quot;: {
-        &quot;family&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;id&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;Its designation.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;projection&quot;: {
-          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
-          &quot;properties&quot;: {
-            &quot;omitted&quot;: {
-              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;reason&quot;: {
-              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;status&quot;: {
-              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
-              &quot;enum&quot;: [
-                &quot;implemented_pending_batch_validation&quot;,
-                &quot;native_composition&quot;,
-                &quot;blocked&quot;,
-                &quot;specification_only&quot;,
-                &quot;reference_only&quot;
-              ],
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;variants&quot;: {
-              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;status&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;property_count&quot;: {
-          &quot;description&quot;: &quot;How many properties it gives.&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;source_status&quot;: {
-          &quot;description&quot;: &quot;Always `reference_selection_required`: someone has to choose it.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;id&quot;,
-        &quot;name&quot;,
-        &quot;family&quot;,
-        &quot;source_status&quot;,
-        &quot;projection&quot;,
-        &quot;property_count&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ResourceSummary&quot;: {
-      &quot;description&quot;: &quot;A resource of a catalog, as a page lists it.&quot;,
-      &quot;properties&quot;: {
-        &quot;domains&quot;: {
-          &quot;description&quot;: &quot;The kinds of product it suits; `null` when its catalog gives none.&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: [
-            &quot;array&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;family&quot;: {
-          &quot;description&quot;: &quot;Its family; `null` when its catalog gives none.&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;id&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;name&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;projection&quot;: {
-          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
-          &quot;properties&quot;: {
-            &quot;omitted&quot;: {
-              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;reason&quot;: {
-              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;status&quot;: {
-              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
-              &quot;enum&quot;: [
-                &quot;implemented_pending_batch_validation&quot;,
-                &quot;native_composition&quot;,
-                &quot;blocked&quot;,
-                &quot;specification_only&quot;,
-                &quot;reference_only&quot;
-              ],
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;variants&quot;: {
-              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;status&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;source_status&quot;: {
-          &quot;description&quot;: &quot;The status its source gives it; `null` when the source gives none.&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        }
-      },
-      &quot;required&quot;: [
-        &quot;id&quot;,
-        &quot;name&quot;,
-        &quot;domains&quot;,
-        &quot;family&quot;,
-        &quot;source_status&quot;,
-        &quot;projection&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `render.library.list` returns: a page of one catalog.&quot;,
-  &quot;properties&quot;: {
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;items&quot;: {
-      &quot;description&quot;: &quot;The page&#x27;s resources. A physical profile&#x27;s has its own fields.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/LibraryItem&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;kind&quot;: {
-      &quot;description&quot;: &quot;The catalog listed.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;next_offset&quot;: {
-      &quot;description&quot;: &quot;The `offset` of the next page; `null` on the last page.&quot;,
-      &quot;format&quot;: &quot;uint&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: [
-        &quot;integer&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;offset&quot;: {
-      &quot;description&quot;: &quot;How many matching resources come before this page.&quot;,
-      &quot;format&quot;: &quot;uint&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;total&quot;: {
-      &quot;description&quot;: &quot;How many resources match, on all pages together.&quot;,
-      &quot;format&quot;: &quot;uint&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;kind&quot;,
-    &quot;total&quot;,
-    &quot;offset&quot;,
-    &quot;next_offset&quot;,
-    &quot;items&quot;
-  ],
-  &quot;title&quot;: &quot;LibraryPage&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>kind?: surfaces, selene_appearances, hdr, rigs, scenes, materials, lighting, environments, quality, native_scenes, selene_shots or capabilities; query?: bounded search; availability?: all/usable/specification/blocked; offset?:0; limit?:48 (1..128). Returns source status and explicit implemented projections separately. No device, file IO or design change.</pre><p><a href="render.library.list.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td>0.50.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/render.library.list.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/render.library.list.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/render.library.list.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/render.library.list.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/render.library.list.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/render.library.list.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.list.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.list.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.list.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.list.html">0.49.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.50.0/" aria-current="true">0.50.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=body#commands"><span>body</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=browser#commands"><span>browser</span><small>14</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=component#commands"><span>component</span><small>33</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=construct#commands"><span>construct</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=doc#commands"><span>doc</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=drawing#commands"><span>drawing</span><small>138</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=file#commands"><span>file</span><small>29</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=frame#commands"><span>frame</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=inspect#commands"><span>inspect</span><small>28</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=joint#commands"><span>joint</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=layout#commands"><span>layout</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=pulley#commands"><span>pulley</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=render#commands" aria-current="true"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=select#commands"><span>select</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=sheet#commands"><span>sheet</span><small>18</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=sketch#commands"><span>sketch</span><small>149</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=solid#commands"><span>solid</span><small>38</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=surface#commands"><span>surface</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=timeline#commands"><span>timeline</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=view#commands"><span>view</span><small>58</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/dev/solidcraft/0.50.0/">0.50.0</a></nav>
+  <h1>render.library.list</h1>
+  
+  
+  <div class="reference-markdown"><p>Browse Render Library</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.50.0/commands/render.library.list.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.50.0/describe/render.library.list.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>List a page of one catalog of the built-in render library: each resource&rsquo;s id and name, its family, its source&rsquo;s status, and what the app can do with it. Nothing is changed, read from a file or rendered.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>availability</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Which resources: `all`, `usable` (the app can use them now), `specification` (described, not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other catalogs don&rsquo;t take `null`. Default: all.; default: <code>null</code>; enum: <code>[&quot;all&quot;, &quot;usable&quot;, &quot;specification&quot;, &quot;blocked&quot;, null]</code></td>
+			</tr>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The catalog. Default: surfaces.; default: <code>&quot;surfaces&quot;</code>; enum: <code>[&quot;capabilities&quot;, &quot;environments&quot;, &quot;hdr&quot;, &quot;lighting&quot;, &quot;materials&quot;, &quot;native_scenes&quot;, &quot;physical_profiles&quot;, &quot;quality&quot;, &quot;rigs&quot;, &quot;scenes&quot;, &quot;selene_appearances&quot;, &quot;selene_shots&quot;, &quot;surface_manifest&quot;, &quot;surfaces&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>limit</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>The most resources on the page: 1 to 128. Default: 48.; default: <code>48</code>; minimum: <code>1</code>; maximum: <code>128</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>How many matching resources to skip: at most 4096. Default: 0.; default: <code>0</code>; minimum: <code>0</code>; maximum: <code>4096</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>query</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Text to look for, ignoring case: in a resource&rsquo;s id, name, family, description, domains, process, intended use and tags, or a physical profile&rsquo;s id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource.; default: <code>&quot;&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;availability&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;all&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;usable&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;physical_profiles&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;kind&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;availability&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;all&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;usable&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;specification&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;blocked&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;capabilities&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;environments&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;hdr&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;lighting&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;materials&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;native_scenes&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;quality&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rigs&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;scenes&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;selene_appearances&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;selene_shots&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;surface_manifest&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;surfaces&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;List a page of one catalog of the built-in render library: each resource&#39;s id and name, its\nfamily, its source&#39;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;availability&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#39;t take `null`. Default: all.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;all&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;usable&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;specification&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;blocked&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;surfaces&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The catalog. Default: surfaces.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;capabilities&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;environments&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;hdr&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;lighting&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;materials&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;native_scenes&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;physical_profiles&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;quality&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rigs&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;scenes&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;selene_appearances&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;selene_shots&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;surface_manifest&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;surfaces&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;limit&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">48</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The most resources on the page: 1 to 128. Default: 48.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">128</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many matching resources to skip: at most 4096. Default: 0.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;query&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Text to look for, ignoring case: in a resource&#39;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#39;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;LibraryListParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `render.library.list` returns: a page of one catalog.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>items</code></td>
+					<td><code>array&lt;LibraryItem&gt;</code></td>
+					<td>Yes</td>
+					<td>The page&rsquo;s resources. A physical profile&rsquo;s has its own fields.</td>
+			</tr>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The catalog listed.</td>
+			</tr>
+			<tr>
+					<td><code>next_offset</code></td>
+					<td><code>integer | null</code></td>
+					<td>Yes</td>
+					<td>The `offset` of the next page; `null` on the last page.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many matching resources come before this page.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>total</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many resources match, on all pages together.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-items">Structure: <code>items</code><span class="hx:absolute hx:-mt-20" id="structure-items"></span>
+    <a href="#structure-items" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>LibraryItem</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="libraryitem"><code>LibraryItem</code><span class="hx:absolute hx:-mt-20" id="libraryitem"></span>
+    <a href="#libraryitem" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>ResourceSummary \| ProfileSummary</code></p>
+<p>A resource on a page: of a catalog, or a physical profile.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>ResourceSummary</code></li>
+<li><code>anyOf 2</code> — <code>ProfileSummary</code></li>
+</ul>
+<h4 data-hextra-search-id="profilesummary"><code>ProfileSummary</code><span class="hx:absolute hx:-mt-20" id="profilesummary"></span>
+    <a href="#profilesummary" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A physical profile, as a page lists it: a reference material&rsquo;s measured properties to choose from. It is never assigned to a body by itself.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>family</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Its designation.</td>
+			</tr>
+			<tr>
+					<td><code>projection</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>What the app can do with the resource: its `status`, and the forms it can take or why it can&rsquo;t.</td>
+			</tr>
+			<tr>
+					<td><code>property_count</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many properties it gives.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>source_status</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Always `reference_selection_required`: someone has to choose it.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="resourcesummary"><code>ResourceSummary</code><span class="hx:absolute hx:-mt-20" id="resourcesummary"></span>
+    <a href="#resourcesummary" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A resource of a catalog, as a page lists it.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>domains</code></td>
+					<td><code>array | null</code></td>
+					<td>Yes</td>
+					<td>The kinds of product it suits; `null` when its catalog gives none.</td>
+			</tr>
+			<tr>
+					<td><code>family</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>Its family; `null` when its catalog gives none.</td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>projection</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>What the app can do with the resource: its `status`, and the forms it can take or why it can&rsquo;t.</td>
+			</tr>
+			<tr>
+					<td><code>source_status</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>The status its source gives it; `null` when the source gives none.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LibraryItem&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ResourceSummary&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ProfileSummary&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A resource on a page: of a catalog, or a physical profile.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ProfileSummary&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A physical profile, as a page lists it: a reference material&#39;s measured properties to choose\nfrom. It is never assigned to a body by itself.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;family&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its designation.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;projection&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the app can do with the resource: its `status`, and the forms it can take or why it can&#39;t.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;omitted&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the app leaves out of it.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;reason&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why it is blocked or only a specification.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;status&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;implemented_pending_batch_validation&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;native_composition&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;blocked&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;specification_only&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;reference_only&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;variants&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The forms it can be used in.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;status&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;property_count&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many properties it gives.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source_status&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Always `reference_selection_required`: someone has to choose it.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;family&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;source_status&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;projection&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;property_count&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ResourceSummary&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A resource of a catalog, as a page lists it.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;domains&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The kinds of product it suits; `null` when its catalog gives none.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;family&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its family; `null` when its catalog gives none.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;projection&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the app can do with the resource: its `status`, and the forms it can take or why it can&#39;t.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;omitted&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the app leaves out of it.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;reason&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why it is blocked or only a specification.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;status&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;implemented_pending_batch_validation&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;native_composition&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;blocked&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;specification_only&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;reference_only&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;variants&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The forms it can be used in.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;status&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source_status&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The status its source gives it; `null` when the source gives none.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;domains&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;family&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;source_status&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;projection&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `render.library.list` returns: a page of one catalog.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The page&#39;s resources. A physical profile&#39;s has its own fields.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LibraryItem&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The catalog listed.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;next_offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The `offset` of the next page; `null` on the last page.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many matching resources come before this page.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;total&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many resources match, on all pages together.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;kind&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;total&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;offset&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;next_offset&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;items&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;LibraryPage&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>kind?: surfaces, selene_appearances, hdr, rigs, scenes, materials, lighting, environments, quality, native_scenes, selene_shots or capabilities; query?: bounded search; availability?: all/usable/specification/blocked; offset?:0; limit?:48 (1..128). Returns source status and explicit implemented projections separately. No device, file IO or design change.</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;list&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;render.library.list&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Browse Render Library&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;kind?: surfaces, selene_appearances, hdr, rigs, scenes, materials, lighting, environments, quality, native_scenes, selene_shots or capabilities; query?: bounded search; availability?: all/usable/specification/blocked; offset?:0; limit?:48 (1..128). Returns source status and explicit implemented projections separately. No device, file IO or design change.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0.50.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.49.0/commands/render.library.list.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.48.1/commands/render.library.list.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.45.0/commands/render.library.list.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/render.library.list.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.42.0/commands/render.library.list.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,288 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad add_motion_link – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_motion_link.html" itemprop="url" />
+<title>add_motion_link – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Motion links
+Schema-only JSON Native command JSON Schema Adds a motion link: one joint’s motion follows another’s. Result: uid, name, parameters, state, solved. Its reference: model_reference {“command”: “add_motion_link”}.
+Field Type Required here Description / constraints a object Yes The leading motion b object Yes The following motion cmd &#34;add_motion_link&#34; Yes coupling object Yes How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {“section”: “Motion links”} as_built boolean No Without an offset: keep the joints where they are (the default for every coupling but a cam) component string No The component (uid or name) it goes into; the active component when left out name string No Its name offset number | string No b’s value where a’s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) reverse boolean No Reverses the following motion; default: false Structure: a joint — string (required in this object): A joint by its uid or name motion — string (required in this object): The joint’s motion; enum: [&#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34;] occurrence — string: A joint of a flexible occurrence’s component: that occurrence (uid or name), placed in the link’s component Structure: b joint — string (required in this object): A joint by its uid or name motion — string (required in this object): The joint’s motion; enum: [&#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34;] occurrence — string: A joint of a flexible occurrence’s component: that occurrence (uid or name), placed in the link’s component Structure: coupling type — string (required in this object): enum: [&#34;ratio&#34;, &#34;gear&#34;, &#34;rack_pinion&#34;, &#34;screw&#34;, &#34;cam&#34;] Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;joint&#34;: &#34;Revolute1&#34;, &#34;motion&#34;: &#34;rz&#34; }, &#34;b&#34;: { &#34;joint&#34;: &#34;Slider1&#34;, &#34;motion&#34;: &#34;tz&#34; }, &#34;cmd&#34;: &#34;add_motion_link&#34;, &#34;coupling&#34;: { &#34;ratio&#34;: 2, &#34;type&#34;: &#34;ratio&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a motion link: one joint&#39;s motion follows another&#39;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_motion_link\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;joint&#34;: &#34;Revolute1&#34;, &#34;motion&#34;: &#34;rz&#34; }, &#34;b&#34;: { &#34;joint&#34;: &#34;Slider1&#34;, &#34;motion&#34;: &#34;tz&#34; }, &#34;cmd&#34;: &#34;add_motion_link&#34;, &#34;coupling&#34;: { &#34;ratio&#34;: 2, &#34;type&#34;: &#34;ratio&#34; } } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The leading motion&#34;, &#34;properties&#34;: { &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;motion&#34;: { &#34;description&#34;: &#34;The joint&#39;s motion&#34;, &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;joint&#34;, &#34;motion&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;as_built&#34;: { &#34;description&#34;: &#34;Without an offset: keep the joints where they are (the default for every coupling but a cam)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The following motion&#34;, &#34;properties&#34;: { &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;motion&#34;: { &#34;description&#34;: &#34;The joint&#39;s motion&#34;, &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;joint&#34;, &#34;motion&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_motion_link&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component (uid or name) it goes into; the active component when left out&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;coupling&#34;: { &#34;description&#34;: &#34;How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\&#34;section\&#34;: \&#34;Motion links\&#34;}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;ratio&#34;, &#34;gear&#34;, &#34;rack_pinion&#34;, &#34;screw&#34;, &#34;cam&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;description&#34;: &#34;b&#39;s value where a&#39;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;reverse&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Reverses the following motion&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34;, &#34;b&#34;, &#34;coupling&#34; ], &#34;title&#34;: &#34;add_motion_link&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_motion_link.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad add_motion_link">
+<meta property="og:title" content="add_motion_link">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Motion links
+Schema-only JSON
+
+Native command JSON Schema
+    Adds a motion link: one joint&rsquo;s motion follows another&rsquo;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_motion_link&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					a
+					object
+					Yes
+					The leading motion
+			
+			
+					b
+					object
+					Yes
+					The following motion
+			
+			
+					cmd
+					&quot;add_motion_link&quot;
+					Yes
+					
+			
+			
+					coupling
+					object
+					Yes
+					How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {&ldquo;section&rdquo;: &ldquo;Motion links&rdquo;}
+			
+			
+					as_built
+					boolean
+					No
+					Without an offset: keep the joints where they are (the default for every coupling but a cam)
+			
+			
+					component
+					string
+					No
+					The component (uid or name) it goes into; the active component when left out
+			
+			
+					name
+					string
+					No
+					Its name
+			
+			
+					offset
+					number | string
+					No
+					b&rsquo;s value where a&rsquo;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+			
+			
+					reverse
+					boolean
+					No
+					Reverses the following motion; default: false
+			
+	
+
+Structure: a
+    
+joint — string (required in this object): A joint by its uid or name
+motion — string (required in this object): The joint&rsquo;s motion; enum: [&quot;tx&quot;, &quot;ty&quot;, &quot;tz&quot;, &quot;rx&quot;, &quot;ry&quot;, &quot;rz&quot;]
+occurrence — string: A joint of a flexible occurrence&rsquo;s component: that occurrence (uid or name), placed in the link&rsquo;s component
+
+Structure: b
+    
+joint — string (required in this object): A joint by its uid or name
+motion — string (required in this object): The joint&rsquo;s motion; enum: [&quot;tx&quot;, &quot;ty&quot;, &quot;tz&quot;, &quot;rx&quot;, &quot;ry&quot;, &quot;rz&quot;]
+occurrence — string: A joint of a flexible occurrence&rsquo;s component: that occurrence (uid or name), placed in the link&rsquo;s component
+
+Structure: coupling
+    
+type — string (required in this object): enum: [&quot;ratio&quot;, &quot;gear&quot;, &quot;rack_pinion&quot;, &quot;screw&quot;, &quot;cam&quot;]
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;a&#34;: {
+      &#34;joint&#34;: &#34;Revolute1&#34;,
+      &#34;motion&#34;: &#34;rz&#34;
+    },
+    &#34;b&#34;: {
+      &#34;joint&#34;: &#34;Slider1&#34;,
+      &#34;motion&#34;: &#34;tz&#34;
+    },
+    &#34;cmd&#34;: &#34;add_motion_link&#34;,
+    &#34;coupling&#34;: {
+      &#34;ratio&#34;: 2,
+      &#34;type&#34;: &#34;ratio&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Adds a motion link: one joint&#39;s motion follows another&#39;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_motion_link\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;a&#34;: {
+        &#34;joint&#34;: &#34;Revolute1&#34;,
+        &#34;motion&#34;: &#34;rz&#34;
+      },
+      &#34;b&#34;: {
+        &#34;joint&#34;: &#34;Slider1&#34;,
+        &#34;motion&#34;: &#34;tz&#34;
+      },
+      &#34;cmd&#34;: &#34;add_motion_link&#34;,
+      &#34;coupling&#34;: {
+        &#34;ratio&#34;: 2,
+        &#34;type&#34;: &#34;ratio&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;a&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The leading motion&#34;,
+      &#34;properties&#34;: {
+        &#34;joint&#34;: {
+          &#34;description&#34;: &#34;A joint by its uid or name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;motion&#34;: {
+          &#34;description&#34;: &#34;The joint&#39;s motion&#34;,
+          &#34;enum&#34;: [
+            &#34;tx&#34;,
+            &#34;ty&#34;,
+            &#34;tz&#34;,
+            &#34;rx&#34;,
+            &#34;ry&#34;,
+            &#34;rz&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;joint&#34;,
+        &#34;motion&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;as_built&#34;: {
+      &#34;description&#34;: &#34;Without an offset: keep the joints where they are (the default for every coupling but a cam)&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;b&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The following motion&#34;,
+      &#34;properties&#34;: {
+        &#34;joint&#34;: {
+          &#34;description&#34;: &#34;A joint by its uid or name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;motion&#34;: {
+          &#34;description&#34;: &#34;The joint&#39;s motion&#34;,
+          &#34;enum&#34;: [
+            &#34;tx&#34;,
+            &#34;ty&#34;,
+            &#34;tz&#34;,
+            &#34;rx&#34;,
+            &#34;ry&#34;,
+            &#34;rz&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;joint&#34;,
+        &#34;motion&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;add_motion_link&#34;
+    },
+    &#34;component&#34;: {
+      &#34;description&#34;: &#34;The component (uid or name) it goes into; the active component when left out&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;coupling&#34;: {
+      &#34;description&#34;: &#34;How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\&#34;section\&#34;: \&#34;Motion links\&#34;}&#34;,
+      &#34;properties&#34;: {
+        &#34;type&#34;: {
+          &#34;enum&#34;: [
+            &#34;ratio&#34;,
+            &#34;gear&#34;,
+            &#34;rack_pinion&#34;,
+            &#34;screw&#34;,
+            &#34;cam&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;type&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;offset&#34;: {
+      &#34;description&#34;: &#34;b&#39;s value where a&#39;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    },
+    &#34;reverse&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Reverses the following motion&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;a&#34;,
+    &#34;b&#34;,
+    &#34;coupling&#34;
+  ],
+  &#34;title&#34;: &#34;add_motion_link&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +302,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad add_motion_link">
+	<meta itemprop="name" content="add_motion_link">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Motion links
+Schema-only JSON Native command JSON Schema Adds a motion link: one joint’s motion follows another’s. Result: uid, name, parameters, state, solved. Its reference: model_reference {“command”: “add_motion_link”}.
+Field Type Required here Description / constraints a object Yes The leading motion b object Yes The following motion cmd &#34;add_motion_link&#34; Yes coupling object Yes How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {“section”: “Motion links”} as_built boolean No Without an offset: keep the joints where they are (the default for every coupling but a cam) component string No The component (uid or name) it goes into; the active component when left out name string No Its name offset number | string No b’s value where a’s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) reverse boolean No Reverses the following motion; default: false Structure: a joint — string (required in this object): A joint by its uid or name motion — string (required in this object): The joint’s motion; enum: [&#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34;] occurrence — string: A joint of a flexible occurrence’s component: that occurrence (uid or name), placed in the link’s component Structure: b joint — string (required in this object): A joint by its uid or name motion — string (required in this object): The joint’s motion; enum: [&#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34;] occurrence — string: A joint of a flexible occurrence’s component: that occurrence (uid or name), placed in the link’s component Structure: coupling type — string (required in this object): enum: [&#34;ratio&#34;, &#34;gear&#34;, &#34;rack_pinion&#34;, &#34;screw&#34;, &#34;cam&#34;] Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;joint&#34;: &#34;Revolute1&#34;, &#34;motion&#34;: &#34;rz&#34; }, &#34;b&#34;: { &#34;joint&#34;: &#34;Slider1&#34;, &#34;motion&#34;: &#34;tz&#34; }, &#34;cmd&#34;: &#34;add_motion_link&#34;, &#34;coupling&#34;: { &#34;ratio&#34;: 2, &#34;type&#34;: &#34;ratio&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a motion link: one joint&#39;s motion follows another&#39;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_motion_link\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;joint&#34;: &#34;Revolute1&#34;, &#34;motion&#34;: &#34;rz&#34; }, &#34;b&#34;: { &#34;joint&#34;: &#34;Slider1&#34;, &#34;motion&#34;: &#34;tz&#34; }, &#34;cmd&#34;: &#34;add_motion_link&#34;, &#34;coupling&#34;: { &#34;ratio&#34;: 2, &#34;type&#34;: &#34;ratio&#34; } } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The leading motion&#34;, &#34;properties&#34;: { &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;motion&#34;: { &#34;description&#34;: &#34;The joint&#39;s motion&#34;, &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;joint&#34;, &#34;motion&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;as_built&#34;: { &#34;description&#34;: &#34;Without an offset: keep the joints where they are (the default for every coupling but a cam)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The following motion&#34;, &#34;properties&#34;: { &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;motion&#34;: { &#34;description&#34;: &#34;The joint&#39;s motion&#34;, &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;joint&#34;, &#34;motion&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_motion_link&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component (uid or name) it goes into; the active component when left out&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;coupling&#34;: { &#34;description&#34;: &#34;How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\&#34;section\&#34;: \&#34;Motion links\&#34;}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;ratio&#34;, &#34;gear&#34;, &#34;rack_pinion&#34;, &#34;screw&#34;, &#34;cam&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;description&#34;: &#34;b&#39;s value where a&#39;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;reverse&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Reverses the following motion&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34;, &#34;b&#34;, &#34;coupling&#34; ], &#34;title&#34;: &#34;add_motion_link&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1265">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad add_motion_link">
+	<meta name="twitter:title" content="add_motion_link">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Motion links
+Schema-only JSON Native command JSON Schema Adds a motion link: one joint’s motion follows another’s. Result: uid, name, parameters, state, solved. Its reference: model_reference {“command”: “add_motion_link”}.
+Field Type Required here Description / constraints a object Yes The leading motion b object Yes The following motion cmd &#34;add_motion_link&#34; Yes coupling object Yes How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {“section”: “Motion links”} as_built boolean No Without an offset: keep the joints where they are (the default for every coupling but a cam) component string No The component (uid or name) it goes into; the active component when left out name string No Its name offset number | string No b’s value where a’s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) reverse boolean No Reverses the following motion; default: false Structure: a joint — string (required in this object): A joint by its uid or name motion — string (required in this object): The joint’s motion; enum: [&#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34;] occurrence — string: A joint of a flexible occurrence’s component: that occurrence (uid or name), placed in the link’s component Structure: b joint — string (required in this object): A joint by its uid or name motion — string (required in this object): The joint’s motion; enum: [&#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34;] occurrence — string: A joint of a flexible occurrence’s component: that occurrence (uid or name), placed in the link’s component Structure: coupling type — string (required in this object): enum: [&#34;ratio&#34;, &#34;gear&#34;, &#34;rack_pinion&#34;, &#34;screw&#34;, &#34;cam&#34;] Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;joint&#34;: &#34;Revolute1&#34;, &#34;motion&#34;: &#34;rz&#34; }, &#34;b&#34;: { &#34;joint&#34;: &#34;Slider1&#34;, &#34;motion&#34;: &#34;tz&#34; }, &#34;cmd&#34;: &#34;add_motion_link&#34;, &#34;coupling&#34;: { &#34;ratio&#34;: 2, &#34;type&#34;: &#34;ratio&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a motion link: one joint&#39;s motion follows another&#39;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_motion_link\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;joint&#34;: &#34;Revolute1&#34;, &#34;motion&#34;: &#34;rz&#34; }, &#34;b&#34;: { &#34;joint&#34;: &#34;Slider1&#34;, &#34;motion&#34;: &#34;tz&#34; }, &#34;cmd&#34;: &#34;add_motion_link&#34;, &#34;coupling&#34;: { &#34;ratio&#34;: 2, &#34;type&#34;: &#34;ratio&#34; } } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The leading motion&#34;, &#34;properties&#34;: { &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;motion&#34;: { &#34;description&#34;: &#34;The joint&#39;s motion&#34;, &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;joint&#34;, &#34;motion&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;as_built&#34;: { &#34;description&#34;: &#34;Without an offset: keep the joints where they are (the default for every coupling but a cam)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The following motion&#34;, &#34;properties&#34;: { &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;motion&#34;: { &#34;description&#34;: &#34;The joint&#39;s motion&#34;, &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;joint&#34;, &#34;motion&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_motion_link&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component (uid or name) it goes into; the active component when left out&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;coupling&#34;: { &#34;description&#34;: &#34;How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\&#34;section\&#34;: \&#34;Motion links\&#34;}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;ratio&#34;, &#34;gear&#34;, &#34;rack_pinion&#34;, &#34;screw&#34;, &#34;cam&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;description&#34;: &#34;b&#39;s value where a&#39;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;reverse&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Reverses the following motion&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34;, &#34;b&#34;, &#34;coupling&#34; ], &#34;title&#34;: &#34;add_motion_link&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,190 +425,361 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="add_motion_link.json">Native JSON</a></nav><h1>add_motion_link</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Motion links</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/add_motion_link.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds a motion link: one joint&#x27;s motion follows another&#x27;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {&quot;command&quot;: &quot;add_motion_link&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>a</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The leading motion<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>joint</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">A joint by its uid or name</div></li><li><code>motion</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The joint&#x27;s motion</div><div class="field-notes">Values: <code>&quot;tx&quot;</code>, <code>&quot;ty&quot;</code>, <code>&quot;tz&quot;</code>, <code>&quot;rx&quot;</code>, <code>&quot;ry&quot;</code>, <code>&quot;rz&quot;</code></div></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A joint of a flexible occurrence&#x27;s component: that occurrence (uid or name), placed in the link&#x27;s component</div></li></ul></details></td></tr><tr><td><code>b</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The following motion<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>joint</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">A joint by its uid or name</div></li><li><code>motion</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The joint&#x27;s motion</div><div class="field-notes">Values: <code>&quot;tx&quot;</code>, <code>&quot;ty&quot;</code>, <code>&quot;tz&quot;</code>, <code>&quot;rx&quot;</code>, <code>&quot;ry&quot;</code>, <code>&quot;rz&quot;</code></div></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A joint of a flexible occurrence&#x27;s component: that occurrence (uid or name), placed in the link&#x27;s component</div></li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;add_motion_link&quot;</code></td><td></td></tr><tr><td><code>coupling</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {&quot;section&quot;: &quot;Motion links&quot;}<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;ratio&quot;</code>, <code>&quot;gear&quot;</code>, <code>&quot;rack_pinion&quot;</code>, <code>&quot;screw&quot;</code>, <code>&quot;cam&quot;</code></div></li></ul></details></td></tr><tr><td><code>as_built</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Without an offset: keep the joints where they are (the default for every coupling but a cam)</td></tr><tr><td><code>component</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The component (uid or name) it goes into; the active component when left out</td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name</td></tr><tr><td><code>offset</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string</code></td><td>b&#x27;s value where a&#x27;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr><tr><td><code>reverse</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Reverses the following motion<div class="field-notes">Default: <code>false</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;a&quot;: {
-      &quot;joint&quot;: &quot;Revolute1&quot;,
-      &quot;motion&quot;: &quot;rz&quot;
-    },
-    &quot;b&quot;: {
-      &quot;joint&quot;: &quot;Slider1&quot;,
-      &quot;motion&quot;: &quot;tz&quot;
-    },
-    &quot;cmd&quot;: &quot;add_motion_link&quot;,
-    &quot;coupling&quot;: {
-      &quot;ratio&quot;: 2,
-      &quot;type&quot;: &quot;ratio&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds a motion link: one joint&#x27;s motion follows another&#x27;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_motion_link\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;a&quot;: {
-        &quot;joint&quot;: &quot;Revolute1&quot;,
-        &quot;motion&quot;: &quot;rz&quot;
-      },
-      &quot;b&quot;: {
-        &quot;joint&quot;: &quot;Slider1&quot;,
-        &quot;motion&quot;: &quot;tz&quot;
-      },
-      &quot;cmd&quot;: &quot;add_motion_link&quot;,
-      &quot;coupling&quot;: {
-        &quot;ratio&quot;: 2,
-        &quot;type&quot;: &quot;ratio&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;a&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The leading motion&quot;,
-      &quot;properties&quot;: {
-        &quot;joint&quot;: {
-          &quot;description&quot;: &quot;A joint by its uid or name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;motion&quot;: {
-          &quot;description&quot;: &quot;The joint&#x27;s motion&quot;,
-          &quot;enum&quot;: [
-            &quot;tx&quot;,
-            &quot;ty&quot;,
-            &quot;tz&quot;,
-            &quot;rx&quot;,
-            &quot;ry&quot;,
-            &quot;rz&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;A joint of a flexible occurrence&#x27;s component: that occurrence (uid or name), placed in the link&#x27;s component&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;joint&quot;,
-        &quot;motion&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;as_built&quot;: {
-      &quot;description&quot;: &quot;Without an offset: keep the joints where they are (the default for every coupling but a cam)&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;b&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The following motion&quot;,
-      &quot;properties&quot;: {
-        &quot;joint&quot;: {
-          &quot;description&quot;: &quot;A joint by its uid or name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;motion&quot;: {
-          &quot;description&quot;: &quot;The joint&#x27;s motion&quot;,
-          &quot;enum&quot;: [
-            &quot;tx&quot;,
-            &quot;ty&quot;,
-            &quot;tz&quot;,
-            &quot;rx&quot;,
-            &quot;ry&quot;,
-            &quot;rz&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;A joint of a flexible occurrence&#x27;s component: that occurrence (uid or name), placed in the link&#x27;s component&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;joint&quot;,
-        &quot;motion&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;add_motion_link&quot;
-    },
-    &quot;component&quot;: {
-      &quot;description&quot;: &quot;The component (uid or name) it goes into; the active component when left out&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;coupling&quot;: {
-      &quot;description&quot;: &quot;How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\&quot;section\&quot;: \&quot;Motion links\&quot;}&quot;,
-      &quot;properties&quot;: {
-        &quot;type&quot;: {
-          &quot;enum&quot;: [
-            &quot;ratio&quot;,
-            &quot;gear&quot;,
-            &quot;rack_pinion&quot;,
-            &quot;screw&quot;,
-            &quot;cam&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;type&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;offset&quot;: {
-      &quot;description&quot;: &quot;b&#x27;s value where a&#x27;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    },
-    &quot;reverse&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Reverses the following motion&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;a&quot;,
-    &quot;b&quot;,
-    &quot;coupling&quot;
-  ],
-  &quot;title&quot;: &quot;add_motion_link&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Motion links</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>add_motion_link</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/add_motion_link.json">Native JSON</a>
+</p>
+<p>Motion links</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/add_motion_link.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds a motion link: one joint&rsquo;s motion follows another&rsquo;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_motion_link&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>add_motion_link</code></td>
-<td><code>a</code>, <code>b</code> (<code>joint</code> by uid or name, <code>motion</code>), <code>coupling</code> (occurrences of picked geometry by uids or names), <code>reverse</code>, <code>offset</code>, <code>as_built</code> (default: true but for a cam), <code>name</code>, <code>component</code></td>
-<td><code>uid</code>, <code>name</code>, <code>parameters</code>, <code>state</code>, <code>solved</code>; without <code>offset</code> and with <code>as_built</code>, the offset that keeps the joints where they are at the marker (b's value less what the relation gives for a's); undo step <code>Add MotionLink1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The leading motion</td>
+			</tr>
+			<tr>
+					<td><code>b</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The following motion</td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;add_motion_link&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>coupling</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {&ldquo;section&rdquo;: &ldquo;Motion links&rdquo;}</td>
+			</tr>
+			<tr>
+					<td><code>as_built</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Without an offset: keep the joints where they are (the default for every coupling but a cam)</td>
+			</tr>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The component (uid or name) it goes into; the active component when left out</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name</td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>b&rsquo;s value where a&rsquo;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+			</tr>
+			<tr>
+					<td><code>reverse</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Reverses the following motion; default: <code>false</code></td>
+			</tr>
+	</tbody>
 </table>
-<h4>Commands &gt; Timeline and parameters &gt; Feature names are not unique</h4>
-<p>A field that takes a feature by uid or name (a script's <code>feature</code> and
-<code>sketch</code> expectations, <code>export_sketch</code>'s <code>sketch</code>, the <code>joint</code> of
+<h3 data-hextra-search-id="structure-a">Structure: <code>a</code><span class="hx:absolute hx:-mt-20" id="structure-a"></span>
+    <a href="#structure-a" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>joint</code> — <code>string</code> (required in this object): A joint by its uid or name</li>
+<li><code>motion</code> — <code>string</code> (required in this object): The joint&rsquo;s motion; enum: <code>[&quot;tx&quot;, &quot;ty&quot;, &quot;tz&quot;, &quot;rx&quot;, &quot;ry&quot;, &quot;rz&quot;]</code></li>
+<li><code>occurrence</code> — <code>string</code>: A joint of a flexible occurrence&rsquo;s component: that occurrence (uid or name), placed in the link&rsquo;s component</li>
+</ul>
+<h3 data-hextra-search-id="structure-b">Structure: <code>b</code><span class="hx:absolute hx:-mt-20" id="structure-b"></span>
+    <a href="#structure-b" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>joint</code> — <code>string</code> (required in this object): A joint by its uid or name</li>
+<li><code>motion</code> — <code>string</code> (required in this object): The joint&rsquo;s motion; enum: <code>[&quot;tx&quot;, &quot;ty&quot;, &quot;tz&quot;, &quot;rx&quot;, &quot;ry&quot;, &quot;rz&quot;]</code></li>
+<li><code>occurrence</code> — <code>string</code>: A joint of a flexible occurrence&rsquo;s component: that occurrence (uid or name), placed in the link&rsquo;s component</li>
+</ul>
+<h3 data-hextra-search-id="structure-coupling">Structure: <code>coupling</code><span class="hx:absolute hx:-mt-20" id="structure-coupling"></span>
+    <a href="#structure-coupling" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;ratio&quot;, &quot;gear&quot;, &quot;rack_pinion&quot;, &quot;screw&quot;, &quot;cam&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Revolute1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;motion&#34;</span>: <span style="color:#e6db74">&#34;rz&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Slider1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;motion&#34;</span>: <span style="color:#e6db74">&#34;tz&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_motion_link&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;coupling&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;ratio&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;ratio&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds a motion link: one joint&#39;s motion follows another&#39;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_motion_link\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Revolute1&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;motion&#34;</span>: <span style="color:#e6db74">&#34;rz&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Slider1&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;motion&#34;</span>: <span style="color:#e6db74">&#34;tz&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_motion_link&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;coupling&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;ratio&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;ratio&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The leading motion&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint by its uid or name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;motion&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint&#39;s motion&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tx&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ty&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tz&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rx&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ry&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rz&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;motion&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;as_built&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Without an offset: keep the joints where they are (the default for every coupling but a cam)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The following motion&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint by its uid or name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;motion&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint&#39;s motion&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tx&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ty&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tz&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rx&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ry&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rz&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint of a flexible occurrence&#39;s component: that occurrence (uid or name), placed in the link&#39;s component&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;motion&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;add_motion_link&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component (uid or name) it goes into; the active component when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;coupling&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\&#34;section\&#34;: \&#34;Motion links\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ratio&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;gear&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rack_pinion&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;screw&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cam&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;b&#39;s value where a&#39;s is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;reverse&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Reverses the following motion&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;b&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;coupling&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;add_motion_link&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Motion links</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_motion_link</code></td>
+					<td><code>a</code>, <code>b</code> (<code>joint</code> by uid or name, <code>motion</code>), <code>coupling</code> (occurrences of picked geometry by uids or names), <code>reverse</code>, <code>offset</code>, <code>as_built</code> (default: true but for a cam), <code>name</code>, <code>component</code></td>
+					<td><code>uid</code>, <code>name</code>, <code>parameters</code>, <code>state</code>, <code>solved</code>; without <code>offset</code> and with <code>as_built</code>, the offset that keeps the joints where they are at the marker (b&rsquo;s value less what the relation gives for a&rsquo;s); undo step <code>Add MotionLink1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="commands--timeline-and-parameters--feature-names-are-not-unique">Commands &gt; Timeline and parameters &gt; Feature names are not unique<span class="hx:absolute hx:-mt-20" id="commands--timeline-and-parameters--feature-names-are-not-unique"></span>
+    <a href="#commands--timeline-and-parameters--feature-names-are-not-unique" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A field that takes a feature by uid or name (a script&rsquo;s <code>feature</code> and
+<code>sketch</code> expectations, <code>export_sketch</code>&rsquo;s <code>sketch</code>, the <code>joint</code> of
 <code>drive_joint</code> (also previewed), <code>add_motion_link</code>, <code>add_motion_study</code>,
 <code>edit_motion_study</code>, <code>set_study_key</code> and <code>remove_study_key</code>, the
-<code>profiles</code> query's <code>sketch</code>) reads it so:</p>
+<code>profiles</code> query&rsquo;s <code>sketch</code>) reads it so:</p>
 <ul>
 <li>
 <p>the uid of an existing feature is that feature;</p>
@@ -342,68 +795,71 @@ of that kind: a <code>sketch</code> field and one sketch named Holder find that
 sketch.</p>
 </li>
 </ul>
-<h2>Motion links</h2>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>joints</code></td>
-<td></td>
-<td>also <code>links</code>: per link <code>uid</code>, <code>name</code>, <code>component</code>, <code>coupling</code>, <code>a</code> and <code>b</code> (<code>joint</code>, <code>name</code>, <code>motion</code>), <code>reverse</code>, <code>status</code>, <code>error</code>, <code>state</code> (<code>placed</code>, <code>satisfied</code>, <code>failed</code>, <code>suppressed</code>), <code>solved</code> (b follows a at the marker), <code>ratio</code> (a linear coupling's b per a), <code>offset</code>, <code>values</code> (<code>a</code>, <code>b</code> at the marker), <code>moved</code></td>
-</tr>
-<tr>
-<td><code>motion_link_offset</code></td>
-<td><code>a</code>, <code>b</code>, <code>coupling</code>, <code>reverse</code>, <code>component</code> (as <code>add_motion_link</code>)</td>
-<td><code>offset</code>: what <code>as_built</code> would give (Motion Link's panel)</td>
-</tr>
-</tbody>
+<h2 data-hextra-search-id="motion-links">Motion links<span class="hx:absolute hx:-mt-20" id="motion-links"></span>
+    <a href="#motion-links" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>joints</code></td>
+					<td></td>
+					<td>also <code>links</code>: per link <code>uid</code>, <code>name</code>, <code>component</code>, <code>coupling</code>, <code>a</code> and <code>b</code> (<code>joint</code>, <code>name</code>, <code>motion</code>), <code>reverse</code>, <code>status</code>, <code>error</code>, <code>state</code> (<code>placed</code>, <code>satisfied</code>, <code>failed</code>, <code>suppressed</code>), <code>solved</code> (b follows a at the marker), <code>ratio</code> (a linear coupling&rsquo;s b per a), <code>offset</code>, <code>values</code> (<code>a</code>, <code>b</code> at the marker), <code>moved</code></td>
+			</tr>
+			<tr>
+					<td><code>motion_link_offset</code></td>
+					<td><code>a</code>, <code>b</code>, <code>coupling</code>, <code>reverse</code>, <code>component</code> (as <code>add_motion_link</code>)</td>
+					<td><code>offset</code>: what <code>as_built</code> would give (Motion Link&rsquo;s panel)</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Gears</h2>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>gear_values</code></td>
-<td><code>uid</code> (a gear feature) or <code>def</code> (a definition as <code>add_feature</code> takes it, without <code>type</code>)</td>
-<td><code>kind</code>, <code>module</code>, <code>teeth</code>, <code>transverse_module</code>, <code>pressure_angle</code>, <code>circular_pitch</code>; <code>bore_diameter</code> (given, or a seated gear's from its shaft at the timeline marker, with <code>shaft_diameter</code> and the <code>seat</code> as <code>seat_frame</code> gives it); <code>hub_diameter</code> (given or worked out) and <code>computed</code> (<code>[&quot;hub_diameter&quot;]</code> when worked out); <code>pitch_diameter</code>, <code>base_diameter</code>, <code>outside_diameter</code>, <code>root_diameter</code>, <code>tooth_thickness</code> (at the pitch circle), <code>undercut</code>, <code>form_diameter</code> (where the involute starts), <code>helix_angle</code>, <code>lead</code> (external gears); a ring's <code>inside_diameter</code>, <code>space_width</code>; a rack's <code>pitch_line_length</code>, <code>length</code>; a bevel gear's <code>pitch_angle</code>, <code>cone_distance</code>, <code>virtual_teeth</code>, <code>mate_teeth</code>, <code>mate_pitch_angle</code>, <code>shaft_angle</code>; <code>section_area</code> (the transverse section's, without bore and hub); with <code>mesh_with</code> <code>centre_distance</code>, <code>mate</code>, <code>ratio</code>, <code>pitch_radii</code>; <code>error</code> when the values make no gear</td>
-</tr>
-<tr>
-<td><code>gear_link</code></td>
-<td><code>gear</code></td>
-<td><code>command</code>: the <code>add_motion_link</code> <code>link_gears</code> would run, or <code>reason</code> why it cannot</td>
-</tr>
-</tbody>
+<h2 data-hextra-search-id="gears">Gears<span class="hx:absolute hx:-mt-20" id="gears"></span>
+    <a href="#gears" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>gear_values</code></td>
+					<td><code>uid</code> (a gear feature) or <code>def</code> (a definition as <code>add_feature</code> takes it, without <code>type</code>)</td>
+					<td><code>kind</code>, <code>module</code>, <code>teeth</code>, <code>transverse_module</code>, <code>pressure_angle</code>, <code>circular_pitch</code>; <code>bore_diameter</code> (given, or a seated gear&rsquo;s from its shaft at the timeline marker, with <code>shaft_diameter</code> and the <code>seat</code> as <code>seat_frame</code> gives it); <code>hub_diameter</code> (given or worked out) and <code>computed</code> (<code>[&quot;hub_diameter&quot;]</code> when worked out); <code>pitch_diameter</code>, <code>base_diameter</code>, <code>outside_diameter</code>, <code>root_diameter</code>, <code>tooth_thickness</code> (at the pitch circle), <code>undercut</code>, <code>form_diameter</code> (where the involute starts), <code>helix_angle</code>, <code>lead</code> (external gears); a ring&rsquo;s <code>inside_diameter</code>, <code>space_width</code>; a rack&rsquo;s <code>pitch_line_length</code>, <code>length</code>; a bevel gear&rsquo;s <code>pitch_angle</code>, <code>cone_distance</code>, <code>virtual_teeth</code>, <code>mate_teeth</code>, <code>mate_pitch_angle</code>, <code>shaft_angle</code>; <code>section_area</code> (the transverse section&rsquo;s, without bore and hub); with <code>mesh_with</code> <code>centre_distance</code>, <code>mate</code>, <code>ratio</code>, <code>pitch_radii</code>; <code>error</code> when the values make no gear</td>
+			</tr>
+			<tr>
+					<td><code>gear_link</code></td>
+					<td><code>gear</code></td>
+					<td><code>command</code>: the <code>add_motion_link</code> <code>link_gears</code> would run, or <code>reason</code> why it cannot</td>
+			</tr>
+	</tbody>
 </table>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>link_gears</code></td>
-<td><code>gear</code> (a gear with <code>mesh_with</code>), <code>name</code> (optional)</td>
-<td>as <code>add_motion_link</code>: a motion link between the joints the two gears' components' occurrences turn on (a rack's slides on), the mate's joint driving: <code>gear</code> (<code>internal</code> with a ring) by their pitch radii, or <code>rack_pinion</code> by the pinion's; <code>reverse</code> when a joint's axis runs against its gear's. Refused when a gear has no such joint, a joint's axis is not along its gear's, or the two are linked already</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>link_gears</code></td>
+					<td><code>gear</code> (a gear with <code>mesh_with</code>), <code>name</code> (optional)</td>
+					<td>as <code>add_motion_link</code>: a motion link between the joints the two gears&rsquo; components&rsquo; occurrences turn on (a rack&rsquo;s slides on), the mate&rsquo;s joint driving: <code>gear</code> (<code>internal</code> with a ring) by their pitch radii, or <code>rack_pinion</code> by the pinion&rsquo;s; <code>reverse</code> when a joint&rsquo;s axis runs against its gear&rsquo;s. Refused when a gear has no such joint, a joint&rsquo;s axis is not along its gear&rsquo;s, or the two are linked already</td>
+			</tr>
+	</tbody>
 </table>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

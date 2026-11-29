@@ -8,15 +8,110 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad coordinate_system – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/coordinate_system.html" itemprop="url" />
+<title>coordinate_system – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Coordinate System
+Native reference text Coordinate System The feature. coordinate_system is construction geometry: a frame with its origin at a point and its axes along edges, axes or faces, for sketches, joints, Align and exports (GitHub mitcad/Mitcad#280). It is named CoordinateSystem1, CoordinateSystem2, …
+{&#34;type&#34;: &#34;coordinate_system&#34;, &#34;origin&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;vertex&#34;: &#34;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;}, &#34;z_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;}, &#34;x_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;}, &#34;flip_z&#34;: false, &#34;flip_x&#34;: false, &#34;offset&#34;: &#34;0 mm&#34;, &#34;angle&#34;: &#34;0 deg&#34;} Field Takes Default origin a point (geometric references ): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle) required z_axis a direction: an edge (straight, or a circle’s axis), an origin or construction axis, a sketch line, a plane’s normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder’s, cone’s or torus’s axis the component’s Z x_axis a direction as z_axis, turned square to Z (projected onto the plane normal to it) the component’s X so turned (its Y when X is along Z) flip_z, flip_x turn that axis round; Y follows (the frame stays right-handed) false offset along Z, mm (a value or expression) 0 angle about Z (turns X and Y), after the flips 0 Directions. A straight edge points away from the origin: from its end nearer the origin to the other one, so that edges picked at a corner run into the body. Any other reference keeps its own direction (a face’s outward normal, an axis’s direction, a circle’s axis). Its datum is a plane with the frame (as a joint origin’s): the datum and datums queries give type plane, origin, x_axis, y_axis and normal (Z). So everything that takes a plane with its frame takes it: a sketch on it (sketch.create with &#34;plane&#34;: &#34;F5&#34;: the sketch’s x and y along the frame’s X and Y), a joint’s or joint origin’s geometry (the frame itself), Align’s plane, and another coordinate system’s z_axis (its Z). It follows its references through the timeline (topological names as elsewhere): an edit or a parameter that moves the corner or turns the edges moves the frame. The references are geometry of the feature’s own component, in its coordinates. It makes no body; it has a light bulb as construction geometry has (set_feature_visible; View › Show’s construction hides it with the rest), and its datum is not kept in the result store. Refusals: a point, a vertex or a body for an axis (origin is a point, which gives no direction for an axis; … is not an axis, an edge or a face with an axis); something not a point for the origin; the same reference for both axes (… is selected twice). Evaluation fails for an X axis along Z (the X axis is along the Z axis: pick an X axis across it) and for a face neither planar nor round about an axis. Exports in a frame. export’s coordinates takes {&#34;frame&#34;: &lt;coordinate system&gt;} (its uid or name, Feature names are not unique ): the bodies are written where the design shows them, taken into the frame: a point at the frame’s origin is written at (0, 0, 0), one along its X at (d, 0, 0)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/coordinate_system.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad coordinate_system">
+<meta property="og:title" content="coordinate_system">
 <meta
   property="og:description"
   content="
     
-      
+      Features · headless MCP
+Native JSON
+
+Coordinate System
+Native reference text
+    Coordinate System
+    The feature. coordinate_system is construction geometry: a frame
+with its origin at a point and its axes along edges, axes or faces, for
+sketches, joints, Align and exports (GitHub mitcad/Mitcad#280). It is
+named CoordinateSystem1, CoordinateSystem2, &hellip;
+
+
+{&#34;type&#34;: &#34;coordinate_system&#34;,
+ &#34;origin&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;vertex&#34;: &#34;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;},
+ &#34;z_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;},
+ &#34;x_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;},
+ &#34;flip_z&#34;: false, &#34;flip_x&#34;: false, &#34;offset&#34;: &#34;0 mm&#34;, &#34;angle&#34;: &#34;0 deg&#34;}
+  
+    
+
+  
+
+
+
+	
+			
+					Field
+					Takes
+					Default
+			
+	
+	
+			
+					origin
+					a point (geometric references
+): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle)
+					required
+			
+			
+					z_axis
+					a direction: an edge (straight, or a circle&rsquo;s axis), an origin or construction axis, a sketch line, a plane&rsquo;s normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder&rsquo;s, cone&rsquo;s or torus&rsquo;s axis
+					the component&rsquo;s Z
+			
+			
+					x_axis
+					a direction as z_axis, turned square to Z (projected onto the plane normal to it)
+					the component&rsquo;s X so turned (its Y when X is along Z)
+			
+			
+					flip_z, flip_x
+					turn that axis round; Y follows (the frame stays right-handed)
+					false
+			
+			
+					offset
+					along Z, mm (a value or expression)
+					0
+			
+			
+					angle
+					about Z (turns X and Y), after the flips
+					0
+			
+	
+
+
+Directions. A straight edge points away from the origin: from its
+end nearer the origin to the other one, so that edges picked at a
+corner run into the body. Any other reference keeps its own direction
+(a face&rsquo;s outward normal, an axis&rsquo;s direction, a circle&rsquo;s axis).
+Its datum is a plane with the frame (as a joint origin&rsquo;s): the
+datum and datums queries give type plane, origin, x_axis,
+y_axis and normal (Z). So everything that takes a plane with its
+frame takes it: a sketch on it (sketch.create with &quot;plane&quot;: &quot;F5&quot;:
+the sketch&rsquo;s x and y along the frame&rsquo;s X and Y), a joint&rsquo;s or joint
+origin&rsquo;s geometry (the frame itself), Align&rsquo;s plane, and another
+coordinate system&rsquo;s z_axis (its Z).
+It follows its references through the timeline (topological names as
+elsewhere): an edit or a parameter that moves the corner or turns the
+edges moves the frame. The references are geometry of the feature&rsquo;s own
+component, in its coordinates.
+It makes no body; it has a light bulb as construction geometry has
+(set_feature_visible; View › Show&rsquo;s construction hides it with the
+rest), and its datum is not kept in the result store.
+Refusals: a point, a vertex or a body for an axis (origin is a point, which gives no direction for an axis; … is not an axis, an edge or a face with an axis); something not a point for the origin;
+the same reference for both axes (… is selected twice). Evaluation
+fails for an X axis along Z (the X axis is along the Z axis: pick an X axis across it) and for a face neither planar nor round about an axis.
+
+Exports in a frame. export&rsquo;s coordinates takes {&quot;frame&quot;: &lt;coordinate system&gt;} (its uid or name, Feature names are not
+unique
+): the bodies are
+written where the design shows them, taken into the frame: a point at
+the frame&rsquo;s origin is written at (0, 0, 0), one along its X at (d, 0, 0).
     
   ">
 <meta
@@ -29,12 +124,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad coordinate_system">
+	<meta itemprop="name" content="coordinate_system">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Coordinate System
+Native reference text Coordinate System The feature. coordinate_system is construction geometry: a frame with its origin at a point and its axes along edges, axes or faces, for sketches, joints, Align and exports (GitHub mitcad/Mitcad#280). It is named CoordinateSystem1, CoordinateSystem2, …
+{&#34;type&#34;: &#34;coordinate_system&#34;, &#34;origin&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;vertex&#34;: &#34;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;}, &#34;z_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;}, &#34;x_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;}, &#34;flip_z&#34;: false, &#34;flip_x&#34;: false, &#34;offset&#34;: &#34;0 mm&#34;, &#34;angle&#34;: &#34;0 deg&#34;} Field Takes Default origin a point (geometric references ): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle) required z_axis a direction: an edge (straight, or a circle’s axis), an origin or construction axis, a sketch line, a plane’s normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder’s, cone’s or torus’s axis the component’s Z x_axis a direction as z_axis, turned square to Z (projected onto the plane normal to it) the component’s X so turned (its Y when X is along Z) flip_z, flip_x turn that axis round; Y follows (the frame stays right-handed) false offset along Z, mm (a value or expression) 0 angle about Z (turns X and Y), after the flips 0 Directions. A straight edge points away from the origin: from its end nearer the origin to the other one, so that edges picked at a corner run into the body. Any other reference keeps its own direction (a face’s outward normal, an axis’s direction, a circle’s axis). Its datum is a plane with the frame (as a joint origin’s): the datum and datums queries give type plane, origin, x_axis, y_axis and normal (Z). So everything that takes a plane with its frame takes it: a sketch on it (sketch.create with &#34;plane&#34;: &#34;F5&#34;: the sketch’s x and y along the frame’s X and Y), a joint’s or joint origin’s geometry (the frame itself), Align’s plane, and another coordinate system’s z_axis (its Z). It follows its references through the timeline (topological names as elsewhere): an edit or a parameter that moves the corner or turns the edges moves the frame. The references are geometry of the feature’s own component, in its coordinates. It makes no body; it has a light bulb as construction geometry has (set_feature_visible; View › Show’s construction hides it with the rest), and its datum is not kept in the result store. Refusals: a point, a vertex or a body for an axis (origin is a point, which gives no direction for an axis; … is not an axis, an edge or a face with an axis); something not a point for the origin; the same reference for both axes (… is selected twice). Evaluation fails for an X axis along Z (the X axis is along the Z axis: pick an X axis across it) and for a face neither planar nor round about an axis. Exports in a frame. export’s coordinates takes {&#34;frame&#34;: &lt;coordinate system&gt;} (its uid or name, Feature names are not unique ): the bodies are written where the design shows them, taken into the frame: a point at the frame’s origin is written at (0, 0, 0), one along its X at (d, 0, 0).">
+	<meta itemprop="wordCount" content="813">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad coordinate_system">
+	<meta name="twitter:title" content="coordinate_system">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Coordinate System
+Native reference text Coordinate System The feature. coordinate_system is construction geometry: a frame with its origin at a point and its axes along edges, axes or faces, for sketches, joints, Align and exports (GitHub mitcad/Mitcad#280). It is named CoordinateSystem1, CoordinateSystem2, …
+{&#34;type&#34;: &#34;coordinate_system&#34;, &#34;origin&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;vertex&#34;: &#34;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;}, &#34;z_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;}, &#34;x_axis&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;edge&#34;: &#34;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;}, &#34;flip_z&#34;: false, &#34;flip_x&#34;: false, &#34;offset&#34;: &#34;0 mm&#34;, &#34;angle&#34;: &#34;0 deg&#34;} Field Takes Default origin a point (geometric references ): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle) required z_axis a direction: an edge (straight, or a circle’s axis), an origin or construction axis, a sketch line, a plane’s normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder’s, cone’s or torus’s axis the component’s Z x_axis a direction as z_axis, turned square to Z (projected onto the plane normal to it) the component’s X so turned (its Y when X is along Z) flip_z, flip_x turn that axis round; Y follows (the frame stays right-handed) false offset along Z, mm (a value or expression) 0 angle about Z (turns X and Y), after the flips 0 Directions. A straight edge points away from the origin: from its end nearer the origin to the other one, so that edges picked at a corner run into the body. Any other reference keeps its own direction (a face’s outward normal, an axis’s direction, a circle’s axis). Its datum is a plane with the frame (as a joint origin’s): the datum and datums queries give type plane, origin, x_axis, y_axis and normal (Z). So everything that takes a plane with its frame takes it: a sketch on it (sketch.create with &#34;plane&#34;: &#34;F5&#34;: the sketch’s x and y along the frame’s X and Y), a joint’s or joint origin’s geometry (the frame itself), Align’s plane, and another coordinate system’s z_axis (its Z). It follows its references through the timeline (topological names as elsewhere): an edit or a parameter that moves the corner or turns the edges moves the frame. The references are geometry of the feature’s own component, in its coordinates. It makes no body; it has a light bulb as construction geometry has (set_feature_visible; View › Show’s construction hides it with the rest), and its datum is not kept in the result store. Refusals: a point, a vertex or a body for an axis (origin is a point, which gives no direction for an axis; … is not an axis, an edge or a face with an axis); something not a point for the origin; the same reference for both axes (… is selected twice). Evaluation fails for an X axis along Z (the X axis is along the Z axis: pick an X axis across it) and for a face neither planar nor round about an axis. Exports in a frame. export’s coordinates takes {&#34;frame&#34;: &lt;coordinate system&gt;} (its uid or name, Feature names are not unique ): the bodies are written where the design shows them, taken into the frame: a point at the frame’s origin is written at (0, 0, 0), one along its X at (d, 0, 0).">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,101 +247,178 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="coordinate_system.json">Native JSON</a></nav><h1>coordinate_system</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Coordinate System</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;coordinate_system&quot;,
- &quot;origin&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
- &quot;z_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;},
- &quot;x_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
- &quot;flip_z&quot;: false, &quot;flip_x&quot;: false, &quot;offset&quot;: &quot;0 mm&quot;, &quot;angle&quot;: &quot;0 deg&quot;}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Coordinate System</h2>
-<p><strong>The feature.</strong> <code>coordinate_system</code> is construction geometry: a frame
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features" aria-current="true"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>coordinate_system</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/features/coordinate_system.json">Native JSON</a>
+</p>
+<p>Coordinate System</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="coordinate-system">Coordinate System<span class="hx:absolute hx:-mt-20" id="coordinate-system"></span>
+    <a href="#coordinate-system" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The feature.</strong> <code>coordinate_system</code> is construction geometry: a frame
 with its origin at a point and its axes along edges, axes or faces, for
 sketches, joints, Align and exports (GitHub mitcad/Mitcad#280). It is
-named <code>CoordinateSystem1</code>, <code>CoordinateSystem2</code>, ...</p>
-<pre><code class="language-json">{&quot;type&quot;: &quot;coordinate_system&quot;,
- &quot;origin&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
- &quot;z_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;},
- &quot;x_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
- &quot;flip_z&quot;: false, &quot;flip_x&quot;: false, &quot;offset&quot;: &quot;0 mm&quot;, &quot;angle&quot;: &quot;0 deg&quot;}
-</code></pre>
+named <code>CoordinateSystem1</code>, <code>CoordinateSystem2</code>, &hellip;</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;coordinate_system&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;origin&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;vertex&#34;</span>: <span style="color:#e6db74">&#34;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;z_axis&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;x_axis&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;flip_z&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;flip_x&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#e6db74">&#34;0 mm&#34;</span>, <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#e6db74">&#34;0 deg&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Takes</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>origin</code></td>
-<td>a point (<a href="#construction_plane-construction_axis-construction_point">geometric references</a>): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle)</td>
-<td>required</td>
-</tr>
-<tr>
-<td><code>z_axis</code></td>
-<td>a direction: an edge (straight, or a circle's axis), an origin or construction axis, a sketch line, a plane's normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder's, cone's or torus's axis</td>
-<td>the component's Z</td>
-</tr>
-<tr>
-<td><code>x_axis</code></td>
-<td>a direction as <code>z_axis</code>, turned square to Z (projected onto the plane normal to it)</td>
-<td>the component's X so turned (its Y when X is along Z)</td>
-</tr>
-<tr>
-<td><code>flip_z</code>, <code>flip_x</code></td>
-<td>turn that axis round; Y follows (the frame stays right-handed)</td>
-<td>false</td>
-</tr>
-<tr>
-<td><code>offset</code></td>
-<td>along Z, mm (a value or expression)</td>
-<td>0</td>
-</tr>
-<tr>
-<td><code>angle</code></td>
-<td>about Z (turns X and Y), after the flips</td>
-<td>0</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Takes</th>
+					<th>Default</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>origin</code></td>
+					<td>a point (<a href="#construction_plane-construction_axis-construction_point">geometric references</a>
+): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle)</td>
+					<td>required</td>
+			</tr>
+			<tr>
+					<td><code>z_axis</code></td>
+					<td>a direction: an edge (straight, or a circle&rsquo;s axis), an origin or construction axis, a sketch line, a plane&rsquo;s normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder&rsquo;s, cone&rsquo;s or torus&rsquo;s axis</td>
+					<td>the component&rsquo;s Z</td>
+			</tr>
+			<tr>
+					<td><code>x_axis</code></td>
+					<td>a direction as <code>z_axis</code>, turned square to Z (projected onto the plane normal to it)</td>
+					<td>the component&rsquo;s X so turned (its Y when X is along Z)</td>
+			</tr>
+			<tr>
+					<td><code>flip_z</code>, <code>flip_x</code></td>
+					<td>turn that axis round; Y follows (the frame stays right-handed)</td>
+					<td>false</td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td>along Z, mm (a value or expression)</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td>about Z (turns X and Y), after the flips</td>
+					<td>0</td>
+			</tr>
+	</tbody>
 </table>
 <ul>
 <li><strong>Directions.</strong> A straight edge points away from the origin: from its
 end nearer the origin to the other one, so that edges picked at a
 corner run into the body. Any other reference keeps its own direction
-(a face's outward normal, an axis's direction, a circle's axis).</li>
-<li><strong>Its datum</strong> is a plane with the frame (as a joint origin's): the
+(a face&rsquo;s outward normal, an axis&rsquo;s direction, a circle&rsquo;s axis).</li>
+<li><strong>Its datum</strong> is a plane with the frame (as a joint origin&rsquo;s): the
 <code>datum</code> and <code>datums</code> queries give <code>type</code> <code>plane</code>, <code>origin</code>, <code>x_axis</code>,
 <code>y_axis</code> and <code>normal</code> (Z). So everything that takes a plane with its
 frame takes it: a sketch on it (<code>sketch.create</code> with <code>&quot;plane&quot;: &quot;F5&quot;</code>:
-the sketch's x and y along the frame's X and Y), a joint's or joint
-origin's geometry (the frame itself), Align's plane, and another
-coordinate system's <code>z_axis</code> (its Z).</li>
+the sketch&rsquo;s x and y along the frame&rsquo;s X and Y), a joint&rsquo;s or joint
+origin&rsquo;s geometry (the frame itself), Align&rsquo;s plane, and another
+coordinate system&rsquo;s <code>z_axis</code> (its Z).</li>
 <li>It follows its references through the timeline (topological names as
 elsewhere): an edit or a parameter that moves the corner or turns the
-edges moves the frame. The references are geometry of the feature's own
+edges moves the frame. The references are geometry of the feature&rsquo;s own
 component, in its coordinates.</li>
 <li>It makes no body; it has a light bulb as construction geometry has
-(<code>set_feature_visible</code>; View › Show's construction hides it with the
+(<code>set_feature_visible</code>; View › Show&rsquo;s construction hides it with the
 rest), and its datum is not kept in the result store.</li>
 <li><strong>Refusals</strong>: a point, a vertex or a body for an axis (<code>origin is a point, which gives no direction for an axis</code>; <code>… is not an axis, an edge or a face with an axis</code>); something not a point for the origin;
 the same reference for both axes (<code>… is selected twice</code>). Evaluation
 fails for an X axis along Z (<code>the X axis is along the Z axis: pick an X axis across it</code>) and for a face neither planar nor round about an axis.</li>
 </ul>
-<p><strong>Exports in a frame.</strong> <code>export</code>'s <code>coordinates</code> takes <code>{&quot;frame&quot;: &lt;coordinate system&gt;}</code> (its uid or name, <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not
-unique</a>): the bodies are
+<p><strong>Exports in a frame.</strong> <code>export</code>&rsquo;s <code>coordinates</code> takes <code>{&quot;frame&quot;: &lt;coordinate system&gt;}</code> (its uid or name, <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not
+unique</a>
+): the bodies are
 written where the design shows them, taken into the frame: a point at
-the frame's origin is written at (0, 0, 0), one along its X at (d, 0, 0).</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;for-cam.step&quot;, &quot;coordinates&quot;: {&quot;frame&quot;: &quot;CoordinateSystem1&quot;}}
-</code></pre>
+the frame&rsquo;s origin is written at (0, 0, 0), one along its X at (d, 0, 0).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;export&#34;</span>, <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;for-cam.step&#34;</span>, <span style="color:#f92672">&#34;coordinates&#34;</span>: {<span style="color:#f92672">&#34;frame&#34;</span>: <span style="color:#e6db74">&#34;CoordinateSystem1&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>STEP, IGES, BRep and OBJ: each placement the kernel writes
 (<code>ExportBody::placements</code>, <a href="#coordinates-and-placements-of-exports">Coordinates and placements of
-exports</a>) is the design's
+exports</a>
+) is the design&rsquo;s
 placement followed by the move into the frame, so a body of the root is
-a placed instance of its part in a STEP file, as a moved component's
+a placed instance of its part in a STEP file, as a moved component&rsquo;s
 body is; the geometry itself is not changed. STL and 3MF place their
 meshes the same way.</li>
-<li>A coordinate system of a component is taken where the component's
+<li>A coordinate system of a component is taken where the component&rsquo;s
 first occurrence places it (where the view shows it).</li>
 <li>Refused: a feature that is no coordinate system (<code>Sketch1 is not a coordinate system</code>), a name no feature has (<code>there is no coordinate system Nowhere</code>), one without a frame at the marker (rolled back,
 suppressed or failed: <code>CoordinateSystem1 has no frame at the timeline marker</code>), a USDZ file (<code>a USDZ file keeps the design's coordinates</code>),
@@ -246,15 +427,18 @@ and the bodies on the print bed (<code>on_bed</code>, <code>plates</code>, <code
 </ul>
 <p>Tests: <code>core.model.features-solid</code> (<code>coordinate_system_tests.rs</code>: the
 frame at a corner with its axes along edges, flips, offset and angle, a
-face's and an origin plane's normal, the component's axes, following a
+face&rsquo;s and an origin plane&rsquo;s normal, the component&rsquo;s axes, following a
 parameter, a sketch on it, the refusals; STL, STEP, IGES, OBJ and BRep
 exports in it with the mock kernel), <code>cli.export_coordinate_system</code>
 (<code>tools/cli/tests/coordinate_system.json</code>: the block written to STEP,
 IGES and STL in a frame at its corner and read back with the corner at
 the origin and its edges along X and Z within 1e-6 mm), the UI test
 <code>tools/ui-coordinate-system-test.sh</code>.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

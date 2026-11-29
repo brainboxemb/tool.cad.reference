@@ -8,15 +8,241 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad cam_tool_put – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/cam_tool_put.html" itemprop="url" />
+<title>cam_tool_put – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Puts a tool into a machine’s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {“command”: “cam_tool_put”}.
+Field Type Required here Description / constraints cmd &#34;cam_tool_put&#34; Yes machine string Yes The machine’s id; minLength: 1 tool object Yes The tool; lengths and angles as values with units (model_reference {“section”: “CAM: setups, operations and machines”}) Structure: tool cutting — object: Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute) diameter — number \| string (required in this object): Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) flute_length — number \| string: Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) flutes — integer: Its number of flutes; minimum: 1 holder — string: Its holder length — number \| string: Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) name — string: Its name number — integer (required in this object): Its number; minimum: 1; maximum: 999 shank_diameter — number \| string: Its shank’s diameter: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) shape — object (required in this object): {“kind”: “flat”}, {“kind”: “ball”}, {“kind”: “bull”, “corner_radius”}, {“kind”: “drill”, “point_angle”}, {“kind”: “chamfer”, “angle”, “tip_diameter”} or {“kind”: “engraver”, “angle”, “tip_diameter”} kind — string (required in this object): enum: [&#34;flat&#34;, &#34;ball&#34;, &#34;bull&#34;, &#34;drill&#34;, &#34;chamfer&#34;, &#34;engraver&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;cam_tool_put&#34;, &#34;machine&#34;: &#34;router&#34;, &#34;tool&#34;: { &#34;cutting&#34;: { &#34;feed&#34;: 1200, &#34;plunge_feed&#34;: 300, &#34;spindle_rpm&#34;: 18000 }, &#34;diameter&#34;: 6, &#34;flutes&#34;: 2, &#34;name&#34;: &#34;6 mm flat&#34;, &#34;number&#34;: 1, &#34;shape&#34;: { &#34;kind&#34;: &#34;flat&#34; } } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Puts a tool into a machine&#39;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_tool_put\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;cam_tool_put&#34;, &#34;machine&#34;: &#34;router&#34;, &#34;tool&#34;: { &#34;cutting&#34;: { &#34;feed&#34;: 1200, &#34;plunge_feed&#34;: 300, &#34;spindle_rpm&#34;: 18000 }, &#34;diameter&#34;: 6, &#34;flutes&#34;: 2, &#34;name&#34;: &#34;6 mm flat&#34;, &#34;number&#34;: 1, &#34;shape&#34;: { &#34;kind&#34;: &#34;flat&#34; } } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;cam_tool_put&#34; }, &#34;machine&#34;: { &#34;description&#34;: &#34;The machine&#39;s id&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;tool&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The tool; lengths and angles as values with units (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;, &#34;properties&#34;: { &#34;cutting&#34;: { &#34;description&#34;: &#34;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;diameter&#34;: { &#34;description&#34;: &#34;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;flute_length&#34;: { &#34;description&#34;: &#34;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;flutes&#34;: { &#34;description&#34;: &#34;Its number of flutes&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;holder&#34;: { &#34;description&#34;: &#34;Its holder&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;length&#34;: { &#34;description&#34;: &#34;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;number&#34;: { &#34;description&#34;: &#34;Its number&#34;, &#34;maximum&#34;: 999, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;shank_diameter&#34;: { &#34;description&#34;: &#34;Its shank&#39;s diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;shape&#34;: { &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;flat\&#34;}, {\&#34;kind\&#34;: \&#34;ball\&#34;}, {\&#34;kind\&#34;: \&#34;bull\&#34;, \&#34;corner_radius\&#34;}, {\&#34;kind\&#34;: \&#34;drill\&#34;, \&#34;point_angle\&#34;}, {\&#34;kind\&#34;: \&#34;chamfer\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;} or {\&#34;kind\&#34;: \&#34;engraver\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;}&#34;, &#34;properties&#34;: { &#34;kind&#34;: { &#34;enum&#34;: [ &#34;flat&#34;, &#34;ball&#34;, &#34;bull&#34;, &#34;drill&#34;, &#34;chamfer&#34;, &#34;engraver&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;number&#34;, &#34;shape&#34;, &#34;diameter&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;machine&#34;, &#34;tool&#34; ], &#34;title&#34;: &#34;cam_tool_put&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/cam_tool_put.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad cam_tool_put">
+<meta property="og:title" content="cam_tool_put">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+CAM: setups, operations and machines
+Schema-only JSON
+
+Native command JSON Schema
+    Puts a tool into a machine&rsquo;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_tool_put&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;cam_tool_put&quot;
+					Yes
+					
+			
+			
+					machine
+					string
+					Yes
+					The machine&rsquo;s id; minLength: 1
+			
+			
+					tool
+					object
+					Yes
+					The tool; lengths and angles as values with units (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: setups, operations and machines&rdquo;})
+			
+	
+
+Structure: tool
+    
+cutting — object: Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)
+diameter — number \| string (required in this object): Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness &#43; 1&rdquo;)
+flute_length — number \| string: Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness &#43; 1&rdquo;)
+flutes — integer: Its number of flutes; minimum: 1
+holder — string: Its holder
+length — number \| string: Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness &#43; 1&rdquo;)
+name — string: Its name
+number — integer (required in this object): Its number; minimum: 1; maximum: 999
+shank_diameter — number \| string: Its shank&rsquo;s diameter: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness &#43; 1&rdquo;)
+shape — object (required in this object): {&ldquo;kind&rdquo;: &ldquo;flat&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;ball&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;bull&rdquo;, &ldquo;corner_radius&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;drill&rdquo;, &ldquo;point_angle&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;chamfer&rdquo;, &ldquo;angle&rdquo;, &ldquo;tip_diameter&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;engraver&rdquo;, &ldquo;angle&rdquo;, &ldquo;tip_diameter&rdquo;}
+
+kind — string (required in this object): enum: [&quot;flat&quot;, &quot;ball&quot;, &quot;bull&quot;, &quot;drill&quot;, &quot;chamfer&quot;, &quot;engraver&quot;]
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;cam_tool_put&#34;,
+    &#34;machine&#34;: &#34;router&#34;,
+    &#34;tool&#34;: {
+      &#34;cutting&#34;: {
+        &#34;feed&#34;: 1200,
+        &#34;plunge_feed&#34;: 300,
+        &#34;spindle_rpm&#34;: 18000
+      },
+      &#34;diameter&#34;: 6,
+      &#34;flutes&#34;: 2,
+      &#34;name&#34;: &#34;6 mm flat&#34;,
+      &#34;number&#34;: 1,
+      &#34;shape&#34;: {
+        &#34;kind&#34;: &#34;flat&#34;
+      }
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Puts a tool into a machine&#39;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_tool_put\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;cam_tool_put&#34;,
+      &#34;machine&#34;: &#34;router&#34;,
+      &#34;tool&#34;: {
+        &#34;cutting&#34;: {
+          &#34;feed&#34;: 1200,
+          &#34;plunge_feed&#34;: 300,
+          &#34;spindle_rpm&#34;: 18000
+        },
+        &#34;diameter&#34;: 6,
+        &#34;flutes&#34;: 2,
+        &#34;name&#34;: &#34;6 mm flat&#34;,
+        &#34;number&#34;: 1,
+        &#34;shape&#34;: {
+          &#34;kind&#34;: &#34;flat&#34;
+        }
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;cam_tool_put&#34;
+    },
+    &#34;machine&#34;: {
+      &#34;description&#34;: &#34;The machine&#39;s id&#34;,
+      &#34;minLength&#34;: 1,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;tool&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The tool; lengths and angles as values with units (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;,
+      &#34;properties&#34;: {
+        &#34;cutting&#34;: {
+          &#34;description&#34;: &#34;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;diameter&#34;: {
+          &#34;description&#34;: &#34;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;flute_length&#34;: {
+          &#34;description&#34;: &#34;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;flutes&#34;: {
+          &#34;description&#34;: &#34;Its number of flutes&#34;,
+          &#34;minimum&#34;: 1,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;holder&#34;: {
+          &#34;description&#34;: &#34;Its holder&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;length&#34;: {
+          &#34;description&#34;: &#34;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;name&#34;: {
+          &#34;description&#34;: &#34;Its name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;number&#34;: {
+          &#34;description&#34;: &#34;Its number&#34;,
+          &#34;maximum&#34;: 999,
+          &#34;minimum&#34;: 1,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;shank_diameter&#34;: {
+          &#34;description&#34;: &#34;Its shank&#39;s diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;shape&#34;: {
+          &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;flat\&#34;}, {\&#34;kind\&#34;: \&#34;ball\&#34;}, {\&#34;kind\&#34;: \&#34;bull\&#34;, \&#34;corner_radius\&#34;}, {\&#34;kind\&#34;: \&#34;drill\&#34;, \&#34;point_angle\&#34;}, {\&#34;kind\&#34;: \&#34;chamfer\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;} or {\&#34;kind\&#34;: \&#34;engraver\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;}&#34;,
+          &#34;properties&#34;: {
+            &#34;kind&#34;: {
+              &#34;enum&#34;: [
+                &#34;flat&#34;,
+                &#34;ball&#34;,
+                &#34;bull&#34;,
+                &#34;drill&#34;,
+                &#34;chamfer&#34;,
+                &#34;engraver&#34;
+              ],
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;kind&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;number&#34;,
+        &#34;shape&#34;,
+        &#34;diameter&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;machine&#34;,
+    &#34;tool&#34;
+  ],
+  &#34;title&#34;: &#34;cam_tool_put&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +255,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad cam_tool_put">
+	<meta itemprop="name" content="cam_tool_put">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Puts a tool into a machine’s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {“command”: “cam_tool_put”}.
+Field Type Required here Description / constraints cmd &#34;cam_tool_put&#34; Yes machine string Yes The machine’s id; minLength: 1 tool object Yes The tool; lengths and angles as values with units (model_reference {“section”: “CAM: setups, operations and machines”}) Structure: tool cutting — object: Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute) diameter — number \| string (required in this object): Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) flute_length — number \| string: Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) flutes — integer: Its number of flutes; minimum: 1 holder — string: Its holder length — number \| string: Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) name — string: Its name number — integer (required in this object): Its number; minimum: 1; maximum: 999 shank_diameter — number \| string: Its shank’s diameter: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) shape — object (required in this object): {“kind”: “flat”}, {“kind”: “ball”}, {“kind”: “bull”, “corner_radius”}, {“kind”: “drill”, “point_angle”}, {“kind”: “chamfer”, “angle”, “tip_diameter”} or {“kind”: “engraver”, “angle”, “tip_diameter”} kind — string (required in this object): enum: [&#34;flat&#34;, &#34;ball&#34;, &#34;bull&#34;, &#34;drill&#34;, &#34;chamfer&#34;, &#34;engraver&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;cam_tool_put&#34;, &#34;machine&#34;: &#34;router&#34;, &#34;tool&#34;: { &#34;cutting&#34;: { &#34;feed&#34;: 1200, &#34;plunge_feed&#34;: 300, &#34;spindle_rpm&#34;: 18000 }, &#34;diameter&#34;: 6, &#34;flutes&#34;: 2, &#34;name&#34;: &#34;6 mm flat&#34;, &#34;number&#34;: 1, &#34;shape&#34;: { &#34;kind&#34;: &#34;flat&#34; } } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Puts a tool into a machine&#39;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_tool_put\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;cam_tool_put&#34;, &#34;machine&#34;: &#34;router&#34;, &#34;tool&#34;: { &#34;cutting&#34;: { &#34;feed&#34;: 1200, &#34;plunge_feed&#34;: 300, &#34;spindle_rpm&#34;: 18000 }, &#34;diameter&#34;: 6, &#34;flutes&#34;: 2, &#34;name&#34;: &#34;6 mm flat&#34;, &#34;number&#34;: 1, &#34;shape&#34;: { &#34;kind&#34;: &#34;flat&#34; } } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;cam_tool_put&#34; }, &#34;machine&#34;: { &#34;description&#34;: &#34;The machine&#39;s id&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;tool&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The tool; lengths and angles as values with units (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;, &#34;properties&#34;: { &#34;cutting&#34;: { &#34;description&#34;: &#34;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;diameter&#34;: { &#34;description&#34;: &#34;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;flute_length&#34;: { &#34;description&#34;: &#34;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;flutes&#34;: { &#34;description&#34;: &#34;Its number of flutes&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;holder&#34;: { &#34;description&#34;: &#34;Its holder&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;length&#34;: { &#34;description&#34;: &#34;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;number&#34;: { &#34;description&#34;: &#34;Its number&#34;, &#34;maximum&#34;: 999, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;shank_diameter&#34;: { &#34;description&#34;: &#34;Its shank&#39;s diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;shape&#34;: { &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;flat\&#34;}, {\&#34;kind\&#34;: \&#34;ball\&#34;}, {\&#34;kind\&#34;: \&#34;bull\&#34;, \&#34;corner_radius\&#34;}, {\&#34;kind\&#34;: \&#34;drill\&#34;, \&#34;point_angle\&#34;}, {\&#34;kind\&#34;: \&#34;chamfer\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;} or {\&#34;kind\&#34;: \&#34;engraver\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;}&#34;, &#34;properties&#34;: { &#34;kind&#34;: { &#34;enum&#34;: [ &#34;flat&#34;, &#34;ball&#34;, &#34;bull&#34;, &#34;drill&#34;, &#34;chamfer&#34;, &#34;engraver&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;number&#34;, &#34;shape&#34;, &#34;diameter&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;machine&#34;, &#34;tool&#34; ], &#34;title&#34;: &#34;cam_tool_put&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="955">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad cam_tool_put">
+	<meta name="twitter:title" content="cam_tool_put">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Puts a tool into a machine’s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {“command”: “cam_tool_put”}.
+Field Type Required here Description / constraints cmd &#34;cam_tool_put&#34; Yes machine string Yes The machine’s id; minLength: 1 tool object Yes The tool; lengths and angles as values with units (model_reference {“section”: “CAM: setups, operations and machines”}) Structure: tool cutting — object: Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute) diameter — number \| string (required in this object): Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) flute_length — number \| string: Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) flutes — integer: Its number of flutes; minimum: 1 holder — string: Its holder length — number \| string: Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) name — string: Its name number — integer (required in this object): Its number; minimum: 1; maximum: 999 shank_diameter — number \| string: Its shank’s diameter: a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) shape — object (required in this object): {“kind”: “flat”}, {“kind”: “ball”}, {“kind”: “bull”, “corner_radius”}, {“kind”: “drill”, “point_angle”}, {“kind”: “chamfer”, “angle”, “tip_diameter”} or {“kind”: “engraver”, “angle”, “tip_diameter”} kind — string (required in this object): enum: [&#34;flat&#34;, &#34;ball&#34;, &#34;bull&#34;, &#34;drill&#34;, &#34;chamfer&#34;, &#34;engraver&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;cam_tool_put&#34;, &#34;machine&#34;: &#34;router&#34;, &#34;tool&#34;: { &#34;cutting&#34;: { &#34;feed&#34;: 1200, &#34;plunge_feed&#34;: 300, &#34;spindle_rpm&#34;: 18000 }, &#34;diameter&#34;: 6, &#34;flutes&#34;: 2, &#34;name&#34;: &#34;6 mm flat&#34;, &#34;number&#34;: 1, &#34;shape&#34;: { &#34;kind&#34;: &#34;flat&#34; } } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Puts a tool into a machine&#39;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_tool_put\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;cam_tool_put&#34;, &#34;machine&#34;: &#34;router&#34;, &#34;tool&#34;: { &#34;cutting&#34;: { &#34;feed&#34;: 1200, &#34;plunge_feed&#34;: 300, &#34;spindle_rpm&#34;: 18000 }, &#34;diameter&#34;: 6, &#34;flutes&#34;: 2, &#34;name&#34;: &#34;6 mm flat&#34;, &#34;number&#34;: 1, &#34;shape&#34;: { &#34;kind&#34;: &#34;flat&#34; } } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;cam_tool_put&#34; }, &#34;machine&#34;: { &#34;description&#34;: &#34;The machine&#39;s id&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;tool&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The tool; lengths and angles as values with units (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;, &#34;properties&#34;: { &#34;cutting&#34;: { &#34;description&#34;: &#34;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;diameter&#34;: { &#34;description&#34;: &#34;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;flute_length&#34;: { &#34;description&#34;: &#34;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;flutes&#34;: { &#34;description&#34;: &#34;Its number of flutes&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;holder&#34;: { &#34;description&#34;: &#34;Its holder&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;length&#34;: { &#34;description&#34;: &#34;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;number&#34;: { &#34;description&#34;: &#34;Its number&#34;, &#34;maximum&#34;: 999, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;shank_diameter&#34;: { &#34;description&#34;: &#34;Its shank&#39;s diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;shape&#34;: { &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;flat\&#34;}, {\&#34;kind\&#34;: \&#34;ball\&#34;}, {\&#34;kind\&#34;: \&#34;bull\&#34;, \&#34;corner_radius\&#34;}, {\&#34;kind\&#34;: \&#34;drill\&#34;, \&#34;point_angle\&#34;}, {\&#34;kind\&#34;: \&#34;chamfer\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;} or {\&#34;kind\&#34;: \&#34;engraver\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;}&#34;, &#34;properties&#34;: { &#34;kind&#34;: { &#34;enum&#34;: [ &#34;flat&#34;, &#34;ball&#34;, &#34;bull&#34;, &#34;drill&#34;, &#34;chamfer&#34;, &#34;engraver&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;number&#34;, &#34;shape&#34;, &#34;diameter&#34; ], &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;machine&#34;, &#34;tool&#34; ], &#34;title&#34;: &#34;cam_tool_put&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,183 +378,322 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_tool_put.json">Native JSON</a></nav><h1>cam_tool_put</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/cam_tool_put.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Puts a tool into a machine&#x27;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {&quot;command&quot;: &quot;cam_tool_put&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;cam_tool_put&quot;</code></td><td></td></tr><tr><td><code>machine</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The machine&#x27;s id<div class="field-notes">minLength: <code>1</code></div></td></tr><tr><td><code>tool</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The tool; lengths and angles as values with units (model_reference {&quot;section&quot;: &quot;CAM: setups, operations and machines&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>diameter</code> <span class="nested-type"><code>number | string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (&quot;0.25 in&quot;, &quot;thickness + 1&quot;)</div></li><li><code>number</code> <span class="nested-type"><code>integer</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Its number</div></li><li><code>shape</code> <span class="nested-type"><code>object</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">{&quot;kind&quot;: &quot;flat&quot;}, {&quot;kind&quot;: &quot;ball&quot;}, {&quot;kind&quot;: &quot;bull&quot;, &quot;corner_radius&quot;}, {&quot;kind&quot;: &quot;drill&quot;, &quot;point_angle&quot;}, {&quot;kind&quot;: &quot;chamfer&quot;, &quot;angle&quot;, &quot;tip_diameter&quot;} or {&quot;kind&quot;: &quot;engraver&quot;, &quot;angle&quot;, &quot;tip_diameter&quot;}</div><ul class="schema-tree"><li><code>kind</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;flat&quot;</code>, <code>&quot;ball&quot;</code>, <code>&quot;bull&quot;</code>, <code>&quot;drill&quot;</code>, <code>&quot;chamfer&quot;</code>, <code>&quot;engraver&quot;</code></div></li></ul></li><li><code>cutting</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)</div></li><li><code>flute_length</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (&quot;0.25 in&quot;, &quot;thickness + 1&quot;)</div></li><li><code>flutes</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">Its number of flutes</div></li><li><code>holder</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Its holder</div></li><li><code>length</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (&quot;0.25 in&quot;, &quot;thickness + 1&quot;)</div></li><li><code>name</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Its name</div></li><li><code>shank_diameter</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">Its shank&#x27;s diameter: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (&quot;0.25 in&quot;, &quot;thickness + 1&quot;)</div></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;cam_tool_put&quot;,
-    &quot;machine&quot;: &quot;router&quot;,
-    &quot;tool&quot;: {
-      &quot;cutting&quot;: {
-        &quot;feed&quot;: 1200,
-        &quot;plunge_feed&quot;: 300,
-        &quot;spindle_rpm&quot;: 18000
-      },
-      &quot;diameter&quot;: 6,
-      &quot;flutes&quot;: 2,
-      &quot;name&quot;: &quot;6 mm flat&quot;,
-      &quot;number&quot;: 1,
-      &quot;shape&quot;: {
-        &quot;kind&quot;: &quot;flat&quot;
-      }
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Puts a tool into a machine&#x27;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_tool_put\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;cam_tool_put&quot;,
-      &quot;machine&quot;: &quot;router&quot;,
-      &quot;tool&quot;: {
-        &quot;cutting&quot;: {
-          &quot;feed&quot;: 1200,
-          &quot;plunge_feed&quot;: 300,
-          &quot;spindle_rpm&quot;: 18000
-        },
-        &quot;diameter&quot;: 6,
-        &quot;flutes&quot;: 2,
-        &quot;name&quot;: &quot;6 mm flat&quot;,
-        &quot;number&quot;: 1,
-        &quot;shape&quot;: {
-          &quot;kind&quot;: &quot;flat&quot;
-        }
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;cam_tool_put&quot;
-    },
-    &quot;machine&quot;: {
-      &quot;description&quot;: &quot;The machine&#x27;s id&quot;,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;tool&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The tool; lengths and angles as values with units (model_reference {\&quot;section\&quot;: \&quot;CAM: setups, operations and machines\&quot;})&quot;,
-      &quot;properties&quot;: {
-        &quot;cutting&quot;: {
-          &quot;description&quot;: &quot;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;diameter&quot;: {
-          &quot;description&quot;: &quot;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;flute_length&quot;: {
-          &quot;description&quot;: &quot;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;flutes&quot;: {
-          &quot;description&quot;: &quot;Its number of flutes&quot;,
-          &quot;minimum&quot;: 1,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;holder&quot;: {
-          &quot;description&quot;: &quot;Its holder&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;length&quot;: {
-          &quot;description&quot;: &quot;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;Its name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;number&quot;: {
-          &quot;description&quot;: &quot;Its number&quot;,
-          &quot;maximum&quot;: 999,
-          &quot;minimum&quot;: 1,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;shank_diameter&quot;: {
-          &quot;description&quot;: &quot;Its shank&#x27;s diameter: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;shape&quot;: {
-          &quot;description&quot;: &quot;{\&quot;kind\&quot;: \&quot;flat\&quot;}, {\&quot;kind\&quot;: \&quot;ball\&quot;}, {\&quot;kind\&quot;: \&quot;bull\&quot;, \&quot;corner_radius\&quot;}, {\&quot;kind\&quot;: \&quot;drill\&quot;, \&quot;point_angle\&quot;}, {\&quot;kind\&quot;: \&quot;chamfer\&quot;, \&quot;angle\&quot;, \&quot;tip_diameter\&quot;} or {\&quot;kind\&quot;: \&quot;engraver\&quot;, \&quot;angle\&quot;, \&quot;tip_diameter\&quot;}&quot;,
-          &quot;properties&quot;: {
-            &quot;kind&quot;: {
-              &quot;enum&quot;: [
-                &quot;flat&quot;,
-                &quot;ball&quot;,
-                &quot;bull&quot;,
-                &quot;drill&quot;,
-                &quot;chamfer&quot;,
-                &quot;engraver&quot;
-              ],
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;kind&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;number&quot;,
-        &quot;shape&quot;,
-        &quot;diameter&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;machine&quot;,
-    &quot;tool&quot;
-  ],
-  &quot;title&quot;: &quot;cam_tool_put&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>CAM: setups, operations and machines</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>cam_tool_put</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/cam_tool_put.json">Native JSON</a>
+</p>
+<p>CAM: setups, operations and machines</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/cam_tool_put.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Puts a tool into a machine&rsquo;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_tool_put&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cam_tool_put</code></td>
-<td><code>machine</code>, <code>tool</code>: <code>{number (1-999), name, shape: {&quot;kind&quot;: &quot;flat&quot; | &quot;ball&quot; | &quot;bull&quot; (corner_radius) | &quot;drill&quot; (point_angle) | &quot;chamfer&quot; (angle, tip_diameter) | &quot;engraver&quot; (angle, tip_diameter)}, diameter, shank_diameter, flute_length (three diameters), length (stick-out: the flutes and 5 mm), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed}}</code>, lengths as values with units</td>
-<td><code>{&quot;tool&quot;}</code> as kept, in mm and degrees; replaces the tool of its number; undo <code>Set CAM Tool</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;cam_tool_put&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>machine</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The machine&rsquo;s id; minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>tool</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The tool; lengths and angles as values with units (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: setups, operations and machines&rdquo;})</td>
+			</tr>
+	</tbody>
 </table>
-<h2>CAM: turning on a lathe</h2>
+<h3 data-hextra-search-id="structure-tool">Structure: <code>tool</code><span class="hx:absolute hx:-mt-20" id="structure-tool"></span>
+    <a href="#structure-tool" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>cutting</code> — <code>object</code>: Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)</li>
+<li><code>diameter</code> — <code>number \| string</code> (required in this object): Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>flute_length</code> — <code>number \| string</code>: Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>flutes</code> — <code>integer</code>: Its number of flutes; minimum: <code>1</code></li>
+<li><code>holder</code> — <code>string</code>: Its holder</li>
+<li><code>length</code> — <code>number \| string</code>: Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>name</code> — <code>string</code>: Its name</li>
+<li><code>number</code> — <code>integer</code> (required in this object): Its number; minimum: <code>1</code>; maximum: <code>999</code></li>
+<li><code>shank_diameter</code> — <code>number \| string</code>: Its shank&rsquo;s diameter: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>shape</code> — <code>object</code> (required in this object): {&ldquo;kind&rdquo;: &ldquo;flat&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;ball&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;bull&rdquo;, &ldquo;corner_radius&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;drill&rdquo;, &ldquo;point_angle&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;chamfer&rdquo;, &ldquo;angle&rdquo;, &ldquo;tip_diameter&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;engraver&rdquo;, &ldquo;angle&rdquo;, &ldquo;tip_diameter&rdquo;}
 <ul>
+<li><code>kind</code> — <code>string</code> (required in this object): enum: <code>[&quot;flat&quot;, &quot;ball&quot;, &quot;bull&quot;, &quot;drill&quot;, &quot;chamfer&quot;, &quot;engraver&quot;]</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machine&#34;</span>: <span style="color:#e6db74">&#34;router&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feed&#34;</span>: <span style="color:#ae81ff">1200</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;plunge_feed&#34;</span>: <span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;spindle_rpm&#34;</span>: <span style="color:#ae81ff">18000</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;flutes&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;6 mm flat&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;flat&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Puts a tool into a machine&#39;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_tool_put\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;machine&#34;</span>: <span style="color:#e6db74">&#34;router&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;feed&#34;</span>: <span style="color:#ae81ff">1200</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;plunge_feed&#34;</span>: <span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;spindle_rpm&#34;</span>: <span style="color:#ae81ff">18000</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flutes&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;6 mm flat&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;flat&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machine&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The machine&#39;s id&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The tool; lengths and angles as values with units (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flute_length&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flutes&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its number of flutes&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;holder&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its holder&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;length&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;number&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">999</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shank_diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its shank&#39;s diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{\&#34;kind\&#34;: \&#34;flat\&#34;}, {\&#34;kind\&#34;: \&#34;ball\&#34;}, {\&#34;kind\&#34;: \&#34;bull\&#34;, \&#34;corner_radius\&#34;}, {\&#34;kind\&#34;: \&#34;drill\&#34;, \&#34;point_angle\&#34;}, {\&#34;kind\&#34;: \&#34;chamfer\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;} or {\&#34;kind\&#34;: \&#34;engraver\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;flat&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;ball&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;bull&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;drill&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;engraver&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;kind&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;shape&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;diameter&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;machine&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;tool&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: setups, operations and machines</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_tool_put</code></td>
+					<td><code>machine</code>, <code>tool</code>: <code>{number (1-999), name, shape: {&quot;kind&quot;: &quot;flat&quot; | &quot;ball&quot; | &quot;bull&quot; (corner_radius) | &quot;drill&quot; (point_angle) | &quot;chamfer&quot; (angle, tip_diameter) | &quot;engraver&quot; (angle, tip_diameter)}, diameter, shank_diameter, flute_length (three diameters), length (stick-out: the flutes and 5 mm), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed}}</code>, lengths as values with units</td>
+					<td><code>{&quot;tool&quot;}</code> as kept, in mm and degrees; replaces the tool of its number; undo <code>Set CAM Tool</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-turning-on-a-lathe">CAM: turning on a lathe<span class="hx:absolute hx:-mt-20" id="cam-turning-on-a-lathe"></span>
+    <a href="#cam-turning-on-a-lathe" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Lathe tools</strong> (<code>cam_tool_put</code>, on a lathe only; milling tools on a
 mill only): <code>shape</code> <code>{&quot;kind&quot;: &quot;turning&quot;, &quot;nose_radius&quot;}</code>, <code>{&quot;kind&quot;: &quot;boring&quot;, &quot;nose_radius&quot;}</code>, <code>{&quot;kind&quot;: &quot;grooving&quot;, &quot;width&quot;, &quot;nose_radius&quot;, &quot;inside&quot;}</code>, <code>{&quot;kind&quot;: &quot;parting&quot;, &quot;width&quot;}</code>, <code>{&quot;kind&quot;: &quot;threading&quot;, &quot;angle&quot; (60), &quot;inside&quot;}</code>. The <code>number</code> is the turret
 station (1 to 99, written <code>T0101</code> with the same offset), <code>diameter</code> the
-holder's size (a boring bar's diameter: it must fit the stock's bore),
-<code>flute_length</code> the deepest the insert cuts (4 mm, a grooving insert's
-5, a parting blade's 25 when left out), <code>length</code> the overhang.</li>
+holder&rsquo;s size (a boring bar&rsquo;s diameter: it must fit the stock&rsquo;s bore),
+<code>flute_length</code> the deepest the insert cuts (4 mm, a grooving insert&rsquo;s
+5, a parting blade&rsquo;s 25 when left out), <code>length</code> the overhang.</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

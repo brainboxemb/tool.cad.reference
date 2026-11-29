@@ -8,15 +8,30 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad panelize – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/panelize.html" itemprop="url" />
+<title>panelize – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Panelize
+Native reference text Panelize A feature that splits planar faces of a body off as panels of one thickness (mitcad#2005, GitHub mitcad/Mitcad#423), for cabinetry, with add_feature and edit_feature, ordinary parameters, preview, Undo and persistence. The definition is core/model/src/features/panelize.rs, what the document adds (materials, components, names) core/model/src/document/panelize.rs. It has no kernel family of its own: each slab is the geometry kernel’s extrusion of a body face (Kernel::extrude_face) and booleans." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/panelize.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad panelize">
+<meta property="og:title" content="panelize">
 <meta
   property="og:description"
   content="
     
-      
+      Features · headless MCP
+Native JSON
+
+Panelize
+Native reference text
+    Panelize
+    A feature that splits planar faces of a body off as panels of one
+thickness (mitcad#2005, GitHub mitcad/Mitcad#423), for cabinetry, with
+add_feature and edit_feature, ordinary parameters, preview, Undo and
+persistence. The definition is core/model/src/features/panelize.rs, what
+the document adds (materials, components, names)
+core/model/src/document/panelize.rs. It has no kernel family of its own:
+each slab is the geometry kernel&rsquo;s extrusion of a body face
+(Kernel::extrude_face) and booleans.
     
   ">
 <meta
@@ -29,12 +44,19 @@
 
 
 
-	<meta itemprop="name" content="Mitcad panelize">
+	<meta itemprop="name" content="panelize">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Panelize
+Native reference text Panelize A feature that splits planar faces of a body off as panels of one thickness (mitcad#2005, GitHub mitcad/Mitcad#423), for cabinetry, with add_feature and edit_feature, ordinary parameters, preview, Undo and persistence. The definition is core/model/src/features/panelize.rs, what the document adds (materials, components, names) core/model/src/document/panelize.rs. It has no kernel family of its own: each slab is the geometry kernel’s extrusion of a body face (Kernel::extrude_face) and booleans.">
+	<meta itemprop="wordCount" content="611">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad panelize">
+	<meta name="twitter:title" content="panelize">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Panelize
+Native reference text Panelize A feature that splits planar faces of a body off as panels of one thickness (mitcad#2005, GitHub mitcad/Mitcad#423), for cabinetry, with add_feature and edit_feature, ordinary parameters, preview, Undo and persistence. The definition is core/model/src/features/panelize.rs, what the document adds (materials, components, names) core/model/src/document/panelize.rs. It has no kernel family of its own: each slab is the geometry kernel’s extrusion of a body face (Kernel::extrude_face) and booleans.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,26 +165,90 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="panelize.json">Native JSON</a></nav><h1>panelize</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Panelize</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;, &quot;F1:side1&quot;], &quot;thickness&quot;: &quot;18 mm&quot;}
-{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:top&quot;, &quot;F1:bottom&quot;], &quot;thickness&quot;: &quot;t&quot;,
- &quot;result&quot;: &quot;components&quot;, &quot;remove_remainder&quot;: true}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Panelize</h2>
-<p>A feature that splits planar faces of a body off as panels of one
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features" aria-current="true"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>panelize</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/features/panelize.json">Native JSON</a>
+</p>
+<p>Panelize</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="panelize">Panelize<span class="hx:absolute hx:-mt-20" id="panelize"></span>
+    <a href="#panelize" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A feature that splits planar faces of a body off as panels of one
 thickness (mitcad#2005, GitHub mitcad/Mitcad#423), for cabinetry, with
 <code>add_feature</code> and <code>edit_feature</code>, ordinary parameters, preview, Undo and
 persistence. The definition is <code>core/model/src/features/panelize.rs</code>, what
 the document adds (materials, components, names)
 <code>core/model/src/document/panelize.rs</code>. It has no kernel family of its own:
-each slab is the geometry kernel's extrusion of a body face
+each slab is the geometry kernel&rsquo;s extrusion of a body face
 (<code>Kernel::extrude_face</code>) and booleans.</p>
-<pre><code class="language-json">{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;, &quot;F1:side1&quot;], &quot;thickness&quot;: &quot;18 mm&quot;}
-{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:top&quot;, &quot;F1:bottom&quot;], &quot;thickness&quot;: &quot;t&quot;,
- &quot;result&quot;: &quot;components&quot;, &quot;remove_remainder&quot;: true}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;panelize&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;faces&#34;</span>: [<span style="color:#e6db74">&#34;F1:side3&#34;</span>, <span style="color:#e6db74">&#34;F1:side1&#34;</span>], <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#e6db74">&#34;18 mm&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;panelize&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;faces&#34;</span>: [<span style="color:#e6db74">&#34;F1:top&#34;</span>, <span style="color:#e6db74">&#34;F1:bottom&#34;</span>], <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#e6db74">&#34;t&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;result&#34;</span>: <span style="color:#e6db74">&#34;components&#34;</span>, <span style="color:#f92672">&#34;remove_remainder&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li><code>body</code>, <code>faces</code>: planar faces of the body (a face that is not planar
 fails: <code>a face to panelize is not planar: panels are made of planar faces</code>, the face in its places), each listed once, at least one.</li>
-<li><code>thickness</code> (a slot, mm, &gt; 0; <code>the panel thickness must be greater than zero</code> otherwise): each face's slab is the face extruded this far into
+<li><code>thickness</code> (a slot, mm, &gt; 0; <code>the panel thickness must be greater than zero</code> otherwise): each face&rsquo;s slab is the face extruded this far into
 the body, intersected with it. Each slab is a body of its own,
 <code>&lt;feature&gt;.b&lt;i&gt;</code> for the i-th face; several solids of one slab are one
 body.</li>
@@ -184,12 +270,12 @@ component that has features, occurrences or drawings of its own
 refuses that: <code>Left has features, occurrences or drawings of its own; delete them first, or keep Result Components</code>). They use the panels, so
 the Panelize is deleted with its dependents.</li>
 <li>Names: after the recompute, a panel without a name is named by its
-face's outward normal in the component's axes, <code>Left</code> (−X), <code>Right</code>
-(+X), <code>Front</code> (−Y), <code>Back</code> (+Y), <code>Bottom</code> (−Z), <code>Top</code> (+Z), else <code>Panel &lt;n&gt;</code> (the face's place in <code>faces</code>), unique among the bodies of its
+face&rsquo;s outward normal in the component&rsquo;s axes, <code>Left</code> (−X), <code>Right</code>
+(+X), <code>Front</code> (−Y), <code>Back</code> (+Y), <code>Bottom</code> (−Z), <code>Top</code> (+Z), else <code>Panel &lt;n&gt;</code> (the face&rsquo;s place in <code>faces</code>), unique among the bodies of its
 component (<code>Left (2)</code>); the component made for it takes the same name.</li>
 <li>Materials: when the Panelize is added or edited, each panel without
-looks of its own takes the body's material and appearance (with
-<code>components</code> also the default material of the body's component, which
+looks of its own takes the body&rsquo;s material and appearance (with
+<code>components</code> also the default material of the body&rsquo;s component, which
 its own component would not give it).</li>
 </ul>
 <p>A cabinet of a box is three steps: the sides, the back, then the top and
@@ -197,14 +283,17 @@ bottom with <code>remove_remainder</code>. A 600 × 400 × 300 box with 18 mm pa
 gives sides of 2 160 000 mm³, a back of 3 045 600 mm³ and a top and bottom
 of 3 878 064 mm³ each, and no remainder.</p>
 <p>Tests: <code>core/model-tests/features-solid/src/panelize_tests.rs</code> (the mock
-kernel's box booleans: that cabinet, two faces at an edge refused, Result
+kernel&rsquo;s box booleans: that cabinet, two faces at an edge refused, Result
 Components and back to Bodies, a thickness parameter changed),
 <code>tools/ui-panelize-test.sh</code>, <code>app.ui-windows-panelize</code> and
 <code>app.ui-macos-panelize</code> (the shared <code>tools/ui-scripts/panelize.mitcad-ui</code>
-on <code>tools/ui-scripts/panelize.json</code>: the cabinet's three steps on OCCT,
-each panel's volume).</p>
-</div></details>
+on <code>tools/ui-scripts/panelize.json</code>: the cabinet&rsquo;s three steps on OCCT,
+each panel&rsquo;s volume).</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

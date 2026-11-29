@@ -8,15 +8,32 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad gear – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/gear.html" itemprop="url" />
+<title>gear – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Gears
+Native reference text Gears A gear feature (mitcad#472; core/model/src/features/gear.rs the definition and its placement, gear_profile.rs the teeth, the kernel’s gear_sweep and gear_cone (geometry/include/mitcad/geometry/gear.hpp) the solids, api/gears.rs the query and the command) makes a gear with involute teeth from parameters. The application’s Gear panel makes them (app/COMMANDS.md ). Tests: features::gear_profile and features::gear_tests, features::seat_tests (seated on shafts), tools/cli/tests/gears.json, tools/cli/tests/gears_link.json, tools/ui-gear-test.sh, tools/ui-windows-gear-test.ps1." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/gear.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad gear">
+<meta property="og:title" content="gear">
 <meta
   property="og:description"
   content="
     
-      
+      Features · headless MCP
+Native JSON
+
+Gears
+Native reference text
+    Gears
+    A gear feature (mitcad#472; core/model/src/features/gear.rs the
+definition and its placement, gear_profile.rs the teeth, the kernel&rsquo;s
+gear_sweep and gear_cone (geometry/include/mitcad/geometry/gear.hpp)
+the solids, api/gears.rs the query and the command) makes a gear with
+involute teeth from parameters. The application&rsquo;s Gear panel makes them
+(app/COMMANDS.md
+).
+Tests: features::gear_profile and features::gear_tests,
+features::seat_tests (seated on shafts), tools/cli/tests/gears.json,
+tools/cli/tests/gears_link.json, tools/ui-gear-test.sh, tools/ui-windows-gear-test.ps1.
     
   ">
 <meta
@@ -29,12 +46,19 @@
 
 
 
-	<meta itemprop="name" content="Mitcad gear">
+	<meta itemprop="name" content="gear">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Gears
+Native reference text Gears A gear feature (mitcad#472; core/model/src/features/gear.rs the definition and its placement, gear_profile.rs the teeth, the kernel’s gear_sweep and gear_cone (geometry/include/mitcad/geometry/gear.hpp) the solids, api/gears.rs the query and the command) makes a gear with involute teeth from parameters. The application’s Gear panel makes them (app/COMMANDS.md ). Tests: features::gear_profile and features::gear_tests, features::seat_tests (seated on shafts), tools/cli/tests/gears.json, tools/cli/tests/gears_link.json, tools/ui-gear-test.sh, tools/ui-windows-gear-test.ps1.">
+	<meta itemprop="wordCount" content="1199">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad gear">
+	<meta name="twitter:title" content="gear">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Gears
+Native reference text Gears A gear feature (mitcad#472; core/model/src/features/gear.rs the definition and its placement, gear_profile.rs the teeth, the kernel’s gear_sweep and gear_cone (geometry/include/mitcad/geometry/gear.hpp) the solids, api/gears.rs the query and the command) makes a gear with involute teeth from parameters. The application’s Gear panel makes them (app/COMMANDS.md ). Tests: features::gear_profile and features::gear_tests, features::seat_tests (seated on shafts), tools/cli/tests/gears.json, tools/cli/tests/gears_link.json, tools/ui-gear-test.sh, tools/ui-windows-gear-test.ps1.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,192 +167,260 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="gear.json">Native JSON</a></nav><h1>gear</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Gears</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;gear&quot;, &quot;kind&quot;: &quot;helical&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;center&quot;: [0, 0], &quot;module&quot;: 2, &quot;teeth&quot;: 20,
- &quot;face_width&quot;: 10, &quot;helix_angle&quot;: &quot;20 deg&quot;, &quot;backlash&quot;: 0.1,
- &quot;bore&quot;: {&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: 8}, &quot;keyway&quot;: true, &quot;hub&quot;: {&quot;diameter&quot;: 20, &quot;length&quot;: 8},
- &quot;operation&quot;: &quot;new_component&quot;}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Gears</h2>
-<p>A <code>gear</code> feature (mitcad#472; <code>core/model/src/features/gear.rs</code> the
-definition and its placement, <code>gear_profile.rs</code> the teeth, the kernel's
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features" aria-current="true"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>gear</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/features/gear.json">Native JSON</a>
+</p>
+<p>Gears</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="gears">Gears<span class="hx:absolute hx:-mt-20" id="gears"></span>
+    <a href="#gears" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A <code>gear</code> feature (mitcad#472; <code>core/model/src/features/gear.rs</code> the
+definition and its placement, <code>gear_profile.rs</code> the teeth, the kernel&rsquo;s
 <code>gear_sweep</code> and <code>gear_cone</code> (<code>geometry/include/mitcad/geometry/gear.hpp</code>)
 the solids, <code>api/gears.rs</code> the query and the command) makes a gear with
-involute teeth from parameters. The application's Gear panel makes them
-(<a href="../../../app/COMMANDS.md#notes-on-particular-commands">app/COMMANDS.md</a>).
+involute teeth from parameters. The application&rsquo;s Gear panel makes them
+(<a href="../../../app/COMMANDS.md#notes-on-particular-commands">app/COMMANDS.md</a>
+).
 Tests: <code>features::gear_profile</code> and <code>features::gear_tests</code>,
 <code>features::seat_tests</code> (seated on shafts), <code>tools/cli/tests/gears.json</code>,
 <code>tools/cli/tests/gears_link.json</code>, <code>tools/ui-gear-test.sh</code>, <code>tools/ui-windows-gear-test.ps1</code>.</p>
-<pre><code class="language-json">{&quot;type&quot;: &quot;gear&quot;, &quot;kind&quot;: &quot;helical&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;center&quot;: [0, 0], &quot;module&quot;: 2, &quot;teeth&quot;: 20,
- &quot;face_width&quot;: 10, &quot;helix_angle&quot;: &quot;20 deg&quot;, &quot;backlash&quot;: 0.1,
- &quot;bore&quot;: {&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: 8}, &quot;keyway&quot;: true, &quot;hub&quot;: {&quot;diameter&quot;: 20, &quot;length&quot;: 8},
- &quot;operation&quot;: &quot;new_component&quot;}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;gear&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;helical&#34;</span>, <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>, <span style="color:#f92672">&#34;center&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;module&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;teeth&#34;</span>: <span style="color:#ae81ff">20</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face_width&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;helix_angle&#34;</span>: <span style="color:#e6db74">&#34;20 deg&#34;</span>, <span style="color:#f92672">&#34;backlash&#34;</span>: <span style="color:#ae81ff">0.1</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bore&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;plain&#34;</span>, <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">8</span>}, <span style="color:#f92672">&#34;keyway&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;hub&#34;</span>: {<span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">20</span>, <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">8</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_component&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>kind</code></td>
-<td><code>spur</code>, <code>helical</code>, <code>herringbone</code>, <code>ring</code> (internal), <code>rack</code>, <code>bevel</code> (straight)</td>
-</tr>
-<tr>
-<td><code>plane</code>, <code>center</code></td>
-<td>where the gear's axis meets its plane (the plane's normal), in the plane's coordinates; a rack's start. Not with <code>mesh_with</code></td>
-</tr>
-<tr>
-<td><code>angle</code></td>
-<td>turns the gear about its axis (tooth 1 centred on the plane's x axis without it; a rack about its start). Not with <code>mesh_with</code></td>
-</tr>
-<tr>
-<td><code>module</code>, <code>teeth</code></td>
-<td>the normal module (mm) and the number of teeth (a whole number, at least 5; a rack's at least 1)</td>
-</tr>
-<tr>
-<td><code>pressure_angle</code></td>
-<td>the normal pressure angle, 20 degrees without it (10 to 35)</td>
-</tr>
-<tr>
-<td><code>face_width</code></td>
-<td>along the axis (a bevel gear's along its pitch cone, less than half its cone distance)</td>
-</tr>
-<tr>
-<td><code>helix_angle</code>, <code>left_handed</code></td>
-<td>helical and herringbone gears (needed), helical rings and racks (optional): up to 45 degrees, right-handed unless <code>left_handed</code></td>
-</tr>
-<tr>
-<td><code>gap</code></td>
-<td>a herringbone gear's gap between its halves, a groove a quarter module below the roots</td>
-</tr>
-<tr>
-<td><code>rim</code></td>
-<td>a ring gear's rim outside its roots (needed)</td>
-</tr>
-<tr>
-<td><code>height</code>, <code>length</code></td>
-<td>a rack's height from its back to its tips (needed), its length (at least, and without it, teeth times the pitch)</td>
-</tr>
-<tr>
-<td><code>shaft_angle</code>, <code>mate_teeth</code>, <code>pair</code></td>
-<td>a bevel gear's shaft angle (90 degrees), its mate's teeth (its own) and whether it makes the mate too</td>
-</tr>
-<tr>
-<td><code>backlash</code></td>
-<td>mm at the pitch circle: a tooth is thinner (a ring's space wider) by half of it, so two gears with the same value mesh with it (at most a quarter of the pitch)</td>
-</tr>
-<tr>
-<td><code>profile_shift</code></td>
-<td>x in modules, away from the axis (-1 to 0.8; a ring's teeth outwards)</td>
-</tr>
-<tr>
-<td><code>bore</code></td>
-<td><code>{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}</code> or <code>{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}</code> (the size's minor diameter, its tap drill; <code>standard</code> as a thread's): spur, helical, herringbone and bevel gears, through the gear and its hub</td>
-</tr>
-<tr>
-<td><code>keyway</code></td>
-<td>a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm: the hub's width and depth for the bore's diameter, at the gear's <code>angle</code></td>
-</tr>
-<tr>
-<td><code>hub</code></td>
-<td><code>diameter</code> (optional, mitcad#656: without it the bore plus a 2 mm wall all round, or half the root diameter without a bore, at least 4 mm), <code>length</code>: on the end face (a bevel gear's back)</td>
-</tr>
-<tr>
-<td><code>mesh_with</code></td>
-<td><code>{&quot;gear&quot;: &quot;F3&quot;, &quot;angle&quot;: &lt;angle&gt;, &quot;position&quot;: &lt;length&gt;}</code>: in the plane of an earlier gear feature of the same component, at their mesh's centre distance in the direction <code>angle</code> from its centre (from its plane's x axis), or <code>position</code> along a rack from the middle of its teeth, turned so that the teeth engage</td>
-</tr>
-<tr>
-<td><code>seat</code></td>
-<td>on a shaft instead of <code>plane</code> and <code>center</code> (<a href="#seats-on-shafts">Seats on shafts</a>, mitcad#578): spur, helical, herringbone and single bevel gears, not with <code>mesh_with</code>; a gear meshing with a seated one lies in its plane. Without <code>bore</code> the bore is plain, the shaft's diameter plus <code>bore_clearance</code>, and follows the shaft; a <code>thread</code> bore stays the thread's; a plain <code>bore</code> of its own is refused</td>
-</tr>
-<tr>
-<td><code>bore_clearance</code></td>
-<td>mm added to the shaft's diameter for a seated gear's plain bore (0 without it; a printed fit 0.2, say); only with <code>seat</code> and without <code>bore</code></td>
-</tr>
-<tr>
-<td><code>operation</code>, <code>participants</code></td>
-<td>as an extrusion's</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>spur</code>, <code>helical</code>, <code>herringbone</code>, <code>ring</code> (internal), <code>rack</code>, <code>bevel</code> (straight)</td>
+			</tr>
+			<tr>
+					<td><code>plane</code>, <code>center</code></td>
+					<td>where the gear&rsquo;s axis meets its plane (the plane&rsquo;s normal), in the plane&rsquo;s coordinates; a rack&rsquo;s start. Not with <code>mesh_with</code></td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td>turns the gear about its axis (tooth 1 centred on the plane&rsquo;s x axis without it; a rack about its start). Not with <code>mesh_with</code></td>
+			</tr>
+			<tr>
+					<td><code>module</code>, <code>teeth</code></td>
+					<td>the normal module (mm) and the number of teeth (a whole number, at least 5; a rack&rsquo;s at least 1)</td>
+			</tr>
+			<tr>
+					<td><code>pressure_angle</code></td>
+					<td>the normal pressure angle, 20 degrees without it (10 to 35)</td>
+			</tr>
+			<tr>
+					<td><code>face_width</code></td>
+					<td>along the axis (a bevel gear&rsquo;s along its pitch cone, less than half its cone distance)</td>
+			</tr>
+			<tr>
+					<td><code>helix_angle</code>, <code>left_handed</code></td>
+					<td>helical and herringbone gears (needed), helical rings and racks (optional): up to 45 degrees, right-handed unless <code>left_handed</code></td>
+			</tr>
+			<tr>
+					<td><code>gap</code></td>
+					<td>a herringbone gear&rsquo;s gap between its halves, a groove a quarter module below the roots</td>
+			</tr>
+			<tr>
+					<td><code>rim</code></td>
+					<td>a ring gear&rsquo;s rim outside its roots (needed)</td>
+			</tr>
+			<tr>
+					<td><code>height</code>, <code>length</code></td>
+					<td>a rack&rsquo;s height from its back to its tips (needed), its length (at least, and without it, teeth times the pitch)</td>
+			</tr>
+			<tr>
+					<td><code>shaft_angle</code>, <code>mate_teeth</code>, <code>pair</code></td>
+					<td>a bevel gear&rsquo;s shaft angle (90 degrees), its mate&rsquo;s teeth (its own) and whether it makes the mate too</td>
+			</tr>
+			<tr>
+					<td><code>backlash</code></td>
+					<td>mm at the pitch circle: a tooth is thinner (a ring&rsquo;s space wider) by half of it, so two gears with the same value mesh with it (at most a quarter of the pitch)</td>
+			</tr>
+			<tr>
+					<td><code>profile_shift</code></td>
+					<td>x in modules, away from the axis (-1 to 0.8; a ring&rsquo;s teeth outwards)</td>
+			</tr>
+			<tr>
+					<td><code>bore</code></td>
+					<td><code>{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}</code> or <code>{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}</code> (the size&rsquo;s minor diameter, its tap drill; <code>standard</code> as a thread&rsquo;s): spur, helical, herringbone and bevel gears, through the gear and its hub</td>
+			</tr>
+			<tr>
+					<td><code>keyway</code></td>
+					<td>a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm: the hub&rsquo;s width and depth for the bore&rsquo;s diameter, at the gear&rsquo;s <code>angle</code></td>
+			</tr>
+			<tr>
+					<td><code>hub</code></td>
+					<td><code>diameter</code> (optional, mitcad#656: without it the bore plus a 2 mm wall all round, or half the root diameter without a bore, at least 4 mm), <code>length</code>: on the end face (a bevel gear&rsquo;s back)</td>
+			</tr>
+			<tr>
+					<td><code>mesh_with</code></td>
+					<td><code>{&quot;gear&quot;: &quot;F3&quot;, &quot;angle&quot;: &lt;angle&gt;, &quot;position&quot;: &lt;length&gt;}</code>: in the plane of an earlier gear feature of the same component, at their mesh&rsquo;s centre distance in the direction <code>angle</code> from its centre (from its plane&rsquo;s x axis), or <code>position</code> along a rack from the middle of its teeth, turned so that the teeth engage</td>
+			</tr>
+			<tr>
+					<td><code>seat</code></td>
+					<td>on a shaft instead of <code>plane</code> and <code>center</code> (<a href="#seats-on-shafts">Seats on shafts</a>
+, mitcad#578): spur, helical, herringbone and single bevel gears, not with <code>mesh_with</code>; a gear meshing with a seated one lies in its plane. Without <code>bore</code> the bore is plain, the shaft&rsquo;s diameter plus <code>bore_clearance</code>, and follows the shaft; a <code>thread</code> bore stays the thread&rsquo;s; a plain <code>bore</code> of its own is refused</td>
+			</tr>
+			<tr>
+					<td><code>bore_clearance</code></td>
+					<td>mm added to the shaft&rsquo;s diameter for a seated gear&rsquo;s plain bore (0 without it; a printed fit 0.2, say); only with <code>seat</code> and without <code>bore</code></td>
+			</tr>
+			<tr>
+					<td><code>operation</code>, <code>participants</code></td>
+					<td>as an extrusion&rsquo;s</td>
+			</tr>
+	</tbody>
 </table>
 <ul>
 <li><strong>Teeth:</strong> the ISO 53 basic rack (profile A): addendum 1 m, dedendum
 1.25 m, root fillet 0.38 m (smaller where it does not fit). An external
 tooth is what that rack leaves rolling on the pitch circle: the flank is
 the involute of the base circle (a cubic B-spline within 1e-7 mm), the
-root the envelope of the rack's tip fillet, which also cuts the undercut
+root the envelope of the rack&rsquo;s tip fillet, which also cuts the undercut
 of small tooth counts (below 17 at 20 degrees) into the flank. Helical
-teeth have the transverse rack's section (heights in the normal module)
-turned along the axis by the helix (a screw motion of the section's
-curves within about 1e-7 mm; the volume is the section's area times the
-width). An internal gear's space is an external tooth's shape with a
+teeth have the transverse rack&rsquo;s section (heights in the normal module)
+turned along the axis by the helix (a screw motion of the section&rsquo;s
+curves within about 1e-7 mm; the volume is the section&rsquo;s area times the
+width). An internal gear&rsquo;s space is an external tooth&rsquo;s shape with a
 circular root fillet, its tips at the base circle at least. A rack has
-straight flanks. A straight bevel gear follows Tredgold's approximation
+straight flanks. A straight bevel gear follows Tredgold&rsquo;s approximation
 (ISO 23509 nomenclature): the virtual spur gear of z / cos(delta) teeth
 on the back cone, wrapped onto it, the teeth ruled to the apex and
 trimmed by the back and front cones; its pitch angle delta from the
-teeth, the mate's teeth and the shaft angle.</li>
+teeth, the mate&rsquo;s teeth and the shaft angle.</li>
 <li><strong>Faces:</strong> tooth k (from 1, counter-clockwise about the axis) has
 <code>tip(k)</code>, <code>flank_a(k)</code> and <code>fillet_a(k)</code> on its clockwise side,
 <code>flank_b(k)</code> and <code>fillet_b(k)</code> on the other, <code>root(k)</code> after it (a
-rack's <code>root(0)</code> before its first tooth); the caps <code>start</code>, <code>end</code>, a
-herringbone gear's halves <code>#k</code> pieces; <code>rim</code>, <code>back</code>, <code>end_a</code>, <code>end_b</code>
-(a rack's back and ends), <code>back</code>, <code>front</code>, <code>back_cone</code>, <code>front_cone</code>
-(a bevel gear's), <code>bore</code>, <code>keyway_a</code>, <code>keyway_top</code>, <code>keyway_b</code>, <code>hub</code>,
+rack&rsquo;s <code>root(0)</code> before its first tooth); the caps <code>start</code>, <code>end</code>, a
+herringbone gear&rsquo;s halves <code>#k</code> pieces; <code>rim</code>, <code>back</code>, <code>end_a</code>, <code>end_b</code>
+(a rack&rsquo;s back and ends), <code>back</code>, <code>front</code>, <code>back_cone</code>, <code>front_cone</code>
+(a bevel gear&rsquo;s), <code>bore</code>, <code>keyway_a</code>, <code>keyway_top</code>, <code>keyway_b</code>, <code>hub</code>,
 <code>hub_end</code>, <code>groove</code>.</li>
 <li><strong>Meshes:</strong> the gears must share the module, the pressure angle and the
 helix angle; external helical gears have opposite hands, a ring and its
 pinion or a rack and its pinion the same. The centre distance takes the
-profile shifts' working pressure angle; a rack's reference line lies
-r + x m from its pinion's axis. A bevel gear meshes only through <code>pair</code>;
-two rings or two racks do not mesh. A gear's result keeps its frame as
+profile shifts&rsquo; working pressure angle; a rack&rsquo;s reference line lies
+r + x m from its pinion&rsquo;s axis. A bevel gear meshes only through <code>pair</code>;
+two rings or two racks do not mesh. A gear&rsquo;s result keeps its frame as
 the mount <code>gear</code> (x, y and the axis as columns).</li>
 <li><strong>Joints and links:</strong> gears made as components (<code>new_component</code>) turn
 on joints of their occurrences; <code>link_gears</code> couples two meshed gears'
 joints.</li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>gear_values</code></td>
-<td><code>uid</code> (a gear feature) or <code>def</code> (a definition as <code>add_feature</code> takes it, without <code>type</code>)</td>
-<td><code>kind</code>, <code>module</code>, <code>teeth</code>, <code>transverse_module</code>, <code>pressure_angle</code>, <code>circular_pitch</code>; <code>bore_diameter</code> (given, or a seated gear's from its shaft at the timeline marker, with <code>shaft_diameter</code> and the <code>seat</code> as <code>seat_frame</code> gives it); <code>hub_diameter</code> (given or worked out) and <code>computed</code> (<code>[&quot;hub_diameter&quot;]</code> when worked out); <code>pitch_diameter</code>, <code>base_diameter</code>, <code>outside_diameter</code>, <code>root_diameter</code>, <code>tooth_thickness</code> (at the pitch circle), <code>undercut</code>, <code>form_diameter</code> (where the involute starts), <code>helix_angle</code>, <code>lead</code> (external gears); a ring's <code>inside_diameter</code>, <code>space_width</code>; a rack's <code>pitch_line_length</code>, <code>length</code>; a bevel gear's <code>pitch_angle</code>, <code>cone_distance</code>, <code>virtual_teeth</code>, <code>mate_teeth</code>, <code>mate_pitch_angle</code>, <code>shaft_angle</code>; <code>section_area</code> (the transverse section's, without bore and hub); with <code>mesh_with</code> <code>centre_distance</code>, <code>mate</code>, <code>ratio</code>, <code>pitch_radii</code>; <code>error</code> when the values make no gear</td>
-</tr>
-<tr>
-<td><code>gear_link</code></td>
-<td><code>gear</code></td>
-<td><code>command</code>: the <code>add_motion_link</code> <code>link_gears</code> would run, or <code>reason</code> why it cannot</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>gear_values</code></td>
+					<td><code>uid</code> (a gear feature) or <code>def</code> (a definition as <code>add_feature</code> takes it, without <code>type</code>)</td>
+					<td><code>kind</code>, <code>module</code>, <code>teeth</code>, <code>transverse_module</code>, <code>pressure_angle</code>, <code>circular_pitch</code>; <code>bore_diameter</code> (given, or a seated gear&rsquo;s from its shaft at the timeline marker, with <code>shaft_diameter</code> and the <code>seat</code> as <code>seat_frame</code> gives it); <code>hub_diameter</code> (given or worked out) and <code>computed</code> (<code>[&quot;hub_diameter&quot;]</code> when worked out); <code>pitch_diameter</code>, <code>base_diameter</code>, <code>outside_diameter</code>, <code>root_diameter</code>, <code>tooth_thickness</code> (at the pitch circle), <code>undercut</code>, <code>form_diameter</code> (where the involute starts), <code>helix_angle</code>, <code>lead</code> (external gears); a ring&rsquo;s <code>inside_diameter</code>, <code>space_width</code>; a rack&rsquo;s <code>pitch_line_length</code>, <code>length</code>; a bevel gear&rsquo;s <code>pitch_angle</code>, <code>cone_distance</code>, <code>virtual_teeth</code>, <code>mate_teeth</code>, <code>mate_pitch_angle</code>, <code>shaft_angle</code>; <code>section_area</code> (the transverse section&rsquo;s, without bore and hub); with <code>mesh_with</code> <code>centre_distance</code>, <code>mate</code>, <code>ratio</code>, <code>pitch_radii</code>; <code>error</code> when the values make no gear</td>
+			</tr>
+			<tr>
+					<td><code>gear_link</code></td>
+					<td><code>gear</code></td>
+					<td><code>command</code>: the <code>add_motion_link</code> <code>link_gears</code> would run, or <code>reason</code> why it cannot</td>
+			</tr>
+	</tbody>
 </table>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>link_gears</code></td>
-<td><code>gear</code> (a gear with <code>mesh_with</code>), <code>name</code> (optional)</td>
-<td>as <code>add_motion_link</code>: a motion link between the joints the two gears' components' occurrences turn on (a rack's slides on), the mate's joint driving: <code>gear</code> (<code>internal</code> with a ring) by their pitch radii, or <code>rack_pinion</code> by the pinion's; <code>reverse</code> when a joint's axis runs against its gear's. Refused when a gear has no such joint, a joint's axis is not along its gear's, or the two are linked already</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>link_gears</code></td>
+					<td><code>gear</code> (a gear with <code>mesh_with</code>), <code>name</code> (optional)</td>
+					<td>as <code>add_motion_link</code>: a motion link between the joints the two gears&rsquo; components&rsquo; occurrences turn on (a rack&rsquo;s slides on), the mate&rsquo;s joint driving: <code>gear</code> (<code>internal</code> with a ring) by their pitch radii, or <code>rack_pinion</code> by the pinion&rsquo;s; <code>reverse</code> when a joint&rsquo;s axis runs against its gear&rsquo;s. Refused when a gear has no such joint, a joint&rsquo;s axis is not along its gear&rsquo;s, or the two are linked already</td>
+			</tr>
+	</tbody>
 </table>
-<p>The <code>.f3d</code> and <code>.solidcraft</code> imports can map their files' gears onto the
+<p>The <code>.f3d</code> and <code>.solidcraft</code> imports can map their files&rsquo; gears onto the
 definition later; it is kept in the design file as it is.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

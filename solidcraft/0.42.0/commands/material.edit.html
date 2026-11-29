@@ -8,15 +8,101 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>material.edit — 0.42.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/material.edit.html" itemprop="url" />
+<title>material.edit – CAD Reference</title>
+  <meta name="description" content="Edit Physical Material
+Registry JSON Exact engine.describe JSON Input JSON Schema Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.
+Field Type Required here Description / constraints material MaterialRef Yes The material, one this design defines; built-in materials can’t be changed. appearance string | null No The new look, a library appearance by name. Not with `color`.; default: null color Color | null No The look’s colour, `&#34;#rrggbb&#34;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material’s look, so its bodies show the default. density_g_cm3 Density No Its new density. name string | null No Its new name, as for `material.create`.; default: null opacity Opacity No The new look’s opacity: needs `appearance` or `color`. pbr PbrParameters | null No The look’s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response. physical_card object | null No A validated physical material card in SI units (see docs/physical-material-cards.md). The card’s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.; default: null Structure: color anyOf 1 — Color anyOf 2 — null Structure: pbr anyOf 1 — PbrParameters anyOf 2 — null Structure: physical_card anyOf 1 — object: A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md). anyOf 2 — null Referenced types Color string \| array&lt;number&gt;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/material.edit.html" itemprop="url" />
 
-<meta property="og:title" content="material.edit — 0.42.0">
+<meta property="og:title" content="material.edit">
 <meta
   property="og:description"
   content="
     
-      
+      Edit Physical Material
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					material
+					MaterialRef
+					Yes
+					The material, one this design defines; built-in materials can&rsquo;t be changed.
+			
+			
+					appearance
+					string | null
+					No
+					The new look, a library appearance by name. Not with `color`.; default: null
+			
+			
+					color
+					Color | null
+					No
+					The look&rsquo;s colour, `&quot;#rrggbb&quot;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material&rsquo;s look, so its bodies show the default.
+			
+			
+					density_g_cm3
+					Density
+					No
+					Its new density.
+			
+			
+					name
+					string | null
+					No
+					Its new name, as for `material.create`.; default: null
+			
+			
+					opacity
+					Opacity
+					No
+					The new look&rsquo;s opacity: needs `appearance` or `color`.
+			
+			
+					pbr
+					PbrParameters | null
+					No
+					The look&rsquo;s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response.
+			
+			
+					physical_card
+					object | null
+					No
+					A validated physical material card in SI units (see docs/physical-material-cards.md). The card&rsquo;s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.; default: null
+			
+	
+
+Structure: color
+    
+anyOf 1 — Color
+anyOf 2 — null
+
+Structure: pbr
+    
+anyOf 1 — PbrParameters
+anyOf 2 — null
+
+Structure: physical_card
+    
+anyOf 1 — object: A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md).
+anyOf 2 — null
+
+Referenced types
+    Color
+    string \| array&lt;number&gt;
     
   ">
 <meta
@@ -29,12 +115,19 @@
 
 
 
-	<meta itemprop="name" content="material.edit — 0.42.0">
+	<meta itemprop="name" content="material.edit">
+	<meta itemprop="description" content="Edit Physical Material
+Registry JSON Exact engine.describe JSON Input JSON Schema Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.
+Field Type Required here Description / constraints material MaterialRef Yes The material, one this design defines; built-in materials can’t be changed. appearance string | null No The new look, a library appearance by name. Not with `color`.; default: null color Color | null No The look’s colour, `&#34;#rrggbb&#34;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material’s look, so its bodies show the default. density_g_cm3 Density No Its new density. name string | null No Its new name, as for `material.create`.; default: null opacity Opacity No The new look’s opacity: needs `appearance` or `color`. pbr PbrParameters | null No The look’s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response. physical_card object | null No A validated physical material card in SI units (see docs/physical-material-cards.md). The card’s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.; default: null Structure: color anyOf 1 — Color anyOf 2 — null Structure: pbr anyOf 1 — PbrParameters anyOf 2 — null Structure: physical_card anyOf 1 — object: A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md). anyOf 2 — null Referenced types Color string \| array&lt;number&gt;">
+	<meta itemprop="wordCount" content="2089">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="material.edit — 0.42.0">
+	<meta name="twitter:title" content="material.edit">
+	<meta name="twitter:description" content="Edit Physical Material
+Registry JSON Exact engine.describe JSON Input JSON Schema Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.
+Field Type Required here Description / constraints material MaterialRef Yes The material, one this design defines; built-in materials can’t be changed. appearance string | null No The new look, a library appearance by name. Not with `color`.; default: null color Color | null No The look’s colour, `&#34;#rrggbb&#34;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material’s look, so its bodies show the default. density_g_cm3 Density No Its new density. name string | null No Its new name, as for `material.create`.; default: null opacity Opacity No The new look’s opacity: needs `appearance` or `color`. pbr PbrParameters | null No The look’s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response. physical_card object | null No A validated physical material card in SI units (see docs/physical-material-cards.md). The card’s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.; default: null Structure: color anyOf 1 — Color anyOf 2 — null Structure: pbr anyOf 1 — PbrParameters anyOf 2 — null Structure: physical_card anyOf 1 — object: A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md). anyOf 2 — null Referenced types Color string \| array&lt;number&gt;">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,411 +236,1194 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.42.0</a> / material</nav><h1><code>material.edit</code></h1><p class="api-subtitle">Change a physical material this design defines: its name (its bodies and configuration cells
-follow), its density, its look or its card. A key left out keeps what the material has; with
-no look key at all, the whole look is kept. One undo step.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/material.edit.json">Exact engine.describe JSON</a> · <a href="material.edit.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>material</code><br><span class="required-badge">Required</span></td><td><code>MaterialRef</code></td><td>The material, one this design defines; built-in materials can&#x27;t be changed.</td></tr><tr><td><code>appearance</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The new look, a library appearance by name. Not with `color`.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>color</code><br><span class="optional-badge">Not required here</span></td><td><code>Color | null</code></td><td>The look&#x27;s colour, `&quot;#rrggbb&quot;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material&#x27;s look, so its bodies show the default.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Color</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>density_g_cm3</code><br><span class="optional-badge">Not required here</span></td><td><code>Density</code></td><td>Its new density.</td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Its new name, as for `material.create`.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>opacity</code><br><span class="optional-badge">Not required here</span></td><td><code>Opacity</code></td><td>The new look&#x27;s opacity: needs `appearance` or `color`.</td></tr><tr><td><code>pbr</code><br><span class="optional-badge">Not required here</span></td><td><code>PbrParameters | null</code></td><td>The look&#x27;s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>PbrParameters</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>physical_card</code><br><span class="optional-badge">Not required here</span></td><td><code>object | null</code></td><td>A validated physical material card in SI units (see docs/physical-material-cards.md). The card&#x27;s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.<div class="field-notes">Default: <code>null</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md).</div></li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (5)</summary><h3><code>Color</code></h3><p><code>string | array&lt;number&gt;</code></p><p>A colour: &quot;#rrggbb&quot; or [r, g, b] with values 0–255.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul><h3><code>Density</code></h3><p><code>number</code></p><p>The density in g/cm³: above 0 and at most 1000.</p><h3><code>MaterialRef</code></h3><p><code>string</code></p><p>A material, by name (letter case doesn&#x27;t matter).</p><h3><code>Opacity</code></h3><p><code>number</code></p><p>0 (clear) to 1 (opaque).</p><h3><code>PbrParameters</code></h3><p><code>object</code></p><p>An opaque PBR response.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>dielectric_ior</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">minimum: <code>1</code><br>maximum: <code>3</code></div></td></tr><tr><td><code>metallic</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>roughness</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">minimum: <code>0.045</code><br>maximum: <code>1</code></div></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;Color&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;maximum&quot;: 255,
-            &quot;minimum&quot;: 0,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A colour: \&quot;#rrggbb\&quot; or [r, g, b] with values 0–255.&quot;
-    },
-    &quot;Density&quot;: {
-      &quot;description&quot;: &quot;The density in g/cm³: above 0 and at most 1000.&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 1000,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;MaterialRef&quot;: {
-      &quot;description&quot;: &quot;A material, by name (letter case doesn&#x27;t matter).&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;Opacity&quot;: {
-      &quot;description&quot;: &quot;0 (clear) to 1 (opaque).&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;PbrParameters&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;An opaque PBR response.&quot;,
-      &quot;properties&quot;: {
-        &quot;dielectric_ior&quot;: {
-          &quot;maximum&quot;: 3,
-          &quot;minimum&quot;: 1,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;metallic&quot;: {
-          &quot;maximum&quot;: 1,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;roughness&quot;: {
-          &quot;maximum&quot;: 1,
-          &quot;minimum&quot;: 0.045,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;metallic&quot;,
-        &quot;roughness&quot;,
-        &quot;dielectric_ior&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Change a physical material this design defines: its name (its bodies and configuration cells\nfollow), its density, its look or its card. A key left out keeps what the material has; with\nno look key at all, the whole look is kept. One undo step.&quot;,
-  &quot;properties&quot;: {
-    &quot;appearance&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The new look, a library appearance by name. Not with `color`.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;color&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Color&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The look&#x27;s colour, `\&quot;#rrggbb\&quot;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material&#x27;s look, so its bodies show the default.&quot;
-    },
-    &quot;density_g_cm3&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/Density&quot;,
-      &quot;description&quot;: &quot;Its new density.&quot;
-    },
-    &quot;material&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/MaterialRef&quot;,
-      &quot;description&quot;: &quot;The material, one this design defines; built-in materials can&#x27;t be changed.&quot;
-    },
-    &quot;name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Its new name, as for `material.create`.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;opacity&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/Opacity&quot;,
-      &quot;description&quot;: &quot;The new look&#x27;s opacity: needs `appearance` or `color`.&quot;
-    },
-    &quot;pbr&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/PbrParameters&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The look&#x27;s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response.&quot;
-    },
-    &quot;physical_card&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;description&quot;: &quot;A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md).&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;A validated physical material card in SI units (see docs/physical-material-cards.md). The card&#x27;s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;material&quot;
-  ],
-  &quot;title&quot;: &quot;MaterialEditParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `material.create` and `material.edit` return: the material as the design now defines it.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>appearance</code><br><span class="required-badge">Required</span></td><td><code>LookReply | null</code></td><td>The default look; `null` when it has none.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>LookReply</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>density_g_cm3</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>The assigned density (g/cm³), the one masses use.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>user</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Always true: a material this design defines.</td></tr><tr><td><code>bodies</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>After an edit: the bodies the material is assigned to.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>density_comparison</code><br><span class="optional-badge">Not required here</span></td><td><code>DensityComparison | null</code></td><td>How the card&#x27;s measured density compares with the assigned one, when the card gives one.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>DensityComparison</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>physical_card</code><br><span class="optional-badge">Not required here</span></td><td><code>not specified</code></td><td>Its physical card, when it has one.</td></tr><tr><td><code>physical_validation</code><br><span class="optional-badge">Not required here</span></td><td><code>CardValidation | null</code></td><td>The card&#x27;s check, when it has a card.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CardValidation</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (5)</summary><h3><code>CardModuli</code></h3><p><code>object</code></p><p>The isotropic moduli a card&#x27;s numbers imply.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>bulk_pa</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>shear_pa</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr></tbody></table></div><h3><code>CardValidation</code></h3><p><code>object</code></p><p>What checking a card found.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>analysis_solver_available</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Always false: there is no analysis solver.</td></tr><tr><td><code>isotropic_moduli</code><br><span class="required-badge">Required</span></td><td><code>CardModuli | null</code></td><td>The shear and bulk moduli an isotropic card&#x27;s numbers imply.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CardModuli</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>missing_condition_fields</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>Per property kind: the condition fields it lacks.</td></tr><tr><td><code>property_kinds</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>The kinds of property the card gives.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>rendering_properties_available</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Always false: a card holds no rendering properties.</td></tr><tr><td><code>schema_version</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr><tr><td><code>source_review_required</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>The sources the card&#x27;s properties cite, which still need review.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>unspecified_conditions</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>The property kinds given without every condition they hold at (temperature, state, and<br>moisture for wood or strain rate for polymers).<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><h3><code>DensityComparison</code></h3><p><code>object</code></p><p>A card&#x27;s measured density against the material&#x27;s assigned one.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>assigned_density_kg_m3</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>card_density_kg_m3</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>matches_within_relative_tolerance</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Whether they agree within `relative_tolerance`.</td></tr><tr><td><code>relative_difference</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>Their difference as a share of the larger.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>relative_tolerance</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>Always 1e-9.<div class="field-notes">format: <code>double</code></div></td></tr></tbody></table></div><h3><code>LookReply</code></h3><p><code>object</code></p><p>A look, as the appearance commands report it.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>color</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>`&quot;#rrggbb&quot;`.</td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The library appearance&#x27;s or recipe&#x27;s name, or the look&#x27;s label (`Custom` for a plain<br>colour).</td></tr><tr><td><code>opacity</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>0 (clear) to 1 (opaque).<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>pbr</code><br><span class="optional-badge">Not required here</span></td><td><code>PbrReply | null</code></td><td>Its opaque PBR response, when it has one.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>PbrReply</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div><h3><code>PbrReply</code></h3><p><code>object</code></p><p>A look&#x27;s PBR response, as the appearance commands report it.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>dielectric_ior</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>metallic</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>roughness</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td><div class="field-notes">format: <code>double</code></div></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;CardModuli&quot;: {
-      &quot;description&quot;: &quot;The isotropic moduli a card&#x27;s numbers imply.&quot;,
-      &quot;properties&quot;: {
-        &quot;bulk_pa&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;shear_pa&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;shear_pa&quot;,
-        &quot;bulk_pa&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;CardValidation&quot;: {
-      &quot;description&quot;: &quot;What checking a card found.&quot;,
-      &quot;properties&quot;: {
-        &quot;analysis_solver_available&quot;: {
-          &quot;description&quot;: &quot;Always false: there is no analysis solver.&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;isotropic_moduli&quot;: {
-          &quot;anyOf&quot;: [
-            {
-              &quot;$ref&quot;: &quot;#/$defs/CardModuli&quot;
-            },
-            {
-              &quot;type&quot;: &quot;null&quot;
-            }
-          ],
-          &quot;description&quot;: &quot;The shear and bulk moduli an isotropic card&#x27;s numbers imply.&quot;
-        },
-        &quot;missing_condition_fields&quot;: {
-          &quot;additionalProperties&quot;: {
-            &quot;items&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;type&quot;: &quot;array&quot;
-          },
-          &quot;description&quot;: &quot;Per property kind: the condition fields it lacks.&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;property_kinds&quot;: {
-          &quot;description&quot;: &quot;The kinds of property the card gives.&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;rendering_properties_available&quot;: {
-          &quot;description&quot;: &quot;Always false: a card holds no rendering properties.&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;schema_version&quot;: {
-          &quot;format&quot;: &quot;uint32&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;source_review_required&quot;: {
-          &quot;description&quot;: &quot;The sources the card&#x27;s properties cite, which still need review.&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;unspecified_conditions&quot;: {
-          &quot;description&quot;: &quot;The property kinds given without every condition they hold at (temperature, state, and\nmoisture for wood or strain rate for polymers).&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;schema_version&quot;,
-        &quot;property_kinds&quot;,
-        &quot;isotropic_moduli&quot;,
-        &quot;unspecified_conditions&quot;,
-        &quot;missing_condition_fields&quot;,
-        &quot;source_review_required&quot;,
-        &quot;analysis_solver_available&quot;,
-        &quot;rendering_properties_available&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;DensityComparison&quot;: {
-      &quot;description&quot;: &quot;A card&#x27;s measured density against the material&#x27;s assigned one.&quot;,
-      &quot;properties&quot;: {
-        &quot;assigned_density_kg_m3&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;card_density_kg_m3&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;matches_within_relative_tolerance&quot;: {
-          &quot;description&quot;: &quot;Whether they agree within `relative_tolerance`.&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;relative_difference&quot;: {
-          &quot;description&quot;: &quot;Their difference as a share of the larger.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;relative_tolerance&quot;: {
-          &quot;description&quot;: &quot;Always 1e-9.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;assigned_density_kg_m3&quot;,
-        &quot;card_density_kg_m3&quot;,
-        &quot;relative_difference&quot;,
-        &quot;matches_within_relative_tolerance&quot;,
-        &quot;relative_tolerance&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;LookReply&quot;: {
-      &quot;description&quot;: &quot;A look, as the appearance commands report it.&quot;,
-      &quot;properties&quot;: {
-        &quot;color&quot;: {
-          &quot;description&quot;: &quot;`\&quot;#rrggbb\&quot;`.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;The library appearance&#x27;s or recipe&#x27;s name, or the look&#x27;s label (`Custom` for a plain\ncolour).&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;opacity&quot;: {
-          &quot;description&quot;: &quot;0 (clear) to 1 (opaque).&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;pbr&quot;: {
-          &quot;anyOf&quot;: [
-            {
-              &quot;$ref&quot;: &quot;#/$defs/PbrReply&quot;
-            },
-            {
-              &quot;type&quot;: &quot;null&quot;
-            }
-          ],
-          &quot;description&quot;: &quot;Its opaque PBR response, when it has one.&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;name&quot;,
-        &quot;color&quot;,
-        &quot;opacity&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;PbrReply&quot;: {
-      &quot;description&quot;: &quot;A look&#x27;s PBR response, as the appearance commands report it.&quot;,
-      &quot;properties&quot;: {
-        &quot;dielectric_ior&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;metallic&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;roughness&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;metallic&quot;,
-        &quot;roughness&quot;,
-        &quot;dielectric_ior&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `material.create` and `material.edit` return: the material as the design now defines it.&quot;,
-  &quot;properties&quot;: {
-    &quot;appearance&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/LookReply&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The default look; `null` when it has none.&quot;
-    },
-    &quot;bodies&quot;: {
-      &quot;description&quot;: &quot;After an edit: the bodies the material is assigned to.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;density_comparison&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/DensityComparison&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;How the card&#x27;s measured density compares with the assigned one, when the card gives one.&quot;
-    },
-    &quot;density_g_cm3&quot;: {
-      &quot;description&quot;: &quot;The assigned density (g/cm³), the one masses use.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;name&quot;: {
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;physical_card&quot;: {
-      &quot;description&quot;: &quot;Its physical card, when it has one.&quot;
-    },
-    &quot;physical_validation&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CardValidation&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The card&#x27;s check, when it has a card.&quot;
-    },
-    &quot;user&quot;: {
-      &quot;description&quot;: &quot;Always true: a material this design defines.&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;name&quot;,
-    &quot;density_g_cm3&quot;,
-    &quot;appearance&quot;,
-    &quot;user&quot;
-  ],
-  &quot;title&quot;: &quot;MaterialReply&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>material: a material defined in this design; name? (bodies and configuration cells follow); density_g_cm3?; appearance? | color?, opacity?, pbr? (as material.create; color: null clears the look). physical_card?: validated SI candidate record (omitted retains, null clears). Omitted appearance/color retains the entire current look</pre><p><a href="material.edit.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>&quot;the design defines no physical materials (material.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;material&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/material.edit.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/material.edit.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/material.edit.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/material.edit.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/material.edit.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.42.0 (current)</td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.43.0/commands/material.edit.html">0.43.0</a></li><li><a href="../../0.45.0/commands/material.edit.html">0.45.0</a></li><li><a href="../../0.48.1/commands/material.edit.html">0.48.1</a></li><li><a href="../../0.49.0/commands/material.edit.html">0.49.0</a></li><li><a href="../../0.50.0/commands/material.edit.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/" aria-current="true">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=assembly#commands"><span>assembly</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=body#commands"><span>body</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=browser#commands"><span>browser</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=canvas#commands"><span>canvas</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=config#commands"><span>config</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=construct#commands"><span>construct</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=document#commands"><span>document</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=file#commands"><span>file</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=frame#commands"><span>frame</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=inspect#commands"><span>inspect</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=material#commands" aria-current="true"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=mesh#commands"><span>mesh</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=motion#commands"><span>motion</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=occurrence#commands"><span>occurrence</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=parts#commands"><span>parts</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=plugin#commands"><span>plugin</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=select#commands"><span>select</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=sheet#commands"><span>sheet</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=sketch#commands"><span>sketch</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=ui#commands"><span>ui</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=view#commands"><span>view</span><small>45</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a></nav>
+  <h1>material.edit</h1>
+  
+  
+  <div class="reference-markdown"><p>Edit Physical Material</p>
+<p><a href="/tool.cad.reference/solidcraft/0.42.0/commands/material.edit.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.42.0/describe/material.edit.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>material</code></td>
+					<td><code>MaterialRef</code></td>
+					<td>Yes</td>
+					<td>The material, one this design defines; built-in materials can&rsquo;t be changed.</td>
+			</tr>
+			<tr>
+					<td><code>appearance</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The new look, a library appearance by name. Not with `color`.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>color</code></td>
+					<td><code>Color | null</code></td>
+					<td>No</td>
+					<td>The look&rsquo;s colour, `&quot;#rrggbb&quot;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material&rsquo;s look, so its bodies show the default.</td>
+			</tr>
+			<tr>
+					<td><code>density_g_cm3</code></td>
+					<td><code>Density</code></td>
+					<td>No</td>
+					<td>Its new density.</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Its new name, as for `material.create`.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>opacity</code></td>
+					<td><code>Opacity</code></td>
+					<td>No</td>
+					<td>The new look&rsquo;s opacity: needs `appearance` or `color`.</td>
+			</tr>
+			<tr>
+					<td><code>pbr</code></td>
+					<td><code>PbrParameters | null</code></td>
+					<td>No</td>
+					<td>The look&rsquo;s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response.</td>
+			</tr>
+			<tr>
+					<td><code>physical_card</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>A validated physical material card in SI units (see docs/physical-material-cards.md). The card&rsquo;s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.; default: <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-color">Structure: <code>color</code><span class="hx:absolute hx:-mt-20" id="structure-color"></span>
+    <a href="#structure-color" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Color</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-pbr">Structure: <code>pbr</code><span class="hx:absolute hx:-mt-20" id="structure-pbr"></span>
+    <a href="#structure-pbr" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>PbrParameters</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-physical_card">Structure: <code>physical_card</code><span class="hx:absolute hx:-mt-20" id="structure-physical_card"></span>
+    <a href="#structure-physical_card" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>object</code>: A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md).</li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="color"><code>Color</code><span class="hx:absolute hx:-mt-20" id="color"></span>
+    <a href="#color" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| array&lt;number&gt;</code></p>
+<p>A colour: &ldquo;#rrggbb&rdquo; or [r, g, b] with values 0–255.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code>: pattern: <code>&quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;</code></li>
+<li><code>anyOf 2</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code>: minimum: <code>0</code>; maximum: <code>255</code></li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="density"><code>Density</code><span class="hx:absolute hx:-mt-20" id="density"></span>
+    <a href="#density" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>The density in g/cm³: above 0 and at most 1000.; maximum: <code>1000</code>; exclusiveMinimum: <code>0</code></p>
+<h4 data-hextra-search-id="materialref"><code>MaterialRef</code><span class="hx:absolute hx:-mt-20" id="materialref"></span>
+    <a href="#materialref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>A material, by name (letter case doesn&rsquo;t matter).</p>
+<h4 data-hextra-search-id="opacity"><code>Opacity</code><span class="hx:absolute hx:-mt-20" id="opacity"></span>
+    <a href="#opacity" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>0 (clear) to 1 (opaque).; minimum: <code>0</code>; maximum: <code>1</code></p>
+<h4 data-hextra-search-id="pbrparameters"><code>PbrParameters</code><span class="hx:absolute hx:-mt-20" id="pbrparameters"></span>
+    <a href="#pbrparameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>An opaque PBR response.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dielectric_ior</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>minimum: <code>1</code>; maximum: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>metallic</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>roughness</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>minimum: <code>0.045</code>; maximum: <code>1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">255</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A colour: \&#34;#rrggbb\&#34; or [r, g, b] with values 0–255.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Density&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The density in g/cm³: above 0 and at most 1000.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1000</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MaterialRef&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A material, by name (letter case doesn&#39;t matter).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Opacity&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;0 (clear) to 1 (opaque).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;PbrParameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An opaque PBR response.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dielectric_ior&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;metallic&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;roughness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0.045</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;metallic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;roughness&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dielectric_ior&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Change a physical material this design defines: its name (its bodies and configuration cells\nfollow), its density, its look or its card. A key left out keeps what the material has; with\nno look key at all, the whole look is kept. One undo step.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;appearance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new look, a library appearance by name. Not with `color`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Color&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The look&#39;s colour, `\&#34;#rrggbb\&#34;` or [r, g, b] (0–255), not with `appearance`. `null` clears the material&#39;s look, so its bodies show the default.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;density_g_cm3&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Density&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its new density.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;material&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MaterialRef&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The material, one this design defines; built-in materials can&#39;t be changed.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its new name, as for `material.create`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;opacity&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Opacity&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new look&#39;s opacity: needs `appearance` or `color`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pbr&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/PbrParameters&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The look&#39;s opaque PBR response; it needs `appearance` or `color`, and an opaque look. `null` selects scalar shading. Left out, a library appearance keeps its own response.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;physical_card&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A schema_version 1 engineering material card in SI units (see docs/physical-material-cards.md).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A validated physical material card in SI units (see docs/physical-material-cards.md). The card&#39;s density never changes the assigned density. `null`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;material&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;MaterialEditParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `material.create` and `material.edit` return: the material as the design now defines it.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>appearance</code></td>
+					<td><code>LookReply | null</code></td>
+					<td>Yes</td>
+					<td>The default look; `null` when it has none.</td>
+			</tr>
+			<tr>
+					<td><code>density_g_cm3</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The assigned density (g/cm³), the one masses use.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>user</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Always true: a material this design defines.</td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>After an edit: the bodies the material is assigned to.</td>
+			</tr>
+			<tr>
+					<td><code>density_comparison</code></td>
+					<td><code>DensityComparison | null</code></td>
+					<td>No</td>
+					<td>How the card&rsquo;s measured density compares with the assigned one, when the card gives one.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+			<tr>
+					<td><code>physical_card</code></td>
+					<td><code>not specified</code></td>
+					<td>No</td>
+					<td>Its physical card, when it has one.</td>
+			</tr>
+			<tr>
+					<td><code>physical_validation</code></td>
+					<td><code>CardValidation | null</code></td>
+					<td>No</td>
+					<td>The card&rsquo;s check, when it has a card.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-appearance">Structure: <code>appearance</code><span class="hx:absolute hx:-mt-20" id="structure-appearance"></span>
+    <a href="#structure-appearance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>LookReply</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
+    <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-density_comparison">Structure: <code>density_comparison</code><span class="hx:absolute hx:-mt-20" id="structure-density_comparison"></span>
+    <a href="#structure-density_comparison" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>DensityComparison</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-physical_validation">Structure: <code>physical_validation</code><span class="hx:absolute hx:-mt-20" id="structure-physical_validation"></span>
+    <a href="#structure-physical_validation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CardValidation</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="cardmoduli"><code>CardModuli</code><span class="hx:absolute hx:-mt-20" id="cardmoduli"></span>
+    <a href="#cardmoduli" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>The isotropic moduli a card&rsquo;s numbers imply.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>bulk_pa</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>shear_pa</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="cardvalidation"><code>CardValidation</code><span class="hx:absolute hx:-mt-20" id="cardvalidation"></span>
+    <a href="#cardvalidation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>What checking a card found.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>analysis_solver_available</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Always false: there is no analysis solver.</td>
+			</tr>
+			<tr>
+					<td><code>isotropic_moduli</code></td>
+					<td><code>CardModuli | null</code></td>
+					<td>Yes</td>
+					<td>The shear and bulk moduli an isotropic card&rsquo;s numbers imply.</td>
+			</tr>
+			<tr>
+					<td><code>missing_condition_fields</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>Per property kind: the condition fields it lacks.</td>
+			</tr>
+			<tr>
+					<td><code>property_kinds</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>The kinds of property the card gives.</td>
+			</tr>
+			<tr>
+					<td><code>rendering_properties_available</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Always false: a card holds no rendering properties.</td>
+			</tr>
+			<tr>
+					<td><code>schema_version</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>source_review_required</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>The sources the card&rsquo;s properties cite, which still need review.</td>
+			</tr>
+			<tr>
+					<td><code>unspecified_conditions</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers).</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="densitycomparison"><code>DensityComparison</code><span class="hx:absolute hx:-mt-20" id="densitycomparison"></span>
+    <a href="#densitycomparison" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A card&rsquo;s measured density against the material&rsquo;s assigned one.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>assigned_density_kg_m3</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>card_density_kg_m3</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>matches_within_relative_tolerance</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Whether they agree within `relative_tolerance`.</td>
+			</tr>
+			<tr>
+					<td><code>relative_difference</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>Their difference as a share of the larger.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>relative_tolerance</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>Always 1e-9.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="lookreply"><code>LookReply</code><span class="hx:absolute hx:-mt-20" id="lookreply"></span>
+    <a href="#lookreply" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A look, as the appearance commands report it.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>color</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>`&quot;#rrggbb&quot;`.</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The library appearance&rsquo;s or recipe&rsquo;s name, or the look&rsquo;s label (`Custom` for a plain colour).</td>
+			</tr>
+			<tr>
+					<td><code>opacity</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>0 (clear) to 1 (opaque).; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>pbr</code></td>
+					<td><code>PbrReply | null</code></td>
+					<td>No</td>
+					<td>Its opaque PBR response, when it has one.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="pbrreply"><code>PbrReply</code><span class="hx:absolute hx:-mt-20" id="pbrreply"></span>
+    <a href="#pbrreply" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A look&rsquo;s PBR response, as the appearance commands report it.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dielectric_ior</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>metallic</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>roughness</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CardModuli&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The isotropic moduli a card&#39;s numbers imply.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;bulk_pa&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shear_pa&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;shear_pa&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;bulk_pa&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CardValidation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What checking a card found.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;analysis_solver_available&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Always false: there is no analysis solver.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;isotropic_moduli&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CardModuli&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The shear and bulk moduli an isotropic card&#39;s numbers imply.&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;missing_condition_fields&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Per property kind: the condition fields it lacks.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;property_kinds&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The kinds of property the card gives.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rendering_properties_available&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Always false: a card holds no rendering properties.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;schema_version&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint32&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source_review_required&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sources the card&#39;s properties cite, which still need review.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;unspecified_conditions&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The property kinds given without every condition they hold at (temperature, state, and\nmoisture for wood or strain rate for polymers).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;schema_version&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;property_kinds&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;isotropic_moduli&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;unspecified_conditions&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;missing_condition_fields&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;source_review_required&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;analysis_solver_available&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rendering_properties_available&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;DensityComparison&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A card&#39;s measured density against the material&#39;s assigned one.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;assigned_density_kg_m3&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;card_density_kg_m3&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;matches_within_relative_tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whether they agree within `relative_tolerance`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;relative_difference&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Their difference as a share of the larger.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;relative_tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Always 1e-9.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;assigned_density_kg_m3&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;card_density_kg_m3&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;relative_difference&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;matches_within_relative_tolerance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;relative_tolerance&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LookReply&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A look, as the appearance commands report it.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;color&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`\&#34;#rrggbb\&#34;`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library appearance&#39;s or recipe&#39;s name, or the look&#39;s label (`Custom` for a plain\ncolour).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;opacity&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;0 (clear) to 1 (opaque).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pbr&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/PbrReply&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its opaque PBR response, when it has one.&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;color&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;opacity&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;PbrReply&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A look&#39;s PBR response, as the appearance commands report it.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dielectric_ior&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;metallic&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;roughness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;metallic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;roughness&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dielectric_ior&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `material.create` and `material.edit` return: the material as the design now defines it.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;appearance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LookReply&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The default look; `null` when it has none.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;After an edit: the bodies the material is assigned to.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;density_comparison&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/DensityComparison&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How the card&#39;s measured density compares with the assigned one, when the card gives one.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;density_g_cm3&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The assigned density (g/cm³), the one masses use.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;physical_card&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its physical card, when it has one.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;physical_validation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CardValidation&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The card&#39;s check, when it has a card.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;user&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Always true: a material this design defines.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;density_g_cm3&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;appearance&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;user&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;MaterialReply&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>material: a material defined in this design; name? (bodies and configuration cells follow); density_g_cm3?; appearance? | color?, opacity?, pbr? (as material.create; color: null clears the look). physical_card?: validated SI candidate record (omitted retains, null clears). Omitted appearance/color retains the entire current look</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#e6db74">&#34;the design defines no physical materials (material.create)&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;material&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;material.edit&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Edit Physical Material&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;material: a material defined in this design; name? (bodies and configuration cells follow); density_g_cm3?; appearance? | color?, opacity?, pbr? (as material.create; color: null clears the look). physical_card?: validated SI candidate record (omitted retains, null clears). Omitted appearance/color retains the entire current look&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/material.edit.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/material.edit.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.48.1/commands/material.edit.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/material.edit.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.43.0/commands/material.edit.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.42.0 (current)</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

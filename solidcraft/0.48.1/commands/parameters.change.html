@@ -8,15 +8,252 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>parameters.change — 0.48.1 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/parameters.change.html" itemprop="url" />
+<title>parameters.change – CAD Reference</title>
+  <meta name="description" content="Change Parameters
+Registry JSON Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
+Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter.; default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null favorite boolean | null No List it with the favourites, first, or not.; default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped.; minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units.; default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text.; default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/parameters.change.html" itemprop="url" />
 
-<meta property="og:title" content="parameters.change — 0.48.1">
+<meta property="og:title" content="parameters.change">
 <meta
   property="og:description"
   content="
     
-      
+      Change Parameters
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    What `parameters.change` takes, in the form it&rsquo;s read in: see [`ParamChangeParams`].
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					changes
+					object
+					No
+					Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn&rsquo;t done this way. When given, no other key is read.
+			
+			
+					comment
+					string | null
+					No
+					A note to show with the parameter.; default: null
+			
+			
+					delete
+					string | null
+					No
+					Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null
+			
+			
+					expression
+					number | string | null
+					No
+					The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter&rsquo;s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null
+			
+			
+					favorite
+					boolean | null
+					No
+					List it with the favourites, first, or not.; default: null
+			
+			
+					name
+					string
+					No
+					The parameter to change, by name: a user parameter, a sketch dimension or a feature&rsquo;s named input. Spaces at either end are dropped.; minLength: 1
+			
+			
+					new_name
+					string | null
+					No
+					Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null
+			
+			
+					unit
+					string | null
+					No
+					The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default: the parameter&rsquo;s own, or for a new one its value&rsquo;s unit, a length in the design&rsquo;s units.; default: null
+			
+			
+					value
+					number | string | null
+					No
+					Another name for `expression`, read when `expression` isn&rsquo;t a number or text.; default: null
+			
+	
+
+Exact Input JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;anyOf&#34;: [
+    {
+      &#34;required&#34;: [
+        &#34;changes&#34;
+      ]
+    },
+    {
+      &#34;properties&#34;: {
+        &#34;delete&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;delete&#34;
+      ]
+    },
+    {
+      &#34;anyOf&#34;: [
+        {
+          &#34;properties&#34;: {
+            &#34;expression&#34;: {
+              &#34;type&#34;: [
+                &#34;number&#34;,
+                &#34;string&#34;
+              ]
+            }
+          },
+          &#34;required&#34;: [
+            &#34;expression&#34;
+          ]
+        },
+        {
+          &#34;properties&#34;: {
+            &#34;value&#34;: {
+              &#34;type&#34;: [
+                &#34;number&#34;,
+                &#34;string&#34;
+              ]
+            }
+          },
+          &#34;required&#34;: [
+            &#34;value&#34;
+          ]
+        },
+        {
+          &#34;required&#34;: [
+            &#34;new_name&#34;
+          ]
+        },
+        {
+          &#34;required&#34;: [
+            &#34;favorite&#34;
+          ]
+        },
+        {
+          &#34;required&#34;: [
+            &#34;comment&#34;
+          ]
+        }
+      ],
+      &#34;properties&#34;: {
+        &#34;name&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;name&#34;
+      ]
+    }
+  ],
+  &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;,
+  &#34;properties&#34;: {
+    &#34;changes&#34;: {
+      &#34;additionalProperties&#34;: {
+        &#34;type&#34;: [
+          &#34;number&#34;,
+          &#34;string&#34;
+        ]
+      },
+      &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;,
+      &#34;minProperties&#34;: 1,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;comment&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;A note to show with the parameter.&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;delete&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;expression&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;favorite&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;,
+      &#34;type&#34;: [
+        &#34;boolean&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;,
+      &#34;minLength&#34;: 1,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;new_name&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;unit&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;value&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    }
+  },
+  &#34;title&#34;: &#34;ParamChangeParams&#34;,
+  &#34;type&#34;: &#34;object&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +266,19 @@
 
 
 
-	<meta itemprop="name" content="parameters.change — 0.48.1">
+	<meta itemprop="name" content="parameters.change">
+	<meta itemprop="description" content="Change Parameters
+Registry JSON Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
+Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter.; default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null favorite boolean | null No List it with the favourites, first, or not.; default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped.; minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units.; default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text.; default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2274">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="parameters.change — 0.48.1">
+	<meta name="twitter:title" content="parameters.change">
+	<meta name="twitter:description" content="Change Parameters
+Registry JSON Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
+Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter.; default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null favorite boolean | null No List it with the favourites, first, or not.; default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped.; minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units.; default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text.; default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,437 +387,1107 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.48.1</a> / parameters</nav><h1><code>parameters.change</code></h1><p class="api-subtitle">What `parameters.change` takes, in the form it&#x27;s read in: see [`ParamChangeParams`].</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/parameters.change.json">Exact engine.describe JSON</a> · <a href="parameters.change.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>changes</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Several existing parameters at once, `{name: expression}`: they are checked together and<br>the design is rebuilt once, all or nothing. Renaming isn&#x27;t done this way. When given,<br>no other key is read.</td></tr><tr><td><code>comment</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A note to show with the parameter.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>delete</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Delete this user parameter (refused while something uses it). When given as text, no<br>other key but `changes` is read.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>expression</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string | null</code></td><td>The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text<br>parameter&#x27;s expression is its text, quotes round it optional. `name = value` renames<br>the parameter to `name` and sets the value (or sets `name` when the value is just<br>`name`). Needed unless `new_name`, `favorite` or `comment` is given.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>favorite</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>List it with the favourites, first, or not.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The parameter to change, by name: a user parameter, a sketch dimension or a feature&#x27;s<br>named input. Spaces at either end are dropped.<div class="field-notes">minLength: <code>1</code></div></td></tr><tr><td><code>new_name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Rename the parameter: the expressions, feature inputs and dimensions that use it follow.<br>With an `expression` the new value is set too.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>unit</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default:<br>the parameter&#x27;s own, or for a new one its value&#x27;s unit, a length in the design&#x27;s units.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>value</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string | null</code></td><td>Another name for `expression`, read when `expression` isn&#x27;t a number or text.<div class="field-notes">Default: <code>null</code></div></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;anyOf&quot;: [
-    {
-      &quot;required&quot;: [
-        &quot;changes&quot;
-      ]
-    },
-    {
-      &quot;properties&quot;: {
-        &quot;delete&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;delete&quot;
-      ]
-    },
-    {
-      &quot;anyOf&quot;: [
-        {
-          &quot;properties&quot;: {
-            &quot;expression&quot;: {
-              &quot;type&quot;: [
-                &quot;number&quot;,
-                &quot;string&quot;
-              ]
-            }
-          },
-          &quot;required&quot;: [
-            &quot;expression&quot;
-          ]
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;value&quot;: {
-              &quot;type&quot;: [
-                &quot;number&quot;,
-                &quot;string&quot;
-              ]
-            }
-          },
-          &quot;required&quot;: [
-            &quot;value&quot;
-          ]
-        },
-        {
-          &quot;required&quot;: [
-            &quot;new_name&quot;
-          ]
-        },
-        {
-          &quot;required&quot;: [
-            &quot;favorite&quot;
-          ]
-        },
-        {
-          &quot;required&quot;: [
-            &quot;comment&quot;
-          ]
-        }
-      ],
-      &quot;properties&quot;: {
-        &quot;name&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;name&quot;
-      ]
-    }
-  ],
-  &quot;description&quot;: &quot;What `parameters.change` takes, in the form it&#x27;s read in: see [`ParamChangeParams`].&quot;,
-  &quot;properties&quot;: {
-    &quot;changes&quot;: {
-      &quot;additionalProperties&quot;: {
-        &quot;type&quot;: [
-          &quot;number&quot;,
-          &quot;string&quot;
-        ]
-      },
-      &quot;description&quot;: &quot;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#x27;t done this way. When given,\nno other key is read.&quot;,
-      &quot;minProperties&quot;: 1,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;comment&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;A note to show with the parameter.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;delete&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;expression&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#x27;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;favorite&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;List it with the favourites, first, or not.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#x27;s\nnamed input. Spaces at either end are dropped.&quot;,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;new_name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;unit&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&quot;\&quot;` (no unit) or `text`. Default:\nthe parameter&#x27;s own, or for a new one its value&#x27;s unit, a length in the design&#x27;s units.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;value&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Another name for `expression`, read when `expression` isn&#x27;t a number or text.&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;title&quot;: &quot;ParamChangeParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `parameters.change` returns: one of three shapes, by what was asked.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (4)</summary><h3><code>FailedFeature</code></h3><p><code>object</code></p><p>A feature that failed to rebuild: its name and error.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>error</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Why it failed.</td></tr><tr><td><code>feature</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The feature&#x27;s name.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>ParamChangedOne</code></h3><p><code>object</code></p><p>What changing one parameter returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>display_value</code><br><span class="required-badge">Required</span></td><td><code>number | null</code></td><td>Its value in its own unit; `null` if it can&#x27;t be worked out.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>errors</code><br><span class="required-badge">Required</span></td><td><code>array&lt;FailedFeature&gt;</code></td><td>The features that failed to rebuild.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>FailedFeature</code></span> </li></ul></details></td></tr><tr><td><code>expression</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>The expression it has now; `null` when only its name, comment or favourite changed.</td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The parameter&#x27;s name now.</td></tr><tr><td><code>recomputed</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>How many features were rebuilt.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>restored</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>How many features reused an earlier result for the same inputs (a value set back).<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>value</code><br><span class="required-badge">Required</span></td><td><code>number | null</code></td><td>Its value in mm for a length and degrees for an angle, as in every reply; `null` if it<br>can&#x27;t be worked out.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>changed_through</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Set when `name = expression` set the parameter that the changed value&#x27;s expression named:<br>the name asked for.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>renamed</code><br><span class="optional-badge">Not required here</span></td><td><code>ParamRename | null</code></td><td>Set when the parameter was renamed (`new_name`, or `name = expression`).<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>ParamRename</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>switched</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;SwitchedFeature&gt;</code></td><td>The features the configuration rules switched, when they did.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>SwitchedFeature</code></span> </li></ul></details></td></tr><tr><td><code>text</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A text parameter&#x27;s text.</td></tr></tbody></table></div><h3><code>ParamRename</code></h3><p><code>object</code></p><p>A parameter that was renamed.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>from</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The old name.</td></tr><tr><td><code>references_updated</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>How many expressions, feature inputs and dimensions were changed to use the new name.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>to</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The new name.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>SwitchedFeature</code></h3><p><code>object</code></p><p>A feature a configuration rule switched on or off.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>feature</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The feature&#x27;s id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>Its name; `null` if it is gone.</td></tr><tr><td><code>suppressed</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Whether it is suppressed now.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;FailedFeature&quot;: {
-      &quot;description&quot;: &quot;A feature that failed to rebuild: its name and error.&quot;,
-      &quot;properties&quot;: {
-        &quot;error&quot;: {
-          &quot;description&quot;: &quot;Why it failed.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;feature&quot;: {
-          &quot;description&quot;: &quot;The feature&#x27;s name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;feature&quot;,
-        &quot;error&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ParamChangedOne&quot;: {
-      &quot;description&quot;: &quot;What changing one parameter returns.&quot;,
-      &quot;properties&quot;: {
-        &quot;changed_through&quot;: {
-          &quot;description&quot;: &quot;Set when `name = expression` set the parameter that the changed value&#x27;s expression named:\nthe name asked for.&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;display_value&quot;: {
-          &quot;description&quot;: &quot;Its value in its own unit; `null` if it can&#x27;t be worked out.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;errors&quot;: {
-          &quot;description&quot;: &quot;The features that failed to rebuild.&quot;,
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/FailedFeature&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;expression&quot;: {
-          &quot;description&quot;: &quot;The expression it has now; `null` when only its name, comment or favourite changed.&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;The parameter&#x27;s name now.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;recomputed&quot;: {
-          &quot;description&quot;: &quot;How many features were rebuilt.&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;renamed&quot;: {
-          &quot;anyOf&quot;: [
-            {
-              &quot;$ref&quot;: &quot;#/$defs/ParamRename&quot;
-            },
-            {
-              &quot;type&quot;: &quot;null&quot;
-            }
-          ],
-          &quot;description&quot;: &quot;Set when the parameter was renamed (`new_name`, or `name = expression`).&quot;
-        },
-        &quot;restored&quot;: {
-          &quot;description&quot;: &quot;How many features reused an earlier result for the same inputs (a value set back).&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;switched&quot;: {
-          &quot;description&quot;: &quot;The features the configuration rules switched, when they did.&quot;,
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/SwitchedFeature&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;text&quot;: {
-          &quot;description&quot;: &quot;A text parameter&#x27;s text.&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;value&quot;: {
-          &quot;description&quot;: &quot;Its value in mm for a length and degrees for an angle, as in every reply; `null` if it\ncan&#x27;t be worked out.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        }
-      },
-      &quot;required&quot;: [
-        &quot;name&quot;,
-        &quot;expression&quot;,
-        &quot;value&quot;,
-        &quot;display_value&quot;,
-        &quot;recomputed&quot;,
-        &quot;restored&quot;,
-        &quot;errors&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ParamRename&quot;: {
-      &quot;description&quot;: &quot;A parameter that was renamed.&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;from&quot;: {
-          &quot;description&quot;: &quot;The old name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;references_updated&quot;: {
-          &quot;description&quot;: &quot;How many expressions, feature inputs and dimensions were changed to use the new name.&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;to&quot;: {
-          &quot;description&quot;: &quot;The new name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;from&quot;,
-        &quot;to&quot;,
-        &quot;references_updated&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;SwitchedFeature&quot;: {
-      &quot;description&quot;: &quot;A feature a configuration rule switched on or off.&quot;,
-      &quot;properties&quot;: {
-        &quot;feature&quot;: {
-          &quot;description&quot;: &quot;The feature&#x27;s id.&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;Its name; `null` if it is gone.&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;suppressed&quot;: {
-          &quot;description&quot;: &quot;Whether it is suppressed now.&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;feature&quot;,
-        &quot;name&quot;,
-        &quot;suppressed&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;anyOf&quot;: [
-    {
-      &quot;description&quot;: &quot;A parameter was deleted (`delete`).&quot;,
-      &quot;properties&quot;: {
-        &quot;deleted&quot;: {
-          &quot;description&quot;: &quot;The deleted parameter&#x27;s name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;deleted&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    {
-      &quot;description&quot;: &quot;Several parameters were set (`changes`).&quot;,
-      &quot;properties&quot;: {
-        &quot;changed&quot;: {
-          &quot;additionalProperties&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: [
-              &quot;number&quot;,
-              &quot;null&quot;
-            ]
-          },
-          &quot;description&quot;: &quot;Each changed parameter&#x27;s value, in mm for a length and degrees for an angle; `null`\nwhere it can&#x27;t be worked out.&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;errors&quot;: {
-          &quot;description&quot;: &quot;The features that failed to rebuild.&quot;,
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/FailedFeature&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;recomputed&quot;: {
-          &quot;description&quot;: &quot;How many features were rebuilt.&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;restored&quot;: {
-          &quot;description&quot;: &quot;How many features reused an earlier result for the same inputs (a value set back).&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;switched&quot;: {
-          &quot;description&quot;: &quot;The features the configuration rules switched, when they did.&quot;,
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/SwitchedFeature&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;changed&quot;,
-        &quot;recomputed&quot;,
-        &quot;restored&quot;,
-        &quot;errors&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    {
-      &quot;$ref&quot;: &quot;#/$defs/ParamChangedOne&quot;,
-      &quot;description&quot;: &quot;One parameter was changed.&quot;
-    }
-  ],
-  &quot;description&quot;: &quot;What `parameters.change` returns: one of three shapes, by what was asked.&quot;,
-  &quot;properties&quot;: {
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;title&quot;: &quot;ParamChanged&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>name, expression (number or text), unit?: mm|cm|m|in|ft|deg|rad|&quot;&quot;|text (new parameters default to their value&#x27;s unit, a length the design&#x27;s units; a text parameter&#x27;s expression is its text, quotes round it optional: sketch texts&#x27; words are built from it), comment?, favorite?: bool, new_name?: rename (references follow; an expression `new = value` renames to `new` and sets value, or sets `new` when the expression is just `new`); or delete: name; or changes: {name: expression, …} (existing parameters, checked together and rebuilt once, all or nothing) → changed?: {name: value} (with changes), recomputed: features rebuilt, restored: features whose earlier result for the same inputs was reused (e.g. a value set back), switched?: [{feature, name, suppressed}] (the configuration rules that switch a feature&#x27;s suppression and read a parameter whose value changed run in their order, as on activation; driven parameters and restrictions wait for a configuration edit or activation)</pre><p><a href="parameters.change.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;params&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/parameters.change.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/parameters.change.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.48.1 (current)</td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/parameters.change.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/parameters.change.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/parameters.change.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/parameters.change.html">0.42.0</a></li><li><a href="../../0.43.0/commands/parameters.change.html">0.43.0</a></li><li><a href="../../0.45.0/commands/parameters.change.html">0.45.0</a></li><li><a href="../../0.49.0/commands/parameters.change.html">0.49.0</a></li><li><a href="../../0.50.0/commands/parameters.change.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/" aria-current="true">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=body#commands"><span>body</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=browser#commands"><span>browser</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=construct#commands"><span>construct</span><small>24</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=drawing#commands"><span>drawing</span><small>124</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=file#commands"><span>file</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=frame#commands"><span>frame</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=inspect#commands"><span>inspect</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=parameters#commands" aria-current="true"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=select#commands"><span>select</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=sheet#commands"><span>sheet</span><small>17</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=sketch#commands"><span>sketch</span><small>137</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=view#commands"><span>view</span><small>52</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a></nav>
+  <h1>parameters.change</h1>
+  
+  
+  <div class="reference-markdown"><p>Change Parameters</p>
+<p><a href="/tool.cad.reference/solidcraft/0.48.1/commands/parameters.change.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.48.1/describe/parameters.change.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `parameters.change` takes, in the form it&rsquo;s read in: see [`ParamChangeParams`].</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>changes</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn&rsquo;t done this way. When given, no other key is read.</td>
+			</tr>
+			<tr>
+					<td><code>comment</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A note to show with the parameter.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>delete</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>expression</code></td>
+					<td><code>number | string | null</code></td>
+					<td>No</td>
+					<td>The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter&rsquo;s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>favorite</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>List it with the favourites, first, or not.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The parameter to change, by name: a user parameter, a sketch dimension or a feature&rsquo;s named input. Spaces at either end are dropped.; minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>new_name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>unit</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default: the parameter&rsquo;s own, or for a new one its value&rsquo;s unit, a length in the design&rsquo;s units.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number | string | null</code></td>
+					<td>No</td>
+					<td>Another name for `expression`, read when `expression` isn&rsquo;t a number or text.; default: <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;changes&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;delete&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;delete&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;expression&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;expression&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;value&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;new_name&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;favorite&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;comment&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;changes&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minProperties&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;comment&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A note to show with the parameter.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;delete&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;expression&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;favorite&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;List it with the favourites, first, or not.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;new_name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;unit&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ParamChangeParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `parameters.change` returns: one of three shapes, by what was asked.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="failedfeature"><code>FailedFeature</code><span class="hx:absolute hx:-mt-20" id="failedfeature"></span>
+    <a href="#failedfeature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A feature that failed to rebuild: its name and error.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>error</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Why it failed.</td>
+			</tr>
+			<tr>
+					<td><code>feature</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The feature&rsquo;s name.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="paramchangedone"><code>ParamChangedOne</code><span class="hx:absolute hx:-mt-20" id="paramchangedone"></span>
+    <a href="#paramchangedone" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>What changing one parameter returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>display_value</code></td>
+					<td><code>number | null</code></td>
+					<td>Yes</td>
+					<td>Its value in its own unit; `null` if it can&rsquo;t be worked out.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>errors</code></td>
+					<td><code>array&lt;FailedFeature&gt;</code></td>
+					<td>Yes</td>
+					<td>The features that failed to rebuild.</td>
+			</tr>
+			<tr>
+					<td><code>expression</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>The expression it has now; `null` when only its name, comment or favourite changed.</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The parameter&rsquo;s name now.</td>
+			</tr>
+			<tr>
+					<td><code>recomputed</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many features were rebuilt.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>restored</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many features reused an earlier result for the same inputs (a value set back).; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number | null</code></td>
+					<td>Yes</td>
+					<td>Its value in mm for a length and degrees for an angle, as in every reply; `null` if it can&rsquo;t be worked out.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>changed_through</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Set when `name = expression` set the parameter that the changed value&rsquo;s expression named: the name asked for.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>renamed</code></td>
+					<td><code>ParamRename | null</code></td>
+					<td>No</td>
+					<td>Set when the parameter was renamed (`new_name`, or `name = expression`).</td>
+			</tr>
+			<tr>
+					<td><code>switched</code></td>
+					<td><code>array&lt;SwitchedFeature&gt;</code></td>
+					<td>No</td>
+					<td>The features the configuration rules switched, when they did.</td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A text parameter&rsquo;s text.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="paramrename"><code>ParamRename</code><span class="hx:absolute hx:-mt-20" id="paramrename"></span>
+    <a href="#paramrename" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A parameter that was renamed.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>from</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The old name.</td>
+			</tr>
+			<tr>
+					<td><code>references_updated</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many expressions, feature inputs and dimensions were changed to use the new name.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>to</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The new name.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="switchedfeature"><code>SwitchedFeature</code><span class="hx:absolute hx:-mt-20" id="switchedfeature"></span>
+    <a href="#switchedfeature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A feature a configuration rule switched on or off.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>feature</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The feature&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>Its name; `null` if it is gone.</td>
+			</tr>
+			<tr>
+					<td><code>suppressed</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Whether it is suppressed now.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;FailedFeature&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature that failed to rebuild: its name and error.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;error&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why it failed.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feature&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The feature&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;feature&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;error&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ParamChangedOne&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What changing one parameter returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;changed_through&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Set when `name = expression` set the parameter that the changed value&#39;s expression named:\nthe name asked for.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;display_value&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its value in its own unit; `null` if it can&#39;t be worked out.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;errors&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The features that failed to rebuild.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/FailedFeature&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;expression&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The expression it has now; `null` when only its name, comment or favourite changed.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The parameter&#39;s name now.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;recomputed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many features were rebuilt.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;renamed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ParamRename&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Set when the parameter was renamed (`new_name`, or `name = expression`).&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;restored&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many features reused an earlier result for the same inputs (a value set back).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;switched&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The features the configuration rules switched, when they did.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/SwitchedFeature&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A text parameter&#39;s text.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its value in mm for a length and degrees for an angle, as in every reply; `null` if it\ncan&#39;t be worked out.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;expression&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;value&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;display_value&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;recomputed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;restored&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;errors&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ParamRename&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A parameter that was renamed.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The old name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;references_updated&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many expressions, feature inputs and dimensions were changed to use the new name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;from&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;to&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;references_updated&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;SwitchedFeature&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature a configuration rule switched on or off.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feature&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The feature&#39;s id.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; `null` if it is gone.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;suppressed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whether it is suppressed now.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;feature&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;suppressed&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A parameter was deleted (`delete`).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;deleted&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The deleted parameter&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;deleted&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Several parameters were set (`changes`).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;changed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each changed parameter&#39;s value, in mm for a length and degrees for an angle; `null`\nwhere it can&#39;t be worked out.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;errors&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The features that failed to rebuild.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/FailedFeature&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;recomputed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many features were rebuilt.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;restored&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many features reused an earlier result for the same inputs (a value set back).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;switched&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The features the configuration rules switched, when they did.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/SwitchedFeature&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;changed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;recomputed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;restored&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;errors&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ParamChangedOne&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One parameter was changed.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `parameters.change` returns: one of three shapes, by what was asked.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ParamChanged&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>name, expression (number or text), unit?: mm|cm|m|in|ft|deg|rad|&#34;&#34;|text (new parameters default to their value&#39;s unit, a length the design&#39;s units; a text parameter&#39;s expression is its text, quotes round it optional: sketch texts&#39; words are built from it), comment?, favorite?: bool, new_name?: rename (references follow; an expression `new = value` renames to `new` and sets value, or sets `new` when the expression is just `new`); or delete: name; or changes: {name: expression, …} (existing parameters, checked together and rebuilt once, all or nothing) → changed?: {name: value} (with changes), recomputed: features rebuilt, restored: features whose earlier result for the same inputs was reused (e.g. a value set back), switched?: [{feature, name, suppressed}] (the configuration rules that switch a feature&#39;s suppression and read a parameter whose value changed run in their order, as on activation; driven parameters and restrictions wait for a configuration edit or activation)</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;params&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;parameters.change&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Change Parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;MODIFY&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;name, expression (number or text), unit?: mm|cm|m|in|ft|deg|rad|\&#34;\&#34;|text (new parameters default to their value&#39;s unit, a length the design&#39;s units; a text parameter&#39;s expression is its text, quotes round it optional: sketch texts&#39; words are built from it), comment?, favorite?: bool, new_name?: rename (references follow; an expression `new = value` renames to `new` and sets value, or sets `new` when the expression is just `new`); or delete: name; or changes: {name: expression, …} (existing parameters, checked together and rebuilt once, all or nothing) → changed?: {name: value} (with changes), recomputed: features rebuilt, restored: features whose earlier result for the same inputs was reused (e.g. a value set back), switched?: [{feature, name, suppressed}] (the configuration rules that switch a feature&#39;s suppression and read a parameter whose value changed run in their order, as on activation; driven parameters and restrictions wait for a configuration edit or activation)&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;SOLID&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/parameters.change.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/parameters.change.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.48.1 (current)</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/parameters.change.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.43.0/commands/parameters.change.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.42.0/commands/parameters.change.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

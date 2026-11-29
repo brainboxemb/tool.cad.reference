@@ -8,15 +8,141 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad set_component_parameters – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/set_component_parameters.html" itemprop="url" />
+<title>set_component_parameters – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Options of inserted components
+Schema-only JSON Native command JSON Schema Sets an inserted (library or linked) component’s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {“command”: “set_component_parameters”}.
+Field Type Required here Description / constraints cmd &#34;set_component_parameters&#34; Yes component string Yes The component: its uid (C2; C0 the root) or name config string No Another configuration row to start from (not for a BUILD part: build_edit sets its row) parameters object No {option: an expression of this design’s parameters or a number}; null removes the component’s own value, so the configuration row’s holds; default: {} Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_component_parameters&#34;, &#34;component&#34;: &#34;Shelf board&#34;, &#34;parameters&#34;: { &#34;holes&#34;: null, &#34;length&#34;: &#34;600 mm&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets an inserted (library or linked) component&#39;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_component_parameters\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_component_parameters&#34;, &#34;component&#34;: &#34;Shelf board&#34;, &#34;parameters&#34;: { &#34;holes&#34;: null, &#34;length&#34;: &#34;600 mm&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_component_parameters&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;default&#34;: {}, &#34;description&#34;: &#34;{option: an expression of this design&#39;s parameters or a number}; null removes the component&#39;s own value, so the configuration row&#39;s holds&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;component&#34; ], &#34;title&#34;: &#34;set_component_parameters&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/set_component_parameters.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad set_component_parameters">
+<meta property="og:title" content="set_component_parameters">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Options of inserted components
+Schema-only JSON
+
+Native command JSON Schema
+    Sets an inserted (library or linked) component&rsquo;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_component_parameters&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;set_component_parameters&quot;
+					Yes
+					
+			
+			
+					component
+					string
+					Yes
+					The component: its uid (C2; C0 the root) or name
+			
+			
+					config
+					string
+					No
+					Another configuration row to start from (not for a BUILD part: build_edit sets its row)
+			
+			
+					parameters
+					object
+					No
+					{option: an expression of this design&rsquo;s parameters or a number}; null removes the component&rsquo;s own value, so the configuration row&rsquo;s holds; default: {}
+			
+	
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;set_component_parameters&#34;,
+    &#34;component&#34;: &#34;Shelf board&#34;,
+    &#34;parameters&#34;: {
+      &#34;holes&#34;: null,
+      &#34;length&#34;: &#34;600 mm&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Sets an inserted (library or linked) component&#39;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_component_parameters\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;set_component_parameters&#34;,
+      &#34;component&#34;: &#34;Shelf board&#34;,
+      &#34;parameters&#34;: {
+        &#34;holes&#34;: null,
+        &#34;length&#34;: &#34;600 mm&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_component_parameters&#34;
+    },
+    &#34;component&#34;: {
+      &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;config&#34;: {
+      &#34;description&#34;: &#34;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;parameters&#34;: {
+      &#34;additionalProperties&#34;: {
+        &#34;type&#34;: [
+          &#34;number&#34;,
+          &#34;string&#34;,
+          &#34;null&#34;
+        ]
+      },
+      &#34;default&#34;: {},
+      &#34;description&#34;: &#34;{option: an expression of this design&#39;s parameters or a number}; null removes the component&#39;s own value, so the configuration row&#39;s holds&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;component&#34;
+  ],
+  &#34;title&#34;: &#34;set_component_parameters&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +155,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad set_component_parameters">
+	<meta itemprop="name" content="set_component_parameters">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Options of inserted components
+Schema-only JSON Native command JSON Schema Sets an inserted (library or linked) component’s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {“command”: “set_component_parameters”}.
+Field Type Required here Description / constraints cmd &#34;set_component_parameters&#34; Yes component string Yes The component: its uid (C2; C0 the root) or name config string No Another configuration row to start from (not for a BUILD part: build_edit sets its row) parameters object No {option: an expression of this design’s parameters or a number}; null removes the component’s own value, so the configuration row’s holds; default: {} Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_component_parameters&#34;, &#34;component&#34;: &#34;Shelf board&#34;, &#34;parameters&#34;: { &#34;holes&#34;: null, &#34;length&#34;: &#34;600 mm&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets an inserted (library or linked) component&#39;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_component_parameters\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_component_parameters&#34;, &#34;component&#34;: &#34;Shelf board&#34;, &#34;parameters&#34;: { &#34;holes&#34;: null, &#34;length&#34;: &#34;600 mm&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_component_parameters&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;default&#34;: {}, &#34;description&#34;: &#34;{option: an expression of this design&#39;s parameters or a number}; null removes the component&#39;s own value, so the configuration row&#39;s holds&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;component&#34; ], &#34;title&#34;: &#34;set_component_parameters&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1065">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad set_component_parameters">
+	<meta name="twitter:title" content="set_component_parameters">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Options of inserted components
+Schema-only JSON Native command JSON Schema Sets an inserted (library or linked) component’s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {“command”: “set_component_parameters”}.
+Field Type Required here Description / constraints cmd &#34;set_component_parameters&#34; Yes component string Yes The component: its uid (C2; C0 the root) or name config string No Another configuration row to start from (not for a BUILD part: build_edit sets its row) parameters object No {option: an expression of this design’s parameters or a number}; null removes the component’s own value, so the configuration row’s holds; default: {} Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_component_parameters&#34;, &#34;component&#34;: &#34;Shelf board&#34;, &#34;parameters&#34;: { &#34;holes&#34;: null, &#34;length&#34;: &#34;600 mm&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets an inserted (library or linked) component&#39;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_component_parameters\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_component_parameters&#34;, &#34;component&#34;: &#34;Shelf board&#34;, &#34;parameters&#34;: { &#34;holes&#34;: null, &#34;length&#34;: &#34;600 mm&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_component_parameters&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;default&#34;: {}, &#34;description&#34;: &#34;{option: an expression of this design&#39;s parameters or a number}; null removes the component&#39;s own value, so the configuration row&#39;s holds&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;component&#34; ], &#34;title&#34;: &#34;set_component_parameters&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,154 +278,280 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="set_component_parameters.json">Native JSON</a></nav><h1>set_component_parameters</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Options of inserted components</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/set_component_parameters.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Sets an inserted (library or linked) component&#x27;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {&quot;command&quot;: &quot;set_component_parameters&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;set_component_parameters&quot;</code></td><td></td></tr><tr><td><code>component</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The component: its uid (C2; C0 the root) or name</td></tr><tr><td><code>config</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Another configuration row to start from (not for a BUILD part: build_edit sets its row)</td></tr><tr><td><code>parameters</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>{option: an expression of this design&#x27;s parameters or a number}; null removes the component&#x27;s own value, so the configuration row&#x27;s holds<div class="field-notes">Default: <code>{}</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;set_component_parameters&quot;,
-    &quot;component&quot;: &quot;Shelf board&quot;,
-    &quot;parameters&quot;: {
-      &quot;holes&quot;: null,
-      &quot;length&quot;: &quot;600 mm&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Sets an inserted (library or linked) component&#x27;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_component_parameters\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;set_component_parameters&quot;,
-      &quot;component&quot;: &quot;Shelf board&quot;,
-      &quot;parameters&quot;: {
-        &quot;holes&quot;: null,
-        &quot;length&quot;: &quot;600 mm&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;set_component_parameters&quot;
-    },
-    &quot;component&quot;: {
-      &quot;description&quot;: &quot;The component: its uid (C2; C0 the root) or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;config&quot;: {
-      &quot;description&quot;: &quot;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;parameters&quot;: {
-      &quot;additionalProperties&quot;: {
-        &quot;type&quot;: [
-          &quot;number&quot;,
-          &quot;string&quot;,
-          &quot;null&quot;
-        ]
-      },
-      &quot;default&quot;: {},
-      &quot;description&quot;: &quot;{option: an expression of this design&#x27;s parameters or a number}; null removes the component&#x27;s own value, so the configuration row&#x27;s holds&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;component&quot;
-  ],
-  &quot;title&quot;: &quot;set_component_parameters&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Options of inserted components</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>set_component_parameters</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/set_component_parameters.json">Native JSON</a>
+</p>
+<p>Options of inserted components</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/set_component_parameters.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sets an inserted (library or linked) component&rsquo;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_component_parameters&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>set_component_parameters</code></td>
-<td><code>component</code>, <code>parameters</code> ({option: expression or number; null removes the component's own value, so the row's holds}), <code>config</code> (another row to start from; not for a BUILD part, whose row is <code>build_edit</code>'s)</td>
-<td><code>component</code>, <code>name</code>, <code>part</code>, <code>moves</code>, <code>refused</code> and the component's options as <code>library_parts</code> gives them; undo step <code>Change Options of Shelf board</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_component_parameters&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The component: its uid (C2; C0 the root) or name</td>
+			</tr>
+			<tr>
+					<td><code>config</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Another configuration row to start from (not for a BUILD part: build_edit sets its row)</td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>{option: an expression of this design&rsquo;s parameters or a number}; null removes the component&rsquo;s own value, so the configuration row&rsquo;s holds; default: <code>{}</code></td>
+			</tr>
+	</tbody>
 </table>
-<h3>Component libraries &gt; Materials of inserted components</h3>
-<p>A component inserted with <code>insert_component</code>, from a library (<code>library</code>)
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;Shelf board&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#e6db74">&#34;600 mm&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sets an inserted (library or linked) component&#39;s options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_component_parameters\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;Shelf board&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#e6db74">&#34;600 mm&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component: its uid (C2; C0 the root) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: {},
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{option: an expression of this design&#39;s parameters or a number}; null removes the component&#39;s own value, so the configuration row&#39;s holds&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Options of inserted components</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_component_parameters</code></td>
+					<td><code>component</code>, <code>parameters</code> ({option: expression or number; null removes the component&rsquo;s own value, so the row&rsquo;s holds}), <code>config</code> (another row to start from; not for a BUILD part, whose row is <code>build_edit</code>&rsquo;s)</td>
+					<td><code>component</code>, <code>name</code>, <code>part</code>, <code>moves</code>, <code>refused</code> and the component&rsquo;s options as <code>library_parts</code> gives them; undo step <code>Change Options of Shelf board</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="component-libraries--materials-of-inserted-components">Component libraries &gt; Materials of inserted components<span class="hx:absolute hx:-mt-20" id="component-libraries--materials-of-inserted-components"></span>
+    <a href="#component-libraries--materials-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A component inserted with <code>insert_component</code>, from a library (<code>library</code>)
 or a file (<code>path</code>), linked or as a copy, has the materials and
 appearances its source design gives its bodies, so that its masses,
 parts list and looks are those of the source:</p>
 <ul>
 <li><strong>Linked with options</strong> (<code>parameters</code>, <a href="#options-of-inserted-components">Options of inserted
-components</a>, mitcad#1923): the derived
-part's bodies take what the source design, in the part's row and
+components</a>
+, mitcad#1923): the derived
+part&rsquo;s bodies take what the source design, in the part&rsquo;s row and
 values, gives them, by the same rules: when it is inserted, when its
 source is read again (<code>update_library_parts</code> with another version or
 row, <code>update_links</code> and <code>update_link</code> for a linked file that changed)
 and when <code>set_component_parameters</code> changes its row. To know which
 bodies the source shows, its design is evaluated once more then, unless
 it gives no body a material or an appearance. What it gave each body is
-recorded on the component's link (<code>given</code>); a body whose material or
+recorded on the component&rsquo;s link (<code>given</code>); a body whose material or
 appearance was set by hand, or by a binding, keeps it. Changed values
 of its options alone do not read the materials again. A copy has the
-design's own parameters and takes no options (<code>&quot;link&quot;: false</code> with
+design&rsquo;s own parameters and takes no options (<code>&quot;link&quot;: false</code> with
 <code>parameters</code> is refused); it brings its materials as every copy does.</li>
 </ul>
-<h2>Options of inserted components</h2>
-<ul>
-<li><strong>The source's rules hold.</strong> A <strong>bound</strong> value (its expression names
-this design's parameters, or it is one) is never moved; a <strong>constant</strong>
+<h2 data-hextra-search-id="options-of-inserted-components">Options of inserted components<span class="hx:absolute hx:-mt-20" id="options-of-inserted-components"></span>
+    <a href="#options-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>The source&rsquo;s rules hold.</strong> A <strong>bound</strong> value (its expression names
+this design&rsquo;s parameters, or it is one) is never moved; a <strong>constant</strong>
 is. The cascade runs when the options are set (insert,
 <code>set_component_parameters</code>, <code>update_library_parts</code>, <code>update_links</code>):
 the constants it moves are written into the part and listed in <code>moves</code>
 (<code>option</code>, <code>from</code>, <code>to</code>, <code>from_expression</code>, <code>to_expression</code>, <code>rule</code>,
 <code>text</code>: <code>Length 1500 mm → 1000 mm: Black is short</code>). When a bound value
 breaks a rule, the part fails with the rule (<code>the rule Black is short: …</code>): the component has the error status of a failed feature, the answers
-give it as <code>refused</code> (<code>rule</code>, <code>message</code>, <code>text</code>), and the design's own
+give it as <code>refused</code> (<code>rule</code>, <code>message</code>, <code>text</code>), and the design&rsquo;s own
 change (<code>set_parameter</code> of the bound parameter) goes through. A constant
 that a later change of a bound value no longer allows is moved in the
 evaluation, with a warning on the part.</li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>configure</code></td>
-<td><code>component</code> (an inserted component or a BUILD part) and optional <code>parameters</code> (values to try, by option, as <code>set_component_parameters</code> takes them)</td>
-<td>the <code>configure</code> answer (<code>options</code>, <code>row</code>, <code>designation_values</code>, <code>moves</code>, <code>refused</code>, <code>problems</code>) for that component's source with its values, and <code>designation</code>; its bound options are <code>driven</code> and have <code>bound</code> true and <code>parameter</code> (the expression). The tried constants may move; nothing changes</td>
-</tr>
-<tr>
-<td><code>library_parts</code>, <code>parts_list</code></td>
-<td></td>
-<td>a component with options has <code>options</code>: <code>part</code>, <code>source</code>, <code>config</code>, <code>parameters</code> (its values as written: the part's own expression, or the name of the design's parameter), <code>row</code>, <code>designation</code>, <code>error</code> (the rule a bound value breaks, or why the source cannot be made; null) and <code>options</code> (as the <code>configure</code> query's)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>component</code> (an inserted component or a BUILD part) and optional <code>parameters</code> (values to try, by option, as <code>set_component_parameters</code> takes them)</td>
+					<td>the <code>configure</code> answer (<code>options</code>, <code>row</code>, <code>designation_values</code>, <code>moves</code>, <code>refused</code>, <code>problems</code>) for that component&rsquo;s source with its values, and <code>designation</code>; its bound options are <code>driven</code> and have <code>bound</code> true and <code>parameter</code> (the expression). The tried constants may move; nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>library_parts</code>, <code>parts_list</code></td>
+					<td></td>
+					<td>a component with options has <code>options</code>: <code>part</code>, <code>source</code>, <code>config</code>, <code>parameters</code> (its values as written: the part&rsquo;s own expression, or the name of the design&rsquo;s parameter), <code>row</code>, <code>designation</code>, <code>error</code> (the rule a bound value breaks, or why the source cannot be made; null) and <code>options</code> (as the <code>configure</code> query&rsquo;s)</td>
+			</tr>
+	</tbody>
 </table>
-<p><strong>A part's rows (mitcad#1812).</strong> The <code>configure</code> query with <code>component</code>
+<p><strong>A part&rsquo;s rows (mitcad#1812).</strong> The <code>configure</code> query with <code>component</code>
 also gives the rows a derived part may take, for its edit panel:
-<code>rows</code> (the source's configuration rows' names, in the table's order;
-empty for a source without rows), <code>config</code> (the part's own row, null
-when it takes the source's default) and <code>default_row</code> (that default,
-null without rows). A BUILD part changes its row with <code>build_edit</code>'s
-<code>config</code>, another component with <code>set_component_parameters</code>' <code>config</code>.
-It also gives <code>closed</code> (mitcad#1950): whether the source's table is
-closed, so that the edit panel offers an open table's options beside its
-rows (a part cut to length's L beside its stock rows) and a closed
-table's by its rows only, but for its <code>open</code> options (mitcad#1950), which
+<code>rows</code> (the source&rsquo;s configuration rows&rsquo; names, in the table&rsquo;s order;
+empty for a source without rows), <code>config</code> (the part&rsquo;s own row, null
+when it takes the source&rsquo;s default) and <code>default_row</code> (that default,
+null without rows). A BUILD part changes its row with <code>build_edit</code>&rsquo;s
+<code>config</code>, another component with <code>set_component_parameters</code>&rsquo; <code>config</code>.
+It also gives <code>closed</code> (mitcad#1950): whether the source&rsquo;s table is
+closed, so that the edit panel offers an open table&rsquo;s options beside its
+rows (a part cut to length&rsquo;s L beside its stock rows) and a closed
+table&rsquo;s by its rows only, but for its <code>open</code> options (mitcad#1950), which
 the answer lists and the panel offers beside the rows.</p>
-<h2>BUILD: a part's automatic name</h2>
-<p>A placed BUILD part is named after its designation (<code>Profile 30x30 B8 L=1000</code>, the library's pattern with the part's values; a second part of
+<h2 data-hextra-search-id="build-a-parts-automatic-name">BUILD: a part&rsquo;s automatic name<span class="hx:absolute hx:-mt-20" id="build-a-parts-automatic-name"></span>
+    <a href="#build-a-parts-automatic-name" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A placed BUILD part is named after its designation (<code>Profile 30x30 B8 L=1000</code>, the library&rsquo;s pattern with the part&rsquo;s values; a second part of
 the same designation <code>… L=1000 (1)</code>, as a free component name). The name
 follows the designation while it is automatic:</p>
 <ul>
@@ -298,8 +559,11 @@ follows the designation while it is automatic:</p>
 version changed, <code>set_component_parameters</code>, <code>update_links</code>), with the
 same comparison: its old designation, or that with <code> (k)</code>.</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

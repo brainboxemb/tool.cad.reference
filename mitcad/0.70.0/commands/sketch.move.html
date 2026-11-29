@@ -8,15 +8,369 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch.move – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.move.html" itemprop="url" />
+<title>sketch.move – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {“command”: “sketch.move”}.
+Field Type Required here Description / constraints cmd &#34;sketch.move&#34; Yes sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; by array&lt;number&gt; No An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters); minItems: 2; maxItems: 2 copy boolean No Copies instead of moving; default: false entities array&lt;string&gt; No The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both from string | array&lt;number&gt; No Point to Point: from: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) hold array&lt;object&gt; No Constraints added after the move where it was dropped; a moved entity stands for its copy rotate object No A rotation {“center”: a point input of numbers or an existing point (left out: the entities’ middle), “angle”: radians} texts array&lt;string&gt; No The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused to string | array&lt;number&gt; No Point to Point: to: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) Structure: by Array item — number Structure: entities Array item — string Structure: from oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Structure: hold Array item — object: A constraint as in the sketch definition, without id; model_reference {“feature”: “sketch”} gives each type’s fields type — string (required in this object): enum: [&#34;coincident&#34;, &#34;horizontal&#34;, &#34;vertical&#34;, &#34;horizontal_points&#34;, &#34;vertical_points&#34;, &#34;parallel&#34;, &#34;perpendicular&#34;, &#34;collinear&#34;, &#34;tangent&#34;, &#34;smooth&#34;, &#34;equal&#34;, &#34;concentric&#34;, &#34;midpoint&#34;, &#34;symmetric&#34;, &#34;equal_spacing&#34;] Structure: rotate angle — number (required in this object): Radians center — string \| array&lt;number&gt;: The pivot: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Structure: texts Array item — string Structure: to oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Upstream examples (not replay-verified) [ { &#34;by&#34;: [ 10, 0 ], &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;entities&#34;: [ &#34;c3&#34;, &#34;c4&#34; ], &#34;sketch&#34;: &#34;F1&#34; }, { &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;copy&#34;: true, &#34;entities&#34;: [ &#34;c3&#34; ], &#34;rotate&#34;: { &#34;angle&#34;: 0.5 }, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.move\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;by&#34;: [ 10, 0 ], &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;entities&#34;: [ &#34;c3&#34;, &#34;c4&#34; ], &#34;sketch&#34;: &#34;F1&#34; }, { &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;copy&#34;: true, &#34;entities&#34;: [ &#34;c3&#34; ], &#34;rotate&#34;: { &#34;angle&#34;: 0.5 }, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;by&#34;: { &#34;description&#34;: &#34;An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.move&#34; }, &#34;copy&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Copies instead of moving&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;entities&#34;: { &#34;description&#34;: &#34;The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;from&#34;: { &#34;description&#34;: &#34;Point to Point: from: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;hold&#34;: { &#34;description&#34;: &#34;Constraints added after the move where it was dropped; a moved entity stands for its copy&#34;, &#34;items&#34;: { &#34;description&#34;: &#34;A constraint as in the sketch definition, without id; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;coincident&#34;, &#34;horizontal&#34;, &#34;vertical&#34;, &#34;horizontal_points&#34;, &#34;vertical_points&#34;, &#34;parallel&#34;, &#34;perpendicular&#34;, &#34;collinear&#34;, &#34;tangent&#34;, &#34;smooth&#34;, &#34;equal&#34;, &#34;concentric&#34;, &#34;midpoint&#34;, &#34;symmetric&#34;, &#34;equal_spacing&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rotate&#34;: { &#34;description&#34;: &#34;A rotation {\&#34;center\&#34;: a point input of numbers or an existing point (left out: the entities&#39; middle), \&#34;angle\&#34;: radians}&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;description&#34;: &#34;Radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;center&#34;: { &#34;description&#34;: &#34;The pivot: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;angle&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;texts&#34;: { &#34;description&#34;: &#34;The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;to&#34;: { &#34;description&#34;: &#34;Point to Point: to: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34; ], &#34;title&#34;: &#34;sketch.move&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.move.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch.move">
+<meta property="og:title" content="sketch.move">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.move&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;sketch.move&quot;
+					Yes
+					
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					by
+					array&lt;number&gt;
+					No
+					An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters); minItems: 2; maxItems: 2
+			
+			
+					copy
+					boolean
+					No
+					Copies instead of moving; default: false
+			
+			
+					entities
+					array&lt;string&gt;
+					No
+					The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both
+			
+			
+					from
+					string | array&lt;number&gt;
+					No
+					Point to Point: from: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)
+			
+			
+					hold
+					array&lt;object&gt;
+					No
+					Constraints added after the move where it was dropped; a moved entity stands for its copy
+			
+			
+					rotate
+					object
+					No
+					A rotation {&ldquo;center&rdquo;: a point input of numbers or an existing point (left out: the entities&rsquo; middle), &ldquo;angle&rdquo;: radians}
+			
+			
+					texts
+					array&lt;string&gt;
+					No
+					The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused
+			
+			
+					to
+					string | array&lt;number&gt;
+					No
+					Point to Point: to: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)
+			
+	
+
+Structure: by
+    
+Array item — number
+
+Structure: entities
+    
+Array item — string
+
+Structure: from
+    
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2
+
+Array item — number
+
+
+
+Structure: hold
+    
+Array item — object: A constraint as in the sketch definition, without id; model_reference {&ldquo;feature&rdquo;: &ldquo;sketch&rdquo;} gives each type&rsquo;s fields
+
+type — string (required in this object): enum: [&quot;coincident&quot;, &quot;horizontal&quot;, &quot;vertical&quot;, &quot;horizontal_points&quot;, &quot;vertical_points&quot;, &quot;parallel&quot;, &quot;perpendicular&quot;, &quot;collinear&quot;, &quot;tangent&quot;, &quot;smooth&quot;, &quot;equal&quot;, &quot;concentric&quot;, &quot;midpoint&quot;, &quot;symmetric&quot;, &quot;equal_spacing&quot;]
+
+
+
+Structure: rotate
+    
+angle — number (required in this object): Radians
+center — string \| array&lt;number&gt;: The pivot: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)
+
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2
+
+Array item — number
+
+
+
+
+
+Structure: texts
+    
+Array item — string
+
+Structure: to
+    
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2
+
+Array item — number
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;by&#34;: [
+      10,
+      0
+    ],
+    &#34;cmd&#34;: &#34;sketch.move&#34;,
+    &#34;entities&#34;: [
+      &#34;c3&#34;,
+      &#34;c4&#34;
+    ],
+    &#34;sketch&#34;: &#34;F1&#34;
+  },
+  {
+    &#34;cmd&#34;: &#34;sketch.move&#34;,
+    &#34;copy&#34;: true,
+    &#34;entities&#34;: [
+      &#34;c3&#34;
+    ],
+    &#34;rotate&#34;: {
+      &#34;angle&#34;: 0.5
+    },
+    &#34;sketch&#34;: &#34;F1&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.move\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;by&#34;: [
+        10,
+        0
+      ],
+      &#34;cmd&#34;: &#34;sketch.move&#34;,
+      &#34;entities&#34;: [
+        &#34;c3&#34;,
+        &#34;c4&#34;
+      ],
+      &#34;sketch&#34;: &#34;F1&#34;
+    },
+    {
+      &#34;cmd&#34;: &#34;sketch.move&#34;,
+      &#34;copy&#34;: true,
+      &#34;entities&#34;: [
+        &#34;c3&#34;
+      ],
+      &#34;rotate&#34;: {
+        &#34;angle&#34;: 0.5
+      },
+      &#34;sketch&#34;: &#34;F1&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;by&#34;: {
+      &#34;description&#34;: &#34;An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.move&#34;
+    },
+    &#34;copy&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Copies instead of moving&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;entities&#34;: {
+      &#34;description&#34;: &#34;The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;from&#34;: {
+      &#34;description&#34;: &#34;Point to Point: from: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      ]
+    },
+    &#34;hold&#34;: {
+      &#34;description&#34;: &#34;Constraints added after the move where it was dropped; a moved entity stands for its copy&#34;,
+      &#34;items&#34;: {
+        &#34;description&#34;: &#34;A constraint as in the sketch definition, without id; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;,
+        &#34;properties&#34;: {
+          &#34;type&#34;: {
+            &#34;enum&#34;: [
+              &#34;coincident&#34;,
+              &#34;horizontal&#34;,
+              &#34;vertical&#34;,
+              &#34;horizontal_points&#34;,
+              &#34;vertical_points&#34;,
+              &#34;parallel&#34;,
+              &#34;perpendicular&#34;,
+              &#34;collinear&#34;,
+              &#34;tangent&#34;,
+              &#34;smooth&#34;,
+              &#34;equal&#34;,
+              &#34;concentric&#34;,
+              &#34;midpoint&#34;,
+              &#34;symmetric&#34;,
+              &#34;equal_spacing&#34;
+            ],
+            &#34;type&#34;: &#34;string&#34;
+          }
+        },
+        &#34;required&#34;: [
+          &#34;type&#34;
+        ],
+        &#34;type&#34;: &#34;object&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;rotate&#34;: {
+      &#34;description&#34;: &#34;A rotation {\&#34;center\&#34;: a point input of numbers or an existing point (left out: the entities&#39; middle), \&#34;angle\&#34;: radians}&#34;,
+      &#34;properties&#34;: {
+        &#34;angle&#34;: {
+          &#34;description&#34;: &#34;Radians&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;center&#34;: {
+          &#34;description&#34;: &#34;The pivot: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;,
+          &#34;oneOf&#34;: [
+            {
+              &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+              &#34;type&#34;: &#34;string&#34;
+            },
+            {
+              &#34;items&#34;: {
+                &#34;type&#34;: &#34;number&#34;
+              },
+              &#34;maxItems&#34;: 2,
+              &#34;minItems&#34;: 2,
+              &#34;type&#34;: &#34;array&#34;
+            }
+          ]
+        }
+      },
+      &#34;required&#34;: [
+        &#34;angle&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;texts&#34;: {
+      &#34;description&#34;: &#34;The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;to&#34;: {
+      &#34;description&#34;: &#34;Point to Point: to: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.move&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +383,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch.move">
+	<meta itemprop="name" content="sketch.move">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {“command”: “sketch.move”}.
+Field Type Required here Description / constraints cmd &#34;sketch.move&#34; Yes sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; by array&lt;number&gt; No An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters); minItems: 2; maxItems: 2 copy boolean No Copies instead of moving; default: false entities array&lt;string&gt; No The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both from string | array&lt;number&gt; No Point to Point: from: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) hold array&lt;object&gt; No Constraints added after the move where it was dropped; a moved entity stands for its copy rotate object No A rotation {“center”: a point input of numbers or an existing point (left out: the entities’ middle), “angle”: radians} texts array&lt;string&gt; No The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused to string | array&lt;number&gt; No Point to Point: to: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) Structure: by Array item — number Structure: entities Array item — string Structure: from oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Structure: hold Array item — object: A constraint as in the sketch definition, without id; model_reference {“feature”: “sketch”} gives each type’s fields type — string (required in this object): enum: [&#34;coincident&#34;, &#34;horizontal&#34;, &#34;vertical&#34;, &#34;horizontal_points&#34;, &#34;vertical_points&#34;, &#34;parallel&#34;, &#34;perpendicular&#34;, &#34;collinear&#34;, &#34;tangent&#34;, &#34;smooth&#34;, &#34;equal&#34;, &#34;concentric&#34;, &#34;midpoint&#34;, &#34;symmetric&#34;, &#34;equal_spacing&#34;] Structure: rotate angle — number (required in this object): Radians center — string \| array&lt;number&gt;: The pivot: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Structure: texts Array item — string Structure: to oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Upstream examples (not replay-verified) [ { &#34;by&#34;: [ 10, 0 ], &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;entities&#34;: [ &#34;c3&#34;, &#34;c4&#34; ], &#34;sketch&#34;: &#34;F1&#34; }, { &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;copy&#34;: true, &#34;entities&#34;: [ &#34;c3&#34; ], &#34;rotate&#34;: { &#34;angle&#34;: 0.5 }, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.move\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;by&#34;: [ 10, 0 ], &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;entities&#34;: [ &#34;c3&#34;, &#34;c4&#34; ], &#34;sketch&#34;: &#34;F1&#34; }, { &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;copy&#34;: true, &#34;entities&#34;: [ &#34;c3&#34; ], &#34;rotate&#34;: { &#34;angle&#34;: 0.5 }, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;by&#34;: { &#34;description&#34;: &#34;An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.move&#34; }, &#34;copy&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Copies instead of moving&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;entities&#34;: { &#34;description&#34;: &#34;The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;from&#34;: { &#34;description&#34;: &#34;Point to Point: from: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;hold&#34;: { &#34;description&#34;: &#34;Constraints added after the move where it was dropped; a moved entity stands for its copy&#34;, &#34;items&#34;: { &#34;description&#34;: &#34;A constraint as in the sketch definition, without id; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;coincident&#34;, &#34;horizontal&#34;, &#34;vertical&#34;, &#34;horizontal_points&#34;, &#34;vertical_points&#34;, &#34;parallel&#34;, &#34;perpendicular&#34;, &#34;collinear&#34;, &#34;tangent&#34;, &#34;smooth&#34;, &#34;equal&#34;, &#34;concentric&#34;, &#34;midpoint&#34;, &#34;symmetric&#34;, &#34;equal_spacing&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rotate&#34;: { &#34;description&#34;: &#34;A rotation {\&#34;center\&#34;: a point input of numbers or an existing point (left out: the entities&#39; middle), \&#34;angle\&#34;: radians}&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;description&#34;: &#34;Radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;center&#34;: { &#34;description&#34;: &#34;The pivot: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;angle&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;texts&#34;: { &#34;description&#34;: &#34;The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;to&#34;: { &#34;description&#34;: &#34;Point to Point: to: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34; ], &#34;title&#34;: &#34;sketch.move&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="4981">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch.move">
+	<meta name="twitter:title" content="sketch.move">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {“command”: “sketch.move”}.
+Field Type Required here Description / constraints cmd &#34;sketch.move&#34; Yes sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; by array&lt;number&gt; No An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters); minItems: 2; maxItems: 2 copy boolean No Copies instead of moving; default: false entities array&lt;string&gt; No The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both from string | array&lt;number&gt; No Point to Point: from: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) hold array&lt;object&gt; No Constraints added after the move where it was dropped; a moved entity stands for its copy rotate object No A rotation {“center”: a point input of numbers or an existing point (left out: the entities’ middle), “angle”: radians} texts array&lt;string&gt; No The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused to string | array&lt;number&gt; No Point to Point: to: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) Structure: by Array item — number Structure: entities Array item — string Structure: from oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Structure: hold Array item — object: A constraint as in the sketch definition, without id; model_reference {“feature”: “sketch”} gives each type’s fields type — string (required in this object): enum: [&#34;coincident&#34;, &#34;horizontal&#34;, &#34;vertical&#34;, &#34;horizontal_points&#34;, &#34;vertical_points&#34;, &#34;parallel&#34;, &#34;perpendicular&#34;, &#34;collinear&#34;, &#34;tangent&#34;, &#34;smooth&#34;, &#34;equal&#34;, &#34;concentric&#34;, &#34;midpoint&#34;, &#34;symmetric&#34;, &#34;equal_spacing&#34;] Structure: rotate angle — number (required in this object): Radians center — string \| array&lt;number&gt;: The pivot: an existing point “p&lt;n&gt;”, or [x, y] in mm (numbers: it is read once and cannot follow parameters) oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Structure: texts Array item — string Structure: to oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number Upstream examples (not replay-verified) [ { &#34;by&#34;: [ 10, 0 ], &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;entities&#34;: [ &#34;c3&#34;, &#34;c4&#34; ], &#34;sketch&#34;: &#34;F1&#34; }, { &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;copy&#34;: true, &#34;entities&#34;: [ &#34;c3&#34; ], &#34;rotate&#34;: { &#34;angle&#34;: 0.5 }, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.move\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;by&#34;: [ 10, 0 ], &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;entities&#34;: [ &#34;c3&#34;, &#34;c4&#34; ], &#34;sketch&#34;: &#34;F1&#34; }, { &#34;cmd&#34;: &#34;sketch.move&#34;, &#34;copy&#34;: true, &#34;entities&#34;: [ &#34;c3&#34; ], &#34;rotate&#34;: { &#34;angle&#34;: 0.5 }, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;by&#34;: { &#34;description&#34;: &#34;An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.move&#34; }, &#34;copy&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Copies instead of moving&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;entities&#34;: { &#34;description&#34;: &#34;The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;from&#34;: { &#34;description&#34;: &#34;Point to Point: from: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;hold&#34;: { &#34;description&#34;: &#34;Constraints added after the move where it was dropped; a moved entity stands for its copy&#34;, &#34;items&#34;: { &#34;description&#34;: &#34;A constraint as in the sketch definition, without id; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;coincident&#34;, &#34;horizontal&#34;, &#34;vertical&#34;, &#34;horizontal_points&#34;, &#34;vertical_points&#34;, &#34;parallel&#34;, &#34;perpendicular&#34;, &#34;collinear&#34;, &#34;tangent&#34;, &#34;smooth&#34;, &#34;equal&#34;, &#34;concentric&#34;, &#34;midpoint&#34;, &#34;symmetric&#34;, &#34;equal_spacing&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rotate&#34;: { &#34;description&#34;: &#34;A rotation {\&#34;center\&#34;: a point input of numbers or an existing point (left out: the entities&#39; middle), \&#34;angle\&#34;: radians}&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;description&#34;: &#34;Radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;center&#34;: { &#34;description&#34;: &#34;The pivot: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;angle&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;texts&#34;: { &#34;description&#34;: &#34;The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;to&#34;: { &#34;description&#34;: &#34;Point to Point: to: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34; ], &#34;title&#34;: &#34;sketch.move&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,225 +506,441 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.move.json">Native JSON</a></nav><h1>sketch.move</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch.move.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {&quot;command&quot;: &quot;sketch.move&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch.move&quot;</code></td><td></td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sketch (a planar sketch&#x27;s uid)</td></tr><tr><td><code>by</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>copy</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Copies instead of moving<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>entities</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>from</code><br><span class="optional-badge">Not required here</span></td><td><code>string | array&lt;number&gt;</code></td><td>Point to Point: from: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>hold</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;object&gt;</code></td><td>Constraints added after the move where it was dropped; a moved entity stands for its copy<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">A constraint as in the sketch definition, without id; model_reference {&quot;feature&quot;: &quot;sketch&quot;} gives each type&#x27;s fields</div><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;coincident&quot;</code>, <code>&quot;horizontal&quot;</code>, <code>&quot;vertical&quot;</code>, <code>&quot;horizontal_points&quot;</code>, <code>&quot;vertical_points&quot;</code>, <code>&quot;parallel&quot;</code>, <code>&quot;perpendicular&quot;</code>, <code>&quot;collinear&quot;</code>, <code>&quot;tangent&quot;</code>, <code>&quot;smooth&quot;</code>, <code>&quot;equal&quot;</code>, <code>&quot;concentric&quot;</code>, <code>&quot;midpoint&quot;</code>, <code>&quot;symmetric&quot;</code>, <code>&quot;equal_spacing&quot;</code></div></li></ul></li></ul></details></td></tr><tr><td><code>rotate</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A rotation {&quot;center&quot;: a point input of numbers or an existing point (left out: the entities&#x27; middle), &quot;angle&quot;: radians}<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>angle</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Radians</div></li><li><code>center</code> <span class="nested-type"><code>string | array&lt;number&gt;</code></span> <div class="nested-description">The pivot: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)</div><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li></ul></details></td></tr><tr><td><code>texts</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>to</code><br><span class="optional-badge">Not required here</span></td><td><code>string | array&lt;number&gt;</code></td><td>Point to Point: to: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;by&quot;: [
-      10,
-      0
-    ],
-    &quot;cmd&quot;: &quot;sketch.move&quot;,
-    &quot;entities&quot;: [
-      &quot;c3&quot;,
-      &quot;c4&quot;
-    ],
-    &quot;sketch&quot;: &quot;F1&quot;
-  },
-  {
-    &quot;cmd&quot;: &quot;sketch.move&quot;,
-    &quot;copy&quot;: true,
-    &quot;entities&quot;: [
-      &quot;c3&quot;
-    ],
-    &quot;rotate&quot;: {
-      &quot;angle&quot;: 0.5
-    },
-    &quot;sketch&quot;: &quot;F1&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.move\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;by&quot;: [
-        10,
-        0
-      ],
-      &quot;cmd&quot;: &quot;sketch.move&quot;,
-      &quot;entities&quot;: [
-        &quot;c3&quot;,
-        &quot;c4&quot;
-      ],
-      &quot;sketch&quot;: &quot;F1&quot;
-    },
-    {
-      &quot;cmd&quot;: &quot;sketch.move&quot;,
-      &quot;copy&quot;: true,
-      &quot;entities&quot;: [
-        &quot;c3&quot;
-      ],
-      &quot;rotate&quot;: {
-        &quot;angle&quot;: 0.5
-      },
-      &quot;sketch&quot;: &quot;F1&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;by&quot;: {
-      &quot;description&quot;: &quot;An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch.move&quot;
-    },
-    &quot;copy&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Copies instead of moving&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;entities&quot;: {
-      &quot;description&quot;: &quot;The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;from&quot;: {
-      &quot;description&quot;: &quot;Point to Point: from: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ]
-    },
-    &quot;hold&quot;: {
-      &quot;description&quot;: &quot;Constraints added after the move where it was dropped; a moved entity stands for its copy&quot;,
-      &quot;items&quot;: {
-        &quot;description&quot;: &quot;A constraint as in the sketch definition, without id; model_reference {\&quot;feature\&quot;: \&quot;sketch\&quot;} gives each type&#x27;s fields&quot;,
-        &quot;properties&quot;: {
-          &quot;type&quot;: {
-            &quot;enum&quot;: [
-              &quot;coincident&quot;,
-              &quot;horizontal&quot;,
-              &quot;vertical&quot;,
-              &quot;horizontal_points&quot;,
-              &quot;vertical_points&quot;,
-              &quot;parallel&quot;,
-              &quot;perpendicular&quot;,
-              &quot;collinear&quot;,
-              &quot;tangent&quot;,
-              &quot;smooth&quot;,
-              &quot;equal&quot;,
-              &quot;concentric&quot;,
-              &quot;midpoint&quot;,
-              &quot;symmetric&quot;,
-              &quot;equal_spacing&quot;
-            ],
-            &quot;type&quot;: &quot;string&quot;
-          }
-        },
-        &quot;required&quot;: [
-          &quot;type&quot;
-        ],
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;rotate&quot;: {
-      &quot;description&quot;: &quot;A rotation {\&quot;center\&quot;: a point input of numbers or an existing point (left out: the entities&#x27; middle), \&quot;angle\&quot;: radians}&quot;,
-      &quot;properties&quot;: {
-        &quot;angle&quot;: {
-          &quot;description&quot;: &quot;Radians&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;center&quot;: {
-          &quot;description&quot;: &quot;The pivot: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&quot;,
-          &quot;oneOf&quot;: [
-            {
-              &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            {
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 2,
-              &quot;minItems&quot;: 2,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          ]
-        }
-      },
-      &quot;required&quot;: [
-        &quot;angle&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;texts&quot;: {
-      &quot;description&quot;: &quot;The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;to&quot;: {
-      &quot;description&quot;: &quot;Point to Point: to: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;
-  ],
-  &quot;title&quot;: &quot;sketch.move&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Sketch commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch.move</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/sketch.move.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/sketch.move.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.move&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch.move</code></td>
-<td><code>entities</code> and/or <code>texts</code> (texts moved or copied with them, mitcad#1911; see <a href="#moving-and-copying-texts">Moving and copying texts</a>), and <code>by</code> [dx, dy], or <code>from</code> and <code>to</code> (point inputs: Point to Point, by <code>to</code> − <code>from</code>, both read before the move; mitcad#1563), or <code>rotate</code> {<code>center</code> (point input; left out: the entities' middle, mitcad#1563), <code>angle</code>}; <code>copy</code>; <code>hold</code> (constraints added after the move where it was dropped, a moved entity standing for its copy, mitcad#1645; see <a href="#holding-moved-geometry-where-it-was-dropped">Holding moved geometry where it was dropped</a>); a move is read once: a coordinate written as an expression in <code>by</code>, <code>from</code>, <code>to</code> or <code>rotate</code>'s <code>center</code> is refused in words (mitcad#1912)</td>
-<td>a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities; a derived offset's curves move their source chain, their copies are ordinary curves; <code>made</code> lists the copies; a rotation turns what holds the moved geometry to the axes, see <a href="#rotating-sketch-geometry">Rotating sketch geometry</a></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.move&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>by</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters); minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>copy</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Copies instead of moving; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>entities</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both</td>
+			</tr>
+			<tr>
+					<td><code>from</code></td>
+					<td><code>string | array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Point to Point: from: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)</td>
+			</tr>
+			<tr>
+					<td><code>hold</code></td>
+					<td><code>array&lt;object&gt;</code></td>
+					<td>No</td>
+					<td>Constraints added after the move where it was dropped; a moved entity stands for its copy</td>
+			</tr>
+			<tr>
+					<td><code>rotate</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A rotation {&ldquo;center&rdquo;: a point input of numbers or an existing point (left out: the entities&rsquo; middle), &ldquo;angle&rdquo;: radians}</td>
+			</tr>
+			<tr>
+					<td><code>texts</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused</td>
+			</tr>
+			<tr>
+					<td><code>to</code></td>
+					<td><code>string | array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Point to Point: to: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Feature definitions &gt; sketch</h3>
+<h3 data-hextra-search-id="structure-by">Structure: <code>by</code><span class="hx:absolute hx:-mt-20" id="structure-by"></span>
+    <a href="#structure-by" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-entities">Structure: <code>entities</code><span class="hx:absolute hx:-mt-20" id="structure-entities"></span>
+    <a href="#structure-entities" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-from">Structure: <code>from</code><span class="hx:absolute hx:-mt-20" id="structure-from"></span>
+    <a href="#structure-from" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-hold">Structure: <code>hold</code><span class="hx:absolute hx:-mt-20" id="structure-hold"></span>
+    <a href="#structure-hold" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code>: A constraint as in the sketch definition, without id; model_reference {&ldquo;feature&rdquo;: &ldquo;sketch&rdquo;} gives each type&rsquo;s fields
+<ul>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;coincident&quot;, &quot;horizontal&quot;, &quot;vertical&quot;, &quot;horizontal_points&quot;, &quot;vertical_points&quot;, &quot;parallel&quot;, &quot;perpendicular&quot;, &quot;collinear&quot;, &quot;tangent&quot;, &quot;smooth&quot;, &quot;equal&quot;, &quot;concentric&quot;, &quot;midpoint&quot;, &quot;symmetric&quot;, &quot;equal_spacing&quot;]</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-rotate">Structure: <code>rotate</code><span class="hx:absolute hx:-mt-20" id="structure-rotate"></span>
+    <a href="#structure-rotate" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>angle</code> — <code>number</code> (required in this object): Radians</li>
+<li><code>center</code> — <code>string \| array&lt;number&gt;</code>: The pivot: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)
+<ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-texts">Structure: <code>texts</code><span class="hx:absolute hx:-mt-20" id="structure-texts"></span>
+    <a href="#structure-texts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-to">Structure: <code>to</code><span class="hx:absolute hx:-mt-20" id="structure-to"></span>
+    <a href="#structure-to" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;by&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;entities&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;c3&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;c4&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;copy&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;entities&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;c3&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rotate&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">0.5</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.move\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;by&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;entities&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;c3&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;c4&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;copy&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;entities&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;c3&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;rotate&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">0.5</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;by&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An offset [dx, dy] in mm (numbers: a move is read once and cannot follow parameters)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;copy&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Copies instead of moving&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;entities&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The points and curves (p&lt;n&gt;, c&lt;n&gt;); entities, texts or both&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Point to Point: from: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;hold&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Constraints added after the move where it was dropped; a moved entity stands for its copy&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A constraint as in the sketch definition, without id; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;coincident&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;vertical&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;horizontal_points&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;vertical_points&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;parallel&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;perpendicular&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;collinear&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;tangent&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;smooth&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;equal&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;concentric&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;midpoint&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;symmetric&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;equal_spacing&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rotate&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A rotation {\&#34;center\&#34;: a point input of numbers or an existing point (left out: the entities&#39; middle), \&#34;angle\&#34;: radians}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Radians&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pivot: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;angle&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;texts&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The texts and QR codes (t&lt;n&gt;) moved or copied with them; one in a frame moves its frame, one on a path is refused&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Point to Point: to: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.move</code></td>
+					<td><code>entities</code> and/or <code>texts</code> (texts moved or copied with them, mitcad#1911; see <a href="#moving-and-copying-texts">Moving and copying texts</a>
+), and <code>by</code> [dx, dy], or <code>from</code> and <code>to</code> (point inputs: Point to Point, by <code>to</code> − <code>from</code>, both read before the move; mitcad#1563), or <code>rotate</code> {<code>center</code> (point input; left out: the entities&rsquo; middle, mitcad#1563), <code>angle</code>}; <code>copy</code>; <code>hold</code> (constraints added after the move where it was dropped, a moved entity standing for its copy, mitcad#1645; see <a href="#holding-moved-geometry-where-it-was-dropped">Holding moved geometry where it was dropped</a>
+); a move is read once: a coordinate written as an expression in <code>by</code>, <code>from</code>, <code>to</code> or <code>rotate</code>&rsquo;s <code>center</code> is refused in words (mitcad#1912)</td>
+					<td>a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities; a derived offset&rsquo;s curves move their source chain, their copies are ordinary curves; <code>made</code> lists the copies; a rotation turns what holds the moved geometry to the axes, see <a href="#rotating-sketch-geometry">Rotating sketch geometry</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="feature-definitions--sketch">Feature definitions &gt; sketch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sketch"></span>
+    <a href="#feature-definitions--sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>offsets</code>: <code>{&quot;id&quot;: &quot;k8&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;], &quot;distance&quot;: &quot;d6&quot;, &quot;left&quot;: false, &quot;results&quot;: [&quot;c10&quot;, &quot;c11&quot;], &quot;corners&quot;: [{&quot;join&quot;: 0, &quot;arc&quot;: &quot;c12&quot;}], &quot;derived&quot;: true}</code>: the source chain, the distance (slot
 <code>offsets[k8].distance</code>, not negative; <code>left</code> is the side) and the curves
 made.
@@ -375,46 +954,46 @@ listed as <code>helpers</code> (mitcad#358) and go with the results when
 starts its results where the offset of the source is (mitcad#641), so
 that a source moved before the solve (a linked projection that
 followed its face farther than the distance) keeps them on their side;
-a shared corner starts where the two offset curves cross, an arc's
-free ends at the source's angles, and each helper across an arc's gap
-where the solve holds it (mitcad#890, mitcad#1171: across the arc's
-middle, a circle's level with its centre).</li>
+a shared corner starts where the two offset curves cross, an arc&rsquo;s
+free ends at the source&rsquo;s angles, and each helper across an arc&rsquo;s gap
+where the solve holds it (mitcad#890, mitcad#1171: across the arc&rsquo;s
+middle, a circle&rsquo;s level with its centre).</li>
 <li>Where the source curves touch at a corner by their definition (fixed
-curves, a linked projection's, that touch at their shared point;
+curves, a linked projection&rsquo;s, that touch at their shared point;
 curves tangent by a constraint; results of an offset whose corner is
-held so), the solve also holds the results' shared corner where the
+held so), the solve also holds the results&rsquo; shared corner where the
 result line touches the result arc, or where the two result arcs
 touch (mitcad#890, <code>offset::tangent_corners</code>). The corner was fixed
 only to the second order before: it slid along the line by the square
-root of the solve's rounding (2e-5 mm), the arc ended past the
+root of the solve&rsquo;s rounding (2e-5 mm), the arc ended past the
 touching point and the profile turned there by about 1e-6 rad, so
-that a grid design's offset outlines lost the edges its chamfers name
+that a grid design&rsquo;s offset outlines lost the edges its chamfers name
 and a sweep along them cut its chute into rings after a width change.
-The sketch's <code>dof</code> and <code>fully_constrained</code> count such a corner as
+The sketch&rsquo;s <code>dof</code> and <code>fully_constrained</code> count such a corner as
 fixed. Free curves that only happen to touch are not held. A sketch
 that cannot be solved says what contradicts as it would without the
-corners held: the held tangencies restate what the offsets' own
-constraints imply, and counted in the failed solve's explanation they
+corners held: the held tangencies restate what the offsets&rsquo; own
+constraints imply, and counted in the failed solve&rsquo;s explanation they
 named every constraint of the offsets.</li>
 <li><strong>An independent set</strong> (mitcad#1171, <code>offset::independent</code>): with its
-corners held, an offset's stored constraints held each tangent corner
-three times (the line at its distance, the arc's radius by its
-helper's length, the tangency), so half of its dimensions were listed
+corners held, an offset&rsquo;s stored constraints held each tangent corner
+three times (the line at its distance, the arc&rsquo;s radius by its
+helper&rsquo;s length, the tangency), so half of its dimensions were listed
 in <code>redundant</code>, and each helper slid along its arc (a degree of
 freedom per arc). The solve now leaves out what the held corners
 imply: the distance dimension of a result line that touches a result
-arc at a held corner (that arc's circle places it), also its parallel
+arc at a held corner (that arc&rsquo;s circle places it), also its parallel
 when it touches one at both ends, and the helper length of a result
 arc that touches the previous result arc at a held corner (along the
 chain from an arc whose own length holds its radius; a closed chain
-of arcs alone keeps its first arc's length only, and its arcs and
-held corners, which close the loop by themselves, are the offset's
-own and not listed). Each helper's end on an arc
-source is held at the arc's middle, on a circle level with the centre
+of arcs alone keeps its first arc&rsquo;s length only, and its arcs and
+held corners, which close the loop by themselves, are the offset&rsquo;s
+own and not listed). Each helper&rsquo;s end on an arc
+source is held at the arc&rsquo;s middle, on a circle level with the centre
 (a helper something else constrains too is left as it is). An exact
 offset of a tangent chain, and an offset of that offset, then has
 nothing in <code>redundant</code> and adds no degrees of freedom. Nothing is
-stored: the definition keeps all of the offset's constraints and
+stored: the definition keeps all of the offset&rsquo;s constraints and
 dimensions (the dimensions show the distance as before), an older
 design solves the same way when it is opened, and where a source
 corner no longer touches by its definition the line keeps its own
@@ -426,9 +1005,10 @@ constraints. Tests: <code>core/sketch/src/offset_tests.rs</code>,
 Round of an offset made by constraints: at each corner where two of
 its curves meet at an angle (two lines, a line and an arc or two arcs,
 mitcad#1786) and the chain turns away from the offset, an arc in <code>corners</code>
-about the source's corner point (that point is its centre) joins the
+about the source&rsquo;s corner point (that point is its centre) joins the
 two results, tangent to both; see <a href="#rounded-corners-of-offsets-and-partly-implied-constraints">Rounded corners of
-offsets</a>.</li>
+offsets</a>
+.</li>
 <li>A chain with an ellipse, an elliptical arc or a spline is <code>derived</code>:
 its curves are computed from the solved source after every solve
 (lines and arcs exactly, an ellipse or spline as a C1 cubic B-spline
@@ -440,46 +1020,46 @@ A chain is closed by a shared point only, not by ends that lie at the
 same place (mitcad#360), when it is made and at every later solve; a
 curve of it is not removed alone (mitcad#361): removing the offset
 leaves its curves as plain geometry (below).</li>
-<li>The distance changes only in <code>sketch.edit_offset</code>. The source's
+<li>The distance changes only in <code>sketch.edit_offset</code>. The source&rsquo;s
 constraints apply (a fixed source holds its offset). A copy
 (<code>sketch.move</code> with <code>copy</code>) is an ordinary curve that no longer
-follows the source. Each corner's kind is fixed when the offset is
+follows the source. Each corner&rsquo;s kind is fixed when the offset is
 made: an edit that would change it is refused (as .f3d offsets fail
 likewise), but for the curves that vanish (below).</li>
 <li><strong>Freed from the source</strong> (mitcad#1755, GitHub mitcad/Mitcad#314):
 <code>sketch.trim</code>, <code>sketch.extend</code>, <code>sketch.fillet</code> and <code>sketch.chamfer</code>
 on a curve an offset made (a result or a corner arc, of either kind),
 <code>sketch.convert_projected</code> with one of them, and <code>sketch.remove</code> of the
-offset (<code>k8</code>) first turn all of that offset's curves into plain sketch
+offset (<code>k8</code>) first turn all of that offset&rsquo;s curves into plain sketch
 geometry, in the same undo step (<code>SketchEdit::free_offset</code>): the
-record goes, with what tied the curves to the source (each line's
+record goes, with what tied the curves to the source (each line&rsquo;s
 <code>parallel</code> and <code>line_distance</code>, the helper lines with their points,
 constraints and length dimensions); a result arc or circle about its
-source's centre gets a centre point of its own at the same place (an
+source&rsquo;s centre gets a centre point of its own at the same place (an
 offset of these curves goes round the new one too); the curves keep
-their ids, shapes, shared points and the user's constraints, and a
+their ids, shapes, shared points and the user&rsquo;s constraints, and a
 tangent corner the solve held (<code>offset::tangent_corners</code>, above) becomes a
 <code>tangent</code> constraint between them. The source is not changed. Nothing
 makes the curves again afterwards: a trimmed curve stays cut when the
-source changes, the distance's parameter is set elsewhere or the
-design is recomputed. The command's <code>notes</code> say <code>the offset is no longer linked to its source</code> (one for each offset freed; the agents'
+source changes, the distance&rsquo;s parameter is set elsewhere or the
+design is recomputed. The command&rsquo;s <code>notes</code> say <code>the offset is no longer linked to its source</code> (one for each offset freed; the agents'
 text names it, <code>offset k8 is no longer linked to its source</code>).
-Before, Trim on an exact offset's arc was cut at its helper line too,
+Before, Trim on an exact offset&rsquo;s arc was cut at its helper line too,
 a trimmed result could be made again whole from the record when the
-curves that vanish changed, a derived offset's curve was refused, and
+curves that vanish changed, a derived offset&rsquo;s curve was refused, and
 deleting the offset left its curves tied to the source.
 Tests: <code>core/model-tests/sketch/src/sketch_offset_free_1755_tests.rs</code>,
 <code>tools/ui-sketch-offset-trim-test.sh</code> and
 <code>app.ui-windows-sketch-offset-trim</code>.</li>
 <li><strong>What vanishes is left out</strong> (mitcad#1234, both kinds,
 <code>offset::trim</code>): an arc whose offset radius is not above zero (1e-7
-of the chain's size), a curve of another kind whose offset folds over
+of the chain&rsquo;s size), a curve of another kind whose offset folds over
 (the distance passes its radius of curvature), and then, again until
 none is left, a curve whose offset turns inside out because its
-neighbors' offsets cross beyond it (a loop on the source's side).
+neighbors&rsquo; offsets cross beyond it (a loop on the source&rsquo;s side).
 The offsets of the curves on either side are cut or run on (lines
 along themselves, arcs round their circles) to where they cross, so
-the overlap on the source's side is trimmed away and the outer
+the overlap on the source&rsquo;s side is trimmed away and the outer
 outline is kept: a hexagon with 2 mm corner arcs offset 2 mm or more
 inward is a sharp hexagon. The record lists those source curves in
 <code>dropped</code> (<code>&quot;dropped&quot;: [&quot;c4&quot;, &quot;c7&quot;]</code>, left out when empty); <code>results</code>
@@ -487,20 +1067,20 @@ are those of the others in chain order, and the corners of a derived
 offset count their <code>join</code> between the results. An offset made by
 constraints joins the two results across a curve that vanished at a
 shared point (a coincidence) where their offset curves cross, which
-the results' own constraints place, so it stays fully constrained
+the results&rsquo; own constraints place, so it stays fully constrained
 when its source is. An open chain keeps its free ends. It fails,
 naming the curve, where the curves on either side do not meet
-(<code>c2 vanishes at this distance, and the offsets of c1 and c3 on either side do not meet</code>: a slot offset inward past its arcs' radius, whose
+(<code>c2 vanishes at this distance, and the offsets of c1 and c3 on either side do not meet</code>: a slot offset inward past its arcs&rsquo; radius, whose
 sides are parallel), where every curve (of a closed chain, all but
 one) vanishes, and where the point they meet at lies nearer than the
 distance to a curve that folds over (only part of it would vanish:
 <code>the offset is larger than c2's radius of curvature on that side</code>).
-The command's result has <code>notes</code> (not <code>warnings</code>): <code>corner arcs c4 and c7 vanish at this distance</code>, which the panel's preview shows as
+The command&rsquo;s result has <code>notes</code> (not <code>warnings</code>): <code>corner arcs c4 and c7 vanish at this distance</code>, which the panel&rsquo;s preview shows as
 information.</li>
 <li><strong>Curves that fold over in places</strong> (mitcad#1938, derived offsets,
 <code>offset::split_folds</code>): a spline, ellipse or elliptical arc whose
-radius of curvature on the offset's side is smaller than the distance
-only in places (a tight bend of a short imported piece, an ellipse's
+radius of curvature on the offset&rsquo;s side is smaller than the distance
+only in places (a tight bend of a short imported piece, an ellipse&rsquo;s
 ends) is cut there: the stretches whose offset folds over vanish, and
 the parts on either side meet where their offsets cross, or vanish in
 turn when their offsets lie in the overlap, as whole curves do. What is
@@ -515,37 +1095,37 @@ chain, where nothing trims it.</li>
 at the distance (<code>sketch.edit_offset</code> with a distance, or any edit
 that moves or resizes the source), the offset is made again with the
 curves it needs (<code>SketchEdit::settle_offsets</code>; an offset made by
-constraints at once from the source's stored places on a distance
+constraints at once from the source&rsquo;s stored places on a distance
 edit, so that it never solves in a shape that no longer fits). The
 result of a source curve that has one before and after keeps its id,
 so constraints, dimensions and profile regions that name it keep
-working; a curve that comes back gets a new id. The user's
+working; a curve that comes back gets a new id. The user&rsquo;s
 constraints and dimensions on the results move onto the points made
 again in the same place of their curves; one on a result that
-vanishes is removed (<code>removed</code>) with a warning, <code>k12 is removed: it was on c30, which vanishes at this distance</code>. This replaces &quot;an
-offset fails when its topology would change&quot; for this case.</li>
+vanishes is removed (<code>removed</code>) with a warning, <code>k12 is removed: it was on c30, which vanishes at this distance</code>. This replaces &ldquo;an
+offset fails when its topology would change&rdquo; for this case.</li>
 <li><strong>Outside the sketch</strong>: when a parameter set elsewhere (the
 parameters table, an expression) or a linked projection that follows
-its source at a recompute changes what vanishes, the sketch's
+its source at a recompute changes what vanishes, the sketch&rsquo;s
 evaluation makes the offsets again the same way
-(<code>offset::retrim_for_evaluation</code>, from the evaluation's solve, or a
-solve of the sources without the offsets' curves when the stale
+(<code>offset::retrim_for_evaluation</code>, from the evaluation&rsquo;s solve, or a
+solve of the sources without the offsets&rsquo; curves when the stale
 offsets do not solve): kept results keep their ids, so the profile
-regions and the features made from them follow. The evaluation's
+regions and the features made from them follow. The evaluation&rsquo;s
 output carries that definition with the stored one it was made from
 (<code>SketchOutput::retrimmed</code>); the <code>sketch</code> query shows it and the next
 edit of the sketch starts from it and stores it. The notes become the
-feature's information (<code>infos</code>) and the warnings its warnings. While
+feature&rsquo;s information (<code>infos</code>) and the warnings its warnings. While
 the stored definition is the one it was made from, an evaluation
 makes it again the same way, with the same ids.</li>
-<li><strong>Loops away from the joins</strong>: where two neighbors' offsets do not
+<li><strong>Loops away from the joins</strong>: where two neighbors&rsquo; offsets do not
 meet, and after the joins are trimmed, a curve whose offset lies
 wholly nearer the source than the distance (sampled inside its range:
-the overlap on the source's side) is left out too, and the curves on
+the overlap on the source&rsquo;s side) is left out too, and the curves on
 either side meet instead; for example the walls of a neck narrower
 than twice the distance, whose offsets pass each other, so that the
 sides on either side of the neck meet at a sharp corner. When nothing
-would be left (a slot's two sides) the offset fails as above.
+would be left (a slot&rsquo;s two sides) the offset fails as above.
 Tests:
 <code>core/model-tests/sketch/src/sketch_offset_vanishing_1234_tests.rs</code>,
 <code>tools/ui-sketch-offset-vanishing-test.sh</code> and
@@ -557,8 +1137,8 @@ result, that of the first along the chain: the later line is listed in
 <code>dropped</code> and in <code>merged</code> with the line it runs on along
 (<code>&quot;merged&quot;: [{&quot;curve&quot;: &quot;c13&quot;, &quot;into&quot;: &quot;c1&quot;}]</code>, left out when empty),
 and the result runs on to where the curve after the later line meets
-it (at an open chain's end, to the later line's end). The result is
-held by the first line's constraints, so the sketch stays fully
+it (at an open chain&rsquo;s end, to the later line&rsquo;s end). The result is
+held by the first line&rsquo;s constraints, so the sketch stays fully
 constrained. The note says <code>c13's offset runs on along c1's at this distance</code>.</li>
 <li><strong>Several outlines</strong> (mitcad#1244, closed chains, both kinds): across
 a waist narrower than twice the distance between two wider parts, the
@@ -567,12 +1147,12 @@ each meets the offset of a curve on the other side of the waist
 instead (on one line, or crossing no nearer any curve than the
 distance), the outline falls into two there, and so on for each such
 waist. The one record keeps all of them: <code>results</code> stay in the
-source's chain order (with the ids of their source curves as above),
+source&rsquo;s chain order (with the ids of their source curves as above),
 and <code>outlines</code> lists the results of each closed outline in order
 (<code>&quot;outlines&quot;: [[&quot;c20&quot;, &quot;c21&quot;, &quot;c24&quot;, &quot;c25&quot;], [&quot;c22&quot;, &quot;c23&quot;, &quot;c26&quot;, &quot;c27&quot;]]</code>, left out for one outline or an open chain, whose results
-follow each other in <code>results</code>' order). Each outline is joined at
+follow each other in <code>results</code>&rsquo; order). Each outline is joined at
 shared points like a single one, so each is fully constrained when its
-source is; a derived offset's corner arcs count their <code>join</code> by the
+source is; a derived offset&rsquo;s corner arcs count their <code>join</code> by the
 result before them in <code>results</code>. The note says <code>the offset falls into 2 outlines at this distance</code>. A dog-bone offset inward past its waist
 is two outlines, each wall on either side of the waist running on
 along the one across it. Where no such pairing is found the offset
@@ -583,14 +1163,14 @@ since mitcad#1246 (below).</li>
 constraints is made again (its distance edited, its source changed,
 or at an evaluation), the offsets of its results, and theirs, are made
 again after it from its new results, with their ids, distances and
-sides and the user's constraints as above: an offset of all of its
+sides and the user&rsquo;s constraints as above: an offset of all of its
 results takes all of the new ones (those that come back too), an
 offset of some keeps those that are kept (a result whose source now
-runs on along another's becomes that one's) and notes the others
+runs on along another&rsquo;s becomes that one&rsquo;s) and notes the others
 (<code>offset k9 is made again without c31, which vanishes at this distance</code>); one whose curves all vanish is removed with a warning.
 An offset of an offset whose middle arc vanishes is no longer refused
 by the definition check.</li>
-<li>The record's <code>merged</code> and <code>outlines</code> are new in mitcad#1244 and left
+<li>The record&rsquo;s <code>merged</code> and <code>outlines</code> are new in mitcad#1244 and left
 out when empty: designs saved before read and solve as before, and a
 design with them is saved and read back the same
 (<code>a_dog_bone_offset_inward_past_its_waist_falls_into_two_outlines</code>).
@@ -608,7 +1188,7 @@ open one in <code>ends</code> (<code>&quot;ends&quot;: [&quot;c24&quot;, &quot;c
 an outline whose last result is not in <code>ends</code> closes on its first.
 An open dog-bone (a dog-bone outline without one wall of its waist)
 offset inward past its waist is two open parts. As for any open
-chain, each part's two free ends slide along their curves (two
+chain, each part&rsquo;s two free ends slide along their curves (two
 degrees of freedom per part); the rest is held as above.</li>
 <li>Two arcs whose offsets lie on one circle, running the same way,
 across what vanished (a notch in a circle that the offset closes)
@@ -616,13 +1196,13 @@ are one result, as two lines on one line are (<code>merged</code>): the result
 runs on round the circle to where the curve after the later arc
 meets it. An arc left alone in its outline whose offset circle lies
 no nearer any curve than the distance runs round its whole circle:
-its result is a circle about the arc's centre, held by the helper
-across the arc's middle, so a circle drawn as two arcs with a narrow
+its result is a circle about the arc&rsquo;s centre, held by the helper
+across the arc&rsquo;s middle, so a circle drawn as two arcs with a narrow
 notch, offset outward past it, is one circle, fully constrained.</li>
 <li>Where the offsets of two curves that do not follow each other cross
 at a point no nearer any curve than the distance, and what runs on
 past the crossing lies nearer the source than the distance (the walls
-of a tapered waist, whose offsets cross on the source's side; an
+of a tapered waist, whose offsets cross on the source&rsquo;s side; an
 outline that merely crosses itself is left as it is), the
 outline is split there as across a waist: the first runs into the
 crossing and on along the second, and the curve before the second
@@ -635,7 +1215,7 @@ close on its own while the curves on either side of it meet (a lobe
 narrower than twice the distance beyond a waist that vanished), is
 left out when anything else is left; it is listed in <code>dropped</code>, and
 the note says <code>the offset leaves out c5, a part too small for this distance</code>.</li>
-<li>The record's <code>ends</code> is new and left out when empty: designs saved
+<li>The record&rsquo;s <code>ends</code> is new and left out when empty: designs saved
 before read and solve as before.
 Tests: <code>core/model-tests/sketch/src/sketch_offset_open_parts_1246_tests.rs</code>.</li>
 </ul>
@@ -643,62 +1223,99 @@ Tests: <code>core/model-tests/sketch/src/sketch_offset_open_parts_1246_tests.rs<
 </ul>
 </li>
 </ul>
-<h3>Sketch commands &gt; Rotating sketch geometry</h3>
-<p><code>sketch.move</code> turns its entities with <code>rotate</code> and moves them Point to
+<h3 data-hextra-search-id="sketch-commands--rotating-sketch-geometry">Sketch commands &gt; Rotating sketch geometry<span class="hx:absolute hx:-mt-20" id="sketch-commands--rotating-sketch-geometry"></span>
+    <a href="#sketch-commands--rotating-sketch-geometry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch.move</code> turns its entities with <code>rotate</code> and moves them Point to
 Point with <code>from</code> and <code>to</code> (mitcad#1563, GitHub mitcad/Mitcad#212):</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.move&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;, &quot;c2&quot;, &quot;c3&quot;, &quot;c4&quot;], &quot;from&quot;: &quot;p5&quot;, &quot;to&quot;: &quot;p10&quot;}
-{&quot;cmd&quot;: &quot;sketch.move&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;], &quot;rotate&quot;: {&quot;angle&quot;: 1.5707963267948966}}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;entities&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>, <span style="color:#e6db74">&#34;c2&#34;</span>, <span style="color:#e6db74">&#34;c3&#34;</span>, <span style="color:#e6db74">&#34;c4&#34;</span>], <span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#e6db74">&#34;p5&#34;</span>, <span style="color:#f92672">&#34;to&#34;</span>: <span style="color:#e6db74">&#34;p10&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;entities&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>], <span style="color:#f92672">&#34;rotate&#34;</span>: {<span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">1.5707963267948966</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>(<code>angle</code> is a number in radians.)</p>
-<h3>Sketch commands &gt; Holding moved geometry where it was dropped</h3>
-<p><code>sketch.move</code> takes <code>hold</code> (mitcad#1645, GitHub mitcad/Mitcad#245):
+<h3 data-hextra-search-id="sketch-commands--holding-moved-geometry-where-it-was-dropped">Sketch commands &gt; Holding moved geometry where it was dropped<span class="hx:absolute hx:-mt-20" id="sketch-commands--holding-moved-geometry-where-it-was-dropped"></span>
+    <a href="#sketch-commands--holding-moved-geometry-where-it-was-dropped" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch.move</code> takes <code>hold</code> (mitcad#1645, GitHub mitcad/Mitcad#245):
 constraints, as <code>sketch.add_constraint</code> takes them, that hold the moved
 geometry where the user dropped it on a point or a curve (the
-application's Move/Copy: its Target Point, its handle). They are added
+application&rsquo;s Move/Copy: its Target Point, its handle). They are added
 after the move, in its undo step:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.move&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c4&quot;], &quot;from&quot;: &quot;p3&quot;, &quot;to&quot;: &quot;p7&quot;, &quot;copy&quot;: true,
- &quot;hold&quot;: [{&quot;type&quot;: &quot;coincident&quot;, &quot;point&quot;: &quot;p3&quot;, &quot;entity&quot;: &quot;p7&quot;}]}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;entities&#34;</span>: [<span style="color:#e6db74">&#34;c4&#34;</span>], <span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>, <span style="color:#f92672">&#34;to&#34;</span>: <span style="color:#e6db74">&#34;p7&#34;</span>, <span style="color:#f92672">&#34;copy&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;hold&#34;</span>: [{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;coincident&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>, <span style="color:#f92672">&#34;entity&#34;</span>: <span style="color:#e6db74">&#34;p7&#34;</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p>With <code>copy</code>, a moved entity a hold names stands for its copy: above,
-the copy's centre is held on <code>p7</code>, the original stays free.</p>
+the copy&rsquo;s centre is held on <code>p7</code>, the original stays free.</p>
 </li>
 <li>
 <p>Two curve ends held together stay two points (unlike
-<code>sketch.add_constraint</code>, which makes them one, &quot;Points that become
-one&quot;), so the copy's <code>made</code> ids stay what they are.</p>
+<code>sketch.add_constraint</code>, which makes them one, &ldquo;Points that become
+one&rdquo;), so the copy&rsquo;s <code>made</code> ids stay what they are.</p>
 </li>
 <li>
 <p>A hold the sketch refuses (it conflicts with the others, or they imply
 it) is left out and the sketch is as it was without it; the move is
-kept, and the result's <code>warnings</code> say so (<code>not held where it was dropped: …</code>, the constraint for agents in the detail).</p>
+kept, and the result&rsquo;s <code>warnings</code> say so (<code>not held where it was dropped: …</code>, the constraint for agents in the detail).</p>
 </li>
 <li>
 <p>Code: <code>SketchEdit::hold_moved</code> (<code>core/sketch/src/modify.rs</code>). Tests:
 <code>core/model-tests/sketch/src/sketch_move_hold_1645_tests.rs</code>.</p>
 </li>
 </ul>
-<h3>Sketch commands &gt; Moving and copying texts</h3>
-<p><code>sketch.move</code> takes <code>texts</code> (mitcad#1911, GitHub mitcad/Mitcad#369): the
-sketch's texts (QR codes too) moved or copied with the <code>entities</code>, by any
+<h3 data-hextra-search-id="sketch-commands--moving-and-copying-texts">Sketch commands &gt; Moving and copying texts<span class="hx:absolute hx:-mt-20" id="sketch-commands--moving-and-copying-texts"></span>
+    <a href="#sketch-commands--moving-and-copying-texts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch.move</code> takes <code>texts</code> (mitcad#1911, GitHub mitcad/Mitcad#369): the
+sketch&rsquo;s texts (QR codes too) moved or copied with the <code>entities</code>, by any
 of its moves (<code>by</code>, <code>from</code> and <code>to</code>, <code>rotate</code>); either list may be empty,
 not both:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.move&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;texts&quot;: [&quot;t3&quot;], &quot;by&quot;: [10, 0]}
-{&quot;cmd&quot;: &quot;sketch.move&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;], &quot;texts&quot;: [&quot;t3&quot;], &quot;rotate&quot;: {&quot;angle&quot;: 1.5707963267948966}, &quot;copy&quot;: true}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;texts&#34;</span>: [<span style="color:#e6db74">&#34;t3&#34;</span>], <span style="color:#f92672">&#34;by&#34;</span>: [<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">0</span>]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.move&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;entities&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>], <span style="color:#f92672">&#34;texts&#34;</span>: [<span style="color:#e6db74">&#34;t3&#34;</span>], <span style="color:#f92672">&#34;rotate&#34;</span>: {<span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">1.5707963267948966</span>}, <span style="color:#f92672">&#34;copy&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p>A text without a frame or a path moves its anchor (<code>at</code>) where the
 move takes it; a rotation also turns its <code>angle</code> (kept in (-π, π]).</p>
 </li>
 <li>
-<p>A text in a frame follows its frame's rectangle: its corner points,
+<p>A text in a frame follows its frame&rsquo;s rectangle: its corner points,
 the fourth corner where a line from the x corner and one from the y
 corner meet, and the lines between those corners move with the
 entities (a rotation turns their horizontal and vertical constraints,
-as in <a href="#rotating-sketch-geometry">Rotating sketch geometry</a>); the
-text's <code>at</code> and <code>angle</code> become its frame's corner and direction.</p>
+as in <a href="#rotating-sketch-geometry">Rotating sketch geometry</a>
+); the
+text&rsquo;s <code>at</code> and <code>angle</code> become its frame&rsquo;s corner and direction.</p>
 </li>
 <li>
 <p>A text on a path follows its curve and is refused, <code>a text on a path follows its curve: move the curve instead</code> (the text and the curve
@@ -706,7 +1323,7 @@ for agents in the detail): move the curve.</p>
 </li>
 <li>
 <p>Without <code>center</code>, <code>rotate</code> turns about the middle of the entities, the
-frames' rectangles and the anchors of the other texts.</p>
+frames&rsquo; rectangles and the anchors of the other texts.</p>
 </li>
 <li>
 <p>With <code>copy</code>, each text is copied (a text in a frame with a copy of its
@@ -719,14 +1336,14 @@ the copied entities and then the copied texts (<code>t&lt;n&gt;</code>).</p>
 <code>core/model-tests/sketch/src/sketch_move_text_1911_tests.rs</code>.</p>
 </li>
 </ul>
-<h2>Equal spacing in sketches</h2>
-<ul>
+<h2 data-hextra-search-id="equal-spacing-in-sketches">Equal spacing in sketches<span class="hx:absolute hx:-mt-20" id="equal-spacing-in-sketches"></span>
+    <a href="#equal-spacing-in-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>A copy (<code>sketch.move</code> with <code>copy</code>) of all the anchors copies the
 constraint among the copies (a turned copy drops a horizontal or
 vertical one).</li>
 </ul>
-<h2>Inactive constraints and dimensions</h2>
-<p>In the definition, an inactive constraint or dimension has
+<h2 data-hextra-search-id="inactive-constraints-and-dimensions">Inactive constraints and dimensions<span class="hx:absolute hx:-mt-20" id="inactive-constraints-and-dimensions"></span>
+    <a href="#inactive-constraints-and-dimensions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>In the definition, an inactive constraint or dimension has
 <code>&quot;active&quot;: false</code> and an optional <code>inactive_reason</code>, both written only
 for an inactive one:</p>
 <ul>
@@ -734,7 +1351,8 @@ for an inactive one:</p>
 with an optional <code>reason</code>. Activating is refused, the sketch left as it
 was, when the sketch then does not solve (<code>cannot be activated: the Vertical on a line can't hold with the activated constraints</code>, then
 <code>[conflicts: k3]</code> on its last line; see <a href="#conflicting-constraints">Conflicting
-constraints</a>) or when an
+constraints</a>
+) or when an
 activated one is implied by the others (over-constraining, as
 <code>sketch.add_constraint</code> refuses it). One undo step, <code>Activate in Sketch1</code>
 or <code>Deactivate in Sketch1</code>. An equal spacing takes its spacing
@@ -743,20 +1361,35 @@ activates its equal spacing, since it applies only with it; deactivating
 the dimension alone leaves the equal spacing (mitcad#723). A copy
 (<code>sketch.move</code> with <code>copy</code>) of an inactive constraint is inactive too.</li>
 </ul>
-<h2>Point coordinates as expressions in 3D sketches</h2>
-<p><strong>Planar position fields.</strong> A field that is only read once cannot follow
-parameters, and a text in it is refused in words: <code>sketch.move</code>'s <code>by</code>
-(<code>&quot;by&quot; of a move is read once, so it cannot follow parameters: give numbers</code>), <code>from</code>, <code>to</code> and <code>rotate</code>'s <code>center</code> (<code>… give numbers or an existing point</code>), and <code>sketch.scale</code>'s <code>center</code>. A circular pattern's
+<h2 data-hextra-search-id="point-coordinates-as-expressions-in-3d-sketches">Point coordinates as expressions in 3D sketches<span class="hx:absolute hx:-mt-20" id="point-coordinates-as-expressions-in-3d-sketches"></span>
+    <a href="#point-coordinates-as-expressions-in-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Planar position fields.</strong> A field that is only read once cannot follow
+parameters, and a text in it is refused in words: <code>sketch.move</code>&rsquo;s <code>by</code>
+(<code>&quot;by&quot; of a move is read once, so it cannot follow parameters: give numbers</code>), <code>from</code>, <code>to</code> and <code>rotate</code>&rsquo;s <code>center</code> (<code>… give numbers or an existing point</code>), and <code>sketch.scale</code>&rsquo;s <code>center</code>. A circular pattern&rsquo;s
 <code>center</code> (<code>sketch.circular_pattern</code>, <code>sketch.edit_pattern</code>) is a point of
 the sketch: written with an expression, the new centre point is held by
 signed <code>horizontal_distance</code> and <code>vertical_distance</code> dimensions from the
 origin in both coordinates (a number coordinate as a length of its own,
 <code>&quot;0 mm&quot;</code>) instead of being fixed, so that the pattern follows the
 parameters:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.circular_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;], &quot;center&quot;: [&quot;w/2&quot;, 0], &quot;count&quot;: 6}
-</code></pre>
-</div></details>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.circular_pattern&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;entities&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>], <span style="color:#f92672">&#34;center&#34;</span>: [<span style="color:#e6db74">&#34;w/2&#34;</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;count&#34;</span>: <span style="color:#ae81ff">6</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

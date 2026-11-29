@@ -8,15 +8,181 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch.project – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.project.html" itemprop="url" />
+<title>sketch.project – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Projects edges, faces, vertices or another sketch’s geometry into the sketch as fixed reference entities. Its reference: model_reference {“command”: “sketch.project”}.
+Field Type Required here Description / constraints cmd &#34;sketch.project&#34; Yes sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; body string No The body of a topological source (F2.b0) context string No Where the active component is seen linked boolean No Follows its source when the model changes; default: false occurrence string No Another component’s geometry: the occurrence path that shows it section boolean No Where the sketch’s plane cuts the source instead; default: false source string | object No An edge, face or vertex name of a body before the sketch, {“sketch”: “F1”, “curve”: “c4”}, {“sketch”: “F1”, “point”: “p3”}, {“sketch”: “F1”} or {“feature”: “F5”}; left out only for a whole body’s section Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.project&#34;, &#34;linked&#34;: true, &#34;sketch&#34;: &#34;F3&#34;, &#34;source&#34;: { &#34;curve&#34;: &#34;c4&#34;, &#34;sketch&#34;: &#34;F1&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Projects edges, faces, vertices or another sketch&#39;s geometry into the sketch as fixed reference entities. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.project\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.project&#34;, &#34;linked&#34;: true, &#34;sketch&#34;: &#34;F3&#34;, &#34;source&#34;: { &#34;curve&#34;: &#34;c4&#34;, &#34;sketch&#34;: &#34;F1&#34; } } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The body of a topological source (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.project&#34; }, &#34;context&#34;: { &#34;description&#34;: &#34;Where the active component is seen&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;linked&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Follows its source when the model changes&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;Another component&#39;s geometry: the occurrence path that shows it&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;section&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Where the sketch&#39;s plane cuts the source instead&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;An edge, face or vertex name of a body before the sketch, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;curve\&#34;: \&#34;c4\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;point\&#34;: \&#34;p3\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;} or {\&#34;feature\&#34;: \&#34;F5\&#34;}; left out only for a whole body&#39;s section&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34; ], &#34;title&#34;: &#34;sketch.project&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.project.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch.project">
+<meta property="og:title" content="sketch.project">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    Projects edges, faces, vertices or another sketch&rsquo;s geometry into the sketch as fixed reference entities. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.project&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;sketch.project&quot;
+					Yes
+					
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					body
+					string
+					No
+					The body of a topological source (F2.b0)
+			
+			
+					context
+					string
+					No
+					Where the active component is seen
+			
+			
+					linked
+					boolean
+					No
+					Follows its source when the model changes; default: false
+			
+			
+					occurrence
+					string
+					No
+					Another component&rsquo;s geometry: the occurrence path that shows it
+			
+			
+					section
+					boolean
+					No
+					Where the sketch&rsquo;s plane cuts the source instead; default: false
+			
+			
+					source
+					string | object
+					No
+					An edge, face or vertex name of a body before the sketch, {&ldquo;sketch&rdquo;: &ldquo;F1&rdquo;, &ldquo;curve&rdquo;: &ldquo;c4&rdquo;}, {&ldquo;sketch&rdquo;: &ldquo;F1&rdquo;, &ldquo;point&rdquo;: &ldquo;p3&rdquo;}, {&ldquo;sketch&rdquo;: &ldquo;F1&rdquo;} or {&ldquo;feature&rdquo;: &ldquo;F5&rdquo;}; left out only for a whole body&rsquo;s section
+			
+	
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;sketch.project&#34;,
+    &#34;linked&#34;: true,
+    &#34;sketch&#34;: &#34;F3&#34;,
+    &#34;source&#34;: {
+      &#34;curve&#34;: &#34;c4&#34;,
+      &#34;sketch&#34;: &#34;F1&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Projects edges, faces, vertices or another sketch&#39;s geometry into the sketch as fixed reference entities. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.project\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;sketch.project&#34;,
+      &#34;linked&#34;: true,
+      &#34;sketch&#34;: &#34;F3&#34;,
+      &#34;source&#34;: {
+        &#34;curve&#34;: &#34;c4&#34;,
+        &#34;sketch&#34;: &#34;F1&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;body&#34;: {
+      &#34;description&#34;: &#34;The body of a topological source (F2.b0)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.project&#34;
+    },
+    &#34;context&#34;: {
+      &#34;description&#34;: &#34;Where the active component is seen&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;linked&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Follows its source when the model changes&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;occurrence&#34;: {
+      &#34;description&#34;: &#34;Another component&#39;s geometry: the occurrence path that shows it&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;section&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Where the sketch&#39;s plane cuts the source instead&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;source&#34;: {
+      &#34;description&#34;: &#34;An edge, face or vertex name of a body before the sketch, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;curve\&#34;: \&#34;c4\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;point\&#34;: \&#34;p3\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;} or {\&#34;feature\&#34;: \&#34;F5\&#34;}; left out only for a whole body&#39;s section&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;object&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.project&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +195,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch.project">
+	<meta itemprop="name" content="sketch.project">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Projects edges, faces, vertices or another sketch’s geometry into the sketch as fixed reference entities. Its reference: model_reference {“command”: “sketch.project”}.
+Field Type Required here Description / constraints cmd &#34;sketch.project&#34; Yes sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; body string No The body of a topological source (F2.b0) context string No Where the active component is seen linked boolean No Follows its source when the model changes; default: false occurrence string No Another component’s geometry: the occurrence path that shows it section boolean No Where the sketch’s plane cuts the source instead; default: false source string | object No An edge, face or vertex name of a body before the sketch, {“sketch”: “F1”, “curve”: “c4”}, {“sketch”: “F1”, “point”: “p3”}, {“sketch”: “F1”} or {“feature”: “F5”}; left out only for a whole body’s section Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.project&#34;, &#34;linked&#34;: true, &#34;sketch&#34;: &#34;F3&#34;, &#34;source&#34;: { &#34;curve&#34;: &#34;c4&#34;, &#34;sketch&#34;: &#34;F1&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Projects edges, faces, vertices or another sketch&#39;s geometry into the sketch as fixed reference entities. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.project\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.project&#34;, &#34;linked&#34;: true, &#34;sketch&#34;: &#34;F3&#34;, &#34;source&#34;: { &#34;curve&#34;: &#34;c4&#34;, &#34;sketch&#34;: &#34;F1&#34; } } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The body of a topological source (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.project&#34; }, &#34;context&#34;: { &#34;description&#34;: &#34;Where the active component is seen&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;linked&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Follows its source when the model changes&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;Another component&#39;s geometry: the occurrence path that shows it&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;section&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Where the sketch&#39;s plane cuts the source instead&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;An edge, face or vertex name of a body before the sketch, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;curve\&#34;: \&#34;c4\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;point\&#34;: \&#34;p3\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;} or {\&#34;feature\&#34;: \&#34;F5\&#34;}; left out only for a whole body&#39;s section&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34; ], &#34;title&#34;: &#34;sketch.project&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="5261">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch.project">
+	<meta name="twitter:title" content="sketch.project">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Projects edges, faces, vertices or another sketch’s geometry into the sketch as fixed reference entities. Its reference: model_reference {“command”: “sketch.project”}.
+Field Type Required here Description / constraints cmd &#34;sketch.project&#34; Yes sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; body string No The body of a topological source (F2.b0) context string No Where the active component is seen linked boolean No Follows its source when the model changes; default: false occurrence string No Another component’s geometry: the occurrence path that shows it section boolean No Where the sketch’s plane cuts the source instead; default: false source string | object No An edge, face or vertex name of a body before the sketch, {“sketch”: “F1”, “curve”: “c4”}, {“sketch”: “F1”, “point”: “p3”}, {“sketch”: “F1”} or {“feature”: “F5”}; left out only for a whole body’s section Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.project&#34;, &#34;linked&#34;: true, &#34;sketch&#34;: &#34;F3&#34;, &#34;source&#34;: { &#34;curve&#34;: &#34;c4&#34;, &#34;sketch&#34;: &#34;F1&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Projects edges, faces, vertices or another sketch&#39;s geometry into the sketch as fixed reference entities. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.project\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.project&#34;, &#34;linked&#34;: true, &#34;sketch&#34;: &#34;F3&#34;, &#34;source&#34;: { &#34;curve&#34;: &#34;c4&#34;, &#34;sketch&#34;: &#34;F1&#34; } } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The body of a topological source (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.project&#34; }, &#34;context&#34;: { &#34;description&#34;: &#34;Where the active component is seen&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;linked&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Follows its source when the model changes&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;Another component&#39;s geometry: the occurrence path that shows it&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;section&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Where the sketch&#39;s plane cuts the source instead&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;An edge, face or vertex name of a body before the sketch, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;curve\&#34;: \&#34;c4\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;point\&#34;: \&#34;p3\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;} or {\&#34;feature\&#34;: \&#34;F5\&#34;}; left out only for a whole body&#39;s section&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34; ], &#34;title&#34;: &#34;sketch.project&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,101 +318,256 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.project.json">Native JSON</a></nav><h1>sketch.project</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch.project.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Projects edges, faces, vertices or another sketch&#x27;s geometry into the sketch as fixed reference entities. Its reference: model_reference {&quot;command&quot;: &quot;sketch.project&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch.project&quot;</code></td><td></td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sketch (a planar sketch&#x27;s uid)</td></tr><tr><td><code>body</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The body of a topological source (F2.b0)</td></tr><tr><td><code>context</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Where the active component is seen</td></tr><tr><td><code>linked</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Follows its source when the model changes<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>occurrence</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Another component&#x27;s geometry: the occurrence path that shows it</td></tr><tr><td><code>section</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Where the sketch&#x27;s plane cuts the source instead<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>source</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>An edge, face or vertex name of a body before the sketch, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;point&quot;: &quot;p3&quot;}, {&quot;sketch&quot;: &quot;F1&quot;} or {&quot;feature&quot;: &quot;F5&quot;}; left out only for a whole body&#x27;s section</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;sketch.project&quot;,
-    &quot;linked&quot;: true,
-    &quot;sketch&quot;: &quot;F3&quot;,
-    &quot;source&quot;: {
-      &quot;curve&quot;: &quot;c4&quot;,
-      &quot;sketch&quot;: &quot;F1&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Projects edges, faces, vertices or another sketch&#x27;s geometry into the sketch as fixed reference entities. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.project\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;sketch.project&quot;,
-      &quot;linked&quot;: true,
-      &quot;sketch&quot;: &quot;F3&quot;,
-      &quot;source&quot;: {
-        &quot;curve&quot;: &quot;c4&quot;,
-        &quot;sketch&quot;: &quot;F1&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;body&quot;: {
-      &quot;description&quot;: &quot;The body of a topological source (F2.b0)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch.project&quot;
-    },
-    &quot;context&quot;: {
-      &quot;description&quot;: &quot;Where the active component is seen&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;linked&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Follows its source when the model changes&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;occurrence&quot;: {
-      &quot;description&quot;: &quot;Another component&#x27;s geometry: the occurrence path that shows it&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;section&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Where the sketch&#x27;s plane cuts the source instead&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;source&quot;: {
-      &quot;description&quot;: &quot;An edge, face or vertex name of a body before the sketch, {\&quot;sketch\&quot;: \&quot;F1\&quot;, \&quot;curve\&quot;: \&quot;c4\&quot;}, {\&quot;sketch\&quot;: \&quot;F1\&quot;, \&quot;point\&quot;: \&quot;p3\&quot;}, {\&quot;sketch\&quot;: \&quot;F1\&quot;} or {\&quot;feature\&quot;: \&quot;F5\&quot;}; left out only for a whole body&#x27;s section&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;object&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;
-  ],
-  &quot;title&quot;: &quot;sketch.project&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Sketch commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch.project</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/sketch.project.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/sketch.project.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Projects edges, faces, vertices or another sketch&rsquo;s geometry into the sketch as fixed reference entities. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.project&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch.project</code></td>
-<td><code>source</code>: an edge, a face (its outline seen along the sketch's normal: its boundary edges without the seams off the outline, and its silhouettes; see <a href="#projecting-a-curved-face">Projecting a curved face</a>, mitcad#1265) or a vertex of the bodies before the sketch (left out only for a section of a whole <code>body</code>, mitcad#736), or a curve or point of an earlier sketch, <code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code> / <code>{&quot;point&quot;: &quot;p3&quot;}</code>, or <code>{&quot;sketch&quot;: &quot;F1&quot;}</code> for all its curves (see <a href="#projecting-another-sketchs-curves-and-points">Projecting another sketch's curves and points</a>, mitcad#904), <code>body</code> (optional; none for a sketch's geometry), <code>linked</code> (default false), <code>occurrence</code> and <code>context</code> (optional: geometry of another component, see <a href="#geometry-of-other-components">Geometry of other components</a>), <code>section</code> (default false: a face's or a body's section curves, or the crossing points of an edge or of another sketch's curves, instead; see <a href="#section-curves-in-sketches">Section curves in sketches</a>)</td>
-<td>fixed reference entities, a curve or point the same as another of the source once; a planar B-spline seen edge on is the line between its extreme points (mitcad#389), as a conic is; a linked projection follows its source when the model changes, each entity the fresh curve of its kind most like it (<code>by_geometry</code> in its record, since 0.4.1); a projection without it (files of earlier versions, imports) follows only a source whose curves come back of the same kinds, in the same order and joined the same way, or the same curves listed in another order or from another start, only moved or resized (each pairs with one of its kind, none is left over and nothing tears; mitcad#1303), and otherwise keeps its geometry and warns (mitcad#249); one that cannot follow is repaired by <a href="#project-again">Project Again</a>; joined to the projected geometry already in the sketch, see <a href="#projected-outlines-and-their-offsets">Projected outlines and their offsets</a></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.project&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>body</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The body of a topological source (F2.b0)</td>
+			</tr>
+			<tr>
+					<td><code>context</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Where the active component is seen</td>
+			</tr>
+			<tr>
+					<td><code>linked</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Follows its source when the model changes; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Another component&rsquo;s geometry: the occurrence path that shows it</td>
+			</tr>
+			<tr>
+					<td><code>section</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Where the sketch&rsquo;s plane cuts the source instead; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>An edge, face or vertex name of a body before the sketch, {&ldquo;sketch&rdquo;: &ldquo;F1&rdquo;, &ldquo;curve&rdquo;: &ldquo;c4&rdquo;}, {&ldquo;sketch&rdquo;: &ldquo;F1&rdquo;, &ldquo;point&rdquo;: &ldquo;p3&rdquo;}, {&ldquo;sketch&rdquo;: &ldquo;F1&rdquo;} or {&ldquo;feature&rdquo;: &ldquo;F5&rdquo;}; left out only for a whole body&rsquo;s section</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Feature definitions &gt; sketch</h3>
-<ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;linked&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;curve&#34;</span>: <span style="color:#e6db74">&#34;c4&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Projects edges, faces, vertices or another sketch&#39;s geometry into the sketch as fixed reference entities. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.project\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;linked&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;curve&#34;</span>: <span style="color:#e6db74">&#34;c4&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The body of a topological source (F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;context&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the active component is seen&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;linked&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Follows its source when the model changes&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Another component&#39;s geometry: the occurrence path that shows it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;section&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the sketch&#39;s plane cuts the source instead&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An edge, face or vertex name of a body before the sketch, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;curve\&#34;: \&#34;c4\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;, \&#34;point\&#34;: \&#34;p3\&#34;}, {\&#34;sketch\&#34;: \&#34;F1\&#34;} or {\&#34;feature\&#34;: \&#34;F5\&#34;}; left out only for a whole body&#39;s section&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.project</code></td>
+					<td><code>source</code>: an edge, a face (its outline seen along the sketch&rsquo;s normal: its boundary edges without the seams off the outline, and its silhouettes; see <a href="#projecting-a-curved-face">Projecting a curved face</a>
+, mitcad#1265) or a vertex of the bodies before the sketch (left out only for a section of a whole <code>body</code>, mitcad#736), or a curve or point of an earlier sketch, <code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code> / <code>{&quot;point&quot;: &quot;p3&quot;}</code>, or <code>{&quot;sketch&quot;: &quot;F1&quot;}</code> for all its curves (see <a href="#projecting-another-sketchs-curves-and-points">Projecting another sketch&rsquo;s curves and points</a>
+, mitcad#904), <code>body</code> (optional; none for a sketch&rsquo;s geometry), <code>linked</code> (default false), <code>occurrence</code> and <code>context</code> (optional: geometry of another component, see <a href="#geometry-of-other-components">Geometry of other components</a>
+), <code>section</code> (default false: a face&rsquo;s or a body&rsquo;s section curves, or the crossing points of an edge or of another sketch&rsquo;s curves, instead; see <a href="#section-curves-in-sketches">Section curves in sketches</a>
+)</td>
+					<td>fixed reference entities, a curve or point the same as another of the source once; a planar B-spline seen edge on is the line between its extreme points (mitcad#389), as a conic is; a linked projection follows its source when the model changes, each entity the fresh curve of its kind most like it (<code>by_geometry</code> in its record, since 0.4.1); a projection without it (files of earlier versions, imports) follows only a source whose curves come back of the same kinds, in the same order and joined the same way, or the same curves listed in another order or from another start, only moved or resized (each pairs with one of its kind, none is left over and nothing tears; mitcad#1303), and otherwise keeps its geometry and warns (mitcad#249); one that cannot follow is repaired by <a href="#project-again">Project Again</a>
+; joined to the projected geometry already in the sketch, see <a href="#projected-outlines-and-their-offsets">Projected outlines and their offsets</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="feature-definitions--sketch">Feature definitions &gt; sketch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sketch"></span>
+    <a href="#feature-definitions--sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>projections</code>: linked projections, <code>{&quot;source&quot;: &quot;&lt;edge, face or vertex&gt;&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;entities&quot;: [&quot;p7&quot;, &quot;p8&quot;, &quot;c9&quot;, …]}</code>; the entities
 follow the source when the model changes (<code>sketch.project</code>). The stored
 positions are those of the last edit of the sketch; the evaluation moves
@@ -246,69 +576,72 @@ next edit stores them. Geometry constrained to them keeps the side it
 has in the stored sketch, whatever the size of the move (mitcad#1047):
 the solve takes every orientation choice where the stored positions
 have the geometry (the side of a <code>point_line_distance</code>, <code>line_distance</code>
-or <code>tangent_distance</code>, of an offset's distances and of a tangency, an
-angle's quadrant) and starts from the moved projection, so that a point
+or <code>tangent_distance</code>, of an offset&rsquo;s distances and of a tangency, an
+angle&rsquo;s quadrant) and starts from the moved projection, so that a point
 0.5 mm from a projected edge that moved 0.5 mm toward it follows the
 edge instead of ending up on its other side. The
 entities are listed as <code>sketch.project</code> makes them, each curve after
-its points (a line's start and end in the source's direction, an arc's
-centre, start and end); a circle keeps its <code>start_angle</code> (an import's
-seam) when it follows. Each entity follows the source's current curve
+its points (a line&rsquo;s start and end in the source&rsquo;s direction, an arc&rsquo;s
+centre, start and end); a circle keeps its <code>start_angle</code> (an import&rsquo;s
+seam) when it follows. Each entity follows the source&rsquo;s current curve
 of its kind most like it (its points and sizes; in the order the kernel
 lists them when that is as good), so a projection may hold only some of
-its source's curves (mitcad#232); an entity that finds none keeps its
+its source&rsquo;s curves (mitcad#232); an entity that finds none keeps its
 last geometry and the sketch has a warning (as does a projection whose
 source is gone). An entity the same as another of its projection follows
 the same curve. <code>&quot;section&quot;: true</code> marks section curves: where the
-sketch's plane cuts the source face, or the points where it crosses
-the source edge or another sketch's curve (mitcad#736, mitcad#998;
-<a href="#section-curves-in-sketches">Section curves in sketches</a>).
-<code>&quot;outline&quot;: true</code> marks a face's outline: its entities follow the face
-as the sketch's normal sees it, its silhouettes included (mitcad#1265;
-<a href="#projecting-a-curved-face">Projecting a curved face</a>).
+sketch&rsquo;s plane cuts the source face, or the points where it crosses
+the source edge or another sketch&rsquo;s curve (mitcad#736, mitcad#998;
+<a href="#section-curves-in-sketches">Section curves in sketches</a>
+).
+<code>&quot;outline&quot;: true</code> marks a face&rsquo;s outline: its entities follow the face
+as the sketch&rsquo;s normal sees it, its silhouettes included (mitcad#1265;
+<a href="#projecting-a-curved-face">Projecting a curved face</a>
+).
 <code>&quot;chain&quot;: [&quot;E{…}&quot;, …]</code> (an
-import's, mitcad#389): the edges the source edge continues into, in
+import&rsquo;s, mitcad#389): the edges the source edge continues into, in
 order; the entities are one curve, the projection of the edges joined
 end to end into one B-spline (exactly, a line raised to the splines'
-degree; a curve the model splits into pieces, such as a thread's helix
+degree; a curve the model splits into pieces, such as a thread&rsquo;s helix
 of an edge per turn). A piece gone, or pieces that no longer meet
-within 1e-4 mm, lose the source. <code>&quot;after&quot;: &quot;F7&quot;</code> (an import's,
+within 1e-4 mm, lose the source. <code>&quot;after&quot;: &quot;F7&quot;</code> (an import&rsquo;s,
 mitcad#998; with <code>body</code> and a face, edge or vertex as <code>source</code>): the
 source as the earlier feature F7 left the body (the shape the last
 feature up to and including F7 set), not as the features after it
-changed it before the sketch, as FreeCAD's external geometry names an
-element of a feature's own shape; a body no feature up to F7 set loses
+changed it before the sketch, as FreeCAD&rsquo;s external geometry names an
+element of a feature&rsquo;s own shape; a body no feature up to F7 set loses
 the source, and F7 must come before the sketch.</li>
 </ul>
-<h3>Commands &gt; Visibility and display</h3>
-<ul>
+<h3 data-hextra-search-id="commands--visibility-and-display">Commands &gt; Visibility and display<span class="hx:absolute hx:-mt-20" id="commands--visibility-and-display"></span>
+    <a href="#commands--visibility-and-display" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li>Sketches and construction features: by default a sketch is hidden
 while a feature uses it (a profile, curves or points; suppressed
 features and those after the marker count too) and shown while none
 does; construction geometry is shown. A sketch or a 3D sketch that
-projects or intersects another sketch's curves or points
-(<code>sketch.project</code>, also with <code>section</code>, and a 3D sketch's linked
+projects or intersects another sketch&rsquo;s curves or points
+(<code>sketch.project</code>, also with <code>section</code>, and a 3D sketch&rsquo;s linked
 projections) does not use that sketch: the source stays shown while
 more of its curves are picked (mitcad#2045). A light bulb set with
 <code>set_feature_visible</code> wins; it is kept and saved with the feature
 (<code>&quot;visible&quot;: true</code> or <code>false</code>) only where it differs from the default,
 so showing a hidden sketch that no feature uses forgets it.</li>
 </ul>
-<h3>Sketch commands &gt; Project Again</h3>
-<p><code>sketch.project_again</code> (mitcad#1303, <code>sketch/again.rs</code>) repairs a linked
+<h3 data-hextra-search-id="sketch-commands--project-again">Sketch commands &gt; Project Again<span class="hx:absolute hx:-mt-20" id="sketch-commands--project-again"></span>
+    <a href="#sketch-commands--project-again" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch.project_again</code> (mitcad#1303, <code>sketch/again.rs</code>) repairs a linked
 projection that did not follow its source at the last evaluation: one
-that kept its geometry (<code>kept</code>: its curves no longer match the source's)
+that kept its geometry (<code>kept</code>: its curves no longer match the source&rsquo;s)
 or has entities that found nothing like them (<code>unfollowed</code>) or that match
 nothing of the source (<code>stale</code>). Its source must be there (a <code>lost</code> one
-is for <a href="#clean-up-stale-projections">Clean Up Stale Projections</a>). The
-projection is made anew from the source's curves as that evaluation found
+is for <a href="#clean-up-stale-projections">Clean Up Stale Projections</a>
+). The
+projection is made anew from the source&rsquo;s curves as that evaluation found
 them, as <code>sketch.project</code> makes it (joined to the other projections of the
 same body, <code>by_geometry</code> from then on), and what the sketch tied to its
 old entities goes with them where that is unambiguous:</p>
 <ul>
 <li>
 <p>the old outline is laid over the new one (its bounds moved and scaled
-onto the new outline's), so that an outline that moved or was resized
+onto the new outline&rsquo;s), so that an outline that moved or was resized
 covers itself;</p>
 </li>
 <li>
@@ -319,17 +652,17 @@ circle counted together (an arc split in two goes to its larger piece);
 a curve no new one covers so goes nowhere;</p>
 </li>
 <li>
-<p>a point of such a curve goes to the new curve's point in the same role
-(a line's end, either way round; an arc's centre and ends), another
+<p>a point of such a curve goes to the new curve&rsquo;s point in the same role
+(a line&rsquo;s end, either way round; an arc&rsquo;s centre and ends), another
 point to the new point nearest to where it lies; each only within a
-tenth of the new outline's size, and the nearest only when no other new
+tenth of the new outline&rsquo;s size, and the nearest only when no other new
 point is within twice its distance;</p>
 </li>
 <li>
 <p>a constraint or dimension on them moves with them when every one of its
-entities of the projection moves (one that needs an arc's ends or length,
+entities of the projection moves (one that needs an arc&rsquo;s ends or length,
 as Arc Length or Midpoint, stays off an arc that became a circle), and so
-do the ends of the user's curves on its points and an offset whose
+do the ends of the user&rsquo;s curves on its points and an offset whose
 curves all go one to one to curves of their kind; constraints that then
 say nothing (two arcs Equal that became one circle) go;</p>
 </li>
@@ -342,7 +675,7 @@ warning;</p>
 <li>
 <p>the old entities go; one that something still needs (a constraint or a
 dimension that did not move, a pattern, an offset or a text, a curve of
-the user's ending on a point that did not move) stays outside the
+the user&rsquo;s ending on a point that did not move) stays outside the
 projection, a curve as a construction reference, listed in <code>kept</code> with
 what holds it, so that nothing is dropped silently; points the
 projection shares with another projection stay as they are;</p>
@@ -352,39 +685,40 @@ projection shares with another projection stay as they are;</p>
 refused.</p>
 </li>
 </ul>
-<h3>Sketch commands &gt; The face's outline in a sketch on a face</h3>
-<p>A sketch on a planar face of a body can start with the face's outline,
+<h3 data-hextra-search-id="sketch-commands--the-faces-outline-in-a-sketch-on-a-face">Sketch commands &gt; The face&rsquo;s outline in a sketch on a face<span class="hx:absolute hx:-mt-20" id="sketch-commands--the-faces-outline-in-a-sketch-on-a-face"></span>
+    <a href="#sketch-commands--the-faces-outline-in-a-sketch-on-a-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A sketch on a planar face of a body can start with the face&rsquo;s outline,
 and a profile can be converted whole (mitcad#2051):</p>
 <ul>
 <li><code>sketch.create</code> with <code>&quot;project_face&quot;: true</code> on a planar face
-(<code>{&quot;face&quot;: …, &quot;body&quot;: …}</code>, also another component's with <code>occurrence</code>)
-projects the face's outline into the new sketch as <code>sketch.project</code>
+(<code>{&quot;face&quot;: …, &quot;body&quot;: …}</code>, also another component&rsquo;s with <code>occurrence</code>)
+projects the face&rsquo;s outline into the new sketch as <code>sketch.project</code>
 with the face as <code>source</code> and <code>&quot;linked&quot;: true</code> does, in the undo step
-that adds the sketch (<code>Add Sketch2</code>). The result lists the outline's
+that adds the sketch (<code>Add Sketch2</code>). The result lists the outline&rsquo;s
 entities in <code>projected</code>; a projection that fails leaves the sketch
 empty, with the reason in <code>warnings</code>. Origin planes, construction
 planes and curved faces get nothing, and so does every call without
 the field (scripts, imports). Create Sketch in the application sets it
 from its Sketch preference. The outline is a linked projection of the
-face marked <code>&quot;automatic&quot;: true</code> in the sketch's <code>projections</code> (saved
-with the design, mitcad#2197): like the face's own edges, its curves do
-not split an area the sketch's own curves close (see
-<a href="#profile-selections">Profile selections</a>); a face outline the user
+face marked <code>&quot;automatic&quot;: true</code> in the sketch&rsquo;s <code>projections</code> (saved
+with the design, mitcad#2197): like the face&rsquo;s own edges, its curves do
+not split an area the sketch&rsquo;s own curves close (see
+<a href="#profile-selections">Profile selections</a>
+); a face outline the user
 projects with <code>sketch.project</code> has no mark and splits as any
 projection does. Project Again keeps the mark, Convert to Sketch
 Geometry (which takes the projection away) drops it, and the converted
-curves are the user's from then on. <code>sketch.redefine_plane</code> keeps the
+curves are the user&rsquo;s from then on. <code>sketch.redefine_plane</code> keeps the
 projection (it stays a projection of the old face, which
 <code>sketch.clean_up_stale_projections</code> handles once that face is gone).</li>
 </ul>
-<h3>Sketch commands &gt; Projected outlines and their offsets</h3>
-<p>An edge projected again, or a face projected after one of its edges,
+<h3 data-hextra-search-id="sketch-commands--projected-outlines-and-their-offsets">Sketch commands &gt; Projected outlines and their offsets<span class="hx:absolute hx:-mt-20" id="sketch-commands--projected-outlines-and-their-offsets"></span>
+    <a href="#sketch-commands--projected-outlines-and-their-offsets" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>An edge projected again, or a face projected after one of its edges,
 used to add a second curve on the edge with points of its own, so the
 outline was no chain for <code>sketch.offset</code> (mitcad#741). Now:</p>
 <ul>
 <li><code>sketch.project</code> joins the new entities to the projected geometry
 already in the sketch (<code>sketch/project.rs</code>, <code>join_existing</code>): a curve
-the same as one there is not added again (the result's <code>warnings</code>
+the same as one there is not added again (the result&rsquo;s <code>warnings</code>
 name it), and ends and loose points where an end or a loose point is
 are that point. A linked projection joins only the entities of linked
 projections of the same body and link, an unlinked one only projected
@@ -397,18 +731,18 @@ three non-construction curves end at one point is not made: a face
 projected beside one it shares an edge with keeps its own line on that
 edge, so that each outline stays a chain (Chain Selection stops where
 three curves meet). A projection that adds nothing gets no record. Within one projection, ends closer than half
-of 1e-7 of its size share a point (a model's edges meet within its
+of 1e-7 of its size share a point (a model&rsquo;s edges meet within its
 tolerance), as following allows.</li>
 </ul>
-<h3>Sketch commands &gt; Projecting a curved face</h3>
-<p><code>sketch.project</code> of a face gives the face as it is seen along the
-sketch's normal, its outline (mitcad#1265; <code>Kernel::face_outline</code>,
+<h3 data-hextra-search-id="sketch-commands--projecting-a-curved-face">Sketch commands &gt; Projecting a curved face<span class="hx:absolute hx:-mt-20" id="sketch-commands--projecting-a-curved-face"></span>
+    <a href="#sketch-commands--projecting-a-curved-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch.project</code> of a face gives the face as it is seen along the
+sketch&rsquo;s normal, its outline (mitcad#1265; <code>Kernel::face_outline</code>,
 <code>geometry/src/face_outline.cpp</code>), not only its boundary edges: a cylinder
 seen from the side was its two circles (seen edge on) and its seam, so
 one long side of the rectangle was missing and the seam could lie inside
 it.</p>
-<h3>Sketch commands &gt; Sketches on cylindrical and conical faces</h3>
-<p><code>plane</code> in <code>sketch.create</code> (and <code>sketch.redefine_plane</code>) takes
+<h3 data-hextra-search-id="sketch-commands--sketches-on-cylindrical-and-conical-faces">Sketch commands &gt; Sketches on cylindrical and conical faces<span class="hx:absolute hx:-mt-20" id="sketch-commands--sketches-on-cylindrical-and-conical-faces"></span>
+    <a href="#sketch-commands--sketches-on-cylindrical-and-conical-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>plane</code> in <code>sketch.create</code> (and <code>sketch.redefine_plane</code>) takes
 <code>{&quot;face&quot;: &quot;F2:side(c1)&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;developed&quot;: {&quot;angle&quot;: 0.5}}</code>
 (<code>body</code> optional, <code>angle</code> radians, default 0) for a cylindrical or conical
 face of the bodies before the sketch:</p>
@@ -416,87 +750,100 @@ face of the bodies before the sketch:</p>
 <li>
 <p><strong>Projections</strong> (<code>sketch.project</code>, linked or not) of edges and faces
 are their developments in the sketch: each point of the curve goes to
-the sketch point of the face's point nearest to it (the angle followed
-along the curve). A circle around a cylinder's axis, a helix on it and
+the sketch point of the face&rsquo;s point nearest to it (the angle followed
+along the curve). A circle around a cylinder&rsquo;s axis, a helix on it and
 a line along it are lines; other curves are B-splines through their
 points (within 1e-7 of the radius); a point a point.</p>
 </li>
 <li>
-<p><strong>Paths</strong> (Sweep, Pipe, a sweep's guide rail, Helix, ...) and curves of
-the sketch taken into other sketches (<code>sketch.project</code> of a sketch's
-curve or point) are the curves on the face: lines along a cylinder's
-axis or a cone's generator, circles and arcs around the axis, helices,
+<p><strong>Paths</strong> (Sweep, Pipe, a sweep&rsquo;s guide rail, Helix, &hellip;) and curves of
+the sketch taken into other sketches (<code>sketch.project</code> of a sketch&rsquo;s
+curve or point) are the curves on the face: lines along a cylinder&rsquo;s
+axis or a cone&rsquo;s generator, circles and arcs around the axis, helices,
 and B-splines through the points of other curves (within 1e-7 of the
 radius).</p>
 </li>
 </ul>
-<h2>Geometry of other components</h2>
-<p>A sketch belongs to its component and lies in that component's
+<h2 data-hextra-search-id="geometry-of-other-components">Geometry of other components<span class="hx:absolute hx:-mt-20" id="geometry-of-other-components"></span>
+    <a href="#geometry-of-other-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A sketch belongs to its component and lies in that component&rsquo;s
 coordinates, but its plane and its projections may be geometry of
 another component (mitcad#100, <code>core/model/src/links.rs</code>): a planar face,
 a construction plane or an origin plane, and edges, faces and vertices to
 project. Such geometry is named with where it was picked: <code>occurrence</code>,
 the occurrence path from the root to its component (<code>&quot;O1&quot;</code>, <code>&quot;O1/O4&quot;</code>,
-<code>&quot;&quot;</code> for the root), and optionally <code>context</code>, the path the sketch's own
+<code>&quot;&quot;</code> for the root), and optionally <code>context</code>, the path the sketch&rsquo;s own
 component is seen at (default: the first path to it). The model keeps
 both as an <code>OccurrenceLink</code> (<code>{&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}</code>):</p>
 <ul>
 <li>
-<p><code>sketch.create</code> with <code>occurrence</code> stores the plane's link as the
-sketch's <code>plane_link</code>; <code>sketch.project</code> with <code>occurrence</code> moves the
+<p><code>sketch.create</code> with <code>occurrence</code> stores the plane&rsquo;s link as the
+sketch&rsquo;s <code>plane_link</code>; <code>sketch.project</code> with <code>occurrence</code> moves the
 picked geometry into the sketch, and a linked projection keeps the link
-in its record (<code>projections[i].link</code>). Geometry in the sketch's own
+in its record (<code>projections[i].link</code>). Geometry in the sketch&rsquo;s own
 component needs no link, and none is stored for it.</p>
 </li>
 <li>
-<p>Without <code>occurrence</code>, another component's body fails the sketch as
+<p>Without <code>occurrence</code>, another component&rsquo;s body fails the sketch as
 before (<code>body F3.b0 (from Extrude2) belongs to A; …</code>), a construction
 plane of another component is refused, and <code>sketch.project</code> refuses a
 body of another component (<code>… is a body of A, not of B; pick it where an occurrence of A shows it</code>).</p>
 </li>
 </ul>
-<h2>Body geometry in a sketch's plane</h2>
-<p><code>{&quot;query&quot;: &quot;plane_geometry&quot;, &quot;sketch&quot;: &quot;F3&quot;}</code> (mitcad#256,
+<h2 data-hextra-search-id="body-geometry-in-a-sketchs-plane">Body geometry in a sketch&rsquo;s plane<span class="hx:absolute hx:-mt-20" id="body-geometry-in-a-sketchs-plane"></span>
+    <a href="#body-geometry-in-a-sketchs-plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>{&quot;query&quot;: &quot;plane_geometry&quot;, &quot;sketch&quot;: &quot;F3&quot;}</code> (mitcad#256,
 <code>document/plane_geometry.rs</code>) lists the edges and vertices of the visible
 bodies before the sketch that lie in its plane, in sketch coordinates:
 what the sketch Dimension tool picks and the drawing tools snap to
 (mitcad#258, mitcad#1967), each projected (<code>sketch.project</code>, linked) only when a
 dimension or a point is made from it. The answer is an array:</p>
-<pre><code class="language-json">[{&quot;source&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;kind&quot;: &quot;line&quot;,
-  &quot;geometry&quot;: {&quot;start&quot;: [-30, -20], &quot;end&quot;: [30, -20]}},
- {&quot;source&quot;: &quot;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
-  &quot;kind&quot;: &quot;vertex&quot;, &quot;geometry&quot;: {&quot;at&quot;: [30, -20]}}]
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;line&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;geometry&#34;</span>: {<span style="color:#f92672">&#34;start&#34;</span>: [<span style="color:#ae81ff">-30</span>, <span style="color:#ae81ff">-20</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">-20</span>]}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;vertex&#34;</span>, <span style="color:#f92672">&#34;geometry&#34;</span>: {<span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">-20</span>]}}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p><code>source</code>, <code>body</code> and <code>occurrence</code> are what <code>sketch.project</code> takes to
 project the item; <code>occurrence</code> (the occurrence path from the root, as in
-<a href="#geometry-of-other-components">Geometry of other components</a>) only for
+<a href="#geometry-of-other-components">Geometry of other components</a>
+) only for
 a body of another component, which counts at each occurrence that shows
-it, moved into the sketch's coordinates, and only when the design policy
-lets the sketch reference that component's geometry. The sketch's own
-component's bodies come once, without <code>occurrence</code>.</p>
+it, moved into the sketch&rsquo;s coordinates, and only when the design policy
+lets the sketch reference that component&rsquo;s geometry. The sketch&rsquo;s own
+component&rsquo;s bodies come once, without <code>occurrence</code>.</p>
 </li>
 <li>
 <p><code>kind</code>: <code>vertex</code> (<code>geometry.at</code>), or the sketch entity type the edge
 projects to, <code>line</code>, <code>circle</code>, <code>arc</code>, <code>ellipse</code>, <code>elliptical_arc</code> or
-<code>spline</code>, with <code>geometry</code> as the <code>sketch</code> query gives a curve's (a
-circle's or an arc's <code>center</code> is where a centre pick lies).</p>
+<code>spline</code>, with <code>geometry</code> as the <code>sketch</code> query gives a curve&rsquo;s (a
+circle&rsquo;s or an arc&rsquo;s <code>center</code> is where a centre pick lies).</p>
 </li>
 <li>
-<p>An edge counts when every point of it is in the plane within the model's
-linear tolerance (1e-6 times the body's size, at least 1e-6 mm): a line's
+<p>An edge counts when every point of it is in the plane within the model&rsquo;s
+linear tolerance (1e-6 times the body&rsquo;s size, at least 1e-6 mm): a line&rsquo;s
 ends, a conic as a whole (an arc of a circle that leaves the plane meets
-it in two points only), a B-spline's poles. Edges the kernel names none
+it in two points only), a B-spline&rsquo;s poles. Edges the kernel names none
 for are left out. A vertex counts when its point is in the plane.</p>
 </li>
 <li>
-<p>The kernel lists a body's named edges with their curves at once, by
+<p>The kernel lists a body&rsquo;s named edges with their curves at once, by
 index (<code>Kernel::named_edge_curves</code>, mitcad#1656: what
-<code>Kernel::curves_of</code> gives for each edge's name, without resolving the
+<code>Kernel::curves_of</code> gives for each edge&rsquo;s name, without resolving the
 names back; a kernel without it lists <code>Kernel::edges</code> and asks
 <code>Kernel::curves_of</code> each name), and its vertices with their names and
-points (<code>Kernel::indexed_element</code>); the coplanarity test is the model's.
+points (<code>Kernel::indexed_element</code>); the coplanarity test is the model&rsquo;s.
 A body whose bounding box does not reach the plane is skipped. Its
 enclosing box (<code>Kernel::enclosing_box</code>, cheap and kept by the shape) is
 tested first: one that stays off the plane by its own tolerance needs no
@@ -506,13 +853,13 @@ tight box lies inside it (<code>cli.plane_geometry_bodies</code> compares both
 forms with the answers before mitcad#1656).</p>
 </li>
 <li>
-<p>Visibility is the model's (the body and every occurrence on its path
-shown, as the <code>instances</code> query's <code>visible</code>); Hide Above Sketch only cuts
+<p>Visibility is the model&rsquo;s (the body and every occurrence on its path
+shown, as the <code>instances</code> query&rsquo;s <code>visible</code>); Hide Above Sketch only cuts
 what the view draws, so the edges in the plane stay in the answer.</p>
 </li>
 </ul>
-<h3>Body geometry in a sketch's plane &gt; Out of the plane</h3>
-<p>With <code>&quot;out_of_plane&quot;: true</code> (mitcad#866, the sketch Dimension tool) the
+<h3 data-hextra-search-id="body-geometry-in-a-sketchs-plane--out-of-the-plane">Body geometry in a sketch&rsquo;s plane &gt; Out of the plane<span class="hx:absolute hx:-mt-20" id="body-geometry-in-a-sketchs-plane--out-of-the-plane"></span>
+    <a href="#body-geometry-in-a-sketchs-plane--out-of-the-plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>With <code>&quot;out_of_plane&quot;: true</code> (mitcad#866, the sketch Dimension tool) the
 answer also lists every other named edge and vertex of the same bodies,
 after the items in the plane (which come first, as without it). Each is
 what <code>sketch.project</code> makes of it: projected onto the plane along its
@@ -521,11 +868,23 @@ parallel plane as its circle, a tilted one as an ellipse or a line, a
 vertex as its point), and an edge along the normal (seen end on: a line
 whose projection has no length) as <code>kind</code> <code>point</code> with <code>geometry.at</code>. Each
 also has:</p>
-<pre><code class="language-json">{&quot;source&quot;: &quot;E{…}&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;kind&quot;: &quot;line&quot;,
- &quot;geometry&quot;: {&quot;start&quot;: [30, -20], &quot;end&quot;: [30, 20]},
- &quot;in_plane&quot;: false, &quot;height&quot;: -10,
- &quot;path&quot;: [[30, -20, -10], [30, 20, -10]]}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;E{…}&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;line&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;geometry&#34;</span>: {<span style="color:#f92672">&#34;start&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">-20</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>]},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;in_plane&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">-10</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;path&#34;</span>: [[<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">-20</span>, <span style="color:#ae81ff">-10</span>], [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">-10</span>]]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p><code>in_plane</code>: false (the items in the plane have no such field);</p>
@@ -533,41 +892,54 @@ also has:</p>
 <li>
 <p><code>path</code>: where it is, for a client that picks it where the view shows it:
 its points in sketch coordinates with their height above the plane
-along its normal (negative below), from its start to its end: a line's
+along its normal (negative below), from its start to its end: a line&rsquo;s
 two ends, 25 points of a conic, a helix or a B-spline (its poles when
-its knots do not fit), a vertex's one point;</p>
+its knots do not fit), a vertex&rsquo;s one point;</p>
 </li>
 <li>
-<p><code>height</code>: a vertex's height, a conic's centre's, else that of the middle
-of <code>path</code> (where a client shows a circle's centre).</p>
+<p><code>height</code>: a vertex&rsquo;s height, a conic&rsquo;s centre&rsquo;s, else that of the middle
+of <code>path</code> (where a client shows a circle&rsquo;s centre).</p>
 </li>
 </ul>
-<h2>Section curves in sketches</h2>
-<p><code>sketch.project</code> with <code>&quot;section&quot;: true</code> (mitcad#389) adds the curves where
-the sketch's plane cuts a face (<code>source</code>, a face name; every face of a
-name without <code>#k</code>) instead of the face's projected boundary:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F5&quot;, &quot;source&quot;: &quot;F2:side(c3)&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
- &quot;linked&quot;: true, &quot;section&quot;: true}
-</code></pre>
+<h2 data-hextra-search-id="section-curves-in-sketches">Section curves in sketches<span class="hx:absolute hx:-mt-20" id="section-curves-in-sketches"></span>
+    <a href="#section-curves-in-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>sketch.project</code> with <code>&quot;section&quot;: true</code> (mitcad#389) adds the curves where
+the sketch&rsquo;s plane cuts a face (<code>source</code>, a face name; every face of a
+name without <code>#k</code>) instead of the face&rsquo;s projected boundary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F5&#34;</span>, <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c3)&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;linked&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;section&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
-<p>The fields are <code>sketch.project</code>'s: <code>body</code>, <code>linked</code>, and <code>occurrence</code>
+<p>The fields are <code>sketch.project</code>&rsquo;s: <code>body</code>, <code>linked</code>, and <code>occurrence</code>
 and <code>context</code> for a face of another component (<a href="#geometry-of-other-components">Geometry of other
-components</a>); the sketch's plane is moved
-into that component's coordinates, cut there, and the curves moved back.</p>
+components</a>
+); the sketch&rsquo;s plane is moved
+into that component&rsquo;s coordinates, cut there, and the curves moved back.</p>
 </li>
 <li>
 <p>The kernel cuts each face by itself (<code>Kernel::section_curves</code>,
 <code>geometry/include/mitcad/geometry/sketch_ref.hpp</code>): a line, circle or
 ellipse per piece; B-spline pieces that meet end to end where no other
-piece ends (a thread's faces cut along its axis) become one B-spline,
+piece ends (a thread&rsquo;s faces cut along its axis) become one B-spline,
 exactly. The curves come in as <code>sketch.project</code> makes entities: fixed
 reference geometry, ends that meet sharing a point.</p>
 </li>
 <li>
 <p>A linked section is recorded as a projection with <code>&quot;section&quot;: true</code> in
-the sketch's <code>projections</code>; it is recomputed from the body at every
-evaluation and its entities follow it as a linked projection's do (each
+the sketch&rsquo;s <code>projections</code>; it is recomputed from the body at every
+evaluation and its entities follow it as a linked projection&rsquo;s do (each
 the fresh curve of its kind most like it; one that finds none keeps its
 last geometry and the sketch warns). A face the plane no longer cuts is
 a lost source.</p>
@@ -575,35 +947,36 @@ a lost source.</p>
 <li>
 <p>An edge (Intersect, mitcad#736): <code>source</code> an edge name; the entities
 are points where the plane crosses the edge (every edge of a name
-without <code>#k</code>; <code>Kernel::section_points</code>, OCCT's section of the edge by
+without <code>#k</code>; <code>Kernel::section_points</code>, OCCT&rsquo;s section of the edge by
 the plane): a point where it passes through or touches the plane, the
 ends of an edge or a piece of it lying in the plane. Linked, the record
 is a projection with <code>&quot;section&quot;: true</code> whose source is the edge, and
 its points follow the fresh crossings.</p>
 </li>
 <li>
-<p>Another sketch's curve or point (mitcad#998): <code>source</code> as in
-<a href="#projecting-another-sketchs-curves-and-points">Projecting another sketch's curves and
-points</a>, without <code>body</code>;
+<p>Another sketch&rsquo;s curve or point (mitcad#998): <code>source</code> as in
+<a href="#projecting-another-sketchs-curves-and-points">Projecting another sketch&rsquo;s curves and
+points</a>
+, without <code>body</code>;
 the entities are the points where the plane crosses the curve where
 its sketch solved it (<code>sketch::project::plane_crossings</code>: lines and
 conics exactly, splines and helices by sign changes refined by
 bisection; a curve lying in the plane gives its ends, a point on the
-plane itself), in the curve's order. A single curve the plane does not
+plane itself), in the curve&rsquo;s order. A single curve the plane does not
 cross is refused (<code>the sketch's plane does not cross c4 of Sketch1</code>);
 of a whole sketch, the curves it does not cross are left out. Linked,
 each is a projection with <code>&quot;section&quot;: true</code> whose source is the curve,
 and its points follow the fresh crossings when the source sketch
 changes. One edit, one undo step (<code>Section Curves to Sketch2</code>). The
-app's Intersect sends it for another sketch's curves and points, or a
+app&rsquo;s Intersect sends it for another sketch&rsquo;s curves and points, or a
 whole sketch picked in the browser (mitcad#1031).</p>
 </li>
 <li>
 <p>A whole body (Intersect, mitcad#736): no <code>source</code>, <code>body</code> given. The
-kernel cuts all of the body's faces (<code>section_curves</code> without a face)
-and the pieces come in grouped by the face they lie on: each face's
+kernel cuts all of the body&rsquo;s faces (<code>section_curves</code> without a face)
+and the pieces come in grouped by the face they lie on: each face&rsquo;s
 pieces are a section of that face of their own (linked: one projection
-record per face, as a face's section would be), a B-spline joined
+record per face, as a face&rsquo;s section would be), a B-spline joined
 across faces one of its first face with the others as its <code>chain</code>, and
 pieces on faces without names unlinked. One edit, one undo step
 (<code>Section Curves to Sketch1</code>). Each record follows its face; a face the
@@ -616,14 +989,27 @@ cut (<code>the sketch's plane does not cut it (or nothing named so is before the
 <code>section</code> (<code>needs a source</code>).</p>
 </li>
 </ul>
-<h2>Projecting another sketch's curves and points</h2>
-<p><code>sketch.project</code> takes a curve or a point of an earlier sketch as its
+<h2 data-hextra-search-id="projecting-another-sketchs-curves-and-points">Projecting another sketch&rsquo;s curves and points<span class="hx:absolute hx:-mt-20" id="projecting-another-sketchs-curves-and-points"></span>
+    <a href="#projecting-another-sketchs-curves-and-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>sketch.project</code> takes a curve or a point of an earlier sketch as its
 <code>source</code> (mitcad#904), in the form the <a href="#references-to-geometry">references to
-geometry</a> give sketch entities:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;}, &quot;linked&quot;: true}
-{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;point&quot;: &quot;p7&quot;}}
-{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;}, &quot;linked&quot;: true}
-</code></pre>
+geometry</a>
+ give sketch entities:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;source&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;curve&#34;</span>: <span style="color:#e6db74">&#34;c3&#34;</span>}, <span style="color:#f92672">&#34;linked&#34;</span>: <span style="color:#66d9ef">true</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;source&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;p7&#34;</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.project&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;source&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>}, <span style="color:#f92672">&#34;linked&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p>Any entity of the source sketch: lines, arcs, circles, ellipses and
@@ -634,20 +1020,21 @@ curve of it, each as a projection of its own; its loose points are not
 curves and are left out.</p>
 </li>
 <li>
-<p>The geometry is where the source sketch's last evaluation solved it,
-in model space, projected along the sketch's normal onto its plane as
+<p>The geometry is where the source sketch&rsquo;s last evaluation solved it,
+in model space, projected along the sketch&rsquo;s normal onto its plane as
 body edges are: on the same plane an exact copy, on a parallel plane the
 same shapes, on an oblique plane lines shorter, circles and arcs
 ellipses and elliptical arcs, splines with their poles projected; a curve
 seen edge on is a line, a point stays a point. The entities are fixed
 reference geometry, joined to the projected geometry already there as
 <a href="#projected-outlines-and-their-offsets">projections of model geometry</a>
+
 are, but only to that of the same source sketch.</p>
 </li>
 <li>
-<p>Linked (<code>&quot;linked&quot;: true</code>), each entity's projection is recorded in the
-sketch's <code>projections</code> with the entity as its <code>source</code>:
-<code>{&quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;}, &quot;entities&quot;: [...], &quot;by_geometry&quot;: true}</code>. Entity ids stay with a sketch's entities across
+<p>Linked (<code>&quot;linked&quot;: true</code>), each entity&rsquo;s projection is recorded in the
+sketch&rsquo;s <code>projections</code> with the entity as its <code>source</code>:
+<code>{&quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;}, &quot;entities&quot;: [...], &quot;by_geometry&quot;: true}</code>. Entity ids stay with a sketch&rsquo;s entities across
 its edits, so the record follows the same curve when the source sketch
 is edited, solved again or its parameters change: at every evaluation
 its entities take the fresh geometry, each the fresh curve of its kind
@@ -661,93 +1048,99 @@ are fixed copies with no record.</p>
 <p>Order: only a sketch before the edited one in the timeline. A later
 sketch is refused (<code>Sketch3 (F3) comes after Sketch2 (F2) in the timeline; only the curves and points of a sketch before it can be projected</code>), so no sketch follows one that follows it; a linked
 projection whose source the timeline later puts after it fails the
-sketch's check, as a reference to a later feature does. The sketch's
+sketch&rsquo;s check, as a reference to a later feature does. The sketch&rsquo;s
 own geometry is refused (<code>a sketch does not project its own geometry</code>),
 as is an entity the sketch does not have (<code>Sketch1 has no c99</code>) and a
-<code>body</code> with a sketch's geometry. With <code>&quot;section&quot;: true</code> (mitcad#998)
-the entities are where the sketch's plane crosses the curves (<a href="#section-curves-in-sketches">Section
-curves in sketches</a>).</p>
+<code>body</code> with a sketch&rsquo;s geometry. With <code>&quot;section&quot;: true</code> (mitcad#998)
+the entities are where the sketch&rsquo;s plane crosses the curves (<a href="#section-curves-in-sketches">Section
+curves in sketches</a>
+).</p>
 </li>
 <li>
-<p>Another component's sketch, and a sketch of a component placed more
-than once, come through <code>occurrence</code> and <code>context</code> as its bodies' edges
-do (<a href="#geometry-of-other-components">Geometry of other components</a>): the
-record keeps the link and the geometry is moved by the occurrence's
+<p>Another component&rsquo;s sketch, and a sketch of a component placed more
+than once, come through <code>occurrence</code> and <code>context</code> as its bodies&rsquo; edges
+do (<a href="#geometry-of-other-components">Geometry of other components</a>
+): the
+record keeps the link and the geometry is moved by the occurrence&rsquo;s
 placement. Without the occurrence such a sketch is refused (<code>Sketch1 is a sketch of A, not of …; pick it where an occurrence of A shows it</code>).</p>
 </li>
 <li>
 <p>In the design file the source of a projection of model geometry is the
-name's text, as in every earlier version, so earlier files open
-unchanged; a sketch entity's source is the object above. A copied
-sketch's projection of a copied sketch names the copy.</p>
+name&rsquo;s text, as in every earlier version, so earlier files open
+unchanged; a sketch entity&rsquo;s source is the object above. A copied
+sketch&rsquo;s projection of a copied sketch names the copy.</p>
 </li>
 </ul>
-<h2>Intersection Curve</h2>
-<p><strong>In another component</strong> (mitcad#1417). The curve is in its component's
+<h2 data-hextra-search-id="intersection-curve">Intersection Curve<span class="hx:absolute hx:-mt-20" id="intersection-curve"></span>
+    <a href="#intersection-curve" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>In another component</strong> (mitcad#1417). The curve is in its component&rsquo;s
 coordinates, as sketches and construction geometry are: a feature of
 another component that names it without a link is refused (<code>… is in Motor; a feature of Frame cannot use it</code>). A construction plane, axis or
-point takes it through its <code>datum_links</code> (<code>{&quot;F5&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>), and a sketch's projection through the occurrence that
+point takes it through its <code>datum_links</code> (<code>{&quot;F5&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>), and a sketch&rsquo;s projection through the occurrence that
 shows it (<code>sketch.project</code> with <code>occurrence</code>, and <code>context</code>): the curve is
-moved into the feature's coordinates by the placements at its point of
+moved into the feature&rsquo;s coordinates by the placements at its point of
 the timeline and follows when the occurrences move.</p>
-<p><strong>Projected into a sketch.</strong> <code>sketch.project</code> with <code>&quot;source&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> projects the curve along the sketch's normal, its ends with it; with
-<code>&quot;section&quot;: true</code> the points where the sketch's plane crosses it instead.
+<p><strong>Projected into a sketch.</strong> <code>sketch.project</code> with <code>&quot;source&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> projects the curve along the sketch&rsquo;s normal, its ends with it; with
+<code>&quot;section&quot;: true</code> the points where the sketch&rsquo;s plane crosses it instead.
 Linked (the default for Project and Intersect), the projection records the
 source <code>{&quot;feature&quot;: &quot;F5&quot;}</code> and follows the curve; the Intersection Curve
 comes before the sketch, in its component, or in another one through
-<code>occurrence</code> (and <code>context</code>) as another component's sketch geometry is
+<code>occurrence</code> (and <code>context</code>) as another component&rsquo;s sketch geometry is
 (mitcad#1417; the projection records the <code>link</code>). It takes no <code>body</code>. The
-sketch's Project and Intersect pick it in the view, on its Browser row or
-on the timeline (<code>app/COMMANDS.md</code>, &quot;Intersection Curve&quot;).</p>
-<h3>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Linked references of 3D sketches</h3>
-<p>A source of the sketch's own component comes before the sketch in the
+sketch&rsquo;s Project and Intersect pick it in the view, on its Browser row or
+on the timeline (<code>app/COMMANDS.md</code>, &ldquo;Intersection Curve&rdquo;).</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--linked-references-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Linked references of 3D sketches<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--linked-references-of-3d-sketches"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--linked-references-of-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A source of the sketch&rsquo;s own component comes before the sketch in the
 timeline (a later one is refused; one that uses the sketch, directly or
 through other features, is refused as a link cycle: <code>F7 (F7) uses this 3D sketch: a reference to it would make a link cycle</code>). Geometry of another
-component is seen through its occurrence, as a planar projection's
+component is seen through its occurrence, as a planar projection&rsquo;s
 (mitcad#100): in a command give <code>&quot;occurrence&quot;: &quot;O1/O3&quot;</code> (and <code>&quot;context&quot;</code>,
 as <code>sketch.project</code> takes them) in the source, and the record keeps the
 <code>link</code> made from them (<code>{&quot;source&quot;: &quot;O1/O3&quot;, &quot;target&quot;: ...}</code>, none for the
-sketch's own component); it follows that component's changes and the
-occurrences' placements. A vertex or an edge renamed by a sketch change is
+sketch&rsquo;s own component); it follows that component&rsquo;s changes and the
+occurrences&rsquo; placements. A vertex or an edge renamed by a sketch change is
 found again when that is unambiguous (a warning says so); an edge name that
 matches several edges is refused (name one with <code>#k</code>). A lost source (a
 deleted or suppressed feature, an entity gone from its sketch, a 3D sketch
 that does not solve) fails the sketch as a <code>reference</code> failure, keeping its
 definition: no point is silently detached and no last geometry is kept.</p>
-<p>A 3D sketch's points and curves are sources too: of later 3D sketches, and
-of a later planar sketch's <code>sketch.project</code> (<code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c4&quot;}</code>, linked), which follows the 3D sketch's edits. An Intersection
-Curve takes a 3D sketch's curves too (mitcad#1550, &quot;Every curve input&quot;
+<p>A 3D sketch&rsquo;s points and curves are sources too: of later 3D sketches, and
+of a later planar sketch&rsquo;s <code>sketch.project</code> (<code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c4&quot;}</code>, linked), which follows the 3D sketch&rsquo;s edits. An Intersection
+Curve takes a 3D sketch&rsquo;s curves too (mitcad#1550, &ldquo;Every curve input&rdquo;
 below).</p>
-<h3>Flex &gt; The <code>flex</code> feature</h3>
-<ul>
+<h3 data-hextra-search-id="flex--the-flex-feature">Flex &gt; The <code>flex</code> feature<span class="hx:absolute hx:-mt-20" id="flex--the-flex-feature"></span>
+    <a href="#flex--the-flex-feature" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>links</code>, <code>datum_links</code>: the occurrence links of bodies and of
 construction features or sketches of other components that nodes are
-attached to, as a construction plane's (a body's or a feature's uid
+attached to, as a construction plane&rsquo;s (a body&rsquo;s or a feature&rsquo;s uid
 to <code>{&quot;source&quot;, &quot;target&quot;}</code> paths). A caller need not write them: a
-node's <code>on</code> or <code>port</code> may say where the geometry was picked, with
+node&rsquo;s <code>on</code> or <code>port</code> may say where the geometry was picked, with
 <code>occurrence</code> (the occurrence path to its component) and <code>context</code>
-(optional: the path the item's component is seen at), as
+(optional: the path the item&rsquo;s component is seen at), as
 <code>sketch.project</code> takes them (<a href="#geometry-of-other-components">Geometry of other
-components</a>); <code>add_feature</code>,
+components</a>
+); <code>add_feature</code>,
 <code>edit_feature</code>, their previews and the node commands turn those into
 the links, and the stored reference is the plain one. A link no node
 uses any more is dropped by the <code>flex.*</code> commands.</li>
 </ul>
-<h2>The work steps of a sketch</h2>
-<ul>
+<h2 data-hextra-search-id="the-work-steps-of-a-sketch">The work steps of a sketch<span class="hx:absolute hx:-mt-20" id="the-work-steps-of-a-sketch"></span>
+    <a href="#the-work-steps-of-a-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Recording.</strong> Every <code>sketch.*</code> command whose edit makes items records
 them as one step: its <code>id</code> (<code>s&lt;n&gt;</code>, one more than the largest in the
-sketch), its <code>kind</code> (the command's name without <code>sketch.</code>:
+sketch), its <code>kind</code> (the command&rsquo;s name without <code>sketch.</code>:
 <code>rectangle</code>, <code>add_line</code>, <code>project</code>, <code>fillet</code>, <code>add_constraint</code>,
 <code>add_dimension</code>, <code>add_text</code>, <code>paste</code>, <code>import_svg</code>, …; <code>intersect</code> for
 a <code>sketch.project</code> with <code>section</code>) and the ids of the items, texts
-(<code>t&lt;n&gt;</code>) among them. The command's answer names it: <code>&quot;step&quot;: &quot;s3&quot;</code>. A
+(<code>t&lt;n&gt;</code>) among them. The command&rsquo;s answer names it: <code>&quot;step&quot;: &quot;s3&quot;</code>. A
 command that makes nothing (a drag, a new value) records none.
-<code>sketch.explode_text</code>'s new curves and points are a step
+<code>sketch.explode_text</code>&rsquo;s new curves and points are a step
 <code>explode_text</code> (mitcad#2163).</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

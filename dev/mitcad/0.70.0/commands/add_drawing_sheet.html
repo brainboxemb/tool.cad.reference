@@ -8,15 +8,296 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad add_drawing_sheet – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_drawing_sheet.html" itemprop="url" />
+<title>add_drawing_sheet – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Drawings in the design
+Schema-only JSON Native command JSON Schema Adds a sheet with the last sheet’s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {“command”: “add_drawing_sheet”}.
+Field Type Required here Description / constraints cmd &#34;add_drawing_sheet&#34; Yes drawing string Yes The drawing: its id (D1) or name annotations object No What the sheet works out by itself name string No Its name; default the next Sheet&lt;n&gt; orientation string No The sheet’s orientation; enum: [&#34;landscape&#34;, &#34;portrait&#34;] projection string No The projection method (ISO 5456-2); enum: [&#34;third_angle&#34;, &#34;first_angle&#34;] sheet integer No Where it goes, from 0; the end when left out; minimum: 0 size string | object No The sheet size: a named one, or {“width”, “height”} in mm of the user’s own (10 to 10 000 each way) template string | object | null No The sheet’s template: a built-in one’s id (iso, ansi), a template’s data as the drawing_templates query lists it, or &#34;&#34; or null for the simple title block title_block object No The title block’s fields: left out, a field stays; &#34;&#34; clears it units string No The sheet’s length unit by its symbol (mm, in); &#34;&#34; for the design’s Structure: annotations dimensions — boolean: Overall sizes and hole diameters; default: false hole_table — boolean: default: false sketch_dimensions — boolean: Sketch dimensions seen square on; default: false Structure: size oneOf 1 — string: enum: [&#34;A4&#34;, &#34;A3&#34;, &#34;A2&#34;, &#34;A1&#34;, &#34;A0&#34;, &#34;ANSI_A&#34;, &#34;ANSI_B&#34;, &#34;ANSI_C&#34;, &#34;ANSI_D&#34;, &#34;ANSI_E&#34;] oneOf 2 — object height — number (required in this object) width — number (required in this object) Structure: title_block author — string date — string number — string title — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;add_drawing_sheet&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;size&#34;: &#34;A2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a sheet with the last sheet&#39;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&#34;command\&#34;: \&#34;add_drawing_sheet\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;add_drawing_sheet&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;size&#34;: &#34;A2&#34; } ], &#34;properties&#34;: { &#34;annotations&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the sheet works out by itself&#34;, &#34;properties&#34;: { &#34;dimensions&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Overall sizes and hole diameters&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;hole_table&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch_dimensions&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Sketch dimensions seen square on&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_drawing_sheet&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next Sheet&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;orientation&#34;: { &#34;description&#34;: &#34;The sheet&#39;s orientation&#34;, &#34;enum&#34;: [ &#34;landscape&#34;, &#34;portrait&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;projection&#34;: { &#34;description&#34;: &#34;The projection method (ISO 5456-2)&#34;, &#34;enum&#34;: [ &#34;third_angle&#34;, &#34;first_angle&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sheet&#34;: { &#34;description&#34;: &#34;Where it goes, from 0; the end when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;size&#34;: { &#34;description&#34;: &#34;The sheet size: a named one, or {\&#34;width\&#34;, \&#34;height\&#34;} in mm of the user&#39;s own (10 to 10 000 each way)&#34;, &#34;oneOf&#34;: [ { &#34;enum&#34;: [ &#34;A4&#34;, &#34;A3&#34;, &#34;A2&#34;, &#34;A1&#34;, &#34;A0&#34;, &#34;ANSI_A&#34;, &#34;ANSI_B&#34;, &#34;ANSI_C&#34;, &#34;ANSI_D&#34;, &#34;ANSI_E&#34; ], &#34;type&#34;: &#34;string&#34; }, { &#34;properties&#34;: { &#34;height&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;width&#34;: { &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;width&#34;, &#34;height&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;template&#34;: { &#34;description&#34;: &#34;The sheet&#39;s template: a built-in one&#39;s id (iso, ansi), a template&#39;s data as the drawing_templates query lists it, or \&#34;\&#34; or null for the simple title block&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34;, &#34;null&#34; ] }, &#34;title_block&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The title block&#39;s fields: left out, a field stays; \&#34;\&#34; clears it&#34;, &#34;properties&#34;: { &#34;author&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;date&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;number&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;title&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;units&#34;: { &#34;description&#34;: &#34;The sheet&#39;s length unit by its symbol (mm, in); \&#34;\&#34; for the design&#39;s&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34; ], &#34;title&#34;: &#34;add_drawing_sheet&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_drawing_sheet.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad add_drawing_sheet">
+<meta property="og:title" content="add_drawing_sheet">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Drawings in the design
+Schema-only JSON
+
+Native command JSON Schema
+    Adds a sheet with the last sheet&rsquo;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_drawing_sheet&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;add_drawing_sheet&quot;
+					Yes
+					
+			
+			
+					drawing
+					string
+					Yes
+					The drawing: its id (D1) or name
+			
+			
+					annotations
+					object
+					No
+					What the sheet works out by itself
+			
+			
+					name
+					string
+					No
+					Its name; default the next Sheet&lt;n&gt;
+			
+			
+					orientation
+					string
+					No
+					The sheet&rsquo;s orientation; enum: [&quot;landscape&quot;, &quot;portrait&quot;]
+			
+			
+					projection
+					string
+					No
+					The projection method (ISO 5456-2); enum: [&quot;third_angle&quot;, &quot;first_angle&quot;]
+			
+			
+					sheet
+					integer
+					No
+					Where it goes, from 0; the end when left out; minimum: 0
+			
+			
+					size
+					string | object
+					No
+					The sheet size: a named one, or {&ldquo;width&rdquo;, &ldquo;height&rdquo;} in mm of the user&rsquo;s own (10 to 10 000 each way)
+			
+			
+					template
+					string | object | null
+					No
+					The sheet&rsquo;s template: a built-in one&rsquo;s id (iso, ansi), a template&rsquo;s data as the drawing_templates query lists it, or &quot;&quot; or null for the simple title block
+			
+			
+					title_block
+					object
+					No
+					The title block&rsquo;s fields: left out, a field stays; &quot;&quot; clears it
+			
+			
+					units
+					string
+					No
+					The sheet&rsquo;s length unit by its symbol (mm, in); &quot;&quot; for the design&rsquo;s
+			
+	
+
+Structure: annotations
+    
+dimensions — boolean: Overall sizes and hole diameters; default: false
+hole_table — boolean: default: false
+sketch_dimensions — boolean: Sketch dimensions seen square on; default: false
+
+Structure: size
+    
+oneOf 1 — string: enum: [&quot;A4&quot;, &quot;A3&quot;, &quot;A2&quot;, &quot;A1&quot;, &quot;A0&quot;, &quot;ANSI_A&quot;, &quot;ANSI_B&quot;, &quot;ANSI_C&quot;, &quot;ANSI_D&quot;, &quot;ANSI_E&quot;]
+oneOf 2 — object
+
+height — number (required in this object)
+width — number (required in this object)
+
+
+
+Structure: title_block
+    
+author — string
+date — string
+number — string
+title — string
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;add_drawing_sheet&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;size&#34;: &#34;A2&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Adds a sheet with the last sheet&#39;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&#34;command\&#34;: \&#34;add_drawing_sheet\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;add_drawing_sheet&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;size&#34;: &#34;A2&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;annotations&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;What the sheet works out by itself&#34;,
+      &#34;properties&#34;: {
+        &#34;dimensions&#34;: {
+          &#34;default&#34;: false,
+          &#34;description&#34;: &#34;Overall sizes and hole diameters&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;hole_table&#34;: {
+          &#34;default&#34;: false,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;sketch_dimensions&#34;: {
+          &#34;default&#34;: false,
+          &#34;description&#34;: &#34;Sketch dimensions seen square on&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;add_drawing_sheet&#34;
+    },
+    &#34;drawing&#34;: {
+      &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name; default the next Sheet&lt;n&gt;&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;orientation&#34;: {
+      &#34;description&#34;: &#34;The sheet&#39;s orientation&#34;,
+      &#34;enum&#34;: [
+        &#34;landscape&#34;,
+        &#34;portrait&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;projection&#34;: {
+      &#34;description&#34;: &#34;The projection method (ISO 5456-2)&#34;,
+      &#34;enum&#34;: [
+        &#34;third_angle&#34;,
+        &#34;first_angle&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;sheet&#34;: {
+      &#34;description&#34;: &#34;Where it goes, from 0; the end when left out&#34;,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;size&#34;: {
+      &#34;description&#34;: &#34;The sheet size: a named one, or {\&#34;width\&#34;, \&#34;height\&#34;} in mm of the user&#39;s own (10 to 10 000 each way)&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;enum&#34;: [
+            &#34;A4&#34;,
+            &#34;A3&#34;,
+            &#34;A2&#34;,
+            &#34;A1&#34;,
+            &#34;A0&#34;,
+            &#34;ANSI_A&#34;,
+            &#34;ANSI_B&#34;,
+            &#34;ANSI_C&#34;,
+            &#34;ANSI_D&#34;,
+            &#34;ANSI_E&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;properties&#34;: {
+            &#34;height&#34;: {
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;width&#34;: {
+              &#34;type&#34;: &#34;number&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;width&#34;,
+            &#34;height&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ]
+    },
+    &#34;template&#34;: {
+      &#34;description&#34;: &#34;The sheet&#39;s template: a built-in one&#39;s id (iso, ansi), a template&#39;s data as the drawing_templates query lists it, or \&#34;\&#34; or null for the simple title block&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;title_block&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The title block&#39;s fields: left out, a field stays; \&#34;\&#34; clears it&#34;,
+      &#34;properties&#34;: {
+        &#34;author&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;date&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;number&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;title&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;units&#34;: {
+      &#34;description&#34;: &#34;The sheet&#39;s length unit by its symbol (mm, in); \&#34;\&#34; for the design&#39;s&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;drawing&#34;
+  ],
+  &#34;title&#34;: &#34;add_drawing_sheet&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +310,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad add_drawing_sheet">
+	<meta itemprop="name" content="add_drawing_sheet">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Drawings in the design
+Schema-only JSON Native command JSON Schema Adds a sheet with the last sheet’s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {“command”: “add_drawing_sheet”}.
+Field Type Required here Description / constraints cmd &#34;add_drawing_sheet&#34; Yes drawing string Yes The drawing: its id (D1) or name annotations object No What the sheet works out by itself name string No Its name; default the next Sheet&lt;n&gt; orientation string No The sheet’s orientation; enum: [&#34;landscape&#34;, &#34;portrait&#34;] projection string No The projection method (ISO 5456-2); enum: [&#34;third_angle&#34;, &#34;first_angle&#34;] sheet integer No Where it goes, from 0; the end when left out; minimum: 0 size string | object No The sheet size: a named one, or {“width”, “height”} in mm of the user’s own (10 to 10 000 each way) template string | object | null No The sheet’s template: a built-in one’s id (iso, ansi), a template’s data as the drawing_templates query lists it, or &#34;&#34; or null for the simple title block title_block object No The title block’s fields: left out, a field stays; &#34;&#34; clears it units string No The sheet’s length unit by its symbol (mm, in); &#34;&#34; for the design’s Structure: annotations dimensions — boolean: Overall sizes and hole diameters; default: false hole_table — boolean: default: false sketch_dimensions — boolean: Sketch dimensions seen square on; default: false Structure: size oneOf 1 — string: enum: [&#34;A4&#34;, &#34;A3&#34;, &#34;A2&#34;, &#34;A1&#34;, &#34;A0&#34;, &#34;ANSI_A&#34;, &#34;ANSI_B&#34;, &#34;ANSI_C&#34;, &#34;ANSI_D&#34;, &#34;ANSI_E&#34;] oneOf 2 — object height — number (required in this object) width — number (required in this object) Structure: title_block author — string date — string number — string title — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;add_drawing_sheet&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;size&#34;: &#34;A2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a sheet with the last sheet&#39;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&#34;command\&#34;: \&#34;add_drawing_sheet\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;add_drawing_sheet&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;size&#34;: &#34;A2&#34; } ], &#34;properties&#34;: { &#34;annotations&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the sheet works out by itself&#34;, &#34;properties&#34;: { &#34;dimensions&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Overall sizes and hole diameters&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;hole_table&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch_dimensions&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Sketch dimensions seen square on&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_drawing_sheet&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next Sheet&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;orientation&#34;: { &#34;description&#34;: &#34;The sheet&#39;s orientation&#34;, &#34;enum&#34;: [ &#34;landscape&#34;, &#34;portrait&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;projection&#34;: { &#34;description&#34;: &#34;The projection method (ISO 5456-2)&#34;, &#34;enum&#34;: [ &#34;third_angle&#34;, &#34;first_angle&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sheet&#34;: { &#34;description&#34;: &#34;Where it goes, from 0; the end when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;size&#34;: { &#34;description&#34;: &#34;The sheet size: a named one, or {\&#34;width\&#34;, \&#34;height\&#34;} in mm of the user&#39;s own (10 to 10 000 each way)&#34;, &#34;oneOf&#34;: [ { &#34;enum&#34;: [ &#34;A4&#34;, &#34;A3&#34;, &#34;A2&#34;, &#34;A1&#34;, &#34;A0&#34;, &#34;ANSI_A&#34;, &#34;ANSI_B&#34;, &#34;ANSI_C&#34;, &#34;ANSI_D&#34;, &#34;ANSI_E&#34; ], &#34;type&#34;: &#34;string&#34; }, { &#34;properties&#34;: { &#34;height&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;width&#34;: { &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;width&#34;, &#34;height&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;template&#34;: { &#34;description&#34;: &#34;The sheet&#39;s template: a built-in one&#39;s id (iso, ansi), a template&#39;s data as the drawing_templates query lists it, or \&#34;\&#34; or null for the simple title block&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34;, &#34;null&#34; ] }, &#34;title_block&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The title block&#39;s fields: left out, a field stays; \&#34;\&#34; clears it&#34;, &#34;properties&#34;: { &#34;author&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;date&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;number&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;title&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;units&#34;: { &#34;description&#34;: &#34;The sheet&#39;s length unit by its symbol (mm, in); \&#34;\&#34; for the design&#39;s&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34; ], &#34;title&#34;: &#34;add_drawing_sheet&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="992">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad add_drawing_sheet">
+	<meta name="twitter:title" content="add_drawing_sheet">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Drawings in the design
+Schema-only JSON Native command JSON Schema Adds a sheet with the last sheet’s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {“command”: “add_drawing_sheet”}.
+Field Type Required here Description / constraints cmd &#34;add_drawing_sheet&#34; Yes drawing string Yes The drawing: its id (D1) or name annotations object No What the sheet works out by itself name string No Its name; default the next Sheet&lt;n&gt; orientation string No The sheet’s orientation; enum: [&#34;landscape&#34;, &#34;portrait&#34;] projection string No The projection method (ISO 5456-2); enum: [&#34;third_angle&#34;, &#34;first_angle&#34;] sheet integer No Where it goes, from 0; the end when left out; minimum: 0 size string | object No The sheet size: a named one, or {“width”, “height”} in mm of the user’s own (10 to 10 000 each way) template string | object | null No The sheet’s template: a built-in one’s id (iso, ansi), a template’s data as the drawing_templates query lists it, or &#34;&#34; or null for the simple title block title_block object No The title block’s fields: left out, a field stays; &#34;&#34; clears it units string No The sheet’s length unit by its symbol (mm, in); &#34;&#34; for the design’s Structure: annotations dimensions — boolean: Overall sizes and hole diameters; default: false hole_table — boolean: default: false sketch_dimensions — boolean: Sketch dimensions seen square on; default: false Structure: size oneOf 1 — string: enum: [&#34;A4&#34;, &#34;A3&#34;, &#34;A2&#34;, &#34;A1&#34;, &#34;A0&#34;, &#34;ANSI_A&#34;, &#34;ANSI_B&#34;, &#34;ANSI_C&#34;, &#34;ANSI_D&#34;, &#34;ANSI_E&#34;] oneOf 2 — object height — number (required in this object) width — number (required in this object) Structure: title_block author — string date — string number — string title — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;add_drawing_sheet&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;size&#34;: &#34;A2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a sheet with the last sheet&#39;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&#34;command\&#34;: \&#34;add_drawing_sheet\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;add_drawing_sheet&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;size&#34;: &#34;A2&#34; } ], &#34;properties&#34;: { &#34;annotations&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the sheet works out by itself&#34;, &#34;properties&#34;: { &#34;dimensions&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Overall sizes and hole diameters&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;hole_table&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch_dimensions&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Sketch dimensions seen square on&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_drawing_sheet&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next Sheet&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;orientation&#34;: { &#34;description&#34;: &#34;The sheet&#39;s orientation&#34;, &#34;enum&#34;: [ &#34;landscape&#34;, &#34;portrait&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;projection&#34;: { &#34;description&#34;: &#34;The projection method (ISO 5456-2)&#34;, &#34;enum&#34;: [ &#34;third_angle&#34;, &#34;first_angle&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sheet&#34;: { &#34;description&#34;: &#34;Where it goes, from 0; the end when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;size&#34;: { &#34;description&#34;: &#34;The sheet size: a named one, or {\&#34;width\&#34;, \&#34;height\&#34;} in mm of the user&#39;s own (10 to 10 000 each way)&#34;, &#34;oneOf&#34;: [ { &#34;enum&#34;: [ &#34;A4&#34;, &#34;A3&#34;, &#34;A2&#34;, &#34;A1&#34;, &#34;A0&#34;, &#34;ANSI_A&#34;, &#34;ANSI_B&#34;, &#34;ANSI_C&#34;, &#34;ANSI_D&#34;, &#34;ANSI_E&#34; ], &#34;type&#34;: &#34;string&#34; }, { &#34;properties&#34;: { &#34;height&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;width&#34;: { &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;width&#34;, &#34;height&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;template&#34;: { &#34;description&#34;: &#34;The sheet&#39;s template: a built-in one&#39;s id (iso, ansi), a template&#39;s data as the drawing_templates query lists it, or \&#34;\&#34; or null for the simple title block&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34;, &#34;null&#34; ] }, &#34;title_block&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The title block&#39;s fields: left out, a field stays; \&#34;\&#34; clears it&#34;, &#34;properties&#34;: { &#34;author&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;date&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;number&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;title&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;units&#34;: { &#34;description&#34;: &#34;The sheet&#39;s length unit by its symbol (mm, in); \&#34;\&#34; for the design&#39;s&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34; ], &#34;title&#34;: &#34;add_drawing_sheet&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,206 +433,399 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="add_drawing_sheet.json">Native JSON</a></nav><h1>add_drawing_sheet</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Drawings in the design</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/add_drawing_sheet.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds a sheet with the last sheet&#x27;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {&quot;command&quot;: &quot;add_drawing_sheet&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;add_drawing_sheet&quot;</code></td><td></td></tr><tr><td><code>drawing</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The drawing: its id (D1) or name</td></tr><tr><td><code>annotations</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>What the sheet works out by itself<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>dimensions</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Overall sizes and hole diameters</div><div class="field-notes">Default: <code>false</code></div></li><li><code>hole_table</code> <span class="nested-type"><code>boolean</code></span> <div class="field-notes">Default: <code>false</code></div></li><li><code>sketch_dimensions</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Sketch dimensions seen square on</div><div class="field-notes">Default: <code>false</code></div></li></ul></details></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name; default the next Sheet&lt;n&gt;</td></tr><tr><td><code>orientation</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The sheet&#x27;s orientation<div class="field-notes">Values: <code>&quot;landscape&quot;</code>, <code>&quot;portrait&quot;</code></div></td></tr><tr><td><code>projection</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The projection method (ISO 5456-2)<div class="field-notes">Values: <code>&quot;third_angle&quot;</code>, <code>&quot;first_angle&quot;</code></div></td></tr><tr><td><code>sheet</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>Where it goes, from 0; the end when left out<div class="field-notes">minimum: <code>0</code></div></td></tr><tr><td><code>size</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>The sheet size: a named one, or {&quot;width&quot;, &quot;height&quot;} in mm of the user&#x27;s own (10 to 10 000 each way)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> <div class="field-notes">Values: <code>&quot;A4&quot;</code>, <code>&quot;A3&quot;</code>, <code>&quot;A2&quot;</code>, <code>&quot;A1&quot;</code>, <code>&quot;A0&quot;</code>, <code>&quot;ANSI_A&quot;</code>, <code>&quot;ANSI_B&quot;</code>, <code>&quot;ANSI_C&quot;</code>, <code>&quot;ANSI_D&quot;</code>, <code>&quot;ANSI_E&quot;</code></div></li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>height</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>width</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></details></td></tr><tr><td><code>template</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object | null</code></td><td>The sheet&#x27;s template: a built-in one&#x27;s id (iso, ansi), a template&#x27;s data as the drawing_templates query lists it, or &quot;&quot; or null for the simple title block</td></tr><tr><td><code>title_block</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The title block&#x27;s fields: left out, a field stays; &quot;&quot; clears it<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>author</code> <span class="nested-type"><code>string</code></span> </li><li><code>date</code> <span class="nested-type"><code>string</code></span> </li><li><code>number</code> <span class="nested-type"><code>string</code></span> </li><li><code>title</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>units</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The sheet&#x27;s length unit by its symbol (mm, in); &quot;&quot; for the design&#x27;s</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;add_drawing_sheet&quot;,
-    &quot;drawing&quot;: &quot;D1&quot;,
-    &quot;size&quot;: &quot;A2&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds a sheet with the last sheet&#x27;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&quot;command\&quot;: \&quot;add_drawing_sheet\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;add_drawing_sheet&quot;,
-      &quot;drawing&quot;: &quot;D1&quot;,
-      &quot;size&quot;: &quot;A2&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;annotations&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;What the sheet works out by itself&quot;,
-      &quot;properties&quot;: {
-        &quot;dimensions&quot;: {
-          &quot;default&quot;: false,
-          &quot;description&quot;: &quot;Overall sizes and hole diameters&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;hole_table&quot;: {
-          &quot;default&quot;: false,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;sketch_dimensions&quot;: {
-          &quot;default&quot;: false,
-          &quot;description&quot;: &quot;Sketch dimensions seen square on&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;add_drawing_sheet&quot;
-    },
-    &quot;drawing&quot;: {
-      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name; default the next Sheet&lt;n&gt;&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;orientation&quot;: {
-      &quot;description&quot;: &quot;The sheet&#x27;s orientation&quot;,
-      &quot;enum&quot;: [
-        &quot;landscape&quot;,
-        &quot;portrait&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;projection&quot;: {
-      &quot;description&quot;: &quot;The projection method (ISO 5456-2)&quot;,
-      &quot;enum&quot;: [
-        &quot;third_angle&quot;,
-        &quot;first_angle&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;sheet&quot;: {
-      &quot;description&quot;: &quot;Where it goes, from 0; the end when left out&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;size&quot;: {
-      &quot;description&quot;: &quot;The sheet size: a named one, or {\&quot;width\&quot;, \&quot;height\&quot;} in mm of the user&#x27;s own (10 to 10 000 each way)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;enum&quot;: [
-            &quot;A4&quot;,
-            &quot;A3&quot;,
-            &quot;A2&quot;,
-            &quot;A1&quot;,
-            &quot;A0&quot;,
-            &quot;ANSI_A&quot;,
-            &quot;ANSI_B&quot;,
-            &quot;ANSI_C&quot;,
-            &quot;ANSI_D&quot;,
-            &quot;ANSI_E&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;height&quot;: {
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;width&quot;: {
-              &quot;type&quot;: &quot;number&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;width&quot;,
-            &quot;height&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    },
-    &quot;template&quot;: {
-      &quot;description&quot;: &quot;The sheet&#x27;s template: a built-in one&#x27;s id (iso, ansi), a template&#x27;s data as the drawing_templates query lists it, or \&quot;\&quot; or null for the simple title block&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;object&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;title_block&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The title block&#x27;s fields: left out, a field stays; \&quot;\&quot; clears it&quot;,
-      &quot;properties&quot;: {
-        &quot;author&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;date&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;number&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;title&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;units&quot;: {
-      &quot;description&quot;: &quot;The sheet&#x27;s length unit by its symbol (mm, in); \&quot;\&quot; for the design&#x27;s&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;drawing&quot;
-  ],
-  &quot;title&quot;: &quot;add_drawing_sheet&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Drawings in the design</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>add_drawing_sheet</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/add_drawing_sheet.json">Native JSON</a>
+</p>
+<p>Drawings in the design</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/add_drawing_sheet.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds a sheet with the last sheet&rsquo;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_drawing_sheet&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>add_drawing_sheet</code></td>
-<td><code>drawing</code>, <code>sheet</code> (where it goes; the end), <code>name</code> (<code>Sheet&lt;n&gt;</code>), and the sheet's fields; the others are the last sheet's (not its views and text notes, mitcad#742)</td>
-<td><code>sheet</code>; undo step <code>Add Sheet2 to Drawing1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;add_drawing_sheet&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The drawing: its id (D1) or name</td>
+			</tr>
+			<tr>
+					<td><code>annotations</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>What the sheet works out by itself</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name; default the next Sheet&lt;n&gt;</td>
+			</tr>
+			<tr>
+					<td><code>orientation</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The sheet&rsquo;s orientation; enum: <code>[&quot;landscape&quot;, &quot;portrait&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>projection</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The projection method (ISO 5456-2); enum: <code>[&quot;third_angle&quot;, &quot;first_angle&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>sheet</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>Where it goes, from 0; the end when left out; minimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>size</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>The sheet size: a named one, or {&ldquo;width&rdquo;, &ldquo;height&rdquo;} in mm of the user&rsquo;s own (10 to 10 000 each way)</td>
+			</tr>
+			<tr>
+					<td><code>template</code></td>
+					<td><code>string | object | null</code></td>
+					<td>No</td>
+					<td>The sheet&rsquo;s template: a built-in one&rsquo;s id (iso, ansi), a template&rsquo;s data as the drawing_templates query lists it, or &quot;&quot; or null for the simple title block</td>
+			</tr>
+			<tr>
+					<td><code>title_block</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The title block&rsquo;s fields: left out, a field stays; &quot;&quot; clears it</td>
+			</tr>
+			<tr>
+					<td><code>units</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The sheet&rsquo;s length unit by its symbol (mm, in); &quot;&quot; for the design&rsquo;s</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-annotations">Structure: <code>annotations</code><span class="hx:absolute hx:-mt-20" id="structure-annotations"></span>
+    <a href="#structure-annotations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>dimensions</code> — <code>boolean</code>: Overall sizes and hole diameters; default: <code>false</code></li>
+<li><code>hole_table</code> — <code>boolean</code>: default: <code>false</code></li>
+<li><code>sketch_dimensions</code> — <code>boolean</code>: Sketch dimensions seen square on; default: <code>false</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-size">Structure: <code>size</code><span class="hx:absolute hx:-mt-20" id="structure-size"></span>
+    <a href="#structure-size" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: enum: <code>[&quot;A4&quot;, &quot;A3&quot;, &quot;A2&quot;, &quot;A1&quot;, &quot;A0&quot;, &quot;ANSI_A&quot;, &quot;ANSI_B&quot;, &quot;ANSI_C&quot;, &quot;ANSI_D&quot;, &quot;ANSI_E&quot;]</code></li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>height</code> — <code>number</code> (required in this object)</li>
+<li><code>width</code> — <code>number</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-title_block">Structure: <code>title_block</code><span class="hx:absolute hx:-mt-20" id="structure-title_block"></span>
+    <a href="#structure-title_block" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>author</code> — <code>string</code></li>
+<li><code>date</code> — <code>string</code></li>
+<li><code>number</code> — <code>string</code></li>
+<li><code>title</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_sheet&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#e6db74">&#34;A2&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds a sheet with the last sheet&#39;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&#34;command\&#34;: \&#34;add_drawing_sheet\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_sheet&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#e6db74">&#34;A2&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;annotations&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the sheet works out by itself&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dimensions&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Overall sizes and hole diameters&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;hole_table&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;sketch_dimensions&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sketch dimensions seen square on&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_sheet&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The drawing: its id (D1) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; default the next Sheet&lt;n&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;orientation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet&#39;s orientation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;landscape&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;portrait&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;projection&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The projection method (ISO 5456-2)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;third_angle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;first_angle&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sheet&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where it goes, from 0; the end when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;size&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet size: a named one, or {\&#34;width\&#34;, \&#34;height\&#34;} in mm of the user&#39;s own (10 to 10 000 each way)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;A4&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;A3&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;A2&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;A1&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;A0&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ANSI_A&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ANSI_B&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ANSI_C&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ANSI_D&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ANSI_E&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;width&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;height&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;template&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet&#39;s template: a built-in one&#39;s id (iso, ansi), a template&#39;s data as the drawing_templates query lists it, or \&#34;\&#34; or null for the simple title block&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;title_block&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The title block&#39;s fields: left out, a field stays; \&#34;\&#34; clears it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;author&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;date&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;number&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;title&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;units&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet&#39;s length unit by its symbol (mm, in); \&#34;\&#34; for the design&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;drawing&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_sheet&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Drawings in the design</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing_sheet</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (where it goes; the end), <code>name</code> (<code>Sheet&lt;n&gt;</code>), and the sheet&rsquo;s fields; the others are the last sheet&rsquo;s (not its views and text notes, mitcad#742)</td>
+					<td><code>sheet</code>; undo step <code>Add Sheet2 to Drawing1</code></td>
+			</tr>
+	</tbody>
 </table>
 <p>Drawing templates and revisions</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>add_drawing</code>, <code>add_drawing_sheet</code>, <code>edit_drawing_sheet</code></td>
-<td><code>template</code>: a built-in one's id (<code>iso</code>, <code>ansi</code>), a template's data as <code>drawing_templates</code> lists it (a user's or a project's), or <code>&quot;&quot;</code>/null for the simple title block; <code>add_drawing</code> takes the template's <code>size</code> and <code>projection</code> unless they are given (not a <code>layout</code>'s projection: its views are placed by it; mitcad#725); a new sheet takes the last sheet's template</td>
-<td>as before</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing</code>, <code>add_drawing_sheet</code>, <code>edit_drawing_sheet</code></td>
+					<td><code>template</code>: a built-in one&rsquo;s id (<code>iso</code>, <code>ansi</code>), a template&rsquo;s data as <code>drawing_templates</code> lists it (a user&rsquo;s or a project&rsquo;s), or <code>&quot;&quot;</code>/null for the simple title block; <code>add_drawing</code> takes the template&rsquo;s <code>size</code> and <code>projection</code> unless they are given (not a <code>layout</code>&rsquo;s projection: its views are placed by it; mitcad#725); a new sheet takes the last sheet&rsquo;s template</td>
+					<td>as before</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Drawing templates of one's own: sizes, images and the title block</h2>
-<p><strong>Custom sheet sizes.</strong> Wherever a sheet size is given (a sheet's <code>size</code>
-in <code>add_drawing</code>, <code>add_drawing_sheet</code>, <code>edit_drawing_sheet</code>, a template's
-<code>size</code>, <code>export_drawing</code>'s <code>sheet</code>, the design file) it is a name (<code>A4</code>
+<h2 data-hextra-search-id="drawing-templates-of-ones-own-sizes-images-and-the-title-block">Drawing templates of one&rsquo;s own: sizes, images and the title block<span class="hx:absolute hx:-mt-20" id="drawing-templates-of-ones-own-sizes-images-and-the-title-block"></span>
+    <a href="#drawing-templates-of-ones-own-sizes-images-and-the-title-block" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Custom sheet sizes.</strong> Wherever a sheet size is given (a sheet&rsquo;s <code>size</code>
+in <code>add_drawing</code>, <code>add_drawing_sheet</code>, <code>edit_drawing_sheet</code>, a template&rsquo;s
+<code>size</code>, <code>export_drawing</code>&rsquo;s <code>sheet</code>, the design file) it is a name (<code>A4</code>
 … <code>A0</code>, <code>ANSI_A</code> … <code>ANSI_E</code>) or <code>{&quot;width&quot;: 500, &quot;height&quot;: 300}</code> in mm,
 each side 10 to 10 000 mm. Such a sheet lies as given: its <code>orientation</code>
 turns nothing. A template of such a size brings it to a new drawing as a
 named one does, and <code>save_drawing_template</code> keeps it. The <code>drawing</code>
-query's sheet <code>size</code> is the name, or <code>custom</code> with the sheet's <code>width</code>
-and <code>height</code>; the <code>drawings</code> query, the title block's <code>{size}</code> and the
-simple block's SHEET cell name it <code>500 x 300 mm</code>. Exports are written at
-that size (the PDF's page, the SVG's <code>width</code> and <code>height</code>, the DWG's
+query&rsquo;s sheet <code>size</code> is the name, or <code>custom</code> with the sheet&rsquo;s <code>width</code>
+and <code>height</code>; the <code>drawings</code> query, the title block&rsquo;s <code>{size}</code> and the
+simple block&rsquo;s SHEET cell name it <code>500 x 300 mm</code>. Exports are written at
+that size (the PDF&rsquo;s page, the SVG&rsquo;s <code>width</code> and <code>height</code>, the DWG&rsquo;s
 paper). Refused: a side out of range (<code>a sheet of its own size is 10 to 10000 mm each way</code>), an object with other fields than <code>width</code> and
 <code>height</code>, an unknown name.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

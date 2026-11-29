@@ -8,15 +8,301 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch3d.add_text – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch3d.add_text.html" itemprop="url" />
+<title>sketch3d.add_text – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON 3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+Schema-only JSON Native command JSON Schema A plane-bound text. Its reference: model_reference {“command”: “sketch3d.add_text”}.
+Field Type Required here Description / constraints at array&lt;number&gt; Yes Its anchor (a text has no point there): [x, y, z] in the sketch’s frame (numbers only); minItems: 3; maxItems: 3 cmd &#34;sketch3d.add_text&#34; Yes height number Yes Its height, mm plane string | object Yes The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {“x”: [x, y, z], “normal”: [x, y, z]} sketch string Yes The 3D sketch (its uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; text string Yes The text align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians bold boolean No Bold; default: false font string No An installed font’s family frame array&lt;number&gt; No The frame’s opposite corner: a text in a frame: [x, y, z] in the sketch’s frame (numbers only); minItems: 3; maxItems: 3 italic boolean No Italic; default: false valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] Structure: at Array item — number Structure: frame Array item — number Structure: plane oneOf 1 — string: enum: [&#34;xy&#34;, &#34;yz&#34;, &#34;zx&#34;] oneOf 2 — object normal — array&lt;not specified&gt; (required in this object) x — array&lt;not specified&gt; (required in this object) Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;sketch3d.add_text&#34;, &#34;height&#34;: 5, &#34;plane&#34;: &#34;xy&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;A&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A plane-bound text. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch3d.add_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;sketch3d.add_text&#34;, &#34;height&#34;: 5, &#34;plane&#34;: &#34;xy&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;A&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Its anchor (a text has no point there): [x, y, z] in the sketch&#39;s frame (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Bold&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch3d.add_text&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;frame&#34;: { &#34;description&#34;: &#34;The frame&#39;s opposite corner: a text in a frame: [x, y, z] in the sketch&#39;s frame (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;italic&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Italic&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&#34;x\&#34;: [x, y, z], \&#34;normal\&#34;: [x, y, z]}&#34;, &#34;oneOf&#34;: [ { &#34;enum&#34;: [ &#34;xy&#34;, &#34;yz&#34;, &#34;zx&#34; ], &#34;type&#34;: &#34;string&#34; }, { &#34;properties&#34;: { &#34;normal&#34;: { &#34;type&#34;: &#34;array&#34; }, &#34;x&#34;: { &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;normal&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The 3D sketch (its uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;text&#34;, &#34;at&#34;, &#34;plane&#34;, &#34;height&#34; ], &#34;title&#34;: &#34;sketch3d.add_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch3d.add_text.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch3d.add_text">
+<meta property="og:title" content="sketch3d.add_text">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+Schema-only JSON
+
+Native command JSON Schema
+    A plane-bound text. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch3d.add_text&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					at
+					array&lt;number&gt;
+					Yes
+					Its anchor (a text has no point there): [x, y, z] in the sketch&rsquo;s frame (numbers only); minItems: 3; maxItems: 3
+			
+			
+					cmd
+					&quot;sketch3d.add_text&quot;
+					Yes
+					
+			
+			
+					height
+					number
+					Yes
+					Its height, mm
+			
+			
+					plane
+					string | object
+					Yes
+					The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {&ldquo;x&rdquo;: [x, y, z], &ldquo;normal&rdquo;: [x, y, z]}
+			
+			
+					sketch
+					string
+					Yes
+					The 3D sketch (its uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					text
+					string
+					Yes
+					The text
+			
+			
+					align
+					string
+					No
+					Horizontal alignment; enum: [&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]
+			
+			
+					angle
+					number
+					No
+					Its angle, radians
+			
+			
+					bold
+					boolean
+					No
+					Bold; default: false
+			
+			
+					font
+					string
+					No
+					An installed font&rsquo;s family
+			
+			
+					frame
+					array&lt;number&gt;
+					No
+					The frame&rsquo;s opposite corner: a text in a frame: [x, y, z] in the sketch&rsquo;s frame (numbers only); minItems: 3; maxItems: 3
+			
+			
+					italic
+					boolean
+					No
+					Italic; default: false
+			
+			
+					valign
+					string
+					No
+					Vertical alignment; enum: [&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]
+			
+	
+
+Structure: at
+    
+Array item — number
+
+Structure: frame
+    
+Array item — number
+
+Structure: plane
+    
+oneOf 1 — string: enum: [&quot;xy&quot;, &quot;yz&quot;, &quot;zx&quot;]
+oneOf 2 — object
+
+normal — array&lt;not specified&gt; (required in this object)
+x — array&lt;not specified&gt; (required in this object)
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;at&#34;: [
+      0,
+      0,
+      0
+    ],
+    &#34;cmd&#34;: &#34;sketch3d.add_text&#34;,
+    &#34;height&#34;: 5,
+    &#34;plane&#34;: &#34;xy&#34;,
+    &#34;sketch&#34;: &#34;F1&#34;,
+    &#34;text&#34;: &#34;A&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;A plane-bound text. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch3d.add_text\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;at&#34;: [
+        0,
+        0,
+        0
+      ],
+      &#34;cmd&#34;: &#34;sketch3d.add_text&#34;,
+      &#34;height&#34;: 5,
+      &#34;plane&#34;: &#34;xy&#34;,
+      &#34;sketch&#34;: &#34;F1&#34;,
+      &#34;text&#34;: &#34;A&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;align&#34;: {
+      &#34;description&#34;: &#34;Horizontal alignment&#34;,
+      &#34;enum&#34;: [
+        &#34;left&#34;,
+        &#34;center&#34;,
+        &#34;right&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;angle&#34;: {
+      &#34;description&#34;: &#34;Its angle, radians&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;at&#34;: {
+      &#34;description&#34;: &#34;Its anchor (a text has no point there): [x, y, z] in the sketch&#39;s frame (numbers only)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 3,
+      &#34;minItems&#34;: 3,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;bold&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Bold&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch3d.add_text&#34;
+    },
+    &#34;font&#34;: {
+      &#34;description&#34;: &#34;An installed font&#39;s family&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;frame&#34;: {
+      &#34;description&#34;: &#34;The frame&#39;s opposite corner: a text in a frame: [x, y, z] in the sketch&#39;s frame (numbers only)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 3,
+      &#34;minItems&#34;: 3,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;height&#34;: {
+      &#34;description&#34;: &#34;Its height, mm&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;italic&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Italic&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;plane&#34;: {
+      &#34;description&#34;: &#34;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&#34;x\&#34;: [x, y, z], \&#34;normal\&#34;: [x, y, z]}&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;enum&#34;: [
+            &#34;xy&#34;,
+            &#34;yz&#34;,
+            &#34;zx&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;properties&#34;: {
+            &#34;normal&#34;: {
+              &#34;type&#34;: &#34;array&#34;
+            },
+            &#34;x&#34;: {
+              &#34;type&#34;: &#34;array&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;x&#34;,
+            &#34;normal&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ]
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The 3D sketch (its uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;text&#34;: {
+      &#34;description&#34;: &#34;The text&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;valign&#34;: {
+      &#34;description&#34;: &#34;Vertical alignment&#34;,
+      &#34;enum&#34;: [
+        &#34;baseline&#34;,
+        &#34;bottom&#34;,
+        &#34;middle&#34;,
+        &#34;top&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;,
+    &#34;text&#34;,
+    &#34;at&#34;,
+    &#34;plane&#34;,
+    &#34;height&#34;
+  ],
+  &#34;title&#34;: &#34;sketch3d.add_text&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +315,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch3d.add_text">
+	<meta itemprop="name" content="sketch3d.add_text">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON 3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+Schema-only JSON Native command JSON Schema A plane-bound text. Its reference: model_reference {“command”: “sketch3d.add_text”}.
+Field Type Required here Description / constraints at array&lt;number&gt; Yes Its anchor (a text has no point there): [x, y, z] in the sketch’s frame (numbers only); minItems: 3; maxItems: 3 cmd &#34;sketch3d.add_text&#34; Yes height number Yes Its height, mm plane string | object Yes The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {“x”: [x, y, z], “normal”: [x, y, z]} sketch string Yes The 3D sketch (its uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; text string Yes The text align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians bold boolean No Bold; default: false font string No An installed font’s family frame array&lt;number&gt; No The frame’s opposite corner: a text in a frame: [x, y, z] in the sketch’s frame (numbers only); minItems: 3; maxItems: 3 italic boolean No Italic; default: false valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] Structure: at Array item — number Structure: frame Array item — number Structure: plane oneOf 1 — string: enum: [&#34;xy&#34;, &#34;yz&#34;, &#34;zx&#34;] oneOf 2 — object normal — array&lt;not specified&gt; (required in this object) x — array&lt;not specified&gt; (required in this object) Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;sketch3d.add_text&#34;, &#34;height&#34;: 5, &#34;plane&#34;: &#34;xy&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;A&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A plane-bound text. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch3d.add_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;sketch3d.add_text&#34;, &#34;height&#34;: 5, &#34;plane&#34;: &#34;xy&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;A&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Its anchor (a text has no point there): [x, y, z] in the sketch&#39;s frame (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Bold&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch3d.add_text&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;frame&#34;: { &#34;description&#34;: &#34;The frame&#39;s opposite corner: a text in a frame: [x, y, z] in the sketch&#39;s frame (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;italic&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Italic&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&#34;x\&#34;: [x, y, z], \&#34;normal\&#34;: [x, y, z]}&#34;, &#34;oneOf&#34;: [ { &#34;enum&#34;: [ &#34;xy&#34;, &#34;yz&#34;, &#34;zx&#34; ], &#34;type&#34;: &#34;string&#34; }, { &#34;properties&#34;: { &#34;normal&#34;: { &#34;type&#34;: &#34;array&#34; }, &#34;x&#34;: { &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;normal&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The 3D sketch (its uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;text&#34;, &#34;at&#34;, &#34;plane&#34;, &#34;height&#34; ], &#34;title&#34;: &#34;sketch3d.add_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="657">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch3d.add_text">
+	<meta name="twitter:title" content="sketch3d.add_text">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON 3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+Schema-only JSON Native command JSON Schema A plane-bound text. Its reference: model_reference {“command”: “sketch3d.add_text”}.
+Field Type Required here Description / constraints at array&lt;number&gt; Yes Its anchor (a text has no point there): [x, y, z] in the sketch’s frame (numbers only); minItems: 3; maxItems: 3 cmd &#34;sketch3d.add_text&#34; Yes height number Yes Its height, mm plane string | object Yes The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {“x”: [x, y, z], “normal”: [x, y, z]} sketch string Yes The 3D sketch (its uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; text string Yes The text align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians bold boolean No Bold; default: false font string No An installed font’s family frame array&lt;number&gt; No The frame’s opposite corner: a text in a frame: [x, y, z] in the sketch’s frame (numbers only); minItems: 3; maxItems: 3 italic boolean No Italic; default: false valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] Structure: at Array item — number Structure: frame Array item — number Structure: plane oneOf 1 — string: enum: [&#34;xy&#34;, &#34;yz&#34;, &#34;zx&#34;] oneOf 2 — object normal — array&lt;not specified&gt; (required in this object) x — array&lt;not specified&gt; (required in this object) Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;sketch3d.add_text&#34;, &#34;height&#34;: 5, &#34;plane&#34;: &#34;xy&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;A&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A plane-bound text. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch3d.add_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;sketch3d.add_text&#34;, &#34;height&#34;: 5, &#34;plane&#34;: &#34;xy&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;A&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Its anchor (a text has no point there): [x, y, z] in the sketch&#39;s frame (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Bold&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch3d.add_text&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;frame&#34;: { &#34;description&#34;: &#34;The frame&#39;s opposite corner: a text in a frame: [x, y, z] in the sketch&#39;s frame (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;italic&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Italic&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&#34;x\&#34;: [x, y, z], \&#34;normal\&#34;: [x, y, z]}&#34;, &#34;oneOf&#34;: [ { &#34;enum&#34;: [ &#34;xy&#34;, &#34;yz&#34;, &#34;zx&#34; ], &#34;type&#34;: &#34;string&#34; }, { &#34;properties&#34;: { &#34;normal&#34;: { &#34;type&#34;: &#34;array&#34; }, &#34;x&#34;: { &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;normal&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The 3D sketch (its uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;text&#34;, &#34;at&#34;, &#34;plane&#34;, &#34;height&#34; ], &#34;title&#34;: &#34;sketch3d.add_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,173 +438,373 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.add_text.json">Native JSON</a></nav><h1>sketch3d.add_text</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch3d.add_text.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>A plane-bound text. Its reference: model_reference {&quot;command&quot;: &quot;sketch3d.add_text&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>at</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td>Its anchor (a text has no point there): [x, y, z] in the sketch&#x27;s frame (numbers only)<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch3d.add_text&quot;</code></td><td></td></tr><tr><td><code>height</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>Its height, mm</td></tr><tr><td><code>plane</code><br><span class="required-badge">Required</span></td><td><code>string | object</code></td><td>The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {&quot;x&quot;: [x, y, z], &quot;normal&quot;: [x, y, z]}<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> <div class="field-notes">Values: <code>&quot;xy&quot;</code>, <code>&quot;yz&quot;</code>, <code>&quot;zx&quot;</code></div></li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>normal</code> <span class="nested-type"><code>array&lt;not specified&gt;</code></span> <span class="nested-required">Required in this object</span></li><li><code>x</code> <span class="nested-type"><code>array&lt;not specified&gt;</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></details></td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The 3D sketch (its uid)</td></tr><tr><td><code>text</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The text</td></tr><tr><td><code>align</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Horizontal alignment<div class="field-notes">Values: <code>&quot;left&quot;</code>, <code>&quot;center&quot;</code>, <code>&quot;right&quot;</code></div></td></tr><tr><td><code>angle</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Its angle, radians</td></tr><tr><td><code>bold</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Bold<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>font</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>An installed font&#x27;s family</td></tr><tr><td><code>frame</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>The frame&#x27;s opposite corner: a text in a frame: [x, y, z] in the sketch&#x27;s frame (numbers only)<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>italic</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Italic<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>valign</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Vertical alignment<div class="field-notes">Values: <code>&quot;baseline&quot;</code>, <code>&quot;bottom&quot;</code>, <code>&quot;middle&quot;</code>, <code>&quot;top&quot;</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;at&quot;: [
-      0,
-      0,
-      0
-    ],
-    &quot;cmd&quot;: &quot;sketch3d.add_text&quot;,
-    &quot;height&quot;: 5,
-    &quot;plane&quot;: &quot;xy&quot;,
-    &quot;sketch&quot;: &quot;F1&quot;,
-    &quot;text&quot;: &quot;A&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;A plane-bound text. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_text\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;at&quot;: [
-        0,
-        0,
-        0
-      ],
-      &quot;cmd&quot;: &quot;sketch3d.add_text&quot;,
-      &quot;height&quot;: 5,
-      &quot;plane&quot;: &quot;xy&quot;,
-      &quot;sketch&quot;: &quot;F1&quot;,
-      &quot;text&quot;: &quot;A&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;align&quot;: {
-      &quot;description&quot;: &quot;Horizontal alignment&quot;,
-      &quot;enum&quot;: [
-        &quot;left&quot;,
-        &quot;center&quot;,
-        &quot;right&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;angle&quot;: {
-      &quot;description&quot;: &quot;Its angle, radians&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;at&quot;: {
-      &quot;description&quot;: &quot;Its anchor (a text has no point there): [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;bold&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Bold&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch3d.add_text&quot;
-    },
-    &quot;font&quot;: {
-      &quot;description&quot;: &quot;An installed font&#x27;s family&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;frame&quot;: {
-      &quot;description&quot;: &quot;The frame&#x27;s opposite corner: a text in a frame: [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;height&quot;: {
-      &quot;description&quot;: &quot;Its height, mm&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;italic&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Italic&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;plane&quot;: {
-      &quot;description&quot;: &quot;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&quot;x\&quot;: [x, y, z], \&quot;normal\&quot;: [x, y, z]}&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;enum&quot;: [
-            &quot;xy&quot;,
-            &quot;yz&quot;,
-            &quot;zx&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;normal&quot;: {
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;x&quot;: {
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x&quot;,
-            &quot;normal&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;text&quot;: {
-      &quot;description&quot;: &quot;The text&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;valign&quot;: {
-      &quot;description&quot;: &quot;Vertical alignment&quot;,
-      &quot;enum&quot;: [
-        &quot;baseline&quot;,
-        &quot;bottom&quot;,
-        &quot;middle&quot;,
-        &quot;top&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;,
-    &quot;text&quot;,
-    &quot;at&quot;,
-    &quot;plane&quot;,
-    &quot;height&quot;
-  ],
-  &quot;title&quot;: &quot;sketch3d.add_text&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Plane-bound shapes of 3D sketches</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch3d.add_text</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/sketch3d.add_text.json">Native JSON</a>
+</p>
+<p>3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/sketch3d.add_text.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A plane-bound text. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch3d.add_text&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch3d.add_text</code></td>
-<td><code>text</code>, <code>at</code> [x, y, z] (the anchor), <code>plane</code>, <code>height</code>; <code>frame</code> [x, y, z] (the frame's opposite corner: a text in a frame), <code>angle</code>, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>align</code>, <code>valign</code></td>
-<td><code>made</code> [<code>t5</code>], <code>texts</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>Its anchor (a text has no point there): [x, y, z] in the sketch&rsquo;s frame (numbers only); minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch3d.add_text&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>height</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>Its height, mm</td>
+			</tr>
+			<tr>
+					<td><code>plane</code></td>
+					<td><code>string | object</code></td>
+					<td>Yes</td>
+					<td>The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {&ldquo;x&rdquo;: [x, y, z], &ldquo;normal&rdquo;: [x, y, z]}</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The 3D sketch (its uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The text</td>
+			</tr>
+			<tr>
+					<td><code>align</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Horizontal alignment; enum: <code>[&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Its angle, radians</td>
+			</tr>
+			<tr>
+					<td><code>bold</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Bold; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>font</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>An installed font&rsquo;s family</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>The frame&rsquo;s opposite corner: a text in a frame: [x, y, z] in the sketch&rsquo;s frame (numbers only); minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>italic</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Italic; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>valign</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Vertical alignment; enum: <code>[&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]</code></td>
+			</tr>
+	</tbody>
 </table>
-</div></details>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-frame">Structure: <code>frame</code><span class="hx:absolute hx:-mt-20" id="structure-frame"></span>
+    <a href="#structure-frame" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-plane">Structure: <code>plane</code><span class="hx:absolute hx:-mt-20" id="structure-plane"></span>
+    <a href="#structure-plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: enum: <code>[&quot;xy&quot;, &quot;yz&quot;, &quot;zx&quot;]</code></li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>normal</code> — <code>array&lt;not specified&gt;</code> (required in this object)</li>
+<li><code>x</code> — <code>array&lt;not specified&gt;</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch3d.add_text&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">5</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;A&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A plane-bound text. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch3d.add_text\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch3d.add_text&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;A&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;align&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Horizontal alignment&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;center&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;right&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its angle, radians&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its anchor (a text has no point there): [x, y, z] in the sketch&#39;s frame (numbers only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bold&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Bold&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch3d.add_text&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;font&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An installed font&#39;s family&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The frame&#39;s opposite corner: a text in a frame: [x, y, z] in the sketch&#39;s frame (numbers only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its height, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;italic&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Italic&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&#34;x\&#34;: [x, y, z], \&#34;normal\&#34;: [x, y, z]}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;xy&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;yz&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;zx&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;normal&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;normal&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The 3D sketch (its uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The text&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;valign&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Vertical alignment&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;baseline&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;bottom&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;top&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;text&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;at&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;plane&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;height&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch3d.add_text&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Plane-bound shapes of 3D sketches</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch3d.add_text</code></td>
+					<td><code>text</code>, <code>at</code> [x, y, z] (the anchor), <code>plane</code>, <code>height</code>; <code>frame</code> [x, y, z] (the frame&rsquo;s opposite corner: a text in a frame), <code>angle</code>, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>align</code>, <code>valign</code></td>
+					<td><code>made</code> [<code>t5</code>], <code>texts</code></td>
+			</tr>
+	</tbody>
+</table>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

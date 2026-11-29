@@ -8,15 +8,237 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_drawing_line – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_drawing_line.html" itemprop="url" />
+<title>edit_drawing_line – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Line styles in drawing views
+Schema-only JSON Native command JSON Schema A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view’s own lines again. Not on a cut sheet. Its reference: model_reference {“command”: “edit_drawing_line”}.
+Field Type Required here Description / constraints cmd &#34;edit_drawing_line&#34; Yes drawing string Yes The drawing: its id (D1) or name view integer Yes The view by its id in the drawing (the drawing query lists them); minimum: 1 at array&lt;number&gt; No A point on the view: the edge a click there picks: [x, y] in sheet mm; minItems: 2; maxItems: 2 body string No Instead of at: the body (F2.b0) edge string No With body: the edge’s topological name occurrence string No With body: the occurrence path that places it (O1/O4) of string No What of the edge picked at at: its lines (the default), its body’s or its occurrence’s; enum: [&#34;edge&#34;, &#34;body&#34;, &#34;component&#34;] pattern string No The lines’ pattern; enum: [&#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34;] reset boolean No The view’s own lines again: the choice removed; default: false width string No The lines’ width; enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;] Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 110, 140 ], &#34;cmd&#34;: &#34;edit_drawing_line&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;of&#34;: &#34;body&#34;, &#34;view&#34;: 1, &#34;width&#34;: &#34;thick&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#39;s own lines again. Not on a cut sheet. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_line\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 110, 140 ], &#34;cmd&#34;: &#34;edit_drawing_line&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;of&#34;: &#34;body&#34;, &#34;view&#34;: 1, &#34;width&#34;: &#34;thick&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;A point on the view: the edge a click there picks: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;body&#34;: { &#34;description&#34;: &#34;Instead of at: the body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_line&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;description&#34;: &#34;With body: the edge&#39;s topological name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;With body: the occurrence path that places it (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;of&#34;: { &#34;description&#34;: &#34;What of the edge picked at at: its lines (the default), its body&#39;s or its occurrence&#39;s&#34;, &#34;enum&#34;: [ &#34;edge&#34;, &#34;body&#34;, &#34;component&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;The lines&#39; pattern&#34;, &#34;enum&#34;: [ &#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;reset&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The view&#39;s own lines again: the choice removed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;view&#34;: { &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;The lines&#39; width&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;view&#34; ], &#34;title&#34;: &#34;edit_drawing_line&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_drawing_line.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_drawing_line">
+<meta property="og:title" content="edit_drawing_line">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Line styles in drawing views
+Schema-only JSON
+
+Native command JSON Schema
+    A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&rsquo;s own lines again. Not on a cut sheet. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_drawing_line&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_drawing_line&quot;
+					Yes
+					
+			
+			
+					drawing
+					string
+					Yes
+					The drawing: its id (D1) or name
+			
+			
+					view
+					integer
+					Yes
+					The view by its id in the drawing (the drawing query lists them); minimum: 1
+			
+			
+					at
+					array&lt;number&gt;
+					No
+					A point on the view: the edge a click there picks: [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					body
+					string
+					No
+					Instead of at: the body (F2.b0)
+			
+			
+					edge
+					string
+					No
+					With body: the edge&rsquo;s topological name
+			
+			
+					occurrence
+					string
+					No
+					With body: the occurrence path that places it (O1/O4)
+			
+			
+					of
+					string
+					No
+					What of the edge picked at at: its lines (the default), its body&rsquo;s or its occurrence&rsquo;s; enum: [&quot;edge&quot;, &quot;body&quot;, &quot;component&quot;]
+			
+			
+					pattern
+					string
+					No
+					The lines&rsquo; pattern; enum: [&quot;continuous&quot;, &quot;dashed&quot;, &quot;chain&quot;, &quot;phantom&quot;]
+			
+			
+					reset
+					boolean
+					No
+					The view&rsquo;s own lines again: the choice removed; default: false
+			
+			
+					width
+					string
+					No
+					The lines&rsquo; width; enum: [&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;]
+			
+	
+
+Structure: at
+    
+Array item — number
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;at&#34;: [
+      110,
+      140
+    ],
+    &#34;cmd&#34;: &#34;edit_drawing_line&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;of&#34;: &#34;body&#34;,
+    &#34;view&#34;: 1,
+    &#34;width&#34;: &#34;thick&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#39;s own lines again. Not on a cut sheet. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_line\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;at&#34;: [
+        110,
+        140
+      ],
+      &#34;cmd&#34;: &#34;edit_drawing_line&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;of&#34;: &#34;body&#34;,
+      &#34;view&#34;: 1,
+      &#34;width&#34;: &#34;thick&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;at&#34;: {
+      &#34;description&#34;: &#34;A point on the view: the edge a click there picks: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;body&#34;: {
+      &#34;description&#34;: &#34;Instead of at: the body (F2.b0)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_drawing_line&#34;
+    },
+    &#34;drawing&#34;: {
+      &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;edge&#34;: {
+      &#34;description&#34;: &#34;With body: the edge&#39;s topological name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;occurrence&#34;: {
+      &#34;description&#34;: &#34;With body: the occurrence path that places it (O1/O4)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;of&#34;: {
+      &#34;description&#34;: &#34;What of the edge picked at at: its lines (the default), its body&#39;s or its occurrence&#39;s&#34;,
+      &#34;enum&#34;: [
+        &#34;edge&#34;,
+        &#34;body&#34;,
+        &#34;component&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;pattern&#34;: {
+      &#34;description&#34;: &#34;The lines&#39; pattern&#34;,
+      &#34;enum&#34;: [
+        &#34;continuous&#34;,
+        &#34;dashed&#34;,
+        &#34;chain&#34;,
+        &#34;phantom&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;reset&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;The view&#39;s own lines again: the choice removed&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;view&#34;: {
+      &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;,
+      &#34;minimum&#34;: 1,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;width&#34;: {
+      &#34;description&#34;: &#34;The lines&#39; width&#34;,
+      &#34;enum&#34;: [
+        &#34;thin&#34;,
+        &#34;thick&#34;,
+        &#34;extra_thick&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;drawing&#34;,
+    &#34;view&#34;
+  ],
+  &#34;title&#34;: &#34;edit_drawing_line&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +251,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_drawing_line">
+	<meta itemprop="name" content="edit_drawing_line">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Line styles in drawing views
+Schema-only JSON Native command JSON Schema A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view’s own lines again. Not on a cut sheet. Its reference: model_reference {“command”: “edit_drawing_line”}.
+Field Type Required here Description / constraints cmd &#34;edit_drawing_line&#34; Yes drawing string Yes The drawing: its id (D1) or name view integer Yes The view by its id in the drawing (the drawing query lists them); minimum: 1 at array&lt;number&gt; No A point on the view: the edge a click there picks: [x, y] in sheet mm; minItems: 2; maxItems: 2 body string No Instead of at: the body (F2.b0) edge string No With body: the edge’s topological name occurrence string No With body: the occurrence path that places it (O1/O4) of string No What of the edge picked at at: its lines (the default), its body’s or its occurrence’s; enum: [&#34;edge&#34;, &#34;body&#34;, &#34;component&#34;] pattern string No The lines’ pattern; enum: [&#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34;] reset boolean No The view’s own lines again: the choice removed; default: false width string No The lines’ width; enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;] Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 110, 140 ], &#34;cmd&#34;: &#34;edit_drawing_line&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;of&#34;: &#34;body&#34;, &#34;view&#34;: 1, &#34;width&#34;: &#34;thick&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#39;s own lines again. Not on a cut sheet. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_line\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 110, 140 ], &#34;cmd&#34;: &#34;edit_drawing_line&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;of&#34;: &#34;body&#34;, &#34;view&#34;: 1, &#34;width&#34;: &#34;thick&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;A point on the view: the edge a click there picks: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;body&#34;: { &#34;description&#34;: &#34;Instead of at: the body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_line&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;description&#34;: &#34;With body: the edge&#39;s topological name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;With body: the occurrence path that places it (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;of&#34;: { &#34;description&#34;: &#34;What of the edge picked at at: its lines (the default), its body&#39;s or its occurrence&#39;s&#34;, &#34;enum&#34;: [ &#34;edge&#34;, &#34;body&#34;, &#34;component&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;The lines&#39; pattern&#34;, &#34;enum&#34;: [ &#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;reset&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The view&#39;s own lines again: the choice removed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;view&#34;: { &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;The lines&#39; width&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;view&#34; ], &#34;title&#34;: &#34;edit_drawing_line&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="808">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_drawing_line">
+	<meta name="twitter:title" content="edit_drawing_line">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Line styles in drawing views
+Schema-only JSON Native command JSON Schema A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view’s own lines again. Not on a cut sheet. Its reference: model_reference {“command”: “edit_drawing_line”}.
+Field Type Required here Description / constraints cmd &#34;edit_drawing_line&#34; Yes drawing string Yes The drawing: its id (D1) or name view integer Yes The view by its id in the drawing (the drawing query lists them); minimum: 1 at array&lt;number&gt; No A point on the view: the edge a click there picks: [x, y] in sheet mm; minItems: 2; maxItems: 2 body string No Instead of at: the body (F2.b0) edge string No With body: the edge’s topological name occurrence string No With body: the occurrence path that places it (O1/O4) of string No What of the edge picked at at: its lines (the default), its body’s or its occurrence’s; enum: [&#34;edge&#34;, &#34;body&#34;, &#34;component&#34;] pattern string No The lines’ pattern; enum: [&#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34;] reset boolean No The view’s own lines again: the choice removed; default: false width string No The lines’ width; enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;] Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 110, 140 ], &#34;cmd&#34;: &#34;edit_drawing_line&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;of&#34;: &#34;body&#34;, &#34;view&#34;: 1, &#34;width&#34;: &#34;thick&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#39;s own lines again. Not on a cut sheet. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_line\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 110, 140 ], &#34;cmd&#34;: &#34;edit_drawing_line&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;of&#34;: &#34;body&#34;, &#34;view&#34;: 1, &#34;width&#34;: &#34;thick&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;A point on the view: the edge a click there picks: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;body&#34;: { &#34;description&#34;: &#34;Instead of at: the body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_line&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;description&#34;: &#34;With body: the edge&#39;s topological name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;With body: the occurrence path that places it (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;of&#34;: { &#34;description&#34;: &#34;What of the edge picked at at: its lines (the default), its body&#39;s or its occurrence&#39;s&#34;, &#34;enum&#34;: [ &#34;edge&#34;, &#34;body&#34;, &#34;component&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;The lines&#39; pattern&#34;, &#34;enum&#34;: [ &#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;reset&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The view&#39;s own lines again: the choice removed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;view&#34;: { &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;The lines&#39; width&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;view&#34; ], &#34;title&#34;: &#34;edit_drawing_line&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,141 +374,324 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_drawing_line.json">Native JSON</a></nav><h1>edit_drawing_line</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Line styles in drawing views</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_drawing_line.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#x27;s own lines again. Not on a cut sheet. Its reference: model_reference {&quot;command&quot;: &quot;edit_drawing_line&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_drawing_line&quot;</code></td><td></td></tr><tr><td><code>drawing</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The drawing: its id (D1) or name</td></tr><tr><td><code>view</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The view by its id in the drawing (the drawing query lists them)<div class="field-notes">minimum: <code>1</code></div></td></tr><tr><td><code>at</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>A point on the view: the edge a click there picks: [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>body</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Instead of at: the body (F2.b0)</td></tr><tr><td><code>edge</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>With body: the edge&#x27;s topological name</td></tr><tr><td><code>occurrence</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>With body: the occurrence path that places it (O1/O4)</td></tr><tr><td><code>of</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>What of the edge picked at at: its lines (the default), its body&#x27;s or its occurrence&#x27;s<div class="field-notes">Values: <code>&quot;edge&quot;</code>, <code>&quot;body&quot;</code>, <code>&quot;component&quot;</code></div></td></tr><tr><td><code>pattern</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The lines&#x27; pattern<div class="field-notes">Values: <code>&quot;continuous&quot;</code>, <code>&quot;dashed&quot;</code>, <code>&quot;chain&quot;</code>, <code>&quot;phantom&quot;</code></div></td></tr><tr><td><code>reset</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>The view&#x27;s own lines again: the choice removed<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>width</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The lines&#x27; width<div class="field-notes">Values: <code>&quot;thin&quot;</code>, <code>&quot;thick&quot;</code>, <code>&quot;extra_thick&quot;</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;at&quot;: [
-      110,
-      140
-    ],
-    &quot;cmd&quot;: &quot;edit_drawing_line&quot;,
-    &quot;drawing&quot;: &quot;D1&quot;,
-    &quot;of&quot;: &quot;body&quot;,
-    &quot;view&quot;: 1,
-    &quot;width&quot;: &quot;thick&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#x27;s own lines again. Not on a cut sheet. Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_drawing_line\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;at&quot;: [
-        110,
-        140
-      ],
-      &quot;cmd&quot;: &quot;edit_drawing_line&quot;,
-      &quot;drawing&quot;: &quot;D1&quot;,
-      &quot;of&quot;: &quot;body&quot;,
-      &quot;view&quot;: 1,
-      &quot;width&quot;: &quot;thick&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;at&quot;: {
-      &quot;description&quot;: &quot;A point on the view: the edge a click there picks: [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;body&quot;: {
-      &quot;description&quot;: &quot;Instead of at: the body (F2.b0)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_drawing_line&quot;
-    },
-    &quot;drawing&quot;: {
-      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;edge&quot;: {
-      &quot;description&quot;: &quot;With body: the edge&#x27;s topological name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;occurrence&quot;: {
-      &quot;description&quot;: &quot;With body: the occurrence path that places it (O1/O4)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;of&quot;: {
-      &quot;description&quot;: &quot;What of the edge picked at at: its lines (the default), its body&#x27;s or its occurrence&#x27;s&quot;,
-      &quot;enum&quot;: [
-        &quot;edge&quot;,
-        &quot;body&quot;,
-        &quot;component&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;pattern&quot;: {
-      &quot;description&quot;: &quot;The lines&#x27; pattern&quot;,
-      &quot;enum&quot;: [
-        &quot;continuous&quot;,
-        &quot;dashed&quot;,
-        &quot;chain&quot;,
-        &quot;phantom&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;reset&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;The view&#x27;s own lines again: the choice removed&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;view&quot;: {
-      &quot;description&quot;: &quot;The view by its id in the drawing (the drawing query lists them)&quot;,
-      &quot;minimum&quot;: 1,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;width&quot;: {
-      &quot;description&quot;: &quot;The lines&#x27; width&quot;,
-      &quot;enum&quot;: [
-        &quot;thin&quot;,
-        &quot;thick&quot;,
-        &quot;extra_thick&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;drawing&quot;,
-    &quot;view&quot;
-  ],
-  &quot;title&quot;: &quot;edit_drawing_line&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Line styles in drawing views</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_drawing_line</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/edit_drawing_line.json">Native JSON</a>
+</p>
+<p>Line styles in drawing views</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/edit_drawing_line.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&rsquo;s own lines again. Not on a cut sheet. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_drawing_line&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_drawing_line</code></td>
-<td><code>drawing</code>, <code>view</code>; what: <code>body</code>, <code>occurrence</code>, <code>edge</code> (as a pick names them: an edge of a body by its topological name, a body alone, or an <code>occurrence</code> alone: every body it and its occurrences place), or <code>at</code> (a sheet point on the view: the edge a click there picks, <code>drawing_pick</code>'s <code>&quot;want&quot;: &quot;edge&quot;</code>) with <code>of</code> (<code>edge</code> (default), <code>body</code>, <code>component</code>: the occurrence that places the picked body); <code>width</code> (<code>thin</code>, <code>thick</code>, <code>extra_thick</code>) and <code>pattern</code> (<code>continuous</code>, <code>dashed</code>, <code>chain</code>, <code>phantom</code>), one or both (a new choice starts wide and continuous, an existing one keeps the part not given); or <code>reset: true</code></td>
-<td><code>drawing</code>, <code>view</code>, <code>line</code> (the choice as kept, null after a reset); undo step <code>Edit line in view 1 of Drawing1</code> or <code>Reset line in view 1 of Drawing1</code>; a reset of what has no choice changes nothing</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_drawing_line&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The drawing: its id (D1) or name</td>
+			</tr>
+			<tr>
+					<td><code>view</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The view by its id in the drawing (the drawing query lists them); minimum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>A point on the view: the edge a click there picks: [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>body</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Instead of at: the body (F2.b0)</td>
+			</tr>
+			<tr>
+					<td><code>edge</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>With body: the edge&rsquo;s topological name</td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>With body: the occurrence path that places it (O1/O4)</td>
+			</tr>
+			<tr>
+					<td><code>of</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>What of the edge picked at at: its lines (the default), its body&rsquo;s or its occurrence&rsquo;s; enum: <code>[&quot;edge&quot;, &quot;body&quot;, &quot;component&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>pattern</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The lines&rsquo; pattern; enum: <code>[&quot;continuous&quot;, &quot;dashed&quot;, &quot;chain&quot;, &quot;phantom&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>reset</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>The view&rsquo;s own lines again: the choice removed; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>width</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The lines&rsquo; width; enum: <code>[&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;]</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>Line styles in drawing views</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_line&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;body&quot;: &quot;F2.b0&quot;,
- &quot;edge&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;, &quot;width&quot;: &quot;thick&quot;, &quot;pattern&quot;: &quot;phantom&quot;}
-</code></pre>
-<p>The application: Edit Line… in a projected edge's menu (app/COMMANDS.md,
-&quot;Drawings&quot;). Tests: <code>core/model-tests/drawing-views/src/line_style_tests.rs</code>
-(mock kernel: an edge's lines following its edge when the model changes;
-a body's lines and the edge's choice winning; a click's edge, its body,
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">110</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">140</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_line&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;of&#34;</span>: <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;thick&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view&#39;s own lines again. Not on a cut sheet. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_line\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">110</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">140</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_line&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;of&#34;</span>: <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;thick&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point on the view: the edge a click there picks: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Instead of at: the body (F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_line&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The drawing: its id (D1) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With body: the edge&#39;s topological name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With body: the occurrence path that places it (O1/O4)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;of&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What of the edge picked at at: its lines (the default), its body&#39;s or its occurrence&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;edge&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pattern&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The lines&#39; pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;continuous&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dashed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;chain&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;phantom&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;reset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view&#39;s own lines again: the choice removed&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view by its id in the drawing (the drawing query lists them)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The lines&#39; width&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;extra_thick&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;drawing&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;view&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_line&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Line styles in drawing views</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_drawing_line</code></td>
+					<td><code>drawing</code>, <code>view</code>; what: <code>body</code>, <code>occurrence</code>, <code>edge</code> (as a pick names them: an edge of a body by its topological name, a body alone, or an <code>occurrence</code> alone: every body it and its occurrences place), or <code>at</code> (a sheet point on the view: the edge a click there picks, <code>drawing_pick</code>&rsquo;s <code>&quot;want&quot;: &quot;edge&quot;</code>) with <code>of</code> (<code>edge</code> (default), <code>body</code>, <code>component</code>: the occurrence that places the picked body); <code>width</code> (<code>thin</code>, <code>thick</code>, <code>extra_thick</code>) and <code>pattern</code> (<code>continuous</code>, <code>dashed</code>, <code>chain</code>, <code>phantom</code>), one or both (a new choice starts wide and continuous, an existing one keeps the part not given); or <code>reset: true</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>line</code> (the choice as kept, null after a reset); undo step <code>Edit line in view 1 of Drawing1</code> or <code>Reset line in view 1 of Drawing1</code>; a reset of what has no choice changes nothing</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="line-styles-in-drawing-views">Line styles in drawing views<span class="hx:absolute hx:-mt-20" id="line-styles-in-drawing-views"></span>
+    <a href="#line-styles-in-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_line&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{F2:end(r{…})|F2:side(c1[c4,c2])}&#34;</span>, <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;thick&#34;</span>, <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;phantom&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The application: Edit Line… in a projected edge&rsquo;s menu (app/COMMANDS.md,
+&ldquo;Drawings&rdquo;). Tests: <code>core/model-tests/drawing-views/src/line_style_tests.rs</code>
+(mock kernel: an edge&rsquo;s lines following its edge when the model changes;
+a body&rsquo;s lines and the edge&rsquo;s choice winning; a click&rsquo;s edge, its body,
 the refusals; the ranks of occurrences; the file and undo; the SVG, PDF
 and DXF exports with the DXF line types and weights),
 <code>core/dxf/tests/write.rs</code> (line types and weights written and read back,
@@ -286,8 +700,11 @@ and the log line), <code>tools/ui-drawing-edge-line-test.sh</code> and
 <code>tools/ui-windows-drawing-edge-line-test.ps1</code>
 (<code>app.ui-windows-drawing-edge-line</code>) on the shared steps
 <code>tools/ui-scripts/drawing-edge-line.mitcad-ui</code>.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

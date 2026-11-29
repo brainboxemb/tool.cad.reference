@@ -8,15 +8,692 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad add_annotation – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_annotation.html" itemprop="url" />
+<title>add_annotation – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Annotations
+Schema-only JSON Native command JSON Schema Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {“command”: “add_annotation”}.
+Field Type Required here Description / constraints a object Yes The first pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) cmd &#34;add_annotation&#34; Yes at array&lt;number&gt; No A note’s, datum’s or frame’s point as picked, in the pick’s own coordinates; minItems: 3; maxItems: 3 b object No The second pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) color string No #rrggbb, or auto (the automatic colour) format object No A dimension’s format frame object No A feature control frame’s geometric tolerance (ISO 1101) group string No A group’s name (Manufacturing) kind string No What it is; left out: what the picks give first, note when a text is given; enum: [&#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;note&#34;, &#34;datum&#34;, &#34;frame&#34;, &#34;hole_callout&#34;, &#34;material&#34;, &#34;process_note&#34;] letter string No A datum label’s letter; default the next free one line_offset number No A length’s dimension line from its ends, mm, signed; an angle’s arc radius; left out: placed automatically name string No Its name; default the next free &lt;Kind&gt;&lt;n&gt; on string No A frame: the dimension (its name) it stands under instead of a leader plane object No The plane it lies in: {“normal”: [x, y, z]} (with “x”, the direction a note’s or a diameter’s text runs along), directions in the first pick’s own coordinates; or {“pick”: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks preview boolean No Only what it would add, nothing stored; default: false text string No A note’s text, lines split at \n text_offset array&lt;number&gt; No [along, across], mm in its plane: the text from its default place (a note’s from its arrow’s point); minItems: 2; maxItems: 2 tolerance object No A dimension’s tolerance, mm for lengths and degrees for angles: {“type”: “symmetric”, “value”}, {“type”: “deviations” or “limits”, “upper”, “lower”}, or {“type”: “fit”, “code” (ISO 286, H7, g6), “deviations”} view object No The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used) visible boolean No Shown; default: true Structure: a body — string datum — string edge — string face — string occurrence — string vertex — string Structure: at Array item — number Structure: b body — string datum — string edge — string face — string occurrence — string vertex — string Structure: format after — string: Own text after the value (THRU) before — string: Own text before the value (4 x) decimals — integer \| null: Decimals shown; left out: up to three without trailing zeros; minimum: 0; maximum: 6 prefix — string \| null: In place of the kind’s (Ø, R); &#34;&#34; for none replace — string \| null: A text in place of the value and its tolerance Structure: frame characteristic — string (required in this object): enum: [&#34;straightness&#34;, &#34;flatness&#34;, &#34;circularity&#34;, &#34;cylindricity&#34;, &#34;line_profile&#34;, &#34;surface_profile&#34;, &#34;parallelism&#34;, &#34;perpendicularity&#34;, &#34;angularity&#34;, &#34;position&#34;, &#34;concentricity&#34;, &#34;symmetry&#34;, &#34;circular_runout&#34;, &#34;total_runout&#34;] datums — array&lt;string&gt;: The datums’ letters, in order of precedence; maxItems: 3 Array item — string diameter — boolean: A cylindrical zone (Ø); default: false modifier — string: A material condition (ISO 2692); enum: [&#34;M&#34;, &#34;L&#34;] value — number (required in this object): The zone’s width, mm; exclusiveMinimum: 0 Structure: plane normal — array&lt;number&gt;: A direction its plane is square to; minItems: 3; maxItems: 3 Array item — number pick — object: A planar face or a datum plane: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) body — string datum — string edge — string face — string occurrence — string vertex — string x — array&lt;number&gt;: The direction its text runs along; minItems: 3; maxItems: 3 Array item — number Structure: text_offset Array item — number Structure: tolerance code — string deviations — boolean: default: false lower — number type — string (required in this object): enum: [&#34;symmetric&#34;, &#34;deviations&#34;, &#34;limits&#34;, &#34;fit&#34;] upper — number value — number Structure: view direction — array&lt;number&gt; (required in this object): The way the view looks, from the eye; minItems: 3; maxItems: 3 Array item — number pixel — number up — array&lt;number&gt;: The view’s up; minItems: 3; maxItems: 3 Array item — number Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;kind&#34;: &#34;note&#34;, &#34;text&#34;: &#34;Bead blast&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;format&#34;: { &#34;decimals&#34;: 1 }, &#34;kind&#34;: &#34;offset&#34;, &#34;tolerance&#34;: { &#34;type&#34;: &#34;symmetric&#34;, &#34;value&#34;: 0.1 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_annotation\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;kind&#34;: &#34;note&#34;, &#34;text&#34;: &#34;Bead blast&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;format&#34;: { &#34;decimals&#34;: 1 }, &#34;kind&#34;: &#34;offset&#34;, &#34;tolerance&#34;: { &#34;type&#34;: &#34;symmetric&#34;, &#34;value&#34;: 0.1 } } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;A note&#39;s, datum&#39;s or frame&#39;s point as picked, in the pick&#39;s own coordinates&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_annotation&#34; }, &#34;color&#34;: { &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A dimension&#39;s format&#34;, &#34;properties&#34;: { &#34;after&#34;: { &#34;description&#34;: &#34;Own text after the value (THRU)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;before&#34;: { &#34;description&#34;: &#34;Own text before the value (4 x)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;decimals&#34;: { &#34;description&#34;: &#34;Decimals shown; left out: up to three without trailing zeros&#34;, &#34;maximum&#34;: 6, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] }, &#34;prefix&#34;: { &#34;description&#34;: &#34;In place of the kind&#39;s (Ø, R); \&#34;\&#34; for none&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;replace&#34;: { &#34;description&#34;: &#34;A text in place of the value and its tolerance&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;frame&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A feature control frame&#39;s geometric tolerance (ISO 1101)&#34;, &#34;properties&#34;: { &#34;characteristic&#34;: { &#34;enum&#34;: [ &#34;straightness&#34;, &#34;flatness&#34;, &#34;circularity&#34;, &#34;cylindricity&#34;, &#34;line_profile&#34;, &#34;surface_profile&#34;, &#34;parallelism&#34;, &#34;perpendicularity&#34;, &#34;angularity&#34;, &#34;position&#34;, &#34;concentricity&#34;, &#34;symmetry&#34;, &#34;circular_runout&#34;, &#34;total_runout&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;datums&#34;: { &#34;description&#34;: &#34;The datums&#39; letters, in order of precedence&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;diameter&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A cylindrical zone (Ø)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;modifier&#34;: { &#34;description&#34;: &#34;A material condition (ISO 2692)&#34;, &#34;enum&#34;: [ &#34;M&#34;, &#34;L&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;The zone&#39;s width, mm&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;characteristic&#34;, &#34;value&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;group&#34;: { &#34;description&#34;: &#34;A group&#39;s name (Manufacturing)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;What it is; left out: what the picks give first, note when a text is given&#34;, &#34;enum&#34;: [ &#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;note&#34;, &#34;datum&#34;, &#34;frame&#34;, &#34;hole_callout&#34;, &#34;material&#34;, &#34;process_note&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;letter&#34;: { &#34;description&#34;: &#34;A datum label&#39;s letter; default the next free one&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;line_offset&#34;: { &#34;description&#34;: &#34;A length&#39;s dimension line from its ends, mm, signed; an angle&#39;s arc radius; left out: placed automatically&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;on&#34;: { &#34;description&#34;: &#34;A frame: the dimension (its name) it stands under instead of a leader&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;plane&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The plane it lies in: {\&#34;normal\&#34;: [x, y, z]} (with \&#34;x\&#34;, the direction a note&#39;s or a diameter&#39;s text runs along), directions in the first pick&#39;s own coordinates; or {\&#34;pick\&#34;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&#34;, &#34;properties&#34;: { &#34;normal&#34;: { &#34;description&#34;: &#34;A direction its plane is square to&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;pick&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A planar face or a datum plane: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;x&#34;: { &#34;description&#34;: &#34;The direction its text runs along&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;preview&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only what it would add, nothing stored&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;A note&#39;s text, lines split at \\n&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text_offset&#34;: { &#34;description&#34;: &#34;[along, across], mm in its plane: the text from its default place (a note&#39;s from its arrow&#39;s point)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;tolerance&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A dimension&#39;s tolerance, mm for lengths and degrees for angles: {\&#34;type\&#34;: \&#34;symmetric\&#34;, \&#34;value\&#34;}, {\&#34;type\&#34;: \&#34;deviations\&#34; or \&#34;limits\&#34;, \&#34;upper\&#34;, \&#34;lower\&#34;}, or {\&#34;type\&#34;: \&#34;fit\&#34;, \&#34;code\&#34; (ISO 286, H7, g6), \&#34;deviations\&#34;}&#34;, &#34;properties&#34;: { &#34;code&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;deviations&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;lower&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;type&#34;: { &#34;enum&#34;: [ &#34;symmetric&#34;, &#34;deviations&#34;, &#34;limits&#34;, &#34;fit&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;upper&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;value&#34;: { &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;view&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;description&#34;: &#34;The way the view looks, from the eye&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;pixel&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;up&#34;: { &#34;description&#34;: &#34;The view&#39;s up&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;visible&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Shown&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34; ], &#34;title&#34;: &#34;add_annotation&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_annotation.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad add_annotation">
+<meta property="og:title" content="add_annotation">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Annotations
+Schema-only JSON
+
+Native command JSON Schema
+    Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_annotation&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					a
+					object
+					Yes
+					The first pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)
+			
+			
+					cmd
+					&quot;add_annotation&quot;
+					Yes
+					
+			
+			
+					at
+					array&lt;number&gt;
+					No
+					A note&rsquo;s, datum&rsquo;s or frame&rsquo;s point as picked, in the pick&rsquo;s own coordinates; minItems: 3; maxItems: 3
+			
+			
+					b
+					object
+					No
+					The second pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)
+			
+			
+					color
+					string
+					No
+					#rrggbb, or auto (the automatic colour)
+			
+			
+					format
+					object
+					No
+					A dimension&rsquo;s format
+			
+			
+					frame
+					object
+					No
+					A feature control frame&rsquo;s geometric tolerance (ISO 1101)
+			
+			
+					group
+					string
+					No
+					A group&rsquo;s name (Manufacturing)
+			
+			
+					kind
+					string
+					No
+					What it is; left out: what the picks give first, note when a text is given; enum: [&quot;distance&quot;, &quot;angle&quot;, &quot;offset&quot;, &quot;axis_distance&quot;, &quot;center_distance&quot;, &quot;radius&quot;, &quot;diameter&quot;, &quot;note&quot;, &quot;datum&quot;, &quot;frame&quot;, &quot;hole_callout&quot;, &quot;material&quot;, &quot;process_note&quot;]
+			
+			
+					letter
+					string
+					No
+					A datum label&rsquo;s letter; default the next free one
+			
+			
+					line_offset
+					number
+					No
+					A length&rsquo;s dimension line from its ends, mm, signed; an angle&rsquo;s arc radius; left out: placed automatically
+			
+			
+					name
+					string
+					No
+					Its name; default the next free &lt;Kind&gt;&lt;n&gt;
+			
+			
+					on
+					string
+					No
+					A frame: the dimension (its name) it stands under instead of a leader
+			
+			
+					plane
+					object
+					No
+					The plane it lies in: {&ldquo;normal&rdquo;: [x, y, z]} (with &ldquo;x&rdquo;, the direction a note&rsquo;s or a diameter&rsquo;s text runs along), directions in the first pick&rsquo;s own coordinates; or {&ldquo;pick&rdquo;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks
+			
+			
+					preview
+					boolean
+					No
+					Only what it would add, nothing stored; default: false
+			
+			
+					text
+					string
+					No
+					A note&rsquo;s text, lines split at \n
+			
+			
+					text_offset
+					array&lt;number&gt;
+					No
+					[along, across], mm in its plane: the text from its default place (a note&rsquo;s from its arrow&rsquo;s point); minItems: 2; maxItems: 2
+			
+			
+					tolerance
+					object
+					No
+					A dimension&rsquo;s tolerance, mm for lengths and degrees for angles: {&ldquo;type&rdquo;: &ldquo;symmetric&rdquo;, &ldquo;value&rdquo;}, {&ldquo;type&rdquo;: &ldquo;deviations&rdquo; or &ldquo;limits&rdquo;, &ldquo;upper&rdquo;, &ldquo;lower&rdquo;}, or {&ldquo;type&rdquo;: &ldquo;fit&rdquo;, &ldquo;code&rdquo; (ISO 286, H7, g6), &ldquo;deviations&rdquo;}
+			
+			
+					view
+					object
+					No
+					The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)
+			
+			
+					visible
+					boolean
+					No
+					Shown; default: true
+			
+	
+
+Structure: a
+    
+body — string
+datum — string
+edge — string
+face — string
+occurrence — string
+vertex — string
+
+Structure: at
+    
+Array item — number
+
+Structure: b
+    
+body — string
+datum — string
+edge — string
+face — string
+occurrence — string
+vertex — string
+
+Structure: format
+    
+after — string: Own text after the value (THRU)
+before — string: Own text before the value (4 x)
+decimals — integer \| null: Decimals shown; left out: up to three without trailing zeros; minimum: 0; maximum: 6
+prefix — string \| null: In place of the kind&rsquo;s (Ø, R); &quot;&quot; for none
+replace — string \| null: A text in place of the value and its tolerance
+
+Structure: frame
+    
+characteristic — string (required in this object): enum: [&quot;straightness&quot;, &quot;flatness&quot;, &quot;circularity&quot;, &quot;cylindricity&quot;, &quot;line_profile&quot;, &quot;surface_profile&quot;, &quot;parallelism&quot;, &quot;perpendicularity&quot;, &quot;angularity&quot;, &quot;position&quot;, &quot;concentricity&quot;, &quot;symmetry&quot;, &quot;circular_runout&quot;, &quot;total_runout&quot;]
+datums — array&lt;string&gt;: The datums&rsquo; letters, in order of precedence; maxItems: 3
+
+Array item — string
+
+
+diameter — boolean: A cylindrical zone (Ø); default: false
+modifier — string: A material condition (ISO 2692); enum: [&quot;M&quot;, &quot;L&quot;]
+value — number (required in this object): The zone&rsquo;s width, mm; exclusiveMinimum: 0
+
+Structure: plane
+    
+normal — array&lt;number&gt;: A direction its plane is square to; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+pick — object: A planar face or a datum plane: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)
+
+body — string
+datum — string
+edge — string
+face — string
+occurrence — string
+vertex — string
+
+
+x — array&lt;number&gt;: The direction its text runs along; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+
+Structure: text_offset
+    
+Array item — number
+
+Structure: tolerance
+    
+code — string
+deviations — boolean: default: false
+lower — number
+type — string (required in this object): enum: [&quot;symmetric&quot;, &quot;deviations&quot;, &quot;limits&quot;, &quot;fit&quot;]
+upper — number
+value — number
+
+Structure: view
+    
+direction — array&lt;number&gt; (required in this object): The way the view looks, from the eye; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+pixel — number
+up — array&lt;number&gt;: The view&rsquo;s up; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;a&#34;: {
+      &#34;datum&#34;: &#34;xy&#34;
+    },
+    &#34;at&#34;: [
+      0,
+      0,
+      0
+    ],
+    &#34;cmd&#34;: &#34;add_annotation&#34;,
+    &#34;kind&#34;: &#34;note&#34;,
+    &#34;text&#34;: &#34;Bead blast&#34;
+  },
+  {
+    &#34;a&#34;: {
+      &#34;body&#34;: &#34;F2.b0&#34;,
+      &#34;face&#34;: &#34;F2:top&#34;
+    },
+    &#34;b&#34;: {
+      &#34;body&#34;: &#34;F2.b0&#34;,
+      &#34;face&#34;: &#34;F2:bottom&#34;
+    },
+    &#34;cmd&#34;: &#34;add_annotation&#34;,
+    &#34;format&#34;: {
+      &#34;decimals&#34;: 1
+    },
+    &#34;kind&#34;: &#34;offset&#34;,
+    &#34;tolerance&#34;: {
+      &#34;type&#34;: &#34;symmetric&#34;,
+      &#34;value&#34;: 0.1
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_annotation\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;a&#34;: {
+        &#34;datum&#34;: &#34;xy&#34;
+      },
+      &#34;at&#34;: [
+        0,
+        0,
+        0
+      ],
+      &#34;cmd&#34;: &#34;add_annotation&#34;,
+      &#34;kind&#34;: &#34;note&#34;,
+      &#34;text&#34;: &#34;Bead blast&#34;
+    },
+    {
+      &#34;a&#34;: {
+        &#34;body&#34;: &#34;F2.b0&#34;,
+        &#34;face&#34;: &#34;F2:top&#34;
+      },
+      &#34;b&#34;: {
+        &#34;body&#34;: &#34;F2.b0&#34;,
+        &#34;face&#34;: &#34;F2:bottom&#34;
+      },
+      &#34;cmd&#34;: &#34;add_annotation&#34;,
+      &#34;format&#34;: {
+        &#34;decimals&#34;: 1
+      },
+      &#34;kind&#34;: &#34;offset&#34;,
+      &#34;tolerance&#34;: {
+        &#34;type&#34;: &#34;symmetric&#34;,
+        &#34;value&#34;: 0.1
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;a&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;,
+      &#34;properties&#34;: {
+        &#34;body&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;datum&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;edge&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;face&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;vertex&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;at&#34;: {
+      &#34;description&#34;: &#34;A note&#39;s, datum&#39;s or frame&#39;s point as picked, in the pick&#39;s own coordinates&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 3,
+      &#34;minItems&#34;: 3,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;b&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;,
+      &#34;properties&#34;: {
+        &#34;body&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;datum&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;edge&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;face&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;vertex&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;add_annotation&#34;
+    },
+    &#34;color&#34;: {
+      &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;format&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;A dimension&#39;s format&#34;,
+      &#34;properties&#34;: {
+        &#34;after&#34;: {
+          &#34;description&#34;: &#34;Own text after the value (THRU)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;before&#34;: {
+          &#34;description&#34;: &#34;Own text before the value (4 x)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;decimals&#34;: {
+          &#34;description&#34;: &#34;Decimals shown; left out: up to three without trailing zeros&#34;,
+          &#34;maximum&#34;: 6,
+          &#34;minimum&#34;: 0,
+          &#34;type&#34;: [
+            &#34;integer&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;prefix&#34;: {
+          &#34;description&#34;: &#34;In place of the kind&#39;s (Ø, R); \&#34;\&#34; for none&#34;,
+          &#34;type&#34;: [
+            &#34;string&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;replace&#34;: {
+          &#34;description&#34;: &#34;A text in place of the value and its tolerance&#34;,
+          &#34;type&#34;: [
+            &#34;string&#34;,
+            &#34;null&#34;
+          ]
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;frame&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;A feature control frame&#39;s geometric tolerance (ISO 1101)&#34;,
+      &#34;properties&#34;: {
+        &#34;characteristic&#34;: {
+          &#34;enum&#34;: [
+            &#34;straightness&#34;,
+            &#34;flatness&#34;,
+            &#34;circularity&#34;,
+            &#34;cylindricity&#34;,
+            &#34;line_profile&#34;,
+            &#34;surface_profile&#34;,
+            &#34;parallelism&#34;,
+            &#34;perpendicularity&#34;,
+            &#34;angularity&#34;,
+            &#34;position&#34;,
+            &#34;concentricity&#34;,
+            &#34;symmetry&#34;,
+            &#34;circular_runout&#34;,
+            &#34;total_runout&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;datums&#34;: {
+          &#34;description&#34;: &#34;The datums&#39; letters, in order of precedence&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;diameter&#34;: {
+          &#34;default&#34;: false,
+          &#34;description&#34;: &#34;A cylindrical zone (Ø)&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;modifier&#34;: {
+          &#34;description&#34;: &#34;A material condition (ISO 2692)&#34;,
+          &#34;enum&#34;: [
+            &#34;M&#34;,
+            &#34;L&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;value&#34;: {
+          &#34;description&#34;: &#34;The zone&#39;s width, mm&#34;,
+          &#34;exclusiveMinimum&#34;: 0,
+          &#34;type&#34;: &#34;number&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;characteristic&#34;,
+        &#34;value&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;group&#34;: {
+      &#34;description&#34;: &#34;A group&#39;s name (Manufacturing)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;kind&#34;: {
+      &#34;description&#34;: &#34;What it is; left out: what the picks give first, note when a text is given&#34;,
+      &#34;enum&#34;: [
+        &#34;distance&#34;,
+        &#34;angle&#34;,
+        &#34;offset&#34;,
+        &#34;axis_distance&#34;,
+        &#34;center_distance&#34;,
+        &#34;radius&#34;,
+        &#34;diameter&#34;,
+        &#34;note&#34;,
+        &#34;datum&#34;,
+        &#34;frame&#34;,
+        &#34;hole_callout&#34;,
+        &#34;material&#34;,
+        &#34;process_note&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;letter&#34;: {
+      &#34;description&#34;: &#34;A datum label&#39;s letter; default the next free one&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;line_offset&#34;: {
+      &#34;description&#34;: &#34;A length&#39;s dimension line from its ends, mm, signed; an angle&#39;s arc radius; left out: placed automatically&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt;&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;on&#34;: {
+      &#34;description&#34;: &#34;A frame: the dimension (its name) it stands under instead of a leader&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;plane&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The plane it lies in: {\&#34;normal\&#34;: [x, y, z]} (with \&#34;x\&#34;, the direction a note&#39;s or a diameter&#39;s text runs along), directions in the first pick&#39;s own coordinates; or {\&#34;pick\&#34;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&#34;,
+      &#34;properties&#34;: {
+        &#34;normal&#34;: {
+          &#34;description&#34;: &#34;A direction its plane is square to&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;pick&#34;: {
+          &#34;additionalProperties&#34;: false,
+          &#34;description&#34;: &#34;A planar face or a datum plane: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;,
+          &#34;properties&#34;: {
+            &#34;body&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;datum&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;edge&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;face&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;occurrence&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;vertex&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;x&#34;: {
+          &#34;description&#34;: &#34;The direction its text runs along&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;preview&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Only what it would add, nothing stored&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;text&#34;: {
+      &#34;description&#34;: &#34;A note&#39;s text, lines split at \\n&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;text_offset&#34;: {
+      &#34;description&#34;: &#34;[along, across], mm in its plane: the text from its default place (a note&#39;s from its arrow&#39;s point)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;tolerance&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;A dimension&#39;s tolerance, mm for lengths and degrees for angles: {\&#34;type\&#34;: \&#34;symmetric\&#34;, \&#34;value\&#34;}, {\&#34;type\&#34;: \&#34;deviations\&#34; or \&#34;limits\&#34;, \&#34;upper\&#34;, \&#34;lower\&#34;}, or {\&#34;type\&#34;: \&#34;fit\&#34;, \&#34;code\&#34; (ISO 286, H7, g6), \&#34;deviations\&#34;}&#34;,
+      &#34;properties&#34;: {
+        &#34;code&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;deviations&#34;: {
+          &#34;default&#34;: false,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;lower&#34;: {
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;type&#34;: {
+          &#34;enum&#34;: [
+            &#34;symmetric&#34;,
+            &#34;deviations&#34;,
+            &#34;limits&#34;,
+            &#34;fit&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;upper&#34;: {
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;value&#34;: {
+          &#34;type&#34;: &#34;number&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;type&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;view&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)&#34;,
+      &#34;properties&#34;: {
+        &#34;direction&#34;: {
+          &#34;description&#34;: &#34;The way the view looks, from the eye&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;pixel&#34;: {
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;up&#34;: {
+          &#34;description&#34;: &#34;The view&#39;s up&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;direction&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;visible&#34;: {
+      &#34;default&#34;: true,
+      &#34;description&#34;: &#34;Shown&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;a&#34;
+  ],
+  &#34;title&#34;: &#34;add_annotation&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +706,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad add_annotation">
+	<meta itemprop="name" content="add_annotation">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Annotations
+Schema-only JSON Native command JSON Schema Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {“command”: “add_annotation”}.
+Field Type Required here Description / constraints a object Yes The first pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) cmd &#34;add_annotation&#34; Yes at array&lt;number&gt; No A note’s, datum’s or frame’s point as picked, in the pick’s own coordinates; minItems: 3; maxItems: 3 b object No The second pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) color string No #rrggbb, or auto (the automatic colour) format object No A dimension’s format frame object No A feature control frame’s geometric tolerance (ISO 1101) group string No A group’s name (Manufacturing) kind string No What it is; left out: what the picks give first, note when a text is given; enum: [&#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;note&#34;, &#34;datum&#34;, &#34;frame&#34;, &#34;hole_callout&#34;, &#34;material&#34;, &#34;process_note&#34;] letter string No A datum label’s letter; default the next free one line_offset number No A length’s dimension line from its ends, mm, signed; an angle’s arc radius; left out: placed automatically name string No Its name; default the next free &lt;Kind&gt;&lt;n&gt; on string No A frame: the dimension (its name) it stands under instead of a leader plane object No The plane it lies in: {“normal”: [x, y, z]} (with “x”, the direction a note’s or a diameter’s text runs along), directions in the first pick’s own coordinates; or {“pick”: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks preview boolean No Only what it would add, nothing stored; default: false text string No A note’s text, lines split at \n text_offset array&lt;number&gt; No [along, across], mm in its plane: the text from its default place (a note’s from its arrow’s point); minItems: 2; maxItems: 2 tolerance object No A dimension’s tolerance, mm for lengths and degrees for angles: {“type”: “symmetric”, “value”}, {“type”: “deviations” or “limits”, “upper”, “lower”}, or {“type”: “fit”, “code” (ISO 286, H7, g6), “deviations”} view object No The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used) visible boolean No Shown; default: true Structure: a body — string datum — string edge — string face — string occurrence — string vertex — string Structure: at Array item — number Structure: b body — string datum — string edge — string face — string occurrence — string vertex — string Structure: format after — string: Own text after the value (THRU) before — string: Own text before the value (4 x) decimals — integer \| null: Decimals shown; left out: up to three without trailing zeros; minimum: 0; maximum: 6 prefix — string \| null: In place of the kind’s (Ø, R); &#34;&#34; for none replace — string \| null: A text in place of the value and its tolerance Structure: frame characteristic — string (required in this object): enum: [&#34;straightness&#34;, &#34;flatness&#34;, &#34;circularity&#34;, &#34;cylindricity&#34;, &#34;line_profile&#34;, &#34;surface_profile&#34;, &#34;parallelism&#34;, &#34;perpendicularity&#34;, &#34;angularity&#34;, &#34;position&#34;, &#34;concentricity&#34;, &#34;symmetry&#34;, &#34;circular_runout&#34;, &#34;total_runout&#34;] datums — array&lt;string&gt;: The datums’ letters, in order of precedence; maxItems: 3 Array item — string diameter — boolean: A cylindrical zone (Ø); default: false modifier — string: A material condition (ISO 2692); enum: [&#34;M&#34;, &#34;L&#34;] value — number (required in this object): The zone’s width, mm; exclusiveMinimum: 0 Structure: plane normal — array&lt;number&gt;: A direction its plane is square to; minItems: 3; maxItems: 3 Array item — number pick — object: A planar face or a datum plane: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) body — string datum — string edge — string face — string occurrence — string vertex — string x — array&lt;number&gt;: The direction its text runs along; minItems: 3; maxItems: 3 Array item — number Structure: text_offset Array item — number Structure: tolerance code — string deviations — boolean: default: false lower — number type — string (required in this object): enum: [&#34;symmetric&#34;, &#34;deviations&#34;, &#34;limits&#34;, &#34;fit&#34;] upper — number value — number Structure: view direction — array&lt;number&gt; (required in this object): The way the view looks, from the eye; minItems: 3; maxItems: 3 Array item — number pixel — number up — array&lt;number&gt;: The view’s up; minItems: 3; maxItems: 3 Array item — number Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;kind&#34;: &#34;note&#34;, &#34;text&#34;: &#34;Bead blast&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;format&#34;: { &#34;decimals&#34;: 1 }, &#34;kind&#34;: &#34;offset&#34;, &#34;tolerance&#34;: { &#34;type&#34;: &#34;symmetric&#34;, &#34;value&#34;: 0.1 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_annotation\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;kind&#34;: &#34;note&#34;, &#34;text&#34;: &#34;Bead blast&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;format&#34;: { &#34;decimals&#34;: 1 }, &#34;kind&#34;: &#34;offset&#34;, &#34;tolerance&#34;: { &#34;type&#34;: &#34;symmetric&#34;, &#34;value&#34;: 0.1 } } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;A note&#39;s, datum&#39;s or frame&#39;s point as picked, in the pick&#39;s own coordinates&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_annotation&#34; }, &#34;color&#34;: { &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A dimension&#39;s format&#34;, &#34;properties&#34;: { &#34;after&#34;: { &#34;description&#34;: &#34;Own text after the value (THRU)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;before&#34;: { &#34;description&#34;: &#34;Own text before the value (4 x)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;decimals&#34;: { &#34;description&#34;: &#34;Decimals shown; left out: up to three without trailing zeros&#34;, &#34;maximum&#34;: 6, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] }, &#34;prefix&#34;: { &#34;description&#34;: &#34;In place of the kind&#39;s (Ø, R); \&#34;\&#34; for none&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;replace&#34;: { &#34;description&#34;: &#34;A text in place of the value and its tolerance&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;frame&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A feature control frame&#39;s geometric tolerance (ISO 1101)&#34;, &#34;properties&#34;: { &#34;characteristic&#34;: { &#34;enum&#34;: [ &#34;straightness&#34;, &#34;flatness&#34;, &#34;circularity&#34;, &#34;cylindricity&#34;, &#34;line_profile&#34;, &#34;surface_profile&#34;, &#34;parallelism&#34;, &#34;perpendicularity&#34;, &#34;angularity&#34;, &#34;position&#34;, &#34;concentricity&#34;, &#34;symmetry&#34;, &#34;circular_runout&#34;, &#34;total_runout&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;datums&#34;: { &#34;description&#34;: &#34;The datums&#39; letters, in order of precedence&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;diameter&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A cylindrical zone (Ø)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;modifier&#34;: { &#34;description&#34;: &#34;A material condition (ISO 2692)&#34;, &#34;enum&#34;: [ &#34;M&#34;, &#34;L&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;The zone&#39;s width, mm&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;characteristic&#34;, &#34;value&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;group&#34;: { &#34;description&#34;: &#34;A group&#39;s name (Manufacturing)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;What it is; left out: what the picks give first, note when a text is given&#34;, &#34;enum&#34;: [ &#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;note&#34;, &#34;datum&#34;, &#34;frame&#34;, &#34;hole_callout&#34;, &#34;material&#34;, &#34;process_note&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;letter&#34;: { &#34;description&#34;: &#34;A datum label&#39;s letter; default the next free one&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;line_offset&#34;: { &#34;description&#34;: &#34;A length&#39;s dimension line from its ends, mm, signed; an angle&#39;s arc radius; left out: placed automatically&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;on&#34;: { &#34;description&#34;: &#34;A frame: the dimension (its name) it stands under instead of a leader&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;plane&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The plane it lies in: {\&#34;normal\&#34;: [x, y, z]} (with \&#34;x\&#34;, the direction a note&#39;s or a diameter&#39;s text runs along), directions in the first pick&#39;s own coordinates; or {\&#34;pick\&#34;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&#34;, &#34;properties&#34;: { &#34;normal&#34;: { &#34;description&#34;: &#34;A direction its plane is square to&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;pick&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A planar face or a datum plane: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;x&#34;: { &#34;description&#34;: &#34;The direction its text runs along&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;preview&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only what it would add, nothing stored&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;A note&#39;s text, lines split at \\n&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text_offset&#34;: { &#34;description&#34;: &#34;[along, across], mm in its plane: the text from its default place (a note&#39;s from its arrow&#39;s point)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;tolerance&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A dimension&#39;s tolerance, mm for lengths and degrees for angles: {\&#34;type\&#34;: \&#34;symmetric\&#34;, \&#34;value\&#34;}, {\&#34;type\&#34;: \&#34;deviations\&#34; or \&#34;limits\&#34;, \&#34;upper\&#34;, \&#34;lower\&#34;}, or {\&#34;type\&#34;: \&#34;fit\&#34;, \&#34;code\&#34; (ISO 286, H7, g6), \&#34;deviations\&#34;}&#34;, &#34;properties&#34;: { &#34;code&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;deviations&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;lower&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;type&#34;: { &#34;enum&#34;: [ &#34;symmetric&#34;, &#34;deviations&#34;, &#34;limits&#34;, &#34;fit&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;upper&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;value&#34;: { &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;view&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;description&#34;: &#34;The way the view looks, from the eye&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;pixel&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;up&#34;: { &#34;description&#34;: &#34;The view&#39;s up&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;visible&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Shown&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34; ], &#34;title&#34;: &#34;add_annotation&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3316">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad add_annotation">
+	<meta name="twitter:title" content="add_annotation">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Annotations
+Schema-only JSON Native command JSON Schema Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {“command”: “add_annotation”}.
+Field Type Required here Description / constraints a object Yes The first pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) cmd &#34;add_annotation&#34; Yes at array&lt;number&gt; No A note’s, datum’s or frame’s point as picked, in the pick’s own coordinates; minItems: 3; maxItems: 3 b object No The second pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) color string No #rrggbb, or auto (the automatic colour) format object No A dimension’s format frame object No A feature control frame’s geometric tolerance (ISO 1101) group string No A group’s name (Manufacturing) kind string No What it is; left out: what the picks give first, note when a text is given; enum: [&#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;note&#34;, &#34;datum&#34;, &#34;frame&#34;, &#34;hole_callout&#34;, &#34;material&#34;, &#34;process_note&#34;] letter string No A datum label’s letter; default the next free one line_offset number No A length’s dimension line from its ends, mm, signed; an angle’s arc radius; left out: placed automatically name string No Its name; default the next free &lt;Kind&gt;&lt;n&gt; on string No A frame: the dimension (its name) it stands under instead of a leader plane object No The plane it lies in: {“normal”: [x, y, z]} (with “x”, the direction a note’s or a diameter’s text runs along), directions in the first pick’s own coordinates; or {“pick”: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks preview boolean No Only what it would add, nothing stored; default: false text string No A note’s text, lines split at \n text_offset array&lt;number&gt; No [along, across], mm in its plane: the text from its default place (a note’s from its arrow’s point); minItems: 2; maxItems: 2 tolerance object No A dimension’s tolerance, mm for lengths and degrees for angles: {“type”: “symmetric”, “value”}, {“type”: “deviations” or “limits”, “upper”, “lower”}, or {“type”: “fit”, “code” (ISO 286, H7, g6), “deviations”} view object No The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used) visible boolean No Shown; default: true Structure: a body — string datum — string edge — string face — string occurrence — string vertex — string Structure: at Array item — number Structure: b body — string datum — string edge — string face — string occurrence — string vertex — string Structure: format after — string: Own text after the value (THRU) before — string: Own text before the value (4 x) decimals — integer \| null: Decimals shown; left out: up to three without trailing zeros; minimum: 0; maximum: 6 prefix — string \| null: In place of the kind’s (Ø, R); &#34;&#34; for none replace — string \| null: A text in place of the value and its tolerance Structure: frame characteristic — string (required in this object): enum: [&#34;straightness&#34;, &#34;flatness&#34;, &#34;circularity&#34;, &#34;cylindricity&#34;, &#34;line_profile&#34;, &#34;surface_profile&#34;, &#34;parallelism&#34;, &#34;perpendicularity&#34;, &#34;angularity&#34;, &#34;position&#34;, &#34;concentricity&#34;, &#34;symmetry&#34;, &#34;circular_runout&#34;, &#34;total_runout&#34;] datums — array&lt;string&gt;: The datums’ letters, in order of precedence; maxItems: 3 Array item — string diameter — boolean: A cylindrical zone (Ø); default: false modifier — string: A material condition (ISO 2692); enum: [&#34;M&#34;, &#34;L&#34;] value — number (required in this object): The zone’s width, mm; exclusiveMinimum: 0 Structure: plane normal — array&lt;number&gt;: A direction its plane is square to; minItems: 3; maxItems: 3 Array item — number pick — object: A planar face or a datum plane: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) body — string datum — string edge — string face — string occurrence — string vertex — string x — array&lt;number&gt;: The direction its text runs along; minItems: 3; maxItems: 3 Array item — number Structure: text_offset Array item — number Structure: tolerance code — string deviations — boolean: default: false lower — number type — string (required in this object): enum: [&#34;symmetric&#34;, &#34;deviations&#34;, &#34;limits&#34;, &#34;fit&#34;] upper — number value — number Structure: view direction — array&lt;number&gt; (required in this object): The way the view looks, from the eye; minItems: 3; maxItems: 3 Array item — number pixel — number up — array&lt;number&gt;: The view’s up; minItems: 3; maxItems: 3 Array item — number Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;kind&#34;: &#34;note&#34;, &#34;text&#34;: &#34;Bead blast&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;format&#34;: { &#34;decimals&#34;: 1 }, &#34;kind&#34;: &#34;offset&#34;, &#34;tolerance&#34;: { &#34;type&#34;: &#34;symmetric&#34;, &#34;value&#34;: 0.1 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_annotation\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;at&#34;: [ 0, 0, 0 ], &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;kind&#34;: &#34;note&#34;, &#34;text&#34;: &#34;Bead blast&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_annotation&#34;, &#34;format&#34;: { &#34;decimals&#34;: 1 }, &#34;kind&#34;: &#34;offset&#34;, &#34;tolerance&#34;: { &#34;type&#34;: &#34;symmetric&#34;, &#34;value&#34;: 0.1 } } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;A note&#39;s, datum&#39;s or frame&#39;s point as picked, in the pick&#39;s own coordinates&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_annotation&#34; }, &#34;color&#34;: { &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A dimension&#39;s format&#34;, &#34;properties&#34;: { &#34;after&#34;: { &#34;description&#34;: &#34;Own text after the value (THRU)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;before&#34;: { &#34;description&#34;: &#34;Own text before the value (4 x)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;decimals&#34;: { &#34;description&#34;: &#34;Decimals shown; left out: up to three without trailing zeros&#34;, &#34;maximum&#34;: 6, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] }, &#34;prefix&#34;: { &#34;description&#34;: &#34;In place of the kind&#39;s (Ø, R); \&#34;\&#34; for none&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;replace&#34;: { &#34;description&#34;: &#34;A text in place of the value and its tolerance&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;frame&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A feature control frame&#39;s geometric tolerance (ISO 1101)&#34;, &#34;properties&#34;: { &#34;characteristic&#34;: { &#34;enum&#34;: [ &#34;straightness&#34;, &#34;flatness&#34;, &#34;circularity&#34;, &#34;cylindricity&#34;, &#34;line_profile&#34;, &#34;surface_profile&#34;, &#34;parallelism&#34;, &#34;perpendicularity&#34;, &#34;angularity&#34;, &#34;position&#34;, &#34;concentricity&#34;, &#34;symmetry&#34;, &#34;circular_runout&#34;, &#34;total_runout&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;datums&#34;: { &#34;description&#34;: &#34;The datums&#39; letters, in order of precedence&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;diameter&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A cylindrical zone (Ø)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;modifier&#34;: { &#34;description&#34;: &#34;A material condition (ISO 2692)&#34;, &#34;enum&#34;: [ &#34;M&#34;, &#34;L&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;The zone&#39;s width, mm&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;characteristic&#34;, &#34;value&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;group&#34;: { &#34;description&#34;: &#34;A group&#39;s name (Manufacturing)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;What it is; left out: what the picks give first, note when a text is given&#34;, &#34;enum&#34;: [ &#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;note&#34;, &#34;datum&#34;, &#34;frame&#34;, &#34;hole_callout&#34;, &#34;material&#34;, &#34;process_note&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;letter&#34;: { &#34;description&#34;: &#34;A datum label&#39;s letter; default the next free one&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;line_offset&#34;: { &#34;description&#34;: &#34;A length&#39;s dimension line from its ends, mm, signed; an angle&#39;s arc radius; left out: placed automatically&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;on&#34;: { &#34;description&#34;: &#34;A frame: the dimension (its name) it stands under instead of a leader&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;plane&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The plane it lies in: {\&#34;normal\&#34;: [x, y, z]} (with \&#34;x\&#34;, the direction a note&#39;s or a diameter&#39;s text runs along), directions in the first pick&#39;s own coordinates; or {\&#34;pick\&#34;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&#34;, &#34;properties&#34;: { &#34;normal&#34;: { &#34;description&#34;: &#34;A direction its plane is square to&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;pick&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A planar face or a datum plane: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;x&#34;: { &#34;description&#34;: &#34;The direction its text runs along&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;preview&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only what it would add, nothing stored&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;A note&#39;s text, lines split at \\n&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text_offset&#34;: { &#34;description&#34;: &#34;[along, across], mm in its plane: the text from its default place (a note&#39;s from its arrow&#39;s point)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;tolerance&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A dimension&#39;s tolerance, mm for lengths and degrees for angles: {\&#34;type\&#34;: \&#34;symmetric\&#34;, \&#34;value\&#34;}, {\&#34;type\&#34;: \&#34;deviations\&#34; or \&#34;limits\&#34;, \&#34;upper\&#34;, \&#34;lower\&#34;}, or {\&#34;type\&#34;: \&#34;fit\&#34;, \&#34;code\&#34; (ISO 286, H7, g6), \&#34;deviations\&#34;}&#34;, &#34;properties&#34;: { &#34;code&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;deviations&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;lower&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;type&#34;: { &#34;enum&#34;: [ &#34;symmetric&#34;, &#34;deviations&#34;, &#34;limits&#34;, &#34;fit&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;upper&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;value&#34;: { &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;view&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;description&#34;: &#34;The way the view looks, from the eye&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;pixel&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;up&#34;: { &#34;description&#34;: &#34;The view&#39;s up&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;visible&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Shown&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34; ], &#34;title&#34;: &#34;add_annotation&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,491 +829,805 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="add_annotation.json">Native JSON</a></nav><h1>add_annotation</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Annotations</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/add_annotation.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {&quot;command&quot;: &quot;add_annotation&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>a</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The first pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>body</code> <span class="nested-type"><code>string</code></span> </li><li><code>datum</code> <span class="nested-type"><code>string</code></span> </li><li><code>edge</code> <span class="nested-type"><code>string</code></span> </li><li><code>face</code> <span class="nested-type"><code>string</code></span> </li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> </li><li><code>vertex</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;add_annotation&quot;</code></td><td></td></tr><tr><td><code>at</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>A note&#x27;s, datum&#x27;s or frame&#x27;s point as picked, in the pick&#x27;s own coordinates<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>b</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The second pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>body</code> <span class="nested-type"><code>string</code></span> </li><li><code>datum</code> <span class="nested-type"><code>string</code></span> </li><li><code>edge</code> <span class="nested-type"><code>string</code></span> </li><li><code>face</code> <span class="nested-type"><code>string</code></span> </li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> </li><li><code>vertex</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>color</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>#rrggbb, or auto (the automatic colour)</td></tr><tr><td><code>format</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A dimension&#x27;s format<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>after</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Own text after the value (THRU)</div></li><li><code>before</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Own text before the value (4 x)</div></li><li><code>decimals</code> <span class="nested-type"><code>integer | null</code></span> <div class="nested-description">Decimals shown; left out: up to three without trailing zeros</div></li><li><code>prefix</code> <span class="nested-type"><code>string | null</code></span> <div class="nested-description">In place of the kind&#x27;s (Ø, R); &quot;&quot; for none</div></li><li><code>replace</code> <span class="nested-type"><code>string | null</code></span> <div class="nested-description">A text in place of the value and its tolerance</div></li></ul></details></td></tr><tr><td><code>frame</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A feature control frame&#x27;s geometric tolerance (ISO 1101)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>characteristic</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;straightness&quot;</code>, <code>&quot;flatness&quot;</code>, <code>&quot;circularity&quot;</code>, <code>&quot;cylindricity&quot;</code>, <code>&quot;line_profile&quot;</code>, <code>&quot;surface_profile&quot;</code>, <code>&quot;parallelism&quot;</code>, <code>&quot;perpendicularity&quot;</code>, <code>&quot;angularity&quot;</code>, <code>&quot;position&quot;</code>, <code>&quot;concentricity&quot;</code>, <code>&quot;symmetry&quot;</code>, <code>&quot;circular_runout&quot;</code>, <code>&quot;total_runout&quot;</code></div></li><li><code>value</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The zone&#x27;s width, mm</div></li><li><code>datums</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">The datums&#x27; letters, in order of precedence</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>diameter</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">A cylindrical zone (Ø)</div><div class="field-notes">Default: <code>false</code></div></li><li><code>modifier</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A material condition (ISO 2692)</div><div class="field-notes">Values: <code>&quot;M&quot;</code>, <code>&quot;L&quot;</code></div></li></ul></details></td></tr><tr><td><code>group</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A group&#x27;s name (Manufacturing)</td></tr><tr><td><code>kind</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>What it is; left out: what the picks give first, note when a text is given<div class="field-notes">Values: <code>&quot;distance&quot;</code>, <code>&quot;angle&quot;</code>, <code>&quot;offset&quot;</code>, <code>&quot;axis_distance&quot;</code>, <code>&quot;center_distance&quot;</code>, <code>&quot;radius&quot;</code>, <code>&quot;diameter&quot;</code>, <code>&quot;note&quot;</code>, <code>&quot;datum&quot;</code>, <code>&quot;frame&quot;</code>, <code>&quot;hole_callout&quot;</code>, <code>&quot;material&quot;</code>, <code>&quot;process_note&quot;</code></div></td></tr><tr><td><code>letter</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A datum label&#x27;s letter; default the next free one</td></tr><tr><td><code>line_offset</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>A length&#x27;s dimension line from its ends, mm, signed; an angle&#x27;s arc radius; left out: placed automatically</td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name; default the next free &lt;Kind&gt;&lt;n&gt;</td></tr><tr><td><code>on</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A frame: the dimension (its name) it stands under instead of a leader</td></tr><tr><td><code>plane</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The plane it lies in: {&quot;normal&quot;: [x, y, z]} (with &quot;x&quot;, the direction a note&#x27;s or a diameter&#x27;s text runs along), directions in the first pick&#x27;s own coordinates; or {&quot;pick&quot;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>normal</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">A direction its plane is square to</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>pick</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">A planar face or a datum plane: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)</div><ul class="schema-tree"><li><code>body</code> <span class="nested-type"><code>string</code></span> </li><li><code>datum</code> <span class="nested-type"><code>string</code></span> </li><li><code>edge</code> <span class="nested-type"><code>string</code></span> </li><li><code>face</code> <span class="nested-type"><code>string</code></span> </li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> </li><li><code>vertex</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>x</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">The direction its text runs along</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>preview</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Only what it would add, nothing stored<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>text</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A note&#x27;s text, lines split at \n</td></tr><tr><td><code>text_offset</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>[along, across], mm in its plane: the text from its default place (a note&#x27;s from its arrow&#x27;s point)<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>tolerance</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A dimension&#x27;s tolerance, mm for lengths and degrees for angles: {&quot;type&quot;: &quot;symmetric&quot;, &quot;value&quot;}, {&quot;type&quot;: &quot;deviations&quot; or &quot;limits&quot;, &quot;upper&quot;, &quot;lower&quot;}, or {&quot;type&quot;: &quot;fit&quot;, &quot;code&quot; (ISO 286, H7, g6), &quot;deviations&quot;}<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;symmetric&quot;</code>, <code>&quot;deviations&quot;</code>, <code>&quot;limits&quot;</code>, <code>&quot;fit&quot;</code></div></li><li><code>code</code> <span class="nested-type"><code>string</code></span> </li><li><code>deviations</code> <span class="nested-type"><code>boolean</code></span> <div class="field-notes">Default: <code>false</code></div></li><li><code>lower</code> <span class="nested-type"><code>number</code></span> </li><li><code>upper</code> <span class="nested-type"><code>number</code></span> </li><li><code>value</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>view</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>direction</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The way the view looks, from the eye</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>pixel</code> <span class="nested-type"><code>number</code></span> </li><li><code>up</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">The view&#x27;s up</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>visible</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Shown<div class="field-notes">Default: <code>true</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;a&quot;: {
-      &quot;datum&quot;: &quot;xy&quot;
-    },
-    &quot;at&quot;: [
-      0,
-      0,
-      0
-    ],
-    &quot;cmd&quot;: &quot;add_annotation&quot;,
-    &quot;kind&quot;: &quot;note&quot;,
-    &quot;text&quot;: &quot;Bead blast&quot;
-  },
-  {
-    &quot;a&quot;: {
-      &quot;body&quot;: &quot;F2.b0&quot;,
-      &quot;face&quot;: &quot;F2:top&quot;
-    },
-    &quot;b&quot;: {
-      &quot;body&quot;: &quot;F2.b0&quot;,
-      &quot;face&quot;: &quot;F2:bottom&quot;
-    },
-    &quot;cmd&quot;: &quot;add_annotation&quot;,
-    &quot;format&quot;: {
-      &quot;decimals&quot;: 1
-    },
-    &quot;kind&quot;: &quot;offset&quot;,
-    &quot;tolerance&quot;: {
-      &quot;type&quot;: &quot;symmetric&quot;,
-      &quot;value&quot;: 0.1
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_annotation\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;a&quot;: {
-        &quot;datum&quot;: &quot;xy&quot;
-      },
-      &quot;at&quot;: [
-        0,
-        0,
-        0
-      ],
-      &quot;cmd&quot;: &quot;add_annotation&quot;,
-      &quot;kind&quot;: &quot;note&quot;,
-      &quot;text&quot;: &quot;Bead blast&quot;
-    },
-    {
-      &quot;a&quot;: {
-        &quot;body&quot;: &quot;F2.b0&quot;,
-        &quot;face&quot;: &quot;F2:top&quot;
-      },
-      &quot;b&quot;: {
-        &quot;body&quot;: &quot;F2.b0&quot;,
-        &quot;face&quot;: &quot;F2:bottom&quot;
-      },
-      &quot;cmd&quot;: &quot;add_annotation&quot;,
-      &quot;format&quot;: {
-        &quot;decimals&quot;: 1
-      },
-      &quot;kind&quot;: &quot;offset&quot;,
-      &quot;tolerance&quot;: {
-        &quot;type&quot;: &quot;symmetric&quot;,
-        &quot;value&quot;: 0.1
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;a&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The first pick: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
-      &quot;properties&quot;: {
-        &quot;body&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;datum&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;edge&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;face&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;vertex&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;at&quot;: {
-      &quot;description&quot;: &quot;A note&#x27;s, datum&#x27;s or frame&#x27;s point as picked, in the pick&#x27;s own coordinates&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;b&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The second pick: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
-      &quot;properties&quot;: {
-        &quot;body&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;datum&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;edge&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;face&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;vertex&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;add_annotation&quot;
-    },
-    &quot;color&quot;: {
-      &quot;description&quot;: &quot;#rrggbb, or auto (the automatic colour)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;format&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;A dimension&#x27;s format&quot;,
-      &quot;properties&quot;: {
-        &quot;after&quot;: {
-          &quot;description&quot;: &quot;Own text after the value (THRU)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;before&quot;: {
-          &quot;description&quot;: &quot;Own text before the value (4 x)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;decimals&quot;: {
-          &quot;description&quot;: &quot;Decimals shown; left out: up to three without trailing zeros&quot;,
-          &quot;maximum&quot;: 6,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: [
-            &quot;integer&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;prefix&quot;: {
-          &quot;description&quot;: &quot;In place of the kind&#x27;s (Ø, R); \&quot;\&quot; for none&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;replace&quot;: {
-          &quot;description&quot;: &quot;A text in place of the value and its tolerance&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;frame&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;A feature control frame&#x27;s geometric tolerance (ISO 1101)&quot;,
-      &quot;properties&quot;: {
-        &quot;characteristic&quot;: {
-          &quot;enum&quot;: [
-            &quot;straightness&quot;,
-            &quot;flatness&quot;,
-            &quot;circularity&quot;,
-            &quot;cylindricity&quot;,
-            &quot;line_profile&quot;,
-            &quot;surface_profile&quot;,
-            &quot;parallelism&quot;,
-            &quot;perpendicularity&quot;,
-            &quot;angularity&quot;,
-            &quot;position&quot;,
-            &quot;concentricity&quot;,
-            &quot;symmetry&quot;,
-            &quot;circular_runout&quot;,
-            &quot;total_runout&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;datums&quot;: {
-          &quot;description&quot;: &quot;The datums&#x27; letters, in order of precedence&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;diameter&quot;: {
-          &quot;default&quot;: false,
-          &quot;description&quot;: &quot;A cylindrical zone (Ø)&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;modifier&quot;: {
-          &quot;description&quot;: &quot;A material condition (ISO 2692)&quot;,
-          &quot;enum&quot;: [
-            &quot;M&quot;,
-            &quot;L&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;value&quot;: {
-          &quot;description&quot;: &quot;The zone&#x27;s width, mm&quot;,
-          &quot;exclusiveMinimum&quot;: 0,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;characteristic&quot;,
-        &quot;value&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;group&quot;: {
-      &quot;description&quot;: &quot;A group&#x27;s name (Manufacturing)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;kind&quot;: {
-      &quot;description&quot;: &quot;What it is; left out: what the picks give first, note when a text is given&quot;,
-      &quot;enum&quot;: [
-        &quot;distance&quot;,
-        &quot;angle&quot;,
-        &quot;offset&quot;,
-        &quot;axis_distance&quot;,
-        &quot;center_distance&quot;,
-        &quot;radius&quot;,
-        &quot;diameter&quot;,
-        &quot;note&quot;,
-        &quot;datum&quot;,
-        &quot;frame&quot;,
-        &quot;hole_callout&quot;,
-        &quot;material&quot;,
-        &quot;process_note&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;letter&quot;: {
-      &quot;description&quot;: &quot;A datum label&#x27;s letter; default the next free one&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;line_offset&quot;: {
-      &quot;description&quot;: &quot;A length&#x27;s dimension line from its ends, mm, signed; an angle&#x27;s arc radius; left out: placed automatically&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name; default the next free &lt;Kind&gt;&lt;n&gt;&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;on&quot;: {
-      &quot;description&quot;: &quot;A frame: the dimension (its name) it stands under instead of a leader&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;plane&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The plane it lies in: {\&quot;normal\&quot;: [x, y, z]} (with \&quot;x\&quot;, the direction a note&#x27;s or a diameter&#x27;s text runs along), directions in the first pick&#x27;s own coordinates; or {\&quot;pick\&quot;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&quot;,
-      &quot;properties&quot;: {
-        &quot;normal&quot;: {
-          &quot;description&quot;: &quot;A direction its plane is square to&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;pick&quot;: {
-          &quot;additionalProperties&quot;: false,
-          &quot;description&quot;: &quot;A planar face or a datum plane: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
-          &quot;properties&quot;: {
-            &quot;body&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;datum&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;edge&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;face&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;occurrence&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;vertex&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;x&quot;: {
-          &quot;description&quot;: &quot;The direction its text runs along&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;preview&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Only what it would add, nothing stored&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;text&quot;: {
-      &quot;description&quot;: &quot;A note&#x27;s text, lines split at \\n&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;text_offset&quot;: {
-      &quot;description&quot;: &quot;[along, across], mm in its plane: the text from its default place (a note&#x27;s from its arrow&#x27;s point)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;tolerance&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;A dimension&#x27;s tolerance, mm for lengths and degrees for angles: {\&quot;type\&quot;: \&quot;symmetric\&quot;, \&quot;value\&quot;}, {\&quot;type\&quot;: \&quot;deviations\&quot; or \&quot;limits\&quot;, \&quot;upper\&quot;, \&quot;lower\&quot;}, or {\&quot;type\&quot;: \&quot;fit\&quot;, \&quot;code\&quot; (ISO 286, H7, g6), \&quot;deviations\&quot;}&quot;,
-      &quot;properties&quot;: {
-        &quot;code&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;deviations&quot;: {
-          &quot;default&quot;: false,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;lower&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;type&quot;: {
-          &quot;enum&quot;: [
-            &quot;symmetric&quot;,
-            &quot;deviations&quot;,
-            &quot;limits&quot;,
-            &quot;fit&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;upper&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;value&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;type&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;view&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)&quot;,
-      &quot;properties&quot;: {
-        &quot;direction&quot;: {
-          &quot;description&quot;: &quot;The way the view looks, from the eye&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;pixel&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;up&quot;: {
-          &quot;description&quot;: &quot;The view&#x27;s up&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;direction&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;visible&quot;: {
-      &quot;default&quot;: true,
-      &quot;description&quot;: &quot;Shown&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;a&quot;
-  ],
-  &quot;title&quot;: &quot;add_annotation&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Annotations</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>add_annotation</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/add_annotation.json">Native JSON</a>
+</p>
+<p>Annotations</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/add_annotation.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_annotation&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>add_annotation</code></td>
-<td><code>a</code>, <code>b</code>, <code>kind</code> (as <code>add_measurement</code> chooses it when left out; <code>note</code> when a <code>text</code> is given), <code>name</code>, <code>color</code>, <code>group</code>, <code>visible</code>, the fields above, <code>view</code>, and <code>preview</code></td>
-<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The first pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)</td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;add_annotation&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>A note&rsquo;s, datum&rsquo;s or frame&rsquo;s point as picked, in the pick&rsquo;s own coordinates; minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>b</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The second pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)</td>
+			</tr>
+			<tr>
+					<td><code>color</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>#rrggbb, or auto (the automatic colour)</td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A dimension&rsquo;s format</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A feature control frame&rsquo;s geometric tolerance (ISO 1101)</td>
+			</tr>
+			<tr>
+					<td><code>group</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A group&rsquo;s name (Manufacturing)</td>
+			</tr>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>What it is; left out: what the picks give first, note when a text is given; enum: <code>[&quot;distance&quot;, &quot;angle&quot;, &quot;offset&quot;, &quot;axis_distance&quot;, &quot;center_distance&quot;, &quot;radius&quot;, &quot;diameter&quot;, &quot;note&quot;, &quot;datum&quot;, &quot;frame&quot;, &quot;hole_callout&quot;, &quot;material&quot;, &quot;process_note&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>letter</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A datum label&rsquo;s letter; default the next free one</td>
+			</tr>
+			<tr>
+					<td><code>line_offset</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>A length&rsquo;s dimension line from its ends, mm, signed; an angle&rsquo;s arc radius; left out: placed automatically</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name; default the next free &lt;Kind&gt;&lt;n&gt;</td>
+			</tr>
+			<tr>
+					<td><code>on</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A frame: the dimension (its name) it stands under instead of a leader</td>
+			</tr>
+			<tr>
+					<td><code>plane</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The plane it lies in: {&ldquo;normal&rdquo;: [x, y, z]} (with &ldquo;x&rdquo;, the direction a note&rsquo;s or a diameter&rsquo;s text runs along), directions in the first pick&rsquo;s own coordinates; or {&ldquo;pick&rdquo;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks</td>
+			</tr>
+			<tr>
+					<td><code>preview</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Only what it would add, nothing stored; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A note&rsquo;s text, lines split at \n</td>
+			</tr>
+			<tr>
+					<td><code>text_offset</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>[along, across], mm in its plane: the text from its default place (a note&rsquo;s from its arrow&rsquo;s point); minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>tolerance</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A dimension&rsquo;s tolerance, mm for lengths and degrees for angles: {&ldquo;type&rdquo;: &ldquo;symmetric&rdquo;, &ldquo;value&rdquo;}, {&ldquo;type&rdquo;: &ldquo;deviations&rdquo; or &ldquo;limits&rdquo;, &ldquo;upper&rdquo;, &ldquo;lower&rdquo;}, or {&ldquo;type&rdquo;: &ldquo;fit&rdquo;, &ldquo;code&rdquo; (ISO 286, H7, g6), &ldquo;deviations&rdquo;}</td>
+			</tr>
+			<tr>
+					<td><code>view</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)</td>
+			</tr>
+			<tr>
+					<td><code>visible</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Shown; default: <code>true</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>Annotations</h2>
-<p>Dimensions and leader notes kept in the design (mitcad#702,
+<h3 data-hextra-search-id="structure-a">Structure: <code>a</code><span class="hx:absolute hx:-mt-20" id="structure-a"></span>
+    <a href="#structure-a" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>body</code> — <code>string</code></li>
+<li><code>datum</code> — <code>string</code></li>
+<li><code>edge</code> — <code>string</code></li>
+<li><code>face</code> — <code>string</code></li>
+<li><code>occurrence</code> — <code>string</code></li>
+<li><code>vertex</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-b">Structure: <code>b</code><span class="hx:absolute hx:-mt-20" id="structure-b"></span>
+    <a href="#structure-b" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>body</code> — <code>string</code></li>
+<li><code>datum</code> — <code>string</code></li>
+<li><code>edge</code> — <code>string</code></li>
+<li><code>face</code> — <code>string</code></li>
+<li><code>occurrence</code> — <code>string</code></li>
+<li><code>vertex</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-format">Structure: <code>format</code><span class="hx:absolute hx:-mt-20" id="structure-format"></span>
+    <a href="#structure-format" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>after</code> — <code>string</code>: Own text after the value (THRU)</li>
+<li><code>before</code> — <code>string</code>: Own text before the value (4 x)</li>
+<li><code>decimals</code> — <code>integer \| null</code>: Decimals shown; left out: up to three without trailing zeros; minimum: <code>0</code>; maximum: <code>6</code></li>
+<li><code>prefix</code> — <code>string \| null</code>: In place of the kind&rsquo;s (Ø, R); &quot;&quot; for none</li>
+<li><code>replace</code> — <code>string \| null</code>: A text in place of the value and its tolerance</li>
+</ul>
+<h3 data-hextra-search-id="structure-frame">Structure: <code>frame</code><span class="hx:absolute hx:-mt-20" id="structure-frame"></span>
+    <a href="#structure-frame" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>characteristic</code> — <code>string</code> (required in this object): enum: <code>[&quot;straightness&quot;, &quot;flatness&quot;, &quot;circularity&quot;, &quot;cylindricity&quot;, &quot;line_profile&quot;, &quot;surface_profile&quot;, &quot;parallelism&quot;, &quot;perpendicularity&quot;, &quot;angularity&quot;, &quot;position&quot;, &quot;concentricity&quot;, &quot;symmetry&quot;, &quot;circular_runout&quot;, &quot;total_runout&quot;]</code></li>
+<li><code>datums</code> — <code>array&lt;string&gt;</code>: The datums&rsquo; letters, in order of precedence; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>diameter</code> — <code>boolean</code>: A cylindrical zone (Ø); default: <code>false</code></li>
+<li><code>modifier</code> — <code>string</code>: A material condition (ISO 2692); enum: <code>[&quot;M&quot;, &quot;L&quot;]</code></li>
+<li><code>value</code> — <code>number</code> (required in this object): The zone&rsquo;s width, mm; exclusiveMinimum: <code>0</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-plane">Structure: <code>plane</code><span class="hx:absolute hx:-mt-20" id="structure-plane"></span>
+    <a href="#structure-plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>normal</code> — <code>array&lt;number&gt;</code>: A direction its plane is square to; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>pick</code> — <code>object</code>: A planar face or a datum plane: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)
+<ul>
+<li><code>body</code> — <code>string</code></li>
+<li><code>datum</code> — <code>string</code></li>
+<li><code>edge</code> — <code>string</code></li>
+<li><code>face</code> — <code>string</code></li>
+<li><code>occurrence</code> — <code>string</code></li>
+<li><code>vertex</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>x</code> — <code>array&lt;number&gt;</code>: The direction its text runs along; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-text_offset">Structure: <code>text_offset</code><span class="hx:absolute hx:-mt-20" id="structure-text_offset"></span>
+    <a href="#structure-text_offset" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-tolerance">Structure: <code>tolerance</code><span class="hx:absolute hx:-mt-20" id="structure-tolerance"></span>
+    <a href="#structure-tolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>code</code> — <code>string</code></li>
+<li><code>deviations</code> — <code>boolean</code>: default: <code>false</code></li>
+<li><code>lower</code> — <code>number</code></li>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;symmetric&quot;, &quot;deviations&quot;, &quot;limits&quot;, &quot;fit&quot;]</code></li>
+<li><code>upper</code> — <code>number</code></li>
+<li><code>value</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-view">Structure: <code>view</code><span class="hx:absolute hx:-mt-20" id="structure-view"></span>
+    <a href="#structure-view" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>direction</code> — <code>array&lt;number&gt;</code> (required in this object): The way the view looks, from the eye; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>pixel</code> — <code>number</code></li>
+<li><code>up</code> — <code>array&lt;number&gt;</code>: The view&rsquo;s up; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;note&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;Bead blast&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:top&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:bottom&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;decimals&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;offset&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;symmetric&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">0.1</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_annotation\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;note&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;Bead blast&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:top&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:bottom&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;decimals&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;offset&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;symmetric&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">0.1</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A note&#39;s, datum&#39;s or frame&#39;s point as picked, in the pick&#39;s own coordinates&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;add_annotation&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;#rrggbb, or auto (the automatic colour)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A dimension&#39;s format&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;after&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Own text after the value (THRU)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;before&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Own text before the value (4 x)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;decimals&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Decimals shown; left out: up to three without trailing zeros&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;prefix&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In place of the kind&#39;s (Ø, R); \&#34;\&#34; for none&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;replace&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A text in place of the value and its tolerance&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature control frame&#39;s geometric tolerance (ISO 1101)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;characteristic&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;straightness&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;flatness&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;circularity&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cylindricity&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;line_profile&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;surface_profile&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;parallelism&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;perpendicularity&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;angularity&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;position&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;concentricity&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;symmetry&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;circular_runout&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;total_runout&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datums&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The datums&#39; letters, in order of precedence&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A cylindrical zone (Ø)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;modifier&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A material condition (ISO 2692)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;M&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;L&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The zone&#39;s width, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;characteristic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;value&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;group&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A group&#39;s name (Manufacturing)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it is; left out: what the picks give first, note when a text is given&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;distance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;angle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;offset&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;axis_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;center_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;radius&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;diameter&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;note&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;datum&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;frame&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;hole_callout&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;material&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;process_note&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;letter&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A datum label&#39;s letter; default the next free one&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;line_offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A length&#39;s dimension line from its ends, mm, signed; an angle&#39;s arc radius; left out: placed automatically&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;on&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A frame: the dimension (its name) it stands under instead of a leader&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane it lies in: {\&#34;normal\&#34;: [x, y, z]} (with \&#34;x\&#34;, the direction a note&#39;s or a diameter&#39;s text runs along), directions in the first pick&#39;s own coordinates; or {\&#34;pick\&#34;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;normal&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A direction its plane is square to&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pick&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A planar face or a datum plane: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;datum&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The direction its text runs along&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;preview&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Only what it would add, nothing stored&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A note&#39;s text, lines split at \\n&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text_offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;[along, across], mm in its plane: the text from its default place (a note&#39;s from its arrow&#39;s point)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A dimension&#39;s tolerance, mm for lengths and degrees for angles: {\&#34;type\&#34;: \&#34;symmetric\&#34;, \&#34;value\&#34;}, {\&#34;type\&#34;: \&#34;deviations\&#34; or \&#34;limits\&#34;, \&#34;upper\&#34;, \&#34;lower\&#34;}, or {\&#34;type\&#34;: \&#34;fit\&#34;, \&#34;code\&#34; (ISO 286, H7, g6), \&#34;deviations\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;code&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;deviations&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;lower&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;symmetric&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;deviations&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;limits&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;fit&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;upper&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The way the view looks, from the eye&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pixel&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;up&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view&#39;s up&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;direction&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;visible&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Shown&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;a&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;add_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Annotations</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_annotation</code></td>
+					<td><code>a</code>, <code>b</code>, <code>kind</code> (as <code>add_measurement</code> chooses it when left out; <code>note</code> when a <code>text</code> is given), <code>name</code>, <code>color</code>, <code>group</code>, <code>visible</code>, the fields above, <code>view</code>, and <code>preview</code></td>
+					<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="annotations">Annotations<span class="hx:absolute hx:-mt-20" id="annotations"></span>
+    <a href="#annotations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Dimensions and leader notes kept in the design (mitcad#702,
 <code>core/model/src/document/annotations.rs</code>, <code>api/annotations.rs</code>,
-<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>:
+<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>
+:
 every measurement object is an annotation and the measurement commands are
 short forms of these. ISO 129 style and millimetres. An annotation is a
 dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code>
-<code>note</code>); it has the measurement's <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
+<code>note</code>); it has the measurement&rsquo;s <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
 <ul>
 <li>
-<p><strong>A view's suggestion.</strong> <code>add_annotation</code>'s <code>view</code> is <code>{&quot;direction&quot;</code>
+<p><strong>A view&rsquo;s suggestion.</strong> <code>add_annotation</code>&rsquo;s <code>view</code> is <code>{&quot;direction&quot;</code>
 (the way the view looks, from the eye), <code>&quot;up&quot;</code>, <code>&quot;pixel&quot;</code> (mm a pixel
 near the picks; still taken, no longer used since mitcad#902)<code>}</code>: what
 it leaves out is placed as it was seen — a
-note's plane square to the view (its text along the view's right); a
-length's plane a plane of its part (mitcad#894): of the planar faces at
+note&rsquo;s plane square to the view (its text along the view&rsquo;s right); a
+length&rsquo;s plane a plane of its part (mitcad#894): of the planar faces at
 its picks that hold it (a face picked and the faces it meets, the faces
 of an edge or a vertex) and the coordinate planes turned to hold it, the
 one most facing the view (seen along the length, closer than 1e-6, the
-one most square to the view's up), its normal towards the eye; both kept
-in the first pick's own coordinates; a length's dimension line outside
-its bodies' extent as when left out (the view's upper side when both
-sides are as clear; without a body 2.5 text heights off on the view's
+one most square to the view&rsquo;s up), its normal towards the eye; both kept
+in the first pick&rsquo;s own coordinates; a length&rsquo;s dimension line outside
+its bodies&rsquo; extent as when left out (the view&rsquo;s upper side when both
+sides are as clear; without a body 2.5 text heights off on the view&rsquo;s
 upper side), stacked outside the parallel lines there — and kept as
 <code>plane</code> and <code>line_offset</code>. The other places are left to the defaults,
-in text heights, which follow the design's text height (mitcad#902: none
-in the view's pixels frozen when an annotation is added).</p>
+in text heights, which follow the design&rsquo;s text height (mitcad#902: none
+in the view&rsquo;s pixels frozen when an annotation is added).</p>
 </li>
 <li>
 <p><strong>A preview</strong> (mitcad#1097). <code>add_annotation</code> with <code>&quot;preview&quot;: true</code>
 checks and places the annotation as it would be added (the same
-checks, the same refusals, the same view's suggestion) and returns it
+checks, the same refusals, the same view&rsquo;s suggestion) and returns it
 as the <code>annotations</code> query will list it once added — its <code>name</code> (the
 next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the
-annotations there, its texts' height with it among them — with
+annotations there, its texts&rsquo; height with it among them — with
 <code>&quot;preview&quot;: true</code>, without storing anything: the document and the
 undo stack stay as they were (one that would be broken at once is
-refused with why). The Make tab's Annotate panels draw it,
+refused with why). The Make tab&rsquo;s Annotate panels draw it,
 dimmed, before Add, so the preview and the annotation added come from
 the same code (<code>core/model-tests/analysis/src/annotation_tests.rs</code>,
 <code>a_preview_is_what_add_annotation_adds_and_changes_nothing</code>).</p>
 </li>
 </ul>
-<h3>Annotations &gt; Datums and feature control frames</h3>
-<p><code>add_annotation</code> makes a datum of a <code>letter</code> (or <code>kind: &quot;datum&quot;</code>), a
+<h3 data-hextra-search-id="annotations--datums-and-feature-control-frames">Annotations &gt; Datums and feature control frames<span class="hx:absolute hx:-mt-20" id="annotations--datums-and-feature-control-frames"></span>
+    <a href="#annotations--datums-and-feature-control-frames" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>add_annotation</code> makes a datum of a <code>letter</code> (or <code>kind: &quot;datum&quot;</code>), a
 frame of a <code>frame</code>; <code>edit_annotation</code> changes <code>letter</code>, <code>frame</code> (whole)
 and <code>on</code> (<code>null</code> for a leader again). A datum still named by its letter
 (<code>DatumA</code>) is renamed with a new letter (<code>DatumD</code>); frames referring to a
@@ -635,7 +1635,7 @@ datum whose letter changes refer to the new letter (the same step; refused
 when a frame would then refer to a letter twice: <code>Frame1: datum C is referred to twice</code>); the letters a frame refers to and its <code>on</code> are
 stored trimmed. A datum or a frame on a leader stands on a face, an
 edge, an axis or a plane: a vertex or a datum point is refused (<code>a datum label stands on a face, an edge, an axis or a plane, not on a point</code>). Common datums (<code>A-B</code>, one datum from two features) are not
-supported yet: a frame's datum is one label's letter. A datum, a frame
+supported yet: a frame&rsquo;s datum is one label&rsquo;s letter. A datum, a frame
 and a note keep their kind (<code>a frame stays a frame, a dimension a dimension</code>); a letter in use is refused (<code>datum A exists</code>). Files keep
 them as <code>annotations</code>; a file with one letter on two labels is refused
 on load as an edit would refuse it (<code>annotations[1]: datum A is lettered on DatumA and on DatumB</code>, mitcad#713). A frame under a
@@ -643,43 +1643,43 @@ dimension whose pick is a vertex, a datum point or a whole body goes
 onto a leader with another pick in the same edit (<code>&quot;on&quot;: null, &quot;a&quot;: …, &quot;at&quot;: …</code>): the check takes the new pick.</p>
 <p><code>{&quot;query&quot;: &quot;next_datum_letter&quot;}</code> gives the letter a new datum label
 takes when none is given (<code>{&quot;letter&quot;: &quot;C&quot;}</code>), for an application to
-offer: neither a label's nor one a frame refers to; <code>every datum letter is in use</code> when none is left (and so for <code>add_annotation</code> without a
+offer: neither a label&rsquo;s nor one a frame refers to; <code>every datum letter is in use</code> when none is left (and so for <code>add_annotation</code> without a
 letter).</p>
-<h2>Annotations' look: text height, Auto colour and placement</h2>
-<p><strong>Auto colour.</strong> A new annotation's <code>color</code> is <code>auto</code> when none is given
+<h2 data-hextra-search-id="annotations-look-text-height-auto-colour-and-placement">Annotations&rsquo; look: text height, Auto colour and placement<span class="hx:absolute hx:-mt-20" id="annotations-look-text-height-auto-colour-and-placement"></span>
+    <a href="#annotations-look-text-height-auto-colour-and-placement" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Auto colour.</strong> A new annotation&rsquo;s <code>color</code> is <code>auto</code> when none is given
 (<code>add_annotation</code>, <code>add_measurement</code>): no colour of its own, the neutral
-annotation colour the application draws it in, which follows the view's
+annotation colour the application draws it in, which follows the view&rsquo;s
 background tone (near-black on a light background, light grey on a dark
 one). <code>color</code> takes <code>auto</code> in any case as it takes <code>#rrggbb</code>. The six
 colours new annotations took in turn before (<code>#d9480f</code>, <code>#1971c2</code>,
-<code>#2f9e44</code>, <code>#c2255c</code>, <code>#7048e8</code>, <code>#e67700</code>) were the program's, not the
-user's: an annotation stored in a design file with one of them is read as
+<code>#2f9e44</code>, <code>#c2255c</code>, <code>#7048e8</code>, <code>#e67700</code>) were the program&rsquo;s, not the
+user&rsquo;s: an annotation stored in a design file with one of them is read as
 <code>auto</code> (and saved so). A colour given in a command, or any other stored
-one, stays the annotation's own.</p>
-<h2>Hole callouts and the reference look</h2>
-<p><strong>Hole callouts.</strong> An annotation of the <code>kind</code> <code>hole_callout</code> points at a
-hole: its <code>a</code> is a body's round face or edge (a hole's wall, its
-counterbore's or countersink's face, or a rim between them), with <code>at</code>,
+one, stays the annotation&rsquo;s own.</p>
+<h2 data-hextra-search-id="hole-callouts-and-the-reference-look">Hole callouts and the reference look<span class="hx:absolute hx:-mt-20" id="hole-callouts-and-the-reference-look"></span>
+    <a href="#hole-callouts-and-the-reference-look" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Hole callouts.</strong> An annotation of the <code>kind</code> <code>hole_callout</code> points at a
+hole: its <code>a</code> is a body&rsquo;s round face or edge (a hole&rsquo;s wall, its
+counterbore&rsquo;s or countersink&rsquo;s face, or a rim between them), with <code>at</code>,
 where the hole was clicked. It is a leader as a note is (no value, format,
 tolerance or text of its own; <code>name</code> <code>HoleCallout1</code>, …), stored and
 listed as the other annotations, edited and deleted by the same commands.
 <code>add_annotation</code> needs <code>kind: &quot;hole_callout&quot;</code>; it is refused for a pick
 that is no face or edge (<code>a hole callout points at a hole: its round face or edge</code>) and for a face that gives no hole or circle. Its <code>label</code> is
 <code>{&quot;text&quot;: &quot;4x Ø6.6 THRU / ⌴ Ø11 ↧ 6.8&quot;, &quot;lines&quot;: [&quot;4x Ø6.6 THRU&quot;, &quot;⌴ Ø11 ↧ 6.8&quot;]}</code>, worked out whenever the annotations are asked for, so it follows
-the hole's size, depth and thread:</p>
+the hole&rsquo;s size, depth and thread:</p>
 <ul>
 <li>
 <p>A hole of a hole feature (its face named <code>F5:hole2.wall</code>,
-<code>F5:hole2.cbore_wall</code>, … or named after one): the exported drawing's
+<code>F5:hole2.cbore_wall</code>, … or named after one): the exported drawing&rsquo;s
 callout engine (<code>mitcad_model_drawing::compose::hole_callout</code>, there in
-words, here in ISO 129-1's symbols) — the count of the feature's holes
+words, here in ISO 129-1&rsquo;s symbols) — the count of the feature&rsquo;s holes
 (<code>4x</code>, none for one), the thread of a tapped hole (<code>M6x1 - 6H</code>, <code>LH</code> for
-a left-handed one, a custom thread's size and starts, <code>10x1.5 2 STARTS</code>) or <code>Ø</code> and the drill's diameter (a tapped hole's bore, its
-thread's minor diameter), then <code>THRU</code> or <code>↧</code> and the depth (a hole to an
-object: its wall's length); a thread along part of the wall has its
-depth on the first line and the drill's size and depth on the second;
-then the counterbore (<code>⌴ Ø11 ↧ 6.8</code>; a counterdrill's too) or the
-countersink (<code>⌵ Ø12 × 90°</code>). Lengths in the document's unit as the
+a left-handed one, a custom thread&rsquo;s size and starts, <code>10x1.5 2 STARTS</code>) or <code>Ø</code> and the drill&rsquo;s diameter (a tapped hole&rsquo;s bore, its
+thread&rsquo;s minor diameter), then <code>THRU</code> or <code>↧</code> and the depth (a hole to an
+object: its wall&rsquo;s length); a thread along part of the wall has its
+depth on the first line and the drill&rsquo;s size and depth on the second;
+then the counterbore (<code>⌴ Ø11 ↧ 6.8</code>; a counterdrill&rsquo;s too) or the
+countersink (<code>⌵ Ø12 × 90°</code>). Lengths in the document&rsquo;s unit as the
 drawings write them (two decimals in millimetres at most).</p>
 </li>
 <li>
@@ -690,18 +1690,21 @@ its length when it has one.</p>
 <p>Any other round face or edge: its diameter (<code>Ø20</code>).</p>
 </li>
 </ul>
-<h2>Material and process notes</h2>
-<p>An annotation of the <code>kind</code> <code>material</code> (a <strong>material note</strong>, <code>name</code>
+<h2 data-hextra-search-id="material-and-process-notes">Material and process notes<span class="hx:absolute hx:-mt-20" id="material-and-process-notes"></span>
+    <a href="#material-and-process-notes" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>An annotation of the <code>kind</code> <code>material</code> (a <strong>material note</strong>, <code>name</code>
 <code>Material1</code>, …) or <code>process_note</code> (a <strong>process note</strong>, <code>ProcessNote1</code>,
 …) points at a body: its <code>a</code> is a body with an optional face, edge or
-vertex (with <code>at</code> where it was clicked, as a note's). It is a leader as a
+vertex (with <code>at</code> where it was clicked, as a note&rsquo;s). It is a leader as a
 note is (no value, format, tolerance or text of its own), stored and
 listed as the other annotations, edited and deleted by the same commands;
 no feature control frame stands under it. <code>add_annotation</code> needs its
-<code>kind</code>; a pick that is no body's (a datum) is refused (<code>a material note points at a body</code>, <code>a process note points at a body</code>), and so is a <code>text</code>
+<code>kind</code>; a pick that is no body&rsquo;s (a datum) is refused (<code>a material note points at a body</code>, <code>a process note points at a body</code>), and so is a <code>text</code>
 (<code>a material has no text of its own</code>).</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

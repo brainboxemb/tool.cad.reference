@@ -8,15 +8,22 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>assembly.constraint.create — 0.45.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.45.0/commands/assembly.constraint.create.html" itemprop="url" />
+<title>assembly.constraint.create – CAD Reference</title>
+  <meta name="description" content="Constrain
+Registry JSON Exact engine.describe JSON Input JSON Schema Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.45.0/commands/assembly.constraint.create.html" itemprop="url" />
 
-<meta property="og:title" content="assembly.constraint.create — 0.45.0">
+<meta property="og:title" content="assembly.constraint.create">
 <meta
   property="og:description"
   content="
     
-      
+      Constrain
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step.
     
   ">
 <meta
@@ -29,12 +36,17 @@
 
 
 
-	<meta itemprop="name" content="assembly.constraint.create — 0.45.0">
+	<meta itemprop="name" content="assembly.constraint.create">
+	<meta itemprop="description" content="Constrain
+Registry JSON Exact engine.describe JSON Input JSON Schema Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step.">
+	<meta itemprop="wordCount" content="3307">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="assembly.constraint.create — 0.45.0">
+	<meta name="twitter:title" content="assembly.constraint.create">
+	<meta name="twitter:description" content="Constrain
+Registry JSON Exact engine.describe JSON Input JSON Schema Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,570 +155,1332 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.45.0</a> / assembly</nav><h1><code>assembly.constraint.create</code></h1><p class="api-subtitle">Constrain two parts by a geometric rule between a reference on each: the rule is kept as a
-joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further
-than the rule needs and keeps every motion it leaves free. Several constraints between one pair
-add up. One undo step.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/assembly.constraint.create.json">Exact engine.describe JSON</a> · <a href="assembly.constraint.create.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>a</code><br><span class="required-badge">Required</span></td><td><code>JointOriginArg</code></td><td>Side a&#x27;s reference: a joint origin, as joint.create takes it (a face for a plane, a circle<br>for an axis, a point).</td></tr><tr><td><code>b</code><br><span class="required-badge">Required</span></td><td><code>JointOriginArg</code></td><td>Side b&#x27;s reference, as `a`; b is the part that moves.</td></tr><tr><td><code>type</code><br><span class="required-badge">Required</span></td><td><code>ConstraintType</code></td><td>The rule.</td></tr><tr><td><code>angle</code><br><span class="optional-badge">Not required here</span></td><td><code>JointValue</code></td><td>An angle constraint&#x27;s angle, in degrees or an expression (needed for angle).</td></tr><tr><td><code>flip</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Turn b over: its reference along a&#x27;s instead of the way the rule puts it. Default: a mate<br>is against, a flush along, the others as the parts face now.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The constraint&#x27;s name. Default: the rule and the first free number (Mate1).<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>offset</code><br><span class="optional-badge">Not required here</span></td><td><code>JointValue</code></td><td>The gap from a&#x27;s reference to b&#x27;s, in mm or an expression (a mate&#x27;s or flush&#x27;s gap, a<br>distance; needed for distance). Default: 0.</td></tr><tr><td><code>quiet</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Leave out `dof` and `fixed` in the reply. Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (4)</summary><h3><code>ConstraintType</code></h3><p><code>string</code></p><p>The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point `offset` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point_on_axis. Case, spaces, `_` and `-` are ignored; coincident and axis are also taken.</p><h3><code>JointOriginArg</code></h3><p><code>string | object</code></p><p>A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point [x, y, z]; for face and circle also a face&#x27;s name; a plane or axis by name or definition object), or a frame {origin, z, x?}.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The name of a joint origin.</div></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>axis</code> <span class="nested-type"><code>string | object</code></span> <div class="nested-description">The axis to sit on: &quot;X&quot;, &quot;Y&quot; or &quot;Z&quot;, &quot;o:&lt;ids&gt;/origin/&lt;item&gt;&quot; (a placement&#x27;s origin axis), a construction axis&#x27;s name, or an axis definition object.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>body</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The body a face name is on.</div></li><li><code>circle</code> <span class="nested-type"><code>array&lt;number&gt; | object | string</code></span> <div class="nested-description">The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face&#x27;s name.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>corner</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <div class="nested-description">An edge origin: a point near one end of the edge, for the corner there.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li><li><code>edge</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <div class="nested-description">A point [x, y, z] on an edge of a planar face.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li><li><code>end</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A circle&#x27;s end: the name of the face across its rim there.</div></li><li><code>face</code> <span class="nested-type"><code>array&lt;number&gt; | object | string</code></span> <div class="nested-description">The centre of a planar face: a point on it [x, y, z], or its name.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>frame</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.</div></li><li><code>occurrence</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">The occurrence the origin is on, by id or name. Default: found from the point, or the named face&#x27;s component.</div></li><li><code>on</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <div class="nested-description">An edge origin: a point on the face to use.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li><li><code>path</code> <span class="nested-type"><code>OccurrencePath | null</code></span> <div class="nested-description">The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>OccurrencePath</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></li><li><code>plane</code> <span class="nested-type"><code>string | object</code></span> <div class="nested-description">The plane to sit on: &quot;XY&quot;, &quot;XZ&quot; or &quot;YZ&quot; (the design&#x27;s own), &quot;o:&lt;ids&gt;/origin/&lt;item&gt;&quot; (a placement&#x27;s origin plane), a construction plane&#x27;s name, or a plane definition object.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>point</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <div class="nested-description">A point [x, y, z].</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li><li><code>x</code> <span class="nested-type"><code>array&lt;number&gt; | object | string | object</code></span> <div class="nested-description">The frame&#x27;s turn about z: a direction [x, y, z], a face&#x27;s name or {face: [x, y, z]}.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 3</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>z</code> <span class="nested-type"><code>array&lt;number&gt; | object</code></span> <div class="nested-description">The frame&#x27;s z axis, a direction [x, y, z], where it is not the face&#x27;s normal.</div><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li></ul></li></ul><h3><code>JointValue</code></h3><p><code>number | string</code></p><p>A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#x27;s parameters, such as &quot;width / 2&quot; or &quot;30 deg&quot;.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>number</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>OccurrencePath</code></h3><p><code>array&lt;integer&gt;</code></p><p>An exact placement path: 1 to 64 occurrence ids from the root down.</p><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;ConstraintType&quot;: {
-      &quot;description&quot;: &quot;The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point `offset` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point_on_axis. Case, spaces, `_` and `-` are ignored; coincident and axis are also taken.&quot;,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;JointOriginArg&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;description&quot;: &quot;The name of a joint origin.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;axis&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;minLength&quot;: 1,
-                  &quot;type&quot;: &quot;string&quot;
-                },
-                {
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The axis to sit on: \&quot;X\&quot;, \&quot;Y\&quot; or \&quot;Z\&quot;, \&quot;o:&lt;ids&gt;/origin/&lt;item&gt;\&quot; (a placement&#x27;s origin axis), a construction axis&#x27;s name, or an axis definition object.&quot;
-            },
-            &quot;body&quot;: {
-              &quot;description&quot;: &quot;The body a face name is on.&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;circle&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;anyOf&quot;: [
-                    {
-                      &quot;items&quot;: {
-                        &quot;type&quot;: &quot;number&quot;
-                      },
-                      &quot;maxItems&quot;: 3,
-                      &quot;minItems&quot;: 3,
-                      &quot;type&quot;: &quot;array&quot;
-                    },
-                    {
-                      &quot;properties&quot;: {
-                        &quot;x&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        },
-                        &quot;y&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        },
-                        &quot;z&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        }
-                      },
-                      &quot;required&quot;: [
-                        &quot;x&quot;,
-                        &quot;y&quot;,
-                        &quot;z&quot;
-                      ],
-                      &quot;type&quot;: &quot;object&quot;
-                    }
-                  ]
-                },
-                {
-                  &quot;type&quot;: &quot;string&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face&#x27;s name.&quot;
-            },
-            &quot;corner&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                },
-                {
-                  &quot;properties&quot;: {
-                    &quot;x&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;y&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;z&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    }
-                  },
-                  &quot;required&quot;: [
-                    &quot;x&quot;,
-                    &quot;y&quot;,
-                    &quot;z&quot;
-                  ],
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;An edge origin: a point near one end of the edge, for the corner there.&quot;
-            },
-            &quot;edge&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                },
-                {
-                  &quot;properties&quot;: {
-                    &quot;x&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;y&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;z&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    }
-                  },
-                  &quot;required&quot;: [
-                    &quot;x&quot;,
-                    &quot;y&quot;,
-                    &quot;z&quot;
-                  ],
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;A point [x, y, z] on an edge of a planar face.&quot;
-            },
-            &quot;end&quot;: {
-              &quot;description&quot;: &quot;A circle&#x27;s end: the name of the face across its rim there.&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;face&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;anyOf&quot;: [
-                    {
-                      &quot;items&quot;: {
-                        &quot;type&quot;: &quot;number&quot;
-                      },
-                      &quot;maxItems&quot;: 3,
-                      &quot;minItems&quot;: 3,
-                      &quot;type&quot;: &quot;array&quot;
-                    },
-                    {
-                      &quot;properties&quot;: {
-                        &quot;x&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        },
-                        &quot;y&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        },
-                        &quot;z&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        }
-                      },
-                      &quot;required&quot;: [
-                        &quot;x&quot;,
-                        &quot;y&quot;,
-                        &quot;z&quot;
-                      ],
-                      &quot;type&quot;: &quot;object&quot;
-                    }
-                  ]
-                },
-                {
-                  &quot;type&quot;: &quot;string&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The centre of a planar face: a point on it [x, y, z], or its name.&quot;
-            },
-            &quot;frame&quot;: {
-              &quot;description&quot;: &quot;An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.&quot;,
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;occurrence&quot;: {
-              &quot;description&quot;: &quot;The occurrence the origin is on, by id or name. Default: found from the point, or the named face&#x27;s component.&quot;,
-              &quot;type&quot;: [
-                &quot;number&quot;,
-                &quot;string&quot;
-              ]
-            },
-            &quot;on&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                },
-                {
-                  &quot;properties&quot;: {
-                    &quot;x&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;y&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;z&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    }
-                  },
-                  &quot;required&quot;: [
-                    &quot;x&quot;,
-                    &quot;y&quot;,
-                    &quot;z&quot;
-                  ],
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;An edge origin: a point on the face to use.&quot;
-            },
-            &quot;path&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;$ref&quot;: &quot;#/$defs/OccurrencePath&quot;
-                },
-                {
-                  &quot;type&quot;: &quot;null&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.&quot;
-            },
-            &quot;plane&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;minLength&quot;: 1,
-                  &quot;type&quot;: &quot;string&quot;
-                },
-                {
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The plane to sit on: \&quot;XY\&quot;, \&quot;XZ\&quot; or \&quot;YZ\&quot; (the design&#x27;s own), \&quot;o:&lt;ids&gt;/origin/&lt;item&gt;\&quot; (a placement&#x27;s origin plane), a construction plane&#x27;s name, or a plane definition object.&quot;
-            },
-            &quot;point&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                },
-                {
-                  &quot;properties&quot;: {
-                    &quot;x&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;y&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;z&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    }
-                  },
-                  &quot;required&quot;: [
-                    &quot;x&quot;,
-                    &quot;y&quot;,
-                    &quot;z&quot;
-                  ],
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;A point [x, y, z].&quot;
-            },
-            &quot;x&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;anyOf&quot;: [
-                    {
-                      &quot;items&quot;: {
-                        &quot;type&quot;: &quot;number&quot;
-                      },
-                      &quot;maxItems&quot;: 3,
-                      &quot;minItems&quot;: 3,
-                      &quot;type&quot;: &quot;array&quot;
-                    },
-                    {
-                      &quot;properties&quot;: {
-                        &quot;x&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        },
-                        &quot;y&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        },
-                        &quot;z&quot;: {
-                          &quot;type&quot;: &quot;number&quot;
-                        }
-                      },
-                      &quot;required&quot;: [
-                        &quot;x&quot;,
-                        &quot;y&quot;,
-                        &quot;z&quot;
-                      ],
-                      &quot;type&quot;: &quot;object&quot;
-                    }
-                  ]
-                },
-                {
-                  &quot;type&quot;: &quot;string&quot;
-                },
-                {
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The frame&#x27;s turn about z: a direction [x, y, z], a face&#x27;s name or {face: [x, y, z]}.&quot;
-            },
-            &quot;z&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                },
-                {
-                  &quot;properties&quot;: {
-                    &quot;x&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;y&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;z&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    }
-                  },
-                  &quot;required&quot;: [
-                    &quot;x&quot;,
-                    &quot;y&quot;,
-                    &quot;z&quot;
-                  ],
-                  &quot;type&quot;: &quot;object&quot;
-                }
-              ],
-              &quot;description&quot;: &quot;The frame&#x27;s z axis, a direction [x, y, z], where it is not the face&#x27;s normal.&quot;
-            }
-          },
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point [x, y, z]; for face and circle also a face&#x27;s name; a plane or axis by name or definition object), or a frame {origin, z, x?}.&quot;
-    },
-    &quot;JointValue&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;exclusiveMaximum&quot;: 1000000000.0,
-          &quot;exclusiveMinimum&quot;: -1000000000.0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#x27;s parameters, such as \&quot;width / 2\&quot; or \&quot;30 deg\&quot;.&quot;
-    },
-    &quot;OccurrencePath&quot;: {
-      &quot;description&quot;: &quot;An exact placement path: 1 to 64 occurrence ids from the root down.&quot;,
-      &quot;items&quot;: {
-        &quot;maximum&quot;: 18446744073709551615,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;integer&quot;
-      },
-      &quot;maxItems&quot;: 64,
-      &quot;minItems&quot;: 1,
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Constrain two parts by a geometric rule between a reference on each: the rule is kept as a\njoint of the kind it needs (a mate is planar), made where the parts are, so b moves no further\nthan the rule needs and keeps every motion it leaves free. Several constraints between one pair\nadd up. One undo step.&quot;,
-  &quot;properties&quot;: {
-    &quot;a&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/JointOriginArg&quot;,
-      &quot;description&quot;: &quot;Side a&#x27;s reference: a joint origin, as joint.create takes it (a face for a plane, a circle\nfor an axis, a point).&quot;
-    },
-    &quot;angle&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
-      &quot;description&quot;: &quot;An angle constraint&#x27;s angle, in degrees or an expression (needed for angle).&quot;
-    },
-    &quot;b&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/JointOriginArg&quot;,
-      &quot;description&quot;: &quot;Side b&#x27;s reference, as `a`; b is the part that moves.&quot;
-    },
-    &quot;flip&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Turn b over: its reference along a&#x27;s instead of the way the rule puts it. Default: a mate\nis against, a flush along, the others as the parts face now.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The constraint&#x27;s name. Default: the rule and the first free number (Mate1).&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;offset&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
-      &quot;description&quot;: &quot;The gap from a&#x27;s reference to b&#x27;s, in mm or an expression (a mate&#x27;s or flush&#x27;s gap, a\ndistance; needed for distance). Default: 0.&quot;
-    },
-    &quot;quiet&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Leave out `dof` and `fixed` in the reply. Default: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;type&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/ConstraintType&quot;,
-      &quot;description&quot;: &quot;The rule.&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;type&quot;,
-    &quot;a&quot;,
-    &quot;b&quot;
-  ],
-  &quot;title&quot;: &quot;CreateConstraintParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `joint.create` and `joint.as_built` return: the solve after the joint is added.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>conflicts</code><br><span class="required-badge">Required</span></td><td><code>array&lt;JointProblem&gt;</code></td><td>The joints that disagree with the placement found through others.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>JointProblem</code></span> </li></ul></details></td></tr><tr><td><code>errors</code><br><span class="required-badge">Required</span></td><td><code>array&lt;JointProblem&gt;</code></td><td>The joints that could not be applied (a lost origin, an expression that no longer works).<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>JointProblem</code></span> </li></ul></details></td></tr><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The new joint, by id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Its name.</td></tr><tr><td><code>dof</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>Each occurrence&#x27;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>OccurrenceDof</code></span> </li></ul></details></td></tr><tr><td><code>fixed</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></details></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>A value that starts inside its limits, not where it was given: the part moved there as it<br>was joined. Left out when there is none.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (2)</summary><h3><code>JointProblem</code></h3><p><code>object</code></p><p>A joint the solve reports: its id, name and why.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The joint, by id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The joint&#x27;s name.</td></tr><tr><td><code>why</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Why it conflicts or could not be applied.</td></tr></tbody></table></div><h3><code>OccurrenceDof</code></h3><p><code>object</code></p><p>The degrees of freedom one occurrence keeps (6 free, 0 fixed).</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>dof</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>Its remaining degrees of freedom.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>occurrence</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The occurrence, by id (0 is the root).<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;JointProblem&quot;: {
-      &quot;description&quot;: &quot;A joint the solve reports: its id, name and why.&quot;,
-      &quot;properties&quot;: {
-        &quot;joint&quot;: {
-          &quot;description&quot;: &quot;The joint, by id.&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;The joint&#x27;s name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;why&quot;: {
-          &quot;description&quot;: &quot;Why it conflicts or could not be applied.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;joint&quot;,
-        &quot;name&quot;,
-        &quot;why&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;OccurrenceDof&quot;: {
-      &quot;description&quot;: &quot;The degrees of freedom one occurrence keeps (6 free, 0 fixed).&quot;,
-      &quot;properties&quot;: {
-        &quot;dof&quot;: {
-          &quot;description&quot;: &quot;Its remaining degrees of freedom.&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;The occurrence, by id (0 is the root).&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;occurrence&quot;,
-        &quot;dof&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `joint.create` and `joint.as_built` return: the solve after the joint is added.&quot;,
-  &quot;properties&quot;: {
-    &quot;conflicts&quot;: {
-      &quot;description&quot;: &quot;The joints that disagree with the placement found through others.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/JointProblem&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;dof&quot;: {
-      &quot;description&quot;: &quot;Each occurrence&#x27;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/OccurrenceDof&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;errors&quot;: {
-      &quot;description&quot;: &quot;The joints that could not be applied (a lost origin, an expression that no longer works).&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/JointProblem&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;fixed&quot;: {
-      &quot;description&quot;: &quot;The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.&quot;,
-      &quot;items&quot;: {
-        &quot;format&quot;: &quot;uint64&quot;,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;integer&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;joint&quot;: {
-      &quot;description&quot;: &quot;The new joint, by id.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;warnings&quot;: {
-      &quot;description&quot;: &quot;A value that starts inside its limits, not where it was given: the part moved there as it\nwas joined. Left out when there is none.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;conflicts&quot;,
-    &quot;errors&quot;,
-    &quot;joint&quot;,
-    &quot;name&quot;
-  ],
-  &quot;title&quot;: &quot;JointAddedResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>type: mate|flush|distance|concentric|insert|parallel|perpendicular|angle|tangent|point_on_axis; a, b: references, as joint.create&#x27;s origins (a face or a datum plane for a plane, a circle or an axis for an axis, a point; b moves); offset?: the gap (mm or an expression; needed for distance); angle?: deg or an expression (needed for angle); flip?: turn b over; name? (default: the rule and a number, Mate1); quiet?. Kept as a joint of the kind the rule needs (mate and flush planar, distance planar or point on plane, concentric cylindrical, insert revolute, tangent line on plane, point on axis point on line), made where the parts are, so b moves no further than the rule needs → joint, name, dof, conflicts, fixed as joint.create</pre><p><a href="assembly.constraint.create.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;constrain&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;ASSEMBLE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/assembly.constraint.create.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/assembly.constraint.create.html">0.49.0</a></td><td>metadata changed</td><td>input: modified</td></tr><tr><td><a href="../../0.48.1/commands/assembly.constraint.create.html">0.48.1</a></td><td>unchanged</td><td>input: modified, output: modified</td></tr><tr><td>0.45.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/assembly.constraint.create.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/assembly.constraint.create.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/assembly.constraint.create.html">0.42.0</a></li><li><a href="../../0.43.0/commands/assembly.constraint.create.html">0.43.0</a></li><li><a href="../../0.48.1/commands/assembly.constraint.create.html">0.48.1</a></li><li><a href="../../0.49.0/commands/assembly.constraint.create.html">0.49.0</a></li><li><a href="../../0.50.0/commands/assembly.constraint.create.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/" aria-current="true">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=assembly#commands" aria-current="true"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=body#commands"><span>body</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=browser#commands"><span>browser</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=config#commands"><span>config</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=construct#commands"><span>construct</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=document#commands"><span>document</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=drawing#commands"><span>drawing</span><small>124</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=file#commands"><span>file</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=frame#commands"><span>frame</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=inspect#commands"><span>inspect</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=mesh#commands"><span>mesh</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=motion#commands"><span>motion</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=plugin#commands"><span>plugin</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=select#commands"><span>select</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=sheet#commands"><span>sheet</span><small>16</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=sketch#commands"><span>sketch</span><small>135</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=storage#commands"><span>storage</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=tab#commands"><span>tab</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=ui#commands"><span>ui</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=view#commands"><span>view</span><small>46</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a></nav>
+  <h1>assembly.constraint.create</h1>
+  
+  
+  <div class="reference-markdown"><p>Constrain</p>
+<p><a href="/tool.cad.reference/solidcraft/0.45.0/commands/assembly.constraint.create.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.45.0/describe/assembly.constraint.create.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a</code></td>
+					<td><code>JointOriginArg</code></td>
+					<td>Yes</td>
+					<td>Side a&rsquo;s reference: a joint origin, as joint.create takes it (a face for a plane, a circle for an axis, a point).</td>
+			</tr>
+			<tr>
+					<td><code>b</code></td>
+					<td><code>JointOriginArg</code></td>
+					<td>Yes</td>
+					<td>Side b&rsquo;s reference, as `a`; b is the part that moves.</td>
+			</tr>
+			<tr>
+					<td><code>type</code></td>
+					<td><code>ConstraintType</code></td>
+					<td>Yes</td>
+					<td>The rule.</td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>JointValue</code></td>
+					<td>No</td>
+					<td>An angle constraint&rsquo;s angle, in degrees or an expression (needed for angle).</td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Turn b over: its reference along a&rsquo;s instead of the way the rule puts it. Default: a mate is against, a flush along, the others as the parts face now.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The constraint&rsquo;s name. Default: the rule and the first free number (Mate1).; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td><code>JointValue</code></td>
+					<td>No</td>
+					<td>The gap from a&rsquo;s reference to b&rsquo;s, in mm or an expression (a mate&rsquo;s or flush&rsquo;s gap, a distance; needed for distance). Default: 0.</td>
+			</tr>
+			<tr>
+					<td><code>quiet</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Leave out `dof` and `fixed` in the reply. Default: false.; default: <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="constrainttype"><code>ConstraintType</code><span class="hx:absolute hx:-mt-20" id="constrainttype"></span>
+    <a href="#constrainttype" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point `offset` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point_on_axis. Case, spaces, `_` and `-` are ignored; coincident and axis are also taken.; minLength: <code>1</code></p>
+<h4 data-hextra-search-id="jointoriginarg"><code>JointOriginArg</code><span class="hx:absolute hx:-mt-20" id="jointoriginarg"></span>
+    <a href="#jointoriginarg" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| object</code></p>
+<p>A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point [x, y, z]; for face and circle also a face&rsquo;s name; a plane or axis by name or definition object), or a frame {origin, z, x?}.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code>: The name of a joint origin.</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>axis</code> — <code>string \| object</code>: The axis to sit on: &ldquo;X&rdquo;, &ldquo;Y&rdquo; or &ldquo;Z&rdquo;, &ldquo;o:&lt;ids&gt;/origin/&lt;item&gt;&rdquo; (a placement&rsquo;s origin axis), a construction axis&rsquo;s name, or an axis definition object.
+<ul>
+<li><code>anyOf 1</code> — <code>string</code>: minLength: <code>1</code></li>
+<li><code>anyOf 2</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>body</code> — <code>string</code>: The body a face name is on.</li>
+<li><code>circle</code> — <code>array&lt;number&gt; \| object \| string</code>: The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face&rsquo;s name.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt; \| object</code>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>corner</code> — <code>array&lt;number&gt; \| object</code>: An edge origin: a point near one end of the edge, for the corner there.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object)</li>
+<li><code>y</code> — <code>number</code> (required in this object)</li>
+<li><code>z</code> — <code>number</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>edge</code> — <code>array&lt;number&gt; \| object</code>: A point [x, y, z] on an edge of a planar face.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object)</li>
+<li><code>y</code> — <code>number</code> (required in this object)</li>
+<li><code>z</code> — <code>number</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>end</code> — <code>string</code>: A circle&rsquo;s end: the name of the face across its rim there.</li>
+<li><code>face</code> — <code>array&lt;number&gt; \| object \| string</code>: The centre of a planar face: a point on it [x, y, z], or its name.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt; \| object</code>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>frame</code> — <code>object</code>: An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.</li>
+<li><code>occurrence</code> — <code>number \| string</code>: The occurrence the origin is on, by id or name. Default: found from the point, or the named face&rsquo;s component.</li>
+<li><code>on</code> — <code>array&lt;number&gt; \| object</code>: An edge origin: a point on the face to use.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object)</li>
+<li><code>y</code> — <code>number</code> (required in this object)</li>
+<li><code>z</code> — <code>number</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>path</code> — <code>OccurrencePath \| null</code>: The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.
+<ul>
+<li><code>anyOf 1</code> — <code>OccurrencePath</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+</li>
+<li><code>plane</code> — <code>string \| object</code>: The plane to sit on: &ldquo;XY&rdquo;, &ldquo;XZ&rdquo; or &ldquo;YZ&rdquo; (the design&rsquo;s own), &ldquo;o:&lt;ids&gt;/origin/&lt;item&gt;&rdquo; (a placement&rsquo;s origin plane), a construction plane&rsquo;s name, or a plane definition object.
+<ul>
+<li><code>anyOf 1</code> — <code>string</code>: minLength: <code>1</code></li>
+<li><code>anyOf 2</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>point</code> — <code>array&lt;number&gt; \| object</code>: A point [x, y, z].
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object)</li>
+<li><code>y</code> — <code>number</code> (required in this object)</li>
+<li><code>z</code> — <code>number</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>x</code> — <code>array&lt;number&gt; \| object \| string \| object</code>: The frame&rsquo;s turn about z: a direction [x, y, z], a face&rsquo;s name or {face: [x, y, z]}.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt; \| object</code>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>string</code></li>
+<li><code>anyOf 3</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>z</code> — <code>array&lt;number&gt; \| object</code>: The frame&rsquo;s z axis, a direction [x, y, z], where it is not the face&rsquo;s normal.
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object)</li>
+<li><code>y</code> — <code>number</code> (required in this object)</li>
+<li><code>z</code> — <code>number</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="jointvalue"><code>JointValue</code><span class="hx:absolute hx:-mt-20" id="jointvalue"></span>
+    <a href="#jointvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&rsquo;s parameters, such as &ldquo;width / 2&rdquo; or &ldquo;30 deg&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code></li>
+</ul>
+<h4 data-hextra-search-id="occurrencepath"><code>OccurrencePath</code><span class="hx:absolute hx:-mt-20" id="occurrencepath"></span>
+    <a href="#occurrencepath" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;integer&gt;</code></p>
+<p>An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: <code>1</code>; maxItems: <code>64</code></p>
+<ul>
+<li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ConstraintType&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point `offset` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point_on_axis. Case, spaces, `_` and `-` are ignored; coincident and axis are also taken.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointOriginArg&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The name of a joint origin.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;axis&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The axis to sit on: \&#34;X\&#34;, \&#34;Y\&#34; or \&#34;Z\&#34;, \&#34;o:&lt;ids&gt;/origin/&lt;item&gt;\&#34; (a placement&#39;s origin axis), a construction axis&#39;s name, or an axis definition object.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The body a face name is on.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;circle&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                      },
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        },
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        },
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                      },
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                      ],
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  ]
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face&#39;s name.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;corner&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                  ],
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An edge origin: a point near one end of the edge, for the corner there.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                  ],
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point [x, y, z] on an edge of a planar face.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;end&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A circle&#39;s end: the name of the face across its rim there.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                      },
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        },
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        },
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                      },
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                      ],
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  ]
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The centre of a planar face: a point on it [x, y, z], or its name.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence the origin is on, by id or name. Default: found from the point, or the named face&#39;s component.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;on&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                  ],
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An edge origin: a point on the face to use.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/OccurrencePath&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;plane&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane to sit on: \&#34;XY\&#34;, \&#34;XZ\&#34; or \&#34;YZ\&#34; (the design&#39;s own), \&#34;o:&lt;ids&gt;/origin/&lt;item&gt;\&#34; (a placement&#39;s origin plane), a construction plane&#39;s name, or a plane definition object.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;point&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                  ],
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point [x, y, z].&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                      },
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        },
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        },
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                      },
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                      ],
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  ]
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The frame&#39;s turn about z: a direction [x, y, z], a face&#39;s name or {face: [x, y, z]}.&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>                  ],
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The frame&#39;s z axis, a direction [x, y, z], where it is not the face&#39;s normal.&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point [x, y, z]; for face and circle also a face&#39;s name; a plane or axis by name or definition object), or a frame {origin, z, x?}.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointValue&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#39;s parameters, such as \&#34;width / 2\&#34; or \&#34;30 deg\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;OccurrencePath&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An exact placement path: 1 to 64 occurrence ids from the root down.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">18446744073709551615</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">64</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Constrain two parts by a geometric rule between a reference on each: the rule is kept as a\njoint of the kind it needs (a mate is planar), made where the parts are, so b moves no further\nthan the rule needs and keeps every motion it leaves free. Several constraints between one pair\nadd up. One undo step.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointOriginArg&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Side a&#39;s reference: a joint origin, as joint.create takes it (a face for a plane, a circle\nfor an axis, a point).&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointValue&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An angle constraint&#39;s angle, in degrees or an expression (needed for angle).&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointOriginArg&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Side b&#39;s reference, as `a`; b is the part that moves.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Turn b over: its reference along a&#39;s instead of the way the rule puts it. Default: a mate\nis against, a flush along, the others as the parts face now.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The constraint&#39;s name. Default: the rule and the first free number (Mate1).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointValue&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The gap from a&#39;s reference to b&#39;s, in mm or an expression (a mate&#39;s or flush&#39;s gap, a\ndistance; needed for distance). Default: 0.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;quiet&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Leave out `dof` and `fixed` in the reply. Default: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ConstraintType&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The rule.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;type&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;b&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;CreateConstraintParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `joint.create` and `joint.as_built` return: the solve after the joint is added.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>conflicts</code></td>
+					<td><code>array&lt;JointProblem&gt;</code></td>
+					<td>Yes</td>
+					<td>The joints that disagree with the placement found through others.</td>
+			</tr>
+			<tr>
+					<td><code>errors</code></td>
+					<td><code>array&lt;JointProblem&gt;</code></td>
+					<td>Yes</td>
+					<td>The joints that could not be applied (a lost origin, an expression that no longer works).</td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The new joint, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Its name.</td>
+			</tr>
+			<tr>
+					<td><code>dof</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>Each occurrence&rsquo;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.</td>
+			</tr>
+			<tr>
+					<td><code>fixed</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+			<tr>
+					<td><code>warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-conflicts">Structure: <code>conflicts</code><span class="hx:absolute hx:-mt-20" id="structure-conflicts"></span>
+    <a href="#structure-conflicts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>JointProblem</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-dof">Structure: <code>dof</code><span class="hx:absolute hx:-mt-20" id="structure-dof"></span>
+    <a href="#structure-dof" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>OccurrenceDof</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-errors">Structure: <code>errors</code><span class="hx:absolute hx:-mt-20" id="structure-errors"></span>
+    <a href="#structure-errors" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>JointProblem</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-fixed">Structure: <code>fixed</code><span class="hx:absolute hx:-mt-20" id="structure-fixed"></span>
+    <a href="#structure-fixed" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-warnings">Structure: <code>warnings</code><span class="hx:absolute hx:-mt-20" id="structure-warnings"></span>
+    <a href="#structure-warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="jointproblem"><code>JointProblem</code><span class="hx:absolute hx:-mt-20" id="jointproblem"></span>
+    <a href="#jointproblem" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A joint the solve reports: its id, name and why.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The joint, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The joint&rsquo;s name.</td>
+			</tr>
+			<tr>
+					<td><code>why</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Why it conflicts or could not be applied.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="occurrencedof"><code>OccurrenceDof</code><span class="hx:absolute hx:-mt-20" id="occurrencedof"></span>
+    <a href="#occurrencedof" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>The degrees of freedom one occurrence keeps (6 free, 0 fixed).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dof</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>Its remaining degrees of freedom.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The occurrence, by id (0 is the root).; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointProblem&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint the solve reports: its id, name and why.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint, by id.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;why&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why it conflicts or could not be applied.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;why&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;OccurrenceDof&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The degrees of freedom one occurrence keeps (6 free, 0 fixed).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dof&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its remaining degrees of freedom.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence, by id (0 is the root).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dof&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `joint.create` and `joint.as_built` return: the solve after the joint is added.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;conflicts&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joints that disagree with the placement found through others.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointProblem&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;dof&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each occurrence&#39;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/OccurrenceDof&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;errors&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joints that could not be applied (a lost origin, an expression that no longer works).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointProblem&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;fixed&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new joint, by id.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A value that starts inside its limits, not where it was given: the part moved there as it\nwas joined. Left out when there is none.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;conflicts&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;errors&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;JointAddedResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>type: mate|flush|distance|concentric|insert|parallel|perpendicular|angle|tangent|point_on_axis; a, b: references, as joint.create&#39;s origins (a face or a datum plane for a plane, a circle or an axis for an axis, a point; b moves); offset?: the gap (mm or an expression; needed for distance); angle?: deg or an expression (needed for angle); flip?: turn b over; name? (default: the rule and a number, Mate1); quiet?. Kept as a joint of the kind the rule needs (mate and flush planar, distance planar or point on plane, concentric cylindrical, insert revolute, tangent line on plane, point on axis point on line), made where the parts are, so b moves no further than the rule needs → joint, name, dof, conflicts, fixed as joint.create</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;constrain&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;assembly.constraint.create&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Constrain&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;ASSEMBLE&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;type: mate|flush|distance|concentric|insert|parallel|perpendicular|angle|tangent|point_on_axis; a, b: references, as joint.create&#39;s origins (a face or a datum plane for a plane, a circle or an axis for an axis, a point; b moves); offset?: the gap (mm or an expression; needed for distance); angle?: deg or an expression (needed for angle); flip?: turn b over; name? (default: the rule and a number, Mate1); quiet?. Kept as a joint of the kind the rule needs (mate and flush planar, distance planar or point on plane, concentric cylindrical, insert revolute, tangent line on plane, point on axis point on line), made where the parts are, so b moves no further than the rule needs → joint, name, dof, conflicts, fixed as joint.create&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;SOLID&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/assembly.constraint.create.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/assembly.constraint.create.html">0.49.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.48.1/commands/assembly.constraint.create.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td>0.45.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.43.0/commands/assembly.constraint.create.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.42.0/commands/assembly.constraint.create.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

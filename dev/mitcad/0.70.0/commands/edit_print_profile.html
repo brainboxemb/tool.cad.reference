@@ -8,15 +8,257 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_print_profile – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_print_profile.html" itemprop="url" />
+<title>edit_print_profile – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Print profiles
+Schema-only JSON Native command JSON Schema Changes the given fields of the design’s profile (or, with library, that library’s item). Result: {} (with library: version, path). Its reference: model_reference {“command”: “edit_print_profile”}.
+Field Type Required here Description / constraints cmd &#34;edit_print_profile&#34; Yes based_on string | object No create_print_profile only: the profile whose fields it starts from: a design profile’s id, or a library’s item {“library”: “base” | “user” | “project”, “id”} (Duplicate) choose boolean No create_print_profile in the design: the design (the root) chooses it in the same undo step id string No create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it) kind string No create_print_profile: what it sets (when not based on one); with library: which of the library’s two items of the id; enum: [&#34;printer&#34;, &#34;process&#34;] library string No user or project: the command works on that library’s item instead of the design’s profile; enum: [&#34;user&#34;, &#34;project&#34;] name string No Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create) origin object | null No The library item it was copied from, {library, id, version, declined} (null: none) project string No The project’s folder, when the design is in one (the project library’s place) slicer object No A slicer’s own keys by slicer id ({&#34;&lt;slicer&gt;&#34;: {&#34;&lt;key&gt;&#34;: value}}); a key’s null removes it values object No Print Printer or Print Process values by key in the key map’s JSON form (layer_height; model_reference {“query”: “print_keys”}); in edit_print_profile a key’s null removes it version integer | null No The library version it was copied at (null: none); minimum: 0 Structure: based_on oneOf 1 — string oneOf 2 — object id — string (required in this object) library — string (required in this object) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_print_profile&#34;, &#34;id&#34;: &#34;process1&#34;, &#34;values&#34;: { &#34;layer_height&#34;: 0.16 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the design&#39;s profile (or, with library, that library&#39;s item). Result: {} (with library: version, path). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_print_profile\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_print_profile&#34;, &#34;id&#34;: &#34;process1&#34;, &#34;values&#34;: { &#34;layer_height&#34;: 0.16 } } ], &#34;properties&#34;: { &#34;based_on&#34;: { &#34;description&#34;: &#34;create_print_profile only: the profile whose fields it starts from: a design profile&#39;s id, or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;, &#34;oneOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;library&#34;, &#34;id&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;choose&#34;: { &#34;description&#34;: &#34;create_print_profile in the design: the design (the root) chooses it in the same undo step&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_print_profile&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;create_print_profile: what it sets (when not based on one); with library: which of the library&#39;s two items of the id&#34;, &#34;enum&#34;: [ &#34;printer&#34;, &#34;process&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s profile&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;slicer&#34;: { &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;Print Printer or Print Process values by key in the key map&#39;s JSON form (layer_height; model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_print_profile a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;version&#34;: { &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_print_profile&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed; based_on and choose are create_print_profile&#39;s.&#34;, &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_print_profile.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_print_profile">
+<meta property="og:title" content="edit_print_profile">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Print profiles
+Schema-only JSON
+
+Native command JSON Schema
+    Changes the given fields of the design&rsquo;s profile (or, with library, that library&rsquo;s item). Result: {} (with library: version, path). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_print_profile&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_print_profile&quot;
+					Yes
+					
+			
+			
+					based_on
+					string | object
+					No
+					create_print_profile only: the profile whose fields it starts from: a design profile&rsquo;s id, or a library&rsquo;s item {&ldquo;library&rdquo;: &ldquo;base&rdquo; | &ldquo;user&rdquo; | &ldquo;project&rdquo;, &ldquo;id&rdquo;} (Duplicate)
+			
+			
+					choose
+					boolean
+					No
+					create_print_profile in the design: the design (the root) chooses it in the same undo step
+			
+			
+					id
+					string
+					No
+					create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)
+			
+			
+					kind
+					string
+					No
+					create_print_profile: what it sets (when not based on one); with library: which of the library&rsquo;s two items of the id; enum: [&quot;printer&quot;, &quot;process&quot;]
+			
+			
+					library
+					string
+					No
+					user or project: the command works on that library&rsquo;s item instead of the design&rsquo;s profile; enum: [&quot;user&quot;, &quot;project&quot;]
+			
+			
+					name
+					string
+					No
+					Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)
+			
+			
+					origin
+					object | null
+					No
+					The library item it was copied from, {library, id, version, declined} (null: none)
+			
+			
+					project
+					string
+					No
+					The project&rsquo;s folder, when the design is in one (the project library&rsquo;s place)
+			
+			
+					slicer
+					object
+					No
+					A slicer&rsquo;s own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key&rsquo;s null removes it
+			
+			
+					values
+					object
+					No
+					Print Printer or Print Process values by key in the key map&rsquo;s JSON form (layer_height; model_reference {&ldquo;query&rdquo;: &ldquo;print_keys&rdquo;}); in edit_print_profile a key&rsquo;s null removes it
+			
+			
+					version
+					integer | null
+					No
+					The library version it was copied at (null: none); minimum: 0
+			
+	
+
+Structure: based_on
+    
+oneOf 1 — string
+oneOf 2 — object
+
+id — string (required in this object)
+library — string (required in this object)
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;edit_print_profile&#34;,
+    &#34;id&#34;: &#34;process1&#34;,
+    &#34;values&#34;: {
+      &#34;layer_height&#34;: 0.16
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes the given fields of the design&#39;s profile (or, with library, that library&#39;s item). Result: {} (with library: version, path). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_print_profile\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;edit_print_profile&#34;,
+      &#34;id&#34;: &#34;process1&#34;,
+      &#34;values&#34;: {
+        &#34;layer_height&#34;: 0.16
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;based_on&#34;: {
+      &#34;description&#34;: &#34;create_print_profile only: the profile whose fields it starts from: a design profile&#39;s id, or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;properties&#34;: {
+            &#34;id&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;library&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;library&#34;,
+            &#34;id&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ]
+    },
+    &#34;choose&#34;: {
+      &#34;description&#34;: &#34;create_print_profile in the design: the design (the root) chooses it in the same undo step&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_print_profile&#34;
+    },
+    &#34;id&#34;: {
+      &#34;description&#34;: &#34;create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;kind&#34;: {
+      &#34;description&#34;: &#34;create_print_profile: what it sets (when not based on one); with library: which of the library&#39;s two items of the id&#34;,
+      &#34;enum&#34;: [
+        &#34;printer&#34;,
+        &#34;process&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;library&#34;: {
+      &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s profile&#34;,
+      &#34;enum&#34;: [
+        &#34;user&#34;,
+        &#34;project&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;origin&#34;: {
+      &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;,
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;project&#34;: {
+      &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;slicer&#34;: {
+      &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;values&#34;: {
+      &#34;description&#34;: &#34;Print Printer or Print Process values by key in the key map&#39;s JSON form (layer_height; model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_print_profile a key&#39;s null removes it&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;version&#34;: {
+      &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: [
+        &#34;integer&#34;,
+        &#34;null&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;edit_print_profile&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;id is needed; based_on and choose are create_print_profile&#39;s.&#34;,
+    &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +271,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_print_profile">
+	<meta itemprop="name" content="edit_print_profile">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Print profiles
+Schema-only JSON Native command JSON Schema Changes the given fields of the design’s profile (or, with library, that library’s item). Result: {} (with library: version, path). Its reference: model_reference {“command”: “edit_print_profile”}.
+Field Type Required here Description / constraints cmd &#34;edit_print_profile&#34; Yes based_on string | object No create_print_profile only: the profile whose fields it starts from: a design profile’s id, or a library’s item {“library”: “base” | “user” | “project”, “id”} (Duplicate) choose boolean No create_print_profile in the design: the design (the root) chooses it in the same undo step id string No create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it) kind string No create_print_profile: what it sets (when not based on one); with library: which of the library’s two items of the id; enum: [&#34;printer&#34;, &#34;process&#34;] library string No user or project: the command works on that library’s item instead of the design’s profile; enum: [&#34;user&#34;, &#34;project&#34;] name string No Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create) origin object | null No The library item it was copied from, {library, id, version, declined} (null: none) project string No The project’s folder, when the design is in one (the project library’s place) slicer object No A slicer’s own keys by slicer id ({&#34;&lt;slicer&gt;&#34;: {&#34;&lt;key&gt;&#34;: value}}); a key’s null removes it values object No Print Printer or Print Process values by key in the key map’s JSON form (layer_height; model_reference {“query”: “print_keys”}); in edit_print_profile a key’s null removes it version integer | null No The library version it was copied at (null: none); minimum: 0 Structure: based_on oneOf 1 — string oneOf 2 — object id — string (required in this object) library — string (required in this object) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_print_profile&#34;, &#34;id&#34;: &#34;process1&#34;, &#34;values&#34;: { &#34;layer_height&#34;: 0.16 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the design&#39;s profile (or, with library, that library&#39;s item). Result: {} (with library: version, path). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_print_profile\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_print_profile&#34;, &#34;id&#34;: &#34;process1&#34;, &#34;values&#34;: { &#34;layer_height&#34;: 0.16 } } ], &#34;properties&#34;: { &#34;based_on&#34;: { &#34;description&#34;: &#34;create_print_profile only: the profile whose fields it starts from: a design profile&#39;s id, or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;, &#34;oneOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;library&#34;, &#34;id&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;choose&#34;: { &#34;description&#34;: &#34;create_print_profile in the design: the design (the root) chooses it in the same undo step&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_print_profile&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;create_print_profile: what it sets (when not based on one); with library: which of the library&#39;s two items of the id&#34;, &#34;enum&#34;: [ &#34;printer&#34;, &#34;process&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s profile&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;slicer&#34;: { &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;Print Printer or Print Process values by key in the key map&#39;s JSON form (layer_height; model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_print_profile a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;version&#34;: { &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_print_profile&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed; based_on and choose are create_print_profile&#39;s.&#34;, &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1505">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_print_profile">
+	<meta name="twitter:title" content="edit_print_profile">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Print profiles
+Schema-only JSON Native command JSON Schema Changes the given fields of the design’s profile (or, with library, that library’s item). Result: {} (with library: version, path). Its reference: model_reference {“command”: “edit_print_profile”}.
+Field Type Required here Description / constraints cmd &#34;edit_print_profile&#34; Yes based_on string | object No create_print_profile only: the profile whose fields it starts from: a design profile’s id, or a library’s item {“library”: “base” | “user” | “project”, “id”} (Duplicate) choose boolean No create_print_profile in the design: the design (the root) chooses it in the same undo step id string No create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it) kind string No create_print_profile: what it sets (when not based on one); with library: which of the library’s two items of the id; enum: [&#34;printer&#34;, &#34;process&#34;] library string No user or project: the command works on that library’s item instead of the design’s profile; enum: [&#34;user&#34;, &#34;project&#34;] name string No Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create) origin object | null No The library item it was copied from, {library, id, version, declined} (null: none) project string No The project’s folder, when the design is in one (the project library’s place) slicer object No A slicer’s own keys by slicer id ({&#34;&lt;slicer&gt;&#34;: {&#34;&lt;key&gt;&#34;: value}}); a key’s null removes it values object No Print Printer or Print Process values by key in the key map’s JSON form (layer_height; model_reference {“query”: “print_keys”}); in edit_print_profile a key’s null removes it version integer | null No The library version it was copied at (null: none); minimum: 0 Structure: based_on oneOf 1 — string oneOf 2 — object id — string (required in this object) library — string (required in this object) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_print_profile&#34;, &#34;id&#34;: &#34;process1&#34;, &#34;values&#34;: { &#34;layer_height&#34;: 0.16 } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the design&#39;s profile (or, with library, that library&#39;s item). Result: {} (with library: version, path). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_print_profile\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_print_profile&#34;, &#34;id&#34;: &#34;process1&#34;, &#34;values&#34;: { &#34;layer_height&#34;: 0.16 } } ], &#34;properties&#34;: { &#34;based_on&#34;: { &#34;description&#34;: &#34;create_print_profile only: the profile whose fields it starts from: a design profile&#39;s id, or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;, &#34;oneOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;library&#34;, &#34;id&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;choose&#34;: { &#34;description&#34;: &#34;create_print_profile in the design: the design (the root) chooses it in the same undo step&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_print_profile&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;create_print_profile: what it sets (when not based on one); with library: which of the library&#39;s two items of the id&#34;, &#34;enum&#34;: [ &#34;printer&#34;, &#34;process&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s profile&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;slicer&#34;: { &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;Print Printer or Print Process values by key in the key map&#39;s JSON form (layer_height; model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_print_profile a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;version&#34;: { &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_print_profile&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed; based_on and choose are create_print_profile&#39;s.&#34;, &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,222 +394,409 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_print_profile.json">Native JSON</a></nav><h1>edit_print_profile</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Print profiles</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_print_profile.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes the given fields of the design&#x27;s profile (or, with library, that library&#x27;s item). Result: {} (with library: version, path). Its reference: model_reference {&quot;command&quot;: &quot;edit_print_profile&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_print_profile&quot;</code></td><td></td></tr><tr><td><code>based_on</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>create_print_profile only: the profile whose fields it starts from: a design profile&#x27;s id, or a library&#x27;s item {&quot;library&quot;: &quot;base&quot; | &quot;user&quot; | &quot;project&quot;, &quot;id&quot;} (Duplicate)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>id</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>library</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></details></td></tr><tr><td><code>choose</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>create_print_profile in the design: the design (the root) chooses it in the same undo step</td></tr><tr><td><code>id</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)</td></tr><tr><td><code>kind</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>create_print_profile: what it sets (when not based on one); with library: which of the library&#x27;s two items of the id<div class="field-notes">Values: <code>&quot;printer&quot;</code>, <code>&quot;process&quot;</code></div></td></tr><tr><td><code>library</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>user or project: the command works on that library&#x27;s item instead of the design&#x27;s profile<div class="field-notes">Values: <code>&quot;user&quot;</code>, <code>&quot;project&quot;</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)</td></tr><tr><td><code>origin</code><br><span class="optional-badge">Not required here</span></td><td><code>object | null</code></td><td>The library item it was copied from, {library, id, version, declined} (null: none)</td></tr><tr><td><code>project</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The project&#x27;s folder, when the design is in one (the project library&#x27;s place)</td></tr><tr><td><code>slicer</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A slicer&#x27;s own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key&#x27;s null removes it</td></tr><tr><td><code>values</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Print Printer or Print Process values by key in the key map&#x27;s JSON form (layer_height; model_reference {&quot;query&quot;: &quot;print_keys&quot;}); in edit_print_profile a key&#x27;s null removes it</td></tr><tr><td><code>version</code><br><span class="optional-badge">Not required here</span></td><td><code>integer | null</code></td><td>The library version it was copied at (null: none)<div class="field-notes">minimum: <code>0</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;edit_print_profile&quot;,
-    &quot;id&quot;: &quot;process1&quot;,
-    &quot;values&quot;: {
-      &quot;layer_height&quot;: 0.16
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes the given fields of the design&#x27;s profile (or, with library, that library&#x27;s item). Result: {} (with library: version, path). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_print_profile\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;edit_print_profile&quot;,
-      &quot;id&quot;: &quot;process1&quot;,
-      &quot;values&quot;: {
-        &quot;layer_height&quot;: 0.16
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;based_on&quot;: {
-      &quot;description&quot;: &quot;create_print_profile only: the profile whose fields it starts from: a design profile&#x27;s id, or a library&#x27;s item {\&quot;library\&quot;: \&quot;base\&quot; | \&quot;user\&quot; | \&quot;project\&quot;, \&quot;id\&quot;} (Duplicate)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;id&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;library&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;library&quot;,
-            &quot;id&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    },
-    &quot;choose&quot;: {
-      &quot;description&quot;: &quot;create_print_profile in the design: the design (the root) chooses it in the same undo step&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_print_profile&quot;
-    },
-    &quot;id&quot;: {
-      &quot;description&quot;: &quot;create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;kind&quot;: {
-      &quot;description&quot;: &quot;create_print_profile: what it sets (when not based on one); with library: which of the library&#x27;s two items of the id&quot;,
-      &quot;enum&quot;: [
-        &quot;printer&quot;,
-        &quot;process&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;library&quot;: {
-      &quot;description&quot;: &quot;user or project: the command works on that library&#x27;s item instead of the design&#x27;s profile&quot;,
-      &quot;enum&quot;: [
-        &quot;user&quot;,
-        &quot;project&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;origin&quot;: {
-      &quot;description&quot;: &quot;The library item it was copied from, {library, id, version, declined} (null: none)&quot;,
-      &quot;type&quot;: [
-        &quot;object&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;project&quot;: {
-      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;slicer&quot;: {
-      &quot;description&quot;: &quot;A slicer&#x27;s own keys by slicer id ({\&quot;&lt;slicer&gt;\&quot;: {\&quot;&lt;key&gt;\&quot;: value}}); a key&#x27;s null removes it&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;values&quot;: {
-      &quot;description&quot;: &quot;Print Printer or Print Process values by key in the key map&#x27;s JSON form (layer_height; model_reference {\&quot;query\&quot;: \&quot;print_keys\&quot;}); in edit_print_profile a key&#x27;s null removes it&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;version&quot;: {
-      &quot;description&quot;: &quot;The library version it was copied at (null: none)&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: [
-        &quot;integer&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;edit_print_profile&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;id is needed; based_on and choose are create_print_profile&#x27;s.&quot;,
-    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Print profiles</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_print_profile</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_print_profile.json">Native JSON</a>
+</p>
+<p>Print profiles</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/edit_print_profile.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes the given fields of the design&rsquo;s profile (or, with library, that library&rsquo;s item). Result: {} (with library: version, path). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_print_profile&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_print_profile</code></td>
-<td><code>id</code>, and what changes: <code>name</code>, <code>values</code> (a key's <code>null</code> removes it), <code>slicer</code> (a key's <code>null</code> removes it), <code>version</code>, <code>origin</code>; with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>)</td>
-<td>undo step <code>Edit Printer Bench printer</code> (<code>Edit Process ...</code>) unless nothing changes; the kind and id cannot change</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_print_profile&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>based_on</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>create_print_profile only: the profile whose fields it starts from: a design profile&rsquo;s id, or a library&rsquo;s item {&ldquo;library&rdquo;: &ldquo;base&rdquo; | &ldquo;user&rdquo; | &ldquo;project&rdquo;, &ldquo;id&rdquo;} (Duplicate)</td>
+			</tr>
+			<tr>
+					<td><code>choose</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>create_print_profile in the design: the design (the root) chooses it in the same undo step</td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)</td>
+			</tr>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>create_print_profile: what it sets (when not based on one); with library: which of the library&rsquo;s two items of the id; enum: <code>[&quot;printer&quot;, &quot;process&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>library</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>user or project: the command works on that library&rsquo;s item instead of the design&rsquo;s profile; enum: <code>[&quot;user&quot;, &quot;project&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)</td>
+			</tr>
+			<tr>
+					<td><code>origin</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>The library item it was copied from, {library, id, version, declined} (null: none)</td>
+			</tr>
+			<tr>
+					<td><code>project</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The project&rsquo;s folder, when the design is in one (the project library&rsquo;s place)</td>
+			</tr>
+			<tr>
+					<td><code>slicer</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A slicer&rsquo;s own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key&rsquo;s null removes it</td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Print Printer or Print Process values by key in the key map&rsquo;s JSON form (layer_height; model_reference {&ldquo;query&rdquo;: &ldquo;print_keys&rdquo;}); in edit_print_profile a key&rsquo;s null removes it</td>
+			</tr>
+			<tr>
+					<td><code>version</code></td>
+					<td><code>integer | null</code></td>
+					<td>No</td>
+					<td>The library version it was copied at (null: none); minimum: <code>0</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-based_on">Structure: <code>based_on</code><span class="hx:absolute hx:-mt-20" id="structure-based_on"></span>
+    <a href="#structure-based_on" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code></li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>id</code> — <code>string</code> (required in this object)</li>
+<li><code>library</code> — <code>string</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_print_profile&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;process1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;layer_height&#34;</span>: <span style="color:#ae81ff">0.16</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes the given fields of the design&#39;s profile (or, with library, that library&#39;s item). Result: {} (with library: version, path). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_print_profile\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_print_profile&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;process1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;layer_height&#34;</span>: <span style="color:#ae81ff">0.16</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;based_on&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create_print_profile only: the profile whose fields it starts from: a design profile&#39;s id, or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;library&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;id&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;choose&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create_print_profile in the design: the design (the root) chooses it in the same undo step&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_print_profile&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create_print_profile: what it sets (when not based on one); with library: which of the library&#39;s two items of the id&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;printer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;process&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;user or project: the command works on that library&#39;s item instead of the design&#39;s profile&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;user&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;project&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;project&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slicer&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Print Printer or Print Process values by key in the key map&#39;s JSON form (layer_height; model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_print_profile a key&#39;s null removes it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;version&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library version it was copied at (null: none)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_print_profile&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;id is needed; based_on and choose are create_print_profile&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Print profiles</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_print_profile</code></td>
+					<td><code>id</code>, and what changes: <code>name</code>, <code>values</code> (a key&rsquo;s <code>null</code> removes it), <code>slicer</code> (a key&rsquo;s <code>null</code> removes it), <code>version</code>, <code>origin</code>; with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td>undo step <code>Edit Printer Bench printer</code> (<code>Edit Process ...</code>) unless nothing changes; the kind and id cannot change</td>
+			</tr>
+	</tbody>
 </table>
 <p>Print profiles</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_material</code>, <code>edit_print_profile</code> with <code>library</code></td>
-<td><code>library</code>, <code>project</code>, <code>id</code> (the library's), the fields that change (a profile's <code>kind</code> when the library has a printer and a process of the id)</td>
-<td><code>version</code> (the library's new one; the old one when nothing changed), <code>path</code>; one undo step for the file and the design's copies</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_material</code>, <code>edit_print_profile</code> with <code>library</code></td>
+					<td><code>library</code>, <code>project</code>, <code>id</code> (the library&rsquo;s), the fields that change (a profile&rsquo;s <code>kind</code> when the library has a printer and a process of the id)</td>
+					<td><code>version</code> (the library&rsquo;s new one; the old one when nothing changed), <code>path</code>; one undo step for the file and the design&rsquo;s copies</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Print profiles</h2>
-<ul>
+<h2 data-hextra-search-id="print-profiles">Print profiles<span class="hx:absolute hx:-mt-20" id="print-profiles"></span>
+    <a href="#print-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Edited in its library.</strong> <code>edit_material</code> and <code>edit_print_profile</code>
-with <code>library</code> read that library's item, apply the change key by key
+with <code>library</code> read that library&rsquo;s item, apply the change key by key
 on top of its newest version (so an older copy never overwrites newer
-keys) and write it as the next version. The design's copies of it take
-the same change; a copy that had the library's version is then at the
+keys) and write it as the next version. The design&rsquo;s copies of it take
+the same change; a copy that had the library&rsquo;s version is then at the
 new one, an older copy stays older. The file and the copies are one
 undo step (<code>Edit Material Acme PETG</code>, <code>Edit Process Draft</code>): undo and
 redo write the file back too, unless another design saved it since
-(then it stays as it is). An edit to the values the library's newest
+(then it stays as it is). An edit to the values the library&rsquo;s newest
 version has already (another design made them, this one kept its own)
-writes no file and keeps the version; the design's copies that differ
+writes no file and keeps the version; the design&rsquo;s copies that differ
 still take it, as an undo step of its own (mitcad#758). <code>version</code> and
-<code>origin</code> are the library's own and refused.</li>
+<code>origin</code> are the library&rsquo;s own and refused.</li>
 </ul>
-<p><strong>An installed slicer's presets</strong> (mitcad#830,
+<p><strong>An installed slicer&rsquo;s presets</strong> (mitcad#830,
 <code>print_files/installed.rs</code>, <code>document/slicer_presets.rs</code>). The user
 presets of the Bambu-family slicers installed (Bambu Studio, OrcaSlicer,
 QIDI Studio), read straight from their data folders, never changed:
 <code>%APPDATA%\&lt;key&gt;</code> on Windows, <code>~/Library/Application Support/&lt;key&gt;</code> on
 macOS, <code>$XDG_CONFIG_HOME/&lt;key&gt;</code> (else <code>~/.config/&lt;key&gt;</code>) on Linux and a
-Flatpak's <code>~/.var/app/&lt;id&gt;/config/&lt;key&gt;</code>, <code>&lt;key&gt;</code> <code>BambuStudio</code>,
+Flatpak&rsquo;s <code>~/.var/app/&lt;id&gt;/config/&lt;key&gt;</code>, <code>&lt;key&gt;</code> <code>BambuStudio</code>,
 <code>OrcaSlicer</code> or <code>QIDIStudio</code>; a slicer is installed when its folder has
 <code>user/</code>, or <code>system/</code> and an app config (below) whose <code>models</code> enables a
 printer (mitcad#871). Its presets are
 <code>user/&lt;account&gt;/{machine,process,filament}/*.json</code>
-(<code>default</code> without an account). After them come the slicer's own
+(<code>default</code> without an account). After them come the slicer&rsquo;s own
 presets the user enabled there (mitcad#871, <code>system</code>), read from
-<code>system/&lt;vendor&gt;/{machine,process,filament}/</code> as the slicer's app config
+<code>system/&lt;vendor&gt;/{machine,process,filament}/</code> as the slicer&rsquo;s app config
 <code>&lt;key&gt;.conf</code> says: the printers whose model and nozzle are in its
 <code>models</code> (<code>{vendor, model, nozzle_diameter}</code>), the processes for one of
 them (<code>compatible_printers</code>), and the filaments named in its <code>filaments</code>
-(with a printer model's <code>default_materials</code> when none listed suits one
+(with a printer model&rsquo;s <code>default_materials</code> when none listed suits one
 of its printers) that suit one of them, each kind by name in any case;
 only presets meant to be chosen
 (<code>instantiation</code> not <code>false</code>), never the bases, and none without an app
-config. A preset's <code>inherits</code> is filled in from
-the user's own presets of its account and the slicer's <code>system/</code> presets
+config. A preset&rsquo;s <code>inherits</code> is filled in from
+the user&rsquo;s own presets of its account and the slicer&rsquo;s <code>system/</code> presets
 (those of its vendor folder first), up the chain, the nearer value
 winning; a base that is missing stays
 named and the report says so (as for a preset file). The templates a
-preset includes (<code>include</code>, mitcad#2008: a two-extruder printer's
-machine G-code, a filament's values per nozzle variant) are filled in
+preset includes (<code>include</code>, mitcad#2008: a two-extruder printer&rsquo;s
+machine G-code, a filament&rsquo;s values per nozzle variant) are filled in
 too, found by name as the bases are, each preset of the chain with its
-templates under its own values and over its base's, a later template's
-over an earlier one's, a template's own templates and base under its
-values; templates not found are reported as left out (&quot;the values …
-takes from its templates …&quot;), never as a complete import, and templates
-that include each other in a loop or nest deeper than 8 are the import's
+templates under its own values and over its base&rsquo;s, a later template&rsquo;s
+over an earlier one&rsquo;s, a template&rsquo;s own templates and base under its
+values; templates not found are reported as left out (&ldquo;the values …
+takes from its templates …&rdquo;), never as a complete import, and templates
+that include each other in a loop or nest deeper than 8 are the import&rsquo;s
 error. Every key comes
-through the chain, the filament's colour and temperatures as much as
+through the chain, the filament&rsquo;s colour and temperatures as much as
 the rest (mitcad#1053). A ticked preset
 whose kind and name the target has (<code>same</code>) either overrides that item
 (<code>same_name: override</code>: into a library its next version, as
 <code>edit_print_profile</code> / <code>edit_material</code> with <code>library</code>; into the design
-the design's item of that name; a filament's appearance with it) or comes in as a copy under the next
-free name (<code>copy</code>, the default: <code>Fine 2</code>, <code>Fine 3</code>, ...); two of one name
+the design&rsquo;s item of that name; a filament&rsquo;s appearance with it) or comes in as a copy under the next
+free name (<code>copy</code>, the default: <code>Fine 2</code>, <code>Fine 3</code>, &hellip;); two of one name
 in one import make the second a copy. New items get ids no library has
 for their kind, version 1. Into the design the whole import is one undo
 step <code>Import Presets of Bambu Studio</code>, the overrides with it; it chooses
 nothing.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

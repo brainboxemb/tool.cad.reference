@@ -8,15 +8,294 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad cam_operation_add – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/cam_operation_add.html" itemprop="url" />
+<title>cam_operation_add – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {“command”: “cam_operation_add”}.
+Field Type Required here Description / constraints cmd &#34;cam_operation_add&#34; Yes operation object Yes The operation’s fields: kind and tool needed; the optional values null to clear (model_reference {“section”: “CAM: setups, operations and machines”}) setup integer | string Yes The setup: its id (a number) or its name index integer No Its place in the setup’s order; last when left out; minimum: 0 Structure: operation coolant — string: The coolant; enum: [&#34;off&#34;, &#34;flood&#34;, &#34;mist&#34;, &#34;air&#34;] cutting — object: {spindle_rpm, feed, plunge_feed}, values; the tool’s where left out depths — object: {top, bottom, step_down}, values direction — string: The cutting direction; enum: [&#34;climb&#34;, &#34;conventional&#34;] entry — object \| null: {“kind”: “plunge”}, {“kind”: “ramp”, “angle”} or {“kind”: “helix”, “radius”, “angle”}; null clears it heights — object: {clearance, retract}, values inputs — array&lt;not specified&gt;: What it cuts: {“kind”: “stock”}, {“kind”: “face”, “body”, “face”}, {“kind”: “region”, “sketch”, “region”}, {“kind”: “edges”, “body”, “edges”}, {“kind”: “curves”, “sketch”, “curves”} or {“kind”: “point”, “at”}, each but the stock with its occurrence kind — object: {“type”: “facing”}, {“type”: “contour”, “side”: “outside” | “inside” | “on”}, {“type”: “pocket”}, {“type”: “drill”, “peck”, “chip_break”, “canned_cycle”}, {“type”: “adaptive”} or {“type”: “rest”, “from_tool”} type — string (required in this object): enum: [&#34;facing&#34;, &#34;contour&#34;, &#34;pocket&#34;, &#34;drill&#34;, &#34;adaptive&#34;, &#34;rest&#34;] lead — object \| null: Arcs into and out of a wall, {radius}; null clears it name — string: Its name; default the kind’s next (Pocket 2) spindle — string: The spindle’s direction; enum: [&#34;cw&#34;, &#34;ccw&#34;] stepover — number \| string: The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) stock_to_leave — number \| string: The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) suppressed — boolean: Suppressed tabs — object \| null: Holding tabs of a contour, {count, width, height}; null clears them tool — integer: The tool’s number in the setup’s machine’s library; minimum: 1 Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;cam_operation_add&#34;, &#34;operation&#34;: { &#34;inputs&#34;: [ { &#34;kind&#34;: &#34;region&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;kind&#34;: { &#34;type&#34;: &#34;pocket&#34; }, &#34;stepover&#34;: 2.5, &#34;tool&#34;: 1 }, &#34;setup&#34;: 1 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_operation_add\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;cam_operation_add&#34;, &#34;operation&#34;: { &#34;inputs&#34;: [ { &#34;kind&#34;: &#34;region&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;kind&#34;: { &#34;type&#34;: &#34;pocket&#34; }, &#34;stepover&#34;: 2.5, &#34;tool&#34;: 1 }, &#34;setup&#34;: 1 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;cam_operation_add&#34; }, &#34;index&#34;: { &#34;description&#34;: &#34;Its place in the setup&#39;s order; last when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;operation&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The operation&#39;s fields: kind and tool needed; the optional values null to clear (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;, &#34;properties&#34;: { &#34;coolant&#34;: { &#34;description&#34;: &#34;The coolant&#34;, &#34;enum&#34;: [ &#34;off&#34;, &#34;flood&#34;, &#34;mist&#34;, &#34;air&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cutting&#34;: { &#34;description&#34;: &#34;{spindle_rpm, feed, plunge_feed}, values; the tool&#39;s where left out&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;depths&#34;: { &#34;description&#34;: &#34;{top, bottom, step_down}, values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;The cutting direction&#34;, &#34;enum&#34;: [ &#34;climb&#34;, &#34;conventional&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;entry&#34;: { &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;plunge\&#34;}, {\&#34;kind\&#34;: \&#34;ramp\&#34;, \&#34;angle\&#34;} or {\&#34;kind\&#34;: \&#34;helix\&#34;, \&#34;radius\&#34;, \&#34;angle\&#34;}; null clears it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;heights&#34;: { &#34;description&#34;: &#34;{clearance, retract}, values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;inputs&#34;: { &#34;description&#34;: &#34;What it cuts: {\&#34;kind\&#34;: \&#34;stock\&#34;}, {\&#34;kind\&#34;: \&#34;face\&#34;, \&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;kind\&#34;: \&#34;region\&#34;, \&#34;sketch\&#34;, \&#34;region\&#34;}, {\&#34;kind\&#34;: \&#34;edges\&#34;, \&#34;body\&#34;, \&#34;edges\&#34;}, {\&#34;kind\&#34;: \&#34;curves\&#34;, \&#34;sketch\&#34;, \&#34;curves\&#34;} or {\&#34;kind\&#34;: \&#34;point\&#34;, \&#34;at\&#34;}, each but the stock with its occurrence&#34;, &#34;type&#34;: &#34;array&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;{\&#34;type\&#34;: \&#34;facing\&#34;}, {\&#34;type\&#34;: \&#34;contour\&#34;, \&#34;side\&#34;: \&#34;outside\&#34; | \&#34;inside\&#34; | \&#34;on\&#34;}, {\&#34;type\&#34;: \&#34;pocket\&#34;}, {\&#34;type\&#34;: \&#34;drill\&#34;, \&#34;peck\&#34;, \&#34;chip_break\&#34;, \&#34;canned_cycle\&#34;}, {\&#34;type\&#34;: \&#34;adaptive\&#34;} or {\&#34;type\&#34;: \&#34;rest\&#34;, \&#34;from_tool\&#34;}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;facing&#34;, &#34;contour&#34;, &#34;pocket&#34;, &#34;drill&#34;, &#34;adaptive&#34;, &#34;rest&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;lead&#34;: { &#34;description&#34;: &#34;Arcs into and out of a wall, {radius}; null clears it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the kind&#39;s next (Pocket 2)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spindle&#34;: { &#34;description&#34;: &#34;The spindle&#39;s direction&#34;, &#34;enum&#34;: [ &#34;cw&#34;, &#34;ccw&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;stepover&#34;: { &#34;description&#34;: &#34;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;stock_to_leave&#34;: { &#34;description&#34;: &#34;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;suppressed&#34;: { &#34;description&#34;: &#34;Suppressed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;tabs&#34;: { &#34;description&#34;: &#34;Holding tabs of a contour, {count, width, height}; null clears them&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;tool&#34;: { &#34;description&#34;: &#34;The tool&#39;s number in the setup&#39;s machine&#39;s library&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;setup&#34;: { &#34;description&#34;: &#34;The setup: its id (a number) or its name&#34;, &#34;type&#34;: [ &#34;integer&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;setup&#34;, &#34;operation&#34; ], &#34;title&#34;: &#34;cam_operation_add&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/cam_operation_add.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad cam_operation_add">
+<meta property="og:title" content="cam_operation_add">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+CAM: setups, operations and machines
+Schema-only JSON
+
+Native command JSON Schema
+    Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_operation_add&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;cam_operation_add&quot;
+					Yes
+					
+			
+			
+					operation
+					object
+					Yes
+					The operation&rsquo;s fields: kind and tool needed; the optional values null to clear (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: setups, operations and machines&rdquo;})
+			
+			
+					setup
+					integer | string
+					Yes
+					The setup: its id (a number) or its name
+			
+			
+					index
+					integer
+					No
+					Its place in the setup&rsquo;s order; last when left out; minimum: 0
+			
+	
+
+Structure: operation
+    
+coolant — string: The coolant; enum: [&quot;off&quot;, &quot;flood&quot;, &quot;mist&quot;, &quot;air&quot;]
+cutting — object: {spindle_rpm, feed, plunge_feed}, values; the tool&rsquo;s where left out
+depths — object: {top, bottom, step_down}, values
+direction — string: The cutting direction; enum: [&quot;climb&quot;, &quot;conventional&quot;]
+entry — object \| null: {&ldquo;kind&rdquo;: &ldquo;plunge&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;ramp&rdquo;, &ldquo;angle&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;helix&rdquo;, &ldquo;radius&rdquo;, &ldquo;angle&rdquo;}; null clears it
+heights — object: {clearance, retract}, values
+inputs — array&lt;not specified&gt;: What it cuts: {&ldquo;kind&rdquo;: &ldquo;stock&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;face&rdquo;, &ldquo;body&rdquo;, &ldquo;face&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;region&rdquo;, &ldquo;sketch&rdquo;, &ldquo;region&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;edges&rdquo;, &ldquo;body&rdquo;, &ldquo;edges&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;curves&rdquo;, &ldquo;sketch&rdquo;, &ldquo;curves&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;point&rdquo;, &ldquo;at&rdquo;}, each but the stock with its occurrence
+kind — object: {&ldquo;type&rdquo;: &ldquo;facing&rdquo;}, {&ldquo;type&rdquo;: &ldquo;contour&rdquo;, &ldquo;side&rdquo;: &ldquo;outside&rdquo; | &ldquo;inside&rdquo; | &ldquo;on&rdquo;}, {&ldquo;type&rdquo;: &ldquo;pocket&rdquo;}, {&ldquo;type&rdquo;: &ldquo;drill&rdquo;, &ldquo;peck&rdquo;, &ldquo;chip_break&rdquo;, &ldquo;canned_cycle&rdquo;}, {&ldquo;type&rdquo;: &ldquo;adaptive&rdquo;} or {&ldquo;type&rdquo;: &ldquo;rest&rdquo;, &ldquo;from_tool&rdquo;}
+
+type — string (required in this object): enum: [&quot;facing&quot;, &quot;contour&quot;, &quot;pocket&quot;, &quot;drill&quot;, &quot;adaptive&quot;, &quot;rest&quot;]
+
+
+lead — object \| null: Arcs into and out of a wall, {radius}; null clears it
+name — string: Its name; default the kind&rsquo;s next (Pocket 2)
+spindle — string: The spindle&rsquo;s direction; enum: [&quot;cw&quot;, &quot;ccw&quot;]
+stepover — number \| string: The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness &#43; 1&rdquo;)
+stock_to_leave — number \| string: The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness &#43; 1&rdquo;)
+suppressed — boolean: Suppressed
+tabs — object \| null: Holding tabs of a contour, {count, width, height}; null clears them
+tool — integer: The tool&rsquo;s number in the setup&rsquo;s machine&rsquo;s library; minimum: 1
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;cam_operation_add&#34;,
+    &#34;operation&#34;: {
+      &#34;inputs&#34;: [
+        {
+          &#34;kind&#34;: &#34;region&#34;,
+          &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;,
+          &#34;sketch&#34;: &#34;F1&#34;
+        }
+      ],
+      &#34;kind&#34;: {
+        &#34;type&#34;: &#34;pocket&#34;
+      },
+      &#34;stepover&#34;: 2.5,
+      &#34;tool&#34;: 1
+    },
+    &#34;setup&#34;: 1
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_operation_add\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;cam_operation_add&#34;,
+      &#34;operation&#34;: {
+        &#34;inputs&#34;: [
+          {
+            &#34;kind&#34;: &#34;region&#34;,
+            &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;,
+            &#34;sketch&#34;: &#34;F1&#34;
+          }
+        ],
+        &#34;kind&#34;: {
+          &#34;type&#34;: &#34;pocket&#34;
+        },
+        &#34;stepover&#34;: 2.5,
+        &#34;tool&#34;: 1
+      },
+      &#34;setup&#34;: 1
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;cam_operation_add&#34;
+    },
+    &#34;index&#34;: {
+      &#34;description&#34;: &#34;Its place in the setup&#39;s order; last when left out&#34;,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;operation&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The operation&#39;s fields: kind and tool needed; the optional values null to clear (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;,
+      &#34;properties&#34;: {
+        &#34;coolant&#34;: {
+          &#34;description&#34;: &#34;The coolant&#34;,
+          &#34;enum&#34;: [
+            &#34;off&#34;,
+            &#34;flood&#34;,
+            &#34;mist&#34;,
+            &#34;air&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;cutting&#34;: {
+          &#34;description&#34;: &#34;{spindle_rpm, feed, plunge_feed}, values; the tool&#39;s where left out&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;depths&#34;: {
+          &#34;description&#34;: &#34;{top, bottom, step_down}, values&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;direction&#34;: {
+          &#34;description&#34;: &#34;The cutting direction&#34;,
+          &#34;enum&#34;: [
+            &#34;climb&#34;,
+            &#34;conventional&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;entry&#34;: {
+          &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;plunge\&#34;}, {\&#34;kind\&#34;: \&#34;ramp\&#34;, \&#34;angle\&#34;} or {\&#34;kind\&#34;: \&#34;helix\&#34;, \&#34;radius\&#34;, \&#34;angle\&#34;}; null clears it&#34;,
+          &#34;type&#34;: [
+            &#34;object&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;heights&#34;: {
+          &#34;description&#34;: &#34;{clearance, retract}, values&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;inputs&#34;: {
+          &#34;description&#34;: &#34;What it cuts: {\&#34;kind\&#34;: \&#34;stock\&#34;}, {\&#34;kind\&#34;: \&#34;face\&#34;, \&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;kind\&#34;: \&#34;region\&#34;, \&#34;sketch\&#34;, \&#34;region\&#34;}, {\&#34;kind\&#34;: \&#34;edges\&#34;, \&#34;body\&#34;, \&#34;edges\&#34;}, {\&#34;kind\&#34;: \&#34;curves\&#34;, \&#34;sketch\&#34;, \&#34;curves\&#34;} or {\&#34;kind\&#34;: \&#34;point\&#34;, \&#34;at\&#34;}, each but the stock with its occurrence&#34;,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;kind&#34;: {
+          &#34;description&#34;: &#34;{\&#34;type\&#34;: \&#34;facing\&#34;}, {\&#34;type\&#34;: \&#34;contour\&#34;, \&#34;side\&#34;: \&#34;outside\&#34; | \&#34;inside\&#34; | \&#34;on\&#34;}, {\&#34;type\&#34;: \&#34;pocket\&#34;}, {\&#34;type\&#34;: \&#34;drill\&#34;, \&#34;peck\&#34;, \&#34;chip_break\&#34;, \&#34;canned_cycle\&#34;}, {\&#34;type\&#34;: \&#34;adaptive\&#34;} or {\&#34;type\&#34;: \&#34;rest\&#34;, \&#34;from_tool\&#34;}&#34;,
+          &#34;properties&#34;: {
+            &#34;type&#34;: {
+              &#34;enum&#34;: [
+                &#34;facing&#34;,
+                &#34;contour&#34;,
+                &#34;pocket&#34;,
+                &#34;drill&#34;,
+                &#34;adaptive&#34;,
+                &#34;rest&#34;
+              ],
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;type&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;lead&#34;: {
+          &#34;description&#34;: &#34;Arcs into and out of a wall, {radius}; null clears it&#34;,
+          &#34;type&#34;: [
+            &#34;object&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;name&#34;: {
+          &#34;description&#34;: &#34;Its name; default the kind&#39;s next (Pocket 2)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;spindle&#34;: {
+          &#34;description&#34;: &#34;The spindle&#39;s direction&#34;,
+          &#34;enum&#34;: [
+            &#34;cw&#34;,
+            &#34;ccw&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;stepover&#34;: {
+          &#34;description&#34;: &#34;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;stock_to_leave&#34;: {
+          &#34;description&#34;: &#34;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;suppressed&#34;: {
+          &#34;description&#34;: &#34;Suppressed&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;tabs&#34;: {
+          &#34;description&#34;: &#34;Holding tabs of a contour, {count, width, height}; null clears them&#34;,
+          &#34;type&#34;: [
+            &#34;object&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;tool&#34;: {
+          &#34;description&#34;: &#34;The tool&#39;s number in the setup&#39;s machine&#39;s library&#34;,
+          &#34;minimum&#34;: 1,
+          &#34;type&#34;: &#34;integer&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;setup&#34;: {
+      &#34;description&#34;: &#34;The setup: its id (a number) or its name&#34;,
+      &#34;type&#34;: [
+        &#34;integer&#34;,
+        &#34;string&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;setup&#34;,
+    &#34;operation&#34;
+  ],
+  &#34;title&#34;: &#34;cam_operation_add&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +308,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad cam_operation_add">
+	<meta itemprop="name" content="cam_operation_add">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {“command”: “cam_operation_add”}.
+Field Type Required here Description / constraints cmd &#34;cam_operation_add&#34; Yes operation object Yes The operation’s fields: kind and tool needed; the optional values null to clear (model_reference {“section”: “CAM: setups, operations and machines”}) setup integer | string Yes The setup: its id (a number) or its name index integer No Its place in the setup’s order; last when left out; minimum: 0 Structure: operation coolant — string: The coolant; enum: [&#34;off&#34;, &#34;flood&#34;, &#34;mist&#34;, &#34;air&#34;] cutting — object: {spindle_rpm, feed, plunge_feed}, values; the tool’s where left out depths — object: {top, bottom, step_down}, values direction — string: The cutting direction; enum: [&#34;climb&#34;, &#34;conventional&#34;] entry — object \| null: {“kind”: “plunge”}, {“kind”: “ramp”, “angle”} or {“kind”: “helix”, “radius”, “angle”}; null clears it heights — object: {clearance, retract}, values inputs — array&lt;not specified&gt;: What it cuts: {“kind”: “stock”}, {“kind”: “face”, “body”, “face”}, {“kind”: “region”, “sketch”, “region”}, {“kind”: “edges”, “body”, “edges”}, {“kind”: “curves”, “sketch”, “curves”} or {“kind”: “point”, “at”}, each but the stock with its occurrence kind — object: {“type”: “facing”}, {“type”: “contour”, “side”: “outside” | “inside” | “on”}, {“type”: “pocket”}, {“type”: “drill”, “peck”, “chip_break”, “canned_cycle”}, {“type”: “adaptive”} or {“type”: “rest”, “from_tool”} type — string (required in this object): enum: [&#34;facing&#34;, &#34;contour&#34;, &#34;pocket&#34;, &#34;drill&#34;, &#34;adaptive&#34;, &#34;rest&#34;] lead — object \| null: Arcs into and out of a wall, {radius}; null clears it name — string: Its name; default the kind’s next (Pocket 2) spindle — string: The spindle’s direction; enum: [&#34;cw&#34;, &#34;ccw&#34;] stepover — number \| string: The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) stock_to_leave — number \| string: The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) suppressed — boolean: Suppressed tabs — object \| null: Holding tabs of a contour, {count, width, height}; null clears them tool — integer: The tool’s number in the setup’s machine’s library; minimum: 1 Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;cam_operation_add&#34;, &#34;operation&#34;: { &#34;inputs&#34;: [ { &#34;kind&#34;: &#34;region&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;kind&#34;: { &#34;type&#34;: &#34;pocket&#34; }, &#34;stepover&#34;: 2.5, &#34;tool&#34;: 1 }, &#34;setup&#34;: 1 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_operation_add\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;cam_operation_add&#34;, &#34;operation&#34;: { &#34;inputs&#34;: [ { &#34;kind&#34;: &#34;region&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;kind&#34;: { &#34;type&#34;: &#34;pocket&#34; }, &#34;stepover&#34;: 2.5, &#34;tool&#34;: 1 }, &#34;setup&#34;: 1 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;cam_operation_add&#34; }, &#34;index&#34;: { &#34;description&#34;: &#34;Its place in the setup&#39;s order; last when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;operation&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The operation&#39;s fields: kind and tool needed; the optional values null to clear (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;, &#34;properties&#34;: { &#34;coolant&#34;: { &#34;description&#34;: &#34;The coolant&#34;, &#34;enum&#34;: [ &#34;off&#34;, &#34;flood&#34;, &#34;mist&#34;, &#34;air&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cutting&#34;: { &#34;description&#34;: &#34;{spindle_rpm, feed, plunge_feed}, values; the tool&#39;s where left out&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;depths&#34;: { &#34;description&#34;: &#34;{top, bottom, step_down}, values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;The cutting direction&#34;, &#34;enum&#34;: [ &#34;climb&#34;, &#34;conventional&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;entry&#34;: { &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;plunge\&#34;}, {\&#34;kind\&#34;: \&#34;ramp\&#34;, \&#34;angle\&#34;} or {\&#34;kind\&#34;: \&#34;helix\&#34;, \&#34;radius\&#34;, \&#34;angle\&#34;}; null clears it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;heights&#34;: { &#34;description&#34;: &#34;{clearance, retract}, values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;inputs&#34;: { &#34;description&#34;: &#34;What it cuts: {\&#34;kind\&#34;: \&#34;stock\&#34;}, {\&#34;kind\&#34;: \&#34;face\&#34;, \&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;kind\&#34;: \&#34;region\&#34;, \&#34;sketch\&#34;, \&#34;region\&#34;}, {\&#34;kind\&#34;: \&#34;edges\&#34;, \&#34;body\&#34;, \&#34;edges\&#34;}, {\&#34;kind\&#34;: \&#34;curves\&#34;, \&#34;sketch\&#34;, \&#34;curves\&#34;} or {\&#34;kind\&#34;: \&#34;point\&#34;, \&#34;at\&#34;}, each but the stock with its occurrence&#34;, &#34;type&#34;: &#34;array&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;{\&#34;type\&#34;: \&#34;facing\&#34;}, {\&#34;type\&#34;: \&#34;contour\&#34;, \&#34;side\&#34;: \&#34;outside\&#34; | \&#34;inside\&#34; | \&#34;on\&#34;}, {\&#34;type\&#34;: \&#34;pocket\&#34;}, {\&#34;type\&#34;: \&#34;drill\&#34;, \&#34;peck\&#34;, \&#34;chip_break\&#34;, \&#34;canned_cycle\&#34;}, {\&#34;type\&#34;: \&#34;adaptive\&#34;} or {\&#34;type\&#34;: \&#34;rest\&#34;, \&#34;from_tool\&#34;}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;facing&#34;, &#34;contour&#34;, &#34;pocket&#34;, &#34;drill&#34;, &#34;adaptive&#34;, &#34;rest&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;lead&#34;: { &#34;description&#34;: &#34;Arcs into and out of a wall, {radius}; null clears it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the kind&#39;s next (Pocket 2)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spindle&#34;: { &#34;description&#34;: &#34;The spindle&#39;s direction&#34;, &#34;enum&#34;: [ &#34;cw&#34;, &#34;ccw&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;stepover&#34;: { &#34;description&#34;: &#34;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;stock_to_leave&#34;: { &#34;description&#34;: &#34;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;suppressed&#34;: { &#34;description&#34;: &#34;Suppressed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;tabs&#34;: { &#34;description&#34;: &#34;Holding tabs of a contour, {count, width, height}; null clears them&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;tool&#34;: { &#34;description&#34;: &#34;The tool&#39;s number in the setup&#39;s machine&#39;s library&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;setup&#34;: { &#34;description&#34;: &#34;The setup: its id (a number) or its name&#34;, &#34;type&#34;: [ &#34;integer&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;setup&#34;, &#34;operation&#34; ], &#34;title&#34;: &#34;cam_operation_add&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1071">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad cam_operation_add">
+	<meta name="twitter:title" content="cam_operation_add">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {“command”: “cam_operation_add”}.
+Field Type Required here Description / constraints cmd &#34;cam_operation_add&#34; Yes operation object Yes The operation’s fields: kind and tool needed; the optional values null to clear (model_reference {“section”: “CAM: setups, operations and machines”}) setup integer | string Yes The setup: its id (a number) or its name index integer No Its place in the setup’s order; last when left out; minimum: 0 Structure: operation coolant — string: The coolant; enum: [&#34;off&#34;, &#34;flood&#34;, &#34;mist&#34;, &#34;air&#34;] cutting — object: {spindle_rpm, feed, plunge_feed}, values; the tool’s where left out depths — object: {top, bottom, step_down}, values direction — string: The cutting direction; enum: [&#34;climb&#34;, &#34;conventional&#34;] entry — object \| null: {“kind”: “plunge”}, {“kind”: “ramp”, “angle”} or {“kind”: “helix”, “radius”, “angle”}; null clears it heights — object: {clearance, retract}, values inputs — array&lt;not specified&gt;: What it cuts: {“kind”: “stock”}, {“kind”: “face”, “body”, “face”}, {“kind”: “region”, “sketch”, “region”}, {“kind”: “edges”, “body”, “edges”}, {“kind”: “curves”, “sketch”, “curves”} or {“kind”: “point”, “at”}, each but the stock with its occurrence kind — object: {“type”: “facing”}, {“type”: “contour”, “side”: “outside” | “inside” | “on”}, {“type”: “pocket”}, {“type”: “drill”, “peck”, “chip_break”, “canned_cycle”}, {“type”: “adaptive”} or {“type”: “rest”, “from_tool”} type — string (required in this object): enum: [&#34;facing&#34;, &#34;contour&#34;, &#34;pocket&#34;, &#34;drill&#34;, &#34;adaptive&#34;, &#34;rest&#34;] lead — object \| null: Arcs into and out of a wall, {radius}; null clears it name — string: Its name; default the kind’s next (Pocket 2) spindle — string: The spindle’s direction; enum: [&#34;cw&#34;, &#34;ccw&#34;] stepover — number \| string: The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) stock_to_leave — number \| string: The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design’s units), or an expression with units (“0.25 in”, “thickness &#43; 1”) suppressed — boolean: Suppressed tabs — object \| null: Holding tabs of a contour, {count, width, height}; null clears them tool — integer: The tool’s number in the setup’s machine’s library; minimum: 1 Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;cam_operation_add&#34;, &#34;operation&#34;: { &#34;inputs&#34;: [ { &#34;kind&#34;: &#34;region&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;kind&#34;: { &#34;type&#34;: &#34;pocket&#34; }, &#34;stepover&#34;: 2.5, &#34;tool&#34;: 1 }, &#34;setup&#34;: 1 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_operation_add\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;cam_operation_add&#34;, &#34;operation&#34;: { &#34;inputs&#34;: [ { &#34;kind&#34;: &#34;region&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;kind&#34;: { &#34;type&#34;: &#34;pocket&#34; }, &#34;stepover&#34;: 2.5, &#34;tool&#34;: 1 }, &#34;setup&#34;: 1 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;cam_operation_add&#34; }, &#34;index&#34;: { &#34;description&#34;: &#34;Its place in the setup&#39;s order; last when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;operation&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The operation&#39;s fields: kind and tool needed; the optional values null to clear (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;, &#34;properties&#34;: { &#34;coolant&#34;: { &#34;description&#34;: &#34;The coolant&#34;, &#34;enum&#34;: [ &#34;off&#34;, &#34;flood&#34;, &#34;mist&#34;, &#34;air&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cutting&#34;: { &#34;description&#34;: &#34;{spindle_rpm, feed, plunge_feed}, values; the tool&#39;s where left out&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;depths&#34;: { &#34;description&#34;: &#34;{top, bottom, step_down}, values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;The cutting direction&#34;, &#34;enum&#34;: [ &#34;climb&#34;, &#34;conventional&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;entry&#34;: { &#34;description&#34;: &#34;{\&#34;kind\&#34;: \&#34;plunge\&#34;}, {\&#34;kind\&#34;: \&#34;ramp\&#34;, \&#34;angle\&#34;} or {\&#34;kind\&#34;: \&#34;helix\&#34;, \&#34;radius\&#34;, \&#34;angle\&#34;}; null clears it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;heights&#34;: { &#34;description&#34;: &#34;{clearance, retract}, values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;inputs&#34;: { &#34;description&#34;: &#34;What it cuts: {\&#34;kind\&#34;: \&#34;stock\&#34;}, {\&#34;kind\&#34;: \&#34;face\&#34;, \&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;kind\&#34;: \&#34;region\&#34;, \&#34;sketch\&#34;, \&#34;region\&#34;}, {\&#34;kind\&#34;: \&#34;edges\&#34;, \&#34;body\&#34;, \&#34;edges\&#34;}, {\&#34;kind\&#34;: \&#34;curves\&#34;, \&#34;sketch\&#34;, \&#34;curves\&#34;} or {\&#34;kind\&#34;: \&#34;point\&#34;, \&#34;at\&#34;}, each but the stock with its occurrence&#34;, &#34;type&#34;: &#34;array&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;{\&#34;type\&#34;: \&#34;facing\&#34;}, {\&#34;type\&#34;: \&#34;contour\&#34;, \&#34;side\&#34;: \&#34;outside\&#34; | \&#34;inside\&#34; | \&#34;on\&#34;}, {\&#34;type\&#34;: \&#34;pocket\&#34;}, {\&#34;type\&#34;: \&#34;drill\&#34;, \&#34;peck\&#34;, \&#34;chip_break\&#34;, \&#34;canned_cycle\&#34;}, {\&#34;type\&#34;: \&#34;adaptive\&#34;} or {\&#34;type\&#34;: \&#34;rest\&#34;, \&#34;from_tool\&#34;}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;facing&#34;, &#34;contour&#34;, &#34;pocket&#34;, &#34;drill&#34;, &#34;adaptive&#34;, &#34;rest&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;lead&#34;: { &#34;description&#34;: &#34;Arcs into and out of a wall, {radius}; null clears it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the kind&#39;s next (Pocket 2)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spindle&#34;: { &#34;description&#34;: &#34;The spindle&#39;s direction&#34;, &#34;enum&#34;: [ &#34;cw&#34;, &#34;ccw&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;stepover&#34;: { &#34;description&#34;: &#34;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;stock_to_leave&#34;: { &#34;description&#34;: &#34;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness &#43; 1\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;suppressed&#34;: { &#34;description&#34;: &#34;Suppressed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;tabs&#34;: { &#34;description&#34;: &#34;Holding tabs of a contour, {count, width, height}; null clears them&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;tool&#34;: { &#34;description&#34;: &#34;The tool&#39;s number in the setup&#39;s machine&#39;s library&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;setup&#34;: { &#34;description&#34;: &#34;The setup: its id (a number) or its name&#34;, &#34;type&#34;: [ &#34;integer&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;setup&#34;, &#34;operation&#34; ], &#34;title&#34;: &#34;cam_operation_add&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,223 +431,375 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_operation_add.json">Native JSON</a></nav><h1>cam_operation_add</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/cam_operation_add.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {&quot;command&quot;: &quot;cam_operation_add&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;cam_operation_add&quot;</code></td><td></td></tr><tr><td><code>operation</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The operation&#x27;s fields: kind and tool needed; the optional values null to clear (model_reference {&quot;section&quot;: &quot;CAM: setups, operations and machines&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>coolant</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The coolant</div><div class="field-notes">Values: <code>&quot;off&quot;</code>, <code>&quot;flood&quot;</code>, <code>&quot;mist&quot;</code>, <code>&quot;air&quot;</code></div></li><li><code>cutting</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">{spindle_rpm, feed, plunge_feed}, values; the tool&#x27;s where left out</div></li><li><code>depths</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">{top, bottom, step_down}, values</div></li><li><code>direction</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The cutting direction</div><div class="field-notes">Values: <code>&quot;climb&quot;</code>, <code>&quot;conventional&quot;</code></div></li><li><code>entry</code> <span class="nested-type"><code>object | null</code></span> <div class="nested-description">{&quot;kind&quot;: &quot;plunge&quot;}, {&quot;kind&quot;: &quot;ramp&quot;, &quot;angle&quot;} or {&quot;kind&quot;: &quot;helix&quot;, &quot;radius&quot;, &quot;angle&quot;}; null clears it</div></li><li><code>heights</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">{clearance, retract}, values</div></li><li><code>inputs</code> <span class="nested-type"><code>array&lt;not specified&gt;</code></span> <div class="nested-description">What it cuts: {&quot;kind&quot;: &quot;stock&quot;}, {&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;}, {&quot;kind&quot;: &quot;region&quot;, &quot;sketch&quot;, &quot;region&quot;}, {&quot;kind&quot;: &quot;edges&quot;, &quot;body&quot;, &quot;edges&quot;}, {&quot;kind&quot;: &quot;curves&quot;, &quot;sketch&quot;, &quot;curves&quot;} or {&quot;kind&quot;: &quot;point&quot;, &quot;at&quot;}, each but the stock with its occurrence</div></li><li><code>kind</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">{&quot;type&quot;: &quot;facing&quot;}, {&quot;type&quot;: &quot;contour&quot;, &quot;side&quot;: &quot;outside&quot; | &quot;inside&quot; | &quot;on&quot;}, {&quot;type&quot;: &quot;pocket&quot;}, {&quot;type&quot;: &quot;drill&quot;, &quot;peck&quot;, &quot;chip_break&quot;, &quot;canned_cycle&quot;}, {&quot;type&quot;: &quot;adaptive&quot;} or {&quot;type&quot;: &quot;rest&quot;, &quot;from_tool&quot;}</div><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;facing&quot;</code>, <code>&quot;contour&quot;</code>, <code>&quot;pocket&quot;</code>, <code>&quot;drill&quot;</code>, <code>&quot;adaptive&quot;</code>, <code>&quot;rest&quot;</code></div></li></ul></li><li><code>lead</code> <span class="nested-type"><code>object | null</code></span> <div class="nested-description">Arcs into and out of a wall, {radius}; null clears it</div></li><li><code>name</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Its name; default the kind&#x27;s next (Pocket 2)</div></li><li><code>spindle</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The spindle&#x27;s direction</div><div class="field-notes">Values: <code>&quot;cw&quot;</code>, <code>&quot;ccw&quot;</code></div></li><li><code>stepover</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (&quot;0.25 in&quot;, &quot;thickness + 1&quot;)</div></li><li><code>stock_to_leave</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (&quot;0.25 in&quot;, &quot;thickness + 1&quot;)</div></li><li><code>suppressed</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Suppressed</div></li><li><code>tabs</code> <span class="nested-type"><code>object | null</code></span> <div class="nested-description">Holding tabs of a contour, {count, width, height}; null clears them</div></li><li><code>tool</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">The tool&#x27;s number in the setup&#x27;s machine&#x27;s library</div></li></ul></details></td></tr><tr><td><code>setup</code><br><span class="required-badge">Required</span></td><td><code>integer | string</code></td><td>The setup: its id (a number) or its name</td></tr><tr><td><code>index</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>Its place in the setup&#x27;s order; last when left out<div class="field-notes">minimum: <code>0</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;cam_operation_add&quot;,
-    &quot;operation&quot;: {
-      &quot;inputs&quot;: [
-        {
-          &quot;kind&quot;: &quot;region&quot;,
-          &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
-          &quot;sketch&quot;: &quot;F1&quot;
-        }
-      ],
-      &quot;kind&quot;: {
-        &quot;type&quot;: &quot;pocket&quot;
-      },
-      &quot;stepover&quot;: 2.5,
-      &quot;tool&quot;: 1
-    },
-    &quot;setup&quot;: 1
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_operation_add\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;cam_operation_add&quot;,
-      &quot;operation&quot;: {
-        &quot;inputs&quot;: [
-          {
-            &quot;kind&quot;: &quot;region&quot;,
-            &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
-            &quot;sketch&quot;: &quot;F1&quot;
-          }
-        ],
-        &quot;kind&quot;: {
-          &quot;type&quot;: &quot;pocket&quot;
-        },
-        &quot;stepover&quot;: 2.5,
-        &quot;tool&quot;: 1
-      },
-      &quot;setup&quot;: 1
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;cam_operation_add&quot;
-    },
-    &quot;index&quot;: {
-      &quot;description&quot;: &quot;Its place in the setup&#x27;s order; last when left out&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;operation&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The operation&#x27;s fields: kind and tool needed; the optional values null to clear (model_reference {\&quot;section\&quot;: \&quot;CAM: setups, operations and machines\&quot;})&quot;,
-      &quot;properties&quot;: {
-        &quot;coolant&quot;: {
-          &quot;description&quot;: &quot;The coolant&quot;,
-          &quot;enum&quot;: [
-            &quot;off&quot;,
-            &quot;flood&quot;,
-            &quot;mist&quot;,
-            &quot;air&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;cutting&quot;: {
-          &quot;description&quot;: &quot;{spindle_rpm, feed, plunge_feed}, values; the tool&#x27;s where left out&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;depths&quot;: {
-          &quot;description&quot;: &quot;{top, bottom, step_down}, values&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;direction&quot;: {
-          &quot;description&quot;: &quot;The cutting direction&quot;,
-          &quot;enum&quot;: [
-            &quot;climb&quot;,
-            &quot;conventional&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;entry&quot;: {
-          &quot;description&quot;: &quot;{\&quot;kind\&quot;: \&quot;plunge\&quot;}, {\&quot;kind\&quot;: \&quot;ramp\&quot;, \&quot;angle\&quot;} or {\&quot;kind\&quot;: \&quot;helix\&quot;, \&quot;radius\&quot;, \&quot;angle\&quot;}; null clears it&quot;,
-          &quot;type&quot;: [
-            &quot;object&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;heights&quot;: {
-          &quot;description&quot;: &quot;{clearance, retract}, values&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;inputs&quot;: {
-          &quot;description&quot;: &quot;What it cuts: {\&quot;kind\&quot;: \&quot;stock\&quot;}, {\&quot;kind\&quot;: \&quot;face\&quot;, \&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;kind\&quot;: \&quot;region\&quot;, \&quot;sketch\&quot;, \&quot;region\&quot;}, {\&quot;kind\&quot;: \&quot;edges\&quot;, \&quot;body\&quot;, \&quot;edges\&quot;}, {\&quot;kind\&quot;: \&quot;curves\&quot;, \&quot;sketch\&quot;, \&quot;curves\&quot;} or {\&quot;kind\&quot;: \&quot;point\&quot;, \&quot;at\&quot;}, each but the stock with its occurrence&quot;,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;kind&quot;: {
-          &quot;description&quot;: &quot;{\&quot;type\&quot;: \&quot;facing\&quot;}, {\&quot;type\&quot;: \&quot;contour\&quot;, \&quot;side\&quot;: \&quot;outside\&quot; | \&quot;inside\&quot; | \&quot;on\&quot;}, {\&quot;type\&quot;: \&quot;pocket\&quot;}, {\&quot;type\&quot;: \&quot;drill\&quot;, \&quot;peck\&quot;, \&quot;chip_break\&quot;, \&quot;canned_cycle\&quot;}, {\&quot;type\&quot;: \&quot;adaptive\&quot;} or {\&quot;type\&quot;: \&quot;rest\&quot;, \&quot;from_tool\&quot;}&quot;,
-          &quot;properties&quot;: {
-            &quot;type&quot;: {
-              &quot;enum&quot;: [
-                &quot;facing&quot;,
-                &quot;contour&quot;,
-                &quot;pocket&quot;,
-                &quot;drill&quot;,
-                &quot;adaptive&quot;,
-                &quot;rest&quot;
-              ],
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;type&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;lead&quot;: {
-          &quot;description&quot;: &quot;Arcs into and out of a wall, {radius}; null clears it&quot;,
-          &quot;type&quot;: [
-            &quot;object&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;Its name; default the kind&#x27;s next (Pocket 2)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;spindle&quot;: {
-          &quot;description&quot;: &quot;The spindle&#x27;s direction&quot;,
-          &quot;enum&quot;: [
-            &quot;cw&quot;,
-            &quot;ccw&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;stepover&quot;: {
-          &quot;description&quot;: &quot;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;stock_to_leave&quot;: {
-          &quot;description&quot;: &quot;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;suppressed&quot;: {
-          &quot;description&quot;: &quot;Suppressed&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;tabs&quot;: {
-          &quot;description&quot;: &quot;Holding tabs of a contour, {count, width, height}; null clears them&quot;,
-          &quot;type&quot;: [
-            &quot;object&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;tool&quot;: {
-          &quot;description&quot;: &quot;The tool&#x27;s number in the setup&#x27;s machine&#x27;s library&quot;,
-          &quot;minimum&quot;: 1,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;setup&quot;: {
-      &quot;description&quot;: &quot;The setup: its id (a number) or its name&quot;,
-      &quot;type&quot;: [
-        &quot;integer&quot;,
-        &quot;string&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;setup&quot;,
-    &quot;operation&quot;
-  ],
-  &quot;title&quot;: &quot;cam_operation_add&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>CAM: setups, operations and machines</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>cam_operation_add</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/cam_operation_add.json">Native JSON</a>
+</p>
+<p>CAM: setups, operations and machines</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/cam_operation_add.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_operation_add&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cam_operation_add</code></td>
-<td><code>setup</code>, <code>operation</code> (<code>kind</code> and <code>tool</code> needed; the fields above), <code>index</code> (last when left out)</td>
-<td><code>{&quot;operation&quot;: id}</code>; named <code>Pocket 2</code> and the like unless <code>name</code>; undo <code>Add CAM Operation</code>. Refused: a tool the setup's machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;cam_operation_add&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>operation</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The operation&rsquo;s fields: kind and tool needed; the optional values null to clear (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: setups, operations and machines&rdquo;})</td>
+			</tr>
+			<tr>
+					<td><code>setup</code></td>
+					<td><code>integer | string</code></td>
+					<td>Yes</td>
+					<td>The setup: its id (a number) or its name</td>
+			</tr>
+			<tr>
+					<td><code>index</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>Its place in the setup&rsquo;s order; last when left out; minimum: <code>0</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>CAM: 3-axis operations</h2>
-<p>mitcad#1013, phase 3 (<code>core/cam/src/ops/surface.rs</code>, <code>raster.rs</code>,
+<h3 data-hextra-search-id="structure-operation">Structure: <code>operation</code><span class="hx:absolute hx:-mt-20" id="structure-operation"></span>
+    <a href="#structure-operation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>coolant</code> — <code>string</code>: The coolant; enum: <code>[&quot;off&quot;, &quot;flood&quot;, &quot;mist&quot;, &quot;air&quot;]</code></li>
+<li><code>cutting</code> — <code>object</code>: {spindle_rpm, feed, plunge_feed}, values; the tool&rsquo;s where left out</li>
+<li><code>depths</code> — <code>object</code>: {top, bottom, step_down}, values</li>
+<li><code>direction</code> — <code>string</code>: The cutting direction; enum: <code>[&quot;climb&quot;, &quot;conventional&quot;]</code></li>
+<li><code>entry</code> — <code>object \| null</code>: {&ldquo;kind&rdquo;: &ldquo;plunge&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;ramp&rdquo;, &ldquo;angle&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;helix&rdquo;, &ldquo;radius&rdquo;, &ldquo;angle&rdquo;}; null clears it</li>
+<li><code>heights</code> — <code>object</code>: {clearance, retract}, values</li>
+<li><code>inputs</code> — <code>array&lt;not specified&gt;</code>: What it cuts: {&ldquo;kind&rdquo;: &ldquo;stock&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;face&rdquo;, &ldquo;body&rdquo;, &ldquo;face&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;region&rdquo;, &ldquo;sketch&rdquo;, &ldquo;region&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;edges&rdquo;, &ldquo;body&rdquo;, &ldquo;edges&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;curves&rdquo;, &ldquo;sketch&rdquo;, &ldquo;curves&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;point&rdquo;, &ldquo;at&rdquo;}, each but the stock with its occurrence</li>
+<li><code>kind</code> — <code>object</code>: {&ldquo;type&rdquo;: &ldquo;facing&rdquo;}, {&ldquo;type&rdquo;: &ldquo;contour&rdquo;, &ldquo;side&rdquo;: &ldquo;outside&rdquo; | &ldquo;inside&rdquo; | &ldquo;on&rdquo;}, {&ldquo;type&rdquo;: &ldquo;pocket&rdquo;}, {&ldquo;type&rdquo;: &ldquo;drill&rdquo;, &ldquo;peck&rdquo;, &ldquo;chip_break&rdquo;, &ldquo;canned_cycle&rdquo;}, {&ldquo;type&rdquo;: &ldquo;adaptive&rdquo;} or {&ldquo;type&rdquo;: &ldquo;rest&rdquo;, &ldquo;from_tool&rdquo;}
+<ul>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;facing&quot;, &quot;contour&quot;, &quot;pocket&quot;, &quot;drill&quot;, &quot;adaptive&quot;, &quot;rest&quot;]</code></li>
+</ul>
+</li>
+<li><code>lead</code> — <code>object \| null</code>: Arcs into and out of a wall, {radius}; null clears it</li>
+<li><code>name</code> — <code>string</code>: Its name; default the kind&rsquo;s next (Pocket 2)</li>
+<li><code>spindle</code> — <code>string</code>: The spindle&rsquo;s direction; enum: <code>[&quot;cw&quot;, &quot;ccw&quot;]</code></li>
+<li><code>stepover</code> — <code>number \| string</code>: The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>stock_to_leave</code> — <code>number \| string</code>: The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>suppressed</code> — <code>boolean</code>: Suppressed</li>
+<li><code>tabs</code> — <code>object \| null</code>: Holding tabs of a contour, {count, width, height}; null clears them</li>
+<li><code>tool</code> — <code>integer</code>: The tool&rsquo;s number in the setup&rsquo;s machine&rsquo;s library; minimum: <code>1</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_operation_add&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;operation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;inputs&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;region&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;pocket&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;stepover&#34;</span>: <span style="color:#ae81ff">2.5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;tool&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;setup&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_operation_add\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_operation_add&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;operation&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;inputs&#34;</span>: [
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;region&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;pocket&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;stepover&#34;</span>: <span style="color:#ae81ff">2.5</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;tool&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;setup&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;cam_operation_add&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;index&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its place in the setup&#39;s order; last when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;operation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The operation&#39;s fields: kind and tool needed; the optional values null to clear (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;coolant&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The coolant&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;off&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;flood&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mist&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;air&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{spindle_rpm, feed, plunge_feed}, values; the tool&#39;s where left out&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;depths&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{top, bottom, step_down}, values&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The cutting direction&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;climb&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;conventional&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;entry&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{\&#34;kind\&#34;: \&#34;plunge\&#34;}, {\&#34;kind\&#34;: \&#34;ramp\&#34;, \&#34;angle\&#34;} or {\&#34;kind\&#34;: \&#34;helix\&#34;, \&#34;radius\&#34;, \&#34;angle\&#34;}; null clears it&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;heights&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{clearance, retract}, values&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;inputs&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it cuts: {\&#34;kind\&#34;: \&#34;stock\&#34;}, {\&#34;kind\&#34;: \&#34;face\&#34;, \&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;kind\&#34;: \&#34;region\&#34;, \&#34;sketch\&#34;, \&#34;region\&#34;}, {\&#34;kind\&#34;: \&#34;edges\&#34;, \&#34;body\&#34;, \&#34;edges\&#34;}, {\&#34;kind\&#34;: \&#34;curves\&#34;, \&#34;sketch\&#34;, \&#34;curves\&#34;} or {\&#34;kind\&#34;: \&#34;point\&#34;, \&#34;at\&#34;}, each but the stock with its occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{\&#34;type\&#34;: \&#34;facing\&#34;}, {\&#34;type\&#34;: \&#34;contour\&#34;, \&#34;side\&#34;: \&#34;outside\&#34; | \&#34;inside\&#34; | \&#34;on\&#34;}, {\&#34;type\&#34;: \&#34;pocket\&#34;}, {\&#34;type\&#34;: \&#34;drill\&#34;, \&#34;peck\&#34;, \&#34;chip_break\&#34;, \&#34;canned_cycle\&#34;}, {\&#34;type\&#34;: \&#34;adaptive\&#34;} or {\&#34;type\&#34;: \&#34;rest\&#34;, \&#34;from_tool\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;facing&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;contour&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;pocket&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;drill&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;adaptive&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;rest&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;lead&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Arcs into and out of a wall, {radius}; null clears it&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; default the kind&#39;s next (Pocket 2)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;spindle&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The spindle&#39;s direction&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cw&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ccw&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;stepover&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;stock_to_leave&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;suppressed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Suppressed&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;tabs&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Holding tabs of a contour, {count, width, height}; null clears them&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The tool&#39;s number in the setup&#39;s machine&#39;s library&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;setup&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The setup: its id (a number) or its name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;setup&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;operation&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;cam_operation_add&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: setups, operations and machines</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_operation_add</code></td>
+					<td><code>setup</code>, <code>operation</code> (<code>kind</code> and <code>tool</code> needed; the fields above), <code>index</code> (last when left out)</td>
+					<td><code>{&quot;operation&quot;: id}</code>; named <code>Pocket 2</code> and the like unless <code>name</code>; undo <code>Add CAM Operation</code>. Refused: a tool the setup&rsquo;s machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-3-axis-operations">CAM: 3-axis operations<span class="hx:absolute hx:-mt-20" id="cam-3-axis-operations"></span>
+    <a href="#cam-3-axis-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>mitcad#1013, phase 3 (<code>core/cam/src/ops/surface.rs</code>, <code>raster.rs</code>,
 <code>waterline.rs</code>, <code>roughing.rs</code>; <code>document/cam.rs</code>; the design in
-<a href="../../../docs/cam.md">docs/cam.md</a>, &quot;3-axis machining&quot;): three operation
-kinds of a setup that machine the bodies' surfaces from their triangle
+<a href="../../../docs/cam.md">docs/cam.md</a>
+, &ldquo;3-axis machining&rdquo;): three operation
+kinds of a setup that machine the bodies&rsquo; surfaces from their triangle
 meshes (each body meshed within 0.005 mm, <code>CAM_SURFACE_DEVIATION</code>, in the
-setup's work coordinates), added and edited with <code>cam_operation_add</code> and
+setup&rsquo;s work coordinates), added and edited with <code>cam_operation_add</code> and
 <code>cam_operation_edit</code> like the others.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

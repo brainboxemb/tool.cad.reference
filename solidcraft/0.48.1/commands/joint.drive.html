@@ -8,15 +8,22 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>joint.drive — 0.48.1 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/joint.drive.html" itemprop="url" />
+<title>joint.drive – CAD Reference</title>
+  <meta name="description" content="Drive Joints
+Registry JSON Exact engine.describe JSON Input JSON Schema Set a joint’s values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give `value` or `values`, or `index` with `value` to drive one coordinate while the others follow." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/joint.drive.html" itemprop="url" />
 
-<meta property="og:title" content="joint.drive — 0.48.1">
+<meta property="og:title" content="joint.drive">
 <meta
   property="og:description"
   content="
     
-      
+      Drive Joints
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Set a joint&rsquo;s values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give `value` or `values`, or `index` with `value` to drive one coordinate while the others follow.
     
   ">
 <meta
@@ -29,12 +36,17 @@
 
 
 
-	<meta itemprop="name" content="joint.drive — 0.48.1">
+	<meta itemprop="name" content="joint.drive">
+	<meta itemprop="description" content="Drive Joints
+Registry JSON Exact engine.describe JSON Input JSON Schema Set a joint’s values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give `value` or `values`, or `index` with `value` to drive one coordinate while the others follow.">
+	<meta itemprop="wordCount" content="3190">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="joint.drive — 0.48.1">
+	<meta name="twitter:title" content="joint.drive">
+	<meta name="twitter:description" content="Drive Joints
+Registry JSON Exact engine.describe JSON Input JSON Schema Set a joint’s values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give `value` or `values`, or `index` with `value` to drive one coordinate while the others follow.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,503 +155,1395 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.48.1</a> / joint</nav><h1><code>joint.drive</code></h1><p class="api-subtitle">Set a joint&#x27;s values by hand, as far as its limits, contact sets and closed loops allow; the
-other joints of a closed loop follow, and the motion stops where the loop can no longer close.
-A value driven drops the expression joint.create gave it. Give `value` or `values`, or `index`
-with `value` to drive one coordinate while the others follow.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/joint.drive.json">Exact engine.describe JSON</a> · <a href="joint.drive.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>JointKey</code></td><td>The joint, by id or name. A rigid joint does not move.</td></tr><tr><td><code>continuous</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>A frame of a drag: the reply says `continuous`, and the app&#x27;s command line doesn&#x27;t echo it.<br>Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>index</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>Drive only this coordinate, counted from zero (0 for a revolute joint&#x27;s angle); the others<br>follow. Goes with `value`, not `values`.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>quiet</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Leave out `dof` and `fixed` in the reply. Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>stop_at_budget</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Where a contact check runs past its sample or work budget: false fails the drive; true<br>stops it at the last placement checked clear (`stopped_by_budget`). Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>value</code><br><span class="optional-badge">Not required here</span></td><td><code>JointValue</code></td><td>One value: the joint&#x27;s first coordinate, or with `index` the one that `index` names. Used<br>when `values` is not a list; ignored (and not checked) when it is.</td></tr><tr><td><code>values</code><br><span class="optional-badge">Not required here</span></td><td><code>JointValues | null</code></td><td>The values to drive to: one per coordinate (angles in degrees, distances in mm, or<br>expressions worked out once). A value not given keeps its own. Not with `index`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>JointValues</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (3)</summary><h3><code>JointKey</code></h3><p><code>number | string</code></p><p>A joint&#x27;s id (a number) or its name.</p><h3><code>JointValue</code></h3><p><code>number | string</code></p><p>A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#x27;s parameters, such as &quot;width / 2&quot; or &quot;30 deg&quot;.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>number</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>JointValues</code></h3><p><code>array&lt;JointValue&gt;</code></p><p>A list of values, one for each of the joint&#x27;s coordinates in order (the angle first for a cylindrical joint). Angles in degrees, distances in mm, or expressions.</p><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>JointValue</code></span> </li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;JointKey&quot;: {
-      &quot;description&quot;: &quot;A joint&#x27;s id (a number) or its name.&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    },
-    &quot;JointValue&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;exclusiveMaximum&quot;: 1000000000.0,
-          &quot;exclusiveMinimum&quot;: -1000000000.0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#x27;s parameters, such as \&quot;width / 2\&quot; or \&quot;30 deg\&quot;.&quot;
-    },
-    &quot;JointValues&quot;: {
-      &quot;description&quot;: &quot;A list of values, one for each of the joint&#x27;s coordinates in order (the angle first for a cylindrical joint). Angles in degrees, distances in mm, or expressions.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;anyOf&quot;: [
-    {
-      &quot;required&quot;: [
-        &quot;value&quot;
-      ]
-    },
-    {
-      &quot;required&quot;: [
-        &quot;values&quot;
-      ]
-    }
-  ],
-  &quot;description&quot;: &quot;Set a joint&#x27;s values by hand, as far as its limits, contact sets and closed loops allow; the\nother joints of a closed loop follow, and the motion stops where the loop can no longer close.\nA value driven drops the expression joint.create gave it. Give `value` or `values`, or `index`\nwith `value` to drive one coordinate while the others follow.&quot;,
-  &quot;not&quot;: {
-    &quot;required&quot;: [
-      &quot;index&quot;,
-      &quot;values&quot;
-    ]
-  },
-  &quot;properties&quot;: {
-    &quot;continuous&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;A frame of a drag: the reply says `continuous`, and the app&#x27;s command line doesn&#x27;t echo it.\nDefault: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;index&quot;: {
-      &quot;description&quot;: &quot;Drive only this coordinate, counted from zero (0 for a revolute joint&#x27;s angle); the others\nfollow. Goes with `value`, not `values`.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;joint&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/JointKey&quot;,
-      &quot;description&quot;: &quot;The joint, by id or name. A rigid joint does not move.&quot;
-    },
-    &quot;quiet&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Leave out `dof` and `fixed` in the reply. Default: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;stop_at_budget&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Where a contact check runs past its sample or work budget: false fails the drive; true\nstops it at the last placement checked clear (`stopped_by_budget`). Default: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;value&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
-      &quot;description&quot;: &quot;One value: the joint&#x27;s first coordinate, or with `index` the one that `index` names. Used\nwhen `values` is not a list; ignored (and not checked) when it is.&quot;
-    },
-    &quot;values&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/JointValues&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The values to drive to: one per coordinate (angles in degrees, distances in mm, or\nexpressions worked out once). A value not given keeps its own. Not with `index`.&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;joint&quot;
-  ],
-  &quot;title&quot;: &quot;DriveJointParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `joint.drive` returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>conflicts</code><br><span class="required-badge">Required</span></td><td><code>array&lt;JointProblem&gt;</code></td><td>The joints that disagree with the placement found through others.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>JointProblem</code></span> </li></ul></details></td></tr><tr><td><code>errors</code><br><span class="required-badge">Required</span></td><td><code>array&lt;JointProblem&gt;</code></td><td>The joints that could not be applied (a lost origin, an expression that no longer works).<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>JointProblem</code></span> </li></ul></details></td></tr><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The joint driven, by id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>moved</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Whether any occurrence moved.</td></tr><tr><td><code>stopped_by_contact</code><br><span class="required-badge">Required</span></td><td><code>ContactStop | null</code></td><td>The bodies that touched, when contact stopped the drive short; `null` otherwise.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>ContactStop</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>stopped_by_loop</code><br><span class="required-badge">Required</span></td><td><code>LoopStop | null</code></td><td>The closed loop that stopped the drive short; `null` otherwise.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>LoopStop</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>values</code><br><span class="required-badge">Required</span></td><td><code>array | null</code></td><td>Its values now, as joint.list gives them.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>NamedValue</code></span> </li></ul></details></td></tr><tr><td><code>continuous</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>True for a `continuous` call; left out otherwise.</td></tr><tr><td><code>dof</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>Each occurrence&#x27;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>OccurrenceDof</code></span> </li></ul></details></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>fixed</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></details></td></tr><tr><td><code>held</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>Each driven value that ended up elsewhere than asked, and why. Left out when there is none.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>HeldValue</code></span> </li></ul></details></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>reason</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins<br>nothing grounded, or, when nothing moved, the first held value&#x27;s reason.</td></tr><tr><td><code>requested</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>The values asked for, in the same form as `values`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>NamedValue</code></span> </li></ul></details></td></tr><tr><td><code>stopped_by_budget</code><br><span class="optional-badge">Not required here</span></td><td><code>BudgetStop | null</code></td><td>With `stop_at_budget`: the budget that stopped the drive short; left out otherwise.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>BudgetStop</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>unconnected</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The occurrence joined to nothing grounded, when that is the reason.</td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (8)</summary><h3><code>BudgetStop</code></h3><p><code>object</code></p><p>Where a contact check&#x27;s budget stopped a drive (`stop_at_budget`).</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>budget</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Which budget ran out: `samples`, `work` or `intersections`.</td></tr><tr><td><code>fraction</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>How far from the start to the asked-for values the drive got (0 to 1).<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>ContactStop</code></h3><p><code>object</code></p><p>Where contact stopped a drive.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>a</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>One of the bodies that touch.</td></tr><tr><td><code>b</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The other.</td></tr><tr><td><code>fraction</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>How far from the start to the asked-for values the drive got (0 to 1).<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>HeldValue</code></h3><p><code>object</code></p><p>One driven value that ended up elsewhere than asked.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The coordinate&#x27;s name.</td></tr><tr><td><code>requested</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>The value asked for, in `unit`.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>unit</code><br><span class="required-badge">Required</span></td><td><code>ValueUnit</code></td><td>`deg` or `mm`.</td></tr><tr><td><code>value</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>The value it has, in `unit`.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>why</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>JointProblem</code></h3><p><code>object</code></p><p>A joint the solve reports: its id, name and why.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The joint, by id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The joint&#x27;s name.</td></tr><tr><td><code>why</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Why it conflicts or could not be applied.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>LoopStop</code></h3><p><code>object</code></p><p>Where a closed loop stopped a drive.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>fraction</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>How far from the start to the asked-for values the drive got (0 to 1).<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The joint whose loop opens first, by name.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>NamedValue</code></h3><p><code>object</code></p><p>One of a joint&#x27;s values, as `joint.list` gives it (rounded for reading).</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>limits</code><br><span class="required-badge">Required</span></td><td><code>array | null</code></td><td>Its limits [min, max] in `unit`, or `null` for none.<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The coordinate&#x27;s name (angle, distance, slide, …).</td></tr><tr><td><code>unit</code><br><span class="required-badge">Required</span></td><td><code>ValueUnit</code></td><td>`deg` for an angle, `mm` for a distance.</td></tr><tr><td><code>value</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>Its value, in `unit`.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>OccurrenceDof</code></h3><p><code>object</code></p><p>The degrees of freedom one occurrence keeps (6 free, 0 fixed).</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>dof</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>Its remaining degrees of freedom.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>occurrence</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The occurrence, by id (0 is the root).<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>ValueUnit</code></h3><p><code>&quot;deg&quot; | &quot;mm&quot;</code></p><p>The unit of a joint value.</p><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>&quot;deg&quot;</code></span> <div class="nested-description">Degrees: an angle.</div></li><li><code>oneOf 2</code> <span class="nested-type"><code>&quot;mm&quot;</code></span> <div class="nested-description">Millimetres: a distance.</div></li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;BudgetStop&quot;: {
-      &quot;description&quot;: &quot;Where a contact check&#x27;s budget stopped a drive (`stop_at_budget`).&quot;,
-      &quot;properties&quot;: {
-        &quot;budget&quot;: {
-          &quot;description&quot;: &quot;Which budget ran out: `samples`, `work` or `intersections`.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;fraction&quot;: {
-          &quot;description&quot;: &quot;How far from the start to the asked-for values the drive got (0 to 1).&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;budget&quot;,
-        &quot;fraction&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ContactStop&quot;: {
-      &quot;description&quot;: &quot;Where contact stopped a drive.&quot;,
-      &quot;properties&quot;: {
-        &quot;a&quot;: {
-          &quot;description&quot;: &quot;One of the bodies that touch.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;b&quot;: {
-          &quot;description&quot;: &quot;The other.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;fraction&quot;: {
-          &quot;description&quot;: &quot;How far from the start to the asked-for values the drive got (0 to 1).&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;a&quot;,
-        &quot;b&quot;,
-        &quot;fraction&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;HeldValue&quot;: {
-      &quot;description&quot;: &quot;One driven value that ended up elsewhere than asked.&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;The coordinate&#x27;s name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;requested&quot;: {
-          &quot;description&quot;: &quot;The value asked for, in `unit`.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;unit&quot;: {
-          &quot;$ref&quot;: &quot;#/$defs/ValueUnit&quot;,
-          &quot;description&quot;: &quot;`deg` or `mm`.&quot;
-        },
-        &quot;value&quot;: {
-          &quot;description&quot;: &quot;The value it has, in `unit`.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;why&quot;: {
-          &quot;description&quot;: &quot;Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;name&quot;,
-        &quot;requested&quot;,
-        &quot;value&quot;,
-        &quot;unit&quot;,
-        &quot;why&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;JointProblem&quot;: {
-      &quot;description&quot;: &quot;A joint the solve reports: its id, name and why.&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;joint&quot;: {
-          &quot;description&quot;: &quot;The joint, by id.&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;The joint&#x27;s name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;why&quot;: {
-          &quot;description&quot;: &quot;Why it conflicts or could not be applied.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;joint&quot;,
-        &quot;name&quot;,
-        &quot;why&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;LoopStop&quot;: {
-      &quot;description&quot;: &quot;Where a closed loop stopped a drive.&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;fraction&quot;: {
-          &quot;description&quot;: &quot;How far from the start to the asked-for values the drive got (0 to 1).&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;joint&quot;: {
-          &quot;description&quot;: &quot;The joint whose loop opens first, by name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;joint&quot;,
-        &quot;fraction&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;NamedValue&quot;: {
-      &quot;description&quot;: &quot;One of a joint&#x27;s values, as `joint.list` gives it (rounded for reading).&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;limits&quot;: {
-          &quot;description&quot;: &quot;Its limits [min, max] in `unit`, or `null` for none.&quot;,
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: [
-            &quot;array&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;name&quot;: {
-          &quot;description&quot;: &quot;The coordinate&#x27;s name (angle, distance, slide, …).&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;unit&quot;: {
-          &quot;$ref&quot;: &quot;#/$defs/ValueUnit&quot;,
-          &quot;description&quot;: &quot;`deg` for an angle, `mm` for a distance.&quot;
-        },
-        &quot;value&quot;: {
-          &quot;description&quot;: &quot;Its value, in `unit`.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;name&quot;,
-        &quot;value&quot;,
-        &quot;unit&quot;,
-        &quot;limits&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;OccurrenceDof&quot;: {
-      &quot;description&quot;: &quot;The degrees of freedom one occurrence keeps (6 free, 0 fixed).&quot;,
-      &quot;properties&quot;: {
-        &quot;dof&quot;: {
-          &quot;description&quot;: &quot;Its remaining degrees of freedom.&quot;,
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;The occurrence, by id (0 is the root).&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;occurrence&quot;,
-        &quot;dof&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ValueUnit&quot;: {
-      &quot;description&quot;: &quot;The unit of a joint value.&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;const&quot;: &quot;deg&quot;,
-          &quot;description&quot;: &quot;Degrees: an angle.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;const&quot;: &quot;mm&quot;,
-          &quot;description&quot;: &quot;Millimetres: a distance.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ]
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `joint.drive` returns.&quot;,
-  &quot;properties&quot;: {
-    &quot;conflicts&quot;: {
-      &quot;description&quot;: &quot;The joints that disagree with the placement found through others.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/JointProblem&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;continuous&quot;: {
-      &quot;description&quot;: &quot;True for a `continuous` call; left out otherwise.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;dof&quot;: {
-      &quot;description&quot;: &quot;Each occurrence&#x27;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/OccurrenceDof&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;errors&quot;: {
-      &quot;description&quot;: &quot;The joints that could not be applied (a lost origin, an expression that no longer works).&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/JointProblem&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;fixed&quot;: {
-      &quot;description&quot;: &quot;The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.&quot;,
-      &quot;items&quot;: {
-        &quot;format&quot;: &quot;uint64&quot;,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;integer&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;held&quot;: {
-      &quot;description&quot;: &quot;Each driven value that ended up elsewhere than asked, and why. Left out when there is none.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/HeldValue&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;joint&quot;: {
-      &quot;description&quot;: &quot;The joint driven, by id.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;moved&quot;: {
-      &quot;description&quot;: &quot;Whether any occurrence moved.&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;reason&quot;: {
-      &quot;description&quot;: &quot;Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins\nnothing grounded, or, when nothing moved, the first held value&#x27;s reason.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;requested&quot;: {
-      &quot;description&quot;: &quot;The values asked for, in the same form as `values`.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/NamedValue&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;stopped_by_budget&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/BudgetStop&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;With `stop_at_budget`: the budget that stopped the drive short; left out otherwise.&quot;
-    },
-    &quot;stopped_by_contact&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/ContactStop&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The bodies that touched, when contact stopped the drive short; `null` otherwise.&quot;
-    },
-    &quot;stopped_by_loop&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/LoopStop&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The closed loop that stopped the drive short; `null` otherwise.&quot;
-    },
-    &quot;unconnected&quot;: {
-      &quot;description&quot;: &quot;The occurrence joined to nothing grounded, when that is the reason.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;values&quot;: {
-      &quot;description&quot;: &quot;Its values now, as joint.list gives them.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/NamedValue&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;conflicts&quot;,
-    &quot;errors&quot;,
-    &quot;joint&quot;,
-    &quot;values&quot;,
-    &quot;stopped_by_contact&quot;,
-    &quot;stopped_by_loop&quot;,
-    &quot;moved&quot;
-  ],
-  &quot;title&quot;: &quot;DriveJointResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>joint: id|name; value | values: [angles in deg or expressions, distances] (values not given keep theirs; a value driven drops the expression joint.create gave it; clamped to the limits; the other joints of a closed loop follow, and the motion stops where the loop can no longer close → stopped_by_loop); quiet?: bool (leave out dof and fixed) → values: [{name, value, unit: deg|mm, limits}] as joint.list gives them; requested: the values asked for, in the same form; held: [{name, requested, value, unit, why}] for each driven value that ended up elsewhere (a motion link sets it, as a screw&#x27;s travel follows its turn; a limit; contact; a closed loop); moved: whether any occurrence moved; reason: why the joint can move nothing (suppressed: nothing is stored; its origins lost; its chain joined to nothing grounded → unconnected: the occurrence named; or, when nothing moved, the first held value&#x27;s why); index?: zero-based coordinate to drive with value (the other coordinates follow); continuous?: bool (drag frame, suppress UI echo); stop_at_budget?: bool (default false: a contact check past its sample or work budget fails the drive; true: the drive stops at the last placement checked clear → stopped_by_budget {budget: samples|work|intersections, fraction})</pre><p><a href="joint.drive.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;drive&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;ASSEMBLE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/joint.drive.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/joint.drive.html">0.49.0</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td>0.48.1 (current)</td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/joint.drive.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/joint.drive.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/joint.drive.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/joint.drive.html">0.42.0</a></li><li><a href="../../0.43.0/commands/joint.drive.html">0.43.0</a></li><li><a href="../../0.45.0/commands/joint.drive.html">0.45.0</a></li><li><a href="../../0.49.0/commands/joint.drive.html">0.49.0</a></li><li><a href="../../0.50.0/commands/joint.drive.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/" aria-current="true">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=body#commands"><span>body</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=browser#commands"><span>browser</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=construct#commands"><span>construct</span><small>24</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=drawing#commands"><span>drawing</span><small>124</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=file#commands"><span>file</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=frame#commands"><span>frame</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=inspect#commands"><span>inspect</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=joint#commands" aria-current="true"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=select#commands"><span>select</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=sheet#commands"><span>sheet</span><small>17</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=sketch#commands"><span>sketch</span><small>137</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=view#commands"><span>view</span><small>52</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a></nav>
+  <h1>joint.drive</h1>
+  
+  
+  <div class="reference-markdown"><p>Drive Joints</p>
+<p><a href="/tool.cad.reference/solidcraft/0.48.1/commands/joint.drive.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.48.1/describe/joint.drive.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Set a joint&rsquo;s values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give `value` or `values`, or `index` with `value` to drive one coordinate while the others follow.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>JointKey</code></td>
+					<td>Yes</td>
+					<td>The joint, by id or name. A rigid joint does not move.</td>
+			</tr>
+			<tr>
+					<td><code>continuous</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>A frame of a drag: the reply says `continuous`, and the app&rsquo;s command line doesn&rsquo;t echo it. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>index</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>Drive only this coordinate, counted from zero (0 for a revolute joint&rsquo;s angle); the others follow. Goes with `value`, not `values`.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>quiet</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Leave out `dof` and `fixed` in the reply. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>stop_at_budget</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Where a contact check runs past its sample or work budget: false fails the drive; true stops it at the last placement checked clear (`stopped_by_budget`). Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>JointValue</code></td>
+					<td>No</td>
+					<td>One value: the joint&rsquo;s first coordinate, or with `index` the one that `index` names. Used when `values` is not a list; ignored (and not checked) when it is.</td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>JointValues | null</code></td>
+					<td>No</td>
+					<td>The values to drive to: one per coordinate (angles in degrees, distances in mm, or expressions worked out once). A value not given keeps its own. Not with `index`.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-values">Structure: <code>values</code><span class="hx:absolute hx:-mt-20" id="structure-values"></span>
+    <a href="#structure-values" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>JointValues</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="jointkey"><code>JointKey</code><span class="hx:absolute hx:-mt-20" id="jointkey"></span>
+    <a href="#jointkey" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A joint&rsquo;s id (a number) or its name.</p>
+<h4 data-hextra-search-id="jointvalue"><code>JointValue</code><span class="hx:absolute hx:-mt-20" id="jointvalue"></span>
+    <a href="#jointvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&rsquo;s parameters, such as &ldquo;width / 2&rdquo; or &ldquo;30 deg&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code></li>
+</ul>
+<h4 data-hextra-search-id="jointvalues"><code>JointValues</code><span class="hx:absolute hx:-mt-20" id="jointvalues"></span>
+    <a href="#jointvalues" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;JointValue&gt;</code></p>
+<p>A list of values, one for each of the joint&rsquo;s coordinates in order (the angle first for a cylindrical joint). Angles in degrees, distances in mm, or expressions.</p>
+<ul>
+<li><code>Array item</code> — <code>JointValue</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointKey&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint&#39;s id (a number) or its name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointValue&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#39;s parameters, such as \&#34;width / 2\&#34; or \&#34;30 deg\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointValues&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A list of values, one for each of the joint&#39;s coordinates in order (the angle first for a cylindrical joint). Angles in degrees, distances in mm, or expressions.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointValue&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;value&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;values&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Set a joint&#39;s values by hand, as far as its limits, contact sets and closed loops allow; the\nother joints of a closed loop follow, and the motion stops where the loop can no longer close.\nA value driven drops the expression joint.create gave it. Give `value` or `values`, or `index`\nwith `value` to drive one coordinate while the others follow.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;not&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;index&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;values&#34;</span>
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;continuous&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A frame of a drag: the reply says `continuous`, and the app&#39;s command line doesn&#39;t echo it.\nDefault: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;index&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Drive only this coordinate, counted from zero (0 for a revolute joint&#39;s angle); the others\nfollow. Goes with `value`, not `values`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointKey&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint, by id or name. A rigid joint does not move.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;quiet&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Leave out `dof` and `fixed` in the reply. Default: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;stop_at_budget&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a contact check runs past its sample or work budget: false fails the drive; true\nstops it at the last placement checked clear (`stopped_by_budget`). Default: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointValue&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One value: the joint&#39;s first coordinate, or with `index` the one that `index` names. Used\nwhen `values` is not a list; ignored (and not checked) when it is.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointValues&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The values to drive to: one per coordinate (angles in degrees, distances in mm, or\nexpressions worked out once). A value not given keeps its own. Not with `index`.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;joint&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;DriveJointParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `joint.drive` returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>conflicts</code></td>
+					<td><code>array&lt;JointProblem&gt;</code></td>
+					<td>Yes</td>
+					<td>The joints that disagree with the placement found through others.</td>
+			</tr>
+			<tr>
+					<td><code>errors</code></td>
+					<td><code>array&lt;JointProblem&gt;</code></td>
+					<td>Yes</td>
+					<td>The joints that could not be applied (a lost origin, an expression that no longer works).</td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The joint driven, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>moved</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Whether any occurrence moved.</td>
+			</tr>
+			<tr>
+					<td><code>stopped_by_contact</code></td>
+					<td><code>ContactStop | null</code></td>
+					<td>Yes</td>
+					<td>The bodies that touched, when contact stopped the drive short; `null` otherwise.</td>
+			</tr>
+			<tr>
+					<td><code>stopped_by_loop</code></td>
+					<td><code>LoopStop | null</code></td>
+					<td>Yes</td>
+					<td>The closed loop that stopped the drive short; `null` otherwise.</td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>array | null</code></td>
+					<td>Yes</td>
+					<td>Its values now, as joint.list gives them.</td>
+			</tr>
+			<tr>
+					<td><code>continuous</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>True for a `continuous` call; left out otherwise.</td>
+			</tr>
+			<tr>
+					<td><code>dof</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>Each occurrence&rsquo;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>fixed</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.</td>
+			</tr>
+			<tr>
+					<td><code>held</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>Each driven value that ended up elsewhere than asked, and why. Left out when there is none.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+			<tr>
+					<td><code>reason</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins nothing grounded, or, when nothing moved, the first held value&rsquo;s reason.</td>
+			</tr>
+			<tr>
+					<td><code>requested</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>The values asked for, in the same form as `values`.</td>
+			</tr>
+			<tr>
+					<td><code>stopped_by_budget</code></td>
+					<td><code>BudgetStop | null</code></td>
+					<td>No</td>
+					<td>With `stop_at_budget`: the budget that stopped the drive short; left out otherwise.</td>
+			</tr>
+			<tr>
+					<td><code>unconnected</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The occurrence joined to nothing grounded, when that is the reason.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-conflicts">Structure: <code>conflicts</code><span class="hx:absolute hx:-mt-20" id="structure-conflicts"></span>
+    <a href="#structure-conflicts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>JointProblem</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-dof">Structure: <code>dof</code><span class="hx:absolute hx:-mt-20" id="structure-dof"></span>
+    <a href="#structure-dof" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>OccurrenceDof</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-errors">Structure: <code>errors</code><span class="hx:absolute hx:-mt-20" id="structure-errors"></span>
+    <a href="#structure-errors" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>JointProblem</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-fixed">Structure: <code>fixed</code><span class="hx:absolute hx:-mt-20" id="structure-fixed"></span>
+    <a href="#structure-fixed" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-held">Structure: <code>held</code><span class="hx:absolute hx:-mt-20" id="structure-held"></span>
+    <a href="#structure-held" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>HeldValue</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-requested">Structure: <code>requested</code><span class="hx:absolute hx:-mt-20" id="structure-requested"></span>
+    <a href="#structure-requested" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>NamedValue</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-stopped_by_budget">Structure: <code>stopped_by_budget</code><span class="hx:absolute hx:-mt-20" id="structure-stopped_by_budget"></span>
+    <a href="#structure-stopped_by_budget" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>BudgetStop</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-stopped_by_contact">Structure: <code>stopped_by_contact</code><span class="hx:absolute hx:-mt-20" id="structure-stopped_by_contact"></span>
+    <a href="#structure-stopped_by_contact" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>ContactStop</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-stopped_by_loop">Structure: <code>stopped_by_loop</code><span class="hx:absolute hx:-mt-20" id="structure-stopped_by_loop"></span>
+    <a href="#structure-stopped_by_loop" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>LoopStop</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-values-1">Structure: <code>values</code><span class="hx:absolute hx:-mt-20" id="structure-values-1"></span>
+    <a href="#structure-values-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>NamedValue</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="budgetstop"><code>BudgetStop</code><span class="hx:absolute hx:-mt-20" id="budgetstop"></span>
+    <a href="#budgetstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where a contact check&rsquo;s budget stopped a drive (`stop_at_budget`).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>budget</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Which budget ran out: `samples`, `work` or `intersections`.</td>
+			</tr>
+			<tr>
+					<td><code>fraction</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>How far from the start to the asked-for values the drive got (0 to 1).; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="contactstop"><code>ContactStop</code><span class="hx:absolute hx:-mt-20" id="contactstop"></span>
+    <a href="#contactstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where contact stopped a drive.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>One of the bodies that touch.</td>
+			</tr>
+			<tr>
+					<td><code>b</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The other.</td>
+			</tr>
+			<tr>
+					<td><code>fraction</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>How far from the start to the asked-for values the drive got (0 to 1).; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="heldvalue"><code>HeldValue</code><span class="hx:absolute hx:-mt-20" id="heldvalue"></span>
+    <a href="#heldvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One driven value that ended up elsewhere than asked.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The coordinate&rsquo;s name.</td>
+			</tr>
+			<tr>
+					<td><code>requested</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The value asked for, in `unit`.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>unit</code></td>
+					<td><code>ValueUnit</code></td>
+					<td>Yes</td>
+					<td>`deg` or `mm`.</td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The value it has, in `unit`.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>why</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="jointproblem"><code>JointProblem</code><span class="hx:absolute hx:-mt-20" id="jointproblem"></span>
+    <a href="#jointproblem" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A joint the solve reports: its id, name and why.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The joint, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The joint&rsquo;s name.</td>
+			</tr>
+			<tr>
+					<td><code>why</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Why it conflicts or could not be applied.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="loopstop"><code>LoopStop</code><span class="hx:absolute hx:-mt-20" id="loopstop"></span>
+    <a href="#loopstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where a closed loop stopped a drive.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>fraction</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>How far from the start to the asked-for values the drive got (0 to 1).; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The joint whose loop opens first, by name.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="namedvalue"><code>NamedValue</code><span class="hx:absolute hx:-mt-20" id="namedvalue"></span>
+    <a href="#namedvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One of a joint&rsquo;s values, as `joint.list` gives it (rounded for reading).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>limits</code></td>
+					<td><code>array | null</code></td>
+					<td>Yes</td>
+					<td>Its limits [min, max] in `unit`, or `null` for none.; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The coordinate&rsquo;s name (angle, distance, slide, …).</td>
+			</tr>
+			<tr>
+					<td><code>unit</code></td>
+					<td><code>ValueUnit</code></td>
+					<td>Yes</td>
+					<td>`deg` for an angle, `mm` for a distance.</td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>Its value, in `unit`.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="occurrencedof"><code>OccurrenceDof</code><span class="hx:absolute hx:-mt-20" id="occurrencedof"></span>
+    <a href="#occurrencedof" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>The degrees of freedom one occurrence keeps (6 free, 0 fixed).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dof</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>Its remaining degrees of freedom.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The occurrence, by id (0 is the root).; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="valueunit"><code>ValueUnit</code><span class="hx:absolute hx:-mt-20" id="valueunit"></span>
+    <a href="#valueunit" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>&quot;deg&quot; \| &quot;mm&quot;</code></p>
+<p>The unit of a joint value.</p>
+<ul>
+<li><code>oneOf 1</code> — <code>&quot;deg&quot;</code>: Degrees: an angle.</li>
+<li><code>oneOf 2</code> — <code>&quot;mm&quot;</code>: Millimetres: a distance.</li>
+</ul>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;BudgetStop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a contact check&#39;s budget stopped a drive (`stop_at_budget`).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;budget&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which budget ran out: `samples`, `work` or `intersections`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;fraction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far from the start to the asked-for values the drive got (0 to 1).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;budget&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fraction&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ContactStop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where contact stopped a drive.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One of the bodies that touch.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The other.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;fraction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far from the start to the asked-for values the drive got (0 to 1).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;b&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fraction&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;HeldValue&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One driven value that ended up elsewhere than asked.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The coordinate&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;requested&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The value asked for, in `unit`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;unit&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ValueUnit&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`deg` or `mm`.&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The value it has, in `unit`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;why&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;requested&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;value&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;unit&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;why&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;JointProblem&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint the solve reports: its id, name and why.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint, by id.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;why&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why it conflicts or could not be applied.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;why&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LoopStop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a closed loop stopped a drive.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;fraction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far from the start to the asked-for values the drive got (0 to 1).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint whose loop opens first, by name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fraction&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;NamedValue&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One of a joint&#39;s values, as `joint.list` gives it (rounded for reading).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;limits&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its limits [min, max] in `unit`, or `null` for none.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The coordinate&#39;s name (angle, distance, slide, …).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;unit&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ValueUnit&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`deg` for an angle, `mm` for a distance.&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its value, in `unit`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;value&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;unit&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;limits&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;OccurrenceDof&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The degrees of freedom one occurrence keeps (6 free, 0 fixed).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dof&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its remaining degrees of freedom.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence, by id (0 is the root).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dof&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ValueUnit&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The unit of a joint value.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;deg&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Degrees: an angle.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Millimetres: a distance.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `joint.drive` returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;conflicts&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joints that disagree with the placement found through others.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointProblem&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;continuous&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;True for a `continuous` call; left out otherwise.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;dof&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each occurrence&#39;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/OccurrenceDof&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;errors&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joints that could not be applied (a lost origin, an expression that no longer works).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/JointProblem&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;fixed&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;held&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each driven value that ended up elsewhere than asked, and why. Left out when there is none.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/HeldValue&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint driven, by id.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;moved&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whether any occurrence moved.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;reason&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins\nnothing grounded, or, when nothing moved, the first held value&#39;s reason.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;requested&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The values asked for, in the same form as `values`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/NamedValue&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;stopped_by_budget&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/BudgetStop&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With `stop_at_budget`: the budget that stopped the drive short; left out otherwise.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;stopped_by_contact&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ContactStop&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies that touched, when contact stopped the drive short; `null` otherwise.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;stopped_by_loop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LoopStop&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The closed loop that stopped the drive short; `null` otherwise.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;unconnected&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence joined to nothing grounded, when that is the reason.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its values now, as joint.list gives them.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/NamedValue&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;conflicts&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;errors&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;values&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;stopped_by_contact&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;stopped_by_loop&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;moved&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;DriveJointResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>joint: id|name; value | values: [angles in deg or expressions, distances] (values not given keep theirs; a value driven drops the expression joint.create gave it; clamped to the limits; the other joints of a closed loop follow, and the motion stops where the loop can no longer close → stopped_by_loop); quiet?: bool (leave out dof and fixed) → values: [{name, value, unit: deg|mm, limits}] as joint.list gives them; requested: the values asked for, in the same form; held: [{name, requested, value, unit, why}] for each driven value that ended up elsewhere (a motion link sets it, as a screw&#39;s travel follows its turn; a limit; contact; a closed loop); moved: whether any occurrence moved; reason: why the joint can move nothing (suppressed: nothing is stored; its origins lost; its chain joined to nothing grounded → unconnected: the occurrence named; or, when nothing moved, the first held value&#39;s why); index?: zero-based coordinate to drive with value (the other coordinates follow); continuous?: bool (drag frame, suppress UI echo); stop_at_budget?: bool (default false: a contact check past its sample or work budget fails the drive; true: the drive stops at the last placement checked clear → stopped_by_budget {budget: samples|work|intersections, fraction})</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;drive&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;joint.drive&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Drive Joints&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;ASSEMBLE&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;joint: id|name; value | values: [angles in deg or expressions, distances] (values not given keep theirs; a value driven drops the expression joint.create gave it; clamped to the limits; the other joints of a closed loop follow, and the motion stops where the loop can no longer close → stopped_by_loop); quiet?: bool (leave out dof and fixed) → values: [{name, value, unit: deg|mm, limits}] as joint.list gives them; requested: the values asked for, in the same form; held: [{name, requested, value, unit, why}] for each driven value that ended up elsewhere (a motion link sets it, as a screw&#39;s travel follows its turn; a limit; contact; a closed loop); moved: whether any occurrence moved; reason: why the joint can move nothing (suppressed: nothing is stored; its origins lost; its chain joined to nothing grounded → unconnected: the occurrence named; or, when nothing moved, the first held value&#39;s why); index?: zero-based coordinate to drive with value (the other coordinates follow); continuous?: bool (drag frame, suppress UI echo); stop_at_budget?: bool (default false: a contact check past its sample or work budget fails the drive; true: the drive stops at the last placement checked clear → stopped_by_budget {budget: samples|work|intersections, fraction})&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;SOLID&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/joint.drive.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/joint.drive.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td>0.48.1 (current)</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/joint.drive.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.43.0/commands/joint.drive.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.42.0/commands/joint.drive.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

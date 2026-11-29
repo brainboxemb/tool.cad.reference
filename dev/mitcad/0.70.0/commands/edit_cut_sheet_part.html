@@ -8,15 +8,232 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_cut_sheet_part – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_cut_sheet_part.html" itemprop="url" />
+<title>edit_cut_sheet_part – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Cut sheets
+Schema-only JSON Native command JSON Schema Moves, turns or reorients a part; what is given changes. Its reference: model_reference {“command”: “edit_cut_sheet_part”}.
+Field Type Required here Description / constraints cmd &#34;edit_cut_sheet_part&#34; Yes drawing string Yes The cut sheet: its id (D1) or name part integer Yes The part by its id face string | null No A planar face of its body it is seen along, by its topological name; null for the largest marks array&lt;object&gt; No Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along move array&lt;number&gt; No Moved by this: [x, y] in sheet mm; minItems: 2; maxItems: 2 place array&lt;number&gt; No Its new place: [x, y] in sheet mm; minItems: 2; maxItems: 2 rotation number No Its angle, degrees counter-clockwise turn number No Turned by this many degrees more (90: a quarter turn left) Structure: marks Array item — object kind — string (required in this object): Engraved or scored; enum: [&#34;engrave&#34;, &#34;score&#34;] sketch — string (required in this object): A sketch by its uid (F9) Structure: move Array item — number Structure: place Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;part&#34;: 2, &#34;turn&#34;: 90 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_cut_sheet_part\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;part&#34;: 2, &#34;turn&#34;: 90 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_cut_sheet_part&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The cut sheet: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A planar face of its body it is seen along, by its topological name; null for the largest&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;marks&#34;: { &#34;description&#34;: &#34;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;kind&#34;: { &#34;description&#34;: &#34;Engraved or scored&#34;, &#34;enum&#34;: [ &#34;engrave&#34;, &#34;score&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;A sketch by its uid (F9)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;sketch&#34;, &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;move&#34;: { &#34;description&#34;: &#34;Moved by this: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;part&#34;: { &#34;description&#34;: &#34;The part by its id&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;place&#34;: { &#34;description&#34;: &#34;Its new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;Its angle, degrees counter-clockwise&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;turn&#34;: { &#34;description&#34;: &#34;Turned by this many degrees more (90: a quarter turn left)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;edit_cut_sheet_part&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_cut_sheet_part.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_cut_sheet_part">
+<meta property="og:title" content="edit_cut_sheet_part">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Cut sheets
+Schema-only JSON
+
+Native command JSON Schema
+    Moves, turns or reorients a part; what is given changes. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_cut_sheet_part&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_cut_sheet_part&quot;
+					Yes
+					
+			
+			
+					drawing
+					string
+					Yes
+					The cut sheet: its id (D1) or name
+			
+			
+					part
+					integer
+					Yes
+					The part by its id
+			
+			
+					face
+					string | null
+					No
+					A planar face of its body it is seen along, by its topological name; null for the largest
+			
+			
+					marks
+					array&lt;object&gt;
+					No
+					Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along
+			
+			
+					move
+					array&lt;number&gt;
+					No
+					Moved by this: [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					place
+					array&lt;number&gt;
+					No
+					Its new place: [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					rotation
+					number
+					No
+					Its angle, degrees counter-clockwise
+			
+			
+					turn
+					number
+					No
+					Turned by this many degrees more (90: a quarter turn left)
+			
+	
+
+Structure: marks
+    
+Array item — object
+
+kind — string (required in this object): Engraved or scored; enum: [&quot;engrave&quot;, &quot;score&quot;]
+sketch — string (required in this object): A sketch by its uid (F9)
+
+
+
+Structure: move
+    
+Array item — number
+
+Structure: place
+    
+Array item — number
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;part&#34;: 2,
+    &#34;turn&#34;: 90
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_cut_sheet_part\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;part&#34;: 2,
+      &#34;turn&#34;: 90
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_cut_sheet_part&#34;
+    },
+    &#34;drawing&#34;: {
+      &#34;description&#34;: &#34;The cut sheet: its id (D1) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;face&#34;: {
+      &#34;description&#34;: &#34;A planar face of its body it is seen along, by its topological name; null for the largest&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;marks&#34;: {
+      &#34;description&#34;: &#34;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&#34;,
+      &#34;items&#34;: {
+        &#34;additionalProperties&#34;: false,
+        &#34;properties&#34;: {
+          &#34;kind&#34;: {
+            &#34;description&#34;: &#34;Engraved or scored&#34;,
+            &#34;enum&#34;: [
+              &#34;engrave&#34;,
+              &#34;score&#34;
+            ],
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;sketch&#34;: {
+            &#34;description&#34;: &#34;A sketch by its uid (F9)&#34;,
+            &#34;type&#34;: &#34;string&#34;
+          }
+        },
+        &#34;required&#34;: [
+          &#34;sketch&#34;,
+          &#34;kind&#34;
+        ],
+        &#34;type&#34;: &#34;object&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;move&#34;: {
+      &#34;description&#34;: &#34;Moved by this: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;part&#34;: {
+      &#34;description&#34;: &#34;The part by its id&#34;,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;place&#34;: {
+      &#34;description&#34;: &#34;Its new place: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;rotation&#34;: {
+      &#34;description&#34;: &#34;Its angle, degrees counter-clockwise&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;turn&#34;: {
+      &#34;description&#34;: &#34;Turned by this many degrees more (90: a quarter turn left)&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;drawing&#34;,
+    &#34;part&#34;
+  ],
+  &#34;title&#34;: &#34;edit_cut_sheet_part&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +246,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_cut_sheet_part">
+	<meta itemprop="name" content="edit_cut_sheet_part">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Cut sheets
+Schema-only JSON Native command JSON Schema Moves, turns or reorients a part; what is given changes. Its reference: model_reference {“command”: “edit_cut_sheet_part”}.
+Field Type Required here Description / constraints cmd &#34;edit_cut_sheet_part&#34; Yes drawing string Yes The cut sheet: its id (D1) or name part integer Yes The part by its id face string | null No A planar face of its body it is seen along, by its topological name; null for the largest marks array&lt;object&gt; No Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along move array&lt;number&gt; No Moved by this: [x, y] in sheet mm; minItems: 2; maxItems: 2 place array&lt;number&gt; No Its new place: [x, y] in sheet mm; minItems: 2; maxItems: 2 rotation number No Its angle, degrees counter-clockwise turn number No Turned by this many degrees more (90: a quarter turn left) Structure: marks Array item — object kind — string (required in this object): Engraved or scored; enum: [&#34;engrave&#34;, &#34;score&#34;] sketch — string (required in this object): A sketch by its uid (F9) Structure: move Array item — number Structure: place Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;part&#34;: 2, &#34;turn&#34;: 90 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_cut_sheet_part\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;part&#34;: 2, &#34;turn&#34;: 90 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_cut_sheet_part&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The cut sheet: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A planar face of its body it is seen along, by its topological name; null for the largest&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;marks&#34;: { &#34;description&#34;: &#34;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;kind&#34;: { &#34;description&#34;: &#34;Engraved or scored&#34;, &#34;enum&#34;: [ &#34;engrave&#34;, &#34;score&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;A sketch by its uid (F9)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;sketch&#34;, &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;move&#34;: { &#34;description&#34;: &#34;Moved by this: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;part&#34;: { &#34;description&#34;: &#34;The part by its id&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;place&#34;: { &#34;description&#34;: &#34;Its new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;Its angle, degrees counter-clockwise&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;turn&#34;: { &#34;description&#34;: &#34;Turned by this many degrees more (90: a quarter turn left)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;edit_cut_sheet_part&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1204">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_cut_sheet_part">
+	<meta name="twitter:title" content="edit_cut_sheet_part">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Cut sheets
+Schema-only JSON Native command JSON Schema Moves, turns or reorients a part; what is given changes. Its reference: model_reference {“command”: “edit_cut_sheet_part”}.
+Field Type Required here Description / constraints cmd &#34;edit_cut_sheet_part&#34; Yes drawing string Yes The cut sheet: its id (D1) or name part integer Yes The part by its id face string | null No A planar face of its body it is seen along, by its topological name; null for the largest marks array&lt;object&gt; No Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along move array&lt;number&gt; No Moved by this: [x, y] in sheet mm; minItems: 2; maxItems: 2 place array&lt;number&gt; No Its new place: [x, y] in sheet mm; minItems: 2; maxItems: 2 rotation number No Its angle, degrees counter-clockwise turn number No Turned by this many degrees more (90: a quarter turn left) Structure: marks Array item — object kind — string (required in this object): Engraved or scored; enum: [&#34;engrave&#34;, &#34;score&#34;] sketch — string (required in this object): A sketch by its uid (F9) Structure: move Array item — number Structure: place Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;part&#34;: 2, &#34;turn&#34;: 90 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_cut_sheet_part\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_cut_sheet_part&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;part&#34;: 2, &#34;turn&#34;: 90 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_cut_sheet_part&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The cut sheet: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A planar face of its body it is seen along, by its topological name; null for the largest&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;marks&#34;: { &#34;description&#34;: &#34;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;kind&#34;: { &#34;description&#34;: &#34;Engraved or scored&#34;, &#34;enum&#34;: [ &#34;engrave&#34;, &#34;score&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;A sketch by its uid (F9)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;sketch&#34;, &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;move&#34;: { &#34;description&#34;: &#34;Moved by this: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;part&#34;: { &#34;description&#34;: &#34;The part by its id&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;place&#34;: { &#34;description&#34;: &#34;Its new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;Its angle, degrees counter-clockwise&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;turn&#34;: { &#34;description&#34;: &#34;Turned by this many degrees more (90: a quarter turn left)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;edit_cut_sheet_part&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,136 +369,320 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_cut_sheet_part.json">Native JSON</a></nav><h1>edit_cut_sheet_part</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Cut sheets</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_cut_sheet_part.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Moves, turns or reorients a part; what is given changes. Its reference: model_reference {&quot;command&quot;: &quot;edit_cut_sheet_part&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_cut_sheet_part&quot;</code></td><td></td></tr><tr><td><code>drawing</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The cut sheet: its id (D1) or name</td></tr><tr><td><code>part</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The part by its id</td></tr><tr><td><code>face</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A planar face of its body it is seen along, by its topological name; null for the largest</td></tr><tr><td><code>marks</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;object&gt;</code></td><td>Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>kind</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Engraved or scored</div><div class="field-notes">Values: <code>&quot;engrave&quot;</code>, <code>&quot;score&quot;</code></div></li><li><code>sketch</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">A sketch by its uid (F9)</div></li></ul></li></ul></details></td></tr><tr><td><code>move</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Moved by this: [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>place</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Its new place: [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>rotation</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Its angle, degrees counter-clockwise</td></tr><tr><td><code>turn</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Turned by this many degrees more (90: a quarter turn left)</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;edit_cut_sheet_part&quot;,
-    &quot;drawing&quot;: &quot;D1&quot;,
-    &quot;part&quot;: 2,
-    &quot;turn&quot;: 90
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_cut_sheet_part\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;edit_cut_sheet_part&quot;,
-      &quot;drawing&quot;: &quot;D1&quot;,
-      &quot;part&quot;: 2,
-      &quot;turn&quot;: 90
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_cut_sheet_part&quot;
-    },
-    &quot;drawing&quot;: {
-      &quot;description&quot;: &quot;The cut sheet: its id (D1) or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;face&quot;: {
-      &quot;description&quot;: &quot;A planar face of its body it is seen along, by its topological name; null for the largest&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;marks&quot;: {
-      &quot;description&quot;: &quot;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&quot;,
-      &quot;items&quot;: {
-        &quot;additionalProperties&quot;: false,
-        &quot;properties&quot;: {
-          &quot;kind&quot;: {
-            &quot;description&quot;: &quot;Engraved or scored&quot;,
-            &quot;enum&quot;: [
-              &quot;engrave&quot;,
-              &quot;score&quot;
-            ],
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;sketch&quot;: {
-            &quot;description&quot;: &quot;A sketch by its uid (F9)&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        },
-        &quot;required&quot;: [
-          &quot;sketch&quot;,
-          &quot;kind&quot;
-        ],
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;move&quot;: {
-      &quot;description&quot;: &quot;Moved by this: [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;part&quot;: {
-      &quot;description&quot;: &quot;The part by its id&quot;,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;place&quot;: {
-      &quot;description&quot;: &quot;Its new place: [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;rotation&quot;: {
-      &quot;description&quot;: &quot;Its angle, degrees counter-clockwise&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;turn&quot;: {
-      &quot;description&quot;: &quot;Turned by this many degrees more (90: a quarter turn left)&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;drawing&quot;,
-    &quot;part&quot;
-  ],
-  &quot;title&quot;: &quot;edit_cut_sheet_part&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Cut sheets</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_cut_sheet_part</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_cut_sheet_part.json">Native JSON</a>
+</p>
+<p>Cut sheets</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/edit_cut_sheet_part.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Moves, turns or reorients a part; what is given changes. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_cut_sheet_part&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_cut_sheet_part</code></td>
-<td><code>drawing</code>, <code>part</code>, <code>place</code> or <code>move</code> (<code>[dx, dy]</code>), <code>rotation</code> (degrees) or <code>turn</code> (degrees more: 90 a quarter turn left, -90 right), <code>face</code> (null: the largest)</td>
-<td>undo step <code>Move part 3 of CutSheet1</code>, <code>Turn part 3 of CutSheet1</code> or <code>Edit part 3 of CutSheet1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_cut_sheet_part&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The cut sheet: its id (D1) or name</td>
+			</tr>
+			<tr>
+					<td><code>part</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The part by its id</td>
+			</tr>
+			<tr>
+					<td><code>face</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A planar face of its body it is seen along, by its topological name; null for the largest</td>
+			</tr>
+			<tr>
+					<td><code>marks</code></td>
+					<td><code>array&lt;object&gt;</code></td>
+					<td>No</td>
+					<td>Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along</td>
+			</tr>
+			<tr>
+					<td><code>move</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Moved by this: [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>place</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Its new place: [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>rotation</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Its angle, degrees counter-clockwise</td>
+			</tr>
+			<tr>
+					<td><code>turn</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Turned by this many degrees more (90: a quarter turn left)</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Cut sheets</h2>
-<p>Example:</p>
-<pre><code class="language-json">[{&quot;cmd&quot;: &quot;add_cut_sheet&quot;, &quot;width&quot;: 600, &quot;height&quot;: 300,
-  &quot;bodies&quot;: [&quot;Rib 3&quot;, &quot;Spar&quot;], &quot;count&quot;: 2},
- {&quot;cmd&quot;: &quot;edit_cut_sheet_part&quot;, &quot;drawing&quot;: &quot;CutSheet1&quot;, &quot;part&quot;: 2, &quot;turn&quot;: 90},
- {&quot;cmd&quot;: &quot;export_cut_sheet&quot;, &quot;drawing&quot;: &quot;CutSheet1&quot;, &quot;path&quot;: &quot;ribs.dxf&quot;, &quot;labels&quot;: true}]
-</code></pre>
-<p>Classes: the commands and the query are the model's, <code>export_cut_sheet</code>
-writes a file (<code>classes.rs</code>); MCP's <code>model_export</code> takes <code>cut_sheet</code> (and
+<h3 data-hextra-search-id="structure-marks">Structure: <code>marks</code><span class="hx:absolute hx:-mt-20" id="structure-marks"></span>
+    <a href="#structure-marks" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>kind</code> — <code>string</code> (required in this object): Engraved or scored; enum: <code>[&quot;engrave&quot;, &quot;score&quot;]</code></li>
+<li><code>sketch</code> — <code>string</code> (required in this object): A sketch by its uid (F9)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-move">Structure: <code>move</code><span class="hx:absolute hx:-mt-20" id="structure-move"></span>
+    <a href="#structure-move" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-place">Structure: <code>place</code><span class="hx:absolute hx:-mt-20" id="structure-place"></span>
+    <a href="#structure-place" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_cut_sheet_part&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;turn&#34;</span>: <span style="color:#ae81ff">90</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_cut_sheet_part\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_cut_sheet_part&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;part&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;turn&#34;</span>: <span style="color:#ae81ff">90</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_cut_sheet_part&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The cut sheet: its id (D1) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A planar face of its body it is seen along, by its topological name; null for the largest&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;marks&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Engraved or scored&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;engrave&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;score&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch by its uid (F9)&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;kind&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;move&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Moved by this: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The part by its id&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;place&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its new place: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rotation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its angle, degrees counter-clockwise&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;turn&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Turned by this many degrees more (90: a quarter turn left)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;drawing&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;part&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_cut_sheet_part&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Cut sheets</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_cut_sheet_part</code></td>
+					<td><code>drawing</code>, <code>part</code>, <code>place</code> or <code>move</code> (<code>[dx, dy]</code>), <code>rotation</code> (degrees) or <code>turn</code> (degrees more: 90 a quarter turn left, -90 right), <code>face</code> (null: the largest)</td>
+					<td>undo step <code>Move part 3 of CutSheet1</code>, <code>Turn part 3 of CutSheet1</code> or <code>Edit part 3 of CutSheet1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cut-sheets">Cut sheets<span class="hx:absolute hx:-mt-20" id="cut-sheets"></span>
+    <a href="#cut-sheets" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Example:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_cut_sheet&#34;</span>, <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#ae81ff">600</span>, <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;bodies&#34;</span>: [<span style="color:#e6db74">&#34;Rib 3&#34;</span>, <span style="color:#e6db74">&#34;Spar&#34;</span>], <span style="color:#f92672">&#34;count&#34;</span>: <span style="color:#ae81ff">2</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_cut_sheet_part&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;CutSheet1&#34;</span>, <span style="color:#f92672">&#34;part&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;turn&#34;</span>: <span style="color:#ae81ff">90</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;export_cut_sheet&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;CutSheet1&#34;</span>, <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;ribs.dxf&#34;</span>, <span style="color:#f92672">&#34;labels&#34;</span>: <span style="color:#66d9ef">true</span>}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Classes: the commands and the query are the model&rsquo;s, <code>export_cut_sheet</code>
+writes a file (<code>classes.rs</code>); MCP&rsquo;s <code>model_export</code> takes <code>cut_sheet</code> (and
 <code>labels</code>) to write one as DXF or SVG. Tests:
 <code>core/model-drawing/src/cut_sheet_tests.rs</code> (a plate with two holes and
 a slot seen with its edges twice and a seam: one outer loop and three
@@ -292,43 +702,46 @@ plate whose top is a B-spline of degree 2, its control points on the
 sheet),
 <code>tools/ui-drawings-test.sh</code> (New Drawing › Cut Sheet, two bodies added,
 DXF written).</p>
-<h2>Bill of Materials kinds and the Sheet Metal list</h2>
-<p><strong>Flat Pattern parts on cut sheets.</strong> <code>add_cut_sheet</code> and
-<code>add_cut_sheet_parts</code> take <code>&quot;flat&quot;: true</code>: each body's part is then its
-Flat Pattern instead of a face's silhouette, a new kind of part (<code>flat</code> in
-the file's part and in the queries): its developed blank from the body's
-own Flat Pattern settings and side, its outline (each region's exterior
+<h2 data-hextra-search-id="bill-of-materials-kinds-and-the-sheet-metal-list">Bill of Materials kinds and the Sheet Metal list<span class="hx:absolute hx:-mt-20" id="bill-of-materials-kinds-and-the-sheet-metal-list"></span>
+    <a href="#bill-of-materials-kinds-and-the-sheet-metal-list" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Flat Pattern parts on cut sheets.</strong> <code>add_cut_sheet</code> and
+<code>add_cut_sheet_parts</code> take <code>&quot;flat&quot;: true</code>: each body&rsquo;s part is then its
+Flat Pattern instead of a face&rsquo;s silhouette, a new kind of part (<code>flat</code> in
+the file&rsquo;s part and in the queries): its developed blank from the body&rsquo;s
+own Flat Pattern settings and side, its outline (each region&rsquo;s exterior
 and holes, pieces of one line or circle joined again) as cut edges on
-<code>CUT_OUTER</code> and <code>CUT_INNER</code>, and its bends' centre lines on <code>BEND_UP</code> and
-<code>BEND_DOWN</code> as the Flat Pattern's DXF has them (in the SVG, layers of open
+<code>CUT_OUTER</code> and <code>CUT_INNER</code>, and its bends&rsquo; centre lines on <code>BEND_UP</code> and
+<code>BEND_DOWN</code> as the Flat Pattern&rsquo;s DXF has them (in the SVG, layers of open
 paths). A body in <code>bodies</code> may give its own <code>count</code>
 (<code>{&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}</code>). A flat part takes no <code>face</code> (refused in
 <code>add_cut_sheet_parts</code> and <code>edit_cut_sheet_part</code>). Adding a body whose
 pattern cannot be developed is refused with the reason; a flat part whose
 body is gone or whose pattern can no longer be developed stays on the
 sheet with a warning (<code>part 2 (Body1): ...</code>), as a missing part does. The
-<code>cut_sheet</code> query's parts add <code>flat</code> and <code>bends</code> (their count), with
+<code>cut_sheet</code> query&rsquo;s parts add <code>flat</code> and <code>bends</code> (their count), with
 <code>geometry</code> <code>bend_lines</code> (<code>[{&quot;line&quot;: [a, b], &quot;up&quot;}]</code> on the sheet);
 <code>export_cut_sheet</code> answers <code>bends</code> too.</p>
-<h3>Sheet process profiles &gt; Marks, profile layers and Flat Pack editing</h3>
-<p>A cut sheet's part takes <code>marks</code> (<code>add_cut_sheet_parts</code> with the parts,
-<code>edit_cut_sheet_part</code> in place of the part's): <code>[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]</code>,
-<code>kind</code> <code>engrave</code> or <code>score</code>. Each sketch's curves and text outlines
+<h3 data-hextra-search-id="sheet-process-profiles--marks-profile-layers-and-flat-pack-editing">Sheet process profiles &gt; Marks, profile layers and Flat Pack editing<span class="hx:absolute hx:-mt-20" id="sheet-process-profiles--marks-profile-layers-and-flat-pack-editing"></span>
+    <a href="#sheet-process-profiles--marks-profile-layers-and-flat-pack-editing" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A cut sheet&rsquo;s part takes <code>marks</code> (<code>add_cut_sheet_parts</code> with the parts,
+<code>edit_cut_sheet_part</code> in place of the part&rsquo;s): <code>[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]</code>,
+<code>kind</code> <code>engrave</code> or <code>score</code>. Each sketch&rsquo;s curves and text outlines
 (construction curves left out) are laid on the part along the face it is
-seen along (on a Flat Pattern part, in its fixed panel's plane, mirrored
+seen along (on a Flat Pattern part, in its fixed panel&rsquo;s plane, mirrored
 for a back view) and placed with it; <code>export_cut_sheet</code> writes them on the
-part's profile's engrave and score layers (<code>ENGRAVE</code>, <code>SCORE</code> for laser
+part&rsquo;s profile&rsquo;s engrave and score layers (<code>ENGRAVE</code>, <code>SCORE</code> for laser
 sheet and metal; <code>PRINT</code>, <code>SCORE</code> for board) and as SVG layers. A Flat
-Pattern part's bend lines take its profile's bend layers (<code>BEND_UP</code> and
+Pattern part&rsquo;s bend lines take its profile&rsquo;s bend layers (<code>BEND_UP</code> and
 <code>BEND_DOWN</code> for metal, <code>CREASE</code> and <code>CREASE_REVERSE</code> for board, <code>SCORE</code> for
-laser sheet), and a kerf bend's slits are cut on <code>CUT_INNER</code> in place of its
-line. A part's profile is its body's sheet rules', else its component's
-material's, else metal. The Materials window's <strong>Sheet Process</strong> (By Class,
-naming the class's, or Metal, Board, Laser Sheet) sets a material's
+laser sheet), and a kerf bend&rsquo;s slits are cut on <code>CUT_INNER</code> in place of its
+line. A part&rsquo;s profile is its body&rsquo;s sheet rules&rsquo;, else its component&rsquo;s
+material&rsquo;s, else metal. The Materials window&rsquo;s <strong>Sheet Process</strong> (By Class,
+naming the class&rsquo;s, or Metal, Board, Laser Sheet) sets a material&rsquo;s
 <code>sheet_process</code> (<code>edit_material</code>). <code>export_die_line</code> takes <code>marks</code> too, laid on the
-Flat Pattern's fixed panel.</p>
-</div></details>
+Flat Pattern&rsquo;s fixed panel.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

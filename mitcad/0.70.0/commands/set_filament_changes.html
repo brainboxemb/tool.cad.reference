@@ -8,15 +8,192 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad set_filament_changes – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/set_filament_changes.html" itemprop="url" />
+<title>set_filament_changes – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Filament changes at print heights
+Schema-only JSON Native command JSON Schema Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {“command”: “set_filament_changes”}.
+Field Type Required here Description / constraints changes array&lt;object&gt; Yes The whole schedule; [] takes it away cmd &#34;set_filament_changes&#34; Yes plate string No A print plate by id or name; the design’s own schedule when left out Structure: changes Array item — object appearance — string: change: its appearance (else the material’s default) at — string \| object: Instead of height: a plane, a construction plane (“F5”), an origin plane (xy, xz, yz) or a planar face {“body”, “face”} (model_reference {“section”: “Filament changes at planes and faces”}) body — string: With at a plane: the body (F2.b0) the height is measured from height — number: Where: mm above the print bed kind — string: A change to another filament (the default) or a pause; enum: [&#34;change&#34;, &#34;pause&#34;] material — string: change: the material printed from there message — string: pause: the message shown Upstream examples (not replay-verified) [ { &#34;changes&#34;: [ { &#34;height&#34;: 4, &#34;kind&#34;: &#34;pause&#34;, &#34;message&#34;: &#34;Insert the magnets&#34; } ], &#34;cmd&#34;: &#34;set_filament_changes&#34; }, { &#34;changes&#34;: [], &#34;cmd&#34;: &#34;set_filament_changes&#34;, &#34;plate&#34;: &#34;Vase&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_filament_changes\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;changes&#34;: [ { &#34;height&#34;: 4, &#34;kind&#34;: &#34;pause&#34;, &#34;message&#34;: &#34;Insert the magnets&#34; } ], &#34;cmd&#34;: &#34;set_filament_changes&#34; }, { &#34;changes&#34;: [], &#34;cmd&#34;: &#34;set_filament_changes&#34;, &#34;plate&#34;: &#34;Vase&#34; } ], &#34;properties&#34;: { &#34;changes&#34;: { &#34;description&#34;: &#34;The whole schedule; [] takes it away&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;appearance&#34;: { &#34;description&#34;: &#34;change: its appearance (else the material&#39;s default)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Instead of height: a plane, a construction plane (\&#34;F5\&#34;), an origin plane (xy, xz, yz) or a planar face {\&#34;body\&#34;, \&#34;face\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Filament changes at planes and faces\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;body&#34;: { &#34;description&#34;: &#34;With at a plane: the body (F2.b0) the height is measured from&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Where: mm above the print bed&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;A change to another filament (the default) or a pause&#34;, &#34;enum&#34;: [ &#34;change&#34;, &#34;pause&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;material&#34;: { &#34;description&#34;: &#34;change: the material printed from there&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;message&#34;: { &#34;description&#34;: &#34;pause: the message shown&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_filament_changes&#34; }, &#34;plate&#34;: { &#34;description&#34;: &#34;A print plate by id or name; the design&#39;s own schedule when left out&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;changes&#34; ], &#34;title&#34;: &#34;set_filament_changes&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/set_filament_changes.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad set_filament_changes">
+<meta property="og:title" content="set_filament_changes">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Filament changes at print heights
+Schema-only JSON
+
+Native command JSON Schema
+    Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_filament_changes&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					changes
+					array&lt;object&gt;
+					Yes
+					The whole schedule; [] takes it away
+			
+			
+					cmd
+					&quot;set_filament_changes&quot;
+					Yes
+					
+			
+			
+					plate
+					string
+					No
+					A print plate by id or name; the design&rsquo;s own schedule when left out
+			
+	
+
+Structure: changes
+    
+Array item — object
+
+appearance — string: change: its appearance (else the material&rsquo;s default)
+at — string \| object: Instead of height: a plane, a construction plane (&ldquo;F5&rdquo;), an origin plane (xy, xz, yz) or a planar face {&ldquo;body&rdquo;, &ldquo;face&rdquo;} (model_reference {&ldquo;section&rdquo;: &ldquo;Filament changes at planes and faces&rdquo;})
+body — string: With at a plane: the body (F2.b0) the height is measured from
+height — number: Where: mm above the print bed
+kind — string: A change to another filament (the default) or a pause; enum: [&quot;change&quot;, &quot;pause&quot;]
+material — string: change: the material printed from there
+message — string: pause: the message shown
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;changes&#34;: [
+      {
+        &#34;height&#34;: 4,
+        &#34;kind&#34;: &#34;pause&#34;,
+        &#34;message&#34;: &#34;Insert the magnets&#34;
+      }
+    ],
+    &#34;cmd&#34;: &#34;set_filament_changes&#34;
+  },
+  {
+    &#34;changes&#34;: [],
+    &#34;cmd&#34;: &#34;set_filament_changes&#34;,
+    &#34;plate&#34;: &#34;Vase&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_filament_changes\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;changes&#34;: [
+        {
+          &#34;height&#34;: 4,
+          &#34;kind&#34;: &#34;pause&#34;,
+          &#34;message&#34;: &#34;Insert the magnets&#34;
+        }
+      ],
+      &#34;cmd&#34;: &#34;set_filament_changes&#34;
+    },
+    {
+      &#34;changes&#34;: [],
+      &#34;cmd&#34;: &#34;set_filament_changes&#34;,
+      &#34;plate&#34;: &#34;Vase&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;changes&#34;: {
+      &#34;description&#34;: &#34;The whole schedule; [] takes it away&#34;,
+      &#34;items&#34;: {
+        &#34;additionalProperties&#34;: false,
+        &#34;properties&#34;: {
+          &#34;appearance&#34;: {
+            &#34;description&#34;: &#34;change: its appearance (else the material&#39;s default)&#34;,
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;at&#34;: {
+            &#34;description&#34;: &#34;Instead of height: a plane, a construction plane (\&#34;F5\&#34;), an origin plane (xy, xz, yz) or a planar face {\&#34;body\&#34;, \&#34;face\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Filament changes at planes and faces\&#34;})&#34;,
+            &#34;type&#34;: [
+              &#34;string&#34;,
+              &#34;object&#34;
+            ]
+          },
+          &#34;body&#34;: {
+            &#34;description&#34;: &#34;With at a plane: the body (F2.b0) the height is measured from&#34;,
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;height&#34;: {
+            &#34;description&#34;: &#34;Where: mm above the print bed&#34;,
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;kind&#34;: {
+            &#34;description&#34;: &#34;A change to another filament (the default) or a pause&#34;,
+            &#34;enum&#34;: [
+              &#34;change&#34;,
+              &#34;pause&#34;
+            ],
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;material&#34;: {
+            &#34;description&#34;: &#34;change: the material printed from there&#34;,
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;message&#34;: {
+            &#34;description&#34;: &#34;pause: the message shown&#34;,
+            &#34;type&#34;: &#34;string&#34;
+          }
+        },
+        &#34;type&#34;: &#34;object&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_filament_changes&#34;
+    },
+    &#34;plate&#34;: {
+      &#34;description&#34;: &#34;A print plate by id or name; the design&#39;s own schedule when left out&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;changes&#34;
+  ],
+  &#34;title&#34;: &#34;set_filament_changes&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +206,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad set_filament_changes">
+	<meta itemprop="name" content="set_filament_changes">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Filament changes at print heights
+Schema-only JSON Native command JSON Schema Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {“command”: “set_filament_changes”}.
+Field Type Required here Description / constraints changes array&lt;object&gt; Yes The whole schedule; [] takes it away cmd &#34;set_filament_changes&#34; Yes plate string No A print plate by id or name; the design’s own schedule when left out Structure: changes Array item — object appearance — string: change: its appearance (else the material’s default) at — string \| object: Instead of height: a plane, a construction plane (“F5”), an origin plane (xy, xz, yz) or a planar face {“body”, “face”} (model_reference {“section”: “Filament changes at planes and faces”}) body — string: With at a plane: the body (F2.b0) the height is measured from height — number: Where: mm above the print bed kind — string: A change to another filament (the default) or a pause; enum: [&#34;change&#34;, &#34;pause&#34;] material — string: change: the material printed from there message — string: pause: the message shown Upstream examples (not replay-verified) [ { &#34;changes&#34;: [ { &#34;height&#34;: 4, &#34;kind&#34;: &#34;pause&#34;, &#34;message&#34;: &#34;Insert the magnets&#34; } ], &#34;cmd&#34;: &#34;set_filament_changes&#34; }, { &#34;changes&#34;: [], &#34;cmd&#34;: &#34;set_filament_changes&#34;, &#34;plate&#34;: &#34;Vase&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_filament_changes\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;changes&#34;: [ { &#34;height&#34;: 4, &#34;kind&#34;: &#34;pause&#34;, &#34;message&#34;: &#34;Insert the magnets&#34; } ], &#34;cmd&#34;: &#34;set_filament_changes&#34; }, { &#34;changes&#34;: [], &#34;cmd&#34;: &#34;set_filament_changes&#34;, &#34;plate&#34;: &#34;Vase&#34; } ], &#34;properties&#34;: { &#34;changes&#34;: { &#34;description&#34;: &#34;The whole schedule; [] takes it away&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;appearance&#34;: { &#34;description&#34;: &#34;change: its appearance (else the material&#39;s default)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Instead of height: a plane, a construction plane (\&#34;F5\&#34;), an origin plane (xy, xz, yz) or a planar face {\&#34;body\&#34;, \&#34;face\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Filament changes at planes and faces\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;body&#34;: { &#34;description&#34;: &#34;With at a plane: the body (F2.b0) the height is measured from&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Where: mm above the print bed&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;A change to another filament (the default) or a pause&#34;, &#34;enum&#34;: [ &#34;change&#34;, &#34;pause&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;material&#34;: { &#34;description&#34;: &#34;change: the material printed from there&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;message&#34;: { &#34;description&#34;: &#34;pause: the message shown&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_filament_changes&#34; }, &#34;plate&#34;: { &#34;description&#34;: &#34;A print plate by id or name; the design&#39;s own schedule when left out&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;changes&#34; ], &#34;title&#34;: &#34;set_filament_changes&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1205">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad set_filament_changes">
+	<meta name="twitter:title" content="set_filament_changes">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Filament changes at print heights
+Schema-only JSON Native command JSON Schema Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {“command”: “set_filament_changes”}.
+Field Type Required here Description / constraints changes array&lt;object&gt; Yes The whole schedule; [] takes it away cmd &#34;set_filament_changes&#34; Yes plate string No A print plate by id or name; the design’s own schedule when left out Structure: changes Array item — object appearance — string: change: its appearance (else the material’s default) at — string \| object: Instead of height: a plane, a construction plane (“F5”), an origin plane (xy, xz, yz) or a planar face {“body”, “face”} (model_reference {“section”: “Filament changes at planes and faces”}) body — string: With at a plane: the body (F2.b0) the height is measured from height — number: Where: mm above the print bed kind — string: A change to another filament (the default) or a pause; enum: [&#34;change&#34;, &#34;pause&#34;] material — string: change: the material printed from there message — string: pause: the message shown Upstream examples (not replay-verified) [ { &#34;changes&#34;: [ { &#34;height&#34;: 4, &#34;kind&#34;: &#34;pause&#34;, &#34;message&#34;: &#34;Insert the magnets&#34; } ], &#34;cmd&#34;: &#34;set_filament_changes&#34; }, { &#34;changes&#34;: [], &#34;cmd&#34;: &#34;set_filament_changes&#34;, &#34;plate&#34;: &#34;Vase&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_filament_changes\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;changes&#34;: [ { &#34;height&#34;: 4, &#34;kind&#34;: &#34;pause&#34;, &#34;message&#34;: &#34;Insert the magnets&#34; } ], &#34;cmd&#34;: &#34;set_filament_changes&#34; }, { &#34;changes&#34;: [], &#34;cmd&#34;: &#34;set_filament_changes&#34;, &#34;plate&#34;: &#34;Vase&#34; } ], &#34;properties&#34;: { &#34;changes&#34;: { &#34;description&#34;: &#34;The whole schedule; [] takes it away&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;appearance&#34;: { &#34;description&#34;: &#34;change: its appearance (else the material&#39;s default)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Instead of height: a plane, a construction plane (\&#34;F5\&#34;), an origin plane (xy, xz, yz) or a planar face {\&#34;body\&#34;, \&#34;face\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Filament changes at planes and faces\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;body&#34;: { &#34;description&#34;: &#34;With at a plane: the body (F2.b0) the height is measured from&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Where: mm above the print bed&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;A change to another filament (the default) or a pause&#34;, &#34;enum&#34;: [ &#34;change&#34;, &#34;pause&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;material&#34;: { &#34;description&#34;: &#34;change: the material printed from there&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;message&#34;: { &#34;description&#34;: &#34;pause: the message shown&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_filament_changes&#34; }, &#34;plate&#34;: { &#34;description&#34;: &#34;A print plate by id or name; the design&#39;s own schedule when left out&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;changes&#34; ], &#34;title&#34;: &#34;set_filament_changes&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,236 +329,397 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="set_filament_changes.json">Native JSON</a></nav><h1>set_filament_changes</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Filament changes at print heights</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/set_filament_changes.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {&quot;command&quot;: &quot;set_filament_changes&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>changes</code><br><span class="required-badge">Required</span></td><td><code>array&lt;object&gt;</code></td><td>The whole schedule; [] takes it away<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>appearance</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">change: its appearance (else the material&#x27;s default)</div></li><li><code>at</code> <span class="nested-type"><code>string | object</code></span> <div class="nested-description">Instead of height: a plane, a construction plane (&quot;F5&quot;), an origin plane (xy, xz, yz) or a planar face {&quot;body&quot;, &quot;face&quot;} (model_reference {&quot;section&quot;: &quot;Filament changes at planes and faces&quot;})</div></li><li><code>body</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">With at a plane: the body (F2.b0) the height is measured from</div></li><li><code>height</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Where: mm above the print bed</div></li><li><code>kind</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A change to another filament (the default) or a pause</div><div class="field-notes">Values: <code>&quot;change&quot;</code>, <code>&quot;pause&quot;</code></div></li><li><code>material</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">change: the material printed from there</div></li><li><code>message</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">pause: the message shown</div></li></ul></li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;set_filament_changes&quot;</code></td><td></td></tr><tr><td><code>plate</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A print plate by id or name; the design&#x27;s own schedule when left out</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;changes&quot;: [
-      {
-        &quot;height&quot;: 4,
-        &quot;kind&quot;: &quot;pause&quot;,
-        &quot;message&quot;: &quot;Insert the magnets&quot;
-      }
-    ],
-    &quot;cmd&quot;: &quot;set_filament_changes&quot;
-  },
-  {
-    &quot;changes&quot;: [],
-    &quot;cmd&quot;: &quot;set_filament_changes&quot;,
-    &quot;plate&quot;: &quot;Vase&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&quot;command\&quot;: \&quot;set_filament_changes\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;changes&quot;: [
-        {
-          &quot;height&quot;: 4,
-          &quot;kind&quot;: &quot;pause&quot;,
-          &quot;message&quot;: &quot;Insert the magnets&quot;
-        }
-      ],
-      &quot;cmd&quot;: &quot;set_filament_changes&quot;
-    },
-    {
-      &quot;changes&quot;: [],
-      &quot;cmd&quot;: &quot;set_filament_changes&quot;,
-      &quot;plate&quot;: &quot;Vase&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;changes&quot;: {
-      &quot;description&quot;: &quot;The whole schedule; [] takes it away&quot;,
-      &quot;items&quot;: {
-        &quot;additionalProperties&quot;: false,
-        &quot;properties&quot;: {
-          &quot;appearance&quot;: {
-            &quot;description&quot;: &quot;change: its appearance (else the material&#x27;s default)&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;at&quot;: {
-            &quot;description&quot;: &quot;Instead of height: a plane, a construction plane (\&quot;F5\&quot;), an origin plane (xy, xz, yz) or a planar face {\&quot;body\&quot;, \&quot;face\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Filament changes at planes and faces\&quot;})&quot;,
-            &quot;type&quot;: [
-              &quot;string&quot;,
-              &quot;object&quot;
-            ]
-          },
-          &quot;body&quot;: {
-            &quot;description&quot;: &quot;With at a plane: the body (F2.b0) the height is measured from&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;height&quot;: {
-            &quot;description&quot;: &quot;Where: mm above the print bed&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;kind&quot;: {
-            &quot;description&quot;: &quot;A change to another filament (the default) or a pause&quot;,
-            &quot;enum&quot;: [
-              &quot;change&quot;,
-              &quot;pause&quot;
-            ],
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;material&quot;: {
-            &quot;description&quot;: &quot;change: the material printed from there&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;message&quot;: {
-            &quot;description&quot;: &quot;pause: the message shown&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        },
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;set_filament_changes&quot;
-    },
-    &quot;plate&quot;: {
-      &quot;description&quot;: &quot;A print plate by id or name; the design&#x27;s own schedule when left out&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;changes&quot;
-  ],
-  &quot;title&quot;: &quot;set_filament_changes&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Filament changes at print heights</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>set_filament_changes</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/set_filament_changes.json">Native JSON</a>
+</p>
+<p>Filament changes at print heights</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/set_filament_changes.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_filament_changes&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>set_filament_changes</code></td>
-<td><code>plate</code> (a print plate's id or name; the design's own schedule when left out); <code>changes</code>: the whole schedule, <code>[{height, kind, material, appearance, message}]</code> (or <code>at</code> and <code>body</code> in place of <code>height</code>: <a href="#filament-changes-at-planes-and-faces">at planes and faces</a>) (<code>kind</code> <code>change</code>, the default, or <code>pause</code>); <code>[]</code> takes it away (a plate then prints with the design's)</td>
-<td><code>{&quot;changes&quot;}</code>, the schedule as kept (sorted upwards); undo step <code>Set Filament Changes</code>, <code>Set Filament Changes of Short</code>, or <code>Clear Filament Changes…</code>, which recomputes nothing; none when nothing changes. Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>changes</code></td>
+					<td><code>array&lt;object&gt;</code></td>
+					<td>Yes</td>
+					<td>The whole schedule; [] takes it away</td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_filament_changes&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>plate</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A print plate by id or name; the design&rsquo;s own schedule when left out</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Filament changes at print heights</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
-  {&quot;height&quot;: 10, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
-  {&quot;height&quot;: 4, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;}]}
-{&quot;query&quot;: &quot;filament_changes&quot;}
-→ {&quot;plate&quot;: null, &quot;inherited&quot;: false, &quot;layer_height&quot;: 0.2, &quot;first_layer_height&quot;: 0.2,
-   &quot;changes&quot;: [{&quot;height&quot;: 4.0, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;,
-                &quot;boundary&quot;: 4.0, &quot;print_z&quot;: 4.2, &quot;layer&quot;: 21, ...},
-               {&quot;height&quot;: 10.0, &quot;kind&quot;: &quot;change&quot;, &quot;material&quot;: &quot;pla_two&quot;,
-                &quot;appearance&quot;: &quot;blue_pla&quot;, &quot;material_name&quot;: &quot;PLA Two&quot;, &quot;color&quot;: &quot;#0000FF&quot;,
-                &quot;boundary&quot;: 10.0, &quot;print_z&quot;: 10.2, &quot;layer&quot;: 51, ...}], ...}
-</code></pre>
+<h3 data-hextra-search-id="structure-changes">Structure: <code>changes</code><span class="hx:absolute hx:-mt-20" id="structure-changes"></span>
+    <a href="#structure-changes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>appearance</code> — <code>string</code>: change: its appearance (else the material&rsquo;s default)</li>
+<li><code>at</code> — <code>string \| object</code>: Instead of height: a plane, a construction plane (&ldquo;F5&rdquo;), an origin plane (xy, xz, yz) or a planar face {&ldquo;body&rdquo;, &ldquo;face&rdquo;} (model_reference {&ldquo;section&rdquo;: &ldquo;Filament changes at planes and faces&rdquo;})</li>
+<li><code>body</code> — <code>string</code>: With at a plane: the body (F2.b0) the height is measured from</li>
+<li><code>height</code> — <code>number</code>: Where: mm above the print bed</li>
+<li><code>kind</code> — <code>string</code>: A change to another filament (the default) or a pause; enum: <code>[&quot;change&quot;, &quot;pause&quot;]</code></li>
+<li><code>material</code> — <code>string</code>: change: the material printed from there</li>
+<li><code>message</code> — <code>string</code>: pause: the message shown</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;changes&#34;</span>: [
+</span></span><span style="display:flex;"><span>      {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;pause&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Insert the magnets&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;changes&#34;</span>: [],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plate&#34;</span>: <span style="color:#e6db74">&#34;Vase&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_filament_changes\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;changes&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;pause&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Insert the magnets&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;changes&#34;</span>: [],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;plate&#34;</span>: <span style="color:#e6db74">&#34;Vase&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;changes&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The whole schedule; [] takes it away&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;appearance&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;change: its appearance (else the material&#39;s default)&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Instead of height: a plane, a construction plane (\&#34;F5\&#34;), an origin plane (xy, xz, yz) or a planar face {\&#34;body\&#34;, \&#34;face\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Filament changes at planes and faces\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With at a plane: the body (F2.b0) the height is measured from&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where: mm above the print bed&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A change to another filament (the default) or a pause&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;change&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;pause&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;material&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;change: the material printed from there&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;message&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;pause: the message shown&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plate&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A print plate by id or name; the design&#39;s own schedule when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;changes&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Filament changes at print heights</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_filament_changes</code></td>
+					<td><code>plate</code> (a print plate&rsquo;s id or name; the design&rsquo;s own schedule when left out); <code>changes</code>: the whole schedule, <code>[{height, kind, material, appearance, message}]</code> (or <code>at</code> and <code>body</code> in place of <code>height</code>: <a href="#filament-changes-at-planes-and-faces">at planes and faces</a>
+) (<code>kind</code> <code>change</code>, the default, or <code>pause</code>); <code>[]</code> takes it away (a plate then prints with the design&rsquo;s)</td>
+					<td><code>{&quot;changes&quot;}</code>, the schedule as kept (sorted upwards); undo step <code>Set Filament Changes</code>, <code>Set Filament Changes of Short</code>, or <code>Clear Filament Changes…</code>, which recomputes nothing; none when nothing changes. Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="filament-changes-at-print-heights">Filament changes at print heights<span class="hx:absolute hx:-mt-20" id="filament-changes-at-print-heights"></span>
+    <a href="#filament-changes-at-print-heights" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>, <span style="color:#f92672">&#34;changes&#34;</span>: [
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;material&#34;</span>: <span style="color:#e6db74">&#34;pla_two&#34;</span>, <span style="color:#f92672">&#34;appearance&#34;</span>: <span style="color:#e6db74">&#34;blue_pla&#34;</span>},
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;pause&#34;</span>, <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Insert the magnets&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;filament_changes&#34;</span>}
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">→</span> {<span style="color:#f92672">&#34;plate&#34;</span>: <span style="color:#66d9ef">null</span>, <span style="color:#f92672">&#34;inherited&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;layer_height&#34;</span>: <span style="color:#ae81ff">0.2</span>, <span style="color:#f92672">&#34;first_layer_height&#34;</span>: <span style="color:#ae81ff">0.2</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;changes&#34;</span>: [{<span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">4.0</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;pause&#34;</span>, <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Insert the magnets&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;boundary&#34;</span>: <span style="color:#ae81ff">4.0</span>, <span style="color:#f92672">&#34;print_z&#34;</span>: <span style="color:#ae81ff">4.2</span>, <span style="color:#f92672">&#34;layer&#34;</span>: <span style="color:#ae81ff">21</span>, <span style="color:#960050;background-color:#1e0010">...</span>},
+</span></span><span style="display:flex;"><span>               {<span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">10.0</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;change&#34;</span>, <span style="color:#f92672">&#34;material&#34;</span>: <span style="color:#e6db74">&#34;pla_two&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;appearance&#34;</span>: <span style="color:#e6db74">&#34;blue_pla&#34;</span>, <span style="color:#f92672">&#34;material_name&#34;</span>: <span style="color:#e6db74">&#34;PLA Two&#34;</span>, <span style="color:#f92672">&#34;color&#34;</span>: <span style="color:#e6db74">&#34;#0000FF&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;boundary&#34;</span>: <span style="color:#ae81ff">10.0</span>, <span style="color:#f92672">&#34;print_z&#34;</span>: <span style="color:#ae81ff">10.2</span>, <span style="color:#f92672">&#34;layer&#34;</span>: <span style="color:#ae81ff">51</span>, <span style="color:#960050;background-color:#1e0010">...</span>}], <span style="color:#960050;background-color:#1e0010">...</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>Tests: <code>print_changes</code> (validation, layer rounding, the events placed,
 the triangles cut into bands), <code>core/model-tests/print/src/filament_change_tests.rs</code>
 (mock kernel: the two-colour box edited, undone, redone, saved and
-reopened; each slicer's file read back; a rotated print bed; two bodies
-sharing a plate and a conflict; a plate's own schedule; <code>model_render</code>'s
-and USDZ's print colours).</p>
-<h3>Filament changes at print heights &gt; Filament changes at planes and faces</h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>In</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>at</code></td>
-<td><code>set_filament_changes</code> events, the file</td>
-<td>The plane or face (a reference) instead of <code>height</code></td>
-</tr>
-<tr>
-<td><code>body</code></td>
-<td>the same</td>
-<td>The body an event at a plane is measured from (none: the plate's first)</td>
-</tr>
-<tr>
-<td><code>height</code></td>
-<td><code>filament_changes</code> rows</td>
-<td>The height used: given, or worked out (null when left out)</td>
-</tr>
-<tr>
-<td><code>source</code></td>
-<td><code>filament_changes</code> rows, the export's <code>filament_changes</code></td>
-<td><code>height</code>, <code>plane</code> or <code>face</code></td>
-</tr>
-<tr>
-<td><code>place</code></td>
-<td><code>filament_changes</code> rows</td>
-<td>Where it is, in words (<code>10 mm</code>, <code>Plane3</code>, <code>a face of Body1</code>)</td>
-</tr>
-<tr>
-<td><code>at</code>, <code>body</code>, <code>places</code></td>
-<td><code>filament_changes</code> rows; <code>at</code>, <code>body</code> in the export's events</td>
-<td>The reference, the body measured from, a face's place</td>
-</tr>
-<tr>
-<td><code>left_out</code>, <code>warning</code></td>
-<td><code>filament_changes</code> rows</td>
-<td>Left out, and why in words</td>
-</tr>
-<tr>
-<td><code>found_as</code></td>
-<td><code>filament_changes</code> rows</td>
-<td>A face an edit renamed, by the name it is found as (Auto Fix writes it)</td>
-</tr>
-<tr>
-<td><code>event</code></td>
-<td><code>filament_changes</code> rows</td>
-<td>The event as the schedule keeps it (to edit and set again)</td>
-</tr>
-<tr>
-<td><code>start</code>, <code>choices</code></td>
-<td>the <code>filament_changes</code> result</td>
-<td>The filament the plate starts with (its first body's <code>{material, appearance, name}</code>) and what a change can change to: each of the design's own materials in each appearance it offers, <code>{material, appearance, name, color}</code> (Send to Slicer's rows)</td>
-</tr>
-</tbody>
+reopened; each slicer&rsquo;s file read back; a rotated print bed; two bodies
+sharing a plate and a conflict; a plate&rsquo;s own schedule; <code>model_render</code>&rsquo;s
+and USDZ&rsquo;s print colours).</p>
+<h3 data-hextra-search-id="filament-changes-at-print-heights--filament-changes-at-planes-and-faces">Filament changes at print heights &gt; Filament changes at planes and faces<span class="hx:absolute hx:-mt-20" id="filament-changes-at-print-heights--filament-changes-at-planes-and-faces"></span>
+    <a href="#filament-changes-at-print-heights--filament-changes-at-planes-and-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>In</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>set_filament_changes</code> events, the file</td>
+					<td>The plane or face (a reference) instead of <code>height</code></td>
+			</tr>
+			<tr>
+					<td><code>body</code></td>
+					<td>the same</td>
+					<td>The body an event at a plane is measured from (none: the plate&rsquo;s first)</td>
+			</tr>
+			<tr>
+					<td><code>height</code></td>
+					<td><code>filament_changes</code> rows</td>
+					<td>The height used: given, or worked out (null when left out)</td>
+			</tr>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>filament_changes</code> rows, the export&rsquo;s <code>filament_changes</code></td>
+					<td><code>height</code>, <code>plane</code> or <code>face</code></td>
+			</tr>
+			<tr>
+					<td><code>place</code></td>
+					<td><code>filament_changes</code> rows</td>
+					<td>Where it is, in words (<code>10 mm</code>, <code>Plane3</code>, <code>a face of Body1</code>)</td>
+			</tr>
+			<tr>
+					<td><code>at</code>, <code>body</code>, <code>places</code></td>
+					<td><code>filament_changes</code> rows; <code>at</code>, <code>body</code> in the export&rsquo;s events</td>
+					<td>The reference, the body measured from, a face&rsquo;s place</td>
+			</tr>
+			<tr>
+					<td><code>left_out</code>, <code>warning</code></td>
+					<td><code>filament_changes</code> rows</td>
+					<td>Left out, and why in words</td>
+			</tr>
+			<tr>
+					<td><code>found_as</code></td>
+					<td><code>filament_changes</code> rows</td>
+					<td>A face an edit renamed, by the name it is found as (Auto Fix writes it)</td>
+			</tr>
+			<tr>
+					<td><code>event</code></td>
+					<td><code>filament_changes</code> rows</td>
+					<td>The event as the schedule keeps it (to edit and set again)</td>
+			</tr>
+			<tr>
+					<td><code>start</code>, <code>choices</code></td>
+					<td>the <code>filament_changes</code> result</td>
+					<td>The filament the plate starts with (its first body&rsquo;s <code>{material, appearance, name}</code>) and what a change can change to: each of the design&rsquo;s own materials in each appearance it offers, <code>{material, appearance, name, color}</code> (Send to Slicer&rsquo;s rows)</td>
+			</tr>
+	</tbody>
 </table>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
-  {&quot;at&quot;: &quot;F5&quot;, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
-  {&quot;at&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&quot;},
-   &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the nuts&quot;}]}
-{&quot;query&quot;: &quot;filament_changes&quot;}
-→ {&quot;changes&quot;: [{&quot;height&quot;: 12.0, &quot;source&quot;: &quot;plane&quot;, &quot;at&quot;: &quot;F5&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
-                &quot;place&quot;: &quot;Plane1&quot;, &quot;boundary&quot;: 12.0, &quot;print_z&quot;: 12.2, &quot;layer&quot;: 61, ...},
-               {&quot;height&quot;: 40.0, &quot;source&quot;: &quot;face&quot;, &quot;place&quot;: &quot;a face of Body1&quot;,
-                &quot;places&quot;: [{&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;F2:end(…)&quot;}],
-                &quot;left_out&quot;: true, ...}], ...}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_filament_changes&#34;</span>, <span style="color:#f92672">&#34;changes&#34;</span>: [
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;at&#34;</span>: <span style="color:#e6db74">&#34;F5&#34;</span>, <span style="color:#f92672">&#34;material&#34;</span>: <span style="color:#e6db74">&#34;pla_two&#34;</span>, <span style="color:#f92672">&#34;appearance&#34;</span>: <span style="color:#e6db74">&#34;blue_pla&#34;</span>},
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;at&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&#34;</span>},
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;pause&#34;</span>, <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Insert the nuts&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;filament_changes&#34;</span>}
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">→</span> {<span style="color:#f92672">&#34;changes&#34;</span>: [{<span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">12.0</span>, <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;plane&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: <span style="color:#e6db74">&#34;F5&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;place&#34;</span>: <span style="color:#e6db74">&#34;Plane1&#34;</span>, <span style="color:#f92672">&#34;boundary&#34;</span>: <span style="color:#ae81ff">12.0</span>, <span style="color:#f92672">&#34;print_z&#34;</span>: <span style="color:#ae81ff">12.2</span>, <span style="color:#f92672">&#34;layer&#34;</span>: <span style="color:#ae81ff">61</span>, <span style="color:#960050;background-color:#1e0010">...</span>},
+</span></span><span style="display:flex;"><span>               {<span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">40.0</span>, <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;face&#34;</span>, <span style="color:#f92672">&#34;place&#34;</span>: <span style="color:#e6db74">&#34;a face of Body1&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;places&#34;</span>: [{<span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;face&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;F2:end(…)&#34;</span>}],
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;left_out&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#960050;background-color:#1e0010">...</span>}], <span style="color:#960050;background-color:#1e0010">...</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>Tests: <code>core/model-tests/print/src/filament_change_tests.rs</code> (mock kernel:
 a change at a construction plane follows its offset, one at a face follows
-the body's growth, a plane not level in the print orientation is left out
+the body&rsquo;s growth, a plane not level in the print orientation is left out
 with its warning, two bodies at different levels warn once, save and
 reopen keep the references; the Bambu-family and PrusaSlicer events carry
-the plane's height and move with it); <code>print_changes</code> (the references'
-validation, the ring's segments).</p>
-<h3>Filament changes at print heights &gt; A trial event</h3>
-<p>The <code>filament_changes</code> query also takes <code>trial</code>, one event as
+the plane&rsquo;s height and move with it); <code>print_changes</code> (the references'
+validation, the ring&rsquo;s segments).</p>
+<h3 data-hextra-search-id="filament-changes-at-print-heights--a-trial-event">Filament changes at print heights &gt; A trial event<span class="hx:absolute hx:-mt-20" id="filament-changes-at-print-heights--a-trial-event"></span>
+    <a href="#filament-changes-at-print-heights--a-trial-event" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>filament_changes</code> query also takes <code>trial</code>, one event as
 <code>set_filament_changes</code> takes it, which is not in the schedule (Filament
-Change's plane or face picked, before its OK): the result's <code>trial</code> is
+Change&rsquo;s plane or face picked, before its OK): the result&rsquo;s <code>trial</code> is
 <code>{height, place, body, warning}</code>, where it would be on the plate (<code>plate</code>;
-the design's schedule when left out), measured as the schedule's own events
+the design&rsquo;s schedule when left out), measured as the schedule&rsquo;s own events
 are: <code>height</code> above the print bed (null when it would be left out, then
 with its <code>warning</code> in words), <code>place</code> in words and, at a plane or face,
 the <code>body</code> it is measured from. Nothing changes. Test:
 <code>a_trial_event_gives_its_height_without_changing_the_schedule</code>.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

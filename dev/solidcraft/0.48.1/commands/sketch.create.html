@@ -8,15 +8,125 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>sketch.create — 0.48.1 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.48.1/commands/sketch.create.html" itemprop="url" />
+<title>sketch.create – CAD Reference</title>
+  <meta name="description" content="Create Sketch
+Registry JSON Exact engine.describe JSON Input JSON Schema The keys of a `sketch.create` call.
+Field Type Required here Description / constraints activate_part boolean | null No Only on a face of a body of another component than the active one: activate that component at the picked placement first, as `component.activate` would, and make the sketch there. It stays active afterwards and the reply’s `activated` names it. Default: false.; default: null face InsidePlane No Refused: it belongs inside `plane`. flip Flip | null No Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false. frame Frame | null No Which coordinates an explicit plane is in. Default: world. Only for an explicit plane `{origin, x_dir, y_dir}`; the reply’s `frame` says which, with a `note` when the active component is moved or turned.; default: null name string | null No The sketch’s name. Default: numbered.; default: null offset LengthExpr | null No Move the plane this far along its normal (mm or a length expression), before `flip`. origin InsidePlane No Refused: it belongs inside `plane`. plane SketchPlane No The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane’s name or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an explicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch’s x and y run along world &#43;X and &#43;Y; on XZ, &#43;X and -Z; on YZ, &#43;Y and &#43;Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern’s coordinates; `fixed: true` keeps the plane where the face is now. A named plane is the active component’s own. project_edges boolean | null No Only on a picked face: project the face’s edges into the sketch. Default: the session’s Auto Project setting.; default: null view integer | null No Open Model view to edit in; defaults to the focused or most recent Model view.; default: null; minimum: 1; maximum: 9007199254740992; format: &#34;uint64&#34; x_dir InsidePlane No Refused: it belongs inside `plane`. y_dir InsidePlane No Refused: it belongs inside `plane`. Structure: flip anyOf 1 — Flip anyOf 2 — null Structure: frame anyOf 1 — Frame anyOf 2 — null Structure: offset anyOf 1 — LengthExpr anyOf 2 — null Referenced types Flip boolean \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.48.1/commands/sketch.create.html" itemprop="url" />
 
-<meta property="og:title" content="sketch.create — 0.48.1">
+<meta property="og:title" content="sketch.create">
 <meta
   property="og:description"
   content="
     
-      
+      Create Sketch
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    The keys of a `sketch.create` call.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					activate_part
+					boolean | null
+					No
+					Only on a face of a body of another component than the active one: activate that component at the picked placement first, as `component.activate` would, and make the sketch there. It stays active afterwards and the reply&rsquo;s `activated` names it. Default: false.; default: null
+			
+			
+					face
+					InsidePlane
+					No
+					Refused: it belongs inside `plane`.
+			
+			
+					flip
+					Flip | null
+					No
+					Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false.
+			
+			
+					frame
+					Frame | null
+					No
+					Which coordinates an explicit plane is in. Default: world. Only for an explicit plane `{origin, x_dir, y_dir}`; the reply&rsquo;s `frame` says which, with a `note` when the active component is moved or turned.; default: null
+			
+			
+					name
+					string | null
+					No
+					The sketch&rsquo;s name. Default: numbered.; default: null
+			
+			
+					offset
+					LengthExpr | null
+					No
+					Move the plane this far along its normal (mm or a length expression), before `flip`.
+			
+			
+					origin
+					InsidePlane
+					No
+					Refused: it belongs inside `plane`.
+			
+			
+					plane
+					SketchPlane
+					No
+					The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane&rsquo;s name or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an explicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch&rsquo;s x and y run along world &#43;X and &#43;Y; on XZ, &#43;X and -Z; on YZ, &#43;Y and &#43;Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern&rsquo;s coordinates; `fixed: true` keeps the plane where the face is now. A named plane is the active component&rsquo;s own.
+			
+			
+					project_edges
+					boolean | null
+					No
+					Only on a picked face: project the face&rsquo;s edges into the sketch. Default: the session&rsquo;s Auto Project setting.; default: null
+			
+			
+					view
+					integer | null
+					No
+					Open Model view to edit in; defaults to the focused or most recent Model view.; default: null; minimum: 1; maximum: 9007199254740992; format: &quot;uint64&quot;
+			
+			
+					x_dir
+					InsidePlane
+					No
+					Refused: it belongs inside `plane`.
+			
+			
+					y_dir
+					InsidePlane
+					No
+					Refused: it belongs inside `plane`.
+			
+	
+
+Structure: flip
+    
+anyOf 1 — Flip
+anyOf 2 — null
+
+Structure: frame
+    
+anyOf 1 — Frame
+anyOf 2 — null
+
+Structure: offset
+    
+anyOf 1 — LengthExpr
+anyOf 2 — null
+
+Referenced types
+    Flip
+    boolean \| string
     
   ">
 <meta
@@ -29,12 +139,19 @@
 
 
 
-	<meta itemprop="name" content="sketch.create — 0.48.1">
+	<meta itemprop="name" content="sketch.create">
+	<meta itemprop="description" content="Create Sketch
+Registry JSON Exact engine.describe JSON Input JSON Schema The keys of a `sketch.create` call.
+Field Type Required here Description / constraints activate_part boolean | null No Only on a face of a body of another component than the active one: activate that component at the picked placement first, as `component.activate` would, and make the sketch there. It stays active afterwards and the reply’s `activated` names it. Default: false.; default: null face InsidePlane No Refused: it belongs inside `plane`. flip Flip | null No Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false. frame Frame | null No Which coordinates an explicit plane is in. Default: world. Only for an explicit plane `{origin, x_dir, y_dir}`; the reply’s `frame` says which, with a `note` when the active component is moved or turned.; default: null name string | null No The sketch’s name. Default: numbered.; default: null offset LengthExpr | null No Move the plane this far along its normal (mm or a length expression), before `flip`. origin InsidePlane No Refused: it belongs inside `plane`. plane SketchPlane No The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane’s name or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an explicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch’s x and y run along world &#43;X and &#43;Y; on XZ, &#43;X and -Z; on YZ, &#43;Y and &#43;Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern’s coordinates; `fixed: true` keeps the plane where the face is now. A named plane is the active component’s own. project_edges boolean | null No Only on a picked face: project the face’s edges into the sketch. Default: the session’s Auto Project setting.; default: null view integer | null No Open Model view to edit in; defaults to the focused or most recent Model view.; default: null; minimum: 1; maximum: 9007199254740992; format: &#34;uint64&#34; x_dir InsidePlane No Refused: it belongs inside `plane`. y_dir InsidePlane No Refused: it belongs inside `plane`. Structure: flip anyOf 1 — Flip anyOf 2 — null Structure: frame anyOf 1 — Frame anyOf 2 — null Structure: offset anyOf 1 — LengthExpr anyOf 2 — null Referenced types Flip boolean \| string">
+	<meta itemprop="wordCount" content="3024">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="sketch.create — 0.48.1">
+	<meta name="twitter:title" content="sketch.create">
+	<meta name="twitter:description" content="Create Sketch
+Registry JSON Exact engine.describe JSON Input JSON Schema The keys of a `sketch.create` call.
+Field Type Required here Description / constraints activate_part boolean | null No Only on a face of a body of another component than the active one: activate that component at the picked placement first, as `component.activate` would, and make the sketch there. It stays active afterwards and the reply’s `activated` names it. Default: false.; default: null face InsidePlane No Refused: it belongs inside `plane`. flip Flip | null No Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false. frame Frame | null No Which coordinates an explicit plane is in. Default: world. Only for an explicit plane `{origin, x_dir, y_dir}`; the reply’s `frame` says which, with a `note` when the active component is moved or turned.; default: null name string | null No The sketch’s name. Default: numbered.; default: null offset LengthExpr | null No Move the plane this far along its normal (mm or a length expression), before `flip`. origin InsidePlane No Refused: it belongs inside `plane`. plane SketchPlane No The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane’s name or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an explicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch’s x and y run along world &#43;X and &#43;Y; on XZ, &#43;X and -Z; on YZ, &#43;Y and &#43;Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern’s coordinates; `fixed: true` keeps the plane where the face is now. A named plane is the active component’s own. project_edges boolean | null No Only on a picked face: project the face’s edges into the sketch. Default: the session’s Auto Project setting.; default: null view integer | null No Open Model view to edit in; defaults to the focused or most recent Model view.; default: null; minimum: 1; maximum: 9007199254740992; format: &#34;uint64&#34; x_dir InsidePlane No Refused: it belongs inside `plane`. y_dir InsidePlane No Refused: it belongs inside `plane`. Structure: flip anyOf 1 — Flip anyOf 2 — null Structure: frame anyOf 1 — Frame anyOf 2 — null Structure: offset anyOf 1 — LengthExpr anyOf 2 — null Referenced types Flip boolean \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,433 +260,1125 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.48.1</a> / sketch</nav><h1><code>sketch.create</code></h1><p class="api-subtitle">The keys of a `sketch.create` call.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/sketch.create.json">Exact engine.describe JSON</a> · <a href="sketch.create.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>activate_part</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Only on a face of a body of another component than the active one: activate that<br>component at the picked placement first, as `component.activate` would, and make the<br>sketch there. It stays active afterwards and the reply&#x27;s `activated` names it. Default:<br>false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>face</code><br><span class="optional-badge">Not required here</span></td><td><code>InsidePlane</code></td><td>Refused: it belongs inside `plane`.</td></tr><tr><td><code>flip</code><br><span class="optional-badge">Not required here</span></td><td><code>Flip | null</code></td><td>Not on a face: sketch the plane from its other side, so the normal and the default<br>extrude direction are reversed. Default: false.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Flip</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>frame</code><br><span class="optional-badge">Not required here</span></td><td><code>Frame | null</code></td><td>Which coordinates an explicit plane is in. Default: world. Only for an explicit plane<br>`{origin, x_dir, y_dir}`; the reply&#x27;s `frame` says which, with a `note` when the active<br>component is moved or turned.<div class="field-notes">Default: <code>null</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Frame</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The sketch&#x27;s name. Default: numbered.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>offset</code><br><span class="optional-badge">Not required here</span></td><td><code>LengthExpr | null</code></td><td>Move the plane this far along its normal (mm or a length expression), before `flip`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>LengthExpr</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>origin</code><br><span class="optional-badge">Not required here</span></td><td><code>InsidePlane</code></td><td>Refused: it belongs inside `plane`.</td></tr><tr><td><code>plane</code><br><span class="optional-badge">Not required here</span></td><td><code>SketchPlane</code></td><td>The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane&#x27;s<br>name or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an<br>explicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch&#x27;s x and y<br>run along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal<br>body attaches to its panel instead, in the flat pattern&#x27;s coordinates; `fixed: true` keeps<br>the plane where the face is now. A named plane is the active component&#x27;s own.</td></tr><tr><td><code>project_edges</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Only on a picked face: project the face&#x27;s edges into the sketch. Default: the session&#x27;s<br>Auto Project setting.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>view</code><br><span class="optional-badge">Not required here</span></td><td><code>integer | null</code></td><td>Open Model view to edit in; defaults to the focused or most recent Model view.<div class="field-notes">Default: <code>null</code><br>minimum: <code>1</code><br>maximum: <code>9007199254740992</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>x_dir</code><br><span class="optional-badge">Not required here</span></td><td><code>InsidePlane</code></td><td>Refused: it belongs inside `plane`.</td></tr><tr><td><code>y_dir</code><br><span class="optional-badge">Not required here</span></td><td><code>InsidePlane</code></td><td>Refused: it belongs inside `plane`.</td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (7)</summary><h3><code>Flip</code></h3><p><code>boolean | string</code></p><p>false keeps the plane&#x27;s own side; true turns it about its y axis (about x when y does not point upward) so the sketch&#x27;s y axis stays upward; &quot;x&quot; or &quot;y&quot; (any case) turns it about that axis of the plane.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>boolean</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>Frame</code></h3><p><code>string</code></p><p>Which coordinates an explicit plane is in: `world` (the default) or the active component&#x27;s
-own, `component`.</p><p><code>&quot;world&quot;</code>, <code>&quot;component&quot;</code></p><h3><code>InsidePlane</code></h3><p><code>not specified</code></p><p>Not taken here, in any form: the call is refused, and the message says where it belongs. Put it inside `plane`.</p><h3><code>LengthExpr</code></h3><p><code>number | string</code></p><p>A length: a number in the design&#x27;s length unit, or an expression such as &quot;w / 2&quot; or &quot;30 mm&quot;.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>number</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>Point3</code></h3><p><code>array&lt;number&gt; | object</code></p><p>A point in mm: [x, y, z] or {&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul><h3><code>PointExpr3</code></h3><p><code>array&lt;LengthExpr&gt; | object</code></p><p>A point: [x, y, z] or {&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}, each a number in mm or a length expression.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;LengthExpr&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>LengthExpr</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>LengthExpr</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>LengthExpr</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>LengthExpr</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul><h3><code>SketchPlane</code></h3><p><code>string | integer | object | object</code></p><p>A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, a picked planar face {&quot;face&quot;: [x, y, z], &quot;body&quot;?, &quot;index&quot;?, &quot;path&quot;?, &quot;fixed&quot;?}, or an explicit plane {&quot;origin&quot;?, &quot;x_dir&quot;, &quot;y_dir&quot;}: two directions [x, y, z] that aren&#x27;t parallel and an origin in mm, each coordinate a number or a length expression (default: the origin); an origin with parameters in it is kept, and the sketch follows them.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>integer</code></span> </li><li><code>anyOf 3</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>face</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li><li><code>body</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Goes with `index`: give both or neither.</div></li><li><code>fixed</code> <span class="nested-type"><code>boolean</code></span> </li><li><code>index</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">Goes with `body`: give both or neither.</div></li><li><code>path</code> <span class="nested-type"><code>array&lt;integer&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></li></ul></li><li><code>anyOf 4</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x_dir</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li><li><code>y_dir</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li><li><code>origin</code> <span class="nested-type"><code>PointExpr3 | null</code></span> <ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>PointExpr3</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></li></ul></li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;Flip&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        {
-          &quot;pattern&quot;: &quot;^[xXyY]$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;false keeps the plane&#x27;s own side; true turns it about its y axis (about x when y does not point upward) so the sketch&#x27;s y axis stays upward; \&quot;x\&quot; or \&quot;y\&quot; (any case) turns it about that axis of the plane.&quot;
-    },
-    &quot;Frame&quot;: {
-      &quot;description&quot;: &quot;Which coordinates an explicit plane is in: `world` (the default) or the active component&#x27;s\nown, `component`.&quot;,
-      &quot;enum&quot;: [
-        &quot;world&quot;,
-        &quot;component&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;InsidePlane&quot;: {
-      &quot;description&quot;: &quot;Not taken here, in any form: the call is refused, and the message says where it belongs. Put it inside `plane`.&quot;,
-      &quot;not&quot;: {}
-    },
-    &quot;LengthExpr&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;exclusiveMaximum&quot;: 1000000000.0,
-          &quot;exclusiveMinimum&quot;: -1000000000.0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        {
-          &quot;maxLength&quot;: 4096,
-          &quot;minLength&quot;: 1,
-          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
-    },
-    &quot;Point3&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;exclusiveMaximum&quot;: 1000000000.0,
-            &quot;exclusiveMinimum&quot;: -1000000000.0,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;x&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;y&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;z&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x&quot;,
-            &quot;y&quot;,
-            &quot;z&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
-    },
-    &quot;PointExpr3&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;x&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-            },
-            &quot;y&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-            },
-            &quot;z&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x&quot;,
-            &quot;y&quot;,
-            &quot;z&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A point: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}, each a number in mm or a length expression.&quot;
-    },
-    &quot;SketchPlane&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;maximum&quot;: 18446744073709551615,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;body&quot;: {
-              &quot;description&quot;: &quot;Goes with `index`: give both or neither.&quot;,
-              &quot;minLength&quot;: 1,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;face&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            },
-            &quot;fixed&quot;: {
-              &quot;type&quot;: &quot;boolean&quot;
-            },
-            &quot;index&quot;: {
-              &quot;description&quot;: &quot;Goes with `body`: give both or neither.&quot;,
-              &quot;minimum&quot;: 0,
-              &quot;type&quot;: &quot;integer&quot;
-            },
-            &quot;path&quot;: {
-              &quot;items&quot;: {
-                &quot;minimum&quot;: 1,
-                &quot;type&quot;: &quot;integer&quot;
-              },
-              &quot;maxItems&quot;: 64,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;face&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;not&quot;: {
-            &quot;required&quot;: [
-              &quot;face&quot;
-            ]
-          },
-          &quot;properties&quot;: {
-            &quot;origin&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;$ref&quot;: &quot;#/$defs/PointExpr3&quot;
-                },
-                {
-                  &quot;type&quot;: &quot;null&quot;
-                }
-              ]
-            },
-            &quot;x_dir&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            },
-            &quot;y_dir&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x_dir&quot;,
-            &quot;y_dir&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, a picked planar face {\&quot;face\&quot;: [x, y, z], \&quot;body\&quot;?, \&quot;index\&quot;?, \&quot;path\&quot;?, \&quot;fixed\&quot;?}, or an explicit plane {\&quot;origin\&quot;?, \&quot;x_dir\&quot;, \&quot;y_dir\&quot;}: two directions [x, y, z] that aren&#x27;t parallel and an origin in mm, each coordinate a number or a length expression (default: the origin); an origin with parameters in it is kept, and the sketch follows them.&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;The keys of a `sketch.create` call.&quot;,
-  &quot;properties&quot;: {
-    &quot;activate_part&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Only on a face of a body of another component than the active one: activate that\ncomponent at the picked placement first, as `component.activate` would, and make the\nsketch there. It stays active afterwards and the reply&#x27;s `activated` names it. Default:\nfalse.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;face&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/InsidePlane&quot;,
-      &quot;description&quot;: &quot;Refused: it belongs inside `plane`.&quot;
-    },
-    &quot;flip&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Flip&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;Not on a face: sketch the plane from its other side, so the normal and the default\nextrude direction are reversed. Default: false.&quot;
-    },
-    &quot;frame&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Frame&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Which coordinates an explicit plane is in. Default: world. Only for an explicit plane\n`{origin, x_dir, y_dir}`; the reply&#x27;s `frame` says which, with a `note` when the active\ncomponent is moved or turned.&quot;
-    },
-    &quot;name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The sketch&#x27;s name. Default: numbered.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;offset&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;Move the plane this far along its normal (mm or a length expression), before `flip`.&quot;
-    },
-    &quot;origin&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/InsidePlane&quot;,
-      &quot;description&quot;: &quot;Refused: it belongs inside `plane`.&quot;
-    },
-    &quot;plane&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/SketchPlane&quot;,
-      &quot;description&quot;: &quot;The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane&#x27;s\nname or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an\nexplicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch&#x27;s x and y\nrun along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal\nbody attaches to its panel instead, in the flat pattern&#x27;s coordinates; `fixed: true` keeps\nthe plane where the face is now. A named plane is the active component&#x27;s own.&quot;
-    },
-    &quot;project_edges&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Only on a picked face: project the face&#x27;s edges into the sketch. Default: the session&#x27;s\nAuto Project setting.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;view&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Open Model view to edit in; defaults to the focused or most recent Model view.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;maximum&quot;: 9007199254740992,
-      &quot;minimum&quot;: 1,
-      &quot;type&quot;: [
-        &quot;integer&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;x_dir&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/InsidePlane&quot;,
-      &quot;description&quot;: &quot;Refused: it belongs inside `plane`.&quot;
-    },
-    &quot;y_dir&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/InsidePlane&quot;,
-      &quot;description&quot;: &quot;Refused: it belongs inside `plane`.&quot;
-    }
-  },
-  &quot;title&quot;: &quot;CreateParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `sketch.create` returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>attachment</code><br><span class="required-badge">Required</span></td><td><code>Attachment | null</code></td><td>How the sketch is attached to its plane.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Attachment</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Its name.</td></tr><tr><td><code>projected</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>On a face, the link id of the face&#x27;s projected edges; null when none were projected.</td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The new sketch&#x27;s feature id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>sketching_view</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The Model view owning this sketch edit. Runtime identity, not a design feature.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>activated</code><br><span class="optional-badge">Not required here</span></td><td><code>Activated | null</code></td><td>With `activate_part`, when it made another component active.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Activated</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>frame</code><br><span class="optional-badge">Not required here</span></td><td><code>Frame | null</code></td><td>For an explicit plane: which coordinates it was read in.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Frame</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>note</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>With a world `frame`, when the active component is moved or turned: that the plane was<br>stored at its world place in the component.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (3)</summary><h3><code>Activated</code></h3><p><code>object</code></p><p>The component `activate_part` made active.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>component</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The component, by id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>path</code><br><span class="required-badge">Required</span></td><td><code>array&lt;integer&gt;</code></td><td>The placement&#x27;s occurrence path (empty at the root).<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></details></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>Attachment</code></h3><p><code>string</code></p><p>How a new sketch is attached to its plane: `exact_face`, `internal_legacy_face` or `fixed`.</p><p><code>&quot;exact_face&quot;</code>, <code>&quot;internal_legacy_face&quot;</code>, <code>&quot;fixed&quot;</code></p><h3><code>Frame</code></h3><p><code>string</code></p><p>Which coordinates an explicit plane is in: `world` (the default) or the active component&#x27;s
-own, `component`.</p><p><code>&quot;world&quot;</code>, <code>&quot;component&quot;</code></p></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;Activated&quot;: {
-      &quot;description&quot;: &quot;The component `activate_part` made active.&quot;,
-      &quot;properties&quot;: {
-        &quot;component&quot;: {
-          &quot;description&quot;: &quot;The component, by id.&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;path&quot;: {
-          &quot;description&quot;: &quot;The placement&#x27;s occurrence path (empty at the root).&quot;,
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;uint64&quot;,
-            &quot;minimum&quot;: 0,
-            &quot;type&quot;: &quot;integer&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;component&quot;,
-        &quot;path&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;Attachment&quot;: {
-      &quot;description&quot;: &quot;How a new sketch is attached to its plane: `exact_face`, `internal_legacy_face` or `fixed`.&quot;,
-      &quot;enum&quot;: [
-        &quot;exact_face&quot;,
-        &quot;internal_legacy_face&quot;,
-        &quot;fixed&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;Frame&quot;: {
-      &quot;description&quot;: &quot;Which coordinates an explicit plane is in: `world` (the default) or the active component&#x27;s\nown, `component`.&quot;,
-      &quot;enum&quot;: [
-        &quot;world&quot;,
-        &quot;component&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `sketch.create` returns.&quot;,
-  &quot;properties&quot;: {
-    &quot;activated&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Activated&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;With `activate_part`, when it made another component active.&quot;
-    },
-    &quot;attachment&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Attachment&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;How the sketch is attached to its plane.&quot;
-    },
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;frame&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Frame&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;For an explicit plane: which coordinates it was read in.&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;note&quot;: {
-      &quot;description&quot;: &quot;With a world `frame`, when the active component is moved or turned: that the plane was\nstored at its world place in the component.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;projected&quot;: {
-      &quot;description&quot;: &quot;On a face, the link id of the face&#x27;s projected edges; null when none were projected.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The new sketch&#x27;s feature id.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;sketching_view&quot;: {
-      &quot;description&quot;: &quot;The Model view owning this sketch edit. Runtime identity, not a design feature.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;sketching_view&quot;,
-    &quot;sketch&quot;,
-    &quot;name&quot;,
-    &quot;projected&quot;,
-    &quot;attachment&quot;
-  ],
-  &quot;title&quot;: &quot;CreateResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>plane: XY|XZ|YZ (sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on YZ) | construction plane name or id | {origin?: [x,y,z] in mm, default [0,0,0], each a number or a length expression (an origin whose expressions name parameters is kept, and the sketch follows them when they change), x_dir, y_dir} (in world coordinates unless frame says otherwise; a named plane is the active component&#x27;s own) | {face: [world x,y,z], body?: exact world body, index?: face index, path?: complete occurrence ids, fixed?: bool}; new face attachments require a unique certified source (a flat face of a sheet metal body attaches to its panel instead, in the flat pattern&#x27;s coordinates), fixed:true explicitly freezes the selected plane; offset?: expr, flip?: bool | &quot;x&quot; | &quot;y&quot; (not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed; a half turn about the plane&#x27;s own x or y axis, true picks the one keeping the sketch&#x27;s y axis upward; offset still moves along the unflipped normal), frame?: world (default) | component (which coordinates an explicit plane is in; the reply&#x27;s `frame` says which, with a `note` when the active component is moved or turned), view?: open Model view id (defaults to focused or most recent Model), project_edges?: bool, activate_part?: bool (default false; on a face of a body of another component than the active one: activate that component at the picked placement first, as component.activate would, and make the sketch there; it stays active afterwards and the reply&#x27;s `activated` names it), name?</pre><p><a href="sketch.create.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;sketch&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/sketch.create.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/sketch.create.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.48.1 (current)</td><td>metadata changed</td><td>input: modified, output: modified</td></tr><tr><td><a href="../../0.45.0/commands/sketch.create.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/sketch.create.html">0.43.0</a></td><td>metadata changed</td><td>input: modified</td></tr><tr><td><a href="../../0.42.0/commands/sketch.create.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/sketch.create.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.create.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.create.html">0.45.0</a></li><li><a href="../../0.49.0/commands/sketch.create.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.create.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.48.1/" aria-current="true">0.48.1</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=body#commands"><span>body</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=browser#commands"><span>browser</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=construct#commands"><span>construct</span><small>24</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=drawing#commands"><span>drawing</span><small>124</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=file#commands"><span>file</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=frame#commands"><span>frame</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=inspect#commands"><span>inspect</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=select#commands"><span>select</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=sheet#commands"><span>sheet</span><small>17</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=sketch#commands" aria-current="true"><span>sketch</span><small>137</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=view#commands"><span>view</span><small>52</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.48.1/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/dev/solidcraft/0.48.1/">0.48.1</a></nav>
+  <h1>sketch.create</h1>
+  
+  
+  <div class="reference-markdown"><p>Create Sketch</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.48.1/commands/sketch.create.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.48.1/describe/sketch.create.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The keys of a `sketch.create` call.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>activate_part</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Only on a face of a body of another component than the active one: activate that component at the picked placement first, as `component.activate` would, and make the sketch there. It stays active afterwards and the reply&rsquo;s `activated` names it. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>face</code></td>
+					<td><code>InsidePlane</code></td>
+					<td>No</td>
+					<td>Refused: it belongs inside `plane`.</td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>Flip | null</code></td>
+					<td>No</td>
+					<td>Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false.</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>Frame | null</code></td>
+					<td>No</td>
+					<td>Which coordinates an explicit plane is in. Default: world. Only for an explicit plane `{origin, x_dir, y_dir}`; the reply&rsquo;s `frame` says which, with a `note` when the active component is moved or turned.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The sketch&rsquo;s name. Default: numbered.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td><code>LengthExpr | null</code></td>
+					<td>No</td>
+					<td>Move the plane this far along its normal (mm or a length expression), before `flip`.</td>
+			</tr>
+			<tr>
+					<td><code>origin</code></td>
+					<td><code>InsidePlane</code></td>
+					<td>No</td>
+					<td>Refused: it belongs inside `plane`.</td>
+			</tr>
+			<tr>
+					<td><code>plane</code></td>
+					<td><code>SketchPlane</code></td>
+					<td>No</td>
+					<td>The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane&rsquo;s name or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an explicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch&rsquo;s x and y run along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern&rsquo;s coordinates; `fixed: true` keeps the plane where the face is now. A named plane is the active component&rsquo;s own.</td>
+			</tr>
+			<tr>
+					<td><code>project_edges</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Only on a picked face: project the face&rsquo;s edges into the sketch. Default: the session&rsquo;s Auto Project setting.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>view</code></td>
+					<td><code>integer | null</code></td>
+					<td>No</td>
+					<td>Open Model view to edit in; defaults to the focused or most recent Model view.; default: <code>null</code>; minimum: <code>1</code>; maximum: <code>9007199254740992</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>x_dir</code></td>
+					<td><code>InsidePlane</code></td>
+					<td>No</td>
+					<td>Refused: it belongs inside `plane`.</td>
+			</tr>
+			<tr>
+					<td><code>y_dir</code></td>
+					<td><code>InsidePlane</code></td>
+					<td>No</td>
+					<td>Refused: it belongs inside `plane`.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-flip">Structure: <code>flip</code><span class="hx:absolute hx:-mt-20" id="structure-flip"></span>
+    <a href="#structure-flip" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Flip</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-frame">Structure: <code>frame</code><span class="hx:absolute hx:-mt-20" id="structure-frame"></span>
+    <a href="#structure-frame" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Frame</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-offset">Structure: <code>offset</code><span class="hx:absolute hx:-mt-20" id="structure-offset"></span>
+    <a href="#structure-offset" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>LengthExpr</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="flip"><code>Flip</code><span class="hx:absolute hx:-mt-20" id="flip"></span>
+    <a href="#flip" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>boolean \| string</code></p>
+<p>false keeps the plane&rsquo;s own side; true turns it about its y axis (about x when y does not point upward) so the sketch&rsquo;s y axis stays upward; &ldquo;x&rdquo; or &ldquo;y&rdquo; (any case) turns it about that axis of the plane.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>boolean</code></li>
+<li><code>anyOf 2</code> — <code>string</code>: pattern: <code>&quot;^[xXyY]$&quot;</code></li>
+</ul>
+<h4 data-hextra-search-id="frame"><code>Frame</code><span class="hx:absolute hx:-mt-20" id="frame"></span>
+    <a href="#frame" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>Which coordinates an explicit plane is in: `world` (the default) or the active component&rsquo;s own, `component`.; enum: <code>[&quot;world&quot;, &quot;component&quot;]</code></p>
+<h4 data-hextra-search-id="insideplane"><code>InsidePlane</code><span class="hx:absolute hx:-mt-20" id="insideplane"></span>
+    <a href="#insideplane" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>not specified</code></p>
+<p>Not taken here, in any form: the call is refused, and the message says where it belongs. Put it inside `plane`.</p>
+<h4 data-hextra-search-id="lengthexpr"><code>LengthExpr</code><span class="hx:absolute hx:-mt-20" id="lengthexpr"></span>
+    <a href="#lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A length: a number in the design&rsquo;s length unit, or an expression such as &ldquo;w / 2&rdquo; or &ldquo;30 mm&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
+</ul>
+<h4 data-hextra-search-id="point3"><code>Point3</code><span class="hx:absolute hx:-mt-20" id="point3"></span>
+    <a href="#point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>y</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>z</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="pointexpr3"><code>PointExpr3</code><span class="hx:absolute hx:-mt-20" id="pointexpr3"></span>
+    <a href="#pointexpr3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;LengthExpr&gt; \| object</code></p>
+<p>A point: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}, each a number in mm or a length expression.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;LengthExpr&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>LengthExpr</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>LengthExpr</code> (required in this object)</li>
+<li><code>y</code> — <code>LengthExpr</code> (required in this object)</li>
+<li><code>z</code> — <code>LengthExpr</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="sketchplane"><code>SketchPlane</code><span class="hx:absolute hx:-mt-20" id="sketchplane"></span>
+    <a href="#sketchplane" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| integer \| object \| object</code></p>
+<p>A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&rsquo;s name or feature id, a picked planar face {&ldquo;face&rdquo;: [x, y, z], &ldquo;body&rdquo;?, &ldquo;index&rdquo;?, &ldquo;path&rdquo;?, &ldquo;fixed&rdquo;?}, or an explicit plane {&ldquo;origin&rdquo;?, &ldquo;x_dir&rdquo;, &ldquo;y_dir&rdquo;}: two directions [x, y, z] that aren&rsquo;t parallel and an origin in mm, each coordinate a number or a length expression (default: the origin); an origin with parameters in it is kept, and the sketch follows them.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code></li>
+<li><code>anyOf 2</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
+<li><code>anyOf 3</code> — <code>object</code>
+<ul>
+<li><code>body</code> — <code>string</code>: Goes with `index`: give both or neither.; minLength: <code>1</code></li>
+<li><code>face</code> — <code>Point3</code> (required in this object)</li>
+<li><code>fixed</code> — <code>boolean</code></li>
+<li><code>index</code> — <code>integer</code>: Goes with `body`: give both or neither.; minimum: <code>0</code></li>
+<li><code>path</code> — <code>array&lt;integer&gt;</code>: maxItems: <code>64</code>
+<ul>
+<li><code>Array item</code> — <code>integer</code>: minimum: <code>1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>anyOf 4</code> — <code>object</code>
+<ul>
+<li><code>origin</code> — <code>PointExpr3 \| null</code>
+<ul>
+<li><code>anyOf 1</code> — <code>PointExpr3</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+</li>
+<li><code>x_dir</code> — <code>Point3</code> (required in this object)</li>
+<li><code>y_dir</code> — <code>Point3</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^[xXyY]$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;false keeps the plane&#39;s own side; true turns it about its y axis (about x when y does not point upward) so the sketch&#39;s y axis stays upward; \&#34;x\&#34; or \&#34;y\&#34; (any case) turns it about that axis of the plane.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which coordinates an explicit plane is in: `world` (the default) or the active component&#39;s\nown, `component`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;world&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;InsidePlane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Not taken here, in any form: the call is refused, and the message says where it belongs. Put it inside `plane`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;not&#34;</span>: {}
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LengthExpr&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A length: a number in the design&#39;s length unit, or an expression such as \&#34;w / 2\&#34; or \&#34;30 mm\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Point3&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point in mm: [x, y, z] or {\&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;}.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;PointExpr3&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point: [x, y, z] or {\&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;}, each a number in mm or a length expression.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;SketchPlane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">18446744073709551615</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Goes with `index`: give both or neither.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;fixed&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;index&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Goes with `body`: give both or neither.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">64</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;face&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;not&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;face&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/PointExpr3&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x_dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y_dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x_dir&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y_dir&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#39;s name or feature id, a picked planar face {\&#34;face\&#34;: [x, y, z], \&#34;body\&#34;?, \&#34;index\&#34;?, \&#34;path\&#34;?, \&#34;fixed\&#34;?}, or an explicit plane {\&#34;origin\&#34;?, \&#34;x_dir\&#34;, \&#34;y_dir\&#34;}: two directions [x, y, z] that aren&#39;t parallel and an origin in mm, each coordinate a number or a length expression (default: the origin); an origin with parameters in it is kept, and the sketch follows them.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The keys of a `sketch.create` call.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;activate_part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Only on a face of a body of another component than the active one: activate that\ncomponent at the picked placement first, as `component.activate` would, and make the\nsketch there. It stays active afterwards and the reply&#39;s `activated` names it. Default:\nfalse.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/InsidePlane&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Refused: it belongs inside `plane`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Flip&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Not on a face: sketch the plane from its other side, so the normal and the default\nextrude direction are reversed. Default: false.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Frame&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which coordinates an explicit plane is in. Default: world. Only for an explicit plane\n`{origin, x_dir, y_dir}`; the reply&#39;s `frame` says which, with a `note` when the active\ncomponent is moved or turned.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch&#39;s name. Default: numbered.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Move the plane this far along its normal (mm or a length expression), before `flip`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/InsidePlane&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Refused: it belongs inside `plane`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/SketchPlane&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane&#39;s\nname or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an\nexplicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch&#39;s x and y\nrun along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal\nbody attaches to its panel instead, in the flat pattern&#39;s coordinates; `fixed: true` keeps\nthe plane where the face is now. A named plane is the active component&#39;s own.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;project_edges&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Only on a picked face: project the face&#39;s edges into the sketch. Default: the session&#39;s\nAuto Project setting.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Open Model view to edit in; defaults to the focused or most recent Model view.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">9007199254740992</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;x_dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/InsidePlane&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Refused: it belongs inside `plane`.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;y_dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/InsidePlane&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Refused: it belongs inside `plane`.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;CreateParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `sketch.create` returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>attachment</code></td>
+					<td><code>Attachment | null</code></td>
+					<td>Yes</td>
+					<td>How the sketch is attached to its plane.</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Its name.</td>
+			</tr>
+			<tr>
+					<td><code>projected</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>On a face, the link id of the face&rsquo;s projected edges; null when none were projected.</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The new sketch&rsquo;s feature id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>sketching_view</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The Model view owning this sketch edit. Runtime identity, not a design feature.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>activated</code></td>
+					<td><code>Activated | null</code></td>
+					<td>No</td>
+					<td>With `activate_part`, when it made another component active.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>Frame | null</code></td>
+					<td>No</td>
+					<td>For an explicit plane: which coordinates it was read in.</td>
+			</tr>
+			<tr>
+					<td><code>note</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>With a world `frame`, when the active component is moved or turned: that the plane was stored at its world place in the component.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-activated">Structure: <code>activated</code><span class="hx:absolute hx:-mt-20" id="structure-activated"></span>
+    <a href="#structure-activated" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Activated</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-attachment">Structure: <code>attachment</code><span class="hx:absolute hx:-mt-20" id="structure-attachment"></span>
+    <a href="#structure-attachment" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Attachment</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-frame-1">Structure: <code>frame</code><span class="hx:absolute hx:-mt-20" id="structure-frame-1"></span>
+    <a href="#structure-frame-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Frame</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="activated"><code>Activated</code><span class="hx:absolute hx:-mt-20" id="activated"></span>
+    <a href="#activated" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>The component `activate_part` made active.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The component, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>array&lt;integer&gt;</code></td>
+					<td>Yes</td>
+					<td>The placement&rsquo;s occurrence path (empty at the root).</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="attachment"><code>Attachment</code><span class="hx:absolute hx:-mt-20" id="attachment"></span>
+    <a href="#attachment" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>How a new sketch is attached to its plane: `exact_face`, `internal_legacy_face` or `fixed`.; enum: <code>[&quot;exact_face&quot;, &quot;internal_legacy_face&quot;, &quot;fixed&quot;]</code></p>
+<h4 data-hextra-search-id="frame-1"><code>Frame</code><span class="hx:absolute hx:-mt-20" id="frame-1"></span>
+    <a href="#frame-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>Which coordinates an explicit plane is in: `world` (the default) or the active component&rsquo;s own, `component`.; enum: <code>[&quot;world&quot;, &quot;component&quot;]</code></p>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Activated&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component `activate_part` made active.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component, by id.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The placement&#39;s occurrence path (empty at the root).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;component&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;path&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Attachment&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How a new sketch is attached to its plane: `exact_face`, `internal_legacy_face` or `fixed`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;exact_face&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;internal_legacy_face&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fixed&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which coordinates an explicit plane is in: `world` (the default) or the active component&#39;s\nown, `component`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;world&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `sketch.create` returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;activated&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Activated&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With `activate_part`, when it made another component active.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;attachment&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Attachment&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How the sketch is attached to its plane.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Frame&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For an explicit plane: which coordinates it was read in.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;note&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With a world `frame`, when the active component is moved or turned: that the plane was\nstored at its world place in the component.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;projected&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On a face, the link id of the face&#39;s projected edges; null when none were projected.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new sketch&#39;s feature id.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketching_view&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The Model view owning this sketch edit. Runtime identity, not a design feature.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketching_view&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;projected&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;attachment&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;CreateResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>plane: XY|XZ|YZ (sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on YZ) | construction plane name or id | {origin?: [x,y,z] in mm, default [0,0,0], each a number or a length expression (an origin whose expressions name parameters is kept, and the sketch follows them when they change), x_dir, y_dir} (in world coordinates unless frame says otherwise; a named plane is the active component&#39;s own) | {face: [world x,y,z], body?: exact world body, index?: face index, path?: complete occurrence ids, fixed?: bool}; new face attachments require a unique certified source (a flat face of a sheet metal body attaches to its panel instead, in the flat pattern&#39;s coordinates), fixed:true explicitly freezes the selected plane; offset?: expr, flip?: bool | &#34;x&#34; | &#34;y&#34; (not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed; a half turn about the plane&#39;s own x or y axis, true picks the one keeping the sketch&#39;s y axis upward; offset still moves along the unflipped normal), frame?: world (default) | component (which coordinates an explicit plane is in; the reply&#39;s `frame` says which, with a `note` when the active component is moved or turned), view?: open Model view id (defaults to focused or most recent Model), project_edges?: bool, activate_part?: bool (default false; on a face of a body of another component than the active one: activate that component at the picked placement first, as component.activate would, and make the sketch there; it stays active afterwards and the reply&#39;s `activated` names it), name?</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;sketch.create&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Create Sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;CREATE&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;plane: XY|XZ|YZ (sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on YZ) | construction plane name or id | {origin?: [x,y,z] in mm, default [0,0,0], each a number or a length expression (an origin whose expressions name parameters is kept, and the sketch follows them when they change), x_dir, y_dir} (in world coordinates unless frame says otherwise; a named plane is the active component&#39;s own) | {face: [world x,y,z], body?: exact world body, index?: face index, path?: complete occurrence ids, fixed?: bool}; new face attachments require a unique certified source (a flat face of a sheet metal body attaches to its panel instead, in the flat pattern&#39;s coordinates), fixed:true explicitly freezes the selected plane; offset?: expr, flip?: bool | \&#34;x\&#34; | \&#34;y\&#34; (not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed; a half turn about the plane&#39;s own x or y axis, true picks the one keeping the sketch&#39;s y axis upward; offset still moves along the unflipped normal), frame?: world (default) | component (which coordinates an explicit plane is in; the reply&#39;s `frame` says which, with a `note` when the active component is moved or turned), view?: open Model view id (defaults to focused or most recent Model), project_edges?: bool, activate_part?: bool (default false; on a face of a body of another component than the active one: activate that component at the picked placement first, as component.activate would, and make the sketch there; it stays active afterwards and the reply&#39;s `activated` names it), name?&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;SOLID&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.50.0/commands/sketch.create.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.49.0/commands/sketch.create.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.48.1 (current)</td>
+					<td>metadata changed</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.45.0/commands/sketch.create.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/sketch.create.html">0.43.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.42.0/commands/sketch.create.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

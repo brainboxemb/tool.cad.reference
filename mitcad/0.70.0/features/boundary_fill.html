@@ -8,15 +8,94 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad boundary_fill – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/boundary_fill.html" itemprop="url" />
+<title>boundary_fill – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Boundary Fill
+Native reference text Boundary Fill A boundary_fill feature (mitcad#457; features/boundary_fill.rs, Kernel::boundary_cells, geometry/src/boundary_fill.cpp) makes solids of the cells that tool bodies enclose, with add_feature and edit_feature, preview, Undo and persistence; the application’s Boundary Fill command makes and edits it (mitcad#2149, app/COMMANDS.md , “Boundary Fill”):
+{&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;], &#34;cells&#34;: [[15, 15, 15], [5, 5, 5]], &#34;operation&#34;: &#34;new_body&#34;, &#34;remove_tools&#34;: false} {&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;, &#34;F6.b0&#34;, &#34;F8.b0&#34;], &#34;planes&#34;: [&#34;F9&#34;, &#34;xy&#34;], &#34;cells&#34;: [[10, 10, 15]], &#34;operation&#34;: &#34;new_body&#34;} With solid tools only, the tools’ faces divide space into cells; a cell is all of the space inside every tool that holds its point and outside every other tool (several solids where that space falls apart). cells gives a point inside each cell to fill, in the coordinates of the feature’s component. Two points in one cell fill it once, with a warning. Such definitions mean what they meant before mitcad#2149: saved designs and .solidcraft imports do not change. Surface bodies and planes as tools (mitcad#2149): tools may hold surface bodies besides solids, untrimmed and overlapping, and planes plane references written as Split Body’s plane tool is (origin planes &#34;xy&#34;, construction planes &#34;F9&#34;, planar faces {&#34;body&#34;, &#34;face&#34;} as their whole plane, fixed planes {&#34;origin&#34;, &#34;normal&#34;}; with planes tools may be left out, planes alone need four or more). With a plane or a surface body among the tools, a cell is the closed region around its point that the faces of all the tools and the planes bound together (Kernel::boundary_regions: the faces divided once by OCCT’s BOPAlgo_MakerVolume, every part of space they close off all round a region, faces that close nothing off left out). A plane is cut to a square reaching past the box of the tools and the points (with planes alone, of the points where three planes cross); the pieces of the i-th plane are named &lt;feature&gt;:plane&lt;i&gt;. A point in a region the tools leave open fails in words, the tools do not close off the region of a cell: it is open where the surfaces end; …, its places the point and points along the tools’ free edges where the region leaks out (found by dividing the faces again inside a box that closes the region off); a point on a face fails too. The preview’s tool (Evaluate::preview_tool) is every closed region, which the panel draws see-through. operation: new_body (a body per cell, in the order of the points, &lt;feature&gt;.b&lt;i&gt;), new_component (the same in a new component), or join, cut and intersect: the cells together are one tool that works on participants as an extrusion’s tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, Body ids of a split’s pieces ). remove_tools takes the tools out of the design before the operation; a removed tool cannot be a participant. Without it the tools stay as they are. Names: a cell’s faces are pieces of the tools’ faces and keep their names (F2:top, pieces of one face side by side merged again, others numbered #k), as a boolean keeps them; the fill gives no names of its own. Refused: no tools and no planes, a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone, no points, participants of a new body. Failures: a point inside no tool (the point (50, 50, 50) is inside no tool body: no enclosed cell there) or on a tool’s boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant. The boundary_regions query (mitcad#2149, model-api/src/boundary_regions.rs) lists the closed regions of tools and planes for the panel, at the timeline marker, and places points among them:" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/boundary_fill.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad boundary_fill">
+<meta property="og:title" content="boundary_fill">
 <meta
   property="og:description"
   content="
     
-      
+      Features · headless MCP
+Native JSON
+
+Boundary Fill
+Native reference text
+    Boundary Fill
+    A boundary_fill feature (mitcad#457; features/boundary_fill.rs,
+Kernel::boundary_cells, geometry/src/boundary_fill.cpp) makes solids
+of the cells that tool bodies enclose, with add_feature and
+edit_feature, preview, Undo and persistence; the application&rsquo;s
+Boundary Fill command makes and edits it (mitcad#2149,
+app/COMMANDS.md
+, &ldquo;Boundary Fill&rdquo;):
+
+
+{&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;], &#34;cells&#34;: [[15, 15, 15], [5, 5, 5]],
+ &#34;operation&#34;: &#34;new_body&#34;, &#34;remove_tools&#34;: false}
+{&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;, &#34;F6.b0&#34;, &#34;F8.b0&#34;], &#34;planes&#34;: [&#34;F9&#34;, &#34;xy&#34;],
+ &#34;cells&#34;: [[10, 10, 15]], &#34;operation&#34;: &#34;new_body&#34;}
+  
+    
+
+  
+
+
+
+With solid tools only, the tools&rsquo; faces divide space into cells; a
+cell is all of the space inside every tool that holds its point and
+outside every other tool (several solids where that space falls
+apart). cells gives a point inside each cell to fill, in the
+coordinates of the feature&rsquo;s component. Two points in one cell fill it
+once, with a warning. Such definitions mean what they meant before
+mitcad#2149: saved designs and .solidcraft imports do not change.
+Surface bodies and planes as tools (mitcad#2149): tools may hold
+surface bodies besides solids, untrimmed and overlapping, and planes
+plane references written as Split Body&rsquo;s plane tool is (origin planes
+&quot;xy&quot;, construction planes &quot;F9&quot;, planar faces {&quot;body&quot;, &quot;face&quot;}
+as their whole plane, fixed planes {&quot;origin&quot;, &quot;normal&quot;}; with planes
+tools may be left out, planes alone need four or more). With a plane
+or a surface body among the tools, a cell is the closed region around
+its point that the faces of all the tools and the planes bound
+together (Kernel::boundary_regions: the faces divided once by OCCT&rsquo;s
+BOPAlgo_MakerVolume, every part of space they close off all round a
+region, faces that close nothing off left out). A plane is cut to a
+square reaching past the box of the tools and the points (with planes
+alone, of the points where three planes cross); the pieces of the i-th
+plane are named &lt;feature&gt;:plane&lt;i&gt;. A point in a region the tools
+leave open fails in words, the tools do not close off the region of a cell: it is open where the surfaces end; …, its places the point and
+points along the tools&rsquo; free edges where the region leaks out (found
+by dividing the faces again inside a box that closes the region off);
+a point on a face fails too. The preview&rsquo;s tool
+(Evaluate::preview_tool) is every closed region, which the panel
+draws see-through.
+operation: new_body (a body per cell, in the order of the points,
+&lt;feature&gt;.b&lt;i&gt;), new_component (the same in a new component), or
+join, cut and intersect: the cells together are one tool that
+works on participants as an extrusion&rsquo;s tool does (none: all bodies
+of the component, the tools that stay among them; a cut that splits a
+body makes bodies of the pieces, Body ids of a split&rsquo;s
+pieces
+).
+remove_tools takes the tools out of the design before the operation;
+a removed tool cannot be a participant. Without it the tools stay as
+they are.
+Names: a cell&rsquo;s faces are pieces of the tools&rsquo; faces and keep their
+names (F2:top, pieces of one face side by side merged again, others
+numbered #k), as a boolean keeps them; the fill gives no names of
+its own.
+Refused: no tools and no planes, a tool or a plane listed twice, a
+plane reference that is not a plane, fewer than four planes alone, no
+points, participants of a new body. Failures: a point inside no tool
+(the point (50, 50, 50) is inside no tool body: no enclosed cell there) or on a tool&rsquo;s boundary, a point in an open region, a mesh body
+as a tool, a join, cut or intersection that reaches no participant.
+
+The boundary_regions query (mitcad#2149, model-api/src/boundary_regions.rs)
+lists the closed regions of tools and planes for the panel, at the
+timeline marker, and places points among them:
     
   ">
 <meta
@@ -29,12 +108,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad boundary_fill">
+	<meta itemprop="name" content="boundary_fill">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Boundary Fill
+Native reference text Boundary Fill A boundary_fill feature (mitcad#457; features/boundary_fill.rs, Kernel::boundary_cells, geometry/src/boundary_fill.cpp) makes solids of the cells that tool bodies enclose, with add_feature and edit_feature, preview, Undo and persistence; the application’s Boundary Fill command makes and edits it (mitcad#2149, app/COMMANDS.md , “Boundary Fill”):
+{&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;], &#34;cells&#34;: [[15, 15, 15], [5, 5, 5]], &#34;operation&#34;: &#34;new_body&#34;, &#34;remove_tools&#34;: false} {&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;, &#34;F6.b0&#34;, &#34;F8.b0&#34;], &#34;planes&#34;: [&#34;F9&#34;, &#34;xy&#34;], &#34;cells&#34;: [[10, 10, 15]], &#34;operation&#34;: &#34;new_body&#34;} With solid tools only, the tools’ faces divide space into cells; a cell is all of the space inside every tool that holds its point and outside every other tool (several solids where that space falls apart). cells gives a point inside each cell to fill, in the coordinates of the feature’s component. Two points in one cell fill it once, with a warning. Such definitions mean what they meant before mitcad#2149: saved designs and .solidcraft imports do not change. Surface bodies and planes as tools (mitcad#2149): tools may hold surface bodies besides solids, untrimmed and overlapping, and planes plane references written as Split Body’s plane tool is (origin planes &#34;xy&#34;, construction planes &#34;F9&#34;, planar faces {&#34;body&#34;, &#34;face&#34;} as their whole plane, fixed planes {&#34;origin&#34;, &#34;normal&#34;}; with planes tools may be left out, planes alone need four or more). With a plane or a surface body among the tools, a cell is the closed region around its point that the faces of all the tools and the planes bound together (Kernel::boundary_regions: the faces divided once by OCCT’s BOPAlgo_MakerVolume, every part of space they close off all round a region, faces that close nothing off left out). A plane is cut to a square reaching past the box of the tools and the points (with planes alone, of the points where three planes cross); the pieces of the i-th plane are named &lt;feature&gt;:plane&lt;i&gt;. A point in a region the tools leave open fails in words, the tools do not close off the region of a cell: it is open where the surfaces end; …, its places the point and points along the tools’ free edges where the region leaks out (found by dividing the faces again inside a box that closes the region off); a point on a face fails too. The preview’s tool (Evaluate::preview_tool) is every closed region, which the panel draws see-through. operation: new_body (a body per cell, in the order of the points, &lt;feature&gt;.b&lt;i&gt;), new_component (the same in a new component), or join, cut and intersect: the cells together are one tool that works on participants as an extrusion’s tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, Body ids of a split’s pieces ). remove_tools takes the tools out of the design before the operation; a removed tool cannot be a participant. Without it the tools stay as they are. Names: a cell’s faces are pieces of the tools’ faces and keep their names (F2:top, pieces of one face side by side merged again, others numbered #k), as a boolean keeps them; the fill gives no names of its own. Refused: no tools and no planes, a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone, no points, participants of a new body. Failures: a point inside no tool (the point (50, 50, 50) is inside no tool body: no enclosed cell there) or on a tool’s boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant. The boundary_regions query (mitcad#2149, model-api/src/boundary_regions.rs) lists the closed regions of tools and planes for the panel, at the timeline marker, and places points among them:">
+	<meta itemprop="wordCount" content="812">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad boundary_fill">
+	<meta name="twitter:title" content="boundary_fill">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Boundary Fill
+Native reference text Boundary Fill A boundary_fill feature (mitcad#457; features/boundary_fill.rs, Kernel::boundary_cells, geometry/src/boundary_fill.cpp) makes solids of the cells that tool bodies enclose, with add_feature and edit_feature, preview, Undo and persistence; the application’s Boundary Fill command makes and edits it (mitcad#2149, app/COMMANDS.md , “Boundary Fill”):
+{&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;], &#34;cells&#34;: [[15, 15, 15], [5, 5, 5]], &#34;operation&#34;: &#34;new_body&#34;, &#34;remove_tools&#34;: false} {&#34;type&#34;: &#34;boundary_fill&#34;, &#34;tools&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;, &#34;F6.b0&#34;, &#34;F8.b0&#34;], &#34;planes&#34;: [&#34;F9&#34;, &#34;xy&#34;], &#34;cells&#34;: [[10, 10, 15]], &#34;operation&#34;: &#34;new_body&#34;} With solid tools only, the tools’ faces divide space into cells; a cell is all of the space inside every tool that holds its point and outside every other tool (several solids where that space falls apart). cells gives a point inside each cell to fill, in the coordinates of the feature’s component. Two points in one cell fill it once, with a warning. Such definitions mean what they meant before mitcad#2149: saved designs and .solidcraft imports do not change. Surface bodies and planes as tools (mitcad#2149): tools may hold surface bodies besides solids, untrimmed and overlapping, and planes plane references written as Split Body’s plane tool is (origin planes &#34;xy&#34;, construction planes &#34;F9&#34;, planar faces {&#34;body&#34;, &#34;face&#34;} as their whole plane, fixed planes {&#34;origin&#34;, &#34;normal&#34;}; with planes tools may be left out, planes alone need four or more). With a plane or a surface body among the tools, a cell is the closed region around its point that the faces of all the tools and the planes bound together (Kernel::boundary_regions: the faces divided once by OCCT’s BOPAlgo_MakerVolume, every part of space they close off all round a region, faces that close nothing off left out). A plane is cut to a square reaching past the box of the tools and the points (with planes alone, of the points where three planes cross); the pieces of the i-th plane are named &lt;feature&gt;:plane&lt;i&gt;. A point in a region the tools leave open fails in words, the tools do not close off the region of a cell: it is open where the surfaces end; …, its places the point and points along the tools’ free edges where the region leaks out (found by dividing the faces again inside a box that closes the region off); a point on a face fails too. The preview’s tool (Evaluate::preview_tool) is every closed region, which the panel draws see-through. operation: new_body (a body per cell, in the order of the points, &lt;feature&gt;.b&lt;i&gt;), new_component (the same in a new component), or join, cut and intersect: the cells together are one tool that works on participants as an extrusion’s tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, Body ids of a split’s pieces ). remove_tools takes the tools out of the design before the operation; a removed tool cannot be a participant. Without it the tools stay as they are. Names: a cell’s faces are pieces of the tools’ faces and keep their names (F2:top, pieces of one face side by side merged again, others numbered #k), as a boolean keeps them; the fill gives no names of its own. Refused: no tools and no planes, a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone, no points, participants of a new body. Failures: a point inside no tool (the point (50, 50, 50) is inside no tool body: no enclosed cell there) or on a tool’s boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant. The boundary_regions query (mitcad#2149, model-api/src/boundary_regions.rs) lists the closed regions of tools and planes for the panel, at the timeline marker, and places points among them:">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,77 +231,154 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="boundary_fill.json">Native JSON</a></nav><h1>boundary_fill</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Boundary Fill</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;cells&quot;: [[15, 15, 15], [5, 5, 5]],
- &quot;operation&quot;: &quot;new_body&quot;, &quot;remove_tools&quot;: false}
-{&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;, &quot;F6.b0&quot;, &quot;F8.b0&quot;], &quot;planes&quot;: [&quot;F9&quot;, &quot;xy&quot;],
- &quot;cells&quot;: [[10, 10, 15]], &quot;operation&quot;: &quot;new_body&quot;}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Boundary Fill</h2>
-<p>A <code>boundary_fill</code> feature (mitcad#457; <code>features/boundary_fill.rs</code>,
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features" aria-current="true"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>boundary_fill</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/features/boundary_fill.json">Native JSON</a>
+</p>
+<p>Boundary Fill</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="boundary-fill">Boundary Fill<span class="hx:absolute hx:-mt-20" id="boundary-fill"></span>
+    <a href="#boundary-fill" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A <code>boundary_fill</code> feature (mitcad#457; <code>features/boundary_fill.rs</code>,
 <code>Kernel::boundary_cells</code>, <code>geometry/src/boundary_fill.cpp</code>) makes solids
 of the cells that tool bodies enclose, with <code>add_feature</code> and
-<code>edit_feature</code>, preview, Undo and persistence; the application's
+<code>edit_feature</code>, preview, Undo and persistence; the application&rsquo;s
 Boundary Fill command makes and edits it (mitcad#2149,
-<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>, &quot;Boundary Fill&quot;):</p>
-<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;cells&quot;: [[15, 15, 15], [5, 5, 5]],
- &quot;operation&quot;: &quot;new_body&quot;, &quot;remove_tools&quot;: false}
-{&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;, &quot;F6.b0&quot;, &quot;F8.b0&quot;], &quot;planes&quot;: [&quot;F9&quot;, &quot;xy&quot;],
- &quot;cells&quot;: [[10, 10, 15]], &quot;operation&quot;: &quot;new_body&quot;}
-</code></pre>
+<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>
+, &ldquo;Boundary Fill&rdquo;):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boundary_fill&#34;</span>, <span style="color:#f92672">&#34;tools&#34;</span>: [<span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#e6db74">&#34;F4.b0&#34;</span>], <span style="color:#f92672">&#34;cells&#34;</span>: [[<span style="color:#ae81ff">15</span>, <span style="color:#ae81ff">15</span>, <span style="color:#ae81ff">15</span>], [<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>]],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>, <span style="color:#f92672">&#34;remove_tools&#34;</span>: <span style="color:#66d9ef">false</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boundary_fill&#34;</span>, <span style="color:#f92672">&#34;tools&#34;</span>: [<span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#e6db74">&#34;F4.b0&#34;</span>, <span style="color:#e6db74">&#34;F6.b0&#34;</span>, <span style="color:#e6db74">&#34;F8.b0&#34;</span>], <span style="color:#f92672">&#34;planes&#34;</span>: [<span style="color:#e6db74">&#34;F9&#34;</span>, <span style="color:#e6db74">&#34;xy&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;cells&#34;</span>: [[<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">15</span>]], <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
-<li>With solid tools only, the tools' faces divide space into cells; a
+<li>With solid tools only, the tools&rsquo; faces divide space into cells; a
 cell is all of the space inside every tool that holds its point and
 outside every other tool (several solids where that space falls
 apart). <code>cells</code> gives a point inside each cell to fill, in the
-coordinates of the feature's component. Two points in one cell fill it
+coordinates of the feature&rsquo;s component. Two points in one cell fill it
 once, with a warning. Such definitions mean what they meant before
 mitcad#2149: saved designs and <code>.solidcraft</code> imports do not change.</li>
 <li>Surface bodies and planes as tools (mitcad#2149): <code>tools</code> may hold
 surface bodies besides solids, untrimmed and overlapping, and <code>planes</code>
-plane references written as Split Body's plane tool is (origin planes
+plane references written as Split Body&rsquo;s plane tool is (origin planes
 <code>&quot;xy&quot;</code>, construction planes <code>&quot;F9&quot;</code>, planar faces <code>{&quot;body&quot;, &quot;face&quot;}</code>
 as their whole plane, fixed planes <code>{&quot;origin&quot;, &quot;normal&quot;}</code>; with planes
 <code>tools</code> may be left out, planes alone need four or more). With a plane
 or a surface body among the tools, a cell is the closed region around
 its point that the faces of all the tools and the planes bound
-together (<code>Kernel::boundary_regions</code>: the faces divided once by OCCT's
+together (<code>Kernel::boundary_regions</code>: the faces divided once by OCCT&rsquo;s
 <code>BOPAlgo_MakerVolume</code>, every part of space they close off all round a
 region, faces that close nothing off left out). A plane is cut to a
 square reaching past the box of the tools and the points (with planes
 alone, of the points where three planes cross); the pieces of the i-th
 plane are named <code>&lt;feature&gt;:plane&lt;i&gt;</code>. A point in a region the tools
 leave open fails in words, <code>the tools do not close off the region of a cell: it is open where the surfaces end; …</code>, its places the point and
-points along the tools' free edges where the region leaks out (found
+points along the tools&rsquo; free edges where the region leaks out (found
 by dividing the faces again inside a box that closes the region off);
-a point on a face fails too. The preview's tool
+a point on a face fails too. The preview&rsquo;s tool
 (<code>Evaluate::preview_tool</code>) is every closed region, which the panel
 draws see-through.</li>
 <li><code>operation</code>: <code>new_body</code> (a body per cell, in the order of the points,
 <code>&lt;feature&gt;.b&lt;i&gt;</code>), <code>new_component</code> (the same in a new component), or
 <code>join</code>, <code>cut</code> and <code>intersect</code>: the cells together are one tool that
-works on <code>participants</code> as an extrusion's tool does (none: all bodies
+works on <code>participants</code> as an extrusion&rsquo;s tool does (none: all bodies
 of the component, the tools that stay among them; a cut that splits a
-body makes bodies of the pieces, <a href="#body-ids-of-a-splits-pieces">Body ids of a split's
-pieces</a>).</li>
+body makes bodies of the pieces, <a href="#body-ids-of-a-splits-pieces">Body ids of a split&rsquo;s
+pieces</a>
+).</li>
 <li><code>remove_tools</code> takes the tools out of the design before the operation;
 a removed tool cannot be a participant. Without it the tools stay as
 they are.</li>
-<li>Names: a cell's faces are pieces of the tools' faces and keep their
+<li>Names: a cell&rsquo;s faces are pieces of the tools&rsquo; faces and keep their
 names (<code>F2:top</code>, pieces of one face side by side merged again, others
 numbered <code>#k</code>), as a boolean keeps them; the fill gives no names of
 its own.</li>
 <li>Refused: no tools and no planes, a tool or a plane listed twice, a
 plane reference that is not a plane, fewer than four planes alone, no
 points, participants of a new body. Failures: a point inside no tool
-(<code>the point (50, 50, 50) is inside no tool body: no enclosed cell there</code>) or on a tool's boundary, a point in an open region, a mesh body
+(<code>the point (50, 50, 50) is inside no tool body: no enclosed cell there</code>) or on a tool&rsquo;s boundary, a point in an open region, a mesh body
 as a tool, a join, cut or intersection that reaches no participant.</li>
 </ul>
 <p>The <code>boundary_regions</code> query (mitcad#2149, <code>model-api/src/boundary_regions.rs</code>)
 lists the closed regions of tools and planes for the panel, at the
 timeline marker, and places points among them:</p>
-<pre><code class="language-json">{&quot;query&quot;: &quot;boundary_regions&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;planes&quot;: [&quot;F9&quot;], &quot;points&quot;: [[10, 10, 15]]}
-→ {&quot;regions&quot;: [{&quot;point&quot;: [10, 10, 15], &quot;min&quot;: [0, 0, 5], &quot;max&quot;: [20, 20, 25]}],
-   &quot;places&quot;: [{&quot;region&quot;: 0}]}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;boundary_regions&#34;</span>, <span style="color:#f92672">&#34;tools&#34;</span>: [<span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#e6db74">&#34;F4.b0&#34;</span>], <span style="color:#f92672">&#34;planes&#34;</span>: [<span style="color:#e6db74">&#34;F9&#34;</span>], <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">15</span>]]}
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">→</span> {<span style="color:#f92672">&#34;regions&#34;</span>: [{<span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">15</span>], <span style="color:#f92672">&#34;min&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">5</span>], <span style="color:#f92672">&#34;max&#34;</span>: [<span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">25</span>]}],
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;places&#34;</span>: [{<span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#ae81ff">0</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>Each region has a point inside it (its centre of mass where that is
 inside), in the order of the points (x, then y, then z); a place is
 <code>{&quot;region&quot;: i}</code>, <code>{&quot;on_face&quot;: true}</code> or <code>{&quot;open&quot;: true, &quot;gap&quot;: [...]}</code>.
@@ -229,10 +394,13 @@ solid, the chosen cell cut out; a region open on one side; planes alone),
 <code>cli.boundary_fill</code> (<code>tools/cli/tests/boundary_fill.json</code>, a plane across
 a body too, saved and opened again by <code>cli.boundary_fill_info</code>), the
 <code>.solidcraft</code> test design <code>boundary-fill</code> (<code>cli.import_solidcraft</code>), and
-the panel's UI test <code>tools/ui-boundary-fill-test.sh</code>
+the panel&rsquo;s UI test <code>tools/ui-boundary-fill-test.sh</code>
 (<code>app.ui-windows-boundary-fill</code>, <code>app.ui-macos-boundary-fill</code>).</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,22 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>config.row — 0.50.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/config.row.html" itemprop="url" />
+<title>config.row – CAD Reference</title>
+  <meta name="description" content="Configuration Row
+Registry JSON Exact engine.describe JSON Input JSON Schema Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`’s cells, or the design’s current values; `values` then sets cells. Rows are checked against the table’s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row’s values until a row is activated. One undo step." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/config.row.html" itemprop="url" />
 
-<meta property="og:title" content="config.row — 0.50.0">
+<meta property="og:title" content="config.row">
 <meta
   property="og:description"
   content="
     
-      
+      Configuration Row
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`&rsquo;s cells, or the design&rsquo;s current values; `values` then sets cells. Rows are checked against the table&rsquo;s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row&rsquo;s values until a row is activated. One undo step.
     
   ">
 <meta
@@ -29,12 +36,17 @@
 
 
 
-	<meta itemprop="name" content="config.row — 0.50.0">
+	<meta itemprop="name" content="config.row">
+	<meta itemprop="description" content="Configuration Row
+Registry JSON Exact engine.describe JSON Input JSON Schema Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`’s cells, or the design’s current values; `values` then sets cells. Rows are checked against the table’s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row’s values until a row is activated. One undo step.">
+	<meta itemprop="wordCount" content="1630">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="config.row — 0.50.0">
+	<meta name="twitter:title" content="config.row">
+	<meta name="twitter:description" content="Configuration Row
+Registry JSON Exact engine.describe JSON Input JSON Schema Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`’s cells, or the design’s current values; `values` then sets cells. Rows are checked against the table’s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row’s values until a row is activated. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,233 +155,851 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.50.0</a> / config</nav><h1><code>config.row</code></h1><p class="api-subtitle">Add a row to the configuration table, change one, rename it or delete it. A new row starts
-from `from`&#x27;s cells, or the design&#x27;s current values; `values` then sets cells. Rows are checked
-against the table&#x27;s rules, and a parameter value against the parameters it drives, before
-anything changes. The design keeps its active row&#x27;s values until a row is activated. One undo
-step.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/config.row.json">Exact engine.describe JSON</a> · <a href="config.row.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string | integer</code></td><td>The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the<br>table doesn&#x27;t have adds a row (at most 2000); an id must be one of its rows.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>integer</code></span> </li></ul></details></td></tr><tr><td><code>delete</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&#x27;t<br>be deleted while the table has rules. Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>from</code><br><span class="optional-badge">Not required here</span></td><td><code>RowRef | null</code></td><td>A row to copy the cells of, by name or id. Default: the row&#x27;s own cells, or the design&#x27;s<br>current values for a new row.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>RowRef</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>index</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>Move the row, which must exist, to this place in the table (0 is the first row); the other<br>rows keep their order. `from`, `values` and `rename` are then not used. Default: the row<br>stays where it is.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>rename</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are<br>dropped, not another row&#x27;s.<div class="field-notes">minLength: <code>1</code><br>maxLength: <code>128</code></div></td></tr><tr><td><code>values</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Cells to set, by column key as `config.table` lists it (`param:W`, `suppress:Block`, `material:Body1`…), or by a parameter&#x27;s or a suppressed feature&#x27;s name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material&#x27;s name for a material column, and a look&#x27;s name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has.</td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (1)</summary><h3><code>RowRef</code></h3><p><code>string | integer</code></p><p>A configuration row: its name, or its id as `config.table` lists it.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>integer</code></span> </li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;RowRef&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A configuration row: its name, or its id as `config.table` lists it.&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Add a row to the configuration table, change one, rename it or delete it. A new row starts\nfrom `from`&#x27;s cells, or the design&#x27;s current values; `values` then sets cells. Rows are checked\nagainst the table&#x27;s rules, and a parameter value against the parameters it drives, before\nanything changes. The design keeps its active row&#x27;s values until a row is activated. One undo\nstep.&quot;,
-  &quot;properties&quot;: {
-    &quot;delete&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&#x27;t\nbe deleted while the table has rules. Default: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;from&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/RowRef&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A row to copy the cells of, by name or id. Default: the row&#x27;s own cells, or the design&#x27;s\ncurrent values for a new row.&quot;
-    },
-    &quot;index&quot;: {
-      &quot;description&quot;: &quot;Move the row, which must exist, to this place in the table (0 is the first row); the other\nrows keep their order. `from`, `values` and `rename` are then not used. Default: the row\nstays where it is.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;name&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;maxLength&quot;: 128,
-          &quot;minLength&quot;: 1,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the\ntable doesn&#x27;t have adds a row (at most 2000); an id must be one of its rows.&quot;
-    },
-    &quot;rename&quot;: {
-      &quot;description&quot;: &quot;A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are\ndropped, not another row&#x27;s.&quot;,
-      &quot;maxLength&quot;: 128,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;values&quot;: {
-      &quot;additionalProperties&quot;: {
-        &quot;type&quot;: [
-          &quot;string&quot;,
-          &quot;boolean&quot;,
-          &quot;number&quot;,
-          &quot;object&quot;
-        ]
-      },
-      &quot;description&quot;: &quot;Cells to set, by column key as `config.table` lists it (`param:W`, `suppress:Block`, `material:Body1`…), or by a parameter&#x27;s or a suppressed feature&#x27;s name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material&#x27;s name for a material column, and a look&#x27;s name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has.&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;name&quot;
-  ],
-  &quot;title&quot;: &quot;ConfigRowEditParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `config.table` and `config.rules` return.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>active</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>The active row&#x27;s name, or `null`.</td></tr><tr><td><code>columns</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>Each column&#x27;s key: `param:&lt;name&gt;`, `suppress:&lt;feature&gt;`, or a material or appearance<br>column&#x27;s.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>matches</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Whether the design still has the active row&#x27;s values.</td></tr><tr><td><code>rows</code><br><span class="required-badge">Required</span></td><td><code>array&lt;ConfigTableRow&gt;</code></td><td>The rows, in order.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>ConfigTableRow</code></span> </li></ul></details></td></tr><tr><td><code>rules</code><br><span class="required-badge">Required</span></td><td><code>array&lt;any&gt;</code></td><td>The rules, in the order they run: `{id, name, enabled, condition, effect}` each.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>any</code></span> </li></ul></details></td></tr><tr><td><code>style_error</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>Why the style columns&#x27; state couldn&#x27;t be worked out.</td></tr><tr><td><code>style_status</code><br><span class="required-badge">Required</span></td><td><code>array | null</code></td><td>Each style column&#x27;s state, when it could be worked out.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>any</code></span> </li></ul></details></td></tr><tr><td><code>targets</code><br><span class="required-badge">Required</span></td><td><code>array&lt;ConfigTarget&gt;</code></td><td>Each column: its key, a label to show, and what it drives.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>ConfigTarget</code></span> </li></ul></details></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (2)</summary><h3><code>ConfigTableRow</code></h3><p><code>object</code></p><p>One row of the table.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>Its fixed id: a rename keeps it.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>values</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>Its cell for each column, by column key.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><h3><code>ConfigTarget</code></h3><p><code>object</code></p><p>One column of the table.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>key</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>label</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>What to show for it, such as `Component: Bracket`.</td></tr><tr><td><code>target</code><br><span class="required-badge">Required</span></td><td><code>not specified</code></td><td>What it drives, as the design file saves it.</td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;ConfigTableRow&quot;: {
-      &quot;description&quot;: &quot;One row of the table.&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;id&quot;: {
-          &quot;description&quot;: &quot;Its fixed id: a rename keeps it.&quot;,
-          &quot;format&quot;: &quot;uint64&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;name&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;values&quot;: {
-          &quot;additionalProperties&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;description&quot;: &quot;Its cell for each column, by column key.&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;id&quot;,
-        &quot;name&quot;,
-        &quot;values&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ConfigTarget&quot;: {
-      &quot;description&quot;: &quot;One column of the table.&quot;,
-      &quot;properties&quot;: {
-        &quot;finished_sketch&quot;: {
-          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;key&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;label&quot;: {
-          &quot;description&quot;: &quot;What to show for it, such as `Component: Bracket`.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;target&quot;: {
-          &quot;description&quot;: &quot;What it drives, as the design file saves it.&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;key&quot;,
-        &quot;label&quot;,
-        &quot;target&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `config.table` and `config.rules` return.&quot;,
-  &quot;properties&quot;: {
-    &quot;active&quot;: {
-      &quot;description&quot;: &quot;The active row&#x27;s name, or `null`.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;columns&quot;: {
-      &quot;description&quot;: &quot;Each column&#x27;s key: `param:&lt;name&gt;`, `suppress:&lt;feature&gt;`, or a material or appearance\ncolumn&#x27;s.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;matches&quot;: {
-      &quot;description&quot;: &quot;Whether the design still has the active row&#x27;s values.&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;rows&quot;: {
-      &quot;description&quot;: &quot;The rows, in order.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/ConfigTableRow&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;rules&quot;: {
-      &quot;description&quot;: &quot;The rules, in the order they run: `{id, name, enabled, condition, effect}` each.&quot;,
-      &quot;items&quot;: true,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;style_error&quot;: {
-      &quot;description&quot;: &quot;Why the style columns&#x27; state couldn&#x27;t be worked out.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;style_status&quot;: {
-      &quot;description&quot;: &quot;Each style column&#x27;s state, when it could be worked out.&quot;,
-      &quot;items&quot;: true,
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;targets&quot;: {
-      &quot;description&quot;: &quot;Each column: its key, a label to show, and what it drives.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/ConfigTarget&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;columns&quot;,
-    &quot;targets&quot;,
-    &quot;rows&quot;,
-    &quot;rules&quot;,
-    &quot;active&quot;,
-    &quot;matches&quot;,
-    &quot;style_status&quot;,
-    &quot;style_error&quot;
-  ],
-  &quot;title&quot;: &quot;ConfigTableReply&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>name (a row&#x27;s name, or its id from config.table); from? (row to copy, by name or id; default current values); values?: {column key: expression, suppression, material name, appearance name or Look object}; rename?; index? (move the row to this place, 0 = first); delete?: bool</pre><p><a href="config.row.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;configuration_table&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td>0.50.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/config.row.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/config.row.html">0.48.1</a></td><td>metadata changed</td><td>input: modified, output: modified</td></tr><tr><td><a href="../../0.45.0/commands/config.row.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/config.row.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/config.row.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/config.row.html">0.42.0</a></li><li><a href="../../0.43.0/commands/config.row.html">0.43.0</a></li><li><a href="../../0.45.0/commands/config.row.html">0.45.0</a></li><li><a href="../../0.48.1/commands/config.row.html">0.48.1</a></li><li><a href="../../0.49.0/commands/config.row.html">0.49.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/" aria-current="true">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=body#commands"><span>body</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=browser#commands"><span>browser</span><small>14</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=component#commands"><span>component</span><small>33</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=config#commands" aria-current="true"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=construct#commands"><span>construct</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=doc#commands"><span>doc</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=drawing#commands"><span>drawing</span><small>138</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=file#commands"><span>file</span><small>29</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=frame#commands"><span>frame</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=inspect#commands"><span>inspect</span><small>28</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=joint#commands"><span>joint</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=layout#commands"><span>layout</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=pulley#commands"><span>pulley</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=select#commands"><span>select</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=sheet#commands"><span>sheet</span><small>18</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=sketch#commands"><span>sketch</span><small>149</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=solid#commands"><span>solid</span><small>38</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=surface#commands"><span>surface</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=timeline#commands"><span>timeline</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=view#commands"><span>view</span><small>58</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a></nav>
+  <h1>config.row</h1>
+  
+  
+  <div class="reference-markdown"><p>Configuration Row</p>
+<p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/config.row.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.50.0/describe/config.row.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`&rsquo;s cells, or the design&rsquo;s current values; `values` then sets cells. Rows are checked against the table&rsquo;s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row&rsquo;s values until a row is activated. One undo step.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | integer</code></td>
+					<td>Yes</td>
+					<td>The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the table doesn&rsquo;t have adds a row (at most 2000); an id must be one of its rows.</td>
+			</tr>
+			<tr>
+					<td><code>delete</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&rsquo;t be deleted while the table has rules. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>from</code></td>
+					<td><code>RowRef | null</code></td>
+					<td>No</td>
+					<td>A row to copy the cells of, by name or id. Default: the row&rsquo;s own cells, or the design&rsquo;s current values for a new row.</td>
+			</tr>
+			<tr>
+					<td><code>index</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>Move the row, which must exist, to this place in the table (0 is the first row); the other rows keep their order. `from`, `values` and `rename` are then not used. Default: the row stays where it is.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>rename</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row&rsquo;s.; minLength: <code>1</code>; maxLength: <code>128</code></td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Cells to set, by column key as `config.table` lists it (`param:W`, `suppress:Block`, `material:Body1`…), or by a parameter&rsquo;s or a suppressed feature&rsquo;s name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material&rsquo;s name for a material column, and a look&rsquo;s name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-from">Structure: <code>from</code><span class="hx:absolute hx:-mt-20" id="structure-from"></span>
+    <a href="#structure-from" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>RowRef</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-name">Structure: <code>name</code><span class="hx:absolute hx:-mt-20" id="structure-name"></span>
+    <a href="#structure-name" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>128</code></li>
+<li><code>anyOf 2</code> — <code>integer</code>: minimum: <code>0</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="rowref"><code>RowRef</code><span class="hx:absolute hx:-mt-20" id="rowref"></span>
+    <a href="#rowref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| integer</code></p>
+<p>A configuration row: its name, or its id as `config.table` lists it.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code></li>
+<li><code>anyOf 2</code> — <code>integer</code>: minimum: <code>0</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;RowRef&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A configuration row: its name, or its id as `config.table` lists it.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Add a row to the configuration table, change one, rename it or delete it. A new row starts\nfrom `from`&#39;s cells, or the design&#39;s current values; `values` then sets cells. Rows are checked\nagainst the table&#39;s rules, and a parameter value against the parameters it drives, before\nanything changes. The design keeps its active row&#39;s values until a row is activated. One undo\nstep.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;delete&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&#39;t\nbe deleted while the table has rules. Default: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/RowRef&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A row to copy the cells of, by name or id. Default: the row&#39;s own cells, or the design&#39;s\ncurrent values for a new row.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;index&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Move the row, which must exist, to this place in the table (0 is the first row); the other\nrows keep their order. `from`, `values` and `rename` are then not used. Default: the row\nstays where it is.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">128</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the\ntable doesn&#39;t have adds a row (at most 2000); an id must be one of its rows.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rename&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are\ndropped, not another row&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">128</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Cells to set, by column key as `config.table` lists it (`param:W`, `suppress:Block`, `material:Body1`…), or by a parameter&#39;s or a suppressed feature&#39;s name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material&#39;s name for a material column, and a look&#39;s name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ConfigRowEditParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `config.table` and `config.rules` return.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>active</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>The active row&rsquo;s name, or `null`.</td>
+			</tr>
+			<tr>
+					<td><code>columns</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>Each column&rsquo;s key: `param:&lt;name&gt;`, `suppress:&lt;feature&gt;`, or a material or appearance column&rsquo;s.</td>
+			</tr>
+			<tr>
+					<td><code>matches</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Whether the design still has the active row&rsquo;s values.</td>
+			</tr>
+			<tr>
+					<td><code>rows</code></td>
+					<td><code>array&lt;ConfigTableRow&gt;</code></td>
+					<td>Yes</td>
+					<td>The rows, in order.</td>
+			</tr>
+			<tr>
+					<td><code>rules</code></td>
+					<td><code>array&lt;any&gt;</code></td>
+					<td>Yes</td>
+					<td>The rules, in the order they run: `{id, name, enabled, condition, effect}` each.</td>
+			</tr>
+			<tr>
+					<td><code>style_error</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>Why the style columns&rsquo; state couldn&rsquo;t be worked out.</td>
+			</tr>
+			<tr>
+					<td><code>style_status</code></td>
+					<td><code>array | null</code></td>
+					<td>Yes</td>
+					<td>Each style column&rsquo;s state, when it could be worked out.</td>
+			</tr>
+			<tr>
+					<td><code>targets</code></td>
+					<td><code>array&lt;ConfigTarget&gt;</code></td>
+					<td>Yes</td>
+					<td>Each column: its key, a label to show, and what it drives.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-columns">Structure: <code>columns</code><span class="hx:absolute hx:-mt-20" id="structure-columns"></span>
+    <a href="#structure-columns" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-rows">Structure: <code>rows</code><span class="hx:absolute hx:-mt-20" id="structure-rows"></span>
+    <a href="#structure-rows" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>ConfigTableRow</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-rules">Structure: <code>rules</code><span class="hx:absolute hx:-mt-20" id="structure-rules"></span>
+    <a href="#structure-rules" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>any</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-style_status">Structure: <code>style_status</code><span class="hx:absolute hx:-mt-20" id="structure-style_status"></span>
+    <a href="#structure-style_status" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>any</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-targets">Structure: <code>targets</code><span class="hx:absolute hx:-mt-20" id="structure-targets"></span>
+    <a href="#structure-targets" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>ConfigTarget</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="configtablerow"><code>ConfigTableRow</code><span class="hx:absolute hx:-mt-20" id="configtablerow"></span>
+    <a href="#configtablerow" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One row of the table.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>Its fixed id: a rename keeps it.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>Its cell for each column, by column key.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="configtarget"><code>ConfigTarget</code><span class="hx:absolute hx:-mt-20" id="configtarget"></span>
+    <a href="#configtarget" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One column of the table.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>key</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>label</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>What to show for it, such as `Component: Bracket`.</td>
+			</tr>
+			<tr>
+					<td><code>target</code></td>
+					<td><code>not specified</code></td>
+					<td>Yes</td>
+					<td>What it drives, as the design file saves it.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ConfigTableRow&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One row of the table.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its fixed id: a rename keeps it.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its cell for each column, by column key.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;values&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ConfigTarget&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One column of the table.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;key&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;label&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What to show for it, such as `Component: Bracket`.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;target&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it drives, as the design file saves it.&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;key&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;label&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;target&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `config.table` and `config.rules` return.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;active&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The active row&#39;s name, or `null`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;columns&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each column&#39;s key: `param:&lt;name&gt;`, `suppress:&lt;feature&gt;`, or a material or appearance\ncolumn&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;matches&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whether the design still has the active row&#39;s values.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rows&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The rows, in order.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ConfigTableRow&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rules&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The rules, in the order they run: `{id, name, enabled, condition, effect}` each.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;style_error&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why the style columns&#39; state couldn&#39;t be worked out.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;style_status&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each style column&#39;s state, when it could be worked out.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;targets&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each column: its key, a label to show, and what it drives.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ConfigTarget&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;columns&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;targets&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;rows&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;rules&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;active&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;matches&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;style_status&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;style_error&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ConfigTableReply&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>name (a row&#39;s name, or its id from config.table); from? (row to copy, by name or id; default current values); values?: {column key: expression, suppression, material name, appearance name or Look object}; rename?; index? (move the row to this place, 0 = first); delete?: bool</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;configuration_table&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;config.row&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Configuration Row&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;name (a row&#39;s name, or its id from config.table); from? (row to copy, by name or id; default current values); values?: {column key: expression, suppression, material name, appearance name or Look object}; rename?; index? (move the row to this place, 0 = first); delete?: bool&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0.50.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/config.row.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.48.1/commands/config.row.html">0.48.1</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/config.row.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.43.0/commands/config.row.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.42.0/commands/config.row.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,96 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>motion.export — 0.43.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.43.0/commands/motion.export.html" itemprop="url" />
+<title>motion.export – CAD Reference</title>
+  <meta name="description" content="Export Motion Study
+Registry JSON Exact engine.describe JSON Input JSON Schema Export the occurrences’ positions at evenly spaced steps of a motion study, as the reply or written to a file. It plays the study on a copy: the design is not changed.
+Field Type Required here Description / constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. path string | null No A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples.; default: null samples number No How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.; minimum: 2; maximum: 10000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Export the occurrences&#39; positions at evenly spaced steps of a motion study, as the reply or\nwritten to a file. It plays the study on a copy: the design is not changed.&#34;, &#34;properties&#34;: { &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per\nsample), JSON otherwise. The reply then gives the path and the number of samples. Blank\ntext is read as no path. Default: the reply carries the samples.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.&#34;, &#34;maximum&#34;: 10000.0, &#34;minimum&#34;: 2, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;ExportParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.43.0/commands/motion.export.html" itemprop="url" />
 
-<meta property="og:title" content="motion.export — 0.43.0">
+<meta property="og:title" content="motion.export">
 <meta
   property="og:description"
   content="
     
-      
+      Export Motion Study
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Export the occurrences&rsquo; positions at evenly spaced steps of a motion study, as the reply or written to a file. It plays the study on a copy: the design is not changed.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					study
+					number | string
+					Yes
+					The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.
+			
+			
+					path
+					string | null
+					No
+					A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples.; default: null
+			
+			
+					samples
+					number
+					No
+					How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.; minimum: 2; maximum: 10000.0
+			
+	
+
+Exact Input JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Export the occurrences&#39; positions at evenly spaced steps of a motion study, as the reply or\nwritten to a file. It plays the study on a copy: the design is not changed.&#34;,
+  &#34;properties&#34;: {
+    &#34;path&#34;: {
+      &#34;default&#34;: null,
+      &#34;description&#34;: &#34;A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per\nsample), JSON otherwise. The reply then gives the path and the number of samples. Blank\ntext is read as no path. Default: the reply carries the samples.&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;samples&#34;: {
+      &#34;description&#34;: &#34;How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.&#34;,
+      &#34;maximum&#34;: 10000.0,
+      &#34;minimum&#34;: 2,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;study&#34;: {
+      &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;study&#34;
+  ],
+  &#34;title&#34;: &#34;ExportParams&#34;,
+  &#34;type&#34;: &#34;object&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +110,19 @@
 
 
 
-	<meta itemprop="name" content="motion.export — 0.43.0">
+	<meta itemprop="name" content="motion.export">
+	<meta itemprop="description" content="Export Motion Study
+Registry JSON Exact engine.describe JSON Input JSON Schema Export the occurrences’ positions at evenly spaced steps of a motion study, as the reply or written to a file. It plays the study on a copy: the design is not changed.
+Field Type Required here Description / constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. path string | null No A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples.; default: null samples number No How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.; minimum: 2; maximum: 10000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Export the occurrences&#39; positions at evenly spaced steps of a motion study, as the reply or\nwritten to a file. It plays the study on a copy: the design is not changed.&#34;, &#34;properties&#34;: { &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per\nsample), JSON otherwise. The reply then gives the path and the number of samples. Blank\ntext is read as no path. Default: the reply carries the samples.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.&#34;, &#34;maximum&#34;: 10000.0, &#34;minimum&#34;: 2, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;ExportParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1215">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="motion.export — 0.43.0">
+	<meta name="twitter:title" content="motion.export">
+	<meta name="twitter:description" content="Export Motion Study
+Registry JSON Exact engine.describe JSON Input JSON Schema Export the occurrences’ positions at evenly spaced steps of a motion study, as the reply or written to a file. It plays the study on a copy: the design is not changed.
+Field Type Required here Description / constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. path string | null No A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples.; default: null samples number No How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.; minimum: 2; maximum: 10000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Export the occurrences&#39; positions at evenly spaced steps of a motion study, as the reply or\nwritten to a file. It plays the study on a copy: the design is not changed.&#34;, &#34;properties&#34;: { &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per\nsample), JSON otherwise. The reply then gives the path and the number of samples. Blank\ntext is read as no path. Default: the reply carries the samples.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.&#34;, &#34;maximum&#34;: 10000.0, &#34;minimum&#34;: 2, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;ExportParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,258 +231,840 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.43.0</a> / motion</nav><h1><code>motion.export</code></h1><p class="api-subtitle">Export the occurrences&#x27; positions at evenly spaced steps of a motion study, as the reply or
-written to a file. It plays the study on a copy: the design is not changed.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/motion.export.json">Exact engine.describe JSON</a> · <a href="motion.export.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>study</code><br><span class="required-badge">Required</span></td><td><code>number | string</code></td><td>The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.</td></tr><tr><td><code>path</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per<br>sample), JSON otherwise. The reply then gives the path and the number of samples. Blank<br>text is read as no path. Default: the reply carries the samples.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>samples</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.<div class="field-notes">minimum: <code>2</code><br>maximum: <code>10000.0</code></div></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Export the occurrences&#x27; positions at evenly spaced steps of a motion study, as the reply or\nwritten to a file. It plays the study on a copy: the design is not changed.&quot;,
-  &quot;properties&quot;: {
-    &quot;path&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per\nsample), JSON otherwise. The reply then gives the path and the number of samples. Blank\ntext is read as no path. Default: the reply carries the samples.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;samples&quot;: {
-      &quot;description&quot;: &quot;How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.&quot;,
-      &quot;maximum&quot;: 10000.0,
-      &quot;minimum&quot;: 2,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;study&quot;: {
-      &quot;description&quot;: &quot;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;study&quot;
-  ],
-  &quot;title&quot;: &quot;ExportParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `motion.export` returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (5)</summary><h3><code>ContactStop</code></h3><p><code>object</code></p><p>Where contact stopped the joints: two parts touched.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>a</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The two parts, by name.</td></tr><tr><td><code>b</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>fraction</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>How far the joints got towards the values asked for, from 0 to 1.<div class="field-notes">format: <code>double</code></div></td></tr></tbody></table></div><h3><code>LoopStop</code></h3><p><code>object</code></p><p>Where a closed loop of joints could no longer close.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>fraction</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>How far the joints got towards the values asked for, from 0 to 1.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The joint whose loop opens first, by name.</td></tr></tbody></table></div><h3><code>PartPose</code></h3><p><code>object</code></p><p>Where an occurrence is placed.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>occurrence</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The occurrence, by name.</td></tr><tr><td><code>pose</code><br><span class="required-badge">Required</span></td><td><code>Pose</code></td><td></td></tr></tbody></table></div><h3><code>Pose</code></h3><p><code>object</code></p><p>A placement: its origin and axes, in world coordinates (mm).</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>origin</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td><div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>x</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td><div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>y</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td><div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>z</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td><div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr></tbody></table></div><h3><code>StudySample</code></h3><p><code>object</code></p><p>One sample of an exported study.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>positions</code><br><span class="required-badge">Required</span></td><td><code>array&lt;PartPose&gt;</code></td><td>Where every occurrence is at that step.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>PartPose</code></span> </li></ul></details></td></tr><tr><td><code>step</code><br><span class="required-badge">Required</span></td><td><code>number</code></td><td>The step played to.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>stopped_by_contact</code><br><span class="required-badge">Required</span></td><td><code>ContactStop | null</code></td><td>Where contact stopped the joints, or `null`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>ContactStop</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>stopped_by_loop</code><br><span class="required-badge">Required</span></td><td><code>LoopStop | null</code></td><td>Where a loop stopped them, or `null`.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>LoopStop</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;ContactStop&quot;: {
-      &quot;description&quot;: &quot;Where contact stopped the joints: two parts touched.&quot;,
-      &quot;properties&quot;: {
-        &quot;a&quot;: {
-          &quot;description&quot;: &quot;The two parts, by name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;b&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;fraction&quot;: {
-          &quot;description&quot;: &quot;How far the joints got towards the values asked for, from 0 to 1.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;a&quot;,
-        &quot;b&quot;,
-        &quot;fraction&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;LoopStop&quot;: {
-      &quot;description&quot;: &quot;Where a closed loop of joints could no longer close.&quot;,
-      &quot;properties&quot;: {
-        &quot;fraction&quot;: {
-          &quot;description&quot;: &quot;How far the joints got towards the values asked for, from 0 to 1.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;joint&quot;: {
-          &quot;description&quot;: &quot;The joint whose loop opens first, by name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;joint&quot;,
-        &quot;fraction&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;PartPose&quot;: {
-      &quot;description&quot;: &quot;Where an occurrence is placed.&quot;,
-      &quot;properties&quot;: {
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;The occurrence, by name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;pose&quot;: {
-          &quot;$ref&quot;: &quot;#/$defs/Pose&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;occurrence&quot;,
-        &quot;pose&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;Pose&quot;: {
-      &quot;description&quot;: &quot;A placement: its origin and axes, in world coordinates (mm).&quot;,
-      &quot;properties&quot;: {
-        &quot;origin&quot;: {
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;x&quot;: {
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;y&quot;: {
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;z&quot;: {
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;origin&quot;,
-        &quot;x&quot;,
-        &quot;y&quot;,
-        &quot;z&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;StudySample&quot;: {
-      &quot;description&quot;: &quot;One sample of an exported study.&quot;,
-      &quot;properties&quot;: {
-        &quot;positions&quot;: {
-          &quot;description&quot;: &quot;Where every occurrence is at that step.&quot;,
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/PartPose&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;step&quot;: {
-          &quot;description&quot;: &quot;The step played to.&quot;,
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;stopped_by_contact&quot;: {
-          &quot;anyOf&quot;: [
-            {
-              &quot;$ref&quot;: &quot;#/$defs/ContactStop&quot;
-            },
-            {
-              &quot;type&quot;: &quot;null&quot;
-            }
-          ],
-          &quot;description&quot;: &quot;Where contact stopped the joints, or `null`.&quot;
-        },
-        &quot;stopped_by_loop&quot;: {
-          &quot;anyOf&quot;: [
-            {
-              &quot;$ref&quot;: &quot;#/$defs/LoopStop&quot;
-            },
-            {
-              &quot;type&quot;: &quot;null&quot;
-            }
-          ],
-          &quot;description&quot;: &quot;Where a loop stopped them, or `null`.&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;step&quot;,
-        &quot;stopped_by_contact&quot;,
-        &quot;stopped_by_loop&quot;,
-        &quot;positions&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;anyOf&quot;: [
-    {
-      &quot;description&quot;: &quot;Without `path`: the samples themselves.&quot;,
-      &quot;properties&quot;: {
-        &quot;samples&quot;: {
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/StudySample&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;steps&quot;: {
-          &quot;description&quot;: &quot;The study&#x27;s number of steps.&quot;,
-          &quot;format&quot;: &quot;uint32&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;study&quot;: {
-          &quot;description&quot;: &quot;The study&#x27;s name.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;study&quot;,
-        &quot;steps&quot;,
-        &quot;samples&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    {
-      &quot;description&quot;: &quot;With `path`: the file written, and how many samples it holds.&quot;,
-      &quot;properties&quot;: {
-        &quot;path&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;samples&quot;: {
-          &quot;format&quot;: &quot;uint&quot;,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;path&quot;,
-        &quot;samples&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  ],
-  &quot;description&quot;: &quot;What `motion.export` returns.&quot;,
-  &quot;properties&quot;: {
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;title&quot;: &quot;StudyExported&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>study; samples? (default steps + 1); path? (.json or .csv) → occurrence positions per step (the design is not changed)</pre><p><a href="motion.export.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/motion.export.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/motion.export.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/motion.export.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/motion.export.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.43.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/motion.export.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/motion.export.html">0.42.0</a></li><li><a href="../../0.45.0/commands/motion.export.html">0.45.0</a></li><li><a href="../../0.48.1/commands/motion.export.html">0.48.1</a></li><li><a href="../../0.49.0/commands/motion.export.html">0.49.0</a></li><li><a href="../../0.50.0/commands/motion.export.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/" aria-current="true">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=assembly#commands"><span>assembly</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=body#commands"><span>body</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=browser#commands"><span>browser</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=canvas#commands"><span>canvas</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=config#commands"><span>config</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=construct#commands"><span>construct</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=document#commands"><span>document</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=file#commands"><span>file</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=frame#commands"><span>frame</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=inspect#commands"><span>inspect</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=mesh#commands"><span>mesh</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=motion#commands" aria-current="true"><span>motion</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=occurrence#commands"><span>occurrence</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=parts#commands"><span>parts</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=plugin#commands"><span>plugin</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=select#commands"><span>select</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=sheet#commands"><span>sheet</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=sketch#commands"><span>sketch</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=tab#commands"><span>tab</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=ui#commands"><span>ui</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/?namespace=view#commands"><span>view</span><small>45</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.43.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a></nav>
+  <h1>motion.export</h1>
+  
+  
+  <div class="reference-markdown"><p>Export Motion Study</p>
+<p><a href="/tool.cad.reference/solidcraft/0.43.0/commands/motion.export.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.43.0/describe/motion.export.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Export the occurrences&rsquo; positions at evenly spaced steps of a motion study, as the reply or written to a file. It plays the study on a copy: the design is not changed.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>study</code></td>
+					<td><code>number | string</code></td>
+					<td>Yes</td>
+					<td>The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.</td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>samples</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.; minimum: <code>2</code>; maximum: <code>10000.0</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Export the occurrences&#39; positions at evenly spaced steps of a motion study, as the reply or\nwritten to a file. It plays the study on a copy: the design is not changed.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A file to write the samples to: CSV when it ends in `.csv` (one row per occurrence per\nsample), JSON otherwise. The reply then gives the path and the number of samples. Blank\ntext is read as no path. Default: the reply carries the samples.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;samples&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">10000.0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;study&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;study&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ExportParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `motion.export` returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="contactstop"><code>ContactStop</code><span class="hx:absolute hx:-mt-20" id="contactstop"></span>
+    <a href="#contactstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where contact stopped the joints: two parts touched.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The two parts, by name.</td>
+			</tr>
+			<tr>
+					<td><code>b</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>fraction</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>How far the joints got towards the values asked for, from 0 to 1.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="loopstop"><code>LoopStop</code><span class="hx:absolute hx:-mt-20" id="loopstop"></span>
+    <a href="#loopstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where a closed loop of joints could no longer close.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>fraction</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>How far the joints got towards the values asked for, from 0 to 1.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The joint whose loop opens first, by name.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="partpose"><code>PartPose</code><span class="hx:absolute hx:-mt-20" id="partpose"></span>
+    <a href="#partpose" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where an occurrence is placed.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The occurrence, by name.</td>
+			</tr>
+			<tr>
+					<td><code>pose</code></td>
+					<td><code>Pose</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="pose"><code>Pose</code><span class="hx:absolute hx:-mt-20" id="pose"></span>
+    <a href="#pose" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A placement: its origin and axes, in world coordinates (mm).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>origin</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>x</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>y</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>z</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="studysample"><code>StudySample</code><span class="hx:absolute hx:-mt-20" id="studysample"></span>
+    <a href="#studysample" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One sample of an exported study.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>positions</code></td>
+					<td><code>array&lt;PartPose&gt;</code></td>
+					<td>Yes</td>
+					<td>Where every occurrence is at that step.</td>
+			</tr>
+			<tr>
+					<td><code>step</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The step played to.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>stopped_by_contact</code></td>
+					<td><code>ContactStop | null</code></td>
+					<td>Yes</td>
+					<td>Where contact stopped the joints, or `null`.</td>
+			</tr>
+			<tr>
+					<td><code>stopped_by_loop</code></td>
+					<td><code>LoopStop | null</code></td>
+					<td>Yes</td>
+					<td>Where a loop stopped them, or `null`.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ContactStop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where contact stopped the joints: two parts touched.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The two parts, by name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;fraction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the joints got towards the values asked for, from 0 to 1.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;b&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fraction&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LoopStop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a closed loop of joints could no longer close.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;fraction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the joints got towards the values asked for, from 0 to 1.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The joint whose loop opens first, by name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fraction&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;PartPose&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where an occurrence is placed.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence, by name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pose&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Pose&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;pose&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Pose&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A placement: its origin and axes, in world coordinates (mm).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;origin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;StudySample&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One sample of an exported study.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;positions&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where every occurrence is at that step.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/PartPose&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;step&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The step played to.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;stopped_by_contact&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/ContactStop&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where contact stopped the joints, or `null`.&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;stopped_by_loop&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LoopStop&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a loop stopped them, or `null`.&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;step&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;stopped_by_contact&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;stopped_by_loop&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;positions&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Without `path`: the samples themselves.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;samples&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/StudySample&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;steps&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The study&#39;s number of steps.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint32&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;study&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The study&#39;s name.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;study&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;steps&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;samples&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With `path`: the file written, and how many samples it holds.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;samples&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;path&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;samples&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `motion.export` returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;StudyExported&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>study; samples? (default steps + 1); path? (.json or .csv) → occurrence positions per step (the design is not changed)</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;export&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;motion.export&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Export Motion Study&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;study; samples? (default steps + 1); path? (.json or .csv) → occurrence positions per step (the design is not changed)&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/motion.export.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/motion.export.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.48.1/commands/motion.export.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/motion.export.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.43.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.42.0/commands/motion.export.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

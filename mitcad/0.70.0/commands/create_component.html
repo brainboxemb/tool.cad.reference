@@ -8,15 +8,244 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad create_component – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/create_component.html" itemprop="url" />
+<title>create_component – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Components and occurrences &gt; Component commands and queries
+Schema-only JSON Native command JSON Schema Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {“command”: “create_component”}.
+Field Type Required here Description / constraints cmd &#34;create_component&#34; Yes activate boolean No Activate the new component; default: true name string No Its name; default the next Component&lt;n&gt; policy string | object No Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out transform array&lt;array&lt;number&gt;&gt; | object No Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {“translation”: [x, y, z] (mm, default 0), “rotation”: {“axis”: [x, y, z], “angle”: radians, right-handed}} (the rotation about an axis through the origin, applied first) Structure: transform oneOf 1 — array&lt;array&lt;number&gt;&gt;: minItems: 3; maxItems: 4 Array item — array&lt;number&gt;: minItems: 4; maxItems: 4 Array item — number oneOf 2 — object rotation — object angle — number (required in this object) axis — array&lt;number&gt; (required in this object): minItems: 3; maxItems: 3 Array item — number translation — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;activate&#34;: false, &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Arm&#34;, &#34;policy&#34;: &#34;part&#34;, &#34;transform&#34;: { &#34;translation&#34;: [ 50, 0, 0 ] } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&#34;command\&#34;: \&#34;create_component\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;activate&#34;: false, &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Arm&#34;, &#34;policy&#34;: &#34;part&#34;, &#34;transform&#34;: { &#34;translation&#34;: [ 50, 0, 0 ] } } ], &#34;properties&#34;: { &#34;activate&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Activate the new component&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;create_component&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next Component&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;policy&#34;: { &#34;description&#34;: &#34;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;transform&#34;: { &#34;description&#34;: &#34;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&#34;translation\&#34;: [x, y, z] (mm, default 0), \&#34;rotation\&#34;: {\&#34;axis\&#34;: [x, y, z], \&#34;angle\&#34;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&#34;, &#34;oneOf&#34;: [ { &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 4, &#34;minItems&#34;: 4, &#34;type&#34;: &#34;array&#34; }, &#34;maxItems&#34;: 4, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;rotation&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;angle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;axis&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;axis&#34;, &#34;angle&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;translation&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;create_component&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/create_component.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad create_component">
+<meta property="og:title" content="create_component">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Components and occurrences &gt; Component commands and queries
+Schema-only JSON
+
+Native command JSON Schema
+    Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;create_component&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;create_component&quot;
+					Yes
+					
+			
+			
+					activate
+					boolean
+					No
+					Activate the new component; default: true
+			
+			
+					name
+					string
+					No
+					Its name; default the next Component&lt;n&gt;
+			
+			
+					policy
+					string | object
+					No
+					Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out
+			
+			
+					transform
+					array&lt;array&lt;number&gt;&gt; | object
+					No
+					Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {&ldquo;translation&rdquo;: [x, y, z] (mm, default 0), &ldquo;rotation&rdquo;: {&ldquo;axis&rdquo;: [x, y, z], &ldquo;angle&rdquo;: radians, right-handed}} (the rotation about an axis through the origin, applied first)
+			
+	
+
+Structure: transform
+    
+oneOf 1 — array&lt;array&lt;number&gt;&gt;: minItems: 3; maxItems: 4
+
+Array item — array&lt;number&gt;: minItems: 4; maxItems: 4
+
+Array item — number
+
+
+
+
+oneOf 2 — object
+
+rotation — object
+
+angle — number (required in this object)
+axis — array&lt;number&gt; (required in this object): minItems: 3; maxItems: 3
+
+Array item — number
+
+
+
+
+translation — array&lt;number&gt;: minItems: 3; maxItems: 3
+
+Array item — number
+
+
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;create_component&#34;,
+    &#34;name&#34;: &#34;Bracket&#34;
+  },
+  {
+    &#34;activate&#34;: false,
+    &#34;cmd&#34;: &#34;create_component&#34;,
+    &#34;name&#34;: &#34;Arm&#34;,
+    &#34;policy&#34;: &#34;part&#34;,
+    &#34;transform&#34;: {
+      &#34;translation&#34;: [
+        50,
+        0,
+        0
+      ]
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&#34;command\&#34;: \&#34;create_component\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;create_component&#34;,
+      &#34;name&#34;: &#34;Bracket&#34;
+    },
+    {
+      &#34;activate&#34;: false,
+      &#34;cmd&#34;: &#34;create_component&#34;,
+      &#34;name&#34;: &#34;Arm&#34;,
+      &#34;policy&#34;: &#34;part&#34;,
+      &#34;transform&#34;: {
+        &#34;translation&#34;: [
+          50,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;activate&#34;: {
+      &#34;default&#34;: true,
+      &#34;description&#34;: &#34;Activate the new component&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;create_component&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name; default the next Component&lt;n&gt;&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;policy&#34;: {
+      &#34;description&#34;: &#34;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;object&#34;
+      ]
+    },
+    &#34;transform&#34;: {
+      &#34;description&#34;: &#34;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&#34;translation\&#34;: [x, y, z] (mm, default 0), \&#34;rotation\&#34;: {\&#34;axis\&#34;: [x, y, z], \&#34;angle\&#34;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;items&#34;: {
+            &#34;items&#34;: {
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;maxItems&#34;: 4,
+            &#34;minItems&#34;: 4,
+            &#34;type&#34;: &#34;array&#34;
+          },
+          &#34;maxItems&#34;: 4,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;properties&#34;: {
+            &#34;rotation&#34;: {
+              &#34;additionalProperties&#34;: false,
+              &#34;properties&#34;: {
+                &#34;angle&#34;: {
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;axis&#34;: {
+                  &#34;items&#34;: {
+                    &#34;type&#34;: &#34;number&#34;
+                  },
+                  &#34;maxItems&#34;: 3,
+                  &#34;minItems&#34;: 3,
+                  &#34;type&#34;: &#34;array&#34;
+                }
+              },
+              &#34;required&#34;: [
+                &#34;axis&#34;,
+                &#34;angle&#34;
+              ],
+              &#34;type&#34;: &#34;object&#34;
+            },
+            &#34;translation&#34;: {
+              &#34;items&#34;: {
+                &#34;type&#34;: &#34;number&#34;
+              },
+              &#34;maxItems&#34;: 3,
+              &#34;minItems&#34;: 3,
+              &#34;type&#34;: &#34;array&#34;
+            }
+          },
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;create_component&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +258,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad create_component">
+	<meta itemprop="name" content="create_component">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Components and occurrences &gt; Component commands and queries
+Schema-only JSON Native command JSON Schema Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {“command”: “create_component”}.
+Field Type Required here Description / constraints cmd &#34;create_component&#34; Yes activate boolean No Activate the new component; default: true name string No Its name; default the next Component&lt;n&gt; policy string | object No Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out transform array&lt;array&lt;number&gt;&gt; | object No Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {“translation”: [x, y, z] (mm, default 0), “rotation”: {“axis”: [x, y, z], “angle”: radians, right-handed}} (the rotation about an axis through the origin, applied first) Structure: transform oneOf 1 — array&lt;array&lt;number&gt;&gt;: minItems: 3; maxItems: 4 Array item — array&lt;number&gt;: minItems: 4; maxItems: 4 Array item — number oneOf 2 — object rotation — object angle — number (required in this object) axis — array&lt;number&gt; (required in this object): minItems: 3; maxItems: 3 Array item — number translation — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;activate&#34;: false, &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Arm&#34;, &#34;policy&#34;: &#34;part&#34;, &#34;transform&#34;: { &#34;translation&#34;: [ 50, 0, 0 ] } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&#34;command\&#34;: \&#34;create_component\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;activate&#34;: false, &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Arm&#34;, &#34;policy&#34;: &#34;part&#34;, &#34;transform&#34;: { &#34;translation&#34;: [ 50, 0, 0 ] } } ], &#34;properties&#34;: { &#34;activate&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Activate the new component&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;create_component&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next Component&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;policy&#34;: { &#34;description&#34;: &#34;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;transform&#34;: { &#34;description&#34;: &#34;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&#34;translation\&#34;: [x, y, z] (mm, default 0), \&#34;rotation\&#34;: {\&#34;axis\&#34;: [x, y, z], \&#34;angle\&#34;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&#34;, &#34;oneOf&#34;: [ { &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 4, &#34;minItems&#34;: 4, &#34;type&#34;: &#34;array&#34; }, &#34;maxItems&#34;: 4, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;rotation&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;angle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;axis&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;axis&#34;, &#34;angle&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;translation&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;create_component&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1330">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad create_component">
+	<meta name="twitter:title" content="create_component">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Components and occurrences &gt; Component commands and queries
+Schema-only JSON Native command JSON Schema Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {“command”: “create_component”}.
+Field Type Required here Description / constraints cmd &#34;create_component&#34; Yes activate boolean No Activate the new component; default: true name string No Its name; default the next Component&lt;n&gt; policy string | object No Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out transform array&lt;array&lt;number&gt;&gt; | object No Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {“translation”: [x, y, z] (mm, default 0), “rotation”: {“axis”: [x, y, z], “angle”: radians, right-handed}} (the rotation about an axis through the origin, applied first) Structure: transform oneOf 1 — array&lt;array&lt;number&gt;&gt;: minItems: 3; maxItems: 4 Array item — array&lt;number&gt;: minItems: 4; maxItems: 4 Array item — number oneOf 2 — object rotation — object angle — number (required in this object) axis — array&lt;number&gt; (required in this object): minItems: 3; maxItems: 3 Array item — number translation — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;activate&#34;: false, &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Arm&#34;, &#34;policy&#34;: &#34;part&#34;, &#34;transform&#34;: { &#34;translation&#34;: [ 50, 0, 0 ] } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&#34;command\&#34;: \&#34;create_component\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;activate&#34;: false, &#34;cmd&#34;: &#34;create_component&#34;, &#34;name&#34;: &#34;Arm&#34;, &#34;policy&#34;: &#34;part&#34;, &#34;transform&#34;: { &#34;translation&#34;: [ 50, 0, 0 ] } } ], &#34;properties&#34;: { &#34;activate&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Activate the new component&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;create_component&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next Component&lt;n&gt;&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;policy&#34;: { &#34;description&#34;: &#34;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;transform&#34;: { &#34;description&#34;: &#34;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&#34;translation\&#34;: [x, y, z] (mm, default 0), \&#34;rotation\&#34;: {\&#34;axis\&#34;: [x, y, z], \&#34;angle\&#34;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&#34;, &#34;oneOf&#34;: [ { &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 4, &#34;minItems&#34;: 4, &#34;type&#34;: &#34;array&#34; }, &#34;maxItems&#34;: 4, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;rotation&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;angle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;axis&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;axis&#34;, &#34;angle&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;translation&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;create_component&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,197 +381,364 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="create_component.json">Native JSON</a></nav><h1>create_component</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Components and occurrences &gt; Component commands and queries</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/create_component.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {&quot;command&quot;: &quot;create_component&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;create_component&quot;</code></td><td></td></tr><tr><td><code>activate</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Activate the new component<div class="field-notes">Default: <code>true</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name; default the next Component&lt;n&gt;</td></tr><tr><td><code>policy</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out</td></tr><tr><td><code>transform</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;array&lt;number&gt;&gt; | object</code></td><td>Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {&quot;translation&quot;: [x, y, z] (mm, default 0), &quot;rotation&quot;: {&quot;axis&quot;: [x, y, z], &quot;angle&quot;: radians, right-handed}} (the rotation about an axis through the origin, applied first)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>array&lt;array&lt;number&gt;&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>rotation</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>angle</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>axis</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li><li><code>translation</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;create_component&quot;,
-    &quot;name&quot;: &quot;Bracket&quot;
-  },
-  {
-    &quot;activate&quot;: false,
-    &quot;cmd&quot;: &quot;create_component&quot;,
-    &quot;name&quot;: &quot;Arm&quot;,
-    &quot;policy&quot;: &quot;part&quot;,
-    &quot;transform&quot;: {
-      &quot;translation&quot;: [
-        50,
-        0,
-        0
-      ]
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&quot;command\&quot;: \&quot;create_component\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;create_component&quot;,
-      &quot;name&quot;: &quot;Bracket&quot;
-    },
-    {
-      &quot;activate&quot;: false,
-      &quot;cmd&quot;: &quot;create_component&quot;,
-      &quot;name&quot;: &quot;Arm&quot;,
-      &quot;policy&quot;: &quot;part&quot;,
-      &quot;transform&quot;: {
-        &quot;translation&quot;: [
-          50,
-          0,
-          0
-        ]
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;activate&quot;: {
-      &quot;default&quot;: true,
-      &quot;description&quot;: &quot;Activate the new component&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;create_component&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name; default the next Component&lt;n&gt;&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;policy&quot;: {
-      &quot;description&quot;: &quot;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;object&quot;
-      ]
-    },
-    &quot;transform&quot;: {
-      &quot;description&quot;: &quot;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&quot;translation\&quot;: [x, y, z] (mm, default 0), \&quot;rotation\&quot;: {\&quot;axis\&quot;: [x, y, z], \&quot;angle\&quot;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;items&quot;: {
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;maxItems&quot;: 4,
-            &quot;minItems&quot;: 4,
-            &quot;type&quot;: &quot;array&quot;
-          },
-          &quot;maxItems&quot;: 4,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;rotation&quot;: {
-              &quot;additionalProperties&quot;: false,
-              &quot;properties&quot;: {
-                &quot;angle&quot;: {
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;axis&quot;: {
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                }
-              },
-              &quot;required&quot;: [
-                &quot;axis&quot;,
-                &quot;angle&quot;
-              ],
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;translation&quot;: {
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 3,
-              &quot;minItems&quot;: 3,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;create_component&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Components and occurrences &gt; Component commands and queries</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>create_component</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/create_component.json">Native JSON</a>
+</p>
+<p>Components and occurrences &gt; Component commands and queries</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/create_component.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;create_component&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>create_component</code></td>
-<td><code>name</code> (optional), <code>transform</code> (optional), <code>activate</code> (default true), <code>policy</code> (optional: a preset name or settings, <a href="#design-policy">Design policy</a>)</td>
-<td><code>component</code>, <code>occurrence</code>, <code>name</code>; <code>placed_in</code>, <code>instead_of</code>, <code>placement_warning</code> when it went beside an active component that takes no components (<a href="#design-policy">Design policy</a>)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;create_component&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>activate</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Activate the new component; default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name; default the next Component&lt;n&gt;</td>
+			</tr>
+			<tr>
+					<td><code>policy</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out</td>
+			</tr>
+			<tr>
+					<td><code>transform</code></td>
+					<td><code>array&lt;array&lt;number&gt;&gt; | object</code></td>
+					<td>No</td>
+					<td>Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {&ldquo;translation&rdquo;: [x, y, z] (mm, default 0), &ldquo;rotation&rdquo;: {&ldquo;axis&rdquo;: [x, y, z], &ldquo;angle&rdquo;: radians, right-handed}} (the rotation about an axis through the origin, applied first)</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Components and occurrences</h2>
+<h3 data-hextra-search-id="structure-transform">Structure: <code>transform</code><span class="hx:absolute hx:-mt-20" id="structure-transform"></span>
+    <a href="#structure-transform" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>array&lt;array&lt;number&gt;&gt;</code>: minItems: <code>3</code>; maxItems: <code>4</code>
 <ul>
+<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>rotation</code> — <code>object</code>
+<ul>
+<li><code>angle</code> — <code>number</code> (required in this object)</li>
+<li><code>axis</code> — <code>array&lt;number&gt;</code> (required in this object): minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>translation</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;create_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Bracket&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;activate&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;create_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Arm&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;policy&#34;</span>: <span style="color:#e6db74">&#34;part&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;transform&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;translation&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">50</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&#34;command\&#34;: \&#34;create_component\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;create_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Bracket&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;activate&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;create_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Arm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;policy&#34;</span>: <span style="color:#e6db74">&#34;part&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;transform&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;translation&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">50</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;activate&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Activate the new component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;create_component&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; default the next Component&lt;n&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;policy&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;transform&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&#34;translation\&#34;: [x, y, z] (mm, default 0), \&#34;rotation\&#34;: {\&#34;axis\&#34;: [x, y, z], \&#34;angle\&#34;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;rotation&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;axis&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;axis&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;angle&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;translation&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;create_component&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Components and occurrences &gt; Component commands and queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>create_component</code></td>
+					<td><code>name</code> (optional), <code>transform</code> (optional), <code>activate</code> (default true), <code>policy</code> (optional: a preset name or settings, <a href="#design-policy">Design policy</a>
+)</td>
+					<td><code>component</code>, <code>occurrence</code>, <code>name</code>; <code>placed_in</code>, <code>instead_of</code>, <code>placement_warning</code> when it went beside an active component that takes no components (<a href="#design-policy">Design policy</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="components-and-occurrences">Components and occurrences<span class="hx:absolute hx:-mt-20" id="components-and-occurrences"></span>
+    <a href="#components-and-occurrences" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>New components.</strong> <code>create_component</code> makes an empty one placed in the
 active component. The operation <code>new_component</code> of extrude, revolve,
-the primitives and base features, and combine's <code>new_component</code>, make a
-component placed in the feature's component (identity; beside it when
-its design policy takes no components, <a href="#design-policy">Design policy</a>), named
+the primitives and base features, and combine&rsquo;s <code>new_component</code>, make a
+component placed in the feature&rsquo;s component (identity; beside it when
+its design policy takes no components, <a href="#design-policy">Design policy</a>
+), named
 <code>Component&lt;n&gt;</code>, holding the bodies the feature creates (a combine: its
 target); editing the operation away removes it (refused while something
 was added to it), and deleting the feature deletes it unless something
 else is in it. <code>components_from_bodies</code> adds, per body, a
-<code>component_from_bodies</code> feature in the body's component: the body moves
+<code>component_from_bodies</code> feature in the body&rsquo;s component: the body moves
 into a new component named after it, where it is, keeping its id and
 name; later features on it belong to that component. The features
 that made a body can move into a component with it instead
-(<a href="#moving-features-into-components">Moving features into components</a>).</li>
+(<a href="#moving-features-into-components">Moving features into components</a>
+).</li>
 </ul>
-<h2>Design policy</h2>
-<p><strong>New designs</strong> (<code>Document::new_design</code>, the bridge's
-<code>new_design_document</code>, File &gt; New, MCP's <code>document_create</code> and the live
-<code>document_new</code>, a project's <code>new_design</code>) start with the root and an empty component <code>Component1</code>,
+<h2 data-hextra-search-id="design-policy">Design policy<span class="hx:absolute hx:-mt-20" id="design-policy"></span>
+    <a href="#design-policy" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>New designs</strong> (<code>Document::new_design</code>, the bridge&rsquo;s
+<code>new_design_document</code>, File &gt; New, MCP&rsquo;s <code>document_create</code> and the live
+<code>document_new</code>, a project&rsquo;s <code>new_design</code>) start with the root and an empty component <code>Component1</code>,
 active, both with the general defaults (mitcad#421): the first sketch or
 feature goes into Component1, Component1 takes components, and a
-component's sketches may lie on Component1's faces. Component1 is named
+component&rsquo;s sketches may lie on Component1&rsquo;s faces. Component1 is named
 as any new component is (<code>Component1</code>, <code>Component2</code>, …; mitcad#711):
 designs made before keep their <code>Part1</code>, as the name is stored in the
 file. Neither policy is stored, as they are the defaults. They are in
 millimetres unless made in another unit (<code>Document::new_design_in</code>,
-<a href="#new-designs-in-other-units">New designs in other units</a>). <code>Document::new</code>
+<a href="#new-designs-in-other-units">New designs in other units</a>
+). <code>Document::new</code>
 (and so the importers and <code>mitcad-cli</code>) has the
 general defaults everywhere. Components get the general defaults when
 made (<code>create_component</code> takes <code>policy</code>, a preset name or settings; the
-application's New Component, the command and the browser's, gives none);
-copies (Paste New, Make Unique, an unlinked insert) keep their source's
-policy and an inserted design brings its root's; a new component that Move Features
+application&rsquo;s New Component, the command and the browser&rsquo;s, gives none);
+copies (Paste New, Make Unique, an unlinked insert) keep their source&rsquo;s
+policy and an inserted design brings its root&rsquo;s; a new component that Move Features
 into a Component makes keeps the link settings of the owner the features
 came from, with containment allowed.</p>
 <p><strong>A new component beside a part</strong> (mitcad#292). A new component that would
 go under an owner whose policy has <code>components</code> false, from
-<code>create_component</code> (New Component, also the browser's on a part) or from a
-feature's new-component operation (<code>add_feature</code>, and <code>edit_feature</code> when
+<code>create_component</code> (New Component, also the browser&rsquo;s on a part) or from a
+feature&rsquo;s new-component operation (<code>add_feature</code>, and <code>edit_feature</code> when
 the edit makes the component), is placed instead in the nearest owner
-above it that takes components: along the owner's first occurrence path
-from the root, its parent, then that one's parent, up to the root. The
-new occurrence's transform composes the owner's placement in that owner
+above it that takes components: along the owner&rsquo;s first occurrence path
+from the root, its parent, then that one&rsquo;s parent, up to the root. The
+new occurrence&rsquo;s transform composes the owner&rsquo;s placement in that owner
 (at the marker) with the one asked for, so nothing moves; a feature
 itself stays in its own component, with the same geometry, and only its
-component's parent changes. The reply names where it went: <code>placed_in</code>
+component&rsquo;s parent changes. The reply names where it went: <code>placed_in</code>
 (that owner), <code>instead_of</code> (the refusing owner) and <code>placement_warning</code>,
 the text the application shows as a hint (<code>Bracket does not take components (its policy): New Component made in Assembly instead</code>, or
 <code>…: Extrude3's new component made in …</code>). It is one undo step, and the
@@ -343,17 +748,20 @@ the command is refused as before, with that reason. Commands run without
 policy checks (importers) place it where asked. Under the general
 defaults every owner takes components, so this happens only below an
 owner set to <code>part</code> or with <code>components</code> turned off (mitcad#421).</p>
-<h2>New content under hidden parents is shown</h2>
-<p>A component that only hidden occurrences place cannot be seen, whatever
-its own light bulb and its occurrence's say. A command that adds content
+<h2 data-hextra-search-id="new-content-under-hidden-parents-is-shown">New content under hidden parents is shown<span class="hx:absolute hx:-mt-20" id="new-content-under-hidden-parents-is-shown"></span>
+    <a href="#new-content-under-hidden-parents-is-shown" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A component that only hidden occurrences place cannot be seen, whatever
+its own light bulb and its occurrence&rsquo;s say. A command that adds content
 to such a component, <code>add_feature</code> (a new body), <code>create_component</code>,
 <code>insert_component</code> (Insert Component, Insert from Library),
 <code>import_file</code> and <code>paste_new</code>, shows those occurrences again as part of
 its own undo step, so that what it added can be seen (GitHub
 mitcad/Mitcad#430: a part inserted from the web into a component under
 a hidden parent stayed invisible with no word why).</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

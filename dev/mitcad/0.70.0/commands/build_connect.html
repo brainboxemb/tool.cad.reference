@@ -8,15 +8,291 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad build_connect – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/build_connect.html" itemprop="url" />
+<title>build_connect – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_connect”}.
+Field Type Required here Description / constraints cmd &#34;build_connect&#34; Yes count integer No How many screws or nails (default 2); minimum: 0 end object No A post base’s member end fasteners boolean No Its fasteners too; default: true joint object No Joinery instead of a part junction string No A junction (an id from the build_junctions query); a post base names end instead machining boolean No The holes it needs; default: true name string No Its name part object No The connector or wood fastener; left out with joint: {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) side string No An angle bracket’s side of member a; enum: [&#34;x&#43;&#34;, &#34;x-&#34;, &#34;y&#43;&#34;, &#34;y-&#34;] Structure: joint depth — number \| string: The cut’s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) kind — string (required in this object): enum: [&#34;housing&#34;, &#34;notch&#34;, &#34;half_lap&#34;] on — string: The member a notch is cut in; enum: [&#34;a&#34;, &#34;b&#34;] Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S2&#34; } }, { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;joint&#34;: { &#34;kind&#34;: &#34;half_lap&#34; }, &#34;junction&#34;: &#34;C7:end_b|C6:side&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_connect\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S2&#34; } }, { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;joint&#34;: { &#34;kind&#34;: &#34;half_lap&#34; }, &#34;junction&#34;: &#34;C7:end_b|C6:side&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;build_connect&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;How many screws or nails (default 2)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;end&#34;: { &#34;description&#34;: &#34;A post base&#39;s member end&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;fasteners&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Its fasteners too&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;joint&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Joinery instead of a part&#34;, &#34;properties&#34;: { &#34;depth&#34;: { &#34;description&#34;: &#34;The cut&#39;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;housing&#34;, &#34;notch&#34;, &#34;half_lap&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;on&#34;: { &#34;description&#34;: &#34;The member a notch is cut in&#34;, &#34;enum&#34;: [ &#34;a&#34;, &#34;b&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;junction&#34;: { &#34;description&#34;: &#34;A junction (an id from the build_junctions query); a post base names end instead&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;machining&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The holes it needs&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The connector or wood fastener; left out with joint: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;side&#34;: { &#34;description&#34;: &#34;An angle bracket&#39;s side of member a&#34;, &#34;enum&#34;: [ &#34;x&#43;&#34;, &#34;x-&#34;, &#34;y&#43;&#34;, &#34;y-&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;build_connect&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/build_connect.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad build_connect">
+<meta property="og:title" content="build_connect">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+BUILD: profile assemblies &gt; Commands
+Schema-only JSON
+
+Native command JSON Schema
+    Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: profile assemblies&rdquo;} (its Commands and Placement). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_connect&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;build_connect&quot;
+					Yes
+					
+			
+			
+					count
+					integer
+					No
+					How many screws or nails (default 2); minimum: 0
+			
+			
+					end
+					object
+					No
+					A post base&rsquo;s member end
+			
+			
+					fasteners
+					boolean
+					No
+					Its fasteners too; default: true
+			
+			
+					joint
+					object
+					No
+					Joinery instead of a part
+			
+			
+					junction
+					string
+					No
+					A junction (an id from the build_junctions query); a post base names end instead
+			
+			
+					machining
+					boolean
+					No
+					The holes it needs; default: true
+			
+			
+					name
+					string
+					No
+					Its name
+			
+			
+					part
+					object
+					No
+					The connector or wood fastener; left out with joint: {&ldquo;source&rdquo;: &ldquo;S&lt;n&gt;&rdquo;, &ldquo;config&rdquo;} reuses a source of the design (a library part is {&ldquo;library&rdquo;, &ldquo;url&rdquo;, &ldquo;rev&rdquo;, &ldquo;component&rdquo;, &ldquo;config&rdquo;}, which MCP refuses)
+			
+			
+					side
+					string
+					No
+					An angle bracket&rsquo;s side of member a; enum: [&quot;x&#43;&quot;, &quot;x-&quot;, &quot;y&#43;&quot;, &quot;y-&quot;]
+			
+	
+
+Structure: joint
+    
+depth — number \| string: The cut&rsquo;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+kind — string (required in this object): enum: [&quot;housing&quot;, &quot;notch&quot;, &quot;half_lap&quot;]
+on — string: The member a notch is cut in; enum: [&quot;a&quot;, &quot;b&quot;]
+
+Structure: part
+    
+component — string: A library&rsquo;s component
+config — string: Its configuration row (a size); left out: the source&rsquo;s default
+library — string: A library
+parameters — object: Values of its options by name (expressions of the design&rsquo;s parameters); the command&rsquo;s own parameters win
+rev — string: The library&rsquo;s version
+source — string: A source of the design; pattern: &quot;^S[0-9]&#43;$&quot;
+url — string: The library&rsquo;s address
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;build_connect&#34;,
+    &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;,
+    &#34;part&#34;: {
+      &#34;source&#34;: &#34;S2&#34;
+    }
+  },
+  {
+    &#34;cmd&#34;: &#34;build_connect&#34;,
+    &#34;joint&#34;: {
+      &#34;kind&#34;: &#34;half_lap&#34;
+    },
+    &#34;junction&#34;: &#34;C7:end_b|C6:side&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_connect\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;build_connect&#34;,
+      &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;,
+      &#34;part&#34;: {
+        &#34;source&#34;: &#34;S2&#34;
+      }
+    },
+    {
+      &#34;cmd&#34;: &#34;build_connect&#34;,
+      &#34;joint&#34;: {
+        &#34;kind&#34;: &#34;half_lap&#34;
+      },
+      &#34;junction&#34;: &#34;C7:end_b|C6:side&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;build_connect&#34;
+    },
+    &#34;count&#34;: {
+      &#34;description&#34;: &#34;How many screws or nails (default 2)&#34;,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;end&#34;: {
+      &#34;description&#34;: &#34;A post base&#39;s member end&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;fasteners&#34;: {
+      &#34;default&#34;: true,
+      &#34;description&#34;: &#34;Its fasteners too&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;joint&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;Joinery instead of a part&#34;,
+      &#34;properties&#34;: {
+        &#34;depth&#34;: {
+          &#34;description&#34;: &#34;The cut&#39;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;kind&#34;: {
+          &#34;enum&#34;: [
+            &#34;housing&#34;,
+            &#34;notch&#34;,
+            &#34;half_lap&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;on&#34;: {
+          &#34;description&#34;: &#34;The member a notch is cut in&#34;,
+          &#34;enum&#34;: [
+            &#34;a&#34;,
+            &#34;b&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;kind&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;junction&#34;: {
+      &#34;description&#34;: &#34;A junction (an id from the build_junctions query); a post base names end instead&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;machining&#34;: {
+      &#34;default&#34;: true,
+      &#34;description&#34;: &#34;The holes it needs&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;part&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The connector or wood fastener; left out with joint: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;,
+      &#34;properties&#34;: {
+        &#34;component&#34;: {
+          &#34;description&#34;: &#34;A library&#39;s component&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;config&#34;: {
+          &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;library&#34;: {
+          &#34;description&#34;: &#34;A library&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;parameters&#34;: {
+          &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;rev&#34;: {
+          &#34;description&#34;: &#34;The library&#39;s version&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;source&#34;: {
+          &#34;description&#34;: &#34;A source of the design&#34;,
+          &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;url&#34;: {
+          &#34;description&#34;: &#34;The library&#39;s address&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;side&#34;: {
+      &#34;description&#34;: &#34;An angle bracket&#39;s side of member a&#34;,
+      &#34;enum&#34;: [
+        &#34;x&#43;&#34;,
+        &#34;x-&#34;,
+        &#34;y&#43;&#34;,
+        &#34;y-&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;build_connect&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +305,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad build_connect">
+	<meta itemprop="name" content="build_connect">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_connect”}.
+Field Type Required here Description / constraints cmd &#34;build_connect&#34; Yes count integer No How many screws or nails (default 2); minimum: 0 end object No A post base’s member end fasteners boolean No Its fasteners too; default: true joint object No Joinery instead of a part junction string No A junction (an id from the build_junctions query); a post base names end instead machining boolean No The holes it needs; default: true name string No Its name part object No The connector or wood fastener; left out with joint: {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) side string No An angle bracket’s side of member a; enum: [&#34;x&#43;&#34;, &#34;x-&#34;, &#34;y&#43;&#34;, &#34;y-&#34;] Structure: joint depth — number \| string: The cut’s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) kind — string (required in this object): enum: [&#34;housing&#34;, &#34;notch&#34;, &#34;half_lap&#34;] on — string: The member a notch is cut in; enum: [&#34;a&#34;, &#34;b&#34;] Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S2&#34; } }, { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;joint&#34;: { &#34;kind&#34;: &#34;half_lap&#34; }, &#34;junction&#34;: &#34;C7:end_b|C6:side&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_connect\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S2&#34; } }, { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;joint&#34;: { &#34;kind&#34;: &#34;half_lap&#34; }, &#34;junction&#34;: &#34;C7:end_b|C6:side&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;build_connect&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;How many screws or nails (default 2)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;end&#34;: { &#34;description&#34;: &#34;A post base&#39;s member end&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;fasteners&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Its fasteners too&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;joint&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Joinery instead of a part&#34;, &#34;properties&#34;: { &#34;depth&#34;: { &#34;description&#34;: &#34;The cut&#39;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;housing&#34;, &#34;notch&#34;, &#34;half_lap&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;on&#34;: { &#34;description&#34;: &#34;The member a notch is cut in&#34;, &#34;enum&#34;: [ &#34;a&#34;, &#34;b&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;junction&#34;: { &#34;description&#34;: &#34;A junction (an id from the build_junctions query); a post base names end instead&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;machining&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The holes it needs&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The connector or wood fastener; left out with joint: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;side&#34;: { &#34;description&#34;: &#34;An angle bracket&#39;s side of member a&#34;, &#34;enum&#34;: [ &#34;x&#43;&#34;, &#34;x-&#34;, &#34;y&#43;&#34;, &#34;y-&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;build_connect&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3607">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad build_connect">
+	<meta name="twitter:title" content="build_connect">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_connect”}.
+Field Type Required here Description / constraints cmd &#34;build_connect&#34; Yes count integer No How many screws or nails (default 2); minimum: 0 end object No A post base’s member end fasteners boolean No Its fasteners too; default: true joint object No Joinery instead of a part junction string No A junction (an id from the build_junctions query); a post base names end instead machining boolean No The holes it needs; default: true name string No Its name part object No The connector or wood fastener; left out with joint: {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) side string No An angle bracket’s side of member a; enum: [&#34;x&#43;&#34;, &#34;x-&#34;, &#34;y&#43;&#34;, &#34;y-&#34;] Structure: joint depth — number \| string: The cut’s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) kind — string (required in this object): enum: [&#34;housing&#34;, &#34;notch&#34;, &#34;half_lap&#34;] on — string: The member a notch is cut in; enum: [&#34;a&#34;, &#34;b&#34;] Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S2&#34; } }, { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;joint&#34;: { &#34;kind&#34;: &#34;half_lap&#34; }, &#34;junction&#34;: &#34;C7:end_b|C6:side&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_connect\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;junction&#34;: &#34;C5:end_a|C3:face_xp&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S2&#34; } }, { &#34;cmd&#34;: &#34;build_connect&#34;, &#34;joint&#34;: { &#34;kind&#34;: &#34;half_lap&#34; }, &#34;junction&#34;: &#34;C7:end_b|C6:side&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;build_connect&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;How many screws or nails (default 2)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;end&#34;: { &#34;description&#34;: &#34;A post base&#39;s member end&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;fasteners&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;Its fasteners too&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;joint&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Joinery instead of a part&#34;, &#34;properties&#34;: { &#34;depth&#34;: { &#34;description&#34;: &#34;The cut&#39;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;housing&#34;, &#34;notch&#34;, &#34;half_lap&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;on&#34;: { &#34;description&#34;: &#34;The member a notch is cut in&#34;, &#34;enum&#34;: [ &#34;a&#34;, &#34;b&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;junction&#34;: { &#34;description&#34;: &#34;A junction (an id from the build_junctions query); a post base names end instead&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;machining&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The holes it needs&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The connector or wood fastener; left out with joint: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;side&#34;: { &#34;description&#34;: &#34;An angle bracket&#39;s side of member a&#34;, &#34;enum&#34;: [ &#34;x&#43;&#34;, &#34;x-&#34;, &#34;y&#43;&#34;, &#34;y-&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;build_connect&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,273 +428,463 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="build_connect.json">Native JSON</a></nav><h1>build_connect</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/build_connect.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement). Its reference: model_reference {&quot;command&quot;: &quot;build_connect&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;build_connect&quot;</code></td><td></td></tr><tr><td><code>count</code><br><span class="optional-badge">Not required here</span></td><td><code>integer</code></td><td>How many screws or nails (default 2)<div class="field-notes">minimum: <code>0</code></div></td></tr><tr><td><code>end</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A post base&#x27;s member end</td></tr><tr><td><code>fasteners</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Its fasteners too<div class="field-notes">Default: <code>true</code></div></td></tr><tr><td><code>joint</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Joinery instead of a part<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>kind</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;housing&quot;</code>, <code>&quot;notch&quot;</code>, <code>&quot;half_lap&quot;</code></div></li><li><code>depth</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">The cut&#x27;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</div></li><li><code>on</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The member a notch is cut in</div><div class="field-notes">Values: <code>&quot;a&quot;</code>, <code>&quot;b&quot;</code></div></li></ul></details></td></tr><tr><td><code>junction</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A junction (an id from the build_junctions query); a post base names end instead</td></tr><tr><td><code>machining</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>The holes it needs<div class="field-notes">Default: <code>true</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name</td></tr><tr><td><code>part</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The connector or wood fastener; left out with joint: {&quot;source&quot;: &quot;S&lt;n&gt;&quot;, &quot;config&quot;} reuses a source of the design (a library part is {&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}, which MCP refuses)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>component</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A library&#x27;s component</div></li><li><code>config</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Its configuration row (a size); left out: the source&#x27;s default</div></li><li><code>library</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A library</div></li><li><code>parameters</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win</div></li><li><code>rev</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The library&#x27;s version</div></li><li><code>source</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A source of the design</div></li><li><code>url</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The library&#x27;s address</div></li></ul></details></td></tr><tr><td><code>side</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>An angle bracket&#x27;s side of member a<div class="field-notes">Values: <code>&quot;x+&quot;</code>, <code>&quot;x-&quot;</code>, <code>&quot;y+&quot;</code>, <code>&quot;y-&quot;</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;build_connect&quot;,
-    &quot;junction&quot;: &quot;C5:end_a|C3:face_xp&quot;,
-    &quot;part&quot;: {
-      &quot;source&quot;: &quot;S2&quot;
-    }
-  },
-  {
-    &quot;cmd&quot;: &quot;build_connect&quot;,
-    &quot;joint&quot;: {
-      &quot;kind&quot;: &quot;half_lap&quot;
-    },
-    &quot;junction&quot;: &quot;C7:end_b|C6:side&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\&quot;section\&quot;: \&quot;BUILD: profile assemblies\&quot;} (its Commands and Placement). Its reference: model_reference {\&quot;command\&quot;: \&quot;build_connect\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;build_connect&quot;,
-      &quot;junction&quot;: &quot;C5:end_a|C3:face_xp&quot;,
-      &quot;part&quot;: {
-        &quot;source&quot;: &quot;S2&quot;
-      }
-    },
-    {
-      &quot;cmd&quot;: &quot;build_connect&quot;,
-      &quot;joint&quot;: {
-        &quot;kind&quot;: &quot;half_lap&quot;
-      },
-      &quot;junction&quot;: &quot;C7:end_b|C6:side&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;build_connect&quot;
-    },
-    &quot;count&quot;: {
-      &quot;description&quot;: &quot;How many screws or nails (default 2)&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;end&quot;: {
-      &quot;description&quot;: &quot;A post base&#x27;s member end&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;fasteners&quot;: {
-      &quot;default&quot;: true,
-      &quot;description&quot;: &quot;Its fasteners too&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;joint&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;Joinery instead of a part&quot;,
-      &quot;properties&quot;: {
-        &quot;depth&quot;: {
-          &quot;description&quot;: &quot;The cut&#x27;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;kind&quot;: {
-          &quot;enum&quot;: [
-            &quot;housing&quot;,
-            &quot;notch&quot;,
-            &quot;half_lap&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;on&quot;: {
-          &quot;description&quot;: &quot;The member a notch is cut in&quot;,
-          &quot;enum&quot;: [
-            &quot;a&quot;,
-            &quot;b&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;kind&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;junction&quot;: {
-      &quot;description&quot;: &quot;A junction (an id from the build_junctions query); a post base names end instead&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;machining&quot;: {
-      &quot;default&quot;: true,
-      &quot;description&quot;: &quot;The holes it needs&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;part&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The connector or wood fastener; left out with joint: {\&quot;source\&quot;: \&quot;S&lt;n&gt;\&quot;, \&quot;config\&quot;} reuses a source of the design (a library part is {\&quot;library\&quot;, \&quot;url\&quot;, \&quot;rev\&quot;, \&quot;component\&quot;, \&quot;config\&quot;}, which MCP refuses)&quot;,
-      &quot;properties&quot;: {
-        &quot;component&quot;: {
-          &quot;description&quot;: &quot;A library&#x27;s component&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;config&quot;: {
-          &quot;description&quot;: &quot;Its configuration row (a size); left out: the source&#x27;s default&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;library&quot;: {
-          &quot;description&quot;: &quot;A library&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;parameters&quot;: {
-          &quot;description&quot;: &quot;Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;rev&quot;: {
-          &quot;description&quot;: &quot;The library&#x27;s version&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;source&quot;: {
-          &quot;description&quot;: &quot;A source of the design&quot;,
-          &quot;pattern&quot;: &quot;^S[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;url&quot;: {
-          &quot;description&quot;: &quot;The library&#x27;s address&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;side&quot;: {
-      &quot;description&quot;: &quot;An angle bracket&#x27;s side of member a&quot;,
-      &quot;enum&quot;: [
-        &quot;x+&quot;,
-        &quot;x-&quot;,
-        &quot;y+&quot;,
-        &quot;y-&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;build_connect&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;MCP runs it only with part.source, a source the design has (\&quot;S1\&quot;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>BUILD: profile assemblies &gt; Commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>build_connect</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/build_connect.json">Native JSON</a>
+</p>
+<p>BUILD: profile assemblies &gt; Commands</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/build_connect.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: profile assemblies&rdquo;} (its Commands and Placement). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_connect&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_connect</code></td>
-<td><code>junction</code> (an id from <code>build_junctions</code>), <code>part</code> (as <code>build_place</code>'s), <code>fasteners</code> (default true), <code>machining</code> (default true), <code>name</code></td>
-<td><code>component</code>, <code>occurrence</code>, <code>adds</code>, <code>warnings</code> (a fastener that cannot be read is left out with a warning); undo step <code>Connect &lt;designation&gt;</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;build_connect&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>count</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>How many screws or nails (default 2); minimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>end</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A post base&rsquo;s member end</td>
+			</tr>
+			<tr>
+					<td><code>fasteners</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Its fasteners too; default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Joinery instead of a part</td>
+			</tr>
+			<tr>
+					<td><code>junction</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A junction (an id from the build_junctions query); a post base names end instead</td>
+			</tr>
+			<tr>
+					<td><code>machining</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>The holes it needs; default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name</td>
+			</tr>
+			<tr>
+					<td><code>part</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The connector or wood fastener; left out with joint: {&ldquo;source&rdquo;: &ldquo;S&lt;n&gt;&rdquo;, &ldquo;config&rdquo;} reuses a source of the design (a library part is {&ldquo;library&rdquo;, &ldquo;url&rdquo;, &ldquo;rev&rdquo;, &ldquo;component&rdquo;, &ldquo;config&rdquo;}, which MCP refuses)</td>
+			</tr>
+			<tr>
+					<td><code>side</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>An angle bracket&rsquo;s side of member a; enum: <code>[&quot;x+&quot;, &quot;x-&quot;, &quot;y+&quot;, &quot;y-&quot;]</code></td>
+			</tr>
+	</tbody>
 </table>
-<h3>BUILD: profile assemblies &gt; Commands</h3>
-<p><strong>Refusals.</strong> The command changes nothing when:</p>
+<h3 data-hextra-search-id="structure-joint">Structure: <code>joint</code><span class="hx:absolute hx:-mt-20" id="structure-joint"></span>
+    <a href="#structure-joint" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>depth</code> — <code>number \| string</code>: The cut&rsquo;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</li>
+<li><code>kind</code> — <code>string</code> (required in this object): enum: <code>[&quot;housing&quot;, &quot;notch&quot;, &quot;half_lap&quot;]</code></li>
+<li><code>on</code> — <code>string</code>: The member a notch is cut in; enum: <code>[&quot;a&quot;, &quot;b&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-part">Structure: <code>part</code><span class="hx:absolute hx:-mt-20" id="structure-part"></span>
+    <a href="#structure-part" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>component</code> — <code>string</code>: A library&rsquo;s component</li>
+<li><code>config</code> — <code>string</code>: Its configuration row (a size); left out: the source&rsquo;s default</li>
+<li><code>library</code> — <code>string</code>: A library</li>
+<li><code>parameters</code> — <code>object</code>: Values of its options by name (expressions of the design&rsquo;s parameters); the command&rsquo;s own parameters win</li>
+<li><code>rev</code> — <code>string</code>: The library&rsquo;s version</li>
+<li><code>source</code> — <code>string</code>: A source of the design; pattern: <code>&quot;^S[0-9]+$&quot;</code></li>
+<li><code>url</code> — <code>string</code>: The library&rsquo;s address</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;junction&#34;</span>: <span style="color:#e6db74">&#34;C5:end_a|C3:face_xp&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;S2&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;half_lap&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;junction&#34;</span>: <span style="color:#e6db74">&#34;C7:end_b|C6:side&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_connect\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;junction&#34;</span>: <span style="color:#e6db74">&#34;C5:end_a|C3:face_xp&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;S2&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;half_lap&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;junction&#34;</span>: <span style="color:#e6db74">&#34;C7:end_b|C6:side&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;count&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many screws or nails (default 2)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;end&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A post base&#39;s member end&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;fasteners&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its fasteners too&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Joinery instead of a part&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;depth&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The cut&#39;s depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;housing&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;notch&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;half_lap&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;on&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The member a notch is cut in&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;b&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;kind&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;junction&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A junction (an id from the build_junctions query); a post base names end instead&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machining&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The holes it needs&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The connector or wood fastener; left out with joint: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A library&#39;s component&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its configuration row (a size); left out: the source&#39;s default&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A library&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rev&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s version&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A source of the design&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^S[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;url&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s address&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;side&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An angle bracket&#39;s side of member a&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;x+&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;x-&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;y+&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;y-&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>BUILD: profile assemblies &gt; Commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_connect</code></td>
+					<td><code>junction</code> (an id from <code>build_junctions</code>), <code>part</code> (as <code>build_place</code>&rsquo;s), <code>fasteners</code> (default true), <code>machining</code> (default true), <code>name</code></td>
+					<td><code>component</code>, <code>occurrence</code>, <code>adds</code>, <code>warnings</code> (a fastener that cannot be read is left out with a warning); undo step <code>Connect &lt;designation&gt;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="build-profile-assemblies--commands">BUILD: profile assemblies &gt; Commands<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--commands"></span>
+    <a href="#build-profile-assemblies--commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Refusals.</strong> The command changes nothing when:</p>
 <ul>
 <li>the role cannot go there (a panel, a connector or a fastener through
 <code>build_place</code>: they have <code>build_panel</code>, <code>build_connect</code> and their
 connector);</li>
 </ul>
-<h3>BUILD: profile assemblies &gt; Queries</h3>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_preview</code></td>
-<td><code>build_place</code>'s, <code>build_panel</code>'s or <code>build_connect</code>'s fields</td>
-<td>what the command would do, without changing anything. A placing: <code>frame</code> (the new part's own axes at its end A, z running from A to B), <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>, as <code>auto</code> decided), <code>length</code> (<code>value</code>: the length given, else what the part's ray gives in <code>mode</code>, else the source's default; <code>default</code>; <code>target</code>: what the ray meets first, <code>{occurrence, geometry}</code> with a frame of another BUILD part facing it, or the <code>bind</code> given, null when nothing; and <code>mode</code>), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null; <code>target</code>: the target's end cut), <code>tilt</code> (radians, mitcad#444), <code>snaps</code> (on a side, mitcad#394: <code>{kind, offset, point}</code> for each place a click snaps to: <code>kind</code> <code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code> (mitcad#1401), <code>grid</code>, <code>inline</code> or <code>flush_face</code> (mitcad#1886, with <code>with</code>: <code>{component, occurrence, name}</code>, the profile it lines up with), <code>offset</code> the new part's near face from end A, <code>point</code> where its middle then stands on the slot, in the design), <code>side</code> (on a side: <code>{kind, from, offset, point, width, gap, with, across}</code>: the snap the click took (<code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code>, <code>grid</code>, <code>inline</code>, <code>flush_face</code>; <code>with</code> the profile of a line-up, else null), null between snaps, or <code>clamped</code> when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as <code>at.from</code> and <code>at.offset</code> take them (mitcad#417); where the part stands; its width along the slot; <code>across</code>, how it stands across a side with several slots (<code>middle</code>, <code>slot</code>; null on a side with one slot, mitcad#2002); <code>foot</code>, where the part's frame meets the slot, a tilted part's foot long point, in the design; null elsewhere), <code>end</code> (on an end, mitcad#417: <code>{zone, direction, turns, offset, mitre}</code>: <code>zone</code> <code>straight</code> or <code>edge</code> (what the click chose) or <code>given</code> (<code>at.direction</code>); <code>direction</code> the new part's axis in the host's coordinates; <code>turns</code> the four unit vectors square to the target in the host's coordinates, +x, +y, -x, -y of its end frame; <code>offset</code> a corner's offset, null when straight; <code>mitre</code> <code>{cut, angle}</code> the placement will use, the default resolved (<code>cut</code> <code>none</code>, <code>new</code>, <code>existing</code> or <code>shared</code>, <code>angle</code> in radians or null); null elsewhere), <code>host</code> (as <code>build_host</code> answers), <code>designation</code>, <code>warnings</code>. A panel: <code>frame</code>, <code>fits</code>, <code>reason</code>, <code>width</code>, <code>height</code>, <code>bound</code>. A connector: <code>frame</code>, <code>junction</code>, <code>fasteners</code> (<code>{frame, at}</code>), <code>fastener_parts</code>, <code>machining</code> (<code>{component, at, point, diameter, depth, thread}</code>). All: <code>body</code> (<code>&quot;see analysis_shape&quot;</code>) and <code>problems</code> (the refusal the command would give, then nothing else)</td>
-</tr>
-<tr>
-<td><code>build_parts</code></td>
-<td></td>
-<td><code>parts</code>: for each BUILD component, <code>component</code>, <code>name</code>, <code>role</code>, <code>source</code>, <code>part</code>, <code>joint</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code>, <code>ends</code>, <code>bound</code> (<code>{feature, parameter, to: {occurrence, geometry}, mode, add}</code>, <code>add</code> the value in mm, a length to a face's offset, mitcad#1630; or null), <code>flip</code>, <code>rotate</code>, <code>tilt</code> (radians, 0 square, mitcad#444), <code>machining</code> (its own, as <code>build_edit</code> takes it), <code>added_by</code>, <code>adds</code>, <code>junction</code>, <code>from</code> (a part on a side or a rail: <code>a</code>, <code>b</code>, <code>middle</code> or <code>gap</code>, else null), <code>gap</code> (from <code>gap</code>, mitcad#1401: the two profiles it is centred between, <code>[a, b]</code>, null for an end; else null), <code>offset</code> (a part on a side or a rail: its offset from <code>from</code> in mm, as <code>build_edit</code>'s <code>at.offset</code> takes it, mitcad#1885; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), <code>ground</code> (true for a part on a plane or a face, mitcad#2046), <code>slides</code> (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), <code>limits</code> (such a part on a part cut to length: <code>{min, max, default_min, default_max}</code> in mm from the target's end A to the part's frame, <code>min</code> and <code>max</code> the joint's, null in a design saved without them; else null)</td>
-</tr>
-<tr>
-<td><code>build_junctions</code></td>
-<td><code>components</code> (optional: only the junctions of these)</td>
-<td><code>junctions</code>: <code>id</code> (<code>&lt;a's component&gt;:&lt;a's at&gt;|&lt;b's component&gt;:&lt;b's at&gt;</code>, stable while the two parts and their meeting stay), <code>kind</code> (<code>L</code>, <code>T</code>, <code>cross</code>, <code>inline</code>), <code>a</code> and <code>b</code> (<code>component</code>, <code>occurrence</code>, <code>at</code> (<code>end_a</code>, <code>end_b</code>, the slot frame, or <code>side</code> on a closed side), <code>frame</code> (the part's own axes at its end A), <code>at_frame</code> (the <code>at</code> frame)), <code>angle</code> (between the axes), <code>systems</code> (<code>B8/30</code>), <code>space</code> (the free room in the inner corner: <code>{&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}</code>: along a, along b to its farther end, across), <code>connectors</code> (components already there)</td>
-</tr>
-<tr>
-<td><code>build_end_meets</code></td>
-<td><code>component</code> (optional: the ends it meets of this part only), <code>meets</code> (false: where the ends are only, none met; default true)</td>
-<td><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut's outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end's cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter's, each leaning towards the other part), <code>away</code>, <code>across</code> (this end's other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, mitcad#2200: <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L's other end, a T's null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt's profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em> (mitcad#1940)</td>
-</tr>
-<tr>
-<td><code>build_cut_list</code></td>
-<td><code>kerf</code> (optional, default 3 mm)</td>
-<td><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part's length, its long point: the body's length on the long side of its angled ends, mitcad#443), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part's own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, mitcad#1328: the value of its build block's <code>area_parameter</code>, the source's parameter of its area in the part's combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options' values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source's other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source's name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list's rows for everything else</td>
-</tr>
-<tr>
-<td><code>build_host</code></td>
-<td></td>
-<td>the BUILD host (mitcad#394, <em>Where parts go</em>): <code>component</code> (its uid), <code>name</code>, <code>path</code> (its first occurrence path from the root, uids joined by <code>/</code>, <code>&quot;&quot;</code> for the root) and <code>active</code> (the active component); the app gives paths from it and points in its coordinates</td>
-</tr>
-</tbody>
+<h3 data-hextra-search-id="build-profile-assemblies--queries">BUILD: profile assemblies &gt; Queries<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--queries"></span>
+    <a href="#build-profile-assemblies--queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_preview</code></td>
+					<td><code>build_place</code>&rsquo;s, <code>build_panel</code>&rsquo;s or <code>build_connect</code>&rsquo;s fields</td>
+					<td>what the command would do, without changing anything. A placing: <code>frame</code> (the new part&rsquo;s own axes at its end A, z running from A to B), <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>, as <code>auto</code> decided), <code>length</code> (<code>value</code>: the length given, else what the part&rsquo;s ray gives in <code>mode</code>, else the source&rsquo;s default; <code>default</code>; <code>target</code>: what the ray meets first, <code>{occurrence, geometry}</code> with a frame of another BUILD part facing it, or the <code>bind</code> given, null when nothing; and <code>mode</code>), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null; <code>target</code>: the target&rsquo;s end cut), <code>tilt</code> (radians, mitcad#444), <code>snaps</code> (on a side, mitcad#394: <code>{kind, offset, point}</code> for each place a click snaps to: <code>kind</code> <code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code> (mitcad#1401), <code>grid</code>, <code>inline</code> or <code>flush_face</code> (mitcad#1886, with <code>with</code>: <code>{component, occurrence, name}</code>, the profile it lines up with), <code>offset</code> the new part&rsquo;s near face from end A, <code>point</code> where its middle then stands on the slot, in the design), <code>side</code> (on a side: <code>{kind, from, offset, point, width, gap, with, across}</code>: the snap the click took (<code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code>, <code>grid</code>, <code>inline</code>, <code>flush_face</code>; <code>with</code> the profile of a line-up, else null), null between snaps, or <code>clamped</code> when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as <code>at.from</code> and <code>at.offset</code> take them (mitcad#417); where the part stands; its width along the slot; <code>across</code>, how it stands across a side with several slots (<code>middle</code>, <code>slot</code>; null on a side with one slot, mitcad#2002); <code>foot</code>, where the part&rsquo;s frame meets the slot, a tilted part&rsquo;s foot long point, in the design; null elsewhere), <code>end</code> (on an end, mitcad#417: <code>{zone, direction, turns, offset, mitre}</code>: <code>zone</code> <code>straight</code> or <code>edge</code> (what the click chose) or <code>given</code> (<code>at.direction</code>); <code>direction</code> the new part&rsquo;s axis in the host&rsquo;s coordinates; <code>turns</code> the four unit vectors square to the target in the host&rsquo;s coordinates, +x, +y, -x, -y of its end frame; <code>offset</code> a corner&rsquo;s offset, null when straight; <code>mitre</code> <code>{cut, angle}</code> the placement will use, the default resolved (<code>cut</code> <code>none</code>, <code>new</code>, <code>existing</code> or <code>shared</code>, <code>angle</code> in radians or null); null elsewhere), <code>host</code> (as <code>build_host</code> answers), <code>designation</code>, <code>warnings</code>. A panel: <code>frame</code>, <code>fits</code>, <code>reason</code>, <code>width</code>, <code>height</code>, <code>bound</code>. A connector: <code>frame</code>, <code>junction</code>, <code>fasteners</code> (<code>{frame, at}</code>), <code>fastener_parts</code>, <code>machining</code> (<code>{component, at, point, diameter, depth, thread}</code>). All: <code>body</code> (<code>&quot;see analysis_shape&quot;</code>) and <code>problems</code> (the refusal the command would give, then nothing else)</td>
+			</tr>
+			<tr>
+					<td><code>build_parts</code></td>
+					<td></td>
+					<td><code>parts</code>: for each BUILD component, <code>component</code>, <code>name</code>, <code>role</code>, <code>source</code>, <code>part</code>, <code>joint</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code>, <code>ends</code>, <code>bound</code> (<code>{feature, parameter, to: {occurrence, geometry}, mode, add}</code>, <code>add</code> the value in mm, a length to a face&rsquo;s offset, mitcad#1630; or null), <code>flip</code>, <code>rotate</code>, <code>tilt</code> (radians, 0 square, mitcad#444), <code>machining</code> (its own, as <code>build_edit</code> takes it), <code>added_by</code>, <code>adds</code>, <code>junction</code>, <code>from</code> (a part on a side or a rail: <code>a</code>, <code>b</code>, <code>middle</code> or <code>gap</code>, else null), <code>gap</code> (from <code>gap</code>, mitcad#1401: the two profiles it is centred between, <code>[a, b]</code>, null for an end; else null), <code>offset</code> (a part on a side or a rail: its offset from <code>from</code> in mm, as <code>build_edit</code>&rsquo;s <code>at.offset</code> takes it, mitcad#1885; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), <code>ground</code> (true for a part on a plane or a face, mitcad#2046), <code>slides</code> (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), <code>limits</code> (such a part on a part cut to length: <code>{min, max, default_min, default_max}</code> in mm from the target&rsquo;s end A to the part&rsquo;s frame, <code>min</code> and <code>max</code> the joint&rsquo;s, null in a design saved without them; else null)</td>
+			</tr>
+			<tr>
+					<td><code>build_junctions</code></td>
+					<td><code>components</code> (optional: only the junctions of these)</td>
+					<td><code>junctions</code>: <code>id</code> (<code>&lt;a's component&gt;:&lt;a's at&gt;|&lt;b's component&gt;:&lt;b's at&gt;</code>, stable while the two parts and their meeting stay), <code>kind</code> (<code>L</code>, <code>T</code>, <code>cross</code>, <code>inline</code>), <code>a</code> and <code>b</code> (<code>component</code>, <code>occurrence</code>, <code>at</code> (<code>end_a</code>, <code>end_b</code>, the slot frame, or <code>side</code> on a closed side), <code>frame</code> (the part&rsquo;s own axes at its end A), <code>at_frame</code> (the <code>at</code> frame)), <code>angle</code> (between the axes), <code>systems</code> (<code>B8/30</code>), <code>space</code> (the free room in the inner corner: <code>{&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}</code>: along a, along b to its farther end, across), <code>connectors</code> (components already there)</td>
+			</tr>
+			<tr>
+					<td><code>build_end_meets</code></td>
+					<td><code>component</code> (optional: the ends it meets of this part only), <code>meets</code> (false: where the ends are only, none met; default true)</td>
+					<td><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut&rsquo;s outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end&rsquo;s cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter&rsquo;s, each leaning towards the other part), <code>away</code>, <code>across</code> (this end&rsquo;s other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, mitcad#2200: <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L&rsquo;s other end, a T&rsquo;s null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt&rsquo;s profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em> (mitcad#1940)</td>
+			</tr>
+			<tr>
+					<td><code>build_cut_list</code></td>
+					<td><code>kerf</code> (optional, default 3 mm)</td>
+					<td><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part&rsquo;s length, its long point: the body&rsquo;s length on the long side of its angled ends, mitcad#443), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part&rsquo;s own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, mitcad#1328: the value of its build block&rsquo;s <code>area_parameter</code>, the source&rsquo;s parameter of its area in the part&rsquo;s combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options&rsquo; values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source&rsquo;s other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source&rsquo;s name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list&rsquo;s rows for everything else</td>
+			</tr>
+			<tr>
+					<td><code>build_host</code></td>
+					<td></td>
+					<td>the BUILD host (mitcad#394, <em>Where parts go</em>): <code>component</code> (its uid), <code>name</code>, <code>path</code> (its first occurrence path from the root, uids joined by <code>/</code>, <code>&quot;&quot;</code> for the root) and <code>active</code> (the active component); the app gives paths from it and points in its coordinates</td>
+			</tr>
+	</tbody>
 </table>
 <p>A connector fits a junction when its <code>junctions</code>, <code>systems</code> and <code>space</code>
 match the junction. The list of fitting library parts comes from the
 library side (<code>library_build_candidates</code> in <a href="#library-commands">Library
-commands</a>, given the junction), since the model knows
+commands</a>
+, given the junction), since the model knows
 no library. <code>build_connect</code> refuses a connector whose <code>junctions</code> or
-<code>systems</code> do not fit, or whose <code>envelope</code> is larger than the junction's
+<code>systems</code> do not fit, or whose <code>envelope</code> is larger than the junction&rsquo;s
 <code>space</code>.</p>
-<h3>BUILD: profile assemblies &gt; Classes</h3>
-<ul>
+<h3 data-hextra-search-id="build-profile-assemblies--classes">BUILD: profile assemblies &gt; Classes<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--classes"></span>
+    <a href="#build-profile-assemblies--classes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>build_place</code>, <code>build_connect</code> and <code>build_panel</code> read a new source from
 a library, so they are class <code>remote</code> (as <code>update_library_parts</code>).
 With <code>part.source</code> (a source already in the design) they need no
 library, and the MCP server allows them (<code>classes::command_class_with</code>,
 which looks at the fields).</li>
 </ul>
-<h3>BUILD: timber construction &gt; Wood fasteners</h3>
-<p><code>build_connect</code> at a junction of two members with a wood fastener as
+<h3 data-hextra-search-id="build-timber-construction--wood-fasteners">BUILD: timber construction &gt; Wood fasteners<span class="hx:absolute hx:-mt-20" id="build-timber-construction--wood-fasteners"></span>
+    <a href="#build-timber-construction--wood-fasteners" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_connect</code> at a junction of two members with a wood fastener as
 <code>part</code> drives screws or nails through one member into the other:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_connect&quot;, &quot;junction&quot;: &quot;C5:end_a|C3:face_xp&quot;,
- &quot;part&quot;: {&quot;library&quot;: &quot;mitcad-parts&quot;, &quot;url&quot;: &quot;...&quot;, &quot;rev&quot;: &quot;...&quot;, &quot;component&quot;: &quot;wood-screw&quot;},
- &quot;count&quot;: 2}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>, <span style="color:#f92672">&#34;junction&#34;</span>: <span style="color:#e6db74">&#34;C5:end_a|C3:face_xp&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;part&#34;</span>: {<span style="color:#f92672">&#34;library&#34;</span>: <span style="color:#e6db74">&#34;mitcad-parts&#34;</span>, <span style="color:#f92672">&#34;url&#34;</span>: <span style="color:#e6db74">&#34;...&#34;</span>, <span style="color:#f92672">&#34;rev&#34;</span>: <span style="color:#e6db74">&#34;...&#34;</span>, <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;wood-screw&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;count&#34;</span>: <span style="color:#ae81ff">2</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p><strong>Which way.</strong> An end on a side (<code>T</code>, and an <code>L</code> whose end meets the
-other's side or end face): through the member whose side it is (<code>b</code>)
-into the end of <code>a</code>, along <code>a</code>'s axis, from <code>b</code>'s far face; at a cut
+other&rsquo;s side or end face): through the member whose side it is (<code>b</code>)
+into the end of <code>a</code>, along <code>a</code>&rsquo;s axis, from <code>b</code>&rsquo;s far face; at a cut
 end met by its cut face (mitcad#521) square to the cut face, the contact
 the cut face within <code>b</code> (a rafter nailed through the ridge board into
 its plumb cut end, horizontally). Two members
 crossing or lying on each other (<code>cross</code>): through the newer (<code>a</code>) into
-<code>b</code>, square to both axes, from <code>a</code>'s far side. Ends meeting on one axis
+<code>b</code>, square to both axes, from <code>a</code>&rsquo;s far side. Ends meeting on one axis
 (<code>inline</code>) are refused (<code>an inline joint takes a plate</code>).</p>
 </li>
 <li>
 <p><strong>Where.</strong> <code>count</code> (default 2) fasteners in a row along the longer side
-of the contact (the end's section on the side face, or the members'
+of the contact (the end&rsquo;s section on the side face, or the members'
 overlap), centred across it, at <code>(i + 0.5) / count</code> of its length.</p>
 </li>
 <li>
 <p><strong>The size.</strong> <code>part.config</code> names the row. Left out, for a source with
-rows: the diameter is the largest row's <code>wood.diameter</code> not over the
-thinner member's smaller section dimension / 7 (else the smallest
+rows: the diameter is the largest row&rsquo;s <code>wood.diameter</code> not over the
+thinner member&rsquo;s smaller section dimension / 7 (else the smallest
 diameter); the length the shortest of that diameter at least the
 thickness gone through + 8 × the diameter (else the longest).
 <code>build_junctions</code> gives the numbers for a picker (<code>wood</code> below).</p>
@@ -419,7 +894,7 @@ thickness gone through + 8 × the diameter (else the longest).
 top lies on the unchanged entry face. <code>build.wood.seat</code> can name a mount
 frame or use <code>head_top</code> / <code>head_underside</code>. A named frame has z along the
 shaft. Without one, <code>head_top</code> is the least body coordinate along the
-source's axis-aligned shaft; oblique library parts must supply a frame.
+source&rsquo;s axis-aligned shaft; oblique library parts must supply a frame.
 Pan, hex, washer, button and socket heads default to <code>head_underside</code>
 (the existing axis bearing frame); other wood screws and nails default
 to <code>head_top</code>. A non-wood bolt keeps its existing bearing placement.
@@ -427,18 +902,18 @@ Nominal <code>wood.length</code> and row selection are unchanged: a head K mm
 behind the axis is driven K mm deeper, with tip and embedment increased
 by K. A countersunk source already starting at its axis needs no shift,
 and keeps its tip at L. No head holes are cut; intentional head/shank
-overlap with wood is not an error of the frame's fastening checks.
-Fasteners on a metal connector keep their hole's bearing placement.
+overlap with wood is not an error of the frame&rsquo;s fastening checks.
+Fasteners on a metal connector keep their hole&rsquo;s bearing placement.
 Swap Fastener recomputes seating from the new source and selected row
-while keeping the member's entry frame, component and joint.
+while keeping the member&rsquo;s entry frame, component and joint.
 <code>build_parts.parts[].seating</code> gives the measured <code>head_top_distance</code>
 from the entry face (negative stands proud, positive is sunk) and
-<code>tip_distance</code>, in millimetres; both come from the placed body's bounds
+<code>tip_distance</code>, in millimetres; both come from the placed body&rsquo;s bounds
 for an axis-aligned source (otherwise <code>seating</code> is null), whatever way
-the fastener is driven (a sloped roof's too). With them <code>members</code> and
-<code>of</code> (mitcad#521): how many of its junction's members its shaft passes
+the fastener is driven (a sloped roof&rsquo;s too). With them <code>members</code> and
+<code>of</code> (mitcad#521): how many of its junction&rsquo;s members its shaft passes
 through (its points from the entry face to the tip, every half
-millimetre, in a member's material) and how many the junction has.</p>
+millimetre, in a member&rsquo;s material) and how many the junction has.</p>
 </li>
 <li>
 <p><strong>Warnings, not refusals</strong> (in <code>warnings</code>, <code>d</code> the diameter):</p>
@@ -449,32 +924,32 @@ members by their component names);</li>
 <li>a fastener nearer than 3 × <code>d</code> to an edge of the contact:
 <code>screw 2 is 10 mm from an edge: at least 15 mm</code>;</li>
 <li>nearer than 10 × <code>d</code> to an end of the member it goes through, along
-that member's axis: <code>screw 1 is 37 mm from the end of C3: at least 50 mm</code>;</li>
+that member&rsquo;s axis: <code>screw 1 is 37 mm from the end of C3: at least 50 mm</code>;</li>
 <li>longer than both members together: <code>screw 1 goes through C5</code>.</li>
 </ul>
 </li>
 <li>
 <p><strong>What is made.</strong> One component per fastener (role <code>fastener</code>, its
-source the wood fastener's), each with a <code>rigid</code> joint, flipped, between
+source the wood fastener&rsquo;s), each with a <code>rigid</code> joint, flipped, between
 its <code>axis</code> frame and the member it is driven from, at its entry point
-(that member's <code>end_a</code> frame with a <code>frame_override</code>: the entry point,
-z out of the member towards the head). The first is the answer's
-<code>component</code>; its record's <code>adds</code> lists the others, and <code>build_remove</code> of
-it takes them all. Every one's record has <code>junction</code>. No holes are cut.</p>
+(that member&rsquo;s <code>end_a</code> frame with a <code>frame_override</code>: the entry point,
+z out of the member towards the head). The first is the answer&rsquo;s
+<code>component</code>; its record&rsquo;s <code>adds</code> lists the others, and <code>build_remove</code> of
+it takes them all. Every one&rsquo;s record has <code>junction</code>. No holes are cut.</p>
 </li>
 <li>
 <p><code>build_preview</code> with the same fields answers <code>fasteners</code> (<code>{frame, at}</code>
-per fastener, <code>at</code> the joint's frame in the design), <code>fastener_parts</code>,
+per fastener, <code>at</code> the joint&rsquo;s frame in the design), <code>fastener_parts</code>,
 <code>size</code> (<code>{config, diameter, length}</code>) and <code>warnings</code>.</p>
 </li>
 </ul>
-<h3>BUILD: timber construction &gt; Brackets, hangers and post bases</h3>
-<p><code>build_connect</code> with a connector whose <code>placement</code> is <code>outer</code> fits it by
-the members' sections and places it on their outer faces:</p>
+<h3 data-hextra-search-id="build-timber-construction--brackets-hangers-and-post-bases">BUILD: timber construction &gt; Brackets, hangers and post bases<span class="hx:absolute hx:-mt-20" id="build-timber-construction--brackets-hangers-and-post-bases"></span>
+    <a href="#build-timber-construction--brackets-hangers-and-post-bases" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_connect</code> with a connector whose <code>placement</code> is <code>outer</code> fits it by
+the members&rsquo; sections and places it on their outer faces:</p>
 <ul>
 <li>
 <p><code>fit.kind</code> <code>hanger</code> and <code>angle</code> go on a junction with an end on a side
-(<code>T</code>, <code>L</code>); <code>post_base</code> on a member's free end, named instead of a
+(<code>T</code>, <code>L</code>); <code>post_base</code> on a member&rsquo;s free end, named instead of a
 junction: <code>&quot;end&quot;: {&quot;component&quot;: &quot;C3&quot;, &quot;end&quot;: &quot;a&quot;}</code>.</p>
 </li>
 <li>
@@ -484,19 +959,19 @@ its smaller section dimension is within it. Otherwise refused (<code>the hanger 
 of members, or an outer one at a junction of slot profiles, is refused.</p>
 </li>
 <li>
-<p>The connector's first mate's frame (<code>mount</code>; its <code>to</code>, <code>face</code> or <code>end</code>,
-is not read) is placed by a <code>rigid</code> joint, flipped, on <code>b</code>'s (the
-post's) <code>end_a</code> frame with a <code>frame_override</code> whose z points out of <code>b</code>
-towards the connector; so in the connector's design the <code>mount</code> frame's
+<p>The connector&rsquo;s first mate&rsquo;s frame (<code>mount</code>; its <code>to</code>, <code>face</code> or <code>end</code>,
+is not read) is placed by a <code>rigid</code> joint, flipped, on <code>b</code>&rsquo;s (the
+post&rsquo;s) <code>end_a</code> frame with a <code>frame_override</code> whose z points out of <code>b</code>
+towards the connector; so in the connector&rsquo;s design the <code>mount</code> frame&rsquo;s
 z points into the carrier or the post. Where the <code>mount</code> frame goes, its
-axes in the connector's design:</p>
+axes in the connector&rsquo;s design:</p>
 <ul>
-<li><code>hanger</code>: at the middle of <code>a</code>'s end on <code>b</code>'s face, z into <code>b</code>, x the
-direction of <code>a</code>'s section most up (the host's +Z; of a vertical <code>a</code>,
+<li><code>hanger</code>: at the middle of <code>a</code>&rsquo;s end on <code>b</code>&rsquo;s face, z into <code>b</code>, x the
+direction of <code>a</code>&rsquo;s section most up (the host&rsquo;s +Z; of a vertical <code>a</code>,
 its +X);</li>
-<li><code>angle</code>: on <code>b</code>'s face at the middle of the edge where <code>a</code>'s chosen
-side meets it, z into <code>b</code>, x that side's outward normal; <code>side</code>
-(<code>x+</code>, <code>x-</code>, <code>y+</code>, <code>y-</code> of <code>a</code>'s section; default the larger side,
+<li><code>angle</code>: on <code>b</code>&rsquo;s face at the middle of the edge where <code>a</code>&rsquo;s chosen
+side meets it, z into <code>b</code>, x that side&rsquo;s outward normal; <code>side</code>
+(<code>x+</code>, <code>x-</code>, <code>y+</code>, <code>y-</code> of <code>a</code>&rsquo;s section; default the larger side,
 <code>y+</code> when W ≥ T, else <code>x+</code>) chooses it;</li>
 <li><code>post_base</code>: at the middle of the end, z into the member along its
 axis, x its +X.</li>
@@ -504,60 +979,75 @@ axis, x its +X.</li>
 </li>
 <li>
 <p>Its fasteners: one per hole frame of each <code>fasteners</code> entry, a <code>rigid</code>
-joint, flipped, between the fastener's <code>axis</code> frame and the hole frame;
+joint, flipped, between the fastener&rsquo;s <code>axis</code> frame and the hole frame;
 the warnings above (embedment into <code>on</code>, edges) apply to each.</p>
 </li>
 <li>
-<p>The answer and the record as a slot connector's (<code>adds</code>, <code>junction</code>).</p>
+<p>The answer and the record as a slot connector&rsquo;s (<code>adds</code>, <code>junction</code>).</p>
 </li>
 </ul>
-<h3>BUILD: timber construction &gt; Joinery</h3>
-<p><code>build_connect</code> with <code>joint</code> instead of <code>part</code> cuts the members:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_connect&quot;, &quot;junction&quot;: &quot;C7:end_b|C6:side&quot;, &quot;joint&quot;: {&quot;kind&quot;: &quot;half_lap&quot;}}
-</code></pre>
+<h3 data-hextra-search-id="build-timber-construction--joinery">BUILD: timber construction &gt; Joinery<span class="hx:absolute hx:-mt-20" id="build-timber-construction--joinery"></span>
+    <a href="#build-timber-construction--joinery" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_connect</code> with <code>joint</code> instead of <code>part</code> cuts the members:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_connect&#34;</span>, <span style="color:#f92672">&#34;junction&#34;</span>: <span style="color:#e6db74">&#34;C7:end_b|C6:side&#34;</span>, <span style="color:#f92672">&#34;joint&#34;</span>: {<span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;half_lap&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p><code>joint</code> is <code>{&quot;kind&quot;, &quot;depth&quot;, &quot;on&quot;}</code>:</p>
-<h3>BUILD: timber construction &gt; Classes</h3>
-<p><code>build_connect</code> with <code>joint</code> (no <code>part</code>) is class <code>model</code>; with a part,
+<h3 data-hextra-search-id="build-timber-construction--classes">BUILD: timber construction &gt; Classes<span class="hx:absolute hx:-mt-20" id="build-timber-construction--classes"></span>
+    <a href="#build-timber-construction--classes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_connect</code> with <code>joint</code> (no <code>part</code>) is class <code>model</code>; with a part,
 as before.</p>
-<h2>BUILD: choosing and swapping fasteners</h2>
-<p><strong>A frame's fastener.</strong> <code>build_frame</code> (and a frame's <code>build_edit</code>) takes
+<h2 data-hextra-search-id="build-choosing-and-swapping-fasteners">BUILD: choosing and swapping fasteners<span class="hx:absolute hx:-mt-20" id="build-choosing-and-swapping-fasteners"></span>
+    <a href="#build-choosing-and-swapping-fasteners" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A frame&rsquo;s fastener.</strong> <code>build_frame</code> (and a frame&rsquo;s <code>build_edit</code>) takes
 <code>fastener</code> (a wood screw or nail, <em>Wood fasteners</em>) and <code>fastener_count</code>
 (how many at each junction, default 2). With a row in <code>fastener.config</code>
 every junction gets that size (a nail <code>3.1x90</code>); without one each
-junction's are sized from its members, as <code>build_connect</code> sizes them. The
+junction&rsquo;s are sized from its members, as <code>build_connect</code> sizes them. The
 definition keeps both: a frame laid out again drives the same fastener,
-size and count. The warnings are <code>build_connect</code>'s (the first ten).</p>
-<p><strong>A spacing set's fasteners.</strong> <code>build_place</code> with <code>spacing</code> takes
-<code>spacing.fastener</code> and <code>spacing.fastener_count</code> (as a frame's; none: no
+size and count. The warnings are <code>build_connect</code>&rsquo;s (the first ten).</p>
+<p><strong>A spacing set&rsquo;s fasteners.</strong> <code>build_place</code> with <code>spacing</code> takes
+<code>spacing.fastener</code> and <code>spacing.fastener_count</code> (as a frame&rsquo;s; none: no
 fasteners, the default). Each member is then fastened to its hosts: at
 every junction of a member with a part outside the set that has no
 connector (a joist on the beams it stands on and reaches, a deck board on
 each joist it crosses), <code>fastener_count</code> of them as <code>build_connect</code> drives
 them, in the same undo step as the set. The answer adds <code>fasteners</code>, the
-junctions fastened, and its <code>warnings</code> the fasteners'. The set keeps them
+junctions fastened, and its <code>warnings</code> the fasteners&rsquo;. The set keeps them
 in its definition: <code>build_edit</code> with <code>spacing</code> (which may change
-<code>fastener</code> and <code>fastener_count</code>) takes the set's fasteners away and
+<code>fastener</code> and <code>fastener_count</code>) takes the set&rsquo;s fasteners away and
 drives them anew with the members, in its one undo step, and answers
 <code>fasteners</code> too; <code>build_remove</code> with <code>&quot;set&quot;: true</code> removes them with the
-set. A set's fasteners are the wood fasteners at junctions of exactly one
+set. A set&rsquo;s fasteners are the wood fasteners at junctions of exactly one
 of its members with another part; one connected there by hand is taken
 away with them when the set is laid out again. <code>build_edit</code> with
 <code>spacing.fastener</code> is class <code>remote</code>.</p>
 <ul>
 <li>
 <p><strong>The size.</strong> <code>part.config</code> names the row. Left out, a wood fastener at
-a junction is sized from the junction's members as <code>build_connect</code>
-sizes it (once per junction); one without a junction (a hanger's
-screws) and a connector's fastener take the source's default row.</p>
+a junction is sized from the junction&rsquo;s members as <code>build_connect</code>
+sizes it (once per junction); one without a junction (a hanger&rsquo;s
+screws) and a connector&rsquo;s fastener take the source&rsquo;s default row.</p>
 </li>
 <li>
 <p><strong>The warnings</strong> of each wood fastener at its junction for the new
-size, as <code>build_connect</code> gives them (embedment, edges, the member's
-end, through), numbered by the fastener's place at its junction.</p>
+size, as <code>build_connect</code> gives them (embedment, edges, the member&rsquo;s
+end, through), numbered by the fastener&rsquo;s place at its junction.</p>
 </li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

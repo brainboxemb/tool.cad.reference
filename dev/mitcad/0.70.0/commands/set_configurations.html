@@ -8,15 +8,331 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad set_configurations – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/set_configurations.html" itemprop="url" />
+<title>set_configurations – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Configurations: options, rows and rules &gt; Commands and queries
+Schema-only JSON Native command JSON Schema Sets the design’s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {“command”: “set_configurations”}.
+Field Type Required here Description / constraints cmd &#34;set_configurations&#34; Yes configurations object | null No The table; null or an empty table removes it (model_reference {“section”: “Configurations: options, rows and rules”}) Structure: configurations closed — boolean: Only the rows’ combinations are valid; default: false default — string: The row a design is inserted in; the first when left out open — array&lt;string&gt;: A closed table’s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too Array item — string options — array&lt;string&gt;: The options: user parameters’ names in choice order Array item — string parameters — array&lt;string&gt;: The other parameters a closed table’s rows set Array item — string rows — array&lt;object&gt; Array item — object designation — string: How a bill of materials names a part made in this row name — string (required in this object): Unique in the table (M5x16) part_number — string: The supplier’s article number select — object: An old table’s selector values; migrated into values supplier_url — string: The supplier’s product page (https) values — object: Expressions by parameter: the options’ constants (‘M5’, “16 mm”) and a closed table’s other parameters rules — array&lt;object&gt; Array item — object comment — string else — array&lt;object&gt;: Actions when the condition does not hold Array item — object enabled — boolean: default: true name — string (required in this object) then — array&lt;object&gt;: Actions: an option’s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns Array item — object when — string: A condition (Color = ‘Black’); true when left out selectors — array&lt;string&gt;: An old table’s cascaded choices; migrated to options Array item — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: { &#34;options&#34;: [ &#34;Size&#34; ], &#34;rows&#34;: [ { &#34;name&#34;: &#34;M5&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M5&#39;&#34; } }, { &#34;name&#34;: &#34;M6&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M6&#39;&#34; } } ] } }, { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: null } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets the design&#39;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_configurations\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: { &#34;options&#34;: [ &#34;Size&#34; ], &#34;rows&#34;: [ { &#34;name&#34;: &#34;M5&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M5&#39;&#34; } }, { &#34;name&#34;: &#34;M6&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M6&#39;&#34; } } ] } }, { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: null } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_configurations&#34; }, &#34;configurations&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The table; null or an empty table removes it (model_reference {\&#34;section\&#34;: \&#34;Configurations: options, rows and rules\&#34;})&#34;, &#34;properties&#34;: { &#34;closed&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only the rows&#39; combinations are valid&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;The row a design is inserted in; the first when left out&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;open&#34;: { &#34;description&#34;: &#34;A closed table&#39;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;options&#34;: { &#34;description&#34;: &#34;The options: user parameters&#39; names in choice order&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;The other parameters a closed table&#39;s rows set&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rows&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;designation&#34;: { &#34;description&#34;: &#34;How a bill of materials names a part made in this row&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Unique in the table (M5x16)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The supplier&#39;s article number&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;select&#34;: { &#34;description&#34;: &#34;An old table&#39;s selector values; migrated into values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;supplier_url&#34;: { &#34;description&#34;: &#34;The supplier&#39;s product page (https)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;description&#34;: &#34;Expressions by parameter: the options&#39; constants (&#39;M5&#39;, \&#34;16 mm\&#34;) and a closed table&#39;s other parameters&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;name&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rules&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;comment&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;else&#34;: { &#34;description&#34;: &#34;Actions when the condition does not hold&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;enabled&#34;: { &#34;default&#34;: true, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;then&#34;: { &#34;description&#34;: &#34;Actions: an option&#39;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;when&#34;: { &#34;description&#34;: &#34;A condition (Color = &#39;Black&#39;); true when left out&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;selectors&#34;: { &#34;description&#34;: &#34;An old table&#39;s cascaded choices; migrated to options&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;set_configurations&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/set_configurations.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad set_configurations">
+<meta property="og:title" content="set_configurations">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Configurations: options, rows and rules &gt; Commands and queries
+Schema-only JSON
+
+Native command JSON Schema
+    Sets the design&rsquo;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_configurations&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;set_configurations&quot;
+					Yes
+					
+			
+			
+					configurations
+					object | null
+					No
+					The table; null or an empty table removes it (model_reference {&ldquo;section&rdquo;: &ldquo;Configurations: options, rows and rules&rdquo;})
+			
+	
+
+Structure: configurations
+    
+closed — boolean: Only the rows&rsquo; combinations are valid; default: false
+default — string: The row a design is inserted in; the first when left out
+open — array&lt;string&gt;: A closed table&rsquo;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too
+
+Array item — string
+
+
+options — array&lt;string&gt;: The options: user parameters&rsquo; names in choice order
+
+Array item — string
+
+
+parameters — array&lt;string&gt;: The other parameters a closed table&rsquo;s rows set
+
+Array item — string
+
+
+rows — array&lt;object&gt;
+
+Array item — object
+
+designation — string: How a bill of materials names a part made in this row
+name — string (required in this object): Unique in the table (M5x16)
+part_number — string: The supplier&rsquo;s article number
+select — object: An old table&rsquo;s selector values; migrated into values
+supplier_url — string: The supplier&rsquo;s product page (https)
+values — object: Expressions by parameter: the options&rsquo; constants (&lsquo;M5&rsquo;, &ldquo;16 mm&rdquo;) and a closed table&rsquo;s other parameters
+
+
+
+
+rules — array&lt;object&gt;
+
+Array item — object
+
+comment — string
+else — array&lt;object&gt;: Actions when the condition does not hold
+
+Array item — object
+
+
+enabled — boolean: default: true
+name — string (required in this object)
+then — array&lt;object&gt;: Actions: an option&rsquo;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns
+
+Array item — object
+
+
+when — string: A condition (Color = &lsquo;Black&rsquo;); true when left out
+
+
+
+
+selectors — array&lt;string&gt;: An old table&rsquo;s cascaded choices; migrated to options
+
+Array item — string
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;set_configurations&#34;,
+    &#34;configurations&#34;: {
+      &#34;options&#34;: [
+        &#34;Size&#34;
+      ],
+      &#34;rows&#34;: [
+        {
+          &#34;name&#34;: &#34;M5&#34;,
+          &#34;values&#34;: {
+            &#34;Size&#34;: &#34;&#39;M5&#39;&#34;
+          }
+        },
+        {
+          &#34;name&#34;: &#34;M6&#34;,
+          &#34;values&#34;: {
+            &#34;Size&#34;: &#34;&#39;M6&#39;&#34;
+          }
+        }
+      ]
+    }
+  },
+  {
+    &#34;cmd&#34;: &#34;set_configurations&#34;,
+    &#34;configurations&#34;: null
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Sets the design&#39;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_configurations\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;set_configurations&#34;,
+      &#34;configurations&#34;: {
+        &#34;options&#34;: [
+          &#34;Size&#34;
+        ],
+        &#34;rows&#34;: [
+          {
+            &#34;name&#34;: &#34;M5&#34;,
+            &#34;values&#34;: {
+              &#34;Size&#34;: &#34;&#39;M5&#39;&#34;
+            }
+          },
+          {
+            &#34;name&#34;: &#34;M6&#34;,
+            &#34;values&#34;: {
+              &#34;Size&#34;: &#34;&#39;M6&#39;&#34;
+            }
+          }
+        ]
+      }
+    },
+    {
+      &#34;cmd&#34;: &#34;set_configurations&#34;,
+      &#34;configurations&#34;: null
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_configurations&#34;
+    },
+    &#34;configurations&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The table; null or an empty table removes it (model_reference {\&#34;section\&#34;: \&#34;Configurations: options, rows and rules\&#34;})&#34;,
+      &#34;properties&#34;: {
+        &#34;closed&#34;: {
+          &#34;default&#34;: false,
+          &#34;description&#34;: &#34;Only the rows&#39; combinations are valid&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;default&#34;: {
+          &#34;description&#34;: &#34;The row a design is inserted in; the first when left out&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;open&#34;: {
+          &#34;description&#34;: &#34;A closed table&#39;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;options&#34;: {
+          &#34;description&#34;: &#34;The options: user parameters&#39; names in choice order&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;parameters&#34;: {
+          &#34;description&#34;: &#34;The other parameters a closed table&#39;s rows set&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;rows&#34;: {
+          &#34;items&#34;: {
+            &#34;additionalProperties&#34;: false,
+            &#34;properties&#34;: {
+              &#34;designation&#34;: {
+                &#34;description&#34;: &#34;How a bill of materials names a part made in this row&#34;,
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;name&#34;: {
+                &#34;description&#34;: &#34;Unique in the table (M5x16)&#34;,
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;part_number&#34;: {
+                &#34;description&#34;: &#34;The supplier&#39;s article number&#34;,
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;select&#34;: {
+                &#34;description&#34;: &#34;An old table&#39;s selector values; migrated into values&#34;,
+                &#34;type&#34;: &#34;object&#34;
+              },
+              &#34;supplier_url&#34;: {
+                &#34;description&#34;: &#34;The supplier&#39;s product page (https)&#34;,
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;values&#34;: {
+                &#34;additionalProperties&#34;: {
+                  &#34;type&#34;: &#34;string&#34;
+                },
+                &#34;description&#34;: &#34;Expressions by parameter: the options&#39; constants (&#39;M5&#39;, \&#34;16 mm\&#34;) and a closed table&#39;s other parameters&#34;,
+                &#34;type&#34;: &#34;object&#34;
+              }
+            },
+            &#34;required&#34;: [
+              &#34;name&#34;
+            ],
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;rules&#34;: {
+          &#34;items&#34;: {
+            &#34;additionalProperties&#34;: false,
+            &#34;properties&#34;: {
+              &#34;comment&#34;: {
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;else&#34;: {
+                &#34;description&#34;: &#34;Actions when the condition does not hold&#34;,
+                &#34;items&#34;: {
+                  &#34;type&#34;: &#34;object&#34;
+                },
+                &#34;type&#34;: &#34;array&#34;
+              },
+              &#34;enabled&#34;: {
+                &#34;default&#34;: true,
+                &#34;type&#34;: &#34;boolean&#34;
+              },
+              &#34;name&#34;: {
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;then&#34;: {
+                &#34;description&#34;: &#34;Actions: an option&#39;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns&#34;,
+                &#34;items&#34;: {
+                  &#34;type&#34;: &#34;object&#34;
+                },
+                &#34;type&#34;: &#34;array&#34;
+              },
+              &#34;when&#34;: {
+                &#34;description&#34;: &#34;A condition (Color = &#39;Black&#39;); true when left out&#34;,
+                &#34;type&#34;: &#34;string&#34;
+              }
+            },
+            &#34;required&#34;: [
+              &#34;name&#34;
+            ],
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;selectors&#34;: {
+          &#34;description&#34;: &#34;An old table&#39;s cascaded choices; migrated to options&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        }
+      },
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;set_configurations&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +345,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad set_configurations">
+	<meta itemprop="name" content="set_configurations">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Configurations: options, rows and rules &gt; Commands and queries
+Schema-only JSON Native command JSON Schema Sets the design’s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {“command”: “set_configurations”}.
+Field Type Required here Description / constraints cmd &#34;set_configurations&#34; Yes configurations object | null No The table; null or an empty table removes it (model_reference {“section”: “Configurations: options, rows and rules”}) Structure: configurations closed — boolean: Only the rows’ combinations are valid; default: false default — string: The row a design is inserted in; the first when left out open — array&lt;string&gt;: A closed table’s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too Array item — string options — array&lt;string&gt;: The options: user parameters’ names in choice order Array item — string parameters — array&lt;string&gt;: The other parameters a closed table’s rows set Array item — string rows — array&lt;object&gt; Array item — object designation — string: How a bill of materials names a part made in this row name — string (required in this object): Unique in the table (M5x16) part_number — string: The supplier’s article number select — object: An old table’s selector values; migrated into values supplier_url — string: The supplier’s product page (https) values — object: Expressions by parameter: the options’ constants (‘M5’, “16 mm”) and a closed table’s other parameters rules — array&lt;object&gt; Array item — object comment — string else — array&lt;object&gt;: Actions when the condition does not hold Array item — object enabled — boolean: default: true name — string (required in this object) then — array&lt;object&gt;: Actions: an option’s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns Array item — object when — string: A condition (Color = ‘Black’); true when left out selectors — array&lt;string&gt;: An old table’s cascaded choices; migrated to options Array item — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: { &#34;options&#34;: [ &#34;Size&#34; ], &#34;rows&#34;: [ { &#34;name&#34;: &#34;M5&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M5&#39;&#34; } }, { &#34;name&#34;: &#34;M6&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M6&#39;&#34; } } ] } }, { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: null } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets the design&#39;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_configurations\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: { &#34;options&#34;: [ &#34;Size&#34; ], &#34;rows&#34;: [ { &#34;name&#34;: &#34;M5&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M5&#39;&#34; } }, { &#34;name&#34;: &#34;M6&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M6&#39;&#34; } } ] } }, { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: null } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_configurations&#34; }, &#34;configurations&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The table; null or an empty table removes it (model_reference {\&#34;section\&#34;: \&#34;Configurations: options, rows and rules\&#34;})&#34;, &#34;properties&#34;: { &#34;closed&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only the rows&#39; combinations are valid&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;The row a design is inserted in; the first when left out&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;open&#34;: { &#34;description&#34;: &#34;A closed table&#39;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;options&#34;: { &#34;description&#34;: &#34;The options: user parameters&#39; names in choice order&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;The other parameters a closed table&#39;s rows set&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rows&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;designation&#34;: { &#34;description&#34;: &#34;How a bill of materials names a part made in this row&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Unique in the table (M5x16)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The supplier&#39;s article number&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;select&#34;: { &#34;description&#34;: &#34;An old table&#39;s selector values; migrated into values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;supplier_url&#34;: { &#34;description&#34;: &#34;The supplier&#39;s product page (https)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;description&#34;: &#34;Expressions by parameter: the options&#39; constants (&#39;M5&#39;, \&#34;16 mm\&#34;) and a closed table&#39;s other parameters&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;name&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rules&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;comment&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;else&#34;: { &#34;description&#34;: &#34;Actions when the condition does not hold&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;enabled&#34;: { &#34;default&#34;: true, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;then&#34;: { &#34;description&#34;: &#34;Actions: an option&#39;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;when&#34;: { &#34;description&#34;: &#34;A condition (Color = &#39;Black&#39;); true when left out&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;selectors&#34;: { &#34;description&#34;: &#34;An old table&#39;s cascaded choices; migrated to options&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;set_configurations&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2128">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad set_configurations">
+	<meta name="twitter:title" content="set_configurations">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Configurations: options, rows and rules &gt; Commands and queries
+Schema-only JSON Native command JSON Schema Sets the design’s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {“command”: “set_configurations”}.
+Field Type Required here Description / constraints cmd &#34;set_configurations&#34; Yes configurations object | null No The table; null or an empty table removes it (model_reference {“section”: “Configurations: options, rows and rules”}) Structure: configurations closed — boolean: Only the rows’ combinations are valid; default: false default — string: The row a design is inserted in; the first when left out open — array&lt;string&gt;: A closed table’s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too Array item — string options — array&lt;string&gt;: The options: user parameters’ names in choice order Array item — string parameters — array&lt;string&gt;: The other parameters a closed table’s rows set Array item — string rows — array&lt;object&gt; Array item — object designation — string: How a bill of materials names a part made in this row name — string (required in this object): Unique in the table (M5x16) part_number — string: The supplier’s article number select — object: An old table’s selector values; migrated into values supplier_url — string: The supplier’s product page (https) values — object: Expressions by parameter: the options’ constants (‘M5’, “16 mm”) and a closed table’s other parameters rules — array&lt;object&gt; Array item — object comment — string else — array&lt;object&gt;: Actions when the condition does not hold Array item — object enabled — boolean: default: true name — string (required in this object) then — array&lt;object&gt;: Actions: an option’s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns Array item — object when — string: A condition (Color = ‘Black’); true when left out selectors — array&lt;string&gt;: An old table’s cascaded choices; migrated to options Array item — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: { &#34;options&#34;: [ &#34;Size&#34; ], &#34;rows&#34;: [ { &#34;name&#34;: &#34;M5&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M5&#39;&#34; } }, { &#34;name&#34;: &#34;M6&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M6&#39;&#34; } } ] } }, { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: null } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Sets the design&#39;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_configurations\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: { &#34;options&#34;: [ &#34;Size&#34; ], &#34;rows&#34;: [ { &#34;name&#34;: &#34;M5&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M5&#39;&#34; } }, { &#34;name&#34;: &#34;M6&#34;, &#34;values&#34;: { &#34;Size&#34;: &#34;&#39;M6&#39;&#34; } } ] } }, { &#34;cmd&#34;: &#34;set_configurations&#34;, &#34;configurations&#34;: null } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_configurations&#34; }, &#34;configurations&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The table; null or an empty table removes it (model_reference {\&#34;section\&#34;: \&#34;Configurations: options, rows and rules\&#34;})&#34;, &#34;properties&#34;: { &#34;closed&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only the rows&#39; combinations are valid&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;The row a design is inserted in; the first when left out&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;open&#34;: { &#34;description&#34;: &#34;A closed table&#39;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;options&#34;: { &#34;description&#34;: &#34;The options: user parameters&#39; names in choice order&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;The other parameters a closed table&#39;s rows set&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rows&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;designation&#34;: { &#34;description&#34;: &#34;How a bill of materials names a part made in this row&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Unique in the table (M5x16)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The supplier&#39;s article number&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;select&#34;: { &#34;description&#34;: &#34;An old table&#39;s selector values; migrated into values&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;supplier_url&#34;: { &#34;description&#34;: &#34;The supplier&#39;s product page (https)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;description&#34;: &#34;Expressions by parameter: the options&#39; constants (&#39;M5&#39;, \&#34;16 mm\&#34;) and a closed table&#39;s other parameters&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;name&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;rules&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;comment&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;else&#34;: { &#34;description&#34;: &#34;Actions when the condition does not hold&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;enabled&#34;: { &#34;default&#34;: true, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;then&#34;: { &#34;description&#34;: &#34;Actions: an option&#39;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;when&#34;: { &#34;description&#34;: &#34;A condition (Color = &#39;Black&#39;); true when left out&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;selectors&#34;: { &#34;description&#34;: &#34;An old table&#39;s cascaded choices; migrated to options&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;set_configurations&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,268 +468,443 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="set_configurations.json">Native JSON</a></nav><h1>set_configurations</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Configurations: options, rows and rules &gt; Commands and queries</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/set_configurations.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Sets the design&#x27;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {&quot;command&quot;: &quot;set_configurations&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;set_configurations&quot;</code></td><td></td></tr><tr><td><code>configurations</code><br><span class="optional-badge">Not required here</span></td><td><code>object | null</code></td><td>The table; null or an empty table removes it (model_reference {&quot;section&quot;: &quot;Configurations: options, rows and rules&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>closed</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Only the rows&#x27; combinations are valid</div><div class="field-notes">Default: <code>false</code></div></li><li><code>default</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The row a design is inserted in; the first when left out</div></li><li><code>open</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">A closed table&#x27;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>options</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">The options: user parameters&#x27; names in choice order</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>parameters</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">The other parameters a closed table&#x27;s rows set</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>rows</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>name</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Unique in the table (M5x16)</div></li><li><code>designation</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">How a bill of materials names a part made in this row</div></li><li><code>part_number</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The supplier&#x27;s article number</div></li><li><code>select</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">An old table&#x27;s selector values; migrated into values</div></li><li><code>supplier_url</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The supplier&#x27;s product page (https)</div></li><li><code>values</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Expressions by parameter: the options&#x27; constants (&#x27;M5&#x27;, &quot;16 mm&quot;) and a closed table&#x27;s other parameters</div></li></ul></li></ul></li><li><code>rules</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>name</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>comment</code> <span class="nested-type"><code>string</code></span> </li><li><code>else</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <div class="nested-description">Actions when the condition does not hold</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>enabled</code> <span class="nested-type"><code>boolean</code></span> <div class="field-notes">Default: <code>true</code></div></li><li><code>then</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <div class="nested-description">Actions: an option&#x27;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>when</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A condition (Color = &#x27;Black&#x27;); true when left out</div></li></ul></li></ul></li><li><code>selectors</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <div class="nested-description">An old table&#x27;s cascaded choices; migrated to options</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;set_configurations&quot;,
-    &quot;configurations&quot;: {
-      &quot;options&quot;: [
-        &quot;Size&quot;
-      ],
-      &quot;rows&quot;: [
-        {
-          &quot;name&quot;: &quot;M5&quot;,
-          &quot;values&quot;: {
-            &quot;Size&quot;: &quot;&#x27;M5&#x27;&quot;
-          }
-        },
-        {
-          &quot;name&quot;: &quot;M6&quot;,
-          &quot;values&quot;: {
-            &quot;Size&quot;: &quot;&#x27;M6&#x27;&quot;
-          }
-        }
-      ]
-    }
-  },
-  {
-    &quot;cmd&quot;: &quot;set_configurations&quot;,
-    &quot;configurations&quot;: null
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Sets the design&#x27;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_configurations\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;set_configurations&quot;,
-      &quot;configurations&quot;: {
-        &quot;options&quot;: [
-          &quot;Size&quot;
-        ],
-        &quot;rows&quot;: [
-          {
-            &quot;name&quot;: &quot;M5&quot;,
-            &quot;values&quot;: {
-              &quot;Size&quot;: &quot;&#x27;M5&#x27;&quot;
-            }
-          },
-          {
-            &quot;name&quot;: &quot;M6&quot;,
-            &quot;values&quot;: {
-              &quot;Size&quot;: &quot;&#x27;M6&#x27;&quot;
-            }
-          }
-        ]
-      }
-    },
-    {
-      &quot;cmd&quot;: &quot;set_configurations&quot;,
-      &quot;configurations&quot;: null
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;set_configurations&quot;
-    },
-    &quot;configurations&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The table; null or an empty table removes it (model_reference {\&quot;section\&quot;: \&quot;Configurations: options, rows and rules\&quot;})&quot;,
-      &quot;properties&quot;: {
-        &quot;closed&quot;: {
-          &quot;default&quot;: false,
-          &quot;description&quot;: &quot;Only the rows&#x27; combinations are valid&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;default&quot;: {
-          &quot;description&quot;: &quot;The row a design is inserted in; the first when left out&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;open&quot;: {
-          &quot;description&quot;: &quot;A closed table&#x27;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;options&quot;: {
-          &quot;description&quot;: &quot;The options: user parameters&#x27; names in choice order&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;parameters&quot;: {
-          &quot;description&quot;: &quot;The other parameters a closed table&#x27;s rows set&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;rows&quot;: {
-          &quot;items&quot;: {
-            &quot;additionalProperties&quot;: false,
-            &quot;properties&quot;: {
-              &quot;designation&quot;: {
-                &quot;description&quot;: &quot;How a bill of materials names a part made in this row&quot;,
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;name&quot;: {
-                &quot;description&quot;: &quot;Unique in the table (M5x16)&quot;,
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;part_number&quot;: {
-                &quot;description&quot;: &quot;The supplier&#x27;s article number&quot;,
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;select&quot;: {
-                &quot;description&quot;: &quot;An old table&#x27;s selector values; migrated into values&quot;,
-                &quot;type&quot;: &quot;object&quot;
-              },
-              &quot;supplier_url&quot;: {
-                &quot;description&quot;: &quot;The supplier&#x27;s product page (https)&quot;,
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;values&quot;: {
-                &quot;additionalProperties&quot;: {
-                  &quot;type&quot;: &quot;string&quot;
-                },
-                &quot;description&quot;: &quot;Expressions by parameter: the options&#x27; constants (&#x27;M5&#x27;, \&quot;16 mm\&quot;) and a closed table&#x27;s other parameters&quot;,
-                &quot;type&quot;: &quot;object&quot;
-              }
-            },
-            &quot;required&quot;: [
-              &quot;name&quot;
-            ],
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;rules&quot;: {
-          &quot;items&quot;: {
-            &quot;additionalProperties&quot;: false,
-            &quot;properties&quot;: {
-              &quot;comment&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;else&quot;: {
-                &quot;description&quot;: &quot;Actions when the condition does not hold&quot;,
-                &quot;items&quot;: {
-                  &quot;type&quot;: &quot;object&quot;
-                },
-                &quot;type&quot;: &quot;array&quot;
-              },
-              &quot;enabled&quot;: {
-                &quot;default&quot;: true,
-                &quot;type&quot;: &quot;boolean&quot;
-              },
-              &quot;name&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;then&quot;: {
-                &quot;description&quot;: &quot;Actions: an option&#x27;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns&quot;,
-                &quot;items&quot;: {
-                  &quot;type&quot;: &quot;object&quot;
-                },
-                &quot;type&quot;: &quot;array&quot;
-              },
-              &quot;when&quot;: {
-                &quot;description&quot;: &quot;A condition (Color = &#x27;Black&#x27;); true when left out&quot;,
-                &quot;type&quot;: &quot;string&quot;
-              }
-            },
-            &quot;required&quot;: [
-              &quot;name&quot;
-            ],
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;selectors&quot;: {
-          &quot;description&quot;: &quot;An old table&#x27;s cascaded choices; migrated to options&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;type&quot;: [
-        &quot;object&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;set_configurations&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Configurations: options, rows and rules &gt; Commands and queries</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>set_configurations</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/set_configurations.json">Native JSON</a>
+</p>
+<p>Configurations: options, rows and rules &gt; Commands and queries</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/set_configurations.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sets the design&rsquo;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_configurations&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>set_configurations</code></td>
-<td><code>configurations</code> (the table, new or old form; null or an empty table removes it)</td>
-<td><code>rows</code> (count), <code>options</code> (names, after any migration), <code>added</code> (parameters the migration made), <code>warnings</code>; refused with the first problem; undo step <code>Edit Configurations</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_configurations&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>configurations</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>The table; null or an empty table removes it (model_reference {&ldquo;section&rdquo;: &ldquo;Configurations: options, rows and rules&rdquo;})</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Configurations: options, rows and rules &gt; The table</h3>
-<p><code>configurations</code> in the design file and in <code>set_configurations</code>:</p>
+<h3 data-hextra-search-id="structure-configurations">Structure: <code>configurations</code><span class="hx:absolute hx:-mt-20" id="structure-configurations"></span>
+    <a href="#structure-configurations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>closed</code> — <code>boolean</code>: Only the rows&rsquo; combinations are valid; default: <code>false</code></li>
+<li><code>default</code> — <code>string</code>: The row a design is inserted in; the first when left out</li>
+<li><code>open</code> — <code>array&lt;string&gt;</code>: A closed table&rsquo;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>options</code> — <code>array&lt;string&gt;</code>: The options: user parameters&rsquo; names in choice order
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>parameters</code> — <code>array&lt;string&gt;</code>: The other parameters a closed table&rsquo;s rows set
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>rows</code> — <code>array&lt;object&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>designation</code> — <code>string</code>: How a bill of materials names a part made in this row</li>
+<li><code>name</code> — <code>string</code> (required in this object): Unique in the table (M5x16)</li>
+<li><code>part_number</code> — <code>string</code>: The supplier&rsquo;s article number</li>
+<li><code>select</code> — <code>object</code>: An old table&rsquo;s selector values; migrated into values</li>
+<li><code>supplier_url</code> — <code>string</code>: The supplier&rsquo;s product page (https)</li>
+<li><code>values</code> — <code>object</code>: Expressions by parameter: the options&rsquo; constants (&lsquo;M5&rsquo;, &ldquo;16 mm&rdquo;) and a closed table&rsquo;s other parameters</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>rules</code> — <code>array&lt;object&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>comment</code> — <code>string</code></li>
+<li><code>else</code> — <code>array&lt;object&gt;</code>: Actions when the condition does not hold
+<ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>enabled</code> — <code>boolean</code>: default: <code>true</code></li>
+<li><code>name</code> — <code>string</code> (required in this object)</li>
+<li><code>then</code> — <code>array&lt;object&gt;</code>: Actions: an option&rsquo;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns
+<ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>when</code> — <code>string</code>: A condition (Color = &lsquo;Black&rsquo;); true when left out</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>selectors</code> — <code>array&lt;string&gt;</code>: An old table&rsquo;s cascaded choices; migrated to options
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_configurations&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;configurations&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;options&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;Size&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;rows&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;M5&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Size&#34;</span>: <span style="color:#e6db74">&#34;&#39;M5&#39;&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;M6&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Size&#34;</span>: <span style="color:#e6db74">&#34;&#39;M6&#39;&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_configurations&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;configurations&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sets the design&#39;s configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_configurations\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_configurations&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;configurations&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;options&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;Size&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rows&#34;</span>: [
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;M5&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;Size&#34;</span>: <span style="color:#e6db74">&#34;&#39;M5&#39;&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;M6&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;Size&#34;</span>: <span style="color:#e6db74">&#34;&#39;M6&#39;&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_configurations&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;configurations&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_configurations&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;configurations&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The table; null or an empty table removes it (model_reference {\&#34;section\&#34;: \&#34;Configurations: options, rows and rules\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;closed&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Only the rows&#39; combinations are valid&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;default&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The row a design is inserted in; the first when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;open&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A closed table&#39;s open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;options&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The options: user parameters&#39; names in choice order&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The other parameters a closed table&#39;s rows set&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rows&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;designation&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How a bill of materials names a part made in this row&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Unique in the table (M5x16)&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;part_number&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The supplier&#39;s article number&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;select&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An old table&#39;s selector values; migrated into values&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;supplier_url&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The supplier&#39;s product page (https)&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Expressions by parameter: the options&#39; constants (&#39;M5&#39;, \&#34;16 mm\&#34;) and a closed table&#39;s other parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rules&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;comment&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;else&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Actions when the condition does not hold&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;enabled&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;then&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Actions: an option&#39;s restriction (option with values, exclude, min, max, step), require (with message), forbid, or in_table with columns&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;when&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A condition (Color = &#39;Black&#39;); true when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;selectors&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An old table&#39;s cascaded choices; migrated to options&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_configurations&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Configurations: options, rows and rules &gt; Commands and queries</p>
 <table>
-<thead>
-<tr>
-<th>Field</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>options</code></td>
-<td>names of user parameters, in choice order: the order in which the cascade repairs them and the choosers show them</td>
-</tr>
-<tr>
-<td><code>closed</code></td>
-<td>default false. An <strong>open</strong> table allows every combination the rules allow; a <strong>closed</strong> table allows only its rows' combinations</td>
-</tr>
-<tr>
-<td><code>parameters</code></td>
-<td>other parameters the rows set (a closed table only, as tables did before mitcad#798)</td>
-</tr>
-<tr>
-<td><code>default</code></td>
-<td>a row's name; the first row when left out</td>
-</tr>
-<tr>
-<td><code>rows</code></td>
-<td>presets: <code>name</code> (unique; what <code>apply_configuration</code>, <code>library.config</code>, BUILD's <code>build.rows</code> and <code>derived_part.config</code> name), <code>values</code> ({parameter: expression}: the options' constants and a closed table's <code>parameters</code>), and optional <code>designation</code>, <code>part_number</code>, <code>supplier_url</code></td>
-</tr>
-<tr>
-<td><code>rules</code></td>
-<td>see <a href="#rules">Rules</a> (mitcad#799)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_configurations</code></td>
+					<td><code>configurations</code> (the table, new or old form; null or an empty table removes it)</td>
+					<td><code>rows</code> (count), <code>options</code> (names, after any migration), <code>added</code> (parameters the migration made), <code>warnings</code>; refused with the first problem; undo step <code>Edit Configurations</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--the-table">Configurations: options, rows and rules &gt; The table<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--the-table"></span>
+    <a href="#configurations-options-rows-and-rules--the-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>configurations</code> in the design file and in <code>set_configurations</code>:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>options</code></td>
+					<td>names of user parameters, in choice order: the order in which the cascade repairs them and the choosers show them</td>
+			</tr>
+			<tr>
+					<td><code>closed</code></td>
+					<td>default false. An <strong>open</strong> table allows every combination the rules allow; a <strong>closed</strong> table allows only its rows&rsquo; combinations</td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td>other parameters the rows set (a closed table only, as tables did before mitcad#798)</td>
+			</tr>
+			<tr>
+					<td><code>default</code></td>
+					<td>a row&rsquo;s name; the first row when left out</td>
+			</tr>
+			<tr>
+					<td><code>rows</code></td>
+					<td>presets: <code>name</code> (unique; what <code>apply_configuration</code>, <code>library.config</code>, BUILD&rsquo;s <code>build.rows</code> and <code>derived_part.config</code> name), <code>values</code> ({parameter: expression}: the options&rsquo; constants and a closed table&rsquo;s <code>parameters</code>), and optional <code>designation</code>, <code>part_number</code>, <code>supplier_url</code></td>
+			</tr>
+			<tr>
+					<td><code>rules</code></td>
+					<td>see <a href="#rules">Rules</a>
+ (mitcad#799)</td>
+			</tr>
+	</tbody>
 </table>
 <ul>
 <li>
-<p><strong>The UI's words</strong> (mitcad#968, docs/ui-conventions.md
-&quot;Configurations&quot;): the JSON keeps its names, and the window, the
+<p><strong>The UI&rsquo;s words</strong> (mitcad#968, docs/ui-conventions.md
+&ldquo;Configurations&rdquo;): the JSON keeps its names, and the window, the
 Configuration bar and the user guide say <strong>Possible values</strong> for a
 domain, <strong>Allowed values</strong> for <code>allowed</code>, <strong>By formula</strong> for a driven
 option, <strong>row</strong> (configuration row) for a row and <strong>Only these rows</strong>
-for <code>closed</code>; a closed table's restriction is named <code>Only these rows</code>
+for <code>closed</code>; a closed table&rsquo;s restriction is named <code>Only these rows</code>
 in <code>moves</code>, <code>refused</code> and <code>restricted_by</code>.</p>
 </li>
 <li>
@@ -416,27 +916,29 @@ refuses the change that made it so.</p>
 </li>
 <li>
 <p><strong>Domain.</strong> What an option can be before rules: a <strong>list</strong> (its
-parameter's <code>values</code> limit, <a href="#allowed-values">Allowed values</a>), else a
+parameter&rsquo;s <code>values</code> limit, <a href="#allowed-values">Allowed values</a>
+), else a
 <strong>range</strong> (its <code>min</code>, <code>max</code> and <code>step</code>, <a href="#parameter-limits">Parameter
-limits</a>), else <strong>free</strong>.</p>
+limits</a>
+), else <strong>free</strong>.</p>
 </li>
 <li>
 <p><strong>Rows.</strong> In an open table a row sets options only; an option a row
 leaves out keeps its value. In a closed table each row gives every
-option a value, and no two rows the same combination. A row's option
+option a value, and no two rows the same combination. A row&rsquo;s option
 values are constants.</p>
 </li>
 <li>
 <p><strong>The row of a combination.</strong> The row whose option values the
 parameters have (all its values in a table without options) is the
-combination's row; it gives the designation, the part
+combination&rsquo;s row; it gives the designation, the part
 number and the supplier URL. Any other combination of an open table
-takes the library's designation pattern with the option values in
-braces (<code>ISO 4762 M{Size}x{Length}</code>: a text option's text, a number
-option's number in its unit without the unit, <code>16</code>), as BUILD writes
+takes the library&rsquo;s designation pattern with the option values in
+braces (<code>ISO 4762 M{Size}x{Length}</code>: a text option&rsquo;s text, a number
+option&rsquo;s number in its unit without the unit, <code>16</code>), as BUILD writes
 <code>{L}</code>. A closed table refuses a combination that is no row, and a
 command that chooses its options (<code>configure</code>, <code>set_parameter</code> of an
-option, the cascade) also sets the row's other <code>parameters</code>, except
+option, the cascade) also sets the row&rsquo;s other <code>parameters</code>, except
 those the command sets itself.</p>
 </li>
 <li>
@@ -444,19 +946,20 @@ those the command sets itself.</p>
 opening a file refuse the table with the first): an option or parameter
 that does not exist, is not a user parameter, or is listed twice; a
 parameter that is both; an option of an open table among <code>parameters</code>
-of rows (an open table's rows set options only); a row without a name,
+of rows (an open table&rsquo;s rows set options only); a row without a name,
 two rows with the same name, a value for a parameter not in the table, a
-row option value that is not a constant, a closed table's row without a
+row option value that is not a constant, a closed table&rsquo;s row without a
 value for an option (<code>A: no value for Size</code>), two rows of a closed table
 with the same combination (<code>B: another row has the same Size and Length</code>), a value its parameter refuses (unit, cycle, syntax, a strict
-limit: <code>A: d = 1 deg: …</code>), a default that is no row, and the rules'
-problems (<a href="#rules">Rules</a>).</p>
+limit: <code>A: d = 1 deg: …</code>), a default that is no row, and the rules&rsquo;
+problems (<a href="#rules">Rules</a>
+).</p>
 </li>
 <li>
 <p><strong>Old tables.</strong> A table with <code>selectors</code> (before mitcad#798) opens as a
 closed table: each selector becomes a text parameter of its name (the
 next free name, <code>Size2</code>, when a parameter already has it, with a
-warning), each row's <code>select</code> becomes its values of those options (as
+warning), each row&rsquo;s <code>select</code> becomes its values of those options (as
 texts: <code>&quot;Size&quot;: &quot;'M5'&quot;</code>), and the new options take the values of the
 row the parameters have (else of the default row). Row names, the
 default, <code>parameters</code> and their values stay. An old table without
@@ -466,9 +969,9 @@ new form from then on; <code>set_configurations</code> reads the old form the sa
 way (the new parameters and the table are one undo step).</p>
 </li>
 </ul>
-<h3>Configurations: options, rows and rules &gt; Rules</h3>
-<p><strong>Where a rule problem is</strong> (mitcad#1064): the <code>configurations</code> query's
-<code>rule_problems</code> gives each rule problem as <code>index</code> (the rule's index in
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--rules">Configurations: options, rows and rules &gt; Rules<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--rules"></span>
+    <a href="#configurations-options-rows-and-rules--rules" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Where a rule problem is</strong> (mitcad#1064): the <code>configurations</code> query&rsquo;s
+<code>rule_problems</code> gives each rule problem as <code>index</code> (the rule&rsquo;s index in
 <code>rules</code>), <code>rule</code> (its name), <code>place</code>, <code>level</code> and <code>message</code> (the words of
 <code>problems</code>). <code>place</code> is <code>when</code>; an action of the then or else as
 <code>then.0</code> or <code>else.1</code> (an action of two kinds or of none, an action that
@@ -477,15 +980,15 @@ names no option, an <code>in_table</code> problem); or the part of an action:
 <code>then.0.exclude.0</code> (a listed value, by its index), <code>then.0.min</code>,
 <code>then.0.max</code>, <code>then.0.step</code>, <code>then.0.require</code>. It is null for the rule
 itself (no name, a name another rule has). <code>level</code> is <code>error</code> for the
-problems above, and <code>warning</code> for a value outside its option's domain,
+problems above, and <code>warning</code> for a value outside its option&rsquo;s domain,
 which is no problem of the table and refuses nothing: a value of
 <code>values</code> or <code>exclude</code> that is no value of the option (<code>the rule Colors: values: Green is not one of the values of Color</code>), a <code>min</code> above all of
 its values or a <code>max</code> below all of them. The rule editor marks the block
 at the place. With <code>rules</code>, the query checks rules that are not set yet,
 as <code>set_configurations</code> would (the editor asks it where a refused rule is
 wrong).</p>
-<h3>Configurations: options, rows and rules &gt; The cascade</h3>
-<p>After every change of parameters (<code>set_parameter</code>, <code>apply_configuration</code>,
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--the-cascade">Configurations: options, rows and rules &gt; The cascade<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--the-cascade"></span>
+    <a href="#configurations-options-rows-and-rules--the-cascade" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>After every change of parameters (<code>set_parameter</code>, <code>apply_configuration</code>,
 <code>configure</code>, the parameters CSV import, <code>set_configurations</code>, and so MCP
 and the CLI, which send those commands), the model goes through the
 options in order:</p>
@@ -495,8 +998,9 @@ options in order:</p>
 </li>
 <li>
 <p>Otherwise it <strong>moves</strong>: a number with a range to the nearest allowed
-value by the step rule of <a href="#parameter-limits">Parameter limits</a>; a list
-to the nearest listed value (a number), else to the default row's value
+value by the step rule of <a href="#parameter-limits">Parameter limits</a>
+; a list
+to the nearest listed value (a number), else to the default row&rsquo;s value
 when it is allowed, else to the first allowed value; a single allowed
 value is chosen by itself.</p>
 </li>
@@ -506,25 +1010,28 @@ value is chosen by itself.</p>
 and a driven option, is never moved.</p>
 </li>
 </ol>
-<h3>Configurations: options, rows and rules &gt; Commands and queries</h3>
-<p>Tests: <code>core/model-tests/api/src/configurations_tests.rs</code> (<code>values</code> on
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--commands-and-queries">Configurations: options, rows and rules &gt; Commands and queries<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--commands-and-queries"></span>
+    <a href="#configurations-options-rows-and-rules--commands-and-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Tests: <code>core/model-tests/api/src/configurations_tests.rs</code> (<code>values</code> on
 numbers and texts with save, load, undo, renames and the CSV; the
 <code>configure</code> query on list, range and driven options; <code>configure</code>; open
 and closed tables; an old table opened and written new; the design
-note's rules and moves, opposite rules, an empty intersection, refusals
+note&rsquo;s rules and moves, opposite rules, an empty intersection, refusals
 of <code>set_parameter</code>, driven options and the CSV, renames and deletes,
 Check Rules), <code>expr::limits::tests</code> (snapping to the allowed values),
 <code>library::tests</code> (the designation of a combination that is no row),
 <code>core/model-tests/links/src/library_tests.rs</code> (old tables through
 <code>set_configurations</code> and library parts).</p>
-<h2>Filling a closed table</h2>
-<p><strong>Add Option on a closed table with rows</strong> is <code>set_configurations</code> with
-the option in <code>options</code> and every row's value of it (the application gives
-each row the parameter's current value, a parameter column keeps its
-rows' values): a closed table refuses an option that a row has no value of
+<h2 data-hextra-search-id="filling-a-closed-table">Filling a closed table<span class="hx:absolute hx:-mt-20" id="filling-a-closed-table"></span>
+    <a href="#filling-a-closed-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Add Option on a closed table with rows</strong> is <code>set_configurations</code> with
+the option in <code>options</code> and every row&rsquo;s value of it (the application gives
+each row the parameter&rsquo;s current value, a parameter column keeps its
+rows&rsquo; values): a closed table refuses an option that a row has no value of
 (<code>M3: no value for Color</code>).</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

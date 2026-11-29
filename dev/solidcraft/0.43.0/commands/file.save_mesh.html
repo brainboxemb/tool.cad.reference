@@ -8,15 +8,112 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>file.save_mesh — 0.43.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/file.save_mesh.html" itemprop="url" />
+<title>file.save_mesh – CAD Reference</title>
+  <meta name="description" content="Save As Mesh
+Registry JSON Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
+Field Type Required here Description / constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false.; default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none.; default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types MeshBodies string \| array&lt;string&gt;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/file.save_mesh.html" itemprop="url" />
 
-<meta property="og:title" content="file.save_mesh — 0.43.0">
+<meta property="og:title" content="file.save_mesh">
 <meta
   property="og:description"
   content="
     
-      
+      Save As Mesh
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					path
+					MeshPath
+					Yes
+					The file to write: not blank, fewer than 4096 UTF-8 bytes.
+			
+			
+					ascii
+					not specified
+					No
+					STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false.
+			
+			
+					bodies
+					MeshBodies | null
+					No
+					The bodies to save, by name. Default: every body.
+			
+			
+					format
+					MeshFormat | null
+					No
+					The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl.
+			
+			
+					lay_on_print_faces
+					boolean | null
+					No
+					True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false.; default: null
+			
+			
+					objects
+					MeshObjects | null
+					No
+					3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body.
+			
+			
+					quality
+					MeshQualityParam | null
+					No
+					How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&rsquo;s size. Default: standard.
+			
+			
+					single_instance
+					not specified
+					No
+					Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true.
+			
+			
+					slicer
+					string | null
+					No
+					A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none.; default: null
+			
+	
+
+Structure: bodies
+    
+anyOf 1 — MeshBodies
+anyOf 2 — null
+
+Structure: format
+    
+anyOf 1 — MeshFormat
+anyOf 2 — null
+
+Structure: objects
+    
+anyOf 1 — MeshObjects
+anyOf 2 — null
+
+Structure: quality
+    
+anyOf 1 — MeshQualityParam
+anyOf 2 — null
+
+Referenced types
+    MeshBodies
+    string \| array&lt;string&gt;
     
   ">
 <meta
@@ -29,12 +126,19 @@
 
 
 
-	<meta itemprop="name" content="file.save_mesh — 0.43.0">
+	<meta itemprop="name" content="file.save_mesh">
+	<meta itemprop="description" content="Save As Mesh
+Registry JSON Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
+Field Type Required here Description / constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false.; default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none.; default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types MeshBodies string \| array&lt;string&gt;">
+	<meta itemprop="wordCount" content="2218">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="file.save_mesh — 0.43.0">
+	<meta name="twitter:title" content="file.save_mesh">
+	<meta name="twitter:description" content="Save As Mesh
+Registry JSON Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
+Field Type Required here Description / constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false.; default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none.; default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types MeshBodies string \| array&lt;string&gt;">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,273 +247,832 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.43.0</a> / file</nav><h1><code>file.save_mesh</code></h1><p class="api-subtitle">Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/file.save_mesh.json">Exact engine.describe JSON</a> · <a href="file.save_mesh.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>path</code><br><span class="required-badge">Required</span></td><td><code>MeshPath</code></td><td>The file to write: not blank, fewer than 4096 UTF-8 bytes.</td></tr><tr><td><code>ascii</code><br><span class="optional-badge">Not required here</span></td><td><code>not specified</code></td><td>STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary.<br>Default: false.</td></tr><tr><td><code>bodies</code><br><span class="optional-badge">Not required here</span></td><td><code>MeshBodies | null</code></td><td>The bodies to save, by name. Default: every body.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>MeshBodies</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>format</code><br><span class="optional-badge">Not required here</span></td><td><code>MeshFormat | null</code></td><td>The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each<br>triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf`<br>gives 3mf), else stl.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>MeshFormat</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>lay_on_print_faces</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>True saves each body with a print face (`body.print_face`) laid on it, as a slicer export<br>lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each<br>body is laid on its own, so several land on the origin together; a part of a 3MF object<br>(`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever<br>this says. Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>objects</code><br><span class="optional-badge">Not required here</span></td><td><code>MeshObjects | null</code></td><td>3MF only: `body` is one object per body; `component` is one object for each placed<br>component with two or more bodies, with those bodies as its parts, so a slicer loads them as<br>one object with parts (other bodies stay objects of their own). `component` is refused for<br>other formats. Default: body.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>MeshObjects</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>quality</code><br><span class="optional-badge">Not required here</span></td><td><code>MeshQualityParam | null</code></td><td>How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine`<br>or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#x27;s size. Default: standard.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>MeshQualityParam</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>single_instance</code><br><span class="optional-badge">Not required here</span></td><td><code>not specified</code></td><td>Read only when `slicer` is given: true opens the file in the window the slicer already has<br>open, for slicers that load files that way (see `file.send_to_slicer`). Default: true.</td></tr><tr><td><code>slicer</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A slicer to send the saved file to, after it is written where `path` says, through the<br>same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path<br>it lists, or a program the user added under Custom…. A slicer that has to be started first<br>is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer`<br>or a Send to App workflow. Default: none.<div class="field-notes">Default: <code>null</code></div></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (5)</summary><h3><code>MeshBodies</code></h3><p><code>string | array&lt;string&gt;</code></p><p>A body name, or a list of body names (at most 10000).</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul><h3><code>MeshFormat</code></h3><p><code>string</code></p><p>stl, 3mf or 3mf-tagged, in any case.</p><h3><code>MeshObjects</code></h3><p><code>string</code></p><p>body (one object per body) or component (one object for each placed component with two or more bodies, with those bodies as its parts). Lower case only.</p><p><code>&quot;body&quot;</code>, <code>&quot;component&quot;</code></p><h3><code>MeshPath</code></h3><p><code>string</code></p><p>The file to write: not blank, fewer than 4096 UTF-8 bytes.</p><h3><code>MeshQualityParam</code></h3><p><code>string</code></p><p>standard (a chord tolerance of 2e-4 of each body&#x27;s size), fine (5e-5) or finest (1e-5), in any case.</p></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;MeshBodies&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;maxItems&quot;: 10000,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A body name, or a list of body names (at most 10000).&quot;
-    },
-    &quot;MeshFormat&quot;: {
-      &quot;description&quot;: &quot;stl, 3mf or 3mf-tagged, in any case.&quot;,
-      &quot;pattern&quot;: &quot;^([Ss][Tt][Ll]|3[Mm][Ff]|3[Mm][Ff]-[Tt][Aa][Gg][Gg][Ee][Dd])$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;MeshObjects&quot;: {
-      &quot;description&quot;: &quot;body (one object per body) or component (one object for each placed component with two or more bodies, with those bodies as its parts). Lower case only.&quot;,
-      &quot;enum&quot;: [
-        &quot;body&quot;,
-        &quot;component&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;MeshPath&quot;: {
-      &quot;description&quot;: &quot;The file to write: not blank, fewer than 4096 UTF-8 bytes.&quot;,
-      &quot;maxLength&quot;: 4095,
-      &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;MeshQualityParam&quot;: {
-      &quot;description&quot;: &quot;standard (a chord tolerance of 2e-4 of each body&#x27;s size), fine (5e-5) or finest (1e-5), in any case.&quot;,
-      &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ss][Tt][Aa][Nn][Dd][Aa][Rr][Dd]|[Ff][Ii][Nn][Ee]|[Ff][Ii][Nn][Ee][Ss][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;allOf&quot;: [
-    {
-      &quot;anyOf&quot;: [
-        {
-          &quot;not&quot;: {
-            &quot;properties&quot;: {
-              &quot;format&quot;: {
-                &quot;enum&quot;: [
-                  &quot;stl&quot;,
-                  &quot;Stl&quot;,
-                  &quot;sTl&quot;,
-                  &quot;STl&quot;,
-                  &quot;stL&quot;,
-                  &quot;StL&quot;,
-                  &quot;sTL&quot;,
-                  &quot;STL&quot;
-                ]
-              }
-            },
-            &quot;required&quot;: [
-              &quot;format&quot;
-            ]
-          }
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;ascii&quot;: {
-              &quot;default&quot;: null,
-              &quot;description&quot;: &quot;STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary.\nDefault: false.&quot;,
-              &quot;type&quot;: [
-                &quot;boolean&quot;,
-                &quot;null&quot;
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      &quot;anyOf&quot;: [
-        {
-          &quot;not&quot;: {
-            &quot;properties&quot;: {
-              &quot;slicer&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              }
-            },
-            &quot;required&quot;: [
-              &quot;slicer&quot;
-            ]
-          }
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;single_instance&quot;: {
-              &quot;default&quot;: null,
-              &quot;description&quot;: &quot;Read only when `slicer` is given: true opens the file in the window the slicer already has\nopen, for slicers that load files that way (see `file.send_to_slicer`). Default: true.&quot;,
-              &quot;type&quot;: [
-                &quot;boolean&quot;,
-                &quot;null&quot;
-              ]
-            }
-          }
-        }
-      ]
-    }
-  ],
-  &quot;description&quot;: &quot;Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.&quot;,
-  &quot;properties&quot;: {
-    &quot;ascii&quot;: {
-      &quot;description&quot;: &quot;STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary.\nDefault: false.&quot;
-    },
-    &quot;bodies&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/MeshBodies&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The bodies to save, by name. Default: every body.&quot;
-    },
-    &quot;format&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/MeshFormat&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each\ntriangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf`\ngives 3mf), else stl.&quot;
-    },
-    &quot;lay_on_print_faces&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;True saves each body with a print face (`body.print_face`) laid on it, as a slicer export\nlays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each\nbody is laid on its own, so several land on the origin together; a part of a 3MF object\n(`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever\nthis says. Default: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;objects&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/MeshObjects&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;3MF only: `body` is one object per body; `component` is one object for each placed\ncomponent with two or more bodies, with those bodies as its parts, so a slicer loads them as\none object with parts (other bodies stay objects of their own). `component` is refused for\nother formats. Default: body.&quot;
-    },
-    &quot;path&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/MeshPath&quot;,
-      &quot;description&quot;: &quot;The file to write: not blank, fewer than 4096 UTF-8 bytes.&quot;
-    },
-    &quot;quality&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/MeshQualityParam&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine`\nor `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#x27;s size. Default: standard.&quot;
-    },
-    &quot;single_instance&quot;: {
-      &quot;description&quot;: &quot;Read only when `slicer` is given: true opens the file in the window the slicer already has\nopen, for slicers that load files that way (see `file.send_to_slicer`). Default: true.&quot;
-    },
-    &quot;slicer&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;A slicer to send the saved file to, after it is written where `path` says, through the\nsame steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path\nit lists, or a program the user added under Custom…. A slicer that has to be started first\nis waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer`\nor a Send to App workflow. Default: none.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;path&quot;
-  ],
-  &quot;title&quot;: &quot;SaveMeshParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `file.save_mesh` returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>bytes</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>Its size in bytes.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>format</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The format written: StlBinary, StlAscii, ThreeMf or ThreeMfTagged.</td></tr><tr><td><code>path</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The file written, as given.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>print_faces</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>With `slicer` or `lay_on_print_faces` only: the bodies that were saved laid on their print face.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>slicer</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The slicer&#x27;s name: the file was opened there.</td></tr><tr><td><code>slicer_error</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Why the program would not open the file. The file is saved either way.</td></tr><tr><td><code>slicer_timeout</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The slicer&#x27;s name: it was started but was not ready within 10 seconds, so the file was<br>not sent. The file is saved.</td></tr><tr><td><code>starting</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The slicer&#x27;s name: the slicer had to be started first and was not ready (never for<br>`file.save_mesh`, which waits for it).</td></tr><tr><td><code>warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>With `slicer` or `lay_on_print_faces` only: a warning for each body that has a print face but<br>was saved as it lies.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `file.save_mesh` returns.&quot;,
-  &quot;properties&quot;: {
-    &quot;bytes&quot;: {
-      &quot;description&quot;: &quot;Its size in bytes.&quot;,
-      &quot;format&quot;: &quot;uint&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;format&quot;: {
-      &quot;description&quot;: &quot;The format written: StlBinary, StlAscii, ThreeMf or ThreeMfTagged.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;path&quot;: {
-      &quot;description&quot;: &quot;The file written, as given.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;print_faces&quot;: {
-      &quot;description&quot;: &quot;With `slicer` or `lay_on_print_faces` only: the bodies that were saved laid on their print face.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;slicer&quot;: {
-      &quot;description&quot;: &quot;The slicer&#x27;s name: the file was opened there.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;slicer_error&quot;: {
-      &quot;description&quot;: &quot;Why the program would not open the file. The file is saved either way.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;slicer_timeout&quot;: {
-      &quot;description&quot;: &quot;The slicer&#x27;s name: it was started but was not ready within 10 seconds, so the file was\nnot sent. The file is saved.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;starting&quot;: {
-      &quot;description&quot;: &quot;The slicer&#x27;s name: the slicer had to be started first and was not ready (never for\n`file.save_mesh`, which waits for it).&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;warnings&quot;: {
-      &quot;description&quot;: &quot;With `slicer` or `lay_on_print_faces` only: a warning for each body that has a print face but\nwas saved as it lies.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;path&quot;,
-    &quot;bytes&quot;,
-    &quot;format&quot;
-  ],
-  &quot;title&quot;: &quot;SaveMeshResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>path; format?: stl|3mf|3mf-tagged (default from the extension, else stl; 3mf-tagged: docs/formats/3mf-face-tags.md); bodies?: [names] (default: all); ascii?: bool (STL); slicer?: id or name from file.slicers, the program path it lists, or a program the user added under Custom… (send the saved file there, through the same steps as file.send_to_slicer: a slicer that has to be started first is waited for; may be deprecated later in favour of file.send_to_slicer or a Send to App workflow, kept for scripts); single_instance?: bool (default true; see file.send_to_slicer); quality?: standard|fine|finest (STL, OBJ and 3MF: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#x27;s size; default standard); objects?: body|component (3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts); lay_on_print_faces?: bool (default false: each body with a print face (body.print_face) is saved laid on it; a file sent to `slicer` is laid on them whatever this says)</pre><p><a href="file.save_mesh.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;mesh_export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;FILES&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;INSERT&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/file.save_mesh.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/file.save_mesh.html">0.49.0</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.48.1/commands/file.save_mesh.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/file.save_mesh.html">0.45.0</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td>0.43.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/file.save_mesh.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/file.save_mesh.html">0.42.0</a></li><li><a href="../../0.45.0/commands/file.save_mesh.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.save_mesh.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.save_mesh.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.save_mesh.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.43.0/" aria-current="true">0.43.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=assembly#commands"><span>assembly</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=body#commands"><span>body</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=browser#commands"><span>browser</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=canvas#commands"><span>canvas</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=config#commands"><span>config</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=construct#commands"><span>construct</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=document#commands"><span>document</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=file#commands" aria-current="true"><span>file</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=frame#commands"><span>frame</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=inspect#commands"><span>inspect</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=mesh#commands"><span>mesh</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=motion#commands"><span>motion</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=occurrence#commands"><span>occurrence</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=parts#commands"><span>parts</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=plugin#commands"><span>plugin</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=select#commands"><span>select</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=sheet#commands"><span>sheet</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=sketch#commands"><span>sketch</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=tab#commands"><span>tab</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=ui#commands"><span>ui</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/?namespace=view#commands"><span>view</span><small>45</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.43.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/dev/solidcraft/0.43.0/">0.43.0</a></nav>
+  <h1>file.save_mesh</h1>
+  
+  
+  <div class="reference-markdown"><p>Save As Mesh</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/file.save_mesh.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/describe/file.save_mesh.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>MeshPath</code></td>
+					<td>Yes</td>
+					<td>The file to write: not blank, fewer than 4096 UTF-8 bytes.</td>
+			</tr>
+			<tr>
+					<td><code>ascii</code></td>
+					<td><code>not specified</code></td>
+					<td>No</td>
+					<td>STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false.</td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>MeshBodies | null</code></td>
+					<td>No</td>
+					<td>The bodies to save, by name. Default: every body.</td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><code>MeshFormat | null</code></td>
+					<td>No</td>
+					<td>The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl.</td>
+			</tr>
+			<tr>
+					<td><code>lay_on_print_faces</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>objects</code></td>
+					<td><code>MeshObjects | null</code></td>
+					<td>No</td>
+					<td>3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body.</td>
+			</tr>
+			<tr>
+					<td><code>quality</code></td>
+					<td><code>MeshQualityParam | null</code></td>
+					<td>No</td>
+					<td>How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&rsquo;s size. Default: standard.</td>
+			</tr>
+			<tr>
+					<td><code>single_instance</code></td>
+					<td><code>not specified</code></td>
+					<td>No</td>
+					<td>Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true.</td>
+			</tr>
+			<tr>
+					<td><code>slicer</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none.; default: <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
+    <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>MeshBodies</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-format">Structure: <code>format</code><span class="hx:absolute hx:-mt-20" id="structure-format"></span>
+    <a href="#structure-format" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>MeshFormat</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-objects">Structure: <code>objects</code><span class="hx:absolute hx:-mt-20" id="structure-objects"></span>
+    <a href="#structure-objects" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>MeshObjects</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-quality">Structure: <code>quality</code><span class="hx:absolute hx:-mt-20" id="structure-quality"></span>
+    <a href="#structure-quality" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>MeshQualityParam</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="meshbodies"><code>MeshBodies</code><span class="hx:absolute hx:-mt-20" id="meshbodies"></span>
+    <a href="#meshbodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| array&lt;string&gt;</code></p>
+<p>A body name, or a list of body names (at most 10000).</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code></li>
+<li><code>anyOf 2</code> — <code>array&lt;string&gt;</code>: maxItems: <code>10000</code>
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="meshformat"><code>MeshFormat</code><span class="hx:absolute hx:-mt-20" id="meshformat"></span>
+    <a href="#meshformat" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>stl, 3mf or 3mf-tagged, in any case.; pattern: <code>&quot;^([Ss][Tt][Ll]\|3[Mm][Ff]\|3[Mm][Ff]-[Tt][Aa][Gg][Gg][Ee][Dd])$&quot;</code></p>
+<h4 data-hextra-search-id="meshobjects"><code>MeshObjects</code><span class="hx:absolute hx:-mt-20" id="meshobjects"></span>
+    <a href="#meshobjects" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>body (one object per body) or component (one object for each placed component with two or more bodies, with those bodies as its parts). Lower case only.; enum: <code>[&quot;body&quot;, &quot;component&quot;]</code></p>
+<h4 data-hextra-search-id="meshpath"><code>MeshPath</code><span class="hx:absolute hx:-mt-20" id="meshpath"></span>
+    <a href="#meshpath" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>The file to write: not blank, fewer than 4096 UTF-8 bytes.; maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></p>
+<h4 data-hextra-search-id="meshqualityparam"><code>MeshQualityParam</code><span class="hx:absolute hx:-mt-20" id="meshqualityparam"></span>
+    <a href="#meshqualityparam" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>standard (a chord tolerance of 2e-4 of each body&rsquo;s size), fine (5e-5) or finest (1e-5), in any case.; pattern: <code>&quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ss][Tt][Aa][Nn][Dd][Aa][Rr][Dd]\|[Ff][Ii][Nn][Ee]\|[Ff][Ii][Nn][Ee][Ss][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;</code></p>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MeshBodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">10000</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A body name, or a list of body names (at most 10000).&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MeshFormat&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;stl, 3mf or 3mf-tagged, in any case.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^([Ss][Tt][Ll]|3[Mm][Ff]|3[Mm][Ff]-[Tt][Aa][Gg][Gg][Ee][Dd])$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MeshObjects&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;body (one object per body) or component (one object for each placed component with two or more bodies, with those bodies as its parts). Lower case only.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MeshPath&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file to write: not blank, fewer than 4096 UTF-8 bytes.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4095</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MeshQualityParam&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;standard (a chord tolerance of 2e-4 of each body&#39;s size), fine (5e-5) or finest (1e-5), in any case.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ss][Tt][Aa][Nn][Dd][Aa][Rr][Dd]|[Ff][Ii][Nn][Ee]|[Ff][Ii][Nn][Ee][Ss][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;allOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;not&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;stl&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;Stl&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;sTl&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;STl&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;stL&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;StL&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;sTL&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;STL&#34;</span>
+</span></span><span style="display:flex;"><span>                ]
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;format&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;ascii&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary.\nDefault: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;not&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;slicer&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;slicer&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;single_instance&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Read only when `slicer` is given: true opens the file in the window the slicer already has\nopen, for slicers that load files that way (see `file.send_to_slicer`). Default: true.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ascii&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary.\nDefault: false.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MeshBodies&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies to save, by name. Default: every body.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MeshFormat&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each\ntriangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf`\ngives 3mf), else stl.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;lay_on_print_faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;True saves each body with a print face (`body.print_face`) laid on it, as a slicer export\nlays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each\nbody is laid on its own, so several land on the origin together; a part of a 3MF object\n(`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever\nthis says. Default: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;objects&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MeshObjects&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF only: `body` is one object per body; `component` is one object for each placed\ncomponent with two or more bodies, with those bodies as its parts, so a slicer loads them as\none object with parts (other bodies stay objects of their own). `component` is refused for\nother formats. Default: body.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MeshPath&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file to write: not blank, fewer than 4096 UTF-8 bytes.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;quality&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MeshQualityParam&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine`\nor `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#39;s size. Default: standard.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;single_instance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Read only when `slicer` is given: true opens the file in the window the slicer already has\nopen, for slicers that load files that way (see `file.send_to_slicer`). Default: true.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slicer&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A slicer to send the saved file to, after it is written where `path` says, through the\nsame steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path\nit lists, or a program the user added under Custom…. A slicer that has to be started first\nis waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer`\nor a Send to App workflow. Default: none.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;path&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;SaveMeshParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `file.save_mesh` returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>bytes</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>Its size in bytes.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The format written: StlBinary, StlAscii, ThreeMf or ThreeMfTagged.</td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The file written, as given.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+			<tr>
+					<td><code>print_faces</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>With `slicer` or `lay_on_print_faces` only: the bodies that were saved laid on their print face.</td>
+			</tr>
+			<tr>
+					<td><code>slicer</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The slicer&rsquo;s name: the file was opened there.</td>
+			</tr>
+			<tr>
+					<td><code>slicer_error</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Why the program would not open the file. The file is saved either way.</td>
+			</tr>
+			<tr>
+					<td><code>slicer_timeout</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The slicer&rsquo;s name: it was started but was not ready within 10 seconds, so the file was not sent. The file is saved.</td>
+			</tr>
+			<tr>
+					<td><code>starting</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The slicer&rsquo;s name: the slicer had to be started first and was not ready (never for `file.save_mesh`, which waits for it).</td>
+			</tr>
+			<tr>
+					<td><code>warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>With `slicer` or `lay_on_print_faces` only: a warning for each body that has a print face but was saved as it lies.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-print_faces">Structure: <code>print_faces</code><span class="hx:absolute hx:-mt-20" id="structure-print_faces"></span>
+    <a href="#structure-print_faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-warnings">Structure: <code>warnings</code><span class="hx:absolute hx:-mt-20" id="structure-warnings"></span>
+    <a href="#structure-warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `file.save_mesh` returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bytes&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its size in bytes.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The format written: StlBinary, StlAscii, ThreeMf or ThreeMfTagged.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file written, as given.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;print_faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With `slicer` or `lay_on_print_faces` only: the bodies that were saved laid on their print face.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slicer&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The slicer&#39;s name: the file was opened there.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slicer_error&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why the program would not open the file. The file is saved either way.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slicer_timeout&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The slicer&#39;s name: it was started but was not ready within 10 seconds, so the file was\nnot sent. The file is saved.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;starting&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The slicer&#39;s name: the slicer had to be started first and was not ready (never for\n`file.save_mesh`, which waits for it).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With `slicer` or `lay_on_print_faces` only: a warning for each body that has a print face but\nwas saved as it lies.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;path&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;bytes&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;format&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;SaveMeshResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>path; format?: stl|3mf|3mf-tagged (default from the extension, else stl; 3mf-tagged: docs/formats/3mf-face-tags.md); bodies?: [names] (default: all); ascii?: bool (STL); slicer?: id or name from file.slicers, the program path it lists, or a program the user added under Custom… (send the saved file there, through the same steps as file.send_to_slicer: a slicer that has to be started first is waited for; may be deprecated later in favour of file.send_to_slicer or a Send to App workflow, kept for scripts); single_instance?: bool (default true; see file.send_to_slicer); quality?: standard|fine|finest (STL, OBJ and 3MF: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#39;s size; default standard); objects?: body|component (3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts); lay_on_print_faces?: bool (default false: each body with a print face (body.print_face) is saved laid on it; a file sent to `slicer` is laid on them whatever this says)</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;mesh_export&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;file.save_mesh&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Save As Mesh&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;FILES&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;path; format?: stl|3mf|3mf-tagged (default from the extension, else stl; 3mf-tagged: docs/formats/3mf-face-tags.md); bodies?: [names] (default: all); ascii?: bool (STL); slicer?: id or name from file.slicers, the program path it lists, or a program the user added under Custom… (send the saved file there, through the same steps as file.send_to_slicer: a slicer that has to be started first is waited for; may be deprecated later in favour of file.send_to_slicer or a Send to App workflow, kept for scripts); single_instance?: bool (default true; see file.send_to_slicer); quality?: standard|fine|finest (STL, OBJ and 3MF: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#39;s size; default standard); objects?: body|component (3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts); lay_on_print_faces?: bool (default false: each body with a print face (body.print_face) is saved laid on it; a file sent to `slicer` is laid on them whatever this says)&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;INSERT&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.50.0/commands/file.save_mesh.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.49.0/commands/file.save_mesh.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.48.1/commands/file.save_mesh.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.45.0/commands/file.save_mesh.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td>0.43.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.42.0/commands/file.save_mesh.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

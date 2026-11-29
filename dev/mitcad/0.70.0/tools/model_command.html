@@ -8,15 +8,19 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad model_command – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/tools/model_command.html" itemprop="url" />
+<title>model_command – CAD Reference</title>
+  <meta name="description" content="Tools · headless MCP
+Native JSON Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: “as”: “&lt;name&gt;” names it, {“ref”: “&lt;name&gt;.&lt;path&gt;”} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (“as”: “l1”) and a later entry takes its result with {“ref”: “l1.end”} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (“w/2”) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document’s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {“guide”: “bug-reporting”}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/tools/model_command.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad model_command">
+<meta property="og:title" content="model_command">
 <meta
   property="og:description"
   content="
     
-      
+      Tools · headless MCP
+Native JSON
+
+Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: &ldquo;as&rdquo;: &ldquo;&lt;name&gt;&rdquo; names it, {&ldquo;ref&rdquo;: &ldquo;&lt;name&gt;.&lt;path&gt;&rdquo;} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (&ldquo;as&rdquo;: &ldquo;l1&rdquo;) and a later entry takes its result with {&ldquo;ref&rdquo;: &ldquo;l1.end&rdquo;} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (&ldquo;w/2&rdquo;) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document&rsquo;s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {&ldquo;guide&rdquo;: &ldquo;bug-reporting&rdquo;}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.
     
   ">
 <meta
@@ -29,12 +33,17 @@
 
 
 
-	<meta itemprop="name" content="Mitcad model_command">
+	<meta itemprop="name" content="model_command">
+	<meta itemprop="description" content="Tools · headless MCP
+Native JSON Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: “as”: “&lt;name&gt;” names it, {“ref”: “&lt;name&gt;.&lt;path&gt;”} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (“as”: “l1”) and a later entry takes its result with {“ref”: “l1.end”} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (“w/2”) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document’s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {“guide”: “bug-reporting”}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.">
+	<meta itemprop="wordCount" content="664">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad model_command">
+	<meta name="twitter:title" content="model_command">
+	<meta name="twitter:description" content="Tools · headless MCP
+Native JSON Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: “as”: “&lt;name&gt;” names it, {“ref”: “&lt;name&gt;.&lt;path&gt;”} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (“as”: “l1”) and a later entry takes its result with {“ref”: “l1.end”} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (“w/2”) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document’s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {“guide”: “bug-reporting”}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,56 +152,164 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="model_command.json">Native JSON</a></nav><h1>model_command</h1><p>tools · Mitcad 0.70.0 · headless MCP</p><p>Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first.
-Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: &quot;as&quot;: &quot;&lt;name&gt;&quot; names it, {&quot;ref&quot;: &quot;&lt;name&gt;.&lt;path&gt;&quot;} reads it (see the Array section of model_reference). Query only for topology no result gives.
-Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (&quot;as&quot;: &quot;l1&quot;) and a later entry takes its result with {&quot;ref&quot;: &quot;l1.end&quot;} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (&quot;w/2&quot;) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint.
-Result: the document&#x27;s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them).
-Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {&quot;guide&quot;: &quot;bug-reporting&quot;}.
-Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.</p><section class="api-section" id="mcp-input-schema"><h2>MCP input schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>command</code><br><span class="required-badge">Required</span></td><td><code>object | array</code></td><td>One JSON command object {&quot;cmd&quot;: &quot;&lt;name&gt;&quot;, ...its fields}, for example {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {...}}, or an array of them run in order. JSON numbers are millimeters and radians; write &quot;90 deg&quot; for degrees. They are millimeters in a design in any length unit (the document query&#x27;s units.length): convert a length the user gives in the design&#x27;s unit, or write it as text, which is read in that unit (&quot;0.875&quot;, &quot;0.875 in&quot;). model_reference gives each command&#x27;s fields.<div class="field-notes">minItems: <code>1</code><br>maxItems: <code>1000</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> </li></ul></details></td></tr><tr><td><code>document</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Explicit document handle returned by document_create or document_open<div class="field-notes">minLength: <code>1</code><br>maxLength: <code>256</code></div></td></tr><tr><td><code>hints</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Short modeling guidance for features added or edited by this call; false omits it<div class="field-notes">Default: <code>true</code></div></td></tr><tr><td><code>timeline</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&#x27;s state<div class="field-notes">Default: <code>&quot;changed&quot;</code><br>Values: <code>&quot;changed&quot;</code>, <code>&quot;full&quot;</code>, <code>&quot;none&quot;</code></div></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact MCP input schema (JSON)</summary><pre>{
-  &quot;additionalProperties&quot;: false,
-  &quot;properties&quot;: {
-    &quot;command&quot;: {
-      &quot;description&quot;: &quot;One JSON command object {\&quot;cmd\&quot;: \&quot;&lt;name&gt;\&quot;, ...its fields}, for example {\&quot;cmd\&quot;: \&quot;add_feature\&quot;, \&quot;def\&quot;: {...}}, or an array of them run in order. JSON numbers are millimeters and radians; write \&quot;90 deg\&quot; for degrees. They are millimeters in a design in any length unit (the document query&#x27;s units.length): convert a length the user gives in the design&#x27;s unit, or write it as text, which is read in that unit (\&quot;0.875\&quot;, \&quot;0.875 in\&quot;). model_reference gives each command&#x27;s fields.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;maxItems&quot;: 1000,
-      &quot;minItems&quot;: 1,
-      &quot;type&quot;: [
-        &quot;object&quot;,
-        &quot;array&quot;
-      ]
-    },
-    &quot;document&quot;: {
-      &quot;description&quot;: &quot;Explicit document handle returned by document_create or document_open&quot;,
-      &quot;maxLength&quot;: 256,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;hints&quot;: {
-      &quot;default&quot;: true,
-      &quot;description&quot;: &quot;Short modeling guidance for features added or edited by this call; false omits it&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;timeline&quot;: {
-      &quot;default&quot;: &quot;changed&quot;,
-      &quot;description&quot;: &quot;changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&#x27;s state&quot;,
-      &quot;enum&quot;: [
-        &quot;changed&quot;,
-        &quot;full&quot;,
-        &quot;none&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;document&quot;,
-    &quot;command&quot;
-  ],
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools" aria-current="true"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>model_command</h1>
+  
+  
+  <div class="reference-markdown"><p>Tools · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/tools/model_command.json">Native JSON</a>
+</p>
+<p>Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: &ldquo;as&rdquo;: &ldquo;&lt;name&gt;&rdquo; names it, {&ldquo;ref&rdquo;: &ldquo;&lt;name&gt;.&lt;path&gt;&rdquo;} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (&ldquo;as&rdquo;: &ldquo;l1&rdquo;) and a later entry takes its result with {&ldquo;ref&rdquo;: &ldquo;l1.end&rdquo;} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (&ldquo;w/2&rdquo;) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document&rsquo;s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {&ldquo;guide&rdquo;: &ldquo;bug-reporting&rdquo;}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.</p>
+<h2 data-hextra-search-id="mcp-inputschema">MCP inputSchema<span class="hx:absolute hx:-mt-20" id="mcp-inputschema"></span>
+    <a href="#mcp-inputschema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>command</code></td>
+					<td><code>object | array</code></td>
+					<td>Yes</td>
+					<td>One JSON command object {&ldquo;cmd&rdquo;: &ldquo;&lt;name&gt;&rdquo;, &hellip;its fields}, for example {&ldquo;cmd&rdquo;: &ldquo;add_feature&rdquo;, &ldquo;def&rdquo;: {&hellip;}}, or an array of them run in order. JSON numbers are millimeters and radians; write &ldquo;90 deg&rdquo; for degrees. They are millimeters in a design in any length unit (the document query&rsquo;s units.length): convert a length the user gives in the design&rsquo;s unit, or write it as text, which is read in that unit (&ldquo;0.875&rdquo;, &ldquo;0.875 in&rdquo;). model_reference gives each command&rsquo;s fields.; minItems: <code>1</code>; maxItems: <code>1000</code></td>
+			</tr>
+			<tr>
+					<td><code>document</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Explicit document handle returned by document_create or document_open; minLength: <code>1</code>; maxLength: <code>256</code></td>
+			</tr>
+			<tr>
+					<td><code>hints</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Short modeling guidance for features added or edited by this call; false omits it; default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>timeline</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&rsquo;s state; default: <code>&quot;changed&quot;</code>; enum: <code>[&quot;changed&quot;, &quot;full&quot;, &quot;none&quot;]</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-command">Structure: <code>command</code><span class="hx:absolute hx:-mt-20" id="structure-command"></span>
+    <a href="#structure-command" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-mcp-inputschema">Exact MCP inputSchema<span class="hx:absolute hx:-mt-20" id="exact-mcp-inputschema"></span>
+    <a href="#exact-mcp-inputschema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;command&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One JSON command object {\&#34;cmd\&#34;: \&#34;&lt;name&gt;\&#34;, ...its fields}, for example {\&#34;cmd\&#34;: \&#34;add_feature\&#34;, \&#34;def\&#34;: {...}}, or an array of them run in order. JSON numbers are millimeters and radians; write \&#34;90 deg\&#34; for degrees. They are millimeters in a design in any length unit (the document query&#39;s units.length): convert a length the user gives in the design&#39;s unit, or write it as text, which is read in that unit (\&#34;0.875\&#34;, \&#34;0.875 in\&#34;). model_reference gives each command&#39;s fields.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">1000</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;document&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Explicit document handle returned by document_create or document_open&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">256</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;hints&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Short modeling guidance for features added or edited by this call; false omits it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;timeline&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;changed&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&#39;s state&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;changed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;full&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;none&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;document&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;command&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

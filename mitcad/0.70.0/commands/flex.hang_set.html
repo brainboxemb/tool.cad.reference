@@ -8,15 +8,148 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad flex.hang_set – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/flex.hang_set.html" itemprop="url" />
+<title>flex.hang_set – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Hanging cables
+Schema-only JSON Native command JSON Schema Changes the hanging item’s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {“section”: “Hanging cables (mitcad#1713)”}. Its reference: model_reference {“command”: “flex.hang_set”}.
+Field Type Required here Description / constraints cmd &#34;flex.hang_set&#34; Yes damping number No How strongly the air holds it back, 0 to 1; minimum: 0; maximum: 1 length number No The item’s length, mm; exclusiveMinimum: 0 pins array&lt;string&gt; No The nodes pinned; the others are let go Structure: pins Array item — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;length&#34;: 320 }, { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;damping&#34;: 0.3, &#34;pins&#34;: [ &#34;n1&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the hanging item&#39;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&#34;section\&#34;: \&#34;Hanging cables (mitcad#1713)\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;flex.hang_set\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;length&#34;: 320 }, { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;damping&#34;: 0.3, &#34;pins&#34;: [ &#34;n1&#34; ] } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;flex.hang_set&#34; }, &#34;damping&#34;: { &#34;description&#34;: &#34;How strongly the air holds it back, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;length&#34;: { &#34;description&#34;: &#34;The item&#39;s length, mm&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;pins&#34;: { &#34;description&#34;: &#34;The nodes pinned; the others are let go&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;flex.hang_set&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/flex.hang_set.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad flex.hang_set">
+<meta property="og:title" content="flex.hang_set">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Hanging cables
+Schema-only JSON
+
+Native command JSON Schema
+    Changes the hanging item&rsquo;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {&ldquo;section&rdquo;: &ldquo;Hanging cables (mitcad#1713)&rdquo;}. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;flex.hang_set&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;flex.hang_set&quot;
+					Yes
+					
+			
+			
+					damping
+					number
+					No
+					How strongly the air holds it back, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					length
+					number
+					No
+					The item&rsquo;s length, mm; exclusiveMinimum: 0
+			
+			
+					pins
+					array&lt;string&gt;
+					No
+					The nodes pinned; the others are let go
+			
+	
+
+Structure: pins
+    
+Array item — string
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;flex.hang_set&#34;,
+    &#34;length&#34;: 320
+  },
+  {
+    &#34;cmd&#34;: &#34;flex.hang_set&#34;,
+    &#34;damping&#34;: 0.3,
+    &#34;pins&#34;: [
+      &#34;n1&#34;
+    ]
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes the hanging item&#39;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&#34;section\&#34;: \&#34;Hanging cables (mitcad#1713)\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;flex.hang_set\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;flex.hang_set&#34;,
+      &#34;length&#34;: 320
+    },
+    {
+      &#34;cmd&#34;: &#34;flex.hang_set&#34;,
+      &#34;damping&#34;: 0.3,
+      &#34;pins&#34;: [
+        &#34;n1&#34;
+      ]
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;flex.hang_set&#34;
+    },
+    &#34;damping&#34;: {
+      &#34;description&#34;: &#34;How strongly the air holds it back, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;length&#34;: {
+      &#34;description&#34;: &#34;The item&#39;s length, mm&#34;,
+      &#34;exclusiveMinimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;pins&#34;: {
+      &#34;description&#34;: &#34;The nodes pinned; the others are let go&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;flex.hang_set&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +162,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad flex.hang_set">
+	<meta itemprop="name" content="flex.hang_set">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Hanging cables
+Schema-only JSON Native command JSON Schema Changes the hanging item’s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {“section”: “Hanging cables (mitcad#1713)”}. Its reference: model_reference {“command”: “flex.hang_set”}.
+Field Type Required here Description / constraints cmd &#34;flex.hang_set&#34; Yes damping number No How strongly the air holds it back, 0 to 1; minimum: 0; maximum: 1 length number No The item’s length, mm; exclusiveMinimum: 0 pins array&lt;string&gt; No The nodes pinned; the others are let go Structure: pins Array item — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;length&#34;: 320 }, { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;damping&#34;: 0.3, &#34;pins&#34;: [ &#34;n1&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the hanging item&#39;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&#34;section\&#34;: \&#34;Hanging cables (mitcad#1713)\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;flex.hang_set\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;length&#34;: 320 }, { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;damping&#34;: 0.3, &#34;pins&#34;: [ &#34;n1&#34; ] } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;flex.hang_set&#34; }, &#34;damping&#34;: { &#34;description&#34;: &#34;How strongly the air holds it back, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;length&#34;: { &#34;description&#34;: &#34;The item&#39;s length, mm&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;pins&#34;: { &#34;description&#34;: &#34;The nodes pinned; the others are let go&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;flex.hang_set&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="917">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad flex.hang_set">
+	<meta name="twitter:title" content="flex.hang_set">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Hanging cables
+Schema-only JSON Native command JSON Schema Changes the hanging item’s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {“section”: “Hanging cables (mitcad#1713)”}. Its reference: model_reference {“command”: “flex.hang_set”}.
+Field Type Required here Description / constraints cmd &#34;flex.hang_set&#34; Yes damping number No How strongly the air holds it back, 0 to 1; minimum: 0; maximum: 1 length number No The item’s length, mm; exclusiveMinimum: 0 pins array&lt;string&gt; No The nodes pinned; the others are let go Structure: pins Array item — string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;length&#34;: 320 }, { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;damping&#34;: 0.3, &#34;pins&#34;: [ &#34;n1&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the hanging item&#39;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&#34;section\&#34;: \&#34;Hanging cables (mitcad#1713)\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;flex.hang_set\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;length&#34;: 320 }, { &#34;cmd&#34;: &#34;flex.hang_set&#34;, &#34;damping&#34;: 0.3, &#34;pins&#34;: [ &#34;n1&#34; ] } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;flex.hang_set&#34; }, &#34;damping&#34;: { &#34;description&#34;: &#34;How strongly the air holds it back, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;length&#34;: { &#34;description&#34;: &#34;The item&#39;s length, mm&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;pins&#34;: { &#34;description&#34;: &#34;The nodes pinned; the others are let go&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;flex.hang_set&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,96 +285,225 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="flex.hang_set.json">Native JSON</a></nav><h1>flex.hang_set</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Hanging cables</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/flex.hang_set.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes the hanging item&#x27;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {&quot;section&quot;: &quot;Hanging cables (mitcad#1713)&quot;}. Its reference: model_reference {&quot;command&quot;: &quot;flex.hang_set&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;flex.hang_set&quot;</code></td><td></td></tr><tr><td><code>damping</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>How strongly the air holds it back, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>length</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>The item&#x27;s length, mm</td></tr><tr><td><code>pins</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The nodes pinned; the others are let go<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;flex.hang_set&quot;,
-    &quot;length&quot;: 320
-  },
-  {
-    &quot;cmd&quot;: &quot;flex.hang_set&quot;,
-    &quot;damping&quot;: 0.3,
-    &quot;pins&quot;: [
-      &quot;n1&quot;
-    ]
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes the hanging item&#x27;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&quot;section\&quot;: \&quot;Hanging cables (mitcad#1713)\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;flex.hang_set\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;flex.hang_set&quot;,
-      &quot;length&quot;: 320
-    },
-    {
-      &quot;cmd&quot;: &quot;flex.hang_set&quot;,
-      &quot;damping&quot;: 0.3,
-      &quot;pins&quot;: [
-        &quot;n1&quot;
-      ]
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;flex.hang_set&quot;
-    },
-    &quot;damping&quot;: {
-      &quot;description&quot;: &quot;How strongly the air holds it back, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;length&quot;: {
-      &quot;description&quot;: &quot;The item&#x27;s length, mm&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;pins&quot;: {
-      &quot;description&quot;: &quot;The nodes pinned; the others are let go&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;flex.hang_set&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Hanging cables</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>flex.hang_set</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/flex.hang_set.json">Native JSON</a>
+</p>
+<p>Hanging cables</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/flex.hang_set.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes the hanging item&rsquo;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {&ldquo;section&rdquo;: &ldquo;Hanging cables (mitcad#1713)&rdquo;}. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;flex.hang_set&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>flex.hang_set</code></td>
-<td><code>pins</code> (the ids of the nodes pinned; the others let go), <code>length</code> (the item's length, mm), <code>damping</code> (0 to 1), one or more of them</td>
-<td>the hanging item: a new length spreads the chain evenly along where it is now, its pinned points where they are; a new damping holds it back from the next step on. Refused with none of them (<code>flex.hang_set takes pins, a length, a damping or more of them</code>) and for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;flex.hang_set&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>damping</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>How strongly the air holds it back, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>length</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>The item&rsquo;s length, mm; exclusiveMinimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>pins</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The nodes pinned; the others are let go</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Hanging cables</h2>
-<ul>
+<h3 data-hextra-search-id="structure-pins">Structure: <code>pins</code><span class="hx:absolute hx:-mt-20" id="structure-pins"></span>
+    <a href="#structure-pins" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;flex.hang_set&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">320</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;flex.hang_set&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;damping&#34;</span>: <span style="color:#ae81ff">0.3</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pins&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;n1&#34;</span>
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes the hanging item&#39;s pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&#34;section\&#34;: \&#34;Hanging cables (mitcad#1713)\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;flex.hang_set\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;flex.hang_set&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">320</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;flex.hang_set&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;damping&#34;</span>: <span style="color:#ae81ff">0.3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pins&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;n1&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;flex.hang_set&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;damping&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How strongly the air holds it back, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;length&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The item&#39;s length, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pins&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The nodes pinned; the others are let go&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;flex.hang_set&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Hanging cables</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>flex.hang_set</code></td>
+					<td><code>pins</code> (the ids of the nodes pinned; the others let go), <code>length</code> (the item&rsquo;s length, mm), <code>damping</code> (0 to 1), one or more of them</td>
+					<td>the hanging item: a new length spreads the chain evenly along where it is now, its pinned points where they are; a new damping holds it back from the next step on. Refused with none of them (<code>flex.hang_set takes pins, a length, a damping or more of them</code>) and for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="hanging-cables">Hanging cables<span class="hx:absolute hx:-mt-20" id="hanging-cables"></span>
+    <a href="#hanging-cables" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>
 <p><strong>The chain.</strong> Its centre line as points at even steps (a segment is
-twice the section's resting distance, at most half its bend radius, and
-there are at most 400 of them), as long as the item's route when it is
+twice the section&rsquo;s resting distance, at most half its bend radius, and
+there are at most 400 of them), as long as the item&rsquo;s route when it is
 let hang. The length stays as it is unless <code>flex.hang_set</code> sets it.</p>
 </li>
 <li>
-<p><strong>Pins.</strong> Each node is a point of the chain (its ends the chain's
+<p><strong>Pins.</strong> Each node is a point of the chain (its ends the chain&rsquo;s
 ends). By default (<code>flex.hang</code> without <code>pins</code>) both ends are pinned,
 and so is every node attached to a face, an edge, a point or a port (a
 clip: it stays attached to what it is attached to; one whose
@@ -244,18 +515,18 @@ the port. Every other point is free.</p>
 </li>
 <li>
 <p><strong>Damping.</strong> It settles as a real hose does, with a slight swing: the
-air holds every point back, as strongly as the session's <code>damping</code> says
+air holds every point back, as strongly as the session&rsquo;s <code>damping</code> says
 (0 to 1, 0.5 by default; given with <code>flex.hang</code>, changed with
 <code>flex.hang_set</code>, for a panel to set): its velocity falls by
 e^-(damping × 12) each second while it swings, and by up to
 e^-(damping × 48) as the whole chain slows below 30 times its rest speed
 (below), so that its last small swings die out (the default: 6 per
 second, a slight overshoot; it rests within about two seconds). 0 is no
-air at all: it swings on. Besides, whatever the damping, the item's own
-material damps its short wiggles (the rate of each joint's change of
-bend, by e^-60 a second; nothing of the chain's swing as a whole), and a
+air at all: it swings on. Besides, whatever the damping, the item&rsquo;s own
+material damps its short wiggles (the rate of each joint&rsquo;s change of
+bend, by e^-60 a second; nothing of the chain&rsquo;s swing as a whole), and a
 push off an obstacle gives it no speed away from it (it does not
-bounce). The bending's constraint is the joint's vector x0 + x2 - 2 x1
+bounce). The bending&rsquo;s constraint is the joint&rsquo;s vector x0 + x2 - 2 x1
 with a vector of multipliers, so that a nearly straight joint puts no
 energy into the chain.</p>
 </li>
@@ -269,13 +540,16 @@ new one and its obstacles the bodies as they are after the change
 while the item hangs; <code>gravity.clear</code> lets it go. No simulation ever
 runs in a recompute. <code>flex.hang_step</code>, <code>flex.hang_set</code> and
 <code>flex.hang_cancel</code> change only the session: they run without a design
-change's work (no policy, failures or warnings before and after, no
-comments' places, no <code>recomputed</code> or <code>error</code> in their answers), so that
+change&rsquo;s work (no policy, failures or warnings before and after, no
+comments&rsquo; places, no <code>recomputed</code> or <code>error</code> in their answers), so that
 a step can run many times a second.</p>
 </li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

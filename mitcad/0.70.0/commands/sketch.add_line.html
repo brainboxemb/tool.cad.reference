@@ -8,15 +8,284 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch.add_line – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.add_line.html" itemprop="url" />
+<title>sketch.add_line – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {“command”: “sketch.add_line”}.
+Field Type Required here Description / constraints cmd &#34;sketch.add_line&#34; Yes end string | array&lt;number | string&gt; Yes Its end: an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; center string | array&lt;number | string&gt; No Its middle (midpoint): an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) centerline boolean No A centre line; default: false construction boolean No A construction line; default: false mode string No two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side); enum: [&#34;two_point&#34;, &#34;midpoint&#34;] start string | array&lt;number | string&gt; No Its start (two_point): an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) Structure: center oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: end oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: start oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;end&#34;: [ &#34;w&#34;, 0 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: [ 0, 0 ] }, { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;construction&#34;: true, &#34;end&#34;: [ 10, 20 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: &#34;p3&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_line\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;end&#34;: [ &#34;w&#34;, 0 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: [ 0, 0 ] }, { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;construction&#34;: true, &#34;end&#34;: [ 10, 20 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: &#34;p3&#34; } ], &#34;properties&#34;: { &#34;center&#34;: { &#34;description&#34;: &#34;Its middle (midpoint): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;centerline&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A centre line&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.add_line&#34; }, &#34;construction&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A construction line&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;end&#34;: { &#34;description&#34;: &#34;Its end: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;mode&#34;: { &#34;description&#34;: &#34;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&#34;, &#34;enum&#34;: [ &#34;two_point&#34;, &#34;midpoint&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;start&#34;: { &#34;description&#34;: &#34;Its start (two_point): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;end&#34; ], &#34;title&#34;: &#34;sketch.add_line&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.add_line.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch.add_line">
+<meta property="og:title" content="sketch.add_line">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.add_line&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;sketch.add_line&quot;
+					Yes
+					
+			
+			
+					end
+					string | array&lt;number | string&gt;
+					Yes
+					Its end: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h &#43; 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					center
+					string | array&lt;number | string&gt;
+					No
+					Its middle (midpoint): an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h &#43; 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})
+			
+			
+					centerline
+					boolean
+					No
+					A centre line; default: false
+			
+			
+					construction
+					boolean
+					No
+					A construction line; default: false
+			
+			
+					mode
+					string
+					No
+					two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side); enum: [&quot;two_point&quot;, &quot;midpoint&quot;]
+			
+			
+					start
+					string | array&lt;number | string&gt;
+					No
+					Its start (two_point): an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h &#43; 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})
+			
+	
+
+Structure: center
+    
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2
+
+Array item — number \| string
+
+
+
+Structure: end
+    
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2
+
+Array item — number \| string
+
+
+
+Structure: start
+    
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2
+
+Array item — number \| string
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;sketch.add_line&#34;,
+    &#34;end&#34;: [
+      &#34;w&#34;,
+      0
+    ],
+    &#34;sketch&#34;: &#34;F1&#34;,
+    &#34;start&#34;: [
+      0,
+      0
+    ]
+  },
+  {
+    &#34;cmd&#34;: &#34;sketch.add_line&#34;,
+    &#34;construction&#34;: true,
+    &#34;end&#34;: [
+      10,
+      20
+    ],
+    &#34;sketch&#34;: &#34;F1&#34;,
+    &#34;start&#34;: &#34;p3&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_line\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;sketch.add_line&#34;,
+      &#34;end&#34;: [
+        &#34;w&#34;,
+        0
+      ],
+      &#34;sketch&#34;: &#34;F1&#34;,
+      &#34;start&#34;: [
+        0,
+        0
+      ]
+    },
+    {
+      &#34;cmd&#34;: &#34;sketch.add_line&#34;,
+      &#34;construction&#34;: true,
+      &#34;end&#34;: [
+        10,
+        20
+      ],
+      &#34;sketch&#34;: &#34;F1&#34;,
+      &#34;start&#34;: &#34;p3&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;center&#34;: {
+      &#34;description&#34;: &#34;Its middle (midpoint): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;items&#34;: {
+            &#34;type&#34;: [
+              &#34;number&#34;,
+              &#34;string&#34;
+            ]
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      ]
+    },
+    &#34;centerline&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;A centre line&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.add_line&#34;
+    },
+    &#34;construction&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;A construction line&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;end&#34;: {
+      &#34;description&#34;: &#34;Its end: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;items&#34;: {
+            &#34;type&#34;: [
+              &#34;number&#34;,
+              &#34;string&#34;
+            ]
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      ]
+    },
+    &#34;mode&#34;: {
+      &#34;description&#34;: &#34;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&#34;,
+      &#34;enum&#34;: [
+        &#34;two_point&#34;,
+        &#34;midpoint&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;start&#34;: {
+      &#34;description&#34;: &#34;Its start (two_point): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;items&#34;: {
+            &#34;type&#34;: [
+              &#34;number&#34;,
+              &#34;string&#34;
+            ]
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;,
+    &#34;end&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.add_line&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +298,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch.add_line">
+	<meta itemprop="name" content="sketch.add_line">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {“command”: “sketch.add_line”}.
+Field Type Required here Description / constraints cmd &#34;sketch.add_line&#34; Yes end string | array&lt;number | string&gt; Yes Its end: an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; center string | array&lt;number | string&gt; No Its middle (midpoint): an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) centerline boolean No A centre line; default: false construction boolean No A construction line; default: false mode string No two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side); enum: [&#34;two_point&#34;, &#34;midpoint&#34;] start string | array&lt;number | string&gt; No Its start (two_point): an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) Structure: center oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: end oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: start oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;end&#34;: [ &#34;w&#34;, 0 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: [ 0, 0 ] }, { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;construction&#34;: true, &#34;end&#34;: [ 10, 20 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: &#34;p3&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_line\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;end&#34;: [ &#34;w&#34;, 0 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: [ 0, 0 ] }, { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;construction&#34;: true, &#34;end&#34;: [ 10, 20 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: &#34;p3&#34; } ], &#34;properties&#34;: { &#34;center&#34;: { &#34;description&#34;: &#34;Its middle (midpoint): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;centerline&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A centre line&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.add_line&#34; }, &#34;construction&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A construction line&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;end&#34;: { &#34;description&#34;: &#34;Its end: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;mode&#34;: { &#34;description&#34;: &#34;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&#34;, &#34;enum&#34;: [ &#34;two_point&#34;, &#34;midpoint&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;start&#34;: { &#34;description&#34;: &#34;Its start (two_point): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;end&#34; ], &#34;title&#34;: &#34;sketch.add_line&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1423">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch.add_line">
+	<meta name="twitter:title" content="sketch.add_line">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {“command”: “sketch.add_line”}.
+Field Type Required here Description / constraints cmd &#34;sketch.add_line&#34; Yes end string | array&lt;number | string&gt; Yes Its end: an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; center string | array&lt;number | string&gt; No Its middle (midpoint): an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) centerline boolean No A centre line; default: false construction boolean No A construction line; default: false mode string No two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side); enum: [&#34;two_point&#34;, &#34;midpoint&#34;] start string | array&lt;number | string&gt; No Its start (two_point): an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) Structure: center oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: end oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: start oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;end&#34;: [ &#34;w&#34;, 0 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: [ 0, 0 ] }, { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;construction&#34;: true, &#34;end&#34;: [ 10, 20 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: &#34;p3&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_line\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;end&#34;: [ &#34;w&#34;, 0 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: [ 0, 0 ] }, { &#34;cmd&#34;: &#34;sketch.add_line&#34;, &#34;construction&#34;: true, &#34;end&#34;: [ 10, 20 ], &#34;sketch&#34;: &#34;F1&#34;, &#34;start&#34;: &#34;p3&#34; } ], &#34;properties&#34;: { &#34;center&#34;: { &#34;description&#34;: &#34;Its middle (midpoint): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;centerline&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A centre line&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.add_line&#34; }, &#34;construction&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A construction line&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;end&#34;: { &#34;description&#34;: &#34;Its end: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;mode&#34;: { &#34;description&#34;: &#34;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&#34;, &#34;enum&#34;: [ &#34;two_point&#34;, &#34;midpoint&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;start&#34;: { &#34;description&#34;: &#34;Its start (two_point): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;end&#34; ], &#34;title&#34;: &#34;sketch.add_line&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,236 +421,452 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.add_line.json">Native JSON</a></nav><h1>sketch.add_line</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch.add_line.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {&quot;command&quot;: &quot;sketch.add_line&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch.add_line&quot;</code></td><td></td></tr><tr><td><code>end</code><br><span class="required-badge">Required</span></td><td><code>string | array&lt;number | string&gt;</code></td><td>Its end: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number | string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number | string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sketch (a planar sketch&#x27;s uid)</td></tr><tr><td><code>center</code><br><span class="optional-badge">Not required here</span></td><td><code>string | array&lt;number | string&gt;</code></td><td>Its middle (midpoint): an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number | string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number | string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>centerline</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>A centre line<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>construction</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>A construction line<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>mode</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)<div class="field-notes">Values: <code>&quot;two_point&quot;</code>, <code>&quot;midpoint&quot;</code></div></td></tr><tr><td><code>start</code><br><span class="optional-badge">Not required here</span></td><td><code>string | array&lt;number | string&gt;</code></td><td>Its start (two_point): an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number | string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number | string</code></span> </li></ul></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;sketch.add_line&quot;,
-    &quot;end&quot;: [
-      &quot;w&quot;,
-      0
-    ],
-    &quot;sketch&quot;: &quot;F1&quot;,
-    &quot;start&quot;: [
-      0,
-      0
-    ]
-  },
-  {
-    &quot;cmd&quot;: &quot;sketch.add_line&quot;,
-    &quot;construction&quot;: true,
-    &quot;end&quot;: [
-      10,
-      20
-    ],
-    &quot;sketch&quot;: &quot;F1&quot;,
-    &quot;start&quot;: &quot;p3&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.add_line\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;sketch.add_line&quot;,
-      &quot;end&quot;: [
-        &quot;w&quot;,
-        0
-      ],
-      &quot;sketch&quot;: &quot;F1&quot;,
-      &quot;start&quot;: [
-        0,
-        0
-      ]
-    },
-    {
-      &quot;cmd&quot;: &quot;sketch.add_line&quot;,
-      &quot;construction&quot;: true,
-      &quot;end&quot;: [
-        10,
-        20
-      ],
-      &quot;sketch&quot;: &quot;F1&quot;,
-      &quot;start&quot;: &quot;p3&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;center&quot;: {
-      &quot;description&quot;: &quot;Its middle (midpoint): an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: [
-              &quot;number&quot;,
-              &quot;string&quot;
-            ]
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ]
-    },
-    &quot;centerline&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;A centre line&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch.add_line&quot;
-    },
-    &quot;construction&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;A construction line&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;end&quot;: {
-      &quot;description&quot;: &quot;Its end: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: [
-              &quot;number&quot;,
-              &quot;string&quot;
-            ]
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ]
-    },
-    &quot;mode&quot;: {
-      &quot;description&quot;: &quot;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&quot;,
-      &quot;enum&quot;: [
-        &quot;two_point&quot;,
-        &quot;midpoint&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;start&quot;: {
-      &quot;description&quot;: &quot;Its start (two_point): an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: [
-              &quot;number&quot;,
-              &quot;string&quot;
-            ]
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;,
-    &quot;end&quot;
-  ],
-  &quot;title&quot;: &quot;sketch.add_line&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Sketch commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch.add_line</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/sketch.add_line.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/sketch.add_line.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.add_line&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch.add_line</code></td>
-<td><code>start</code>, <code>end</code> (point inputs), <code>construction</code>, <code>centerline</code>; <code>mode</code> (optional): <code>two_point</code> (the default: <code>start</code>, <code>end</code>) or <code>midpoint</code> (<code>center</code>, <code>end</code>: the line runs through <code>center</code> to <code>end</code> and as far on the other side; mitcad#1393)</td>
-<td><code>midpoint</code> makes a point at <code>center</code> (or takes the existing point given) and holds it at the line's middle with a <code>midpoint</code> constraint; <code>made</code>: the line</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.add_line&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>end</code></td>
+					<td><code>string | array&lt;number | string&gt;</code></td>
+					<td>Yes</td>
+					<td>Its end: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h + 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>center</code></td>
+					<td><code>string | array&lt;number | string&gt;</code></td>
+					<td>No</td>
+					<td>Its middle (midpoint): an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h + 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})</td>
+			</tr>
+			<tr>
+					<td><code>centerline</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>A centre line; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>construction</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>A construction line; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>mode</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side); enum: <code>[&quot;two_point&quot;, &quot;midpoint&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>start</code></td>
+					<td><code>string | array&lt;number | string&gt;</code></td>
+					<td>No</td>
+					<td>Its start (two_point): an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h + 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Midpoint lines and normal arcs</h2>
-<p><strong>Midpoint line.</strong> <code>sketch.add_line</code> with <code>&quot;mode&quot;: &quot;midpoint&quot;</code> takes the
-line's middle <code>center</code> and one end <code>end</code> (point inputs); the other end is
+<h3 data-hextra-search-id="structure-center">Structure: <code>center</code><span class="hx:absolute hx:-mt-20" id="structure-center"></span>
+    <a href="#structure-center" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number \| string&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number \| string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-end">Structure: <code>end</code><span class="hx:absolute hx:-mt-20" id="structure-end"></span>
+    <a href="#structure-end" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number \| string&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number \| string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-start">Structure: <code>start</code><span class="hx:absolute hx:-mt-20" id="structure-start"></span>
+    <a href="#structure-start" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number \| string&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number \| string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;end&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;w&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;start&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;construction&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;end&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">20</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;start&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_line\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;end&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;w&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;start&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;construction&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;end&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">20</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;start&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its middle (midpoint): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h + 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;centerline&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A centre line&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;construction&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A construction line&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;end&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its end: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h + 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;mode&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;two_point&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;midpoint&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;start&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its start (two_point): an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h + 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;end&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.add_line</code></td>
+					<td><code>start</code>, <code>end</code> (point inputs), <code>construction</code>, <code>centerline</code>; <code>mode</code> (optional): <code>two_point</code> (the default: <code>start</code>, <code>end</code>) or <code>midpoint</code> (<code>center</code>, <code>end</code>: the line runs through <code>center</code> to <code>end</code> and as far on the other side; mitcad#1393)</td>
+					<td><code>midpoint</code> makes a point at <code>center</code> (or takes the existing point given) and holds it at the line&rsquo;s middle with a <code>midpoint</code> constraint; <code>made</code>: the line</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="midpoint-lines-and-normal-arcs">Midpoint lines and normal arcs<span class="hx:absolute hx:-mt-20" id="midpoint-lines-and-normal-arcs"></span>
+    <a href="#midpoint-lines-and-normal-arcs" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Midpoint line.</strong> <code>sketch.add_line</code> with <code>&quot;mode&quot;: &quot;midpoint&quot;</code> takes the
+line&rsquo;s middle <code>center</code> and one end <code>end</code> (point inputs); the other end is
 as far on the other side of <code>center</code>. The middle is a sketch point (a new
-one, or the existing point given as <code>center</code>) held at the line's middle
+one, or the existing point given as <code>center</code>) held at the line&rsquo;s middle
 by a <code>midpoint</code> constraint, so the line stays symmetric about it when an
 end is dragged or dimensioned:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;midpoint&quot;, &quot;center&quot;: [0, 0], &quot;end&quot;: [10, 5]}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;midpoint&#34;</span>, <span style="color:#f92672">&#34;center&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">5</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p><strong>Normal arc.</strong> <code>sketch.arc</code> with <code>&quot;mode&quot;: &quot;normal&quot;</code> leaves the end point
 <code>from</code> of a line or a circular arc square to it (where <code>tangent</code> leaves
 along it), toward the side of the curve that <code>end</code> is on. Its centre lies
 on the line (a <code>coincident</code> of the centre point on the line, the
-infinite line), or, from an arc, on that arc's tangent at <code>from</code> (a
-construction line from the arc's centre to <code>from</code>, and a <code>tangent</code> of the
+infinite line), or, from an arc, on that arc&rsquo;s tangent at <code>from</code> (a
+construction line from the arc&rsquo;s centre to <code>from</code>, and a <code>tangent</code> of the
 new arc to it). The end may not lie straight across from <code>from</code> (the arc
 would be a line); from a spline or an ellipse the mode is refused.</p>
-<h2>References between the entries of a command array</h2>
-<p>A plate w × h (60 × 40) with its bottom left corner at the origin, a top
+<h2 data-hextra-search-id="references-between-the-entries-of-a-command-array">References between the entries of a command array<span class="hx:absolute hx:-mt-20" id="references-between-the-entries-of-a-command-array"></span>
+    <a href="#references-between-the-entries-of-a-command-array" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A plate w × h (60 × 40) with its bottom left corner at the origin, a top
 side that sags 10 mm inwards (a clockwise arc of radius 50), fully
 constrained, extruded by t, in one array; changing w or h afterwards
 moves the corners they drive (<a href="#point-coordinates-as-expressions-mitcad1897">Point coordinates as
-expressions</a>):</p>
-<pre><code class="language-json">[{&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;w&quot;, &quot;value&quot;: 60},
- {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;h&quot;, &quot;value&quot;: 40},
- {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;t&quot;, &quot;value&quot;: 5},
- {&quot;cmd&quot;: &quot;sketch.create&quot;, &quot;as&quot;: &quot;sk&quot;},
- {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l1&quot;,
-  &quot;start&quot;: [&quot;0&quot;, &quot;0&quot;], &quot;end&quot;: [&quot;w&quot;, 0]},
- {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l2&quot;,
-  &quot;start&quot;: {&quot;ref&quot;: &quot;l1.end&quot;}, &quot;end&quot;: [&quot;w&quot;, &quot;h&quot;]},
- {&quot;cmd&quot;: &quot;sketch.arc&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;a1&quot;, &quot;mode&quot;: &quot;three_point&quot;,
-  &quot;start&quot;: {&quot;ref&quot;: &quot;l2.end&quot;}, &quot;through&quot;: [30, 30], &quot;end&quot;: [0, &quot;h&quot;]},
- {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l3&quot;,
-  &quot;start&quot;: {&quot;ref&quot;: &quot;a1.end&quot;}, &quot;end&quot;: {&quot;ref&quot;: &quot;l1.start&quot;}},
- {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
-  &quot;constraint&quot;: {&quot;type&quot;: &quot;horizontal&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l1.made.0&quot;}}},
- {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
-  &quot;constraint&quot;: {&quot;type&quot;: &quot;vertical&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l3.made.0&quot;}}},
- {&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
-  &quot;dimension&quot;: {&quot;type&quot;: &quot;radius&quot;, &quot;curve&quot;: {&quot;ref&quot;: &quot;a1.made.0&quot;}}},
- {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;as&quot;: &quot;body&quot;,
-  &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [30, 10]}],
-          &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: &quot;t&quot;}, &quot;operation&quot;: &quot;new_body&quot;}}]
-</code></pre>
-<p>The arc's <code>end</code> is written before <code>l3</code> exists, so <code>l3</code> starts at
+expressions</a>
+):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">60</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;h&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">40</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;t&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">5</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.create&#34;</span>, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;sk&#34;</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;l1&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: [<span style="color:#e6db74">&#34;0&#34;</span>, <span style="color:#e6db74">&#34;0&#34;</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#ae81ff">0</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;l2&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l1.end&#34;</span>}, <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#e6db74">&#34;h&#34;</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.arc&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;a1&#34;</span>, <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;three_point&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l2.end&#34;</span>}, <span style="color:#f92672">&#34;through&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">30</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#e6db74">&#34;h&#34;</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;l3&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;a1.end&#34;</span>}, <span style="color:#f92672">&#34;end&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l1.start&#34;</span>}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_constraint&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;constraint&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;horizontal&#34;</span>, <span style="color:#f92672">&#34;line&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l1.made.0&#34;</span>}}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_constraint&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;constraint&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;vertical&#34;</span>, <span style="color:#f92672">&#34;line&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l3.made.0&#34;</span>}}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;dimension&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;radius&#34;</span>, <span style="color:#f92672">&#34;curve&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;a1.made.0&#34;</span>}}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_feature&#34;</span>, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;def&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;extrude&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">10</span>]}],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;extent&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;distance&#34;</span>, <span style="color:#f92672">&#34;distance&#34;</span>: <span style="color:#e6db74">&#34;t&#34;</span>}, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The arc&rsquo;s <code>end</code> is written before <code>l3</code> exists, so <code>l3</code> starts at
 <code>{&quot;ref&quot;: &quot;a1.end&quot;}</code>, the point at (0, h), although the arc is stored from
 there to (w, h); <code>l3</code> closes the outline on <code>{&quot;ref&quot;: &quot;l1.start&quot;}</code>. The
-dimension's result has <code>&quot;status&quot;: {&quot;dof&quot;: 0, …}</code>.</p>
-<h2>Point coordinates as expressions</h2>
-<p>A coordinate of a new point of a drawing command is a number or a text:
-<code>sketch.add_point</code>'s <code>at</code>, and the point inputs of <code>sketch.add_line</code>,
+dimension&rsquo;s result has <code>&quot;status&quot;: {&quot;dof&quot;: 0, …}</code>.</p>
+<h2 data-hextra-search-id="point-coordinates-as-expressions">Point coordinates as expressions<span class="hx:absolute hx:-mt-20" id="point-coordinates-as-expressions"></span>
+    <a href="#point-coordinates-as-expressions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A coordinate of a new point of a drawing command is a number or a text:
+<code>sketch.add_point</code>&rsquo;s <code>at</code>, and the point inputs of <code>sketch.add_line</code>,
 <code>sketch.rectangle</code>, <code>sketch.circle</code>, <code>sketch.arc</code>, <code>sketch.polygon</code>,
 <code>sketch.slot</code>, <code>sketch.ellipse</code> and <code>sketch.spline</code>.</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [&quot;w&quot;, 5]}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;start&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#ae81ff">5</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>in an empty sketch gives <code>&quot;made&quot;: [&quot;c1&quot;]</code>, <code>&quot;inputs&quot;: {&quot;start&quot;: &quot;p2&quot;, &quot;end&quot;: &quot;p3&quot;}</code> and <code>&quot;coordinates&quot;: [{&quot;point&quot;: &quot;p3&quot;, &quot;axis&quot;: &quot;x&quot;, &quot;dimension&quot;: &quot;k1&quot;, &quot;expression&quot;: &quot;w&quot;, &quot;parameter&quot;: &quot;w&quot;}]</code> (the origin
 point made for the dimension is <code>p4</code>); after <code>set_parameter w</code> 80 the end
 is at (80, 5).</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

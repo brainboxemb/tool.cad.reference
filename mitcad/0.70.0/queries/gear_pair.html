@@ -8,15 +8,48 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad gear_pair – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/gear_pair.html" itemprop="url" />
+<title>gear_pair – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Placement by picked geometry &gt; Gear Pair
+Native reference text Placement by picked geometry &gt; Gear Pair
+Query Fields Result gear_pair first, second (at placements of the two gears, or {&#34;seat&#34;: …}, below), ratio (z2 / z1, the first gear’s speed over the second’s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20) center_distance (a), axial_offset (the second placement’s origin from the first’s along the first’s axis: the gears’ planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit’s own: an exact pair so is “exact, corrected”), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear’s definition: kind, module, teeth, pressure_angle, profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet Placement by picked geometry &gt; Gear Pair The gear_pair query takes two placements (the gears’ axes) and a ratio and lists the gears that fit. The centre distance a is the axes’ distance (they must be parallel). It goes through the standard modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series 1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for each, through the tooth counts z1 from min_teeth up with z2 the whole numbers nearest z1 * ratio, within ratio_tolerance. Each candidate fits in one of three ways:" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/gear_pair.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad gear_pair">
+<meta property="og:title" content="gear_pair">
 <meta
   property="og:description"
   content="
     
-      
+      Queries · headless MCP
+Native JSON
+
+Placement by picked geometry &gt; Gear Pair
+Native reference text
+    Placement by picked geometry &gt; Gear Pair
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					gear_pair
+					first, second (at placements of the two gears, or {&quot;seat&quot;: …}, below), ratio (z2 / z1, the first gear&rsquo;s speed over the second&rsquo;s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20)
+					center_distance (a), axial_offset (the second placement&rsquo;s origin from the first&rsquo;s along the first&rsquo;s axis: the gears&rsquo; planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit&rsquo;s own: an exact pair so is &ldquo;exact, corrected&rdquo;), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear&rsquo;s definition: kind, module, teeth, pressure_angle, profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet
+			
+	
+
+Placement by picked geometry &gt; Gear Pair
+    The gear_pair query takes two placements (the gears&rsquo; axes) and a
+ratio and lists the gears that fit. The centre distance a is the
+axes&rsquo; distance (they must be parallel). It goes through the standard
+modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series
+1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for
+each, through the tooth counts z1 from min_teeth up with z2 the
+whole numbers nearest z1 * ratio, within ratio_tolerance. Each
+candidate fits in one of three ways:
     
   ">
 <meta
@@ -29,12 +62,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad gear_pair">
+	<meta itemprop="name" content="gear_pair">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Placement by picked geometry &gt; Gear Pair
+Native reference text Placement by picked geometry &gt; Gear Pair
+Query Fields Result gear_pair first, second (at placements of the two gears, or {&#34;seat&#34;: …}, below), ratio (z2 / z1, the first gear’s speed over the second’s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20) center_distance (a), axial_offset (the second placement’s origin from the first’s along the first’s axis: the gears’ planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit’s own: an exact pair so is “exact, corrected”), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear’s definition: kind, module, teeth, pressure_angle, profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet Placement by picked geometry &gt; Gear Pair The gear_pair query takes two placements (the gears’ axes) and a ratio and lists the gears that fit. The centre distance a is the axes’ distance (they must be parallel). It goes through the standard modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series 1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for each, through the tooth counts z1 from min_teeth up with z2 the whole numbers nearest z1 * ratio, within ratio_tolerance. Each candidate fits in one of three ways:">
+	<meta itemprop="wordCount" content="836">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad gear_pair">
+	<meta name="twitter:title" content="gear_pair">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Placement by picked geometry &gt; Gear Pair
+Native reference text Placement by picked geometry &gt; Gear Pair
+Query Fields Result gear_pair first, second (at placements of the two gears, or {&#34;seat&#34;: …}, below), ratio (z2 / z1, the first gear’s speed over the second’s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20) center_distance (a), axial_offset (the second placement’s origin from the first’s along the first’s axis: the gears’ planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit’s own: an exact pair so is “exact, corrected”), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear’s definition: kind, module, teeth, pressure_angle, profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet Placement by picked geometry &gt; Gear Pair The gear_pair query takes two placements (the gears’ axes) and a ratio and lists the gears that fit. The centre distance a is the axes’ distance (they must be parallel). It goes through the standard modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series 1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for each, through the tooth counts z1 from min_teeth up with z2 the whole numbers nearest z1 * ratio, within ratio_tolerance. Each candidate fits in one of three ways:">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,28 +185,82 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="gear_pair.json">Native JSON</a></nav><h1>gear_pair</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Placement by picked geometry &gt; Gear Pair</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Placement by picked geometry &gt; Gear Pair</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries" aria-current="true"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>gear_pair</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/queries/gear_pair.json">Native JSON</a>
+</p>
+<p>Placement by picked geometry &gt; Gear Pair</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Placement by picked geometry &gt; Gear Pair</p>
 <table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>gear_pair</code></td>
-<td><code>first</code>, <code>second</code> (<code>at</code> placements of the two gears, or <code>{&quot;seat&quot;: …}</code>, below), <code>ratio</code> (z2 / z1, the first gear's speed over the second's; more than 0); optional <code>kind</code> (<code>spur</code> or <code>helical</code>; both without it), <code>pressure_angle</code> (radians, 20 degrees), <code>modules</code> (<code>[min, max]</code> mm; from 0.5 mm without it), <code>second_series</code> (false), <code>min_teeth</code> (12, at least 5), <code>max_teeth</code> (200), <code>ratio_tolerance</code> (relative, 0.02), <code>max_profile_shift</code> (0.5), <code>max_helix_angle</code> (radians, 30 degrees, at most 45), <code>limit</code> (20)</td>
-<td><code>center_distance</code> (<code>a</code>), <code>axial_offset</code> (the second placement's origin from the first's along the first's axis: the gears' planes should overlap), <code>warning</code> (when the second axis points the opposite way from the first, mitcad#749: <code>the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way</code>, and then no other, since <code>axial_offset</code> is measured from the wrong end; else when <code>axial_offset</code> is 0.0005 mm or more: <code>the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width</code>), <code>candidates</code>: <code>module</code>, <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code> (z2 / z1), <code>ratio_deviation</code> (relative: ratio / asked - 1), <code>fit</code>, <code>undercut</code> (<code>[bool, bool]</code>), <code>corrected</code> (shifts against undercut added to the fit's own: an <code>exact</code> pair so is &quot;exact, corrected&quot;), <code>profile_shift</code> (<code>[x1, x2]</code>, when either is not 0), <code>helix_angle</code> (with <code>helix</code>), <code>first</code> and <code>second</code> (the gear fields to merge into each gear's definition: <code>kind</code>, <code>module</code>, <code>teeth</code>, <code>pressure_angle</code>, <code>profile_shift</code>, <code>helix_angle</code>, <code>left_handed</code> as they apply); an error when the axes are not parallel or meet</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>gear_pair</code></td>
+					<td><code>first</code>, <code>second</code> (<code>at</code> placements of the two gears, or <code>{&quot;seat&quot;: …}</code>, below), <code>ratio</code> (z2 / z1, the first gear&rsquo;s speed over the second&rsquo;s; more than 0); optional <code>kind</code> (<code>spur</code> or <code>helical</code>; both without it), <code>pressure_angle</code> (radians, 20 degrees), <code>modules</code> (<code>[min, max]</code> mm; from 0.5 mm without it), <code>second_series</code> (false), <code>min_teeth</code> (12, at least 5), <code>max_teeth</code> (200), <code>ratio_tolerance</code> (relative, 0.02), <code>max_profile_shift</code> (0.5), <code>max_helix_angle</code> (radians, 30 degrees, at most 45), <code>limit</code> (20)</td>
+					<td><code>center_distance</code> (<code>a</code>), <code>axial_offset</code> (the second placement&rsquo;s origin from the first&rsquo;s along the first&rsquo;s axis: the gears&rsquo; planes should overlap), <code>warning</code> (when the second axis points the opposite way from the first, mitcad#749: <code>the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way</code>, and then no other, since <code>axial_offset</code> is measured from the wrong end; else when <code>axial_offset</code> is 0.0005 mm or more: <code>the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width</code>), <code>candidates</code>: <code>module</code>, <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code> (z2 / z1), <code>ratio_deviation</code> (relative: ratio / asked - 1), <code>fit</code>, <code>undercut</code> (<code>[bool, bool]</code>), <code>corrected</code> (shifts against undercut added to the fit&rsquo;s own: an <code>exact</code> pair so is &ldquo;exact, corrected&rdquo;), <code>profile_shift</code> (<code>[x1, x2]</code>, when either is not 0), <code>helix_angle</code> (with <code>helix</code>), <code>first</code> and <code>second</code> (the gear fields to merge into each gear&rsquo;s definition: <code>kind</code>, <code>module</code>, <code>teeth</code>, <code>pressure_angle</code>, <code>profile_shift</code>, <code>helix_angle</code>, <code>left_handed</code> as they apply); an error when the axes are not parallel or meet</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Placement by picked geometry &gt; Gear Pair</h3>
-<p>The <code>gear_pair</code> query takes two placements (the gears' axes) and a
+<h3 data-hextra-search-id="placement-by-picked-geometry--gear-pair">Placement by picked geometry &gt; Gear Pair<span class="hx:absolute hx:-mt-20" id="placement-by-picked-geometry--gear-pair"></span>
+    <a href="#placement-by-picked-geometry--gear-pair" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>gear_pair</code> query takes two placements (the gears&rsquo; axes) and a
 ratio and lists the gears that fit. The centre distance <code>a</code> is the
-axes' distance (they must be parallel). It goes through the standard
+axes&rsquo; distance (they must be parallel). It goes through the standard
 modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series
 1 values 0.3 to 0.9; <code>second_series</code> adds ISO 54 series II) and, for
 each, through the tooth counts <code>z1</code> from <code>min_teeth</code> up with <code>z2</code> the
@@ -176,9 +272,9 @@ candidate fits in one of three ways:</p>
 </li>
 <li>
 <p><code>profile_shift</code>: spur teeth whose centre distance with the profile
-shifts' working pressure angle is <code>a</code>: <code>inv(aw) = inv(alpha) + 2 tan(alpha) (x1 + x2) / (z1 + z2)</code>, <code>cos(aw) = m (z1 + z2) cos(alpha) / (2 a)</code>. A positive sum goes more to the gear with fewer teeth, a
-negative one more to the other (each gear's share in proportion to the
-other gear's teeth, or to its own when negative); each <code>x</code> within
+shifts&rsquo; working pressure angle is <code>a</code>: <code>inv(aw) = inv(alpha) + 2 tan(alpha) (x1 + x2) / (z1 + z2)</code>, <code>cos(aw) = m (z1 + z2) cos(alpha) / (2 a)</code>. A positive sum goes more to the gear with fewer teeth, a
+negative one more to the other (each gear&rsquo;s share in proportion to the
+other gear&rsquo;s teeth, or to its own when negative); each <code>x</code> within
 <code>max_profile_shift</code> and -1 to 0.8;</p>
 </li>
 <li>
@@ -186,35 +282,38 @@ other gear's teeth, or to its own when negative); each <code>x</code> within
 first gear right-handed, the second left-handed.</p>
 </li>
 </ul>
-<h3>Placement by picked geometry &gt; Belt Drive</h3>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>belt_drive</code></td>
-<td><code>first</code>, <code>second</code> (<code>at</code> placements, or seats with their link as <code>gear_pair</code>'s), <code>ratio</code> (z2 / z1), <code>profile</code> (<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>); optional <code>belt_lengths</code> (catalogue pitch lengths, mm), <code>whole_teeth</code> (false), <code>min_teeth</code> (the table above), <code>max_teeth</code> (150; at most 1000, mitcad#748: a larger one, meant as &quot;no limit&quot;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), <code>min_teeth_in_mesh</code> (6), <code>ratio_tolerance</code> (0.02), <code>belts</code> (the nearest belts per candidate, 3), <code>limit</code> (20)</td>
-<td><code>center_distance</code> (<code>C</code>), <code>axial_offset</code>, <code>warning</code> (as <code>gear_pair</code>'s: the axes pointing opposite ways, else <code>… put the pulleys in one plane so that they run in one belt's plane</code>), <code>catalogue</code> (<code>given</code>, <code>library</code> or <code>whole_teeth</code>), <code>candidates</code>: <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code>, <code>ratio_deviation</code>, <code>pitch_diameters</code>, <code>belt_length</code> (the pitch length at <code>C</code>), <code>teeth_in_mesh</code> (on the smaller pulley), <code>belts</code> (<code>length</code>, <code>teeth</code>, <code>center_distance</code>, <code>travel</code>, <code>fit</code>, and for a library belt <code>library</code>, <code>name</code>, <code>width</code>; the smallest travel first), <code>travel</code> and <code>fit</code> (the first belt's), <code>first</code> and <code>second</code> (<code>kind</code>: <code>toothed</code>, <code>profile</code>, <code>teeth</code>); an error when the axes are not parallel</td>
-</tr>
-<tr>
-<td><code>belt_check</code></td>
-<td><code>pulleys</code> (two pulley features of one component, as built), optional <code>belt_lengths</code>, <code>whole_teeth</code> (false), <code>belts</code> (3)</td>
-<td>the same check for a pair of pulleys already made, from their axes as built (their mount frames <code>bore</code>): <code>center_distance</code>, <code>axial_offset</code>, <code>warning</code> (as <code>belt_drive</code>'s, the opposite axes included), <code>belt_length</code>, <code>belt_teeth</code>, <code>wrap_angles</code>, <code>teeth_in_mesh</code>, <code>catalogue</code>, <code>belts</code> with their <code>travel</code> and <code>fit</code>, <code>fit</code> (the first belt's); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel</td>
-</tr>
-<tr>
-<td><code>place_frame</code></td>
-<td><code>at</code> (as a feature takes it)</td>
-<td>where the placement puts a part at the timeline marker: <code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>axis</code> (the normal); with an <code>axis</code> form also <code>seat</code> (as <code>seat_frame</code> gives it; <code>diameter</code> null on an axis on its own); an error with the reason when a reference does not resolve</td>
-</tr>
-</tbody>
+<h3 data-hextra-search-id="placement-by-picked-geometry--belt-drive">Placement by picked geometry &gt; Belt Drive<span class="hx:absolute hx:-mt-20" id="placement-by-picked-geometry--belt-drive"></span>
+    <a href="#placement-by-picked-geometry--belt-drive" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>belt_drive</code></td>
+					<td><code>first</code>, <code>second</code> (<code>at</code> placements, or seats with their link as <code>gear_pair</code>&rsquo;s), <code>ratio</code> (z2 / z1), <code>profile</code> (<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>); optional <code>belt_lengths</code> (catalogue pitch lengths, mm), <code>whole_teeth</code> (false), <code>min_teeth</code> (the table above), <code>max_teeth</code> (150; at most 1000, mitcad#748: a larger one, meant as &ldquo;no limit&rdquo;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), <code>min_teeth_in_mesh</code> (6), <code>ratio_tolerance</code> (0.02), <code>belts</code> (the nearest belts per candidate, 3), <code>limit</code> (20)</td>
+					<td><code>center_distance</code> (<code>C</code>), <code>axial_offset</code>, <code>warning</code> (as <code>gear_pair</code>&rsquo;s: the axes pointing opposite ways, else <code>… put the pulleys in one plane so that they run in one belt's plane</code>), <code>catalogue</code> (<code>given</code>, <code>library</code> or <code>whole_teeth</code>), <code>candidates</code>: <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code>, <code>ratio_deviation</code>, <code>pitch_diameters</code>, <code>belt_length</code> (the pitch length at <code>C</code>), <code>teeth_in_mesh</code> (on the smaller pulley), <code>belts</code> (<code>length</code>, <code>teeth</code>, <code>center_distance</code>, <code>travel</code>, <code>fit</code>, and for a library belt <code>library</code>, <code>name</code>, <code>width</code>; the smallest travel first), <code>travel</code> and <code>fit</code> (the first belt&rsquo;s), <code>first</code> and <code>second</code> (<code>kind</code>: <code>toothed</code>, <code>profile</code>, <code>teeth</code>); an error when the axes are not parallel</td>
+			</tr>
+			<tr>
+					<td><code>belt_check</code></td>
+					<td><code>pulleys</code> (two pulley features of one component, as built), optional <code>belt_lengths</code>, <code>whole_teeth</code> (false), <code>belts</code> (3)</td>
+					<td>the same check for a pair of pulleys already made, from their axes as built (their mount frames <code>bore</code>): <code>center_distance</code>, <code>axial_offset</code>, <code>warning</code> (as <code>belt_drive</code>&rsquo;s, the opposite axes included), <code>belt_length</code>, <code>belt_teeth</code>, <code>wrap_angles</code>, <code>teeth_in_mesh</code>, <code>catalogue</code>, <code>belts</code> with their <code>travel</code> and <code>fit</code>, <code>fit</code> (the first belt&rsquo;s); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel</td>
+			</tr>
+			<tr>
+					<td><code>place_frame</code></td>
+					<td><code>at</code> (as a feature takes it)</td>
+					<td>where the placement puts a part at the timeline marker: <code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>axis</code> (the normal); with an <code>axis</code> form also <code>seat</code> (as <code>seat_frame</code> gives it; <code>diameter</code> null on an axis on its own); an error with the reason when a reference does not resolve</td>
+			</tr>
+	</tbody>
 </table>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,215 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch.add_dimension – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.add_dimension.html" itemprop="url" />
+<title>sketch.add_dimension – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {“command”: “sketch.add_dimension”}.
+Field Type Required here Description / constraints cmd &#34;sketch.add_dimension&#34; Yes dimension object Yes What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {“feature”: “sketch”} gives each type’s fields sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; driven boolean No Only measures; default: false scale_sketch boolean No The first driving dimension scales the sketch to itself; default: false text array&lt;number&gt; No Where its value is shown: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 value number | string No Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) Structure: dimension type — string (required in this object): enum: [&#34;distance&#34;, &#34;horizontal_distance&#34;, &#34;vertical_distance&#34;, &#34;point_line_distance&#34;, &#34;line_distance&#34;, &#34;length&#34;, &#34;tangent_distance&#34;, &#34;concentric_distance&#34;, &#34;angle&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;arc_length&#34;, &#34;major_radius&#34;, &#34;minor_radius&#34;, &#34;linear_diameter&#34;, &#34;spacing&#34;, &#34;tangent_circle_distance&#34;, &#34;tangent_point_distance&#34;] Structure: text Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.add_dimension&#34;, &#34;dimension&#34;: { &#34;a&#34;: &#34;p1&#34;, &#34;b&#34;: &#34;p2&#34;, &#34;type&#34;: &#34;distance&#34; }, &#34;sketch&#34;: &#34;F1&#34;, &#34;value&#34;: &#34;w&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_dimension\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.add_dimension&#34;, &#34;dimension&#34;: { &#34;a&#34;: &#34;p1&#34;, &#34;b&#34;: &#34;p2&#34;, &#34;type&#34;: &#34;distance&#34; }, &#34;sketch&#34;: &#34;F1&#34;, &#34;value&#34;: &#34;w&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.add_dimension&#34; }, &#34;dimension&#34;: { &#34;description&#34;: &#34;What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;distance&#34;, &#34;horizontal_distance&#34;, &#34;vertical_distance&#34;, &#34;point_line_distance&#34;, &#34;line_distance&#34;, &#34;length&#34;, &#34;tangent_distance&#34;, &#34;concentric_distance&#34;, &#34;angle&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;arc_length&#34;, &#34;major_radius&#34;, &#34;minor_radius&#34;, &#34;linear_diameter&#34;, &#34;spacing&#34;, &#34;tangent_circle_distance&#34;, &#34;tangent_point_distance&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;driven&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only measures&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;scale_sketch&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The first driving dimension scales the sketch to itself&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;dimension&#34; ], &#34;title&#34;: &#34;sketch.add_dimension&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.add_dimension.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch.add_dimension">
+<meta property="og:title" content="sketch.add_dimension">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.add_dimension&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;sketch.add_dimension&quot;
+					Yes
+					
+			
+			
+					dimension
+					object
+					Yes
+					What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {&ldquo;feature&rdquo;: &ldquo;sketch&rdquo;} gives each type&rsquo;s fields
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					driven
+					boolean
+					No
+					Only measures; default: false
+			
+			
+					scale_sketch
+					boolean
+					No
+					The first driving dimension scales the sketch to itself; default: false
+			
+			
+					text
+					array&lt;number&gt;
+					No
+					Where its value is shown: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2
+			
+			
+					value
+					number | string
+					No
+					Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+			
+	
+
+Structure: dimension
+    
+type — string (required in this object): enum: [&quot;distance&quot;, &quot;horizontal_distance&quot;, &quot;vertical_distance&quot;, &quot;point_line_distance&quot;, &quot;line_distance&quot;, &quot;length&quot;, &quot;tangent_distance&quot;, &quot;concentric_distance&quot;, &quot;angle&quot;, &quot;radius&quot;, &quot;diameter&quot;, &quot;arc_length&quot;, &quot;major_radius&quot;, &quot;minor_radius&quot;, &quot;linear_diameter&quot;, &quot;spacing&quot;, &quot;tangent_circle_distance&quot;, &quot;tangent_point_distance&quot;]
+
+Structure: text
+    
+Array item — number
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;sketch.add_dimension&#34;,
+    &#34;dimension&#34;: {
+      &#34;a&#34;: &#34;p1&#34;,
+      &#34;b&#34;: &#34;p2&#34;,
+      &#34;type&#34;: &#34;distance&#34;
+    },
+    &#34;sketch&#34;: &#34;F1&#34;,
+    &#34;value&#34;: &#34;w&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_dimension\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;sketch.add_dimension&#34;,
+      &#34;dimension&#34;: {
+        &#34;a&#34;: &#34;p1&#34;,
+        &#34;b&#34;: &#34;p2&#34;,
+        &#34;type&#34;: &#34;distance&#34;
+      },
+      &#34;sketch&#34;: &#34;F1&#34;,
+      &#34;value&#34;: &#34;w&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.add_dimension&#34;
+    },
+    &#34;dimension&#34;: {
+      &#34;description&#34;: &#34;What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;,
+      &#34;properties&#34;: {
+        &#34;type&#34;: {
+          &#34;enum&#34;: [
+            &#34;distance&#34;,
+            &#34;horizontal_distance&#34;,
+            &#34;vertical_distance&#34;,
+            &#34;point_line_distance&#34;,
+            &#34;line_distance&#34;,
+            &#34;length&#34;,
+            &#34;tangent_distance&#34;,
+            &#34;concentric_distance&#34;,
+            &#34;angle&#34;,
+            &#34;radius&#34;,
+            &#34;diameter&#34;,
+            &#34;arc_length&#34;,
+            &#34;major_radius&#34;,
+            &#34;minor_radius&#34;,
+            &#34;linear_diameter&#34;,
+            &#34;spacing&#34;,
+            &#34;tangent_circle_distance&#34;,
+            &#34;tangent_point_distance&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;type&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;driven&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Only measures&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;scale_sketch&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;The first driving dimension scales the sketch to itself&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;text&#34;: {
+      &#34;description&#34;: &#34;Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;value&#34;: {
+      &#34;description&#34;: &#34;Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;,
+    &#34;dimension&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.add_dimension&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +229,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch.add_dimension">
+	<meta itemprop="name" content="sketch.add_dimension">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {“command”: “sketch.add_dimension”}.
+Field Type Required here Description / constraints cmd &#34;sketch.add_dimension&#34; Yes dimension object Yes What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {“feature”: “sketch”} gives each type’s fields sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; driven boolean No Only measures; default: false scale_sketch boolean No The first driving dimension scales the sketch to itself; default: false text array&lt;number&gt; No Where its value is shown: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 value number | string No Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) Structure: dimension type — string (required in this object): enum: [&#34;distance&#34;, &#34;horizontal_distance&#34;, &#34;vertical_distance&#34;, &#34;point_line_distance&#34;, &#34;line_distance&#34;, &#34;length&#34;, &#34;tangent_distance&#34;, &#34;concentric_distance&#34;, &#34;angle&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;arc_length&#34;, &#34;major_radius&#34;, &#34;minor_radius&#34;, &#34;linear_diameter&#34;, &#34;spacing&#34;, &#34;tangent_circle_distance&#34;, &#34;tangent_point_distance&#34;] Structure: text Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.add_dimension&#34;, &#34;dimension&#34;: { &#34;a&#34;: &#34;p1&#34;, &#34;b&#34;: &#34;p2&#34;, &#34;type&#34;: &#34;distance&#34; }, &#34;sketch&#34;: &#34;F1&#34;, &#34;value&#34;: &#34;w&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_dimension\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.add_dimension&#34;, &#34;dimension&#34;: { &#34;a&#34;: &#34;p1&#34;, &#34;b&#34;: &#34;p2&#34;, &#34;type&#34;: &#34;distance&#34; }, &#34;sketch&#34;: &#34;F1&#34;, &#34;value&#34;: &#34;w&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.add_dimension&#34; }, &#34;dimension&#34;: { &#34;description&#34;: &#34;What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;distance&#34;, &#34;horizontal_distance&#34;, &#34;vertical_distance&#34;, &#34;point_line_distance&#34;, &#34;line_distance&#34;, &#34;length&#34;, &#34;tangent_distance&#34;, &#34;concentric_distance&#34;, &#34;angle&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;arc_length&#34;, &#34;major_radius&#34;, &#34;minor_radius&#34;, &#34;linear_diameter&#34;, &#34;spacing&#34;, &#34;tangent_circle_distance&#34;, &#34;tangent_point_distance&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;driven&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only measures&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;scale_sketch&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The first driving dimension scales the sketch to itself&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;dimension&#34; ], &#34;title&#34;: &#34;sketch.add_dimension&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1346">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch.add_dimension">
+	<meta name="twitter:title" content="sketch.add_dimension">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {“command”: “sketch.add_dimension”}.
+Field Type Required here Description / constraints cmd &#34;sketch.add_dimension&#34; Yes dimension object Yes What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {“feature”: “sketch”} gives each type’s fields sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; driven boolean No Only measures; default: false scale_sketch boolean No The first driving dimension scales the sketch to itself; default: false text array&lt;number&gt; No Where its value is shown: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 value number | string No Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) Structure: dimension type — string (required in this object): enum: [&#34;distance&#34;, &#34;horizontal_distance&#34;, &#34;vertical_distance&#34;, &#34;point_line_distance&#34;, &#34;line_distance&#34;, &#34;length&#34;, &#34;tangent_distance&#34;, &#34;concentric_distance&#34;, &#34;angle&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;arc_length&#34;, &#34;major_radius&#34;, &#34;minor_radius&#34;, &#34;linear_diameter&#34;, &#34;spacing&#34;, &#34;tangent_circle_distance&#34;, &#34;tangent_point_distance&#34;] Structure: text Array item — number Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.add_dimension&#34;, &#34;dimension&#34;: { &#34;a&#34;: &#34;p1&#34;, &#34;b&#34;: &#34;p2&#34;, &#34;type&#34;: &#34;distance&#34; }, &#34;sketch&#34;: &#34;F1&#34;, &#34;value&#34;: &#34;w&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_dimension\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.add_dimension&#34;, &#34;dimension&#34;: { &#34;a&#34;: &#34;p1&#34;, &#34;b&#34;: &#34;p2&#34;, &#34;type&#34;: &#34;distance&#34; }, &#34;sketch&#34;: &#34;F1&#34;, &#34;value&#34;: &#34;w&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.add_dimension&#34; }, &#34;dimension&#34;: { &#34;description&#34;: &#34;What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;distance&#34;, &#34;horizontal_distance&#34;, &#34;vertical_distance&#34;, &#34;point_line_distance&#34;, &#34;line_distance&#34;, &#34;length&#34;, &#34;tangent_distance&#34;, &#34;concentric_distance&#34;, &#34;angle&#34;, &#34;radius&#34;, &#34;diameter&#34;, &#34;arc_length&#34;, &#34;major_radius&#34;, &#34;minor_radius&#34;, &#34;linear_diameter&#34;, &#34;spacing&#34;, &#34;tangent_circle_distance&#34;, &#34;tangent_point_distance&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;driven&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Only measures&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;scale_sketch&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The first driving dimension scales the sketch to itself&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;dimension&#34; ], &#34;title&#34;: &#34;sketch.add_dimension&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,233 +352,426 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.add_dimension.json">Native JSON</a></nav><h1>sketch.add_dimension</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch.add_dimension.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {&quot;command&quot;: &quot;sketch.add_dimension&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch.add_dimension&quot;</code></td><td></td></tr><tr><td><code>dimension</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {&quot;feature&quot;: &quot;sketch&quot;} gives each type&#x27;s fields<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;distance&quot;</code>, <code>&quot;horizontal_distance&quot;</code>, <code>&quot;vertical_distance&quot;</code>, <code>&quot;point_line_distance&quot;</code>, <code>&quot;line_distance&quot;</code>, <code>&quot;length&quot;</code>, <code>&quot;tangent_distance&quot;</code>, <code>&quot;concentric_distance&quot;</code>, <code>&quot;angle&quot;</code>, <code>&quot;radius&quot;</code>, <code>&quot;diameter&quot;</code>, <code>&quot;arc_length&quot;</code>, <code>&quot;major_radius&quot;</code>, <code>&quot;minor_radius&quot;</code>, <code>&quot;linear_diameter&quot;</code>, <code>&quot;spacing&quot;</code>, <code>&quot;tangent_circle_distance&quot;</code>, <code>&quot;tangent_point_distance&quot;</code></div></li></ul></details></td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sketch (a planar sketch&#x27;s uid)</td></tr><tr><td><code>driven</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Only measures<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>scale_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>The first driving dimension scales the sketch to itself<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>text</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>value</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string</code></td><td>Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;sketch.add_dimension&quot;,
-    &quot;dimension&quot;: {
-      &quot;a&quot;: &quot;p1&quot;,
-      &quot;b&quot;: &quot;p2&quot;,
-      &quot;type&quot;: &quot;distance&quot;
-    },
-    &quot;sketch&quot;: &quot;F1&quot;,
-    &quot;value&quot;: &quot;w&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.add_dimension\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;sketch.add_dimension&quot;,
-      &quot;dimension&quot;: {
-        &quot;a&quot;: &quot;p1&quot;,
-        &quot;b&quot;: &quot;p2&quot;,
-        &quot;type&quot;: &quot;distance&quot;
-      },
-      &quot;sketch&quot;: &quot;F1&quot;,
-      &quot;value&quot;: &quot;w&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch.add_dimension&quot;
-    },
-    &quot;dimension&quot;: {
-      &quot;description&quot;: &quot;What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\&quot;feature\&quot;: \&quot;sketch\&quot;} gives each type&#x27;s fields&quot;,
-      &quot;properties&quot;: {
-        &quot;type&quot;: {
-          &quot;enum&quot;: [
-            &quot;distance&quot;,
-            &quot;horizontal_distance&quot;,
-            &quot;vertical_distance&quot;,
-            &quot;point_line_distance&quot;,
-            &quot;line_distance&quot;,
-            &quot;length&quot;,
-            &quot;tangent_distance&quot;,
-            &quot;concentric_distance&quot;,
-            &quot;angle&quot;,
-            &quot;radius&quot;,
-            &quot;diameter&quot;,
-            &quot;arc_length&quot;,
-            &quot;major_radius&quot;,
-            &quot;minor_radius&quot;,
-            &quot;linear_diameter&quot;,
-            &quot;spacing&quot;,
-            &quot;tangent_circle_distance&quot;,
-            &quot;tangent_point_distance&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;type&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;driven&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Only measures&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;scale_sketch&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;The first driving dimension scales the sketch to itself&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;text&quot;: {
-      &quot;description&quot;: &quot;Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;value&quot;: {
-      &quot;description&quot;: &quot;Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;,
-    &quot;dimension&quot;
-  ],
-  &quot;title&quot;: &quot;sketch.add_dimension&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Sketch commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch.add_dimension</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.add_dimension.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/sketch.add_dimension.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.add_dimension&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch.add_dimension</code></td>
-<td><code>dimension</code>: as in the definition, without <code>id</code>, <code>value</code>, <code>driven</code>; <code>value</code> (default: what it measures now), <code>driven</code>, <code>text</code> [x, y]</td>
-<td></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.add_dimension&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>dimension</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {&ldquo;feature&rdquo;: &ldquo;sketch&rdquo;} gives each type&rsquo;s fields</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>driven</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Only measures; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>scale_sketch</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>The first driving dimension scales the sketch to itself; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Where its value is shown: [x, y] in mm, sketch coordinates (numbers only); minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Sketch commands &gt; Rounded corners of offsets and partly implied constraints</h3>
-<ul>
+<h3 data-hextra-search-id="structure-dimension">Structure: <code>dimension</code><span class="hx:absolute hx:-mt-20" id="structure-dimension"></span>
+    <a href="#structure-dimension" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;distance&quot;, &quot;horizontal_distance&quot;, &quot;vertical_distance&quot;, &quot;point_line_distance&quot;, &quot;line_distance&quot;, &quot;length&quot;, &quot;tangent_distance&quot;, &quot;concentric_distance&quot;, &quot;angle&quot;, &quot;radius&quot;, &quot;diameter&quot;, &quot;arc_length&quot;, &quot;major_radius&quot;, &quot;minor_radius&quot;, &quot;linear_diameter&quot;, &quot;spacing&quot;, &quot;tangent_circle_distance&quot;, &quot;tangent_point_distance&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-text">Structure: <code>text</code><span class="hx:absolute hx:-mt-20" id="structure-text"></span>
+    <a href="#structure-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;dimension&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;b&#34;</span>: <span style="color:#e6db74">&#34;p2&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;distance&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.add_dimension\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;dimension&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;b&#34;</span>: <span style="color:#e6db74">&#34;p2&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;distance&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;dimension&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\&#34;feature\&#34;: \&#34;sketch\&#34;} gives each type&#39;s fields&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;horizontal_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;vertical_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;point_line_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;line_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;length&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tangent_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;concentric_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;angle&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;radius&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;diameter&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;arc_length&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;major_radius&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;minor_radius&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;linear_diameter&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;spacing&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tangent_circle_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;tangent_point_distance&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;driven&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Only measures&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;scale_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The first driving dimension scales the sketch to itself&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;dimension&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.add_dimension</code></td>
+					<td><code>dimension</code>: as in the definition, without <code>id</code>, <code>value</code>, <code>driven</code>; <code>value</code> (default: what it measures now), <code>driven</code>, <code>text</code> [x, y]</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="sketch-commands--rounded-corners-of-offsets-and-partly-implied-constraints">Sketch commands &gt; Rounded corners of offsets and partly implied constraints<span class="hx:absolute hx:-mt-20" id="sketch-commands--rounded-corners-of-offsets-and-partly-implied-constraints"></span>
+    <a href="#sketch-commands--rounded-corners-of-offsets-and-partly-implied-constraints" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><strong>A constraint implied only in part is kept.</strong> <code>sketch.add_constraint</code>
 (and <code>sketch.add_dimension</code>, <code>sketch.set_driven</code>, <code>sketch.set_active</code>
 and the holds of Move/Copy) refuse what the others imply in full: it
-raises the solve's redundant count and takes no degree of freedom away
-(<code>SketchEdit::require_needed</code> with <code>edit::Freedom</code>; &quot;the new constraint
+raises the solve&rsquo;s redundant count and takes no degree of freedom away
+(<code>SketchEdit::require_needed</code> with <code>edit::Freedom</code>; &ldquo;the new constraint
 would over-constrain the sketch: it takes no freedom away, the others
-already fix all it constrains (a dimension can be added as driven)&quot;). A
+already fix all it constrains (a dimension can be added as driven)&rdquo;). A
 constraint that contradicts the others is refused by what blocks it
-(&quot;… can't hold with the new constraint&quot;, <a href="#conflicting-constraints">Conflicting
-constraints</a>). One that raises the count but
+(&quot;… can&rsquo;t hold with the new constraint&quot;, <a href="#conflicting-constraints">Conflicting
+constraints</a>
+). One that raises the count but
 takes at least one degree of freedom away is added: the centre of an arc
-tangent to two parallel offset lines slides along the corner's bisector
+tangent to two parallel offset lines slides along the corner&rsquo;s bisector
 (its radius is free); a <code>coincident</code> of the centre with the corner is two
 equations of which one (the centre on the bisector) follows from the
 tangents, and it fixes the radius. Before, it was refused as if the
 others fixed all it constrains. Where removing older geometric
 constraints brings the count back, they still go in its favour first
 (<a href="#a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes
-redundant</a>); else
+redundant</a>
+); else
 its redundant part is listed in <code>redundant</code> like any other, and undo,
-the constraint list and the sketch's status show it as any constraint.</li>
+the constraint list and the sketch&rsquo;s status show it as any constraint.</li>
 </ul>
-<h3>Sketch commands &gt; Scaling a sketch</h3>
-<p><strong>The first dimension scales the sketch.</strong> <code>sketch.add_dimension</code> with
+<h3 data-hextra-search-id="sketch-commands--scaling-a-sketch">Sketch commands &gt; Scaling a sketch<span class="hx:absolute hx:-mt-20" id="sketch-commands--scaling-a-sketch"></span>
+    <a href="#sketch-commands--scaling-a-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>The first dimension scales the sketch.</strong> <code>sketch.add_dimension</code> with
 <code>&quot;scale_sketch&quot;: true</code> (default false; the application sends it while the
 preference <em>Scale the sketch to its first dimension</em> is on, its default)
 applies the first-dimension rule to a driving dimension: when the sketch
 was drawn out of proportion, its geometry is first scaled uniformly about
-the sketch origin by the dimension's value over what it measures now, as
+the sketch origin by the dimension&rsquo;s value over what it measures now, as
 <code>sketch.scale</code> does, so that the dimension holds; then the dimension is
 added as usual. Both are one undo step, <code>Add Dimension to &lt;sketch&gt;</code>.</p>
-<h2>Equal spacing in sketches</h2>
-<p><code>sketch.add_dimension</code> with <code>{&quot;type&quot;: &quot;spacing&quot;, &quot;constraint&quot;: &quot;k4&quot;}</code> adds
+<h2 data-hextra-search-id="equal-spacing-in-sketches">Equal spacing in sketches<span class="hx:absolute hx:-mt-20" id="equal-spacing-in-sketches"></span>
+    <a href="#equal-spacing-in-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>sketch.add_dimension</code> with <code>{&quot;type&quot;: &quot;spacing&quot;, &quot;constraint&quot;: &quot;k4&quot;}</code> adds
 the common spacing to an existing equal spacing (measured: its first
 interval), <code>sketch.set_dimension</code> changes it and <code>sketch.remove</code> removes it,
 as for any dimension.</p>
-<h2>Signed point dimensions</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;value&quot;: &quot;r * cos(angle)&quot;,
- &quot;dimension&quot;: {&quot;type&quot;: &quot;horizontal_distance&quot;, &quot;a&quot;: &quot;p1&quot;, &quot;b&quot;: &quot;p3&quot;, &quot;signed&quot;: true}}
-{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;value&quot;: &quot;r * sin(angle)&quot;,
- &quot;dimension&quot;: {&quot;type&quot;: &quot;vertical_distance&quot;, &quot;a&quot;: &quot;p1&quot;, &quot;b&quot;: &quot;p3&quot;, &quot;signed&quot;: true}}
-</code></pre>
+<h2 data-hextra-search-id="signed-point-dimensions">Signed point dimensions<span class="hx:absolute hx:-mt-20" id="signed-point-dimensions"></span>
+    <a href="#signed-point-dimensions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;r * cos(angle)&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;dimension&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;horizontal_distance&#34;</span>, <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>, <span style="color:#f92672">&#34;b&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>, <span style="color:#f92672">&#34;signed&#34;</span>: <span style="color:#66d9ef">true</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;r * sin(angle)&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;dimension&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;vertical_distance&#34;</span>, <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>, <span style="color:#f92672">&#34;b&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>, <span style="color:#f92672">&#34;signed&#34;</span>: <span style="color:#66d9ef">true</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>follows the parameter <code>angle</code> through all four quadrants: a value that
 changes sign moves <code>p3</code> to the other side of <code>p1</code>, where an unsigned
 dimension would refuse it. To dimension a point from the sketch origin,
 use a fixed point at [0, 0] (<code>sketch.add_point</code> with <code>&quot;fixed&quot;: true</code>) as
 <code>a</code>.</p>
-<h2>Tangent dimensions between circles</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;,
- &quot;dimension&quot;: {&quot;type&quot;: &quot;tangent_circle_distance&quot;, &quot;a&quot;: &quot;c3&quot;, &quot;b&quot;: &quot;c5&quot;}, &quot;value&quot;: 12}
-{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;,
- &quot;dimension&quot;: {&quot;type&quot;: &quot;tangent_point_distance&quot;, &quot;circle&quot;: &quot;c3&quot;, &quot;point&quot;: &quot;p4&quot;, &quot;side&quot;: &quot;inside&quot;},
- &quot;driven&quot;: true}
-</code></pre>
+<h2 data-hextra-search-id="tangent-dimensions-between-circles">Tangent dimensions between circles<span class="hx:absolute hx:-mt-20" id="tangent-dimensions-between-circles"></span>
+    <a href="#tangent-dimensions-between-circles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;dimension&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;tangent_circle_distance&#34;</span>, <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#e6db74">&#34;c3&#34;</span>, <span style="color:#f92672">&#34;b&#34;</span>: <span style="color:#e6db74">&#34;c5&#34;</span>}, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">12</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;dimension&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;tangent_point_distance&#34;</span>, <span style="color:#f92672">&#34;circle&#34;</span>: <span style="color:#e6db74">&#34;c3&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;p4&#34;</span>, <span style="color:#f92672">&#34;side&#34;</span>: <span style="color:#e6db74">&#34;inside&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;driven&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>The Sketch Dimension tool makes them from its right-click menu: Center
 or Tangent for each circle or arc picked, and Driving or Driven for the
 dimension (<code>app/COMMANDS.md</code>, Sketch Dimension).</p>
-<h2>References between the entries of a command array</h2>
-<p>A plate w × h (60 × 40) with its bottom left corner at the origin, a top
+<h2 data-hextra-search-id="references-between-the-entries-of-a-command-array">References between the entries of a command array<span class="hx:absolute hx:-mt-20" id="references-between-the-entries-of-a-command-array"></span>
+    <a href="#references-between-the-entries-of-a-command-array" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A plate w × h (60 × 40) with its bottom left corner at the origin, a top
 side that sags 10 mm inwards (a clockwise arc of radius 50), fully
 constrained, extruded by t, in one array; changing w or h afterwards
 moves the corners they drive (<a href="#point-coordinates-as-expressions-mitcad1897">Point coordinates as
-expressions</a>):</p>
-<pre><code class="language-json">[{&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;w&quot;, &quot;value&quot;: 60},
- {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;h&quot;, &quot;value&quot;: 40},
- {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;t&quot;, &quot;value&quot;: 5},
- {&quot;cmd&quot;: &quot;sketch.create&quot;, &quot;as&quot;: &quot;sk&quot;},
- {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l1&quot;,
-  &quot;start&quot;: [&quot;0&quot;, &quot;0&quot;], &quot;end&quot;: [&quot;w&quot;, 0]},
- {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l2&quot;,
-  &quot;start&quot;: {&quot;ref&quot;: &quot;l1.end&quot;}, &quot;end&quot;: [&quot;w&quot;, &quot;h&quot;]},
- {&quot;cmd&quot;: &quot;sketch.arc&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;a1&quot;, &quot;mode&quot;: &quot;three_point&quot;,
-  &quot;start&quot;: {&quot;ref&quot;: &quot;l2.end&quot;}, &quot;through&quot;: [30, 30], &quot;end&quot;: [0, &quot;h&quot;]},
- {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l3&quot;,
-  &quot;start&quot;: {&quot;ref&quot;: &quot;a1.end&quot;}, &quot;end&quot;: {&quot;ref&quot;: &quot;l1.start&quot;}},
- {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
-  &quot;constraint&quot;: {&quot;type&quot;: &quot;horizontal&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l1.made.0&quot;}}},
- {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
-  &quot;constraint&quot;: {&quot;type&quot;: &quot;vertical&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l3.made.0&quot;}}},
- {&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
-  &quot;dimension&quot;: {&quot;type&quot;: &quot;radius&quot;, &quot;curve&quot;: {&quot;ref&quot;: &quot;a1.made.0&quot;}}},
- {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;as&quot;: &quot;body&quot;,
-  &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [30, 10]}],
-          &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: &quot;t&quot;}, &quot;operation&quot;: &quot;new_body&quot;}}]
-</code></pre>
-<p>The arc's <code>end</code> is written before <code>l3</code> exists, so <code>l3</code> starts at
+expressions</a>
+):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">60</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;h&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">40</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;t&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">5</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.create&#34;</span>, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;sk&#34;</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;l1&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: [<span style="color:#e6db74">&#34;0&#34;</span>, <span style="color:#e6db74">&#34;0&#34;</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#ae81ff">0</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;l2&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l1.end&#34;</span>}, <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#e6db74">&#34;w&#34;</span>, <span style="color:#e6db74">&#34;h&#34;</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.arc&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;a1&#34;</span>, <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;three_point&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l2.end&#34;</span>}, <span style="color:#f92672">&#34;through&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">30</span>], <span style="color:#f92672">&#34;end&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#e6db74">&#34;h&#34;</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_line&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;l3&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;start&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;a1.end&#34;</span>}, <span style="color:#f92672">&#34;end&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l1.start&#34;</span>}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_constraint&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;constraint&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;horizontal&#34;</span>, <span style="color:#f92672">&#34;line&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l1.made.0&#34;</span>}}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_constraint&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;constraint&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;vertical&#34;</span>, <span style="color:#f92672">&#34;line&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;l3.made.0&#34;</span>}}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.add_dimension&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;dimension&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;radius&#34;</span>, <span style="color:#f92672">&#34;curve&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;a1.made.0&#34;</span>}}},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_feature&#34;</span>, <span style="color:#f92672">&#34;as&#34;</span>: <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;def&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;extrude&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: {<span style="color:#f92672">&#34;ref&#34;</span>: <span style="color:#e6db74">&#34;sk.uid&#34;</span>}, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">10</span>]}],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;extent&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;distance&#34;</span>, <span style="color:#f92672">&#34;distance&#34;</span>: <span style="color:#e6db74">&#34;t&#34;</span>}, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The arc&rsquo;s <code>end</code> is written before <code>l3</code> exists, so <code>l3</code> starts at
 <code>{&quot;ref&quot;: &quot;a1.end&quot;}</code>, the point at (0, h), although the arc is stored from
 there to (w, h); <code>l3</code> closes the outline on <code>{&quot;ref&quot;: &quot;l1.start&quot;}</code>. The
-dimension's result has <code>&quot;status&quot;: {&quot;dof&quot;: 0, …}</code>.</p>
-<h2>Point coordinates as expressions</h2>
-<ul>
+dimension&rsquo;s result has <code>&quot;status&quot;: {&quot;dof&quot;: 0, …}</code>.</p>
+<h2 data-hextra-search-id="point-coordinates-as-expressions">Point coordinates as expressions<span class="hx:absolute hx:-mt-20" id="point-coordinates-as-expressions"></span>
+    <a href="#point-coordinates-as-expressions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Mixed and shared points:</strong> <code>[&quot;w&quot;, 5]</code> holds x and leaves y free;
-nothing else is fixed or dimensioned, so the sketch's other degrees of
-freedom are the caller's to constrain. A point given by its id (<code>&quot;p3&quot;</code>,
+nothing else is fixed or dimensioned, so the sketch&rsquo;s other degrees of
+freedom are the caller&rsquo;s to constrain. A point given by its id (<code>&quot;p3&quot;</code>,
 or a reference) is that existing point, with whatever holds it: only
 new points take expressions. To make an existing point follow a
 parameter, add the signed dimension (<code>sketch.add_dimension</code>).</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

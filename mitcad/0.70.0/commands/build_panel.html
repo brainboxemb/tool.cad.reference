@@ -8,15 +8,322 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad build_panel – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/build_panel.html" itemprop="url" />
+<title>build_panel – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Places a panel on a face or a slot frame of the frame’s profiles. Result: component, occurrence, bound, fits, adds. model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_panel”}.
+Field Type Required here Description / constraints at object Yes Where it goes: a face or a slot frame of one of the frame’s profiles; the fields are in the reference’s Placement cmd &#34;build_panel&#34; Yes part object Yes The panel: {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) faces array&lt;object&gt; No A sheet on a face: more faces it covers, each {“occurrence”, “geometry”} name string No Its name parameters object No Other source parameters by name: values or expressions thickness number | string No Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) Structure: at across — string: In parallel: centred on the side picked, or on the slot picked or nearest point; default: &#34;middle&#34;; enum: [&#34;middle&#34;, &#34;slot&#34;] direction — array&lt;number&gt;: On an end: the new part’s axis; for the first part the axis it runs along (&#43;Z); minItems: 3; maxItems: 3 Array item — number from — string: What offset is measured from on a side; default: &#34;a&#34;; enum: [&#34;a&#34;, &#34;b&#34;, &#34;middle&#34;, &#34;gap&#34;] geometry — string: What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point occurrence — string: A path from the BUILD host (uids or names); &#34;&#34; for its own geometry offset — number \| string: On a side: the offset from `from`; on a turned end: the new part’s end from the target’s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) place — string: A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201); default: &#34;auto&#34;; enum: [&#34;auto&#34;, &#34;side&#34;, &#34;end&#34;, &#34;parallel&#34;] point — array&lt;number&gt;: Where it was picked, in the host’s coordinates, mm; minItems: 3; maxItems: 3 Array item — number snap — number: The app’s least snap distance, mm Structure: faces Array item — object Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;at&#34;: { &#34;occurrence&#34;: &#34;C1&#34;, &#34;point&#34;: [ 0, 0, 300 ] }, &#34;cmd&#34;: &#34;build_panel&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S3&#34; }, &#34;thickness&#34;: 6 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Places a panel on a face or a slot frame of the frame&#39;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_panel\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: { &#34;occurrence&#34;: &#34;C1&#34;, &#34;point&#34;: [ 0, 0, 300 ] }, &#34;cmd&#34;: &#34;build_panel&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S3&#34; }, &#34;thickness&#34;: 6 } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Where it goes: a face or a slot frame of one of the frame&#39;s profiles; the fields are in the reference&#39;s Placement&#34;, &#34;properties&#34;: { &#34;across&#34;: { &#34;default&#34;: &#34;middle&#34;, &#34;description&#34;: &#34;In parallel: centred on the side picked, or on the slot picked or nearest point&#34;, &#34;enum&#34;: [ &#34;middle&#34;, &#34;slot&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;On an end: the new part&#39;s axis; for the first part the axis it runs along (&#43;Z)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;from&#34;: { &#34;default&#34;: &#34;a&#34;, &#34;description&#34;: &#34;What offset is measured from on a side&#34;, &#34;enum&#34;: [ &#34;a&#34;, &#34;b&#34;, &#34;middle&#34;, &#34;gap&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;geometry&#34;: { &#34;description&#34;: &#34;What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A path from the BUILD host (uids or names); \&#34;\&#34; for its own geometry&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;description&#34;: &#34;On a side: the offset from `from`; on a turned end: the new part&#39;s end from the target&#39;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;place&#34;: { &#34;default&#34;: &#34;auto&#34;, &#34;description&#34;: &#34;A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)&#34;, &#34;enum&#34;: [ &#34;auto&#34;, &#34;side&#34;, &#34;end&#34;, &#34;parallel&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;point&#34;: { &#34;description&#34;: &#34;Where it was picked, in the host&#39;s coordinates, mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;snap&#34;: { &#34;description&#34;: &#34;The app&#39;s least snap distance, mm&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;build_panel&#34; }, &#34;faces&#34;: { &#34;description&#34;: &#34;A sheet on a face: more faces it covers, each {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Other source parameters by name: values or expressions&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The panel: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;at&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;build_panel&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/build_panel.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad build_panel">
+<meta property="og:title" content="build_panel">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+BUILD: profile assemblies &gt; Commands
+Schema-only JSON
+
+Native command JSON Schema
+    Places a panel on a face or a slot frame of the frame&rsquo;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: profile assemblies&rdquo;} (its Commands and Placement). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_panel&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					at
+					object
+					Yes
+					Where it goes: a face or a slot frame of one of the frame&rsquo;s profiles; the fields are in the reference&rsquo;s Placement
+			
+			
+					cmd
+					&quot;build_panel&quot;
+					Yes
+					
+			
+			
+					part
+					object
+					Yes
+					The panel: {&ldquo;source&rdquo;: &ldquo;S&lt;n&gt;&rdquo;, &ldquo;config&rdquo;} reuses a source of the design (a library part is {&ldquo;library&rdquo;, &ldquo;url&rdquo;, &ldquo;rev&rdquo;, &ldquo;component&rdquo;, &ldquo;config&rdquo;}, which MCP refuses)
+			
+			
+					faces
+					array&lt;object&gt;
+					No
+					A sheet on a face: more faces it covers, each {&ldquo;occurrence&rdquo;, &ldquo;geometry&rdquo;}
+			
+			
+					name
+					string
+					No
+					Its name
+			
+			
+					parameters
+					object
+					No
+					Other source parameters by name: values or expressions
+			
+			
+					thickness
+					number | string
+					No
+					Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+			
+	
+
+Structure: at
+    
+across — string: In parallel: centred on the side picked, or on the slot picked or nearest point; default: &quot;middle&quot;; enum: [&quot;middle&quot;, &quot;slot&quot;]
+direction — array&lt;number&gt;: On an end: the new part&rsquo;s axis; for the first part the axis it runs along (&#43;Z); minItems: 3; maxItems: 3
+
+Array item — number
+
+
+from — string: What offset is measured from on a side; default: &quot;a&quot;; enum: [&quot;a&quot;, &quot;b&quot;, &quot;middle&quot;, &quot;gap&quot;]
+geometry — string: What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point
+occurrence — string: A path from the BUILD host (uids or names); &quot;&quot; for its own geometry
+offset — number \| string: On a side: the offset from `from`; on a turned end: the new part&rsquo;s end from the target&rsquo;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+place — string: A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201); default: &quot;auto&quot;; enum: [&quot;auto&quot;, &quot;side&quot;, &quot;end&quot;, &quot;parallel&quot;]
+point — array&lt;number&gt;: Where it was picked, in the host&rsquo;s coordinates, mm; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+snap — number: The app&rsquo;s least snap distance, mm
+
+Structure: faces
+    
+Array item — object
+
+Structure: part
+    
+component — string: A library&rsquo;s component
+config — string: Its configuration row (a size); left out: the source&rsquo;s default
+library — string: A library
+parameters — object: Values of its options by name (expressions of the design&rsquo;s parameters); the command&rsquo;s own parameters win
+rev — string: The library&rsquo;s version
+source — string: A source of the design; pattern: &quot;^S[0-9]&#43;$&quot;
+url — string: The library&rsquo;s address
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;at&#34;: {
+      &#34;occurrence&#34;: &#34;C1&#34;,
+      &#34;point&#34;: [
+        0,
+        0,
+        300
+      ]
+    },
+    &#34;cmd&#34;: &#34;build_panel&#34;,
+    &#34;part&#34;: {
+      &#34;source&#34;: &#34;S3&#34;
+    },
+    &#34;thickness&#34;: 6
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Places a panel on a face or a slot frame of the frame&#39;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_panel\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;at&#34;: {
+        &#34;occurrence&#34;: &#34;C1&#34;,
+        &#34;point&#34;: [
+          0,
+          0,
+          300
+        ]
+      },
+      &#34;cmd&#34;: &#34;build_panel&#34;,
+      &#34;part&#34;: {
+        &#34;source&#34;: &#34;S3&#34;
+      },
+      &#34;thickness&#34;: 6
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;at&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;Where it goes: a face or a slot frame of one of the frame&#39;s profiles; the fields are in the reference&#39;s Placement&#34;,
+      &#34;properties&#34;: {
+        &#34;across&#34;: {
+          &#34;default&#34;: &#34;middle&#34;,
+          &#34;description&#34;: &#34;In parallel: centred on the side picked, or on the slot picked or nearest point&#34;,
+          &#34;enum&#34;: [
+            &#34;middle&#34;,
+            &#34;slot&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;direction&#34;: {
+          &#34;description&#34;: &#34;On an end: the new part&#39;s axis; for the first part the axis it runs along (&#43;Z)&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;from&#34;: {
+          &#34;default&#34;: &#34;a&#34;,
+          &#34;description&#34;: &#34;What offset is measured from on a side&#34;,
+          &#34;enum&#34;: [
+            &#34;a&#34;,
+            &#34;b&#34;,
+            &#34;middle&#34;,
+            &#34;gap&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;geometry&#34;: {
+          &#34;description&#34;: &#34;What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;description&#34;: &#34;A path from the BUILD host (uids or names); \&#34;\&#34; for its own geometry&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;offset&#34;: {
+          &#34;description&#34;: &#34;On a side: the offset from `from`; on a turned end: the new part&#39;s end from the target&#39;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;string&#34;
+          ]
+        },
+        &#34;place&#34;: {
+          &#34;default&#34;: &#34;auto&#34;,
+          &#34;description&#34;: &#34;A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)&#34;,
+          &#34;enum&#34;: [
+            &#34;auto&#34;,
+            &#34;side&#34;,
+            &#34;end&#34;,
+            &#34;parallel&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;point&#34;: {
+          &#34;description&#34;: &#34;Where it was picked, in the host&#39;s coordinates, mm&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;snap&#34;: {
+          &#34;description&#34;: &#34;The app&#39;s least snap distance, mm&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;build_panel&#34;
+    },
+    &#34;faces&#34;: {
+      &#34;description&#34;: &#34;A sheet on a face: more faces it covers, each {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;object&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;parameters&#34;: {
+      &#34;description&#34;: &#34;Other source parameters by name: values or expressions&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;part&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The panel: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;,
+      &#34;properties&#34;: {
+        &#34;component&#34;: {
+          &#34;description&#34;: &#34;A library&#39;s component&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;config&#34;: {
+          &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;library&#34;: {
+          &#34;description&#34;: &#34;A library&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;parameters&#34;: {
+          &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;rev&#34;: {
+          &#34;description&#34;: &#34;The library&#39;s version&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;source&#34;: {
+          &#34;description&#34;: &#34;A source of the design&#34;,
+          &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;url&#34;: {
+          &#34;description&#34;: &#34;The library&#39;s address&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;thickness&#34;: {
+      &#34;description&#34;: &#34;Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;at&#34;,
+    &#34;part&#34;
+  ],
+  &#34;title&#34;: &#34;build_panel&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +336,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad build_panel">
+	<meta itemprop="name" content="build_panel">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Places a panel on a face or a slot frame of the frame’s profiles. Result: component, occurrence, bound, fits, adds. model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_panel”}.
+Field Type Required here Description / constraints at object Yes Where it goes: a face or a slot frame of one of the frame’s profiles; the fields are in the reference’s Placement cmd &#34;build_panel&#34; Yes part object Yes The panel: {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) faces array&lt;object&gt; No A sheet on a face: more faces it covers, each {“occurrence”, “geometry”} name string No Its name parameters object No Other source parameters by name: values or expressions thickness number | string No Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) Structure: at across — string: In parallel: centred on the side picked, or on the slot picked or nearest point; default: &#34;middle&#34;; enum: [&#34;middle&#34;, &#34;slot&#34;] direction — array&lt;number&gt;: On an end: the new part’s axis; for the first part the axis it runs along (&#43;Z); minItems: 3; maxItems: 3 Array item — number from — string: What offset is measured from on a side; default: &#34;a&#34;; enum: [&#34;a&#34;, &#34;b&#34;, &#34;middle&#34;, &#34;gap&#34;] geometry — string: What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point occurrence — string: A path from the BUILD host (uids or names); &#34;&#34; for its own geometry offset — number \| string: On a side: the offset from `from`; on a turned end: the new part’s end from the target’s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) place — string: A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201); default: &#34;auto&#34;; enum: [&#34;auto&#34;, &#34;side&#34;, &#34;end&#34;, &#34;parallel&#34;] point — array&lt;number&gt;: Where it was picked, in the host’s coordinates, mm; minItems: 3; maxItems: 3 Array item — number snap — number: The app’s least snap distance, mm Structure: faces Array item — object Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;at&#34;: { &#34;occurrence&#34;: &#34;C1&#34;, &#34;point&#34;: [ 0, 0, 300 ] }, &#34;cmd&#34;: &#34;build_panel&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S3&#34; }, &#34;thickness&#34;: 6 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Places a panel on a face or a slot frame of the frame&#39;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_panel\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: { &#34;occurrence&#34;: &#34;C1&#34;, &#34;point&#34;: [ 0, 0, 300 ] }, &#34;cmd&#34;: &#34;build_panel&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S3&#34; }, &#34;thickness&#34;: 6 } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Where it goes: a face or a slot frame of one of the frame&#39;s profiles; the fields are in the reference&#39;s Placement&#34;, &#34;properties&#34;: { &#34;across&#34;: { &#34;default&#34;: &#34;middle&#34;, &#34;description&#34;: &#34;In parallel: centred on the side picked, or on the slot picked or nearest point&#34;, &#34;enum&#34;: [ &#34;middle&#34;, &#34;slot&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;On an end: the new part&#39;s axis; for the first part the axis it runs along (&#43;Z)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;from&#34;: { &#34;default&#34;: &#34;a&#34;, &#34;description&#34;: &#34;What offset is measured from on a side&#34;, &#34;enum&#34;: [ &#34;a&#34;, &#34;b&#34;, &#34;middle&#34;, &#34;gap&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;geometry&#34;: { &#34;description&#34;: &#34;What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A path from the BUILD host (uids or names); \&#34;\&#34; for its own geometry&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;description&#34;: &#34;On a side: the offset from `from`; on a turned end: the new part&#39;s end from the target&#39;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;place&#34;: { &#34;default&#34;: &#34;auto&#34;, &#34;description&#34;: &#34;A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)&#34;, &#34;enum&#34;: [ &#34;auto&#34;, &#34;side&#34;, &#34;end&#34;, &#34;parallel&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;point&#34;: { &#34;description&#34;: &#34;Where it was picked, in the host&#39;s coordinates, mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;snap&#34;: { &#34;description&#34;: &#34;The app&#39;s least snap distance, mm&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;build_panel&#34; }, &#34;faces&#34;: { &#34;description&#34;: &#34;A sheet on a face: more faces it covers, each {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Other source parameters by name: values or expressions&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The panel: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;at&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;build_panel&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2712">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad build_panel">
+	<meta name="twitter:title" content="build_panel">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Places a panel on a face or a slot frame of the frame’s profiles. Result: component, occurrence, bound, fits, adds. model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_panel”}.
+Field Type Required here Description / constraints at object Yes Where it goes: a face or a slot frame of one of the frame’s profiles; the fields are in the reference’s Placement cmd &#34;build_panel&#34; Yes part object Yes The panel: {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) faces array&lt;object&gt; No A sheet on a face: more faces it covers, each {“occurrence”, “geometry”} name string No Its name parameters object No Other source parameters by name: values or expressions thickness number | string No Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) Structure: at across — string: In parallel: centred on the side picked, or on the slot picked or nearest point; default: &#34;middle&#34;; enum: [&#34;middle&#34;, &#34;slot&#34;] direction — array&lt;number&gt;: On an end: the new part’s axis; for the first part the axis it runs along (&#43;Z); minItems: 3; maxItems: 3 Array item — number from — string: What offset is measured from on a side; default: &#34;a&#34;; enum: [&#34;a&#34;, &#34;b&#34;, &#34;middle&#34;, &#34;gap&#34;] geometry — string: What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point occurrence — string: A path from the BUILD host (uids or names); &#34;&#34; for its own geometry offset — number \| string: On a side: the offset from `from`; on a turned end: the new part’s end from the target’s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) place — string: A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201); default: &#34;auto&#34;; enum: [&#34;auto&#34;, &#34;side&#34;, &#34;end&#34;, &#34;parallel&#34;] point — array&lt;number&gt;: Where it was picked, in the host’s coordinates, mm; minItems: 3; maxItems: 3 Array item — number snap — number: The app’s least snap distance, mm Structure: faces Array item — object Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;at&#34;: { &#34;occurrence&#34;: &#34;C1&#34;, &#34;point&#34;: [ 0, 0, 300 ] }, &#34;cmd&#34;: &#34;build_panel&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S3&#34; }, &#34;thickness&#34;: 6 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Places a panel on a face or a slot frame of the frame&#39;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_panel\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: { &#34;occurrence&#34;: &#34;C1&#34;, &#34;point&#34;: [ 0, 0, 300 ] }, &#34;cmd&#34;: &#34;build_panel&#34;, &#34;part&#34;: { &#34;source&#34;: &#34;S3&#34; }, &#34;thickness&#34;: 6 } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Where it goes: a face or a slot frame of one of the frame&#39;s profiles; the fields are in the reference&#39;s Placement&#34;, &#34;properties&#34;: { &#34;across&#34;: { &#34;default&#34;: &#34;middle&#34;, &#34;description&#34;: &#34;In parallel: centred on the side picked, or on the slot picked or nearest point&#34;, &#34;enum&#34;: [ &#34;middle&#34;, &#34;slot&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;On an end: the new part&#39;s axis; for the first part the axis it runs along (&#43;Z)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;from&#34;: { &#34;default&#34;: &#34;a&#34;, &#34;description&#34;: &#34;What offset is measured from on a side&#34;, &#34;enum&#34;: [ &#34;a&#34;, &#34;b&#34;, &#34;middle&#34;, &#34;gap&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;geometry&#34;: { &#34;description&#34;: &#34;What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A path from the BUILD host (uids or names); \&#34;\&#34; for its own geometry&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;description&#34;: &#34;On a side: the offset from `from`; on a turned end: the new part&#39;s end from the target&#39;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;place&#34;: { &#34;default&#34;: &#34;auto&#34;, &#34;description&#34;: &#34;A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)&#34;, &#34;enum&#34;: [ &#34;auto&#34;, &#34;side&#34;, &#34;end&#34;, &#34;parallel&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;point&#34;: { &#34;description&#34;: &#34;Where it was picked, in the host&#39;s coordinates, mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;snap&#34;: { &#34;description&#34;: &#34;The app&#39;s least snap distance, mm&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;build_panel&#34; }, &#34;faces&#34;: { &#34;description&#34;: &#34;A sheet on a face: more faces it covers, each {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Other source parameters by name: values or expressions&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The panel: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;at&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;build_panel&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,296 +459,476 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="build_panel.json">Native JSON</a></nav><h1>build_panel</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/build_panel.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Places a panel on a face or a slot frame of the frame&#x27;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement). Its reference: model_reference {&quot;command&quot;: &quot;build_panel&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>at</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>Where it goes: a face or a slot frame of one of the frame&#x27;s profiles; the fields are in the reference&#x27;s Placement<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>across</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">In parallel: centred on the side picked, or on the slot picked or nearest point</div><div class="field-notes">Default: <code>&quot;middle&quot;</code><br>Values: <code>&quot;middle&quot;</code>, <code>&quot;slot&quot;</code></div></li><li><code>direction</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">On an end: the new part&#x27;s axis; for the first part the axis it runs along (+Z)</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>from</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">What offset is measured from on a side</div><div class="field-notes">Default: <code>&quot;a&quot;</code><br>Values: <code>&quot;a&quot;</code>, <code>&quot;b&quot;</code>, <code>&quot;middle&quot;</code>, <code>&quot;gap&quot;</code></div></li><li><code>geometry</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point</div></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A path from the BUILD host (uids or names); &quot;&quot; for its own geometry</div></li><li><code>offset</code> <span class="nested-type"><code>number | string</code></span> <div class="nested-description">On a side: the offset from `from`; on a turned end: the new part&#x27;s end from the target&#x27;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</div></li><li><code>place</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)</div><div class="field-notes">Default: <code>&quot;auto&quot;</code><br>Values: <code>&quot;auto&quot;</code>, <code>&quot;side&quot;</code>, <code>&quot;end&quot;</code>, <code>&quot;parallel&quot;</code></div></li><li><code>point</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">Where it was picked, in the host&#x27;s coordinates, mm</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>snap</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">The app&#x27;s least snap distance, mm</div></li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;build_panel&quot;</code></td><td></td></tr><tr><td><code>part</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The panel: {&quot;source&quot;: &quot;S&lt;n&gt;&quot;, &quot;config&quot;} reuses a source of the design (a library part is {&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}, which MCP refuses)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>component</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A library&#x27;s component</div></li><li><code>config</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Its configuration row (a size); left out: the source&#x27;s default</div></li><li><code>library</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A library</div></li><li><code>parameters</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win</div></li><li><code>rev</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The library&#x27;s version</div></li><li><code>source</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A source of the design</div></li><li><code>url</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The library&#x27;s address</div></li></ul></details></td></tr><tr><td><code>faces</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;object&gt;</code></td><td>A sheet on a face: more faces it covers, each {&quot;occurrence&quot;, &quot;geometry&quot;}<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> </li></ul></details></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name</td></tr><tr><td><code>parameters</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Other source parameters by name: values or expressions</td></tr><tr><td><code>thickness</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string</code></td><td>Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;at&quot;: {
-      &quot;occurrence&quot;: &quot;C1&quot;,
-      &quot;point&quot;: [
-        0,
-        0,
-        300
-      ]
-    },
-    &quot;cmd&quot;: &quot;build_panel&quot;,
-    &quot;part&quot;: {
-      &quot;source&quot;: &quot;S3&quot;
-    },
-    &quot;thickness&quot;: 6
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Places a panel on a face or a slot frame of the frame&#x27;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {\&quot;section\&quot;: \&quot;BUILD: profile assemblies\&quot;} (its Commands and Placement). Its reference: model_reference {\&quot;command\&quot;: \&quot;build_panel\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;at&quot;: {
-        &quot;occurrence&quot;: &quot;C1&quot;,
-        &quot;point&quot;: [
-          0,
-          0,
-          300
-        ]
-      },
-      &quot;cmd&quot;: &quot;build_panel&quot;,
-      &quot;part&quot;: {
-        &quot;source&quot;: &quot;S3&quot;
-      },
-      &quot;thickness&quot;: 6
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;at&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;Where it goes: a face or a slot frame of one of the frame&#x27;s profiles; the fields are in the reference&#x27;s Placement&quot;,
-      &quot;properties&quot;: {
-        &quot;across&quot;: {
-          &quot;default&quot;: &quot;middle&quot;,
-          &quot;description&quot;: &quot;In parallel: centred on the side picked, or on the slot picked or nearest point&quot;,
-          &quot;enum&quot;: [
-            &quot;middle&quot;,
-            &quot;slot&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;direction&quot;: {
-          &quot;description&quot;: &quot;On an end: the new part&#x27;s axis; for the first part the axis it runs along (+Z)&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;from&quot;: {
-          &quot;default&quot;: &quot;a&quot;,
-          &quot;description&quot;: &quot;What offset is measured from on a side&quot;,
-          &quot;enum&quot;: [
-            &quot;a&quot;,
-            &quot;b&quot;,
-            &quot;middle&quot;,
-            &quot;gap&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;geometry&quot;: {
-          &quot;description&quot;: &quot;What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;A path from the BUILD host (uids or names); \&quot;\&quot; for its own geometry&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;offset&quot;: {
-          &quot;description&quot;: &quot;On a side: the offset from `from`; on a turned end: the new part&#x27;s end from the target&#x27;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;string&quot;
-          ]
-        },
-        &quot;place&quot;: {
-          &quot;default&quot;: &quot;auto&quot;,
-          &quot;description&quot;: &quot;A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)&quot;,
-          &quot;enum&quot;: [
-            &quot;auto&quot;,
-            &quot;side&quot;,
-            &quot;end&quot;,
-            &quot;parallel&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;point&quot;: {
-          &quot;description&quot;: &quot;Where it was picked, in the host&#x27;s coordinates, mm&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;snap&quot;: {
-          &quot;description&quot;: &quot;The app&#x27;s least snap distance, mm&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;build_panel&quot;
-    },
-    &quot;faces&quot;: {
-      &quot;description&quot;: &quot;A sheet on a face: more faces it covers, each {\&quot;occurrence\&quot;, \&quot;geometry\&quot;}&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;parameters&quot;: {
-      &quot;description&quot;: &quot;Other source parameters by name: values or expressions&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;part&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The panel: {\&quot;source\&quot;: \&quot;S&lt;n&gt;\&quot;, \&quot;config\&quot;} reuses a source of the design (a library part is {\&quot;library\&quot;, \&quot;url\&quot;, \&quot;rev\&quot;, \&quot;component\&quot;, \&quot;config\&quot;}, which MCP refuses)&quot;,
-      &quot;properties&quot;: {
-        &quot;component&quot;: {
-          &quot;description&quot;: &quot;A library&#x27;s component&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;config&quot;: {
-          &quot;description&quot;: &quot;Its configuration row (a size); left out: the source&#x27;s default&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;library&quot;: {
-          &quot;description&quot;: &quot;A library&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;parameters&quot;: {
-          &quot;description&quot;: &quot;Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;rev&quot;: {
-          &quot;description&quot;: &quot;The library&#x27;s version&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;source&quot;: {
-          &quot;description&quot;: &quot;A source of the design&quot;,
-          &quot;pattern&quot;: &quot;^S[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;url&quot;: {
-          &quot;description&quot;: &quot;The library&#x27;s address&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;thickness&quot;: {
-      &quot;description&quot;: &quot;Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;at&quot;,
-    &quot;part&quot;
-  ],
-  &quot;title&quot;: &quot;build_panel&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;MCP runs it only with part.source, a source the design has (\&quot;S1\&quot;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>BUILD: profile assemblies &gt; Commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>build_panel</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/build_panel.json">Native JSON</a>
+</p>
+<p>BUILD: profile assemblies &gt; Commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/build_panel.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Places a panel on a face or a slot frame of the frame&rsquo;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: profile assemblies&rdquo;} (its Commands and Placement). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_panel&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_panel</code></td>
-<td><code>at</code> (<code>{&quot;occurrence&quot;, &quot;geometry&quot;, &quot;point&quot;}</code>: a face or a slot frame of one of the frame's profiles), <code>part</code>, <code>thickness</code> (for a part whose thickness is a parameter), <code>parameters</code>, <code>name</code></td>
-<td><code>component</code>, <code>occurrence</code>, <code>bound</code>, <code>fits</code> (false, with <code>reason</code>, when a fixed-width sheet is too narrow or too wide), <code>adds</code> (the clamps of a surface panel); undo step <code>Place &lt;designation&gt;</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>Where it goes: a face or a slot frame of one of the frame&rsquo;s profiles; the fields are in the reference&rsquo;s Placement</td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;build_panel&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>part</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The panel: {&ldquo;source&rdquo;: &ldquo;S&lt;n&gt;&rdquo;, &ldquo;config&rdquo;} reuses a source of the design (a library part is {&ldquo;library&rdquo;, &ldquo;url&rdquo;, &ldquo;rev&rdquo;, &ldquo;component&rdquo;, &ldquo;config&rdquo;}, which MCP refuses)</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td><code>array&lt;object&gt;</code></td>
+					<td>No</td>
+					<td>A sheet on a face: more faces it covers, each {&ldquo;occurrence&rdquo;, &ldquo;geometry&rdquo;}</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name</td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Other source parameters by name: values or expressions</td>
+			</tr>
+			<tr>
+					<td><code>thickness</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+			</tr>
+	</tbody>
 </table>
-<h3>BUILD: profile assemblies &gt; Commands</h3>
-<p><strong>Refusals.</strong> The command changes nothing when:</p>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>across</code> — <code>string</code>: In parallel: centred on the side picked, or on the slot picked or nearest point; default: <code>&quot;middle&quot;</code>; enum: <code>[&quot;middle&quot;, &quot;slot&quot;]</code></li>
+<li><code>direction</code> — <code>array&lt;number&gt;</code>: On an end: the new part&rsquo;s axis; for the first part the axis it runs along (+Z); minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>from</code> — <code>string</code>: What offset is measured from on a side; default: <code>&quot;a&quot;</code>; enum: <code>[&quot;a&quot;, &quot;b&quot;, &quot;middle&quot;, &quot;gap&quot;]</code></li>
+<li><code>geometry</code> — <code>string</code>: What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point</li>
+<li><code>occurrence</code> — <code>string</code>: A path from the BUILD host (uids or names); &quot;&quot; for its own geometry</li>
+<li><code>offset</code> — <code>number \| string</code>: On a side: the offset from `from`; on a turned end: the new part&rsquo;s end from the target&rsquo;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</li>
+<li><code>place</code> — <code>string</code>: A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201); default: <code>&quot;auto&quot;</code>; enum: <code>[&quot;auto&quot;, &quot;side&quot;, &quot;end&quot;, &quot;parallel&quot;]</code></li>
+<li><code>point</code> — <code>array&lt;number&gt;</code>: Where it was picked, in the host&rsquo;s coordinates, mm; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>snap</code> — <code>number</code>: The app&rsquo;s least snap distance, mm</li>
+</ul>
+<h3 data-hextra-search-id="structure-faces">Structure: <code>faces</code><span class="hx:absolute hx:-mt-20" id="structure-faces"></span>
+    <a href="#structure-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-part">Structure: <code>part</code><span class="hx:absolute hx:-mt-20" id="structure-part"></span>
+    <a href="#structure-part" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>component</code> — <code>string</code>: A library&rsquo;s component</li>
+<li><code>config</code> — <code>string</code>: Its configuration row (a size); left out: the source&rsquo;s default</li>
+<li><code>library</code> — <code>string</code>: A library</li>
+<li><code>parameters</code> — <code>object</code>: Values of its options by name (expressions of the design&rsquo;s parameters); the command&rsquo;s own parameters win</li>
+<li><code>rev</code> — <code>string</code>: The library&rsquo;s version</li>
+<li><code>source</code> — <code>string</code>: A source of the design; pattern: <code>&quot;^S[0-9]+$&quot;</code></li>
+<li><code>url</code> — <code>string</code>: The library&rsquo;s address</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;C1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;point&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">300</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_panel&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;S3&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#ae81ff">6</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Places a panel on a face or a slot frame of the frame&#39;s profiles. Result: component, occurrence, bound, fits, adds. model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_panel\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;C1&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;point&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">300</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_panel&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;S3&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#ae81ff">6</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where it goes: a face or a slot frame of one of the frame&#39;s profiles; the fields are in the reference&#39;s Placement&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;across&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In parallel: centred on the side picked, or on the slot picked or nearest point&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;slot&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On an end: the new part&#39;s axis; for the first part the axis it runs along (+Z)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What offset is measured from on a side&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;b&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;gap&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;geometry&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A path from the BUILD host (uids or names); \&#34;\&#34; for its own geometry&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On a side: the offset from `from`; on a turned end: the new part&#39;s end from the target&#39;s outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;place&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;auto&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;auto&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;side&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;end&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;parallel&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;point&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where it was picked, in the host&#39;s coordinates, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;snap&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The app&#39;s least snap distance, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;build_panel&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sheet on a face: more faces it covers, each {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Other source parameters by name: values or expressions&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The panel: {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A library&#39;s component&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its configuration row (a size); left out: the source&#39;s default&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A library&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rev&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s version&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A source of the design&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^S[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;url&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s address&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;at&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;part&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;build_panel&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>BUILD: profile assemblies &gt; Commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_panel</code></td>
+					<td><code>at</code> (<code>{&quot;occurrence&quot;, &quot;geometry&quot;, &quot;point&quot;}</code>: a face or a slot frame of one of the frame&rsquo;s profiles), <code>part</code>, <code>thickness</code> (for a part whose thickness is a parameter), <code>parameters</code>, <code>name</code></td>
+					<td><code>component</code>, <code>occurrence</code>, <code>bound</code>, <code>fits</code> (false, with <code>reason</code>, when a fixed-width sheet is too narrow or too wide), <code>adds</code> (the clamps of a surface panel); undo step <code>Place &lt;designation&gt;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="build-profile-assemblies--commands">BUILD: profile assemblies &gt; Commands<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--commands"></span>
+    <a href="#build-profile-assemblies--commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Refusals.</strong> The command changes nothing when:</p>
 <ul>
 <li>the role cannot go there (a panel, a connector or a fastener through
 <code>build_place</code>: they have <code>build_panel</code>, <code>build_connect</code> and their
 connector);</li>
 </ul>
-<h3>BUILD: profile assemblies &gt; Queries</h3>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_preview</code></td>
-<td><code>build_place</code>'s, <code>build_panel</code>'s or <code>build_connect</code>'s fields</td>
-<td>what the command would do, without changing anything. A placing: <code>frame</code> (the new part's own axes at its end A, z running from A to B), <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>, as <code>auto</code> decided), <code>length</code> (<code>value</code>: the length given, else what the part's ray gives in <code>mode</code>, else the source's default; <code>default</code>; <code>target</code>: what the ray meets first, <code>{occurrence, geometry}</code> with a frame of another BUILD part facing it, or the <code>bind</code> given, null when nothing; and <code>mode</code>), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null; <code>target</code>: the target's end cut), <code>tilt</code> (radians, mitcad#444), <code>snaps</code> (on a side, mitcad#394: <code>{kind, offset, point}</code> for each place a click snaps to: <code>kind</code> <code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code> (mitcad#1401), <code>grid</code>, <code>inline</code> or <code>flush_face</code> (mitcad#1886, with <code>with</code>: <code>{component, occurrence, name}</code>, the profile it lines up with), <code>offset</code> the new part's near face from end A, <code>point</code> where its middle then stands on the slot, in the design), <code>side</code> (on a side: <code>{kind, from, offset, point, width, gap, with, across}</code>: the snap the click took (<code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code>, <code>grid</code>, <code>inline</code>, <code>flush_face</code>; <code>with</code> the profile of a line-up, else null), null between snaps, or <code>clamped</code> when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as <code>at.from</code> and <code>at.offset</code> take them (mitcad#417); where the part stands; its width along the slot; <code>across</code>, how it stands across a side with several slots (<code>middle</code>, <code>slot</code>; null on a side with one slot, mitcad#2002); <code>foot</code>, where the part's frame meets the slot, a tilted part's foot long point, in the design; null elsewhere), <code>end</code> (on an end, mitcad#417: <code>{zone, direction, turns, offset, mitre}</code>: <code>zone</code> <code>straight</code> or <code>edge</code> (what the click chose) or <code>given</code> (<code>at.direction</code>); <code>direction</code> the new part's axis in the host's coordinates; <code>turns</code> the four unit vectors square to the target in the host's coordinates, +x, +y, -x, -y of its end frame; <code>offset</code> a corner's offset, null when straight; <code>mitre</code> <code>{cut, angle}</code> the placement will use, the default resolved (<code>cut</code> <code>none</code>, <code>new</code>, <code>existing</code> or <code>shared</code>, <code>angle</code> in radians or null); null elsewhere), <code>host</code> (as <code>build_host</code> answers), <code>designation</code>, <code>warnings</code>. A panel: <code>frame</code>, <code>fits</code>, <code>reason</code>, <code>width</code>, <code>height</code>, <code>bound</code>. A connector: <code>frame</code>, <code>junction</code>, <code>fasteners</code> (<code>{frame, at}</code>), <code>fastener_parts</code>, <code>machining</code> (<code>{component, at, point, diameter, depth, thread}</code>). All: <code>body</code> (<code>&quot;see analysis_shape&quot;</code>) and <code>problems</code> (the refusal the command would give, then nothing else)</td>
-</tr>
-<tr>
-<td><code>build_parts</code></td>
-<td></td>
-<td><code>parts</code>: for each BUILD component, <code>component</code>, <code>name</code>, <code>role</code>, <code>source</code>, <code>part</code>, <code>joint</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code>, <code>ends</code>, <code>bound</code> (<code>{feature, parameter, to: {occurrence, geometry}, mode, add}</code>, <code>add</code> the value in mm, a length to a face's offset, mitcad#1630; or null), <code>flip</code>, <code>rotate</code>, <code>tilt</code> (radians, 0 square, mitcad#444), <code>machining</code> (its own, as <code>build_edit</code> takes it), <code>added_by</code>, <code>adds</code>, <code>junction</code>, <code>from</code> (a part on a side or a rail: <code>a</code>, <code>b</code>, <code>middle</code> or <code>gap</code>, else null), <code>gap</code> (from <code>gap</code>, mitcad#1401: the two profiles it is centred between, <code>[a, b]</code>, null for an end; else null), <code>offset</code> (a part on a side or a rail: its offset from <code>from</code> in mm, as <code>build_edit</code>'s <code>at.offset</code> takes it, mitcad#1885; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), <code>ground</code> (true for a part on a plane or a face, mitcad#2046), <code>slides</code> (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), <code>limits</code> (such a part on a part cut to length: <code>{min, max, default_min, default_max}</code> in mm from the target's end A to the part's frame, <code>min</code> and <code>max</code> the joint's, null in a design saved without them; else null)</td>
-</tr>
-<tr>
-<td><code>build_junctions</code></td>
-<td><code>components</code> (optional: only the junctions of these)</td>
-<td><code>junctions</code>: <code>id</code> (<code>&lt;a's component&gt;:&lt;a's at&gt;|&lt;b's component&gt;:&lt;b's at&gt;</code>, stable while the two parts and their meeting stay), <code>kind</code> (<code>L</code>, <code>T</code>, <code>cross</code>, <code>inline</code>), <code>a</code> and <code>b</code> (<code>component</code>, <code>occurrence</code>, <code>at</code> (<code>end_a</code>, <code>end_b</code>, the slot frame, or <code>side</code> on a closed side), <code>frame</code> (the part's own axes at its end A), <code>at_frame</code> (the <code>at</code> frame)), <code>angle</code> (between the axes), <code>systems</code> (<code>B8/30</code>), <code>space</code> (the free room in the inner corner: <code>{&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}</code>: along a, along b to its farther end, across), <code>connectors</code> (components already there)</td>
-</tr>
-<tr>
-<td><code>build_end_meets</code></td>
-<td><code>component</code> (optional: the ends it meets of this part only), <code>meets</code> (false: where the ends are only, none met; default true)</td>
-<td><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut's outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end's cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter's, each leaning towards the other part), <code>away</code>, <code>across</code> (this end's other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, mitcad#2200: <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L's other end, a T's null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt's profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em> (mitcad#1940)</td>
-</tr>
-<tr>
-<td><code>build_cut_list</code></td>
-<td><code>kerf</code> (optional, default 3 mm)</td>
-<td><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part's length, its long point: the body's length on the long side of its angled ends, mitcad#443), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part's own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, mitcad#1328: the value of its build block's <code>area_parameter</code>, the source's parameter of its area in the part's combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options' values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source's other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source's name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list's rows for everything else</td>
-</tr>
-<tr>
-<td><code>build_host</code></td>
-<td></td>
-<td>the BUILD host (mitcad#394, <em>Where parts go</em>): <code>component</code> (its uid), <code>name</code>, <code>path</code> (its first occurrence path from the root, uids joined by <code>/</code>, <code>&quot;&quot;</code> for the root) and <code>active</code> (the active component); the app gives paths from it and points in its coordinates</td>
-</tr>
-</tbody>
+<h3 data-hextra-search-id="build-profile-assemblies--queries">BUILD: profile assemblies &gt; Queries<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--queries"></span>
+    <a href="#build-profile-assemblies--queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_preview</code></td>
+					<td><code>build_place</code>&rsquo;s, <code>build_panel</code>&rsquo;s or <code>build_connect</code>&rsquo;s fields</td>
+					<td>what the command would do, without changing anything. A placing: <code>frame</code> (the new part&rsquo;s own axes at its end A, z running from A to B), <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>, as <code>auto</code> decided), <code>length</code> (<code>value</code>: the length given, else what the part&rsquo;s ray gives in <code>mode</code>, else the source&rsquo;s default; <code>default</code>; <code>target</code>: what the ray meets first, <code>{occurrence, geometry}</code> with a frame of another BUILD part facing it, or the <code>bind</code> given, null when nothing; and <code>mode</code>), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null; <code>target</code>: the target&rsquo;s end cut), <code>tilt</code> (radians, mitcad#444), <code>snaps</code> (on a side, mitcad#394: <code>{kind, offset, point}</code> for each place a click snaps to: <code>kind</code> <code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code> (mitcad#1401), <code>grid</code>, <code>inline</code> or <code>flush_face</code> (mitcad#1886, with <code>with</code>: <code>{component, occurrence, name}</code>, the profile it lines up with), <code>offset</code> the new part&rsquo;s near face from end A, <code>point</code> where its middle then stands on the slot, in the design), <code>side</code> (on a side: <code>{kind, from, offset, point, width, gap, with, across}</code>: the snap the click took (<code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code>, <code>grid</code>, <code>inline</code>, <code>flush_face</code>; <code>with</code> the profile of a line-up, else null), null between snaps, or <code>clamped</code> when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as <code>at.from</code> and <code>at.offset</code> take them (mitcad#417); where the part stands; its width along the slot; <code>across</code>, how it stands across a side with several slots (<code>middle</code>, <code>slot</code>; null on a side with one slot, mitcad#2002); <code>foot</code>, where the part&rsquo;s frame meets the slot, a tilted part&rsquo;s foot long point, in the design; null elsewhere), <code>end</code> (on an end, mitcad#417: <code>{zone, direction, turns, offset, mitre}</code>: <code>zone</code> <code>straight</code> or <code>edge</code> (what the click chose) or <code>given</code> (<code>at.direction</code>); <code>direction</code> the new part&rsquo;s axis in the host&rsquo;s coordinates; <code>turns</code> the four unit vectors square to the target in the host&rsquo;s coordinates, +x, +y, -x, -y of its end frame; <code>offset</code> a corner&rsquo;s offset, null when straight; <code>mitre</code> <code>{cut, angle}</code> the placement will use, the default resolved (<code>cut</code> <code>none</code>, <code>new</code>, <code>existing</code> or <code>shared</code>, <code>angle</code> in radians or null); null elsewhere), <code>host</code> (as <code>build_host</code> answers), <code>designation</code>, <code>warnings</code>. A panel: <code>frame</code>, <code>fits</code>, <code>reason</code>, <code>width</code>, <code>height</code>, <code>bound</code>. A connector: <code>frame</code>, <code>junction</code>, <code>fasteners</code> (<code>{frame, at}</code>), <code>fastener_parts</code>, <code>machining</code> (<code>{component, at, point, diameter, depth, thread}</code>). All: <code>body</code> (<code>&quot;see analysis_shape&quot;</code>) and <code>problems</code> (the refusal the command would give, then nothing else)</td>
+			</tr>
+			<tr>
+					<td><code>build_parts</code></td>
+					<td></td>
+					<td><code>parts</code>: for each BUILD component, <code>component</code>, <code>name</code>, <code>role</code>, <code>source</code>, <code>part</code>, <code>joint</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code>, <code>ends</code>, <code>bound</code> (<code>{feature, parameter, to: {occurrence, geometry}, mode, add}</code>, <code>add</code> the value in mm, a length to a face&rsquo;s offset, mitcad#1630; or null), <code>flip</code>, <code>rotate</code>, <code>tilt</code> (radians, 0 square, mitcad#444), <code>machining</code> (its own, as <code>build_edit</code> takes it), <code>added_by</code>, <code>adds</code>, <code>junction</code>, <code>from</code> (a part on a side or a rail: <code>a</code>, <code>b</code>, <code>middle</code> or <code>gap</code>, else null), <code>gap</code> (from <code>gap</code>, mitcad#1401: the two profiles it is centred between, <code>[a, b]</code>, null for an end; else null), <code>offset</code> (a part on a side or a rail: its offset from <code>from</code> in mm, as <code>build_edit</code>&rsquo;s <code>at.offset</code> takes it, mitcad#1885; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), <code>ground</code> (true for a part on a plane or a face, mitcad#2046), <code>slides</code> (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), <code>limits</code> (such a part on a part cut to length: <code>{min, max, default_min, default_max}</code> in mm from the target&rsquo;s end A to the part&rsquo;s frame, <code>min</code> and <code>max</code> the joint&rsquo;s, null in a design saved without them; else null)</td>
+			</tr>
+			<tr>
+					<td><code>build_junctions</code></td>
+					<td><code>components</code> (optional: only the junctions of these)</td>
+					<td><code>junctions</code>: <code>id</code> (<code>&lt;a's component&gt;:&lt;a's at&gt;|&lt;b's component&gt;:&lt;b's at&gt;</code>, stable while the two parts and their meeting stay), <code>kind</code> (<code>L</code>, <code>T</code>, <code>cross</code>, <code>inline</code>), <code>a</code> and <code>b</code> (<code>component</code>, <code>occurrence</code>, <code>at</code> (<code>end_a</code>, <code>end_b</code>, the slot frame, or <code>side</code> on a closed side), <code>frame</code> (the part&rsquo;s own axes at its end A), <code>at_frame</code> (the <code>at</code> frame)), <code>angle</code> (between the axes), <code>systems</code> (<code>B8/30</code>), <code>space</code> (the free room in the inner corner: <code>{&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}</code>: along a, along b to its farther end, across), <code>connectors</code> (components already there)</td>
+			</tr>
+			<tr>
+					<td><code>build_end_meets</code></td>
+					<td><code>component</code> (optional: the ends it meets of this part only), <code>meets</code> (false: where the ends are only, none met; default true)</td>
+					<td><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut&rsquo;s outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end&rsquo;s cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter&rsquo;s, each leaning towards the other part), <code>away</code>, <code>across</code> (this end&rsquo;s other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, mitcad#2200: <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L&rsquo;s other end, a T&rsquo;s null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt&rsquo;s profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em> (mitcad#1940)</td>
+			</tr>
+			<tr>
+					<td><code>build_cut_list</code></td>
+					<td><code>kerf</code> (optional, default 3 mm)</td>
+					<td><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part&rsquo;s length, its long point: the body&rsquo;s length on the long side of its angled ends, mitcad#443), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part&rsquo;s own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, mitcad#1328: the value of its build block&rsquo;s <code>area_parameter</code>, the source&rsquo;s parameter of its area in the part&rsquo;s combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options&rsquo; values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source&rsquo;s other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source&rsquo;s name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list&rsquo;s rows for everything else</td>
+			</tr>
+			<tr>
+					<td><code>build_host</code></td>
+					<td></td>
+					<td>the BUILD host (mitcad#394, <em>Where parts go</em>): <code>component</code> (its uid), <code>name</code>, <code>path</code> (its first occurrence path from the root, uids joined by <code>/</code>, <code>&quot;&quot;</code> for the root) and <code>active</code> (the active component); the app gives paths from it and points in its coordinates</td>
+			</tr>
+	</tbody>
 </table>
-<h3>BUILD: profile assemblies &gt; Classes</h3>
-<ul>
+<h3 data-hextra-search-id="build-profile-assemblies--classes">BUILD: profile assemblies &gt; Classes<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--classes"></span>
+    <a href="#build-profile-assemblies--classes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>build_place</code>, <code>build_connect</code> and <code>build_panel</code> read a new source from
 a library, so they are class <code>remote</code> (as <code>update_library_parts</code>).
 With <code>part.source</code> (a source already in the design) they need no
 library, and the MCP server allows them (<code>classes::command_class_with</code>,
 which looks at the fields).</li>
 </ul>
-<h3>BUILD: timber construction &gt; Sheets on a face</h3>
-<p><code>build_panel</code> with a sheet (<code>panel.mount: &quot;face&quot;</code>) picks a member's face
+<h3 data-hextra-search-id="build-timber-construction--sheets-on-a-face">BUILD: timber construction &gt; Sheets on a face<span class="hx:absolute hx:-mt-20" id="build-timber-construction--sheets-on-a-face"></span>
+    <a href="#build-timber-construction--sheets-on-a-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_panel</code> with a sheet (<code>panel.mount: &quot;face&quot;</code>) picks a member&rsquo;s face
 (a face frame, or a side face with <code>at.point</code>) and lays the sheet on it:</p>
 <ul>
 <li>
 <p><code>faces</code> (optional): more picks (<code>[{&quot;occurrence&quot;, &quot;geometry&quot;}]</code>). The
-sheet covers the rectangle of the picked faces in the picked face's
+sheet covers the rectangle of the picked faces in the picked face&rsquo;s
 plane (x along the first member, y across); without <code>faces</code>, of every
 member face on that plane facing the same way.</p>
 </li>
 <li>
-<p>Its width and height, where they are parameters, are that rectangle's
+<p>Its width and height, where they are parameters, are that rectangle&rsquo;s
 (numbers, not bound: placing it again sizes it again); a fixed size
 keeps its value and <code>fits</code> is false with <code>reason</code> when it does not cover
 the rectangle. <code>thickness</code> and <code>part.config</code> as for other panels.</p>
 </li>
 <li>
-<p>It is held by a <code>rigid</code> joint (not flipped) on the first member's face
-frame with a <code>frame_override</code>. The middle of the design's box at its
-sizes goes to the middle of the rectangle and the box's back (its least
+<p>It is held by a <code>rigid</code> joint (not flipped) on the first member&rsquo;s face
+frame with a <code>frame_override</code>. The middle of the design&rsquo;s box at its
+sizes goes to the middle of the rectangle and the box&rsquo;s back (its least
 z) lies on the face, so the design may be drawn from a corner (a box
 from (0, 0, 0) to (W, H, T)) or centred; no frame of the sheet is read.
 The answer as for panels (<code>fits</code>, <code>bound</code> empty).</p>
 </li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

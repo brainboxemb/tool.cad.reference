@@ -8,15 +8,430 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad form.set_cage – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/form.set_cage.html" itemprop="url" />
+<title>form.set_cage – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON Native command JSON Schema Replaces the cage whole (an editor’s own edit, an import), keeping the earlier cage’s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {“command”: “form.set_cage”}.
+Field Type Required here Description / constraints cage object Yes The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {“feature”: “form”}) cmd &#34;form.set_cage&#34; Yes form string Yes The Form (its uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; preview boolean No Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor’s drag; default: false Structure: cage corners — array&lt;integer&gt; Array item — integer creases — array&lt;object&gt; Array item — object faces — array&lt;object&gt; (required in this object) Array item — object id — integer (required in this object): minimum: 1 vertices — array&lt;integer&gt; (required in this object): minItems: 3 Array item — integer next_face — integer: minimum: 0 next_vertex — integer: minimum: 0 symmetry — object normal — array&lt;number&gt; (required in this object): Towards the stored half; minItems: 3; maxItems: 3 Array item — number origin — array&lt;number&gt; (required in this object): A point of the plane; minItems: 3; maxItems: 3 Array item — number vertices — array&lt;object&gt; (required in this object) Array item — object at — array&lt;number&gt; (required in this object): mm; minItems: 3; maxItems: 3 Array item — number id — integer (required in this object): minimum: 1 Upstream examples (not replay-verified) [ { &#34;cage&#34;: { &#34;faces&#34;: [ { &#34;id&#34;: 1, &#34;vertices&#34;: [ 1, 3, 2 ] }, { &#34;id&#34;: 2, &#34;vertices&#34;: [ 1, 2, 4 ] }, { &#34;id&#34;: 3, &#34;vertices&#34;: [ 1, 4, 3 ] }, { &#34;id&#34;: 4, &#34;vertices&#34;: [ 2, 3, 4 ] } ], &#34;vertices&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;id&#34;: 1 }, { &#34;at&#34;: [ 10, 0, 0 ], &#34;id&#34;: 2 }, { &#34;at&#34;: [ 0, 10, 0 ], &#34;id&#34;: 3 }, { &#34;at&#34;: [ 0, 0, 10 ], &#34;id&#34;: 4 } ] }, &#34;cmd&#34;: &#34;form.set_cage&#34;, &#34;form&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Replaces the cage whole (an editor&#39;s own edit, an import), keeping the earlier cage&#39;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&#34;command\&#34;: \&#34;form.set_cage\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cage&#34;: { &#34;faces&#34;: [ { &#34;id&#34;: 1, &#34;vertices&#34;: [ 1, 3, 2 ] }, { &#34;id&#34;: 2, &#34;vertices&#34;: [ 1, 2, 4 ] }, { &#34;id&#34;: 3, &#34;vertices&#34;: [ 1, 4, 3 ] }, { &#34;id&#34;: 4, &#34;vertices&#34;: [ 2, 3, 4 ] } ], &#34;vertices&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;id&#34;: 1 }, { &#34;at&#34;: [ 10, 0, 0 ], &#34;id&#34;: 2 }, { &#34;at&#34;: [ 0, 10, 0 ], &#34;id&#34;: 3 }, { &#34;at&#34;: [ 0, 0, 10 ], &#34;id&#34;: 4 } ] }, &#34;cmd&#34;: &#34;form.set_cage&#34;, &#34;form&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;cage&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&#34;feature\&#34;: \&#34;form\&#34;})&#34;, &#34;properties&#34;: { &#34;corners&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;integer&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;creases&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;faces&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;vertices&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;integer&#34; }, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;id&#34;, &#34;vertices&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;next_face&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;next_vertex&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;symmetry&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;normal&#34;: { &#34;description&#34;: &#34;Towards the stored half&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;A point of the plane&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;origin&#34;, &#34;normal&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;vertices&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;id&#34;: { &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;id&#34;, &#34;at&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;vertices&#34;, &#34;faces&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;form.set_cage&#34; }, &#34;form&#34;: { &#34;description&#34;: &#34;The Form (its uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;preview&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#39;s drag&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;form&#34;, &#34;cage&#34; ], &#34;title&#34;: &#34;form.set_cage&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/form.set_cage.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad form.set_cage">
+<meta property="og:title" content="form.set_cage">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON
+
+Native command JSON Schema
+    Replaces the cage whole (an editor&rsquo;s own edit, an import), keeping the earlier cage&rsquo;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;form.set_cage&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cage
+					object
+					Yes
+					The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&ldquo;feature&rdquo;: &ldquo;form&rdquo;})
+			
+			
+					cmd
+					&quot;form.set_cage&quot;
+					Yes
+					
+			
+			
+					form
+					string
+					Yes
+					The Form (its uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					preview
+					boolean
+					No
+					Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&rsquo;s drag; default: false
+			
+	
+
+Structure: cage
+    
+corners — array&lt;integer&gt;
+
+Array item — integer
+
+
+creases — array&lt;object&gt;
+
+Array item — object
+
+
+faces — array&lt;object&gt; (required in this object)
+
+Array item — object
+
+id — integer (required in this object): minimum: 1
+vertices — array&lt;integer&gt; (required in this object): minItems: 3
+
+Array item — integer
+
+
+
+
+
+
+next_face — integer: minimum: 0
+next_vertex — integer: minimum: 0
+symmetry — object
+
+normal — array&lt;number&gt; (required in this object): Towards the stored half; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+origin — array&lt;number&gt; (required in this object): A point of the plane; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+
+
+vertices — array&lt;object&gt; (required in this object)
+
+Array item — object
+
+at — array&lt;number&gt; (required in this object): mm; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+id — integer (required in this object): minimum: 1
+
+
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cage&#34;: {
+      &#34;faces&#34;: [
+        {
+          &#34;id&#34;: 1,
+          &#34;vertices&#34;: [
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          &#34;id&#34;: 2,
+          &#34;vertices&#34;: [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          &#34;id&#34;: 3,
+          &#34;vertices&#34;: [
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          &#34;id&#34;: 4,
+          &#34;vertices&#34;: [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      &#34;vertices&#34;: [
+        {
+          &#34;at&#34;: [
+            0,
+            0,
+            0
+          ],
+          &#34;id&#34;: 1
+        },
+        {
+          &#34;at&#34;: [
+            10,
+            0,
+            0
+          ],
+          &#34;id&#34;: 2
+        },
+        {
+          &#34;at&#34;: [
+            0,
+            10,
+            0
+          ],
+          &#34;id&#34;: 3
+        },
+        {
+          &#34;at&#34;: [
+            0,
+            0,
+            10
+          ],
+          &#34;id&#34;: 4
+        }
+      ]
+    },
+    &#34;cmd&#34;: &#34;form.set_cage&#34;,
+    &#34;form&#34;: &#34;F1&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Replaces the cage whole (an editor&#39;s own edit, an import), keeping the earlier cage&#39;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&#34;command\&#34;: \&#34;form.set_cage\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cage&#34;: {
+        &#34;faces&#34;: [
+          {
+            &#34;id&#34;: 1,
+            &#34;vertices&#34;: [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            &#34;id&#34;: 2,
+            &#34;vertices&#34;: [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            &#34;id&#34;: 3,
+            &#34;vertices&#34;: [
+              1,
+              4,
+              3
+            ]
+          },
+          {
+            &#34;id&#34;: 4,
+            &#34;vertices&#34;: [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        &#34;vertices&#34;: [
+          {
+            &#34;at&#34;: [
+              0,
+              0,
+              0
+            ],
+            &#34;id&#34;: 1
+          },
+          {
+            &#34;at&#34;: [
+              10,
+              0,
+              0
+            ],
+            &#34;id&#34;: 2
+          },
+          {
+            &#34;at&#34;: [
+              0,
+              10,
+              0
+            ],
+            &#34;id&#34;: 3
+          },
+          {
+            &#34;at&#34;: [
+              0,
+              0,
+              10
+            ],
+            &#34;id&#34;: 4
+          }
+        ]
+      },
+      &#34;cmd&#34;: &#34;form.set_cage&#34;,
+      &#34;form&#34;: &#34;F1&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cage&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&#34;feature\&#34;: \&#34;form\&#34;})&#34;,
+      &#34;properties&#34;: {
+        &#34;corners&#34;: {
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;integer&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;creases&#34;: {
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;faces&#34;: {
+          &#34;items&#34;: {
+            &#34;additionalProperties&#34;: false,
+            &#34;properties&#34;: {
+              &#34;id&#34;: {
+                &#34;minimum&#34;: 1,
+                &#34;type&#34;: &#34;integer&#34;
+              },
+              &#34;vertices&#34;: {
+                &#34;items&#34;: {
+                  &#34;type&#34;: &#34;integer&#34;
+                },
+                &#34;minItems&#34;: 3,
+                &#34;type&#34;: &#34;array&#34;
+              }
+            },
+            &#34;required&#34;: [
+              &#34;id&#34;,
+              &#34;vertices&#34;
+            ],
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;next_face&#34;: {
+          &#34;minimum&#34;: 0,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;next_vertex&#34;: {
+          &#34;minimum&#34;: 0,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;symmetry&#34;: {
+          &#34;additionalProperties&#34;: false,
+          &#34;properties&#34;: {
+            &#34;normal&#34;: {
+              &#34;description&#34;: &#34;Towards the stored half&#34;,
+              &#34;items&#34;: {
+                &#34;type&#34;: &#34;number&#34;
+              },
+              &#34;maxItems&#34;: 3,
+              &#34;minItems&#34;: 3,
+              &#34;type&#34;: &#34;array&#34;
+            },
+            &#34;origin&#34;: {
+              &#34;description&#34;: &#34;A point of the plane&#34;,
+              &#34;items&#34;: {
+                &#34;type&#34;: &#34;number&#34;
+              },
+              &#34;maxItems&#34;: 3,
+              &#34;minItems&#34;: 3,
+              &#34;type&#34;: &#34;array&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;origin&#34;,
+            &#34;normal&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;vertices&#34;: {
+          &#34;items&#34;: {
+            &#34;additionalProperties&#34;: false,
+            &#34;properties&#34;: {
+              &#34;at&#34;: {
+                &#34;description&#34;: &#34;mm&#34;,
+                &#34;items&#34;: {
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;maxItems&#34;: 3,
+                &#34;minItems&#34;: 3,
+                &#34;type&#34;: &#34;array&#34;
+              },
+              &#34;id&#34;: {
+                &#34;minimum&#34;: 1,
+                &#34;type&#34;: &#34;integer&#34;
+              }
+            },
+            &#34;required&#34;: [
+              &#34;id&#34;,
+              &#34;at&#34;
+            ],
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;vertices&#34;,
+        &#34;faces&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;form.set_cage&#34;
+    },
+    &#34;form&#34;: {
+      &#34;description&#34;: &#34;The Form (its uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;preview&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#39;s drag&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;form&#34;,
+    &#34;cage&#34;
+  ],
+  &#34;title&#34;: &#34;form.set_cage&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +444,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad form.set_cage">
+	<meta itemprop="name" content="form.set_cage">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON Native command JSON Schema Replaces the cage whole (an editor’s own edit, an import), keeping the earlier cage’s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {“command”: “form.set_cage”}.
+Field Type Required here Description / constraints cage object Yes The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {“feature”: “form”}) cmd &#34;form.set_cage&#34; Yes form string Yes The Form (its uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; preview boolean No Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor’s drag; default: false Structure: cage corners — array&lt;integer&gt; Array item — integer creases — array&lt;object&gt; Array item — object faces — array&lt;object&gt; (required in this object) Array item — object id — integer (required in this object): minimum: 1 vertices — array&lt;integer&gt; (required in this object): minItems: 3 Array item — integer next_face — integer: minimum: 0 next_vertex — integer: minimum: 0 symmetry — object normal — array&lt;number&gt; (required in this object): Towards the stored half; minItems: 3; maxItems: 3 Array item — number origin — array&lt;number&gt; (required in this object): A point of the plane; minItems: 3; maxItems: 3 Array item — number vertices — array&lt;object&gt; (required in this object) Array item — object at — array&lt;number&gt; (required in this object): mm; minItems: 3; maxItems: 3 Array item — number id — integer (required in this object): minimum: 1 Upstream examples (not replay-verified) [ { &#34;cage&#34;: { &#34;faces&#34;: [ { &#34;id&#34;: 1, &#34;vertices&#34;: [ 1, 3, 2 ] }, { &#34;id&#34;: 2, &#34;vertices&#34;: [ 1, 2, 4 ] }, { &#34;id&#34;: 3, &#34;vertices&#34;: [ 1, 4, 3 ] }, { &#34;id&#34;: 4, &#34;vertices&#34;: [ 2, 3, 4 ] } ], &#34;vertices&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;id&#34;: 1 }, { &#34;at&#34;: [ 10, 0, 0 ], &#34;id&#34;: 2 }, { &#34;at&#34;: [ 0, 10, 0 ], &#34;id&#34;: 3 }, { &#34;at&#34;: [ 0, 0, 10 ], &#34;id&#34;: 4 } ] }, &#34;cmd&#34;: &#34;form.set_cage&#34;, &#34;form&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Replaces the cage whole (an editor&#39;s own edit, an import), keeping the earlier cage&#39;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&#34;command\&#34;: \&#34;form.set_cage\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cage&#34;: { &#34;faces&#34;: [ { &#34;id&#34;: 1, &#34;vertices&#34;: [ 1, 3, 2 ] }, { &#34;id&#34;: 2, &#34;vertices&#34;: [ 1, 2, 4 ] }, { &#34;id&#34;: 3, &#34;vertices&#34;: [ 1, 4, 3 ] }, { &#34;id&#34;: 4, &#34;vertices&#34;: [ 2, 3, 4 ] } ], &#34;vertices&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;id&#34;: 1 }, { &#34;at&#34;: [ 10, 0, 0 ], &#34;id&#34;: 2 }, { &#34;at&#34;: [ 0, 10, 0 ], &#34;id&#34;: 3 }, { &#34;at&#34;: [ 0, 0, 10 ], &#34;id&#34;: 4 } ] }, &#34;cmd&#34;: &#34;form.set_cage&#34;, &#34;form&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;cage&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&#34;feature\&#34;: \&#34;form\&#34;})&#34;, &#34;properties&#34;: { &#34;corners&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;integer&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;creases&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;faces&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;vertices&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;integer&#34; }, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;id&#34;, &#34;vertices&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;next_face&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;next_vertex&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;symmetry&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;normal&#34;: { &#34;description&#34;: &#34;Towards the stored half&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;A point of the plane&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;origin&#34;, &#34;normal&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;vertices&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;id&#34;: { &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;id&#34;, &#34;at&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;vertices&#34;, &#34;faces&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;form.set_cage&#34; }, &#34;form&#34;: { &#34;description&#34;: &#34;The Form (its uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;preview&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#39;s drag&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;form&#34;, &#34;cage&#34; ], &#34;title&#34;: &#34;form.set_cage&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="951">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad form.set_cage">
+	<meta name="twitter:title" content="form.set_cage">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON Native command JSON Schema Replaces the cage whole (an editor’s own edit, an import), keeping the earlier cage’s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {“command”: “form.set_cage”}.
+Field Type Required here Description / constraints cage object Yes The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {“feature”: “form”}) cmd &#34;form.set_cage&#34; Yes form string Yes The Form (its uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; preview boolean No Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor’s drag; default: false Structure: cage corners — array&lt;integer&gt; Array item — integer creases — array&lt;object&gt; Array item — object faces — array&lt;object&gt; (required in this object) Array item — object id — integer (required in this object): minimum: 1 vertices — array&lt;integer&gt; (required in this object): minItems: 3 Array item — integer next_face — integer: minimum: 0 next_vertex — integer: minimum: 0 symmetry — object normal — array&lt;number&gt; (required in this object): Towards the stored half; minItems: 3; maxItems: 3 Array item — number origin — array&lt;number&gt; (required in this object): A point of the plane; minItems: 3; maxItems: 3 Array item — number vertices — array&lt;object&gt; (required in this object) Array item — object at — array&lt;number&gt; (required in this object): mm; minItems: 3; maxItems: 3 Array item — number id — integer (required in this object): minimum: 1 Upstream examples (not replay-verified) [ { &#34;cage&#34;: { &#34;faces&#34;: [ { &#34;id&#34;: 1, &#34;vertices&#34;: [ 1, 3, 2 ] }, { &#34;id&#34;: 2, &#34;vertices&#34;: [ 1, 2, 4 ] }, { &#34;id&#34;: 3, &#34;vertices&#34;: [ 1, 4, 3 ] }, { &#34;id&#34;: 4, &#34;vertices&#34;: [ 2, 3, 4 ] } ], &#34;vertices&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;id&#34;: 1 }, { &#34;at&#34;: [ 10, 0, 0 ], &#34;id&#34;: 2 }, { &#34;at&#34;: [ 0, 10, 0 ], &#34;id&#34;: 3 }, { &#34;at&#34;: [ 0, 0, 10 ], &#34;id&#34;: 4 } ] }, &#34;cmd&#34;: &#34;form.set_cage&#34;, &#34;form&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Replaces the cage whole (an editor&#39;s own edit, an import), keeping the earlier cage&#39;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&#34;command\&#34;: \&#34;form.set_cage\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cage&#34;: { &#34;faces&#34;: [ { &#34;id&#34;: 1, &#34;vertices&#34;: [ 1, 3, 2 ] }, { &#34;id&#34;: 2, &#34;vertices&#34;: [ 1, 2, 4 ] }, { &#34;id&#34;: 3, &#34;vertices&#34;: [ 1, 4, 3 ] }, { &#34;id&#34;: 4, &#34;vertices&#34;: [ 2, 3, 4 ] } ], &#34;vertices&#34;: [ { &#34;at&#34;: [ 0, 0, 0 ], &#34;id&#34;: 1 }, { &#34;at&#34;: [ 10, 0, 0 ], &#34;id&#34;: 2 }, { &#34;at&#34;: [ 0, 10, 0 ], &#34;id&#34;: 3 }, { &#34;at&#34;: [ 0, 0, 10 ], &#34;id&#34;: 4 } ] }, &#34;cmd&#34;: &#34;form.set_cage&#34;, &#34;form&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;cage&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&#34;feature\&#34;: \&#34;form\&#34;})&#34;, &#34;properties&#34;: { &#34;corners&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;integer&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;creases&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;faces&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;vertices&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;integer&#34; }, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;id&#34;, &#34;vertices&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;next_face&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;next_vertex&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;symmetry&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;normal&#34;: { &#34;description&#34;: &#34;Towards the stored half&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;A point of the plane&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;origin&#34;, &#34;normal&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;vertices&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;id&#34;: { &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;id&#34;, &#34;at&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;vertices&#34;, &#34;faces&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;form.set_cage&#34; }, &#34;form&#34;: { &#34;description&#34;: &#34;The Form (its uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;preview&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#39;s drag&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;form&#34;, &#34;cage&#34; ], &#34;title&#34;: &#34;form.set_cage&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,326 +567,511 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="form.set_cage.json">Native JSON</a></nav><h1>form.set_cage</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/form.set_cage.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Replaces the cage whole (an editor&#x27;s own edit, an import), keeping the earlier cage&#x27;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {&quot;command&quot;: &quot;form.set_cage&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cage</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&quot;feature&quot;: &quot;form&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>faces</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>id</code> <span class="nested-type"><code>integer</code></span> <span class="nested-required">Required in this object</span></li><li><code>vertices</code> <span class="nested-type"><code>array&lt;integer&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></li></ul></li></ul></li><li><code>vertices</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>at</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">mm</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>id</code> <span class="nested-type"><code>integer</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li><li><code>corners</code> <span class="nested-type"><code>array&lt;integer&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></li><li><code>creases</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>next_face</code> <span class="nested-type"><code>integer</code></span> </li><li><code>next_vertex</code> <span class="nested-type"><code>integer</code></span> </li><li><code>symmetry</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>normal</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Towards the stored half</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>origin</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">A point of the plane</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;form.set_cage&quot;</code></td><td></td></tr><tr><td><code>form</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The Form (its uid)</td></tr><tr><td><code>preview</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#x27;s drag<div class="field-notes">Default: <code>false</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cage&quot;: {
-      &quot;faces&quot;: [
-        {
-          &quot;id&quot;: 1,
-          &quot;vertices&quot;: [
-            1,
-            3,
-            2
-          ]
-        },
-        {
-          &quot;id&quot;: 2,
-          &quot;vertices&quot;: [
-            1,
-            2,
-            4
-          ]
-        },
-        {
-          &quot;id&quot;: 3,
-          &quot;vertices&quot;: [
-            1,
-            4,
-            3
-          ]
-        },
-        {
-          &quot;id&quot;: 4,
-          &quot;vertices&quot;: [
-            2,
-            3,
-            4
-          ]
-        }
-      ],
-      &quot;vertices&quot;: [
-        {
-          &quot;at&quot;: [
-            0,
-            0,
-            0
-          ],
-          &quot;id&quot;: 1
-        },
-        {
-          &quot;at&quot;: [
-            10,
-            0,
-            0
-          ],
-          &quot;id&quot;: 2
-        },
-        {
-          &quot;at&quot;: [
-            0,
-            10,
-            0
-          ],
-          &quot;id&quot;: 3
-        },
-        {
-          &quot;at&quot;: [
-            0,
-            0,
-            10
-          ],
-          &quot;id&quot;: 4
-        }
-      ]
-    },
-    &quot;cmd&quot;: &quot;form.set_cage&quot;,
-    &quot;form&quot;: &quot;F1&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Replaces the cage whole (an editor&#x27;s own edit, an import), keeping the earlier cage&#x27;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&quot;command\&quot;: \&quot;form.set_cage\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cage&quot;: {
-        &quot;faces&quot;: [
-          {
-            &quot;id&quot;: 1,
-            &quot;vertices&quot;: [
-              1,
-              3,
-              2
-            ]
-          },
-          {
-            &quot;id&quot;: 2,
-            &quot;vertices&quot;: [
-              1,
-              2,
-              4
-            ]
-          },
-          {
-            &quot;id&quot;: 3,
-            &quot;vertices&quot;: [
-              1,
-              4,
-              3
-            ]
-          },
-          {
-            &quot;id&quot;: 4,
-            &quot;vertices&quot;: [
-              2,
-              3,
-              4
-            ]
-          }
-        ],
-        &quot;vertices&quot;: [
-          {
-            &quot;at&quot;: [
-              0,
-              0,
-              0
-            ],
-            &quot;id&quot;: 1
-          },
-          {
-            &quot;at&quot;: [
-              10,
-              0,
-              0
-            ],
-            &quot;id&quot;: 2
-          },
-          {
-            &quot;at&quot;: [
-              0,
-              10,
-              0
-            ],
-            &quot;id&quot;: 3
-          },
-          {
-            &quot;at&quot;: [
-              0,
-              0,
-              10
-            ],
-            &quot;id&quot;: 4
-          }
-        ]
-      },
-      &quot;cmd&quot;: &quot;form.set_cage&quot;,
-      &quot;form&quot;: &quot;F1&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cage&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&quot;feature\&quot;: \&quot;form\&quot;})&quot;,
-      &quot;properties&quot;: {
-        &quot;corners&quot;: {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;integer&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;creases&quot;: {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;faces&quot;: {
-          &quot;items&quot;: {
-            &quot;additionalProperties&quot;: false,
-            &quot;properties&quot;: {
-              &quot;id&quot;: {
-                &quot;minimum&quot;: 1,
-                &quot;type&quot;: &quot;integer&quot;
-              },
-              &quot;vertices&quot;: {
-                &quot;items&quot;: {
-                  &quot;type&quot;: &quot;integer&quot;
-                },
-                &quot;minItems&quot;: 3,
-                &quot;type&quot;: &quot;array&quot;
-              }
-            },
-            &quot;required&quot;: [
-              &quot;id&quot;,
-              &quot;vertices&quot;
-            ],
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;next_face&quot;: {
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;next_vertex&quot;: {
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;symmetry&quot;: {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;normal&quot;: {
-              &quot;description&quot;: &quot;Towards the stored half&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 3,
-              &quot;minItems&quot;: 3,
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;origin&quot;: {
-              &quot;description&quot;: &quot;A point of the plane&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 3,
-              &quot;minItems&quot;: 3,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;origin&quot;,
-            &quot;normal&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;vertices&quot;: {
-          &quot;items&quot;: {
-            &quot;additionalProperties&quot;: false,
-            &quot;properties&quot;: {
-              &quot;at&quot;: {
-                &quot;description&quot;: &quot;mm&quot;,
-                &quot;items&quot;: {
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;maxItems&quot;: 3,
-                &quot;minItems&quot;: 3,
-                &quot;type&quot;: &quot;array&quot;
-              },
-              &quot;id&quot;: {
-                &quot;minimum&quot;: 1,
-                &quot;type&quot;: &quot;integer&quot;
-              }
-            },
-            &quot;required&quot;: [
-              &quot;id&quot;,
-              &quot;at&quot;
-            ],
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;vertices&quot;,
-        &quot;faces&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;form.set_cage&quot;
-    },
-    &quot;form&quot;: {
-      &quot;description&quot;: &quot;The Form (its uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;preview&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#x27;s drag&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;form&quot;,
-    &quot;cage&quot;
-  ],
-  &quot;title&quot;: &quot;form.set_cage&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>form.set_cage</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/form.set_cage.json">Native JSON</a>
+</p>
+<p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/form.set_cage.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Replaces the cage whole (an editor&rsquo;s own edit, an import), keeping the earlier cage&rsquo;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;form.set_cage&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>form.set_cage</code></td>
-<td><code>form</code>, <code>cage</code> (as the definition has it), <code>preview</code></td>
-<td>the cage replaced whole (an editor's own edit, an import), undo step <code>Edit Cage in Form1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cage</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&ldquo;feature&rdquo;: &ldquo;form&rdquo;})</td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;form.set_cage&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>form</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The Form (its uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>preview</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&rsquo;s drag; default: <code>false</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></h2>
-<p><strong>The definition</strong> (<code>add_feature</code>, <code>edit_feature</code>, the design file):</p>
+<h3 data-hextra-search-id="structure-cage">Structure: <code>cage</code><span class="hx:absolute hx:-mt-20" id="structure-cage"></span>
+    <a href="#structure-cage" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>corners</code> — <code>array&lt;integer&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>integer</code></li>
+</ul>
+</li>
+<li><code>creases</code> — <code>array&lt;object&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>faces</code> — <code>array&lt;object&gt;</code> (required in this object)
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>id</code> — <code>integer</code> (required in this object): minimum: <code>1</code></li>
+<li><code>vertices</code> — <code>array&lt;integer&gt;</code> (required in this object): minItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>integer</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>next_face</code> — <code>integer</code>: minimum: <code>0</code></li>
+<li><code>next_vertex</code> — <code>integer</code>: minimum: <code>0</code></li>
+<li><code>symmetry</code> — <code>object</code>
+<ul>
+<li><code>normal</code> — <code>array&lt;number&gt;</code> (required in this object): Towards the stored half; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>origin</code> — <code>array&lt;number&gt;</code> (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>vertices</code> — <code>array&lt;object&gt;</code> (required in this object)
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>at</code> — <code>array&lt;number&gt;</code> (required in this object): mm; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>id</code> — <code>integer</code> (required in this object): minimum: <code>1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cage&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;faces&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;form.set_cage&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;form&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Replaces the cage whole (an editor&#39;s own edit, an import), keeping the earlier cage&#39;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&#34;command\&#34;: \&#34;form.set_cage\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cage&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;faces&#34;</span>: [
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertices&#34;</span>: [
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;form.set_cage&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;form&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cage&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&#34;feature\&#34;: \&#34;form\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;corners&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;creases&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;vertices&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;vertices&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;next_face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;next_vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;symmetry&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;normal&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Towards the stored half&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point of the plane&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;origin&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;normal&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertices&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;mm&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;at&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;vertices&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;faces&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;form.set_cage&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;form&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The Form (its uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;preview&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#39;s drag&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;form&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cage&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;form.set_cage&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>form.set_cage</code></td>
+					<td><code>form</code>, <code>cage</code> (as the definition has it), <code>preview</code></td>
+					<td>the cage replaced whole (an editor&rsquo;s own edit, an import), undo step <code>Edit Cage in Form1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="form-subdivision-surfaces-from-a-control-cage-form-and-form">Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code><span class="hx:absolute hx:-mt-20" id="form-subdivision-surfaces-from-a-control-cage-form-and-form"></span>
+    <a href="#form-subdivision-surfaces-from-a-control-cage-form-and-form" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The definition</strong> (<code>add_feature</code>, <code>edit_feature</code>, the design file):</p>
 <ul>
 <li><code>next_vertex</code>, <code>next_face</code> (in the cage, written once an edit gave or
 took out an id): the ids the next new vertex and face get at least, so
-that an id that went is never given again and a later feature's
+that an id that went is never given again and a later feature&rsquo;s
 reference to a face that is gone finds no new one. <code>form.set_cage</code>
-keeps the earlier cage's.</li>
+keeps the earlier cage&rsquo;s.</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

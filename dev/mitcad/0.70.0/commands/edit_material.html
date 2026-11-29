@@ -8,15 +8,483 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_material – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_material.html" itemprop="url" />
+<title>edit_material – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Materials
+Schema-only JSON Native command JSON Schema Changes the given fields of the design’s material (or, with library, that library’s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {“command”: “edit_material”}.
+Field Type Required here Description / constraints cmd &#34;edit_material&#34; Yes appearance string | null No Its default appearance’s id (null: none) appearances array&lt;string&gt; No Every appearance it offers, in order, in the place of its list based_on string | object No create_material only: the material whose fields it starts from: an id of the design’s (or a built-in one), or a library’s item {“library”: “base” | “user” | “project”, “id”} (Duplicate) class string No Its class; enum: [&#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;] dataset string No create_material only: the bundled material dataset’s entry it starts from (aluminum/6061/t6) density number No Density, g/cm³ filament object No Print Filament values by key in the key map’s JSON form (model_reference {“query”: “print_keys”}); in edit_material a key’s null removes it id string No create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it) library string No user or project: the command works on that library’s item instead of the design’s material (base is read-only); enum: [&#34;user&#34;, &#34;project&#34;] name string No Its name (Material &lt;n&gt; when left out on create) origin object | null No The library item it was copied from, {library, id, version, declined} (null: none) project string No The project’s folder, when the design is in one (the project library’s place) properties object No Mechanical and thermal properties given (a null takes one away; model_reference {“section”: “Material properties”}) reference object | null No Where its values came from (null takes it away) sheet_process string | null No The sheet process its sheet parts default to (mitcad#1939); null: its class’s; enum: [&#34;metal&#34;, &#34;board&#34;, &#34;laser_sheet&#34;, null] slicer object No A slicer’s own keys by slicer id ({&#34;&lt;slicer&gt;&#34;: {&#34;&lt;key&gt;&#34;: value}}); a key’s null removes it variant object No One variant set (made when missing; a filament key’s null removed) or removed (remove: true), after variants variants array&lt;object&gt; No Every variant (values for one printer and nozzle), in the place of those it has version integer | null No The library version it was copied at (null: none); minimum: 0 Structure: appearances Array item — string Structure: based_on oneOf 1 — string oneOf 2 — object id — string (required in this object) library — string (required in this object) Structure: properties max_service_temperature — number \| null poissons_ratio — number \| null thermal_expansion — number \| null yield_strength — number \| null youngs_modulus — number \| null Structure: reference grade — string material — string revision — string source — string (required in this object) Structure: variant filament — object nozzle — number printer — string (required in this object) remove — boolean Structure: variants Array item — object filament — object nozzle — number printer — string (required in this object) slicer — object Upstream examples (not replay-verified) [ { &#34;appearance&#34;: null, &#34;cmd&#34;: &#34;edit_material&#34;, &#34;density&#34;: 1.24, &#34;id&#34;: &#34;custom1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the design&#39;s material (or, with library, that library&#39;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_material\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;appearance&#34;: null, &#34;cmd&#34;: &#34;edit_material&#34;, &#34;density&#34;: 1.24, &#34;id&#34;: &#34;custom1&#34; } ], &#34;properties&#34;: { &#34;appearance&#34;: { &#34;description&#34;: &#34;Its default appearance&#39;s id (null: none)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;appearances&#34;: { &#34;description&#34;: &#34;Every appearance it offers, in order, in the place of its list&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;based_on&#34;: { &#34;description&#34;: &#34;create_material only: the material whose fields it starts from: an id of the design&#39;s (or a built-in one), or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;, &#34;oneOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;library&#34;, &#34;id&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;class&#34;: { &#34;description&#34;: &#34;Its class&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_material&#34; }, &#34;dataset&#34;: { &#34;description&#34;: &#34;create_material only: the bundled material dataset&#39;s entry it starts from (aluminum/6061/t6)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;density&#34;: { &#34;description&#34;: &#34;Density, g/cm³&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;filament&#34;: { &#34;description&#34;: &#34;Print Filament values by key in the key map&#39;s JSON form (model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_material a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s material (base is read-only)&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Material &lt;n&gt; when left out on create)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;properties&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Mechanical and thermal properties given (a null takes one away; model_reference {\&#34;section\&#34;: \&#34;Material properties\&#34;})&#34;, &#34;properties&#34;: { &#34;max_service_temperature&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;poissons_ratio&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;thermal_expansion&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;yield_strength&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;youngs_modulus&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;reference&#34;: { &#34;description&#34;: &#34;Where its values came from (null takes it away)&#34;, &#34;properties&#34;: { &#34;grade&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;material&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;revision&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;source&#34; ], &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;sheet_process&#34;: { &#34;description&#34;: &#34;The sheet process its sheet parts default to (mitcad#1939); null: its class&#39;s&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;board&#34;, &#34;laser_sheet&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;slicer&#34;: { &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;variant&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;One variant set (made when missing; a filament key&#39;s null removed) or removed (remove: true), after variants&#34;, &#34;properties&#34;: { &#34;filament&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;nozzle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;printer&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;remove&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;printer&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;variants&#34;: { &#34;description&#34;: &#34;Every variant (values for one printer and nozzle), in the place of those it has&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;filament&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;nozzle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;printer&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;slicer&#34;: { &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;printer&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;version&#34;: { &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_material&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed; dataset and based_on are refused.&#34;, &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_material.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_material">
+<meta property="og:title" content="edit_material">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Materials
+Schema-only JSON
+
+Native command JSON Schema
+    Changes the given fields of the design&rsquo;s material (or, with library, that library&rsquo;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_material&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_material&quot;
+					Yes
+					
+			
+			
+					appearance
+					string | null
+					No
+					Its default appearance&rsquo;s id (null: none)
+			
+			
+					appearances
+					array&lt;string&gt;
+					No
+					Every appearance it offers, in order, in the place of its list
+			
+			
+					based_on
+					string | object
+					No
+					create_material only: the material whose fields it starts from: an id of the design&rsquo;s (or a built-in one), or a library&rsquo;s item {&ldquo;library&rdquo;: &ldquo;base&rdquo; | &ldquo;user&rdquo; | &ldquo;project&rdquo;, &ldquo;id&rdquo;} (Duplicate)
+			
+			
+					class
+					string
+					No
+					Its class; enum: [&quot;metal&quot;, &quot;plastic&quot;, &quot;fdm_plastic&quot;, &quot;resin&quot;, &quot;wood&quot;, &quot;other&quot;]
+			
+			
+					dataset
+					string
+					No
+					create_material only: the bundled material dataset&rsquo;s entry it starts from (aluminum/6061/t6)
+			
+			
+					density
+					number
+					No
+					Density, g/cm³
+			
+			
+					filament
+					object
+					No
+					Print Filament values by key in the key map&rsquo;s JSON form (model_reference {&ldquo;query&rdquo;: &ldquo;print_keys&rdquo;}); in edit_material a key&rsquo;s null removes it
+			
+			
+					id
+					string
+					No
+					create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)
+			
+			
+					library
+					string
+					No
+					user or project: the command works on that library&rsquo;s item instead of the design&rsquo;s material (base is read-only); enum: [&quot;user&quot;, &quot;project&quot;]
+			
+			
+					name
+					string
+					No
+					Its name (Material &lt;n&gt; when left out on create)
+			
+			
+					origin
+					object | null
+					No
+					The library item it was copied from, {library, id, version, declined} (null: none)
+			
+			
+					project
+					string
+					No
+					The project&rsquo;s folder, when the design is in one (the project library&rsquo;s place)
+			
+			
+					properties
+					object
+					No
+					Mechanical and thermal properties given (a null takes one away; model_reference {&ldquo;section&rdquo;: &ldquo;Material properties&rdquo;})
+			
+			
+					reference
+					object | null
+					No
+					Where its values came from (null takes it away)
+			
+			
+					sheet_process
+					string | null
+					No
+					The sheet process its sheet parts default to (mitcad#1939); null: its class&rsquo;s; enum: [&quot;metal&quot;, &quot;board&quot;, &quot;laser_sheet&quot;, null]
+			
+			
+					slicer
+					object
+					No
+					A slicer&rsquo;s own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key&rsquo;s null removes it
+			
+			
+					variant
+					object
+					No
+					One variant set (made when missing; a filament key&rsquo;s null removed) or removed (remove: true), after variants
+			
+			
+					variants
+					array&lt;object&gt;
+					No
+					Every variant (values for one printer and nozzle), in the place of those it has
+			
+			
+					version
+					integer | null
+					No
+					The library version it was copied at (null: none); minimum: 0
+			
+	
+
+Structure: appearances
+    
+Array item — string
+
+Structure: based_on
+    
+oneOf 1 — string
+oneOf 2 — object
+
+id — string (required in this object)
+library — string (required in this object)
+
+
+
+Structure: properties
+    
+max_service_temperature — number \| null
+poissons_ratio — number \| null
+thermal_expansion — number \| null
+yield_strength — number \| null
+youngs_modulus — number \| null
+
+Structure: reference
+    
+grade — string
+material — string
+revision — string
+source — string (required in this object)
+
+Structure: variant
+    
+filament — object
+nozzle — number
+printer — string (required in this object)
+remove — boolean
+
+Structure: variants
+    
+Array item — object
+
+filament — object
+nozzle — number
+printer — string (required in this object)
+slicer — object
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;appearance&#34;: null,
+    &#34;cmd&#34;: &#34;edit_material&#34;,
+    &#34;density&#34;: 1.24,
+    &#34;id&#34;: &#34;custom1&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes the given fields of the design&#39;s material (or, with library, that library&#39;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_material\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;appearance&#34;: null,
+      &#34;cmd&#34;: &#34;edit_material&#34;,
+      &#34;density&#34;: 1.24,
+      &#34;id&#34;: &#34;custom1&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;appearance&#34;: {
+      &#34;description&#34;: &#34;Its default appearance&#39;s id (null: none)&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;appearances&#34;: {
+      &#34;description&#34;: &#34;Every appearance it offers, in order, in the place of its list&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;based_on&#34;: {
+      &#34;description&#34;: &#34;create_material only: the material whose fields it starts from: an id of the design&#39;s (or a built-in one), or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;properties&#34;: {
+            &#34;id&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;library&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;library&#34;,
+            &#34;id&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ]
+    },
+    &#34;class&#34;: {
+      &#34;description&#34;: &#34;Its class&#34;,
+      &#34;enum&#34;: [
+        &#34;metal&#34;,
+        &#34;plastic&#34;,
+        &#34;fdm_plastic&#34;,
+        &#34;resin&#34;,
+        &#34;wood&#34;,
+        &#34;other&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_material&#34;
+    },
+    &#34;dataset&#34;: {
+      &#34;description&#34;: &#34;create_material only: the bundled material dataset&#39;s entry it starts from (aluminum/6061/t6)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;density&#34;: {
+      &#34;description&#34;: &#34;Density, g/cm³&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;filament&#34;: {
+      &#34;description&#34;: &#34;Print Filament values by key in the key map&#39;s JSON form (model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_material a key&#39;s null removes it&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;id&#34;: {
+      &#34;description&#34;: &#34;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;library&#34;: {
+      &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s material (base is read-only)&#34;,
+      &#34;enum&#34;: [
+        &#34;user&#34;,
+        &#34;project&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name (Material &lt;n&gt; when left out on create)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;origin&#34;: {
+      &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;,
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;project&#34;: {
+      &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;properties&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;Mechanical and thermal properties given (a null takes one away; model_reference {\&#34;section\&#34;: \&#34;Material properties\&#34;})&#34;,
+      &#34;properties&#34;: {
+        &#34;max_service_temperature&#34;: {
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;poissons_ratio&#34;: {
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;thermal_expansion&#34;: {
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;yield_strength&#34;: {
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;youngs_modulus&#34;: {
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;null&#34;
+          ]
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;reference&#34;: {
+      &#34;description&#34;: &#34;Where its values came from (null takes it away)&#34;,
+      &#34;properties&#34;: {
+        &#34;grade&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;material&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;revision&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;source&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;source&#34;
+      ],
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;sheet_process&#34;: {
+      &#34;description&#34;: &#34;The sheet process its sheet parts default to (mitcad#1939); null: its class&#39;s&#34;,
+      &#34;enum&#34;: [
+        &#34;metal&#34;,
+        &#34;board&#34;,
+        &#34;laser_sheet&#34;,
+        null
+      ],
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;slicer&#34;: {
+      &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;variant&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;One variant set (made when missing; a filament key&#39;s null removed) or removed (remove: true), after variants&#34;,
+      &#34;properties&#34;: {
+        &#34;filament&#34;: {
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;nozzle&#34;: {
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;printer&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;remove&#34;: {
+          &#34;type&#34;: &#34;boolean&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;printer&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;variants&#34;: {
+      &#34;description&#34;: &#34;Every variant (values for one printer and nozzle), in the place of those it has&#34;,
+      &#34;items&#34;: {
+        &#34;additionalProperties&#34;: false,
+        &#34;properties&#34;: {
+          &#34;filament&#34;: {
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;nozzle&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;printer&#34;: {
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;slicer&#34;: {
+            &#34;type&#34;: &#34;object&#34;
+          }
+        },
+        &#34;required&#34;: [
+          &#34;printer&#34;
+        ],
+        &#34;type&#34;: &#34;object&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;version&#34;: {
+      &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: [
+        &#34;integer&#34;,
+        &#34;null&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;edit_material&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;id is needed; dataset and based_on are refused.&#34;,
+    &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +497,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_material">
+	<meta itemprop="name" content="edit_material">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Materials
+Schema-only JSON Native command JSON Schema Changes the given fields of the design’s material (or, with library, that library’s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {“command”: “edit_material”}.
+Field Type Required here Description / constraints cmd &#34;edit_material&#34; Yes appearance string | null No Its default appearance’s id (null: none) appearances array&lt;string&gt; No Every appearance it offers, in order, in the place of its list based_on string | object No create_material only: the material whose fields it starts from: an id of the design’s (or a built-in one), or a library’s item {“library”: “base” | “user” | “project”, “id”} (Duplicate) class string No Its class; enum: [&#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;] dataset string No create_material only: the bundled material dataset’s entry it starts from (aluminum/6061/t6) density number No Density, g/cm³ filament object No Print Filament values by key in the key map’s JSON form (model_reference {“query”: “print_keys”}); in edit_material a key’s null removes it id string No create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it) library string No user or project: the command works on that library’s item instead of the design’s material (base is read-only); enum: [&#34;user&#34;, &#34;project&#34;] name string No Its name (Material &lt;n&gt; when left out on create) origin object | null No The library item it was copied from, {library, id, version, declined} (null: none) project string No The project’s folder, when the design is in one (the project library’s place) properties object No Mechanical and thermal properties given (a null takes one away; model_reference {“section”: “Material properties”}) reference object | null No Where its values came from (null takes it away) sheet_process string | null No The sheet process its sheet parts default to (mitcad#1939); null: its class’s; enum: [&#34;metal&#34;, &#34;board&#34;, &#34;laser_sheet&#34;, null] slicer object No A slicer’s own keys by slicer id ({&#34;&lt;slicer&gt;&#34;: {&#34;&lt;key&gt;&#34;: value}}); a key’s null removes it variant object No One variant set (made when missing; a filament key’s null removed) or removed (remove: true), after variants variants array&lt;object&gt; No Every variant (values for one printer and nozzle), in the place of those it has version integer | null No The library version it was copied at (null: none); minimum: 0 Structure: appearances Array item — string Structure: based_on oneOf 1 — string oneOf 2 — object id — string (required in this object) library — string (required in this object) Structure: properties max_service_temperature — number \| null poissons_ratio — number \| null thermal_expansion — number \| null yield_strength — number \| null youngs_modulus — number \| null Structure: reference grade — string material — string revision — string source — string (required in this object) Structure: variant filament — object nozzle — number printer — string (required in this object) remove — boolean Structure: variants Array item — object filament — object nozzle — number printer — string (required in this object) slicer — object Upstream examples (not replay-verified) [ { &#34;appearance&#34;: null, &#34;cmd&#34;: &#34;edit_material&#34;, &#34;density&#34;: 1.24, &#34;id&#34;: &#34;custom1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the design&#39;s material (or, with library, that library&#39;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_material\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;appearance&#34;: null, &#34;cmd&#34;: &#34;edit_material&#34;, &#34;density&#34;: 1.24, &#34;id&#34;: &#34;custom1&#34; } ], &#34;properties&#34;: { &#34;appearance&#34;: { &#34;description&#34;: &#34;Its default appearance&#39;s id (null: none)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;appearances&#34;: { &#34;description&#34;: &#34;Every appearance it offers, in order, in the place of its list&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;based_on&#34;: { &#34;description&#34;: &#34;create_material only: the material whose fields it starts from: an id of the design&#39;s (or a built-in one), or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;, &#34;oneOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;library&#34;, &#34;id&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;class&#34;: { &#34;description&#34;: &#34;Its class&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_material&#34; }, &#34;dataset&#34;: { &#34;description&#34;: &#34;create_material only: the bundled material dataset&#39;s entry it starts from (aluminum/6061/t6)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;density&#34;: { &#34;description&#34;: &#34;Density, g/cm³&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;filament&#34;: { &#34;description&#34;: &#34;Print Filament values by key in the key map&#39;s JSON form (model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_material a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s material (base is read-only)&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Material &lt;n&gt; when left out on create)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;properties&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Mechanical and thermal properties given (a null takes one away; model_reference {\&#34;section\&#34;: \&#34;Material properties\&#34;})&#34;, &#34;properties&#34;: { &#34;max_service_temperature&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;poissons_ratio&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;thermal_expansion&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;yield_strength&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;youngs_modulus&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;reference&#34;: { &#34;description&#34;: &#34;Where its values came from (null takes it away)&#34;, &#34;properties&#34;: { &#34;grade&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;material&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;revision&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;source&#34; ], &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;sheet_process&#34;: { &#34;description&#34;: &#34;The sheet process its sheet parts default to (mitcad#1939); null: its class&#39;s&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;board&#34;, &#34;laser_sheet&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;slicer&#34;: { &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;variant&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;One variant set (made when missing; a filament key&#39;s null removed) or removed (remove: true), after variants&#34;, &#34;properties&#34;: { &#34;filament&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;nozzle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;printer&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;remove&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;printer&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;variants&#34;: { &#34;description&#34;: &#34;Every variant (values for one printer and nozzle), in the place of those it has&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;filament&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;nozzle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;printer&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;slicer&#34;: { &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;printer&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;version&#34;: { &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_material&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed; dataset and based_on are refused.&#34;, &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3393">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_material">
+	<meta name="twitter:title" content="edit_material">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Materials
+Schema-only JSON Native command JSON Schema Changes the given fields of the design’s material (or, with library, that library’s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {“command”: “edit_material”}.
+Field Type Required here Description / constraints cmd &#34;edit_material&#34; Yes appearance string | null No Its default appearance’s id (null: none) appearances array&lt;string&gt; No Every appearance it offers, in order, in the place of its list based_on string | object No create_material only: the material whose fields it starts from: an id of the design’s (or a built-in one), or a library’s item {“library”: “base” | “user” | “project”, “id”} (Duplicate) class string No Its class; enum: [&#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;] dataset string No create_material only: the bundled material dataset’s entry it starts from (aluminum/6061/t6) density number No Density, g/cm³ filament object No Print Filament values by key in the key map’s JSON form (model_reference {“query”: “print_keys”}); in edit_material a key’s null removes it id string No create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it) library string No user or project: the command works on that library’s item instead of the design’s material (base is read-only); enum: [&#34;user&#34;, &#34;project&#34;] name string No Its name (Material &lt;n&gt; when left out on create) origin object | null No The library item it was copied from, {library, id, version, declined} (null: none) project string No The project’s folder, when the design is in one (the project library’s place) properties object No Mechanical and thermal properties given (a null takes one away; model_reference {“section”: “Material properties”}) reference object | null No Where its values came from (null takes it away) sheet_process string | null No The sheet process its sheet parts default to (mitcad#1939); null: its class’s; enum: [&#34;metal&#34;, &#34;board&#34;, &#34;laser_sheet&#34;, null] slicer object No A slicer’s own keys by slicer id ({&#34;&lt;slicer&gt;&#34;: {&#34;&lt;key&gt;&#34;: value}}); a key’s null removes it variant object No One variant set (made when missing; a filament key’s null removed) or removed (remove: true), after variants variants array&lt;object&gt; No Every variant (values for one printer and nozzle), in the place of those it has version integer | null No The library version it was copied at (null: none); minimum: 0 Structure: appearances Array item — string Structure: based_on oneOf 1 — string oneOf 2 — object id — string (required in this object) library — string (required in this object) Structure: properties max_service_temperature — number \| null poissons_ratio — number \| null thermal_expansion — number \| null yield_strength — number \| null youngs_modulus — number \| null Structure: reference grade — string material — string revision — string source — string (required in this object) Structure: variant filament — object nozzle — number printer — string (required in this object) remove — boolean Structure: variants Array item — object filament — object nozzle — number printer — string (required in this object) slicer — object Upstream examples (not replay-verified) [ { &#34;appearance&#34;: null, &#34;cmd&#34;: &#34;edit_material&#34;, &#34;density&#34;: 1.24, &#34;id&#34;: &#34;custom1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the design&#39;s material (or, with library, that library&#39;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_material\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;appearance&#34;: null, &#34;cmd&#34;: &#34;edit_material&#34;, &#34;density&#34;: 1.24, &#34;id&#34;: &#34;custom1&#34; } ], &#34;properties&#34;: { &#34;appearance&#34;: { &#34;description&#34;: &#34;Its default appearance&#39;s id (null: none)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;appearances&#34;: { &#34;description&#34;: &#34;Every appearance it offers, in order, in the place of its list&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;based_on&#34;: { &#34;description&#34;: &#34;create_material only: the material whose fields it starts from: an id of the design&#39;s (or a built-in one), or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;, &#34;oneOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;id&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;library&#34;, &#34;id&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;class&#34;: { &#34;description&#34;: &#34;Its class&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_material&#34; }, &#34;dataset&#34;: { &#34;description&#34;: &#34;create_material only: the bundled material dataset&#39;s entry it starts from (aluminum/6061/t6)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;density&#34;: { &#34;description&#34;: &#34;Density, g/cm³&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;filament&#34;: { &#34;description&#34;: &#34;Print Filament values by key in the key map&#39;s JSON form (model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_material a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: the command works on that library&#39;s item instead of the design&#39;s material (base is read-only)&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Material &lt;n&gt; when left out on create)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;origin&#34;: { &#34;description&#34;: &#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;properties&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Mechanical and thermal properties given (a null takes one away; model_reference {\&#34;section\&#34;: \&#34;Material properties\&#34;})&#34;, &#34;properties&#34;: { &#34;max_service_temperature&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;poissons_ratio&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;thermal_expansion&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;yield_strength&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;youngs_modulus&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;reference&#34;: { &#34;description&#34;: &#34;Where its values came from (null takes it away)&#34;, &#34;properties&#34;: { &#34;grade&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;material&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;revision&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;source&#34; ], &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;sheet_process&#34;: { &#34;description&#34;: &#34;The sheet process its sheet parts default to (mitcad#1939); null: its class&#39;s&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;board&#34;, &#34;laser_sheet&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;slicer&#34;: { &#34;description&#34;: &#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;variant&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;One variant set (made when missing; a filament key&#39;s null removed) or removed (remove: true), after variants&#34;, &#34;properties&#34;: { &#34;filament&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;nozzle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;printer&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;remove&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;printer&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;variants&#34;: { &#34;description&#34;: &#34;Every variant (values for one printer and nozzle), in the place of those it has&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;filament&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;nozzle&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;printer&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;slicer&#34;: { &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;printer&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;version&#34;: { &#34;description&#34;: &#34;The library version it was copied at (null: none)&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: [ &#34;integer&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_material&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed; dataset and based_on are refused.&#34;, &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,410 +620,684 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_material.json">Native JSON</a></nav><h1>edit_material</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Materials</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_material.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes the given fields of the design&#x27;s material (or, with library, that library&#x27;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {&quot;command&quot;: &quot;edit_material&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_material&quot;</code></td><td></td></tr><tr><td><code>appearance</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Its default appearance&#x27;s id (null: none)</td></tr><tr><td><code>appearances</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>Every appearance it offers, in order, in the place of its list<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>based_on</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>create_material only: the material whose fields it starts from: an id of the design&#x27;s (or a built-in one), or a library&#x27;s item {&quot;library&quot;: &quot;base&quot; | &quot;user&quot; | &quot;project&quot;, &quot;id&quot;} (Duplicate)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>id</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>library</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></details></td></tr><tr><td><code>class</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its class<div class="field-notes">Values: <code>&quot;metal&quot;</code>, <code>&quot;plastic&quot;</code>, <code>&quot;fdm_plastic&quot;</code>, <code>&quot;resin&quot;</code>, <code>&quot;wood&quot;</code>, <code>&quot;other&quot;</code></div></td></tr><tr><td><code>dataset</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>create_material only: the bundled material dataset&#x27;s entry it starts from (aluminum/6061/t6)</td></tr><tr><td><code>density</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Density, g/cm³</td></tr><tr><td><code>filament</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Print Filament values by key in the key map&#x27;s JSON form (model_reference {&quot;query&quot;: &quot;print_keys&quot;}); in edit_material a key&#x27;s null removes it</td></tr><tr><td><code>id</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)</td></tr><tr><td><code>library</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>user or project: the command works on that library&#x27;s item instead of the design&#x27;s material (base is read-only)<div class="field-notes">Values: <code>&quot;user&quot;</code>, <code>&quot;project&quot;</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name (Material &lt;n&gt; when left out on create)</td></tr><tr><td><code>origin</code><br><span class="optional-badge">Not required here</span></td><td><code>object | null</code></td><td>The library item it was copied from, {library, id, version, declined} (null: none)</td></tr><tr><td><code>project</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The project&#x27;s folder, when the design is in one (the project library&#x27;s place)</td></tr><tr><td><code>properties</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Mechanical and thermal properties given (a null takes one away; model_reference {&quot;section&quot;: &quot;Material properties&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>max_service_temperature</code> <span class="nested-type"><code>number | null</code></span> </li><li><code>poissons_ratio</code> <span class="nested-type"><code>number | null</code></span> </li><li><code>thermal_expansion</code> <span class="nested-type"><code>number | null</code></span> </li><li><code>yield_strength</code> <span class="nested-type"><code>number | null</code></span> </li><li><code>youngs_modulus</code> <span class="nested-type"><code>number | null</code></span> </li></ul></details></td></tr><tr><td><code>reference</code><br><span class="optional-badge">Not required here</span></td><td><code>object | null</code></td><td>Where its values came from (null takes it away)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>source</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>grade</code> <span class="nested-type"><code>string</code></span> </li><li><code>material</code> <span class="nested-type"><code>string</code></span> </li><li><code>revision</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>sheet_process</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The sheet process its sheet parts default to (mitcad#1939); null: its class&#x27;s<div class="field-notes">Values: <code>&quot;metal&quot;</code>, <code>&quot;board&quot;</code>, <code>&quot;laser_sheet&quot;</code>, <code>null</code></div></td></tr><tr><td><code>slicer</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A slicer&#x27;s own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key&#x27;s null removes it</td></tr><tr><td><code>variant</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>One variant set (made when missing; a filament key&#x27;s null removed) or removed (remove: true), after variants<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>printer</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>filament</code> <span class="nested-type"><code>object</code></span> </li><li><code>nozzle</code> <span class="nested-type"><code>number</code></span> </li><li><code>remove</code> <span class="nested-type"><code>boolean</code></span> </li></ul></details></td></tr><tr><td><code>variants</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;object&gt;</code></td><td>Every variant (values for one printer and nozzle), in the place of those it has<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>printer</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>filament</code> <span class="nested-type"><code>object</code></span> </li><li><code>nozzle</code> <span class="nested-type"><code>number</code></span> </li><li><code>slicer</code> <span class="nested-type"><code>object</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>version</code><br><span class="optional-badge">Not required here</span></td><td><code>integer | null</code></td><td>The library version it was copied at (null: none)<div class="field-notes">minimum: <code>0</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;appearance&quot;: null,
-    &quot;cmd&quot;: &quot;edit_material&quot;,
-    &quot;density&quot;: 1.24,
-    &quot;id&quot;: &quot;custom1&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes the given fields of the design&#x27;s material (or, with library, that library&#x27;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_material\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;appearance&quot;: null,
-      &quot;cmd&quot;: &quot;edit_material&quot;,
-      &quot;density&quot;: 1.24,
-      &quot;id&quot;: &quot;custom1&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;appearance&quot;: {
-      &quot;description&quot;: &quot;Its default appearance&#x27;s id (null: none)&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;appearances&quot;: {
-      &quot;description&quot;: &quot;Every appearance it offers, in order, in the place of its list&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;based_on&quot;: {
-      &quot;description&quot;: &quot;create_material only: the material whose fields it starts from: an id of the design&#x27;s (or a built-in one), or a library&#x27;s item {\&quot;library\&quot;: \&quot;base\&quot; | \&quot;user\&quot; | \&quot;project\&quot;, \&quot;id\&quot;} (Duplicate)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;id&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;library&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;library&quot;,
-            &quot;id&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    },
-    &quot;class&quot;: {
-      &quot;description&quot;: &quot;Its class&quot;,
-      &quot;enum&quot;: [
-        &quot;metal&quot;,
-        &quot;plastic&quot;,
-        &quot;fdm_plastic&quot;,
-        &quot;resin&quot;,
-        &quot;wood&quot;,
-        &quot;other&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_material&quot;
-    },
-    &quot;dataset&quot;: {
-      &quot;description&quot;: &quot;create_material only: the bundled material dataset&#x27;s entry it starts from (aluminum/6061/t6)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;density&quot;: {
-      &quot;description&quot;: &quot;Density, g/cm³&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;filament&quot;: {
-      &quot;description&quot;: &quot;Print Filament values by key in the key map&#x27;s JSON form (model_reference {\&quot;query\&quot;: \&quot;print_keys\&quot;}); in edit_material a key&#x27;s null removes it&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;id&quot;: {
-      &quot;description&quot;: &quot;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;library&quot;: {
-      &quot;description&quot;: &quot;user or project: the command works on that library&#x27;s item instead of the design&#x27;s material (base is read-only)&quot;,
-      &quot;enum&quot;: [
-        &quot;user&quot;,
-        &quot;project&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name (Material &lt;n&gt; when left out on create)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;origin&quot;: {
-      &quot;description&quot;: &quot;The library item it was copied from, {library, id, version, declined} (null: none)&quot;,
-      &quot;type&quot;: [
-        &quot;object&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;project&quot;: {
-      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;properties&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;Mechanical and thermal properties given (a null takes one away; model_reference {\&quot;section\&quot;: \&quot;Material properties\&quot;})&quot;,
-      &quot;properties&quot;: {
-        &quot;max_service_temperature&quot;: {
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;poissons_ratio&quot;: {
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;thermal_expansion&quot;: {
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;yield_strength&quot;: {
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;youngs_modulus&quot;: {
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;reference&quot;: {
-      &quot;description&quot;: &quot;Where its values came from (null takes it away)&quot;,
-      &quot;properties&quot;: {
-        &quot;grade&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;material&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;revision&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;source&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;source&quot;
-      ],
-      &quot;type&quot;: [
-        &quot;object&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;sheet_process&quot;: {
-      &quot;description&quot;: &quot;The sheet process its sheet parts default to (mitcad#1939); null: its class&#x27;s&quot;,
-      &quot;enum&quot;: [
-        &quot;metal&quot;,
-        &quot;board&quot;,
-        &quot;laser_sheet&quot;,
-        null
-      ],
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;slicer&quot;: {
-      &quot;description&quot;: &quot;A slicer&#x27;s own keys by slicer id ({\&quot;&lt;slicer&gt;\&quot;: {\&quot;&lt;key&gt;\&quot;: value}}); a key&#x27;s null removes it&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;variant&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;One variant set (made when missing; a filament key&#x27;s null removed) or removed (remove: true), after variants&quot;,
-      &quot;properties&quot;: {
-        &quot;filament&quot;: {
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;nozzle&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;printer&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;remove&quot;: {
-          &quot;type&quot;: &quot;boolean&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;printer&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;variants&quot;: {
-      &quot;description&quot;: &quot;Every variant (values for one printer and nozzle), in the place of those it has&quot;,
-      &quot;items&quot;: {
-        &quot;additionalProperties&quot;: false,
-        &quot;properties&quot;: {
-          &quot;filament&quot;: {
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;nozzle&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;printer&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;slicer&quot;: {
-            &quot;type&quot;: &quot;object&quot;
-          }
-        },
-        &quot;required&quot;: [
-          &quot;printer&quot;
-        ],
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;version&quot;: {
-      &quot;description&quot;: &quot;The library version it was copied at (null: none)&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: [
-        &quot;integer&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;edit_material&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;id is needed; dataset and based_on are refused.&quot;,
-    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Materials</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_material</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_material.json">Native JSON</a>
+</p>
+<p>Materials</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/edit_material.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes the given fields of the design&rsquo;s material (or, with library, that library&rsquo;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_material&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_material</code></td>
-<td><code>id</code>, and the fields that change: <code>name</code>, <code>density</code>, <code>appearance</code> (null: none), <code>filament</code> (its keys are set, a key with null removed), <code>class</code>, <code>version</code>, <code>origin</code>, <code>properties</code>, <code>reference</code> (<a href="#material-properties">Material properties</a>); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>)</td>
-<td>undo step <code>Edit Material Acme PETG</code> unless nothing changes; a built-in one is refused (<code>create_material</code> with <code>based_on</code>, or with its id, makes one the design can change)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_material&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>appearance</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Its default appearance&rsquo;s id (null: none)</td>
+			</tr>
+			<tr>
+					<td><code>appearances</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>Every appearance it offers, in order, in the place of its list</td>
+			</tr>
+			<tr>
+					<td><code>based_on</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>create_material only: the material whose fields it starts from: an id of the design&rsquo;s (or a built-in one), or a library&rsquo;s item {&ldquo;library&rdquo;: &ldquo;base&rdquo; | &ldquo;user&rdquo; | &ldquo;project&rdquo;, &ldquo;id&rdquo;} (Duplicate)</td>
+			</tr>
+			<tr>
+					<td><code>class</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its class; enum: <code>[&quot;metal&quot;, &quot;plastic&quot;, &quot;fdm_plastic&quot;, &quot;resin&quot;, &quot;wood&quot;, &quot;other&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>dataset</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>create_material only: the bundled material dataset&rsquo;s entry it starts from (aluminum/6061/t6)</td>
+			</tr>
+			<tr>
+					<td><code>density</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Density, g/cm³</td>
+			</tr>
+			<tr>
+					<td><code>filament</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Print Filament values by key in the key map&rsquo;s JSON form (model_reference {&ldquo;query&rdquo;: &ldquo;print_keys&rdquo;}); in edit_material a key&rsquo;s null removes it</td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)</td>
+			</tr>
+			<tr>
+					<td><code>library</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>user or project: the command works on that library&rsquo;s item instead of the design&rsquo;s material (base is read-only); enum: <code>[&quot;user&quot;, &quot;project&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name (Material &lt;n&gt; when left out on create)</td>
+			</tr>
+			<tr>
+					<td><code>origin</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>The library item it was copied from, {library, id, version, declined} (null: none)</td>
+			</tr>
+			<tr>
+					<td><code>project</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The project&rsquo;s folder, when the design is in one (the project library&rsquo;s place)</td>
+			</tr>
+			<tr>
+					<td><code>properties</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Mechanical and thermal properties given (a null takes one away; model_reference {&ldquo;section&rdquo;: &ldquo;Material properties&rdquo;})</td>
+			</tr>
+			<tr>
+					<td><code>reference</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>Where its values came from (null takes it away)</td>
+			</tr>
+			<tr>
+					<td><code>sheet_process</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The sheet process its sheet parts default to (mitcad#1939); null: its class&rsquo;s; enum: <code>[&quot;metal&quot;, &quot;board&quot;, &quot;laser_sheet&quot;, null]</code></td>
+			</tr>
+			<tr>
+					<td><code>slicer</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A slicer&rsquo;s own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key&rsquo;s null removes it</td>
+			</tr>
+			<tr>
+					<td><code>variant</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>One variant set (made when missing; a filament key&rsquo;s null removed) or removed (remove: true), after variants</td>
+			</tr>
+			<tr>
+					<td><code>variants</code></td>
+					<td><code>array&lt;object&gt;</code></td>
+					<td>No</td>
+					<td>Every variant (values for one printer and nozzle), in the place of those it has</td>
+			</tr>
+			<tr>
+					<td><code>version</code></td>
+					<td><code>integer | null</code></td>
+					<td>No</td>
+					<td>The library version it was copied at (null: none); minimum: <code>0</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-appearances">Structure: <code>appearances</code><span class="hx:absolute hx:-mt-20" id="structure-appearances"></span>
+    <a href="#structure-appearances" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-based_on">Structure: <code>based_on</code><span class="hx:absolute hx:-mt-20" id="structure-based_on"></span>
+    <a href="#structure-based_on" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code></li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>id</code> — <code>string</code> (required in this object)</li>
+<li><code>library</code> — <code>string</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-properties">Structure: <code>properties</code><span class="hx:absolute hx:-mt-20" id="structure-properties"></span>
+    <a href="#structure-properties" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>max_service_temperature</code> — <code>number \| null</code></li>
+<li><code>poissons_ratio</code> — <code>number \| null</code></li>
+<li><code>thermal_expansion</code> — <code>number \| null</code></li>
+<li><code>yield_strength</code> — <code>number \| null</code></li>
+<li><code>youngs_modulus</code> — <code>number \| null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-reference">Structure: <code>reference</code><span class="hx:absolute hx:-mt-20" id="structure-reference"></span>
+    <a href="#structure-reference" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>grade</code> — <code>string</code></li>
+<li><code>material</code> — <code>string</code></li>
+<li><code>revision</code> — <code>string</code></li>
+<li><code>source</code> — <code>string</code> (required in this object)</li>
+</ul>
+<h3 data-hextra-search-id="structure-variant">Structure: <code>variant</code><span class="hx:absolute hx:-mt-20" id="structure-variant"></span>
+    <a href="#structure-variant" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>filament</code> — <code>object</code></li>
+<li><code>nozzle</code> — <code>number</code></li>
+<li><code>printer</code> — <code>string</code> (required in this object)</li>
+<li><code>remove</code> — <code>boolean</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-variants">Structure: <code>variants</code><span class="hx:absolute hx:-mt-20" id="structure-variants"></span>
+    <a href="#structure-variants" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>filament</code> — <code>object</code></li>
+<li><code>nozzle</code> — <code>number</code></li>
+<li><code>printer</code> — <code>string</code> (required in this object)</li>
+<li><code>slicer</code> — <code>object</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;appearance&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_material&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;density&#34;</span>: <span style="color:#ae81ff">1.24</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;custom1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes the given fields of the design&#39;s material (or, with library, that library&#39;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_material\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;appearance&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_material&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;density&#34;</span>: <span style="color:#ae81ff">1.24</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;custom1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;appearance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its default appearance&#39;s id (null: none)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;appearances&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Every appearance it offers, in order, in the place of its list&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;based_on&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create_material only: the material whose fields it starts from: an id of the design&#39;s (or a built-in one), or a library&#39;s item {\&#34;library\&#34;: \&#34;base\&#34; | \&#34;user\&#34; | \&#34;project\&#34;, \&#34;id\&#34;} (Duplicate)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;library&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;id&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;class&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its class&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;metal&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;plastic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fdm_plastic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;resin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;wood&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;other&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_material&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;dataset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create_material only: the bundled material dataset&#39;s entry it starts from (aluminum/6061/t6)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;density&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Density, g/cm³&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;filament&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Print Filament values by key in the key map&#39;s JSON form (model_reference {\&#34;query\&#34;: \&#34;print_keys\&#34;}); in edit_material a key&#39;s null removes it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;user or project: the command works on that library&#39;s item instead of the design&#39;s material (base is read-only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;user&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;project&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name (Material &lt;n&gt; when left out on create)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library item it was copied from, {library, id, version, declined} (null: none)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;project&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Mechanical and thermal properties given (a null takes one away; model_reference {\&#34;section\&#34;: \&#34;Material properties\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;max_service_temperature&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;poissons_ratio&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thermal_expansion&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;yield_strength&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;youngs_modulus&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;reference&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where its values came from (null takes it away)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;grade&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;material&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;revision&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;source&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sheet_process&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet process its sheet parts default to (mitcad#1939); null: its class&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;metal&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;board&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;laser_sheet&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slicer&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A slicer&#39;s own keys by slicer id ({\&#34;&lt;slicer&gt;\&#34;: {\&#34;&lt;key&gt;\&#34;: value}}); a key&#39;s null removes it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;variant&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One variant set (made when missing; a filament key&#39;s null removed) or removed (remove: true), after variants&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;filament&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;nozzle&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;printer&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;remove&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;printer&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;variants&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Every variant (values for one printer and nozzle), in the place of those it has&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;filament&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;nozzle&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;printer&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;slicer&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;printer&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;version&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library version it was copied at (null: none)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_material&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;id is needed; dataset and based_on are refused.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Materials</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_material</code></td>
+					<td><code>id</code>, and the fields that change: <code>name</code>, <code>density</code>, <code>appearance</code> (null: none), <code>filament</code> (its keys are set, a key with null removed), <code>class</code>, <code>version</code>, <code>origin</code>, <code>properties</code>, <code>reference</code> (<a href="#material-properties">Material properties</a>
+); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td>undo step <code>Edit Material Acme PETG</code> unless nothing changes; a built-in one is refused (<code>create_material</code> with <code>based_on</code>, or with its id, makes one the design can change)</td>
+			</tr>
+	</tbody>
 </table>
 <p>Print profiles</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_material</code>, <code>edit_print_profile</code> with <code>library</code></td>
-<td><code>library</code>, <code>project</code>, <code>id</code> (the library's), the fields that change (a profile's <code>kind</code> when the library has a printer and a process of the id)</td>
-<td><code>version</code> (the library's new one; the old one when nothing changed), <code>path</code>; one undo step for the file and the design's copies</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_material</code>, <code>edit_print_profile</code> with <code>library</code></td>
+					<td><code>library</code>, <code>project</code>, <code>id</code> (the library&rsquo;s), the fields that change (a profile&rsquo;s <code>kind</code> when the library has a printer and a process of the id)</td>
+					<td><code>version</code> (the library&rsquo;s new one; the old one when nothing changed), <code>path</code>; one undo step for the file and the design&rsquo;s copies</td>
+			</tr>
+	</tbody>
 </table>
-<p>A filament's variants per printer and nozzle</p>
+<p>A filament&rsquo;s variants per printer and nozzle</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_material</code></td>
-<td>as in <a href="#materials">Materials</a>, and <code>variants</code> (every variant, in the place of those it has), <code>variant</code> (one: <code>{&quot;printer&quot;, &quot;nozzle&quot;, &quot;filament&quot;}</code> sets its values, a key with null removed, and makes it when the material has none of that printer and nozzle; <code>{&quot;printer&quot;, &quot;nozzle&quot;, &quot;remove&quot;: true}</code> removes it), <code>slicer</code> (a slicer's own keys by slicer id, a key with null removed); also with <code>library</code></td>
-<td>as <code>edit_material</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_material</code></td>
+					<td>as in <a href="#materials">Materials</a>
+, and <code>variants</code> (every variant, in the place of those it has), <code>variant</code> (one: <code>{&quot;printer&quot;, &quot;nozzle&quot;, &quot;filament&quot;}</code> sets its values, a key with null removed, and makes it when the material has none of that printer and nozzle; <code>{&quot;printer&quot;, &quot;nozzle&quot;, &quot;remove&quot;: true}</code> removes it), <code>slicer</code> (a slicer&rsquo;s own keys by slicer id, a key with null removed); also with <code>library</code></td>
+					<td>as <code>edit_material</code></td>
+			</tr>
+	</tbody>
 </table>
-<p>A filament's colour is its appearance</p>
+<p>A filament&rsquo;s colour is its appearance</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>create_material</code>, <code>edit_material</code></td>
-<td>as in <a href="#materials">Materials</a>, and <code>appearances</code> (every appearance it offers, in order)</td>
-<td>as there</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>create_material</code>, <code>edit_material</code></td>
+					<td>as in <a href="#materials">Materials</a>
+, and <code>appearances</code> (every appearance it offers, in order)</td>
+					<td>as there</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Print profiles</h2>
-<p><strong>The <code>Print</code> property sets.</strong> On a component (<code>C0</code> the root: the
-design's), an occurrence or a body (<a href="#properties">Properties</a>):</p>
+<h2 data-hextra-search-id="print-profiles">Print profiles<span class="hx:absolute hx:-mt-20" id="print-profiles"></span>
+    <a href="#print-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The <code>Print</code> property sets.</strong> On a component (<code>C0</code> the root: the
+design&rsquo;s), an occurrence or a body (<a href="#properties">Properties</a>
+):</p>
 <ul>
 <li>
-<p><code>Print Filament</code> is the material's (<code>edit_material</code>): <code>set_property</code>
+<p><code>Print Filament</code> is the material&rsquo;s (<code>edit_material</code>): <code>set_property</code>
 refuses it.</p>
 </li>
 <li>
 <p><strong>Edited in its library.</strong> <code>edit_material</code> and <code>edit_print_profile</code>
-with <code>library</code> read that library's item, apply the change key by key
+with <code>library</code> read that library&rsquo;s item, apply the change key by key
 on top of its newest version (so an older copy never overwrites newer
-keys) and write it as the next version. The design's copies of it take
-the same change; a copy that had the library's version is then at the
+keys) and write it as the next version. The design&rsquo;s copies of it take
+the same change; a copy that had the library&rsquo;s version is then at the
 new one, an older copy stays older. The file and the copies are one
 undo step (<code>Edit Material Acme PETG</code>, <code>Edit Process Draft</code>): undo and
 redo write the file back too, unless another design saved it since
-(then it stays as it is). An edit to the values the library's newest
+(then it stays as it is). An edit to the values the library&rsquo;s newest
 version has already (another design made them, this one kept its own)
-writes no file and keeps the version; the design's copies that differ
+writes no file and keeps the version; the design&rsquo;s copies that differ
 still take it, as an undo step of its own (mitcad#758). <code>version</code> and
-<code>origin</code> are the library's own and refused.</p>
+<code>origin</code> are the library&rsquo;s own and refused.</p>
 </li>
 </ul>
-<p><strong>An installed slicer's presets</strong> (mitcad#830,
+<p><strong>An installed slicer&rsquo;s presets</strong> (mitcad#830,
 <code>print_files/installed.rs</code>, <code>document/slicer_presets.rs</code>). The user
 presets of the Bambu-family slicers installed (Bambu Studio, OrcaSlicer,
 QIDI Studio), read straight from their data folders, never changed:
 <code>%APPDATA%\&lt;key&gt;</code> on Windows, <code>~/Library/Application Support/&lt;key&gt;</code> on
 macOS, <code>$XDG_CONFIG_HOME/&lt;key&gt;</code> (else <code>~/.config/&lt;key&gt;</code>) on Linux and a
-Flatpak's <code>~/.var/app/&lt;id&gt;/config/&lt;key&gt;</code>, <code>&lt;key&gt;</code> <code>BambuStudio</code>,
+Flatpak&rsquo;s <code>~/.var/app/&lt;id&gt;/config/&lt;key&gt;</code>, <code>&lt;key&gt;</code> <code>BambuStudio</code>,
 <code>OrcaSlicer</code> or <code>QIDIStudio</code>; a slicer is installed when its folder has
 <code>user/</code>, or <code>system/</code> and an app config (below) whose <code>models</code> enables a
 printer (mitcad#871). Its presets are
 <code>user/&lt;account&gt;/{machine,process,filament}/*.json</code>
-(<code>default</code> without an account). After them come the slicer's own
+(<code>default</code> without an account). After them come the slicer&rsquo;s own
 presets the user enabled there (mitcad#871, <code>system</code>), read from
-<code>system/&lt;vendor&gt;/{machine,process,filament}/</code> as the slicer's app config
+<code>system/&lt;vendor&gt;/{machine,process,filament}/</code> as the slicer&rsquo;s app config
 <code>&lt;key&gt;.conf</code> says: the printers whose model and nozzle are in its
 <code>models</code> (<code>{vendor, model, nozzle_diameter}</code>), the processes for one of
 them (<code>compatible_printers</code>), and the filaments named in its <code>filaments</code>
-(with a printer model's <code>default_materials</code> when none listed suits one
+(with a printer model&rsquo;s <code>default_materials</code> when none listed suits one
 of its printers) that suit one of them, each kind by name in any case;
 only presets meant to be chosen
 (<code>instantiation</code> not <code>false</code>), never the bases, and none without an app
-config. A preset's <code>inherits</code> is filled in from
-the user's own presets of its account and the slicer's <code>system/</code> presets
+config. A preset&rsquo;s <code>inherits</code> is filled in from
+the user&rsquo;s own presets of its account and the slicer&rsquo;s <code>system/</code> presets
 (those of its vendor folder first), up the chain, the nearer value
 winning; a base that is missing stays
 named and the report says so (as for a preset file). The templates a
-preset includes (<code>include</code>, mitcad#2008: a two-extruder printer's
-machine G-code, a filament's values per nozzle variant) are filled in
+preset includes (<code>include</code>, mitcad#2008: a two-extruder printer&rsquo;s
+machine G-code, a filament&rsquo;s values per nozzle variant) are filled in
 too, found by name as the bases are, each preset of the chain with its
-templates under its own values and over its base's, a later template's
-over an earlier one's, a template's own templates and base under its
-values; templates not found are reported as left out (&quot;the values …
-takes from its templates …&quot;), never as a complete import, and templates
-that include each other in a loop or nest deeper than 8 are the import's
+templates under its own values and over its base&rsquo;s, a later template&rsquo;s
+over an earlier one&rsquo;s, a template&rsquo;s own templates and base under its
+values; templates not found are reported as left out (&ldquo;the values …
+takes from its templates …&rdquo;), never as a complete import, and templates
+that include each other in a loop or nest deeper than 8 are the import&rsquo;s
 error. Every key comes
-through the chain, the filament's colour and temperatures as much as
+through the chain, the filament&rsquo;s colour and temperatures as much as
 the rest (mitcad#1053). A ticked preset
 whose kind and name the target has (<code>same</code>) either overrides that item
 (<code>same_name: override</code>: into a library its next version, as
 <code>edit_print_profile</code> / <code>edit_material</code> with <code>library</code>; into the design
-the design's item of that name; a filament's appearance with it) or comes in as a copy under the next
-free name (<code>copy</code>, the default: <code>Fine 2</code>, <code>Fine 3</code>, ...); two of one name
+the design&rsquo;s item of that name; a filament&rsquo;s appearance with it) or comes in as a copy under the next
+free name (<code>copy</code>, the default: <code>Fine 2</code>, <code>Fine 3</code>, &hellip;); two of one name
 in one import make the second a copy. New items get ids no library has
 for their kind, version 1. Into the design the whole import is one undo
 step <code>Import Presets of Bambu Studio</code>, the overrides with it; it chooses
 nothing.</p>
-<h2>A filament's colour is its appearance</h2>
-<ul>
+<h2 data-hextra-search-id="a-filaments-colour-is-its-appearance">A filament&rsquo;s colour is its appearance<span class="hx:absolute hx:-mt-20" id="a-filaments-colour-is-its-appearance"></span>
+    <a href="#a-filaments-colour-is-its-appearance" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>
-<p><strong>A material's appearances.</strong> A <a href="#materials">material</a> keeps its
+<p><strong>A material&rsquo;s appearances.</strong> A <a href="#materials">material</a>
+ keeps its
 default <code>appearance</code> and <code>appearances</code>: the others it offers, in their
 order (PLA Basic: Bright Green, then Black, White, Translucent Blue).
-The <code>materials</code> query gives each material's <code>appearances</code>: every one it
+The <code>materials</code> query gives each material&rsquo;s <code>appearances</code>: every one it
 offers, its default first (the default alone without a list, none
 without an appearance). <code>create_material</code> and <code>edit_material</code> take
 <code>appearances</code>, every appearance it offers in order, in the place of its
@@ -555,30 +1306,30 @@ default (none for an empty list); each must exist. <code>appearance</code> alone
 makes one of the list the default (the old default staying in the
 list), or replaces the default with another one as before; with
 <code>appearances</code> too, it is the default and the list keeps the others.
-<code>library_items</code> gives a material row's <code>appearances</code> too.</p>
+<code>library_items</code> gives a material row&rsquo;s <code>appearances</code> too.</p>
 </li>
 <li>
 <p><strong>No colour of its own.</strong> A material keeps no <code>filament_colour</code>: the
 export writes the colour of the appearance a body prints with, and a
 colour the material sets is never written. One from before becomes an
-appearance of its list: when a design file loads, when a library's item
+appearance of its list: when a design file loads, when a library&rsquo;s item
 or an import comes into the design, and when <code>create_material</code> or
 <code>edit_material</code> sets it. An appearance of its list of that colour is
 used, else a new plastic appearance of the design (<code>&lt;name&gt; color</code>, as an
-import's). Set by <code>create_material</code> or <code>edit_material</code> without an
+import&rsquo;s). Set by <code>create_material</code> or <code>edit_material</code> without an
 <code>appearance</code>, it becomes the default (the colour is what is to print;
 the old default stays in the list); with an <code>appearance</code> in the same
-command, and from a file, a library's item or an import, it is the
+command, and from a file, a library&rsquo;s item or an import, it is the
 default only when the material has none, so that a design keeps the
-look it showed. The key is then gone. A slicer import makes every filament's appearance itself
+look it showed. The key is then gone. A slicer import makes every filament&rsquo;s appearance itself
 (mitcad#1053).</p>
 </li>
 <li>
-<p><strong>A library's material</strong> (mitcad#1067; <code>print_library.rs</code>,
+<p><strong>A library&rsquo;s material</strong> (mitcad#1067; <code>print_library.rs</code>,
 <code>document/print_library.rs</code>, <code>document/library_items.rs</code>) keeps its
 whole list: its file carries every appearance of the list that is not
-the library's, the default's in <code>appearance</code> as before and the others
-in <code>appearances</code> (in the list's order; left out when there are none, so
+the library&rsquo;s, the default&rsquo;s in <code>appearance</code> as before and the others
+in <code>appearances</code> (in the list&rsquo;s order; left out when there are none, so
 a material of one appearance is written as before). <code>save_to_print_library</code>,
 <code>create_material</code> and <code>edit_material</code> with a <code>library</code> carry them from
 the design (or from the item duplicated). Inserting the item into a
@@ -589,31 +1340,31 @@ whole list: a carried appearance the design does not have is added; one
 the design has of the same id and look is used; one of the same id and
 another look comes under a free id (<code>translucent_blue_1</code>) in its place of
 the list, and counts as the same when a newer version is compared.
-Another of the list that is neither the library's nor carried nor the
-design's is left out. A <em>default</em> that is none of these (mitcad#1242:
+Another of the list that is neither the library&rsquo;s nor carried nor the
+design&rsquo;s is left out. A <em>default</em> that is none of these (mitcad#1242:
 a slicer import or an older version wrote the item without it) refuses
 only a change that names it (<code>appearance</code>): <code>edit_material</code> and
 <code>create_material</code> with a <code>library</code> (a rename, a density, print
 settings, a Duplicate of the item) and <code>merge_materials</code> go on. When
-it is the material's own color, <code>&lt;id&gt;_colour</code> of its id or of the one
+it is the material&rsquo;s own color, <code>&lt;id&gt;_colour</code> of its id or of the one
 it was copied from (<code>based_on</code>), its <code>-</code> and <code>/</code> as <code>_</code>
 (<code>generic-tpu-bbl-a1m</code> → <code>generic_tpu_bbl_a1m_colour</code>), it is made
-again as an import makes it (the library's white plastic in the
-material's filament color: its own <code>filament_colour</code>, else a slicer's
+again as an import makes it (the library&rsquo;s white plastic in the
+material&rsquo;s filament color: its own <code>filament_colour</code>, else a slicer&rsquo;s
 <code>default_filament_colour</code> it keeps, else the neutral gray <code>#BFBFBF</code>;
-named <code>&lt;name&gt; color</code>, an FDM plastic's look) and the file carries it
+named <code>&lt;name&gt; color</code>, an FDM plastic&rsquo;s look) and the file carries it
 from then on (a design copy showing it gets it too); another id stays
-the default, carried by none, and the answer's <code>warnings</code> names it
-(<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row's
+the default, carried by none, and the answer&rsquo;s <code>warnings</code> names it
+(<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row&rsquo;s
 <code>carried_appearances</code> (<code>id</code>, <code>name</code>, <code>base_color</code>, <code>display_color</code>), so
 that its appearances are named and coloured before the design has them.</p>
 </li>
 </ul>
-<h2>Material properties</h2>
-<ul>
+<h2 data-hextra-search-id="material-properties">Material properties<span class="hx:absolute hx:-mt-20" id="material-properties"></span>
+    <a href="#material-properties" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>
-<p><strong>Properties:</strong> a material's <code>properties</code> holds the values given, in
-the model's units: <code>youngs_modulus</code> (MPa, above 0), <code>poissons_ratio</code>
+<p><strong>Properties:</strong> a material&rsquo;s <code>properties</code> holds the values given, in
+the model&rsquo;s units: <code>youngs_modulus</code> (MPa, above 0), <code>poissons_ratio</code>
 (above -1, at most 0.5), <code>yield_strength</code> (MPa, above 0),
 <code>max_service_temperature</code> (°C, above absolute zero) and
 <code>thermal_expansion</code> (the coefficient, µm/(m·°C)); Mechanical the first
@@ -621,71 +1372,76 @@ three, Thermal the last two. A value not given is left out, never 0;
 designs and library files from before have none and read as before.
 <code>create_material</code> and <code>edit_material</code> take <code>properties</code> with the values
 that change (<code>null</code> takes one away; an unknown key is refused). The
-<strong>printing</strong> values are the print settings' own (no second set): the
-extruder temperature is the filament's <code>temperature</code>, the bed
+<strong>printing</strong> values are the print settings&rsquo; own (no second set): the
+extruder temperature is the filament&rsquo;s <code>temperature</code>, the bed
 temperature its <code>bed_temperature</code>.</p>
 </li>
 <li>
 <p><strong>The dataset</strong> is the bundled material dataset (Apache-2.0,
 <code>third_party/material-properties</code>): typical values of 112 metals and 7
-printing materials, offline; and beside it MitCad's own woods and
+printing materials, offline; and beside it MitCad&rsquo;s own woods and
 wood-based panels (mitcad#1552, MIT, <code>core/model/data/wood_materials.json</code>):
 10 woods (<code>wood/birch</code>, <code>wood/cedar</code>, <code>wood/cherry</code>,
 <code>wood/douglas_fir</code>, <code>wood/eucalyptus</code>, <code>wood/maple</code>, <code>wood/oak</code>,
 <code>wood/pine</code>, <code>wood/teak</code>, <code>wood/walnut</code>) with their density and
-Young's modulus at 12 % moisture, and 7 panels (<code>panel/chipboard</code>,
+Young&rsquo;s modulus at 12 % moisture, and 7 panels (<code>panel/chipboard</code>,
 <code>panel/mdf_raw</code>, <code>panel/osb3</code>, <code>panel/plywood_birch</code>,
 <code>panel/plywood_eucalyptus</code>, <code>panel/plywood_pine</code>,
 <code>panel/plywood_spruce</code>) with their density, all of the class <code>wood</code>,
 each with a look of its own from the appearance library (<code>wood_oak</code>,
 <code>plywood_birch</code>, <code>panel_osb</code>, …) and its <code>reference</code> naming the public
 source its values were checked against
-(<a href="../../../docs/material-files.md">material-files.md</a>, &quot;The woods and
-panels&quot;); a value the source does not give is not given. Both are
+(<a href="../../../docs/material-files.md">material-files.md</a>
+, &ldquo;The woods and
+panels&rdquo;); a value the source does not give is not given. Both are
 searched and listed as one, the third-party materials first.
 <code>create_material</code> with <code>dataset</code> (an
-entry's id, <code>aluminum/6061/t6</code>) makes a material of the entry's values,
-converted from the dataset's units, its class, an appearance of its
+entry&rsquo;s id, <code>aluminum/6061/t6</code>) makes a material of the entry&rsquo;s values,
+converted from the dataset&rsquo;s units, its class, an appearance of its
 kind and the entry as its <code>reference</code> (the dataset, material, grade and
-the data's revision); it is named as the entry (<code>Aluminum 6061, T6</code>,
-numbered when the name is taken) and is the user's own: a newer dataset
+the data&rsquo;s revision); it is named as the entry (<code>Aluminum 6061, T6</code>,
+numbered when the name is taken) and is the user&rsquo;s own: a newer dataset
 never changes it. With <code>library</code> it is made there. <code>dataset</code> and
 <code>based_on</code> together are refused; <code>edit_material</code> refuses <code>dataset</code>.
 <code>create_dataset_materials</code> (mitcad#1706, below) makes several at once,
 skipping a name that is there already. Five common woods and panels
-are built in with the dataset's values (<code>wood_oak</code>, ..., see
-<a href="#materials">Materials</a>).</p>
+are built in with the dataset&rsquo;s values (<code>wood_oak</code>, &hellip;, see
+<a href="#materials">Materials</a>
+).</p>
 </li>
 </ul>
-<h2>Sheet process profiles</h2>
-<p><code>process</code> is <code>metal</code>, <code>board</code> or <code>laser_sheet</code>; left out, the rules'
-component's material gives it: the material's own <code>sheet_process</code>
+<h2 data-hextra-search-id="sheet-process-profiles">Sheet process profiles<span class="hx:absolute hx:-mt-20" id="sheet-process-profiles"></span>
+    <a href="#sheet-process-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>process</code> is <code>metal</code>, <code>board</code> or <code>laser_sheet</code>; left out, the rules'
+component&rsquo;s material gives it: the material&rsquo;s own <code>sheet_process</code>
 (<code>create_material</code> and <code>edit_material</code> take it, null takes it away), else
-its class's (metal for Metal, laser sheet for Wood and General Plastic),
+its class&rsquo;s (metal for Metal, laser sheet for Wood and General Plastic),
 else metal. Board is never guessed from a class: a board material says so
 by its <code>sheet_process</code>.
 <code>kerf</code> (mm, at least 0, default 0) is the width the cutting beam takes
-away: Cut sheets compensate for it, and a kerf bend's slits take it as
-their width. <code>flute</code> names the board's flute for the crease table.</p>
-<h3>Sheet process profiles &gt; Marks, profile layers and Flat Pack editing</h3>
-<p>A cut sheet's part takes <code>marks</code> (<code>add_cut_sheet_parts</code> with the parts,
-<code>edit_cut_sheet_part</code> in place of the part's): <code>[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]</code>,
-<code>kind</code> <code>engrave</code> or <code>score</code>. Each sketch's curves and text outlines
+away: Cut sheets compensate for it, and a kerf bend&rsquo;s slits take it as
+their width. <code>flute</code> names the board&rsquo;s flute for the crease table.</p>
+<h3 data-hextra-search-id="sheet-process-profiles--marks-profile-layers-and-flat-pack-editing">Sheet process profiles &gt; Marks, profile layers and Flat Pack editing<span class="hx:absolute hx:-mt-20" id="sheet-process-profiles--marks-profile-layers-and-flat-pack-editing"></span>
+    <a href="#sheet-process-profiles--marks-profile-layers-and-flat-pack-editing" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A cut sheet&rsquo;s part takes <code>marks</code> (<code>add_cut_sheet_parts</code> with the parts,
+<code>edit_cut_sheet_part</code> in place of the part&rsquo;s): <code>[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]</code>,
+<code>kind</code> <code>engrave</code> or <code>score</code>. Each sketch&rsquo;s curves and text outlines
 (construction curves left out) are laid on the part along the face it is
-seen along (on a Flat Pattern part, in its fixed panel's plane, mirrored
+seen along (on a Flat Pattern part, in its fixed panel&rsquo;s plane, mirrored
 for a back view) and placed with it; <code>export_cut_sheet</code> writes them on the
-part's profile's engrave and score layers (<code>ENGRAVE</code>, <code>SCORE</code> for laser
+part&rsquo;s profile&rsquo;s engrave and score layers (<code>ENGRAVE</code>, <code>SCORE</code> for laser
 sheet and metal; <code>PRINT</code>, <code>SCORE</code> for board) and as SVG layers. A Flat
-Pattern part's bend lines take its profile's bend layers (<code>BEND_UP</code> and
+Pattern part&rsquo;s bend lines take its profile&rsquo;s bend layers (<code>BEND_UP</code> and
 <code>BEND_DOWN</code> for metal, <code>CREASE</code> and <code>CREASE_REVERSE</code> for board, <code>SCORE</code> for
-laser sheet), and a kerf bend's slits are cut on <code>CUT_INNER</code> in place of its
-line. A part's profile is its body's sheet rules', else its component's
-material's, else metal. The Materials window's <strong>Sheet Process</strong> (By Class,
-naming the class's, or Metal, Board, Laser Sheet) sets a material's
+laser sheet), and a kerf bend&rsquo;s slits are cut on <code>CUT_INNER</code> in place of its
+line. A part&rsquo;s profile is its body&rsquo;s sheet rules&rsquo;, else its component&rsquo;s
+material&rsquo;s, else metal. The Materials window&rsquo;s <strong>Sheet Process</strong> (By Class,
+naming the class&rsquo;s, or Metal, Board, Laser Sheet) sets a material&rsquo;s
 <code>sheet_process</code> (<code>edit_material</code>). <code>export_die_line</code> takes <code>marks</code> too, laid on the
-Flat Pattern's fixed panel.</p>
-</div></details>
+Flat Pattern&rsquo;s fixed panel.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

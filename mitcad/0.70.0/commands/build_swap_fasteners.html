@@ -8,15 +8,180 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad build_swap_fasteners – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/build_swap_fasteners.html" itemprop="url" />
+<title>build_swap_fasteners – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON BUILD: choosing and swapping fasteners
+Schema-only JSON Native command JSON Schema Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {“section”: “BUILD: choosing and swapping fasteners”}. Its reference: model_reference {“command”: “build_swap_fasteners”}.
+Field Type Required here Description / constraints cmd &#34;build_swap_fasteners&#34; Yes fasteners array&lt;string&gt; Yes The fasteners to swap (components) part object Yes The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) Structure: fasteners Array item — string Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;build_swap_fasteners&#34;, &#34;fasteners&#34;: [ &#34;C41&#34;, &#34;C42&#34; ], &#34;part&#34;: { &#34;config&#34;: &#34;M6x16&#34;, &#34;source&#34;: &#34;S4&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&#34;section\&#34;: \&#34;BUILD: choosing and swapping fasteners\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;build_swap_fasteners\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;build_swap_fasteners&#34;, &#34;fasteners&#34;: [ &#34;C41&#34;, &#34;C42&#34; ], &#34;part&#34;: { &#34;config&#34;: &#34;M6x16&#34;, &#34;source&#34;: &#34;S4&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;build_swap_fasteners&#34; }, &#34;fasteners&#34;: { &#34;description&#34;: &#34;The fasteners to swap (components)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;fasteners&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;build_swap_fasteners&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/build_swap_fasteners.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad build_swap_fasteners">
+<meta property="og:title" content="build_swap_fasteners">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+BUILD: choosing and swapping fasteners
+Schema-only JSON
+
+Native command JSON Schema
+    Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: choosing and swapping fasteners&rdquo;}. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_swap_fasteners&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;build_swap_fasteners&quot;
+					Yes
+					
+			
+			
+					fasteners
+					array&lt;string&gt;
+					Yes
+					The fasteners to swap (components)
+			
+			
+					part
+					object
+					Yes
+					The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {&ldquo;source&rdquo;: &ldquo;S&lt;n&gt;&rdquo;, &ldquo;config&rdquo;} reuses a source of the design (a library part is {&ldquo;library&rdquo;, &ldquo;url&rdquo;, &ldquo;rev&rdquo;, &ldquo;component&rdquo;, &ldquo;config&rdquo;}, which MCP refuses)
+			
+	
+
+Structure: fasteners
+    
+Array item — string
+
+Structure: part
+    
+component — string: A library&rsquo;s component
+config — string: Its configuration row (a size); left out: the source&rsquo;s default
+library — string: A library
+parameters — object: Values of its options by name (expressions of the design&rsquo;s parameters); the command&rsquo;s own parameters win
+rev — string: The library&rsquo;s version
+source — string: A source of the design; pattern: &quot;^S[0-9]&#43;$&quot;
+url — string: The library&rsquo;s address
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;build_swap_fasteners&#34;,
+    &#34;fasteners&#34;: [
+      &#34;C41&#34;,
+      &#34;C42&#34;
+    ],
+    &#34;part&#34;: {
+      &#34;config&#34;: &#34;M6x16&#34;,
+      &#34;source&#34;: &#34;S4&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&#34;section\&#34;: \&#34;BUILD: choosing and swapping fasteners\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;build_swap_fasteners\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;build_swap_fasteners&#34;,
+      &#34;fasteners&#34;: [
+        &#34;C41&#34;,
+        &#34;C42&#34;
+      ],
+      &#34;part&#34;: {
+        &#34;config&#34;: &#34;M6x16&#34;,
+        &#34;source&#34;: &#34;S4&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;build_swap_fasteners&#34;
+    },
+    &#34;fasteners&#34;: {
+      &#34;description&#34;: &#34;The fasteners to swap (components)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;part&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;,
+      &#34;properties&#34;: {
+        &#34;component&#34;: {
+          &#34;description&#34;: &#34;A library&#39;s component&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;config&#34;: {
+          &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;library&#34;: {
+          &#34;description&#34;: &#34;A library&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;parameters&#34;: {
+          &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;rev&#34;: {
+          &#34;description&#34;: &#34;The library&#39;s version&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;source&#34;: {
+          &#34;description&#34;: &#34;A source of the design&#34;,
+          &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;url&#34;: {
+          &#34;description&#34;: &#34;The library&#39;s address&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;fasteners&#34;,
+    &#34;part&#34;
+  ],
+  &#34;title&#34;: &#34;build_swap_fasteners&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +194,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad build_swap_fasteners">
+	<meta itemprop="name" content="build_swap_fasteners">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON BUILD: choosing and swapping fasteners
+Schema-only JSON Native command JSON Schema Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {“section”: “BUILD: choosing and swapping fasteners”}. Its reference: model_reference {“command”: “build_swap_fasteners”}.
+Field Type Required here Description / constraints cmd &#34;build_swap_fasteners&#34; Yes fasteners array&lt;string&gt; Yes The fasteners to swap (components) part object Yes The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) Structure: fasteners Array item — string Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;build_swap_fasteners&#34;, &#34;fasteners&#34;: [ &#34;C41&#34;, &#34;C42&#34; ], &#34;part&#34;: { &#34;config&#34;: &#34;M6x16&#34;, &#34;source&#34;: &#34;S4&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&#34;section\&#34;: \&#34;BUILD: choosing and swapping fasteners\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;build_swap_fasteners\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;build_swap_fasteners&#34;, &#34;fasteners&#34;: [ &#34;C41&#34;, &#34;C42&#34; ], &#34;part&#34;: { &#34;config&#34;: &#34;M6x16&#34;, &#34;source&#34;: &#34;S4&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;build_swap_fasteners&#34; }, &#34;fasteners&#34;: { &#34;description&#34;: &#34;The fasteners to swap (components)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;fasteners&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;build_swap_fasteners&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1223">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad build_swap_fasteners">
+	<meta name="twitter:title" content="build_swap_fasteners">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON BUILD: choosing and swapping fasteners
+Schema-only JSON Native command JSON Schema Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {“section”: “BUILD: choosing and swapping fasteners”}. Its reference: model_reference {“command”: “build_swap_fasteners”}.
+Field Type Required here Description / constraints cmd &#34;build_swap_fasteners&#34; Yes fasteners array&lt;string&gt; Yes The fasteners to swap (components) part object Yes The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {“source”: “S&lt;n&gt;”, “config”} reuses a source of the design (a library part is {“library”, “url”, “rev”, “component”, “config”}, which MCP refuses) Structure: fasteners Array item — string Structure: part component — string: A library’s component config — string: Its configuration row (a size); left out: the source’s default library — string: A library parameters — object: Values of its options by name (expressions of the design’s parameters); the command’s own parameters win rev — string: The library’s version source — string: A source of the design; pattern: &#34;^S[0-9]&#43;$&#34; url — string: The library’s address Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;build_swap_fasteners&#34;, &#34;fasteners&#34;: [ &#34;C41&#34;, &#34;C42&#34; ], &#34;part&#34;: { &#34;config&#34;: &#34;M6x16&#34;, &#34;source&#34;: &#34;S4&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&#34;section\&#34;: \&#34;BUILD: choosing and swapping fasteners\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;build_swap_fasteners\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;build_swap_fasteners&#34;, &#34;fasteners&#34;: [ &#34;C41&#34;, &#34;C42&#34; ], &#34;part&#34;: { &#34;config&#34;: &#34;M6x16&#34;, &#34;source&#34;: &#34;S4&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;build_swap_fasteners&#34; }, &#34;fasteners&#34;: { &#34;description&#34;: &#34;The fasteners to swap (components)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;part&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;description&#34;: &#34;A library&#39;s component&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;config&#34;: { &#34;description&#34;: &#34;Its configuration row (a size); left out: the source&#39;s default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;A library&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameters&#34;: { &#34;description&#34;: &#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;rev&#34;: { &#34;description&#34;: &#34;The library&#39;s version&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;A source of the design&#34;, &#34;pattern&#34;: &#34;^S[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;url&#34;: { &#34;description&#34;: &#34;The library&#39;s address&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;fasteners&#34;, &#34;part&#34; ], &#34;title&#34;: &#34;build_swap_fasteners&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,170 +317,318 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="build_swap_fasteners.json">Native JSON</a></nav><h1>build_swap_fasteners</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>BUILD: choosing and swapping fasteners</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/build_swap_fasteners.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {&quot;section&quot;: &quot;BUILD: choosing and swapping fasteners&quot;}. Its reference: model_reference {&quot;command&quot;: &quot;build_swap_fasteners&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;build_swap_fasteners&quot;</code></td><td></td></tr><tr><td><code>fasteners</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>The fasteners to swap (components)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>part</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {&quot;source&quot;: &quot;S&lt;n&gt;&quot;, &quot;config&quot;} reuses a source of the design (a library part is {&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}, which MCP refuses)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>component</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A library&#x27;s component</div></li><li><code>config</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Its configuration row (a size); left out: the source&#x27;s default</div></li><li><code>library</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A library</div></li><li><code>parameters</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win</div></li><li><code>rev</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The library&#x27;s version</div></li><li><code>source</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A source of the design</div></li><li><code>url</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The library&#x27;s address</div></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;build_swap_fasteners&quot;,
-    &quot;fasteners&quot;: [
-      &quot;C41&quot;,
-      &quot;C42&quot;
-    ],
-    &quot;part&quot;: {
-      &quot;config&quot;: &quot;M6x16&quot;,
-      &quot;source&quot;: &quot;S4&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&quot;section\&quot;: \&quot;BUILD: choosing and swapping fasteners\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;build_swap_fasteners\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;build_swap_fasteners&quot;,
-      &quot;fasteners&quot;: [
-        &quot;C41&quot;,
-        &quot;C42&quot;
-      ],
-      &quot;part&quot;: {
-        &quot;config&quot;: &quot;M6x16&quot;,
-        &quot;source&quot;: &quot;S4&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;build_swap_fasteners&quot;
-    },
-    &quot;fasteners&quot;: {
-      &quot;description&quot;: &quot;The fasteners to swap (components)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;part&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&quot;source\&quot;: \&quot;S&lt;n&gt;\&quot;, \&quot;config\&quot;} reuses a source of the design (a library part is {\&quot;library\&quot;, \&quot;url\&quot;, \&quot;rev\&quot;, \&quot;component\&quot;, \&quot;config\&quot;}, which MCP refuses)&quot;,
-      &quot;properties&quot;: {
-        &quot;component&quot;: {
-          &quot;description&quot;: &quot;A library&#x27;s component&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;config&quot;: {
-          &quot;description&quot;: &quot;Its configuration row (a size); left out: the source&#x27;s default&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;library&quot;: {
-          &quot;description&quot;: &quot;A library&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;parameters&quot;: {
-          &quot;description&quot;: &quot;Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;rev&quot;: {
-          &quot;description&quot;: &quot;The library&#x27;s version&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;source&quot;: {
-          &quot;description&quot;: &quot;A source of the design&quot;,
-          &quot;pattern&quot;: &quot;^S[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;url&quot;: {
-          &quot;description&quot;: &quot;The library&#x27;s address&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;fasteners&quot;,
-    &quot;part&quot;
-  ],
-  &quot;title&quot;: &quot;build_swap_fasteners&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;MCP runs it only with part.source, a source the design has (\&quot;S1\&quot;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><h2>BUILD: choosing and swapping fasteners</h2>
-<p>The wood fastener of a timber frame and of a spacing set, its size and
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>build_swap_fasteners</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/build_swap_fasteners.json">Native JSON</a>
+</p>
+<p>BUILD: choosing and swapping fasteners</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/build_swap_fasteners.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: choosing and swapping fasteners&rdquo;}. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_swap_fasteners&rdquo;}.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;build_swap_fasteners&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>fasteners</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>Yes</td>
+					<td>The fasteners to swap (components)</td>
+			</tr>
+			<tr>
+					<td><code>part</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {&ldquo;source&rdquo;: &ldquo;S&lt;n&gt;&rdquo;, &ldquo;config&rdquo;} reuses a source of the design (a library part is {&ldquo;library&rdquo;, &ldquo;url&rdquo;, &ldquo;rev&rdquo;, &ldquo;component&rdquo;, &ldquo;config&rdquo;}, which MCP refuses)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-fasteners">Structure: <code>fasteners</code><span class="hx:absolute hx:-mt-20" id="structure-fasteners"></span>
+    <a href="#structure-fasteners" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-part">Structure: <code>part</code><span class="hx:absolute hx:-mt-20" id="structure-part"></span>
+    <a href="#structure-part" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>component</code> — <code>string</code>: A library&rsquo;s component</li>
+<li><code>config</code> — <code>string</code>: Its configuration row (a size); left out: the source&rsquo;s default</li>
+<li><code>library</code> — <code>string</code>: A library</li>
+<li><code>parameters</code> — <code>object</code>: Values of its options by name (expressions of the design&rsquo;s parameters); the command&rsquo;s own parameters win</li>
+<li><code>rev</code> — <code>string</code>: The library&rsquo;s version</li>
+<li><code>source</code> — <code>string</code>: A source of the design; pattern: <code>&quot;^S[0-9]+$&quot;</code></li>
+<li><code>url</code> — <code>string</code>: The library&rsquo;s address</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_swap_fasteners&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;fasteners&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;C41&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;C42&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;config&#34;</span>: <span style="color:#e6db74">&#34;M6x16&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;S4&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&#34;section\&#34;: \&#34;BUILD: choosing and swapping fasteners\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;build_swap_fasteners\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_swap_fasteners&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;fasteners&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;C41&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;C42&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;config&#34;</span>: <span style="color:#e6db74">&#34;M6x16&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;S4&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;build_swap_fasteners&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;fasteners&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The fasteners to swap (components)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;part&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&#34;source\&#34;: \&#34;S&lt;n&gt;\&#34;, \&#34;config\&#34;} reuses a source of the design (a library part is {\&#34;library\&#34;, \&#34;url\&#34;, \&#34;rev\&#34;, \&#34;component\&#34;, \&#34;config\&#34;}, which MCP refuses)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A library&#39;s component&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its configuration row (a size); left out: the source&#39;s default&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A library&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Values of its options by name (expressions of the design&#39;s parameters); the command&#39;s own parameters win&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rev&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s version&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A source of the design&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^S[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;url&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s address&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;fasteners&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;part&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;build_swap_fasteners&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP runs it only with part.source, a source the design has (\&#34;S1\&#34;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="build-choosing-and-swapping-fasteners">BUILD: choosing and swapping fasteners<span class="hx:absolute hx:-mt-20" id="build-choosing-and-swapping-fasteners"></span>
+    <a href="#build-choosing-and-swapping-fasteners" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The wood fastener of a timber frame and of a spacing set, its size and
 count, and fasteners of a design made from another fastener where they
-are (mitcad#497). The app's Timber tool chooses them in its Frame and
+are (mitcad#497). The app&rsquo;s Timber tool chooses them in its Frame and
 Spacing modes, Swap Fastener swaps them (<code>app/COMMANDS.md</code>, <em>Timber</em> and
 <em>Swap Fastener</em>). Code: <code>core/model-build/src/frames.rs</code>, <code>spacing.rs</code>,
 <code>swap.rs</code>; tests <code>core/model-tests/build-timber/src/fastener_tests.rs</code>.</p>
-<p><strong>A frame's fastener.</strong> <code>build_frame</code> (and a frame's <code>build_edit</code>) takes
+<p><strong>A frame&rsquo;s fastener.</strong> <code>build_frame</code> (and a frame&rsquo;s <code>build_edit</code>) takes
 <code>fastener</code> (a wood screw or nail, <em>Wood fasteners</em>) and <code>fastener_count</code>
 (how many at each junction, default 2). With a row in <code>fastener.config</code>
 every junction gets that size (a nail <code>3.1x90</code>); without one each
-junction's are sized from its members, as <code>build_connect</code> sizes them. The
+junction&rsquo;s are sized from its members, as <code>build_connect</code> sizes them. The
 definition keeps both: a frame laid out again drives the same fastener,
-size and count. The warnings are <code>build_connect</code>'s (the first ten).</p>
+size and count. The warnings are <code>build_connect</code>&rsquo;s (the first ten).</p>
 <p><strong>The default fastener</strong> (mitcad#516). The model takes the fastener it is
-given; without <code>fastener</code> a frame has none. The app's Timber tool sends,
-until the user chooses another, the library's default wood fastener:
+given; without <code>fastener</code> a frame has none. The app&rsquo;s Timber tool sends,
+until the user chooses another, the library&rsquo;s default wood fastener:
 the one marked <code>wood.default</code> (<code>docs/libraries.md</code>, <em>Timber parts</em>;
-<code>library_build_candidates</code> with <code>kind: wood</code> lists it first). MitCad's
-library marks <strong>Wood screw, countersunk</strong>, seated by its head's top
+<code>library_build_candidates</code> with <code>kind: wood</code> lists it first). MitCad&rsquo;s
+library marks <strong>Wood screw, countersunk</strong>, seated by its head&rsquo;s top
 (flush with the wood, <em>Seating</em> below), not the pan-head <strong>Connector
-screw</strong> (<code>head_underside</code>, for a metal connector's plate), which by name
+screw</strong> (<code>head_underside</code>, for a metal connector&rsquo;s plate), which by name
 came first and stood proud of every default frame. Without a mark the
-app takes the first screw seated by its head's top. Tests:
-<code>core/vcs/src/tests/library_build.rs</code> (the mark, the picker's order, the
-shipped group file's one default) and <code>tools/cli/build-timber-test.cmake</code>
-(the generated library's first wood fastener, a frame with it seated
+app takes the first screw seated by its head&rsquo;s top. Tests:
+<code>core/vcs/src/tests/library_build.rs</code> (the mark, the picker&rsquo;s order, the
+shipped group file&rsquo;s one default) and <code>tools/cli/build-timber-test.cmake</code>
+(the generated library&rsquo;s first wood fastener, a frame with it seated
 flush).</p>
-<p><strong>A spacing set's fasteners.</strong> <code>build_place</code> with <code>spacing</code> takes
-<code>spacing.fastener</code> and <code>spacing.fastener_count</code> (as a frame's; none: no
+<p><strong>A spacing set&rsquo;s fasteners.</strong> <code>build_place</code> with <code>spacing</code> takes
+<code>spacing.fastener</code> and <code>spacing.fastener_count</code> (as a frame&rsquo;s; none: no
 fasteners, the default). Each member is then fastened to its hosts: at
 every junction of a member with a part outside the set that has no
 connector (a joist on the beams it stands on and reaches, a deck board on
 each joist it crosses), <code>fastener_count</code> of them as <code>build_connect</code> drives
 them, in the same undo step as the set. The answer adds <code>fasteners</code>, the
-junctions fastened, and its <code>warnings</code> the fasteners'. The set keeps them
+junctions fastened, and its <code>warnings</code> the fasteners&rsquo;. The set keeps them
 in its definition: <code>build_edit</code> with <code>spacing</code> (which may change
-<code>fastener</code> and <code>fastener_count</code>) takes the set's fasteners away and
+<code>fastener</code> and <code>fastener_count</code>) takes the set&rsquo;s fasteners away and
 drives them anew with the members, in its one undo step, and answers
 <code>fasteners</code> too; <code>build_remove</code> with <code>&quot;set&quot;: true</code> removes them with the
-set. A set's fasteners are the wood fasteners at junctions of exactly one
+set. A set&rsquo;s fasteners are the wood fasteners at junctions of exactly one
 of its members with another part; one connected there by hand is taken
 away with them when the set is laid out again. <code>build_edit</code> with
 <code>spacing.fastener</code> is class <code>remote</code>.</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_swap_fasteners&quot;, &quot;fasteners&quot;: [&quot;C41&quot;, &quot;C42&quot;],
- &quot;part&quot;: {&quot;library&quot;: &quot;mitcad-parts&quot;, &quot;url&quot;: &quot;...&quot;, &quot;rev&quot;: &quot;...&quot;, &quot;component&quot;: &quot;ring-nail&quot;,
-          &quot;config&quot;: &quot;3.1x90&quot;}}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_swap_fasteners&#34;</span>, <span style="color:#f92672">&#34;fasteners&#34;</span>: [<span style="color:#e6db74">&#34;C41&#34;</span>, <span style="color:#e6db74">&#34;C42&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;part&#34;</span>: {<span style="color:#f92672">&#34;library&#34;</span>: <span style="color:#e6db74">&#34;mitcad-parts&#34;</span>, <span style="color:#f92672">&#34;url&#34;</span>: <span style="color:#e6db74">&#34;...&#34;</span>, <span style="color:#f92672">&#34;rev&#34;</span>: <span style="color:#e6db74">&#34;...&#34;</span>, <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;ring-nail&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;config&#34;</span>: <span style="color:#e6db74">&#34;3.1x90&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p><strong>Swapping fasteners.</strong> <code>build_swap_fasteners</code> (class <code>remote</code>; <code>model</code>
 with <code>part.source</code>) makes each fastener of <code>fasteners</code> (components of
 role <code>fastener</code>) from <code>part</code>, in place: the component, its occurrence,
 its derived part (another source and row), its joint (holding it by the
-new part's frame of the same kind) and its junction stay, so it stays
+new part&rsquo;s frame of the same kind) and its junction stay, so it stays
 where it is and what removes or lists it finds it as before; its name
 becomes the new designation. One undo step, <code>Swap 2 fasteners for Ring nail 3.1x90</code>.</p>
 <ul>
 <li><strong>Which can replace which.</strong> A wood screw or nail (a <code>wood</code> block)
-only another wood fastener (<code>... is no wood screw or nail: C41 is driven into timber</code>); a connector's nut, screw or washer only another
+only another wood fastener (<code>... is no wood screw or nail: C41 is driven into timber</code>); a connector&rsquo;s nut, screw or washer only another
 fastener without <code>wood</code>, and when both name slot <code>systems</code>, one that
 fits (<code>the systems do not fit: ...</code>). Another part is refused (<code>... is no fastener</code>).</li>
 <li><strong>The size.</strong> <code>part.config</code> names the row. Left out, a wood fastener at
-a junction is sized from the junction's members as <code>build_connect</code>
-sizes it (once per junction); one without a junction (a hanger's
-screws) and a connector's fastener take the source's default row.</li>
+a junction is sized from the junction&rsquo;s members as <code>build_connect</code>
+sizes it (once per junction); one without a junction (a hanger&rsquo;s
+screws) and a connector&rsquo;s fastener take the source&rsquo;s default row.</li>
 <li><strong>The warnings</strong> of each wood fastener at its junction for the new
-size, as <code>build_connect</code> gives them (embedment, edges, the member's
-end, through), numbered by the fastener's place at its junction.</li>
+size, as <code>build_connect</code> gives them (embedment, edges, the member&rsquo;s
+end, through), numbered by the fastener&rsquo;s place at its junction.</li>
 <li>The answer: <code>swapped</code> (the components), <code>count</code>, <code>designation</code>,
 <code>sizes</code> (<code>[{component, config, diameter, length}]</code>, the diameter and
-length a wood fastener's) and <code>warnings</code>.</li>
+length a wood fastener&rsquo;s) and <code>warnings</code>.</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

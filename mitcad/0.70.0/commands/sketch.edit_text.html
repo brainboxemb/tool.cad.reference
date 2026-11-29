@@ -8,15 +8,347 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch.edit_text – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.edit_text.html" itemprop="url" />
+<title>sketch.edit_text – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Changes a text; the fields left out stay. Its reference: model_reference {“command”: “sketch.edit_text”}.
+Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array&lt;number&gt; No Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.edit_text.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch.edit_text">
+<meta property="og:title" content="sketch.edit_text">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    Changes a text; the fields left out stay. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.edit_text&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;sketch.edit_text&quot;
+					Yes
+					
+			
+			
+					id
+					string
+					Yes
+					The text (t&lt;n&gt;)
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					align
+					string
+					No
+					Horizontal alignment; enum: [&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]
+			
+			
+					angle
+					number
+					No
+					Its angle, radians
+			
+			
+					at
+					array&lt;number&gt;
+					No
+					Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2
+			
+			
+					bold
+					boolean
+					No
+					
+			
+			
+					cap_height
+					boolean
+					No
+					
+			
+			
+					flip_x
+					boolean
+					No
+					
+			
+			
+					flip_y
+					boolean
+					No
+					
+			
+			
+					font
+					string
+					No
+					An installed font&rsquo;s family
+			
+			
+					font_file
+					string
+					No
+					A font file&rsquo;s path; &quot;&quot; leaves the file for font
+			
+			
+					height
+					number
+					No
+					Its height, mm
+			
+			
+					ink_top
+					boolean
+					No
+					
+			
+			
+					italic
+					boolean
+					No
+					
+			
+			
+					line_spacing
+					number
+					No
+					Line spacing
+			
+			
+					no_kerning
+					boolean
+					No
+					
+			
+			
+					path
+					object
+					No
+					Along a curve: {&ldquo;curve&rdquo;, &ldquo;above&rdquo;, &ldquo;fit&rdquo;}
+			
+			
+					pen_align
+					boolean
+					No
+					
+			
+			
+					spacing
+					number
+					No
+					Extra letter spacing
+			
+			
+					text
+					string
+					No
+					Its new text
+			
+			
+					valign
+					string
+					No
+					Vertical alignment; enum: [&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]
+			
+			
+					value
+					number | string
+					No
+					A text parameter or expression to follow; &quot;&quot; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+			
+			
+					wrap
+					boolean
+					No
+					
+			
+	
+
+Structure: at
+    
+Array item — number
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;bold&#34;: true,
+    &#34;cmd&#34;: &#34;sketch.edit_text&#34;,
+    &#34;id&#34;: &#34;t5&#34;,
+    &#34;sketch&#34;: &#34;F1&#34;,
+    &#34;text&#34;: &#34;v2&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;bold&#34;: true,
+      &#34;cmd&#34;: &#34;sketch.edit_text&#34;,
+      &#34;id&#34;: &#34;t5&#34;,
+      &#34;sketch&#34;: &#34;F1&#34;,
+      &#34;text&#34;: &#34;v2&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;align&#34;: {
+      &#34;description&#34;: &#34;Horizontal alignment&#34;,
+      &#34;enum&#34;: [
+        &#34;left&#34;,
+        &#34;center&#34;,
+        &#34;right&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;angle&#34;: {
+      &#34;description&#34;: &#34;Its angle, radians&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;at&#34;: {
+      &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;bold&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cap_height&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.edit_text&#34;
+    },
+    &#34;flip_x&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;flip_y&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;font&#34;: {
+      &#34;description&#34;: &#34;An installed font&#39;s family&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;font_file&#34;: {
+      &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;height&#34;: {
+      &#34;description&#34;: &#34;Its height, mm&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;id&#34;: {
+      &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;ink_top&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;italic&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;line_spacing&#34;: {
+      &#34;description&#34;: &#34;Line spacing&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;no_kerning&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;path&#34;: {
+      &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;pen_align&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;spacing&#34;: {
+      &#34;description&#34;: &#34;Extra letter spacing&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;text&#34;: {
+      &#34;description&#34;: &#34;Its new text&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;valign&#34;: {
+      &#34;description&#34;: &#34;Vertical alignment&#34;,
+      &#34;enum&#34;: [
+        &#34;baseline&#34;,
+        &#34;bottom&#34;,
+        &#34;middle&#34;,
+        &#34;top&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;value&#34;: {
+      &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    },
+    &#34;wrap&#34;: {
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;,
+    &#34;id&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.edit_text&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +361,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch.edit_text">
+	<meta itemprop="name" content="sketch.edit_text">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Changes a text; the fields left out stay. Its reference: model_reference {“command”: “sketch.edit_text”}.
+Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array&lt;number&gt; No Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2195">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch.edit_text">
+	<meta name="twitter:title" content="sketch.edit_text">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Changes a text; the fields left out stay. Its reference: model_reference {“command”: “sketch.edit_text”}.
+Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array&lt;number&gt; No Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,230 +484,480 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.edit_text.json">Native JSON</a></nav><h1>sketch.edit_text</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch.edit_text.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes a text; the fields left out stay. Its reference: model_reference {&quot;command&quot;: &quot;sketch.edit_text&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch.edit_text&quot;</code></td><td></td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The text (t&lt;n&gt;)</td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sketch (a planar sketch&#x27;s uid)</td></tr><tr><td><code>align</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Horizontal alignment<div class="field-notes">Values: <code>&quot;left&quot;</code>, <code>&quot;center&quot;</code>, <code>&quot;right&quot;</code></div></td></tr><tr><td><code>angle</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Its angle, radians</td></tr><tr><td><code>at</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Where it starts: [x, y] in mm, sketch coordinates (numbers only)<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>bold</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>cap_height</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>flip_x</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>flip_y</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>font</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>An installed font&#x27;s family</td></tr><tr><td><code>font_file</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A font file&#x27;s path; &quot;&quot; leaves the file for font</td></tr><tr><td><code>height</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Its height, mm</td></tr><tr><td><code>ink_top</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>italic</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>line_spacing</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Line spacing</td></tr><tr><td><code>no_kerning</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>path</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>Along a curve: {&quot;curve&quot;, &quot;above&quot;, &quot;fit&quot;}</td></tr><tr><td><code>pen_align</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>spacing</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Extra letter spacing</td></tr><tr><td><code>text</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its new text</td></tr><tr><td><code>valign</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Vertical alignment<div class="field-notes">Values: <code>&quot;baseline&quot;</code>, <code>&quot;bottom&quot;</code>, <code>&quot;middle&quot;</code>, <code>&quot;top&quot;</code></div></td></tr><tr><td><code>value</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string</code></td><td>A text parameter or expression to follow; &quot;&quot; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr><tr><td><code>wrap</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;bold&quot;: true,
-    &quot;cmd&quot;: &quot;sketch.edit_text&quot;,
-    &quot;id&quot;: &quot;t5&quot;,
-    &quot;sketch&quot;: &quot;F1&quot;,
-    &quot;text&quot;: &quot;v2&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes a text; the fields left out stay. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.edit_text\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;bold&quot;: true,
-      &quot;cmd&quot;: &quot;sketch.edit_text&quot;,
-      &quot;id&quot;: &quot;t5&quot;,
-      &quot;sketch&quot;: &quot;F1&quot;,
-      &quot;text&quot;: &quot;v2&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;align&quot;: {
-      &quot;description&quot;: &quot;Horizontal alignment&quot;,
-      &quot;enum&quot;: [
-        &quot;left&quot;,
-        &quot;center&quot;,
-        &quot;right&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;angle&quot;: {
-      &quot;description&quot;: &quot;Its angle, radians&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;at&quot;: {
-      &quot;description&quot;: &quot;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;bold&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cap_height&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch.edit_text&quot;
-    },
-    &quot;flip_x&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;flip_y&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;font&quot;: {
-      &quot;description&quot;: &quot;An installed font&#x27;s family&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;font_file&quot;: {
-      &quot;description&quot;: &quot;A font file&#x27;s path; \&quot;\&quot; leaves the file for font&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;height&quot;: {
-      &quot;description&quot;: &quot;Its height, mm&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;id&quot;: {
-      &quot;description&quot;: &quot;The text (t&lt;n&gt;)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;ink_top&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;italic&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;line_spacing&quot;: {
-      &quot;description&quot;: &quot;Line spacing&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;no_kerning&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;path&quot;: {
-      &quot;description&quot;: &quot;Along a curve: {\&quot;curve\&quot;, \&quot;above\&quot;, \&quot;fit\&quot;}&quot;,
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;pen_align&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;spacing&quot;: {
-      &quot;description&quot;: &quot;Extra letter spacing&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;text&quot;: {
-      &quot;description&quot;: &quot;Its new text&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;valign&quot;: {
-      &quot;description&quot;: &quot;Vertical alignment&quot;,
-      &quot;enum&quot;: [
-        &quot;baseline&quot;,
-        &quot;bottom&quot;,
-        &quot;middle&quot;,
-        &quot;top&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;value&quot;: {
-      &quot;description&quot;: &quot;A text parameter or expression to follow; \&quot;\&quot; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    },
-    &quot;wrap&quot;: {
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;,
-    &quot;id&quot;
-  ],
-  &quot;title&quot;: &quot;sketch.edit_text&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Sketch commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch.edit_text</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/sketch.edit_text.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/sketch.edit_text.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes a text; the fields left out stay. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.edit_text&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch.edit_text</code></td>
-<td><code>id</code>, and any of <code>text</code>, <code>at</code>, <code>height</code>, <code>angle</code>, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>align</code>, <code>valign</code>, <code>spacing</code>, <code>path</code>, <code>flip_x</code>, <code>flip_y</code>, <code>cap_height</code>, <code>wrap</code>, <code>line_spacing</code>, <code>pen_align</code>, <code>ink_top</code>, <code>no_kerning</code>, <code>font_file</code> (a font file's path; <code>&quot;&quot;</code> leaves the file for <code>font</code>), <code>value</code> (a text parameter's name or a text expression the text follows; <code>&quot;&quot;</code> stops it following one, <a href="#text-parameters">Text parameters</a>)</td>
-<td>a new <code>text</code>, <code>font</code>, <code>bold</code> or <code>italic</code> drops the text's stored <code>glyphs</code>; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no <code>font_file</code> is given, mitcad#929), and another <code>font</code> leaves the file</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.edit_text&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The text (t&lt;n&gt;)</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>align</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Horizontal alignment; enum: <code>[&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Its angle, radians</td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>bold</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>cap_height</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>flip_x</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>flip_y</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>font</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>An installed font&rsquo;s family</td>
+			</tr>
+			<tr>
+					<td><code>font_file</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A font file&rsquo;s path; &quot;&quot; leaves the file for font</td>
+			</tr>
+			<tr>
+					<td><code>height</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Its height, mm</td>
+			</tr>
+			<tr>
+					<td><code>ink_top</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>italic</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>line_spacing</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Line spacing</td>
+			</tr>
+			<tr>
+					<td><code>no_kerning</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Along a curve: {&ldquo;curve&rdquo;, &ldquo;above&rdquo;, &ldquo;fit&rdquo;}</td>
+			</tr>
+			<tr>
+					<td><code>pen_align</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>spacing</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Extra letter spacing</td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its new text</td>
+			</tr>
+			<tr>
+					<td><code>valign</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Vertical alignment; enum: <code>[&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>A text parameter or expression to follow; &quot;&quot; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+			</tr>
+			<tr>
+					<td><code>wrap</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td></td>
+			</tr>
+	</tbody>
 </table>
-<h3>Feature definitions &gt; sketch</h3>
-<ul>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bold&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_text&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;t5&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;v2&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;bold&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_text&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;t5&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;v2&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;align&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Horizontal alignment&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;center&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;right&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its angle, radians&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bold&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cap_height&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_text&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip_x&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip_y&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;font&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An installed font&#39;s family&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;font_file&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its height, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The text (t&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ink_top&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;italic&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;line_spacing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Line spacing&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;no_kerning&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pen_align&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;spacing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Extra letter spacing&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its new text&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;valign&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Vertical alignment&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;baseline&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;bottom&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;top&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;wrap&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;id&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_text&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.edit_text</code></td>
+					<td><code>id</code>, and any of <code>text</code>, <code>at</code>, <code>height</code>, <code>angle</code>, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>align</code>, <code>valign</code>, <code>spacing</code>, <code>path</code>, <code>flip_x</code>, <code>flip_y</code>, <code>cap_height</code>, <code>wrap</code>, <code>line_spacing</code>, <code>pen_align</code>, <code>ink_top</code>, <code>no_kerning</code>, <code>font_file</code> (a font file&rsquo;s path; <code>&quot;&quot;</code> leaves the file for <code>font</code>), <code>value</code> (a text parameter&rsquo;s name or a text expression the text follows; <code>&quot;&quot;</code> stops it following one, <a href="#text-parameters">Text parameters</a>
+)</td>
+					<td>a new <code>text</code>, <code>font</code>, <code>bold</code> or <code>italic</code> drops the text&rsquo;s stored <code>glyphs</code>; for a text in a font file it stores the file&rsquo;s outlines again (refused when the file is not there, or when its path came with the design and no <code>font_file</code> is given, mitcad#929), and another <code>font</code> leaves the file</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="feature-definitions--sketch">Feature definitions &gt; sketch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sketch"></span>
+    <a href="#feature-definitions--sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>texts</code>: <code>{&quot;id&quot;: &quot;t9&quot;, &quot;text&quot;: &quot;…&quot;, &quot;at&quot;: [x, y], &quot;height&quot;: h, &quot;angle&quot;: a, &quot;font&quot;: &quot;…&quot;, &quot;bold&quot;: false, &quot;italic&quot;: false}</code>, optional
 <code>align</code> (<code>left</code>, <code>center</code>, <code>right</code>), <code>valign</code> (<code>baseline</code>, <code>bottom</code>,
 <code>middle</code>, <code>top</code>), <code>spacing</code> (extra character spacing, % of the height),
-<code>frame</code> (three point ids: a corner and its neighbours along the text's
+<code>frame</code> (three point ids: a corner and its neighbours along the text&rsquo;s
 x and y, the corners of a construction rectangle the text fills; <code>at</code>
 and <code>angle</code> follow it), <code>path</code> (<code>{&quot;curve&quot;: &quot;c4&quot;, &quot;above&quot;: true, &quot;fit&quot;: false}</code>: the text runs along the curve, fitted to its length when
-<code>fit</code>; <code>above</code> puts its baseline on the curve, on the curve's left,
-<code>false</code> hangs it on the right from its top, the capitals' top with
+<code>fit</code>; <code>above</code> puts its baseline on the curve, on the curve&rsquo;s left,
+<code>false</code> hangs it on the right from its top, the capitals&rsquo; top with
 <code>cap_height</code>, else the ascender, mitcad#1177; <code>align</code> places it from the
-curve's start, a circle's <code>start_angle</code>; on a path the flips act in
-the curve's own frame, mitcad#1946: <code>flip_y</code> mirrors the text across
-the curve, so its baseline, or a hanging text's top, stays on the curve
-and the text moves to the curve's other side, <code>flip_x</code> mirrors it along
+curve&rsquo;s start, a circle&rsquo;s <code>start_angle</code>; on a path the flips act in
+the curve&rsquo;s own frame, mitcad#1946: <code>flip_y</code> mirrors the text across
+the curve, so its baseline, or a hanging text&rsquo;s top, stays on the curve
+and the text moves to the curve&rsquo;s other side, <code>flip_x</code> mirrors it along
 the curve about the middle of the text block, and both turn it half
-round about that middle point, reading from the curve's other end,
+round about that middle point, reading from the curve&rsquo;s other end,
 with <code>fit</code>, <code>align</code> and closed curves alike), <code>no_kerning</code> (the characters
-advance by their own widths, without the font's kerning of pairs; the
-<code>.f3d</code> import sets it for a text on a path, mitcad#1177), <code>flip_x</code>, <code>flip_y</code>, <code>cap_height</code> (<code>height</code> is the capital letters' height, measured at the top of an A; a frame aligns the first line's capitals to its top and the last baseline to its bottom, a line aligns by its outlines, and lines are one ascender plus descender apart) and <code>wrap</code> (a text in a frame breaks its lines at spaces to the frame's width); the <code>.f3d</code> import sets both. <code>line_spacing</code> (mm from one baseline to the next; 0, the default, for the font's), <code>pen_align</code> (lines align by their pens, from the first pen to the end of the last advance, also with <code>cap_height</code>) and <code>ink_top</code> (the top of the lines, a frame's top or <code>valign</code> top or middle, is the first line's highest outline point instead of the capitals' top or the ascender); the <code>.ipt</code> import sets all three (mitcad#414). Multi-line text breaks at <code>\n</code>. Each glyph
-contour (<code>t9.g&lt;k&gt;.c&lt;j&gt;</code>, from the font's outlines through the kernel's
+advance by their own widths, without the font&rsquo;s kerning of pairs; the
+<code>.f3d</code> import sets it for a text on a path, mitcad#1177), <code>flip_x</code>, <code>flip_y</code>, <code>cap_height</code> (<code>height</code> is the capital letters&rsquo; height, measured at the top of an A; a frame aligns the first line&rsquo;s capitals to its top and the last baseline to its bottom, a line aligns by its outlines, and lines are one ascender plus descender apart) and <code>wrap</code> (a text in a frame breaks its lines at spaces to the frame&rsquo;s width); the <code>.f3d</code> import sets both. <code>line_spacing</code> (mm from one baseline to the next; 0, the default, for the font&rsquo;s), <code>pen_align</code> (lines align by their pens, from the first pen to the end of the last advance, also with <code>cap_height</code>) and <code>ink_top</code> (the top of the lines, a frame&rsquo;s top or <code>valign</code> top or middle, is the first line&rsquo;s highest outline point instead of the capitals&rsquo; top or the ascender); the <code>.ipt</code> import sets all three (mitcad#414). Multi-line text breaks at <code>\n</code>. Each glyph
+contour (<code>t9.g&lt;k&gt;.c&lt;j&gt;</code>, from the font&rsquo;s outlines through the kernel&rsquo;s
 <code>font_glyphs</code>; the bundled Droid Sans when the font is missing) bounds
 profile regions like a closed curve: a letter is a region with its
 counters as holes, a counter a region of its own. A contour whose
 pieces do not join end to end bounds no profile; the sketch warns
-&quot;an outline of the letter … of a text is not closed, so it bounds no
-profile&quot;, a box about the letter its place (mitcad#1993).
-<code>glyphs</code> (mitcad#416): the outlines a file stores for the text's
+&ldquo;an outline of the letter … of a text is not closed, so it bounds no
+profile&rdquo;, a box about the letter its place (mitcad#1993).
+<code>glyphs</code> (mitcad#416): the outlines a file stores for the text&rsquo;s
 characters, <code>{&quot;text&quot;: &quot;…&quot;, &quot;font&quot;: &quot;…&quot;, &quot;bold&quot;: false, &quot;italic&quot;: false, &quot;glyphs&quot;: [{&quot;advance&quot;: a, &quot;contours&quot;: [[piece, …], …]}, …]}</code>, one per
 character of <code>text</code> (newlines included), each piece the control points
 of a line or a quadratic or cubic Bézier curve (<code>[[x, y], …]</code>, two to
 four), each piece starting where the one before it ends; lengths in
-units of the text's <code>height</code>, from the character's pen on the baseline,
-y up; <code>advance</code> to the next character's pen. While the text's font is
+units of the text&rsquo;s <code>height</code>, from the character&rsquo;s pen on the baseline,
+y up; <code>advance</code> to the next character&rsquo;s pen. While the text&rsquo;s font is
 not installed and its <code>text</code>, <code>font</code>, <code>bold</code> and <code>italic</code> are still
 those of its <code>glyphs</code>, these outlines and advances take the place of
-the substitute font's: the text is laid out from them with all its
+the substitute font&rsquo;s: the text is laid out from them with all its
 options (height, frame, alignment, spacing, flips, path), so moving or
-resizing its frame, a new height or alignment keep the file's shapes,
+resizing its frame, a new height or alignment keep the file&rsquo;s shapes,
 and the sketch has no font warning. The vertical metrics a file does
-not store (the ascender and descender, the font's line spacing) stay
-the substitute font's, relative to its capitals with <code>cap_height</code>. On a
+not store (the ascender and descender, the font&rsquo;s line spacing) stay
+the substitute font&rsquo;s, relative to its capitals with <code>cap_height</code>. On a
 computer with the font the font is used. A new string, font or style
 (<code>sketch.edit_text</code>) drops <code>glyphs</code>: the text is laid out in its font,
 or in Droid Sans with the warning. The <code>.ipt</code> import sets it from the
 glyph contours the file keeps; <code>.f3d</code> files keep none.
-<code>glyphs</code> may also hold the font's vertical metrics in the same units,
+<code>glyphs</code> may also hold the font&rsquo;s vertical metrics in the same units,
 <code>ascender</code>, <code>descender</code> and <code>line_spacing</code>; then they are used instead
-of the substitute font's.
-<code>font_file</code> (mitcad#473, <code>sketch/fonts.rs</code>): <code>{&quot;path&quot;: &quot;…/Font.ttf&quot;, &quot;index&quot;: 0, &quot;licence&quot;: &quot;…&quot;}</code>, the font file the text's font comes from
+of the substitute font&rsquo;s.
+<code>font_file</code> (mitcad#473, <code>sketch/fonts.rs</code>): <code>{&quot;path&quot;: &quot;…/Font.ttf&quot;, &quot;index&quot;: 0, &quot;licence&quot;: &quot;…&quot;}</code>, the font file the text&rsquo;s font comes from
 instead of an installed font (<code>.ttf</code>, <code>.otf</code>, a collection <code>.ttc</code> with
-the face <code>index</code>, <code>.woff</code> or <code>.woff2</code>), and what the file's name table
-says of its copyright and licence. <code>font</code> is then the file's family, and
-the text's <code>glyphs</code> (with the metrics) are the file's outlines of the
+the face <code>index</code>, <code>.woff</code> or <code>.woff2</code>), and what the file&rsquo;s name table
+says of its copyright and licence. <code>font</code> is then the file&rsquo;s family, and
+the text&rsquo;s <code>glyphs</code> (with the metrics) are the file&rsquo;s outlines of the
 text, stored when the file is chosen and whenever the string or the
 style changes: while they fit the text, the text is laid out from them
 and the file is not read, so the design is the same on every computer
 (<code>stored_outlines</code> is true). Outlines that do not fit are read from the
 file again only when the file was chosen in this session (<code>font_file</code>
 of <code>sketch.add_text</code> or <code>sketch.edit_text</code>); a file that is not there
-then fails the sketch with &quot;choose the font file again&quot;. A path that
+then fails the sketch with &ldquo;choose the font file again&rdquo;. A path that
 came with a design file (opened, or a definition given as JSON) is never
-read (mitcad#929): without fitting outlines the sketch fails with &quot;the
+read (mitcad#929): without fitting outlines the sketch fails with &ldquo;the
 text has no outlines stored for its font file …; choose the font file
-again&quot;, and a new string or style of <code>sketch.edit_text</code> without
+again&rdquo;, and a new string or style of <code>sketch.edit_text</code> without
 <code>font_file</code> is refused the same way, so a design cannot make the
 application read a file it names. The model reads the file itself (<code>skrifa</code>; <code>wuff</code>
 decodes WOFF and WOFF2), not through the kernel. A font file is one
@@ -377,22 +968,22 @@ text in an installed font with characters of right-to-left or joining
 scripts, combining marks or bidirectional controls (Hebrew, Arabic,
 Syriac, the Indic scripts, Thai, …; <code>sketch::fonts::needs_shaping</code>), is
 shaped by the model (<code>harfrust</code>: joined forms, ligatures, marks,
-kerning) from the font's file (an installed font's through the kernel's
+kerning) from the font&rsquo;s file (an installed font&rsquo;s through the kernel&rsquo;s
 <code>font_source</code>), in runs of one direction by the Unicode bidirectional
 algorithm (<code>unicode-bidi</code>), each line on its own. Characters that shape
 together (a ligature, a letter and its marks) are one glyph <code>g&lt;k&gt;</code>, <code>k</code>
-the first character's index, with all their contours; the others of
-the cluster have none. Every line's characters are laid out in their
+the first character&rsquo;s index, with all their contours; the others of
+the cluster have none. Every line&rsquo;s characters are laid out in their
 visual order (<code>text::visual_lines</code>): a right-to-left run reads from
 right to left, numbers in it from left to right, and alignment,
 frames, paths and flips work on the visual line. Other installed-font
-text keeps the kernel's glyphs. Glyphs of joined letters overlap a
-little, as fonts draw them, so a letter's contour can cut its
-neighbour's region in two: extrude the whole word.
+text keeps the kernel&rsquo;s glyphs. Glyphs of joined letters overlap a
+little, as fonts draw them, so a letter&rsquo;s contour can cut its
+neighbour&rsquo;s region in two: extrude the whole word.
 <code>code</code> (mitcad#473, <code>sketch/code.rs</code>): <code>{&quot;kind&quot;: &quot;qr&quot;, &quot;ecc&quot;: &quot;M&quot;}</code>, the
 text is a QR code of its <code>text</code> (the <code>qrcode</code> crate; error correction
 <code>L</code>, <code>M</code> the default, <code>Q</code> or <code>H</code>) instead of characters: <code>height</code> is a
-module's size (mm), <code>at</code> the lower left corner of the modules, turned
+module&rsquo;s size (mm), <code>at</code> the lower left corner of the modules, turned
 by <code>angle</code>; fonts, alignment, frames and paths do not apply (a frame or
 a path is refused). The dark modules that share sides are one area,
 bounded by one contour along their outside and one round each light
@@ -400,29 +991,32 @@ island in it, glyph contours <code>t9.g0.c&lt;j&gt;</code> numbered from the low
 leftmost one up; modules that touch only at a corner are apart there
 (their contours meet at that point). A region bounded by several such
 contours (a light island that meets another at a corner) still has
-the region's <code>text</code>, and <code>letter</code> true when a point inside it lies
-within an odd number of the text's contours (the material).</li>
+the region&rsquo;s <code>text</code>, and <code>letter</code> true when a point inside it lies
+within an odd number of the text&rsquo;s contours (the material).</li>
 </ul>
-<h2>Text parameters</h2>
-<ul>
+<h2 data-hextra-search-id="text-parameters">Text parameters<span class="hx:absolute hx:-mt-20" id="text-parameters"></span>
+    <a href="#text-parameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Sketch text.</strong> A sketch text can follow a text parameter: the sketch
-definition's <code>text_values</code>, or <code>value</code> in <code>sketch.add_text</code> and
-<code>sketch.edit_text</code>: a text parameter's name (<code>&quot;value&quot;: &quot;Label&quot;</code>), or a
+definition&rsquo;s <code>text_values</code>, or <code>value</code> in <code>sketch.add_text</code> and
+<code>sketch.edit_text</code>: a text parameter&rsquo;s name (<code>&quot;value&quot;: &quot;Label&quot;</code>), or a
 text expression (<code>&quot;value&quot;: &quot;'Box ' &amp; GridX&quot;</code>), which becomes the
-sketch's own text parameter of the text (the next free <code>d&lt;n&gt;</code>, comment
+sketch&rsquo;s own text parameter of the text (the next free <code>d&lt;n&gt;</code>, comment
 <code>Sketch1 t9 text</code>, deleted with the sketch; a new expression changes
 it). <code>&quot;&quot;</code> in <code>sketch.edit_text</code> stops the text following one; it keeps
 its string. A number parameter or a number expression there is refused.
-The text is laid out with the parameter's text, and so is an emboss or
+The text is laid out with the parameter&rsquo;s text, and so is an emboss or
 an extrusion of it: a change of the parameter (or of what its expression
 uses) lays the sketch out again and recomputes what uses it, and a
 change that leaves its text as it was recomputes nothing. The <code>sketch</code>
-query gives such a text its parameter's <code>text</code> and <code>value</code>:
+query gives such a text its parameter&rsquo;s <code>text</code> and <code>value</code>:
 <code>{&quot;parameter&quot;: &quot;Label&quot;, &quot;expression&quot;: &quot;'6qt'&quot;, &quot;own&quot;: false}</code> (<code>own</code>:
-the sketch's own parameter).</li>
+the sketch&rsquo;s own parameter).</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

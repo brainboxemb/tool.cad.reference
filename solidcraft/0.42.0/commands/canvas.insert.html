@@ -8,15 +8,124 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>canvas.insert — 0.42.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/canvas.insert.html" itemprop="url" />
+<title>canvas.insert – CAD Reference</title>
+  <meta name="description" content="Canvas
+Registry JSON Exact engine.describe JSON Input JSON Schema Place an image on a plane as a reference to trace, kept in the design. Give the image as `path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.
+Field Type Required here Description / constraints angle number | null No Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.; default: null; format: &#34;double&#34; at Point3 | null No A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not given. Default: the picked point when `plane` is a picked face, else the plane’s origin. center Point2 | null No Where the image’s centre is, on the plane, in mm. Default: `at`; else the picked point when `plane` is a picked face; else the plane’s origin. data string | null No The image itself, a PNG or JPEG, as base64. Wins over `path`.; default: null flip boolean | null No Mirror it left to right. Default: false.; default: null name string | null No Its name. Default: “Canvas” and the first number no canvas’s name has.; default: null offset LengthExpr | null No Move the plane this far along its normal (mm or a length expression). opacity number | null No Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.; default: null; format: &#34;double&#34; path string | null No A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not given.; default: null plane CanvasPlane No The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads one. width CanvasWidth | null No The image’s width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. Structure: at anyOf 1 — Point3 anyOf 2 — null Structure: center anyOf 1 — Point2 anyOf 2 — null Structure: offset anyOf 1 — LengthExpr anyOf 2 — null Structure: width anyOf 1 — CanvasWidth anyOf 2 — null Referenced types CanvasPlane string \| integer \| object \| object" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/canvas.insert.html" itemprop="url" />
 
-<meta property="og:title" content="canvas.insert — 0.42.0">
+<meta property="og:title" content="canvas.insert">
 <meta
   property="og:description"
   content="
     
-      
+      Canvas
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Place an image on a plane as a reference to trace, kept in the design. Give the image as `path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					angle
+					number | null
+					No
+					Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.; default: null; format: &quot;double&quot;
+			
+			
+					at
+					Point3 | null
+					No
+					A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not given. Default: the picked point when `plane` is a picked face, else the plane&rsquo;s origin.
+			
+			
+					center
+					Point2 | null
+					No
+					Where the image&rsquo;s centre is, on the plane, in mm. Default: `at`; else the picked point when `plane` is a picked face; else the plane&rsquo;s origin.
+			
+			
+					data
+					string | null
+					No
+					The image itself, a PNG or JPEG, as base64. Wins over `path`.; default: null
+			
+			
+					flip
+					boolean | null
+					No
+					Mirror it left to right. Default: false.; default: null
+			
+			
+					name
+					string | null
+					No
+					Its name. Default: &ldquo;Canvas&rdquo; and the first number no canvas&rsquo;s name has.; default: null
+			
+			
+					offset
+					LengthExpr | null
+					No
+					Move the plane this far along its normal (mm or a length expression).
+			
+			
+					opacity
+					number | null
+					No
+					Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.; default: null; format: &quot;double&quot;
+			
+			
+					path
+					string | null
+					No
+					A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not given.; default: null
+			
+			
+					plane
+					CanvasPlane
+					No
+					The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads one.
+			
+			
+					width
+					CanvasWidth | null
+					No
+					The image&rsquo;s width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100.
+			
+	
+
+Structure: at
+    
+anyOf 1 — Point3
+anyOf 2 — null
+
+Structure: center
+    
+anyOf 1 — Point2
+anyOf 2 — null
+
+Structure: offset
+    
+anyOf 1 — LengthExpr
+anyOf 2 — null
+
+Structure: width
+    
+anyOf 1 — CanvasWidth
+anyOf 2 — null
+
+Referenced types
+    CanvasPlane
+    string \| integer \| object \| object
     
   ">
 <meta
@@ -29,12 +138,19 @@
 
 
 
-	<meta itemprop="name" content="canvas.insert — 0.42.0">
+	<meta itemprop="name" content="canvas.insert">
+	<meta itemprop="description" content="Canvas
+Registry JSON Exact engine.describe JSON Input JSON Schema Place an image on a plane as a reference to trace, kept in the design. Give the image as `path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.
+Field Type Required here Description / constraints angle number | null No Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.; default: null; format: &#34;double&#34; at Point3 | null No A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not given. Default: the picked point when `plane` is a picked face, else the plane’s origin. center Point2 | null No Where the image’s centre is, on the plane, in mm. Default: `at`; else the picked point when `plane` is a picked face; else the plane’s origin. data string | null No The image itself, a PNG or JPEG, as base64. Wins over `path`.; default: null flip boolean | null No Mirror it left to right. Default: false.; default: null name string | null No Its name. Default: “Canvas” and the first number no canvas’s name has.; default: null offset LengthExpr | null No Move the plane this far along its normal (mm or a length expression). opacity number | null No Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.; default: null; format: &#34;double&#34; path string | null No A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not given.; default: null plane CanvasPlane No The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads one. width CanvasWidth | null No The image’s width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. Structure: at anyOf 1 — Point3 anyOf 2 — null Structure: center anyOf 1 — Point2 anyOf 2 — null Structure: offset anyOf 1 — LengthExpr anyOf 2 — null Structure: width anyOf 1 — CanvasWidth anyOf 2 — null Referenced types CanvasPlane string \| integer \| object \| object">
+	<meta itemprop="wordCount" content="1838">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="canvas.insert — 0.42.0">
+	<meta name="twitter:title" content="canvas.insert">
+	<meta name="twitter:description" content="Canvas
+Registry JSON Exact engine.describe JSON Input JSON Schema Place an image on a plane as a reference to trace, kept in the design. Give the image as `path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.
+Field Type Required here Description / constraints angle number | null No Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.; default: null; format: &#34;double&#34; at Point3 | null No A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not given. Default: the picked point when `plane` is a picked face, else the plane’s origin. center Point2 | null No Where the image’s centre is, on the plane, in mm. Default: `at`; else the picked point when `plane` is a picked face; else the plane’s origin. data string | null No The image itself, a PNG or JPEG, as base64. Wins over `path`.; default: null flip boolean | null No Mirror it left to right. Default: false.; default: null name string | null No Its name. Default: “Canvas” and the first number no canvas’s name has.; default: null offset LengthExpr | null No Move the plane this far along its normal (mm or a length expression). opacity number | null No Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.; default: null; format: &#34;double&#34; path string | null No A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not given.; default: null plane CanvasPlane No The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads one. width CanvasWidth | null No The image’s width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. Structure: at anyOf 1 — Point3 anyOf 2 — null Structure: center anyOf 1 — Point2 anyOf 2 — null Structure: offset anyOf 1 — LengthExpr anyOf 2 — null Structure: width anyOf 1 — CanvasWidth anyOf 2 — null Referenced types CanvasPlane string \| integer \| object \| object">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,342 +259,917 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.42.0</a> / canvas</nav><h1><code>canvas.insert</code></h1><p class="api-subtitle">Place an image on a plane as a reference to trace, kept in the design. Give the image as
-`path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the
-active component. One undo step.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/canvas.insert.json">Exact engine.describe JSON</a> · <a href="canvas.insert.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>angle</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.<div class="field-notes">Default: <code>null</code><br>format: <code>double</code></div></td></tr><tr><td><code>at</code><br><span class="optional-badge">Not required here</span></td><td><code>Point3 | null</code></td><td>A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not<br>given. Default: the picked point when `plane` is a picked face, else the plane&#x27;s origin.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Point3</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>center</code><br><span class="optional-badge">Not required here</span></td><td><code>Point2 | null</code></td><td>Where the image&#x27;s centre is, on the plane, in mm. Default: `at`; else the picked point when<br>`plane` is a picked face; else the plane&#x27;s origin.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Point2</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>data</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The image itself, a PNG or JPEG, as base64. Wins over `path`.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>flip</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Mirror it left to right. Default: false.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Its name. Default: &quot;Canvas&quot; and the first number no canvas&#x27;s name has.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>offset</code><br><span class="optional-badge">Not required here</span></td><td><code>LengthExpr | null</code></td><td>Move the plane this far along its normal (mm or a length expression).<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>LengthExpr</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>opacity</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.<div class="field-notes">Default: <code>null</code><br>format: <code>double</code></div></td></tr><tr><td><code>path</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not<br>given.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>plane</code><br><span class="optional-badge">Not required here</span></td><td><code>CanvasPlane</code></td><td>The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads<br>one.</td></tr><tr><td><code>width</code><br><span class="optional-badge">Not required here</span></td><td><code>CanvasWidth | null</code></td><td>The image&#x27;s width on the plane, in mm (above 0, below 1e7); its height follows the<br>image. Default: 100.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CanvasWidth</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (5)</summary><h3><code>CanvasPlane</code></h3><p><code>string | integer | object | object</code></p><p>A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, a picked planar face {&quot;face&quot;: [x, y, z], &quot;body&quot;?, &quot;index&quot;?, &quot;path&quot;?, &quot;fixed&quot;?}, or an explicit plane {&quot;origin&quot;?, &quot;x_dir&quot;, &quot;y_dir&quot;}: two directions [x, y, z] that aren&#x27;t parallel and an origin in mm, numbers only (default: the origin).</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>integer</code></span> </li><li><code>anyOf 3</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>face</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li><li><code>body</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">Goes with `index`: give both or neither.</div></li><li><code>fixed</code> <span class="nested-type"><code>boolean</code></span> </li><li><code>index</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">Goes with `body`: give both or neither.</div></li><li><code>path</code> <span class="nested-type"><code>array&lt;integer&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></li></ul></li><li><code>anyOf 4</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x_dir</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li><li><code>y_dir</code> <span class="nested-type"><code>Point3</code></span> <span class="nested-required">Required in this object</span></li><li><code>origin</code> <span class="nested-type"><code>Point3 | null</code></span> <ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>Point3</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></li></ul></li></ul><h3><code>CanvasWidth</code></h3><p><code>number</code></p><p>A width in mm: more than 0.000001 and below 10 000 000.</p><h3><code>LengthExpr</code></h3><p><code>number | string</code></p><p>A length: a number in the design&#x27;s length unit, or an expression such as &quot;w / 2&quot; or &quot;30 mm&quot;.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>number</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>string</code></span> </li></ul><h3><code>Point2</code></h3><p><code>array&lt;number&gt; | object</code></p><p>A sketch point in mm: [x, y] or {&quot;x&quot;, &quot;y&quot;}.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul><h3><code>Point3</code></h3><p><code>array&lt;number&gt; | object</code></p><p>A point in mm: [x, y, z] or {&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>x</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>y</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li><li><code>z</code> <span class="nested-type"><code>number</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;CanvasPlane&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;maximum&quot;: 18446744073709551615,
-          &quot;minimum&quot;: 0,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;body&quot;: {
-              &quot;description&quot;: &quot;Goes with `index`: give both or neither.&quot;,
-              &quot;minLength&quot;: 1,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;face&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            },
-            &quot;fixed&quot;: {
-              &quot;type&quot;: &quot;boolean&quot;
-            },
-            &quot;index&quot;: {
-              &quot;description&quot;: &quot;Goes with `body`: give both or neither.&quot;,
-              &quot;minimum&quot;: 0,
-              &quot;type&quot;: &quot;integer&quot;
-            },
-            &quot;path&quot;: {
-              &quot;items&quot;: {
-                &quot;minimum&quot;: 1,
-                &quot;type&quot;: &quot;integer&quot;
-              },
-              &quot;maxItems&quot;: 64,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;face&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;not&quot;: {
-            &quot;required&quot;: [
-              &quot;face&quot;
-            ]
-          },
-          &quot;properties&quot;: {
-            &quot;origin&quot;: {
-              &quot;anyOf&quot;: [
-                {
-                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-                },
-                {
-                  &quot;type&quot;: &quot;null&quot;
-                }
-              ]
-            },
-            &quot;x_dir&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            },
-            &quot;y_dir&quot;: {
-              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x_dir&quot;,
-            &quot;y_dir&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, a picked planar face {\&quot;face\&quot;: [x, y, z], \&quot;body\&quot;?, \&quot;index\&quot;?, \&quot;path\&quot;?, \&quot;fixed\&quot;?}, or an explicit plane {\&quot;origin\&quot;?, \&quot;x_dir\&quot;, \&quot;y_dir\&quot;}: two directions [x, y, z] that aren&#x27;t parallel and an origin in mm, numbers only (default: the origin).&quot;
-    },
-    &quot;CanvasWidth&quot;: {
-      &quot;description&quot;: &quot;A width in mm: more than 0.000001 and below 10 000 000.&quot;,
-      &quot;exclusiveMaximum&quot;: 10000000.0,
-      &quot;exclusiveMinimum&quot;: 1e-06,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;LengthExpr&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;exclusiveMaximum&quot;: 1000000000.0,
-          &quot;exclusiveMinimum&quot;: -1000000000.0,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        {
-          &quot;maxLength&quot;: 4096,
-          &quot;minLength&quot;: 1,
-          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
-    },
-    &quot;Point2&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;exclusiveMaximum&quot;: 1000000000.0,
-            &quot;exclusiveMinimum&quot;: -1000000000.0,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;x&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;y&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x&quot;,
-            &quot;y&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
-    },
-    &quot;Point3&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;exclusiveMaximum&quot;: 1000000000.0,
-            &quot;exclusiveMinimum&quot;: -1000000000.0,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;properties&quot;: {
-            &quot;x&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;y&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;z&quot;: {
-              &quot;exclusiveMaximum&quot;: 1000000000.0,
-              &quot;exclusiveMinimum&quot;: -1000000000.0,
-              &quot;type&quot;: &quot;number&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;x&quot;,
-            &quot;y&quot;,
-            &quot;z&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;anyOf&quot;: [
-    {
-      &quot;required&quot;: [
-        &quot;data&quot;
-      ]
-    },
-    {
-      &quot;required&quot;: [
-        &quot;path&quot;
-      ]
-    }
-  ],
-  &quot;description&quot;: &quot;Place an image on a plane as a reference to trace, kept in the design. Give the image as\n`path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the\nactive component. One undo step.&quot;,
-  &quot;properties&quot;: {
-    &quot;angle&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;at&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not\ngiven. Default: the picked point when `plane` is a picked face, else the plane&#x27;s origin.&quot;
-    },
-    &quot;center&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;Where the image&#x27;s centre is, on the plane, in mm. Default: `at`; else the picked point when\n`plane` is a picked face; else the plane&#x27;s origin.&quot;
-    },
-    &quot;data&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;The image itself, a PNG or JPEG, as base64. Wins over `path`.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;flip&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Mirror it left to right. Default: false.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Its name. Default: \&quot;Canvas\&quot; and the first number no canvas&#x27;s name has.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;offset&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;Move the plane this far along its normal (mm or a length expression).&quot;
-    },
-    &quot;opacity&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;path&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not\ngiven.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;plane&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/CanvasPlane&quot;,
-      &quot;description&quot;: &quot;The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads\none.&quot;
-    },
-    &quot;width&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CanvasWidth&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The image&#x27;s width on the plane, in mm (above 0, below 1e7); its height follows the\nimage. Default: 100.&quot;
-    }
-  },
-  &quot;title&quot;: &quot;CanvasInsertParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `canvas.insert` and `canvas.decal` return.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>canvas</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The new canvas&#x27;s id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Its name.</td></tr><tr><td><code>pixels</code><br><span class="required-badge">Required</span></td><td><code>array&lt;integer&gt;</code></td><td>The image&#x27;s size in pixels, [width, height].<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></details></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `canvas.insert` and `canvas.decal` return.&quot;,
-  &quot;properties&quot;: {
-    &quot;canvas&quot;: {
-      &quot;description&quot;: &quot;The new canvas&#x27;s id.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;pixels&quot;: {
-      &quot;description&quot;: &quot;The image&#x27;s size in pixels, [width, height].&quot;,
-      &quot;items&quot;: {
-        &quot;format&quot;: &quot;uint32&quot;,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;integer&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;canvas&quot;,
-    &quot;name&quot;,
-    &quot;pixels&quot;
-  ],
-  &quot;title&quot;: &quot;CanvasPlaced&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>path | data (base64 PNG or JPEG); plane?: XY|XZ|YZ|{face: [x,y,z]}|… (default XY); center?: [x,y] on the plane, or at?: [x,y,z]; width?: mm (default 100); angle?: deg; opacity?: 0…1 (default 0.5); flip?; name?</pre><p><a href="canvas.insert.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;canvas&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/canvas.insert.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/canvas.insert.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/canvas.insert.html">0.48.1</a></td><td>metadata changed</td><td>input: modified, output: modified</td></tr><tr><td><a href="../../0.45.0/commands/canvas.insert.html">0.45.0</a></td><td>metadata changed</td><td>input: modified, output: modified</td></tr><tr><td><a href="../../0.43.0/commands/canvas.insert.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.42.0 (current)</td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.43.0/commands/canvas.insert.html">0.43.0</a></li><li><a href="../../0.45.0/commands/canvas.insert.html">0.45.0</a></li><li><a href="../../0.48.1/commands/canvas.insert.html">0.48.1</a></li><li><a href="../../0.49.0/commands/canvas.insert.html">0.49.0</a></li><li><a href="../../0.50.0/commands/canvas.insert.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/" aria-current="true">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=assembly#commands"><span>assembly</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=body#commands"><span>body</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=browser#commands"><span>browser</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=canvas#commands" aria-current="true"><span>canvas</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=config#commands"><span>config</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=construct#commands"><span>construct</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=document#commands"><span>document</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=file#commands"><span>file</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=frame#commands"><span>frame</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=inspect#commands"><span>inspect</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=mesh#commands"><span>mesh</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=motion#commands"><span>motion</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=occurrence#commands"><span>occurrence</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=parts#commands"><span>parts</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=plugin#commands"><span>plugin</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=pointcloud#commands"><span>pointcloud</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=select#commands"><span>select</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=sheet#commands"><span>sheet</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=sketch#commands"><span>sketch</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=ui#commands"><span>ui</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.42.0/?namespace=view#commands"><span>view</span><small>45</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a></nav>
+  <h1>canvas.insert</h1>
+  
+  
+  <div class="reference-markdown"><p>Canvas</p>
+<p><a href="/tool.cad.reference/solidcraft/0.42.0/commands/canvas.insert.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.42.0/describe/canvas.insert.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Place an image on a plane as a reference to trace, kept in the design. Give the image as `path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.; default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>Point3 | null</code></td>
+					<td>No</td>
+					<td>A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not given. Default: the picked point when `plane` is a picked face, else the plane&rsquo;s origin.</td>
+			</tr>
+			<tr>
+					<td><code>center</code></td>
+					<td><code>Point2 | null</code></td>
+					<td>No</td>
+					<td>Where the image&rsquo;s centre is, on the plane, in mm. Default: `at`; else the picked point when `plane` is a picked face; else the plane&rsquo;s origin.</td>
+			</tr>
+			<tr>
+					<td><code>data</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The image itself, a PNG or JPEG, as base64. Wins over `path`.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Mirror it left to right. Default: false.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Its name. Default: &ldquo;Canvas&rdquo; and the first number no canvas&rsquo;s name has.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>offset</code></td>
+					<td><code>LengthExpr | null</code></td>
+					<td>No</td>
+					<td>Move the plane this far along its normal (mm or a length expression).</td>
+			</tr>
+			<tr>
+					<td><code>opacity</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.; default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not given.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>plane</code></td>
+					<td><code>CanvasPlane</code></td>
+					<td>No</td>
+					<td>The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads one.</td>
+			</tr>
+			<tr>
+					<td><code>width</code></td>
+					<td><code>CanvasWidth | null</code></td>
+					<td>No</td>
+					<td>The image&rsquo;s width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Point3</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-center">Structure: <code>center</code><span class="hx:absolute hx:-mt-20" id="structure-center"></span>
+    <a href="#structure-center" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>Point2</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-offset">Structure: <code>offset</code><span class="hx:absolute hx:-mt-20" id="structure-offset"></span>
+    <a href="#structure-offset" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>LengthExpr</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-width">Structure: <code>width</code><span class="hx:absolute hx:-mt-20" id="structure-width"></span>
+    <a href="#structure-width" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CanvasWidth</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="canvasplane"><code>CanvasPlane</code><span class="hx:absolute hx:-mt-20" id="canvasplane"></span>
+    <a href="#canvasplane" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| integer \| object \| object</code></p>
+<p>A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&rsquo;s name or feature id, a picked planar face {&ldquo;face&rdquo;: [x, y, z], &ldquo;body&rdquo;?, &ldquo;index&rdquo;?, &ldquo;path&rdquo;?, &ldquo;fixed&rdquo;?}, or an explicit plane {&ldquo;origin&rdquo;?, &ldquo;x_dir&rdquo;, &ldquo;y_dir&rdquo;}: two directions [x, y, z] that aren&rsquo;t parallel and an origin in mm, numbers only (default: the origin).</p>
+<ul>
+<li><code>anyOf 1</code> — <code>string</code></li>
+<li><code>anyOf 2</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
+<li><code>anyOf 3</code> — <code>object</code>
+<ul>
+<li><code>body</code> — <code>string</code>: Goes with `index`: give both or neither.; minLength: <code>1</code></li>
+<li><code>face</code> — <code>Point3</code> (required in this object)</li>
+<li><code>fixed</code> — <code>boolean</code></li>
+<li><code>index</code> — <code>integer</code>: Goes with `body`: give both or neither.; minimum: <code>0</code></li>
+<li><code>path</code> — <code>array&lt;integer&gt;</code>: maxItems: <code>64</code>
+<ul>
+<li><code>Array item</code> — <code>integer</code>: minimum: <code>1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>anyOf 4</code> — <code>object</code>
+<ul>
+<li><code>origin</code> — <code>Point3 \| null</code>
+<ul>
+<li><code>anyOf 1</code> — <code>Point3</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+</li>
+<li><code>x_dir</code> — <code>Point3</code> (required in this object)</li>
+<li><code>y_dir</code> — <code>Point3</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="canvaswidth"><code>CanvasWidth</code><span class="hx:absolute hx:-mt-20" id="canvaswidth"></span>
+    <a href="#canvaswidth" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>A width in mm: more than 0.000001 and below 10 000 000.; exclusiveMinimum: <code>1e-06</code>; exclusiveMaximum: <code>10000000.0</code></p>
+<h4 data-hextra-search-id="lengthexpr"><code>LengthExpr</code><span class="hx:absolute hx:-mt-20" id="lengthexpr"></span>
+    <a href="#lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A length: a number in the design&rsquo;s length unit, or an expression such as &ldquo;w / 2&rdquo; or &ldquo;30 mm&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
+</ul>
+<h4 data-hextra-search-id="point2"><code>Point2</code><span class="hx:absolute hx:-mt-20" id="point2"></span>
+    <a href="#point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<p>A sketch point in mm: [x, y] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;}.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>y</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="point3"><code>Point3</code><span class="hx:absolute hx:-mt-20" id="point3"></span>
+    <a href="#point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>object</code>
+<ul>
+<li><code>x</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>y</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>z</code> — <code>number</code> (required in this object): exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CanvasPlane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">18446744073709551615</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Goes with `index`: give both or neither.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;fixed&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;index&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Goes with `body`: give both or neither.&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">64</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;face&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;not&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;face&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x_dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y_dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x_dir&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y_dir&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#39;s name or feature id, a picked planar face {\&#34;face\&#34;: [x, y, z], \&#34;body\&#34;?, \&#34;index\&#34;?, \&#34;path\&#34;?, \&#34;fixed\&#34;?}, or an explicit plane {\&#34;origin\&#34;?, \&#34;x_dir\&#34;, \&#34;y_dir\&#34;}: two directions [x, y, z] that aren&#39;t parallel and an origin in mm, numbers only (default: the origin).&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CanvasWidth&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A width in mm: more than 0.000001 and below 10 000 000.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">10000000.0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">1e-06</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LengthExpr&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A length: a number in the design&#39;s length unit, or an expression such as \&#34;w / 2\&#34; or \&#34;30 mm\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Point2&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch point in mm: [x, y] or {\&#34;x\&#34;, \&#34;y\&#34;}.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Point3&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;x&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;y&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;z&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point in mm: [x, y, z] or {\&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;}.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;data&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;path&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Place an image on a plane as a reference to trace, kept in the design. Give the image as\n`path` or as base64 `data`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the\nactive component. One undo step.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point3&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not\ngiven. Default: the picked point when `plane` is a picked face, else the plane&#39;s origin.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/Point2&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the image&#39;s centre is, on the plane, in mm. Default: `at`; else the picked point when\n`plane` is a picked face; else the plane&#39;s origin.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;data&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image itself, a PNG or JPEG, as base64. Wins over `path`.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Mirror it left to right. Default: false.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name. Default: \&#34;Canvas\&#34; and the first number no canvas&#39;s name has.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Move the plane this far along its normal (mm or a length expression).&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;opacity&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A PNG or JPEG file to read (not blank, under 4096 characters). Used when `data` is not\ngiven.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plane&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CanvasPlane&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads\none.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CanvasWidth&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image&#39;s width on the plane, in mm (above 0, below 1e7); its height follows the\nimage. Default: 100.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;CanvasInsertParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `canvas.insert` and `canvas.decal` return.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>canvas</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The new canvas&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Its name.</td>
+			</tr>
+			<tr>
+					<td><code>pixels</code></td>
+					<td><code>array&lt;integer&gt;</code></td>
+					<td>Yes</td>
+					<td>The image&rsquo;s size in pixels, [width, height].; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-pixels">Structure: <code>pixels</code><span class="hx:absolute hx:-mt-20" id="structure-pixels"></span>
+    <a href="#structure-pixels" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `canvas.insert` and `canvas.decal` return.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;canvas&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new canvas&#39;s id.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pixels&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image&#39;s size in pixels, [width, height].&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint32&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;canvas&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;pixels&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;CanvasPlaced&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>path | data (base64 PNG or JPEG); plane?: XY|XZ|YZ|{face: [x,y,z]}|… (default XY); center?: [x,y] on the plane, or at?: [x,y,z]; width?: mm (default 100); angle?: deg; opacity?: 0…1 (default 0.5); flip?; name?</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;canvas&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;canvas.insert&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Canvas&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;INSERT&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;path | data (base64 PNG or JPEG); plane?: XY|XZ|YZ|{face: [x,y,z]}|… (default XY); center?: [x,y] on the plane, or at?: [x,y,z]; width?: mm (default 100); angle?: deg; opacity?: 0…1 (default 0.5); flip?; name?&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;SKETCH&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/canvas.insert.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/canvas.insert.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.48.1/commands/canvas.insert.html">0.48.1</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/canvas.insert.html">0.45.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.43.0/commands/canvas.insert.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.42.0 (current)</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

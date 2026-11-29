@@ -8,15 +8,351 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad set_render_settings – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/set_render_settings.html" itemprop="url" />
+<title>set_render_settings – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Commands &gt; Render settings
+Schema-only JSON Native command JSON Schema Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {“command”: “set_render_settings”}.
+Field Type Required here Description / constraints cmd &#34;set_render_settings&#34; Yes background object No What the render shows behind the bodies; the fields given change, null gives a field its default environment object No The light around the design; the fields given change, null gives a field its default film object No The exposure; the fields given change, null gives a field its default ground object No The ground under the design; the fields given change, null gives a field its default output object No The image; the fields given change, null gives a field its default Structure: background color — array&lt;number&gt;: color: the colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 Array item — number: minimum: 0; maximum: 1 mode — string: The view’s background, a colour, or the environment; enum: [&#34;view&#34;, &#34;color&#34;, &#34;environment&#34;] Structure: environment image — string \| null: image: the HDR image file preset — string: The lighting; enum: [&#34;studio&#34;, &#34;studio_white&#34;, &#34;studio_dark&#34;, &#34;outdoor&#34;, &#34;image&#34;] rotation — number: Its rotation about Z, radians strength — number: Its strength (at most 100) sun_azimuth — number: outdoor: the sun’s azimuth, radians sun_elevation — number: outdoor: the sun’s elevation, radians Structure: film exposure — number: Exposure in stops (-10 to 10) view_transform — string: How light becomes colours; enum: [&#34;standard&#34;, &#34;filmic&#34;, &#34;neutral&#34;] Structure: ground height — number \| null: The ground’s height, mm (null: under the design) reflections — boolean: Reflections on the ground shadows — boolean: Shadows on the ground Structure: output aspect — string: The view’s aspect or width x height; enum: [&#34;view&#34;, &#34;fixed&#34;] denoise — boolean: Denoise format — string: The file’s format; enum: [&#34;png&#34;, &#34;png16&#34;, &#34;jpeg&#34;, &#34;exr&#34;] height — integer: fixed: height in pixels quality — integer: jpeg: its quality samples — integer: Samples per pixel time_limit — number: A time limit in seconds transparent — boolean: A transparent background width — integer: Width in pixels Upstream examples (not replay-verified) [ { &#34;background&#34;: { &#34;color&#34;: [ 1, 1, 1 ], &#34;mode&#34;: &#34;color&#34; }, &#34;cmd&#34;: &#34;set_render_settings&#34;, &#34;film&#34;: { &#34;exposure&#34;: 0.5, &#34;view_transform&#34;: &#34;filmic&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_render_settings\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;background&#34;: { &#34;color&#34;: [ 1, 1, 1 ], &#34;mode&#34;: &#34;color&#34; }, &#34;cmd&#34;: &#34;set_render_settings&#34;, &#34;film&#34;: { &#34;exposure&#34;: 0.5, &#34;view_transform&#34;: &#34;filmic&#34; } } ], &#34;properties&#34;: { &#34;background&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the render shows behind the bodies; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;color&#34;: { &#34;description&#34;: &#34;color: the colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;The view&#39;s background, a colour, or the environment&#34;, &#34;enum&#34;: [ &#34;view&#34;, &#34;color&#34;, &#34;environment&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_render_settings&#34; }, &#34;environment&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The light around the design; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;image&#34;: { &#34;description&#34;: &#34;image: the HDR image file&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;preset&#34;: { &#34;description&#34;: &#34;The lighting&#34;, &#34;enum&#34;: [ &#34;studio&#34;, &#34;studio_white&#34;, &#34;studio_dark&#34;, &#34;outdoor&#34;, &#34;image&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;Its rotation about Z, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;strength&#34;: { &#34;description&#34;: &#34;Its strength (at most 100)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;sun_azimuth&#34;: { &#34;description&#34;: &#34;outdoor: the sun&#39;s azimuth, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;sun_elevation&#34;: { &#34;description&#34;: &#34;outdoor: the sun&#39;s elevation, radians&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;film&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The exposure; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;exposure&#34;: { &#34;description&#34;: &#34;Exposure in stops (-10 to 10)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;view_transform&#34;: { &#34;description&#34;: &#34;How light becomes colours&#34;, &#34;enum&#34;: [ &#34;standard&#34;, &#34;filmic&#34;, &#34;neutral&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;ground&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The ground under the design; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;height&#34;: { &#34;description&#34;: &#34;The ground&#39;s height, mm (null: under the design)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;reflections&#34;: { &#34;description&#34;: &#34;Reflections on the ground&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;shadows&#34;: { &#34;description&#34;: &#34;Shadows on the ground&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;output&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The image; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;aspect&#34;: { &#34;description&#34;: &#34;The view&#39;s aspect or width x height&#34;, &#34;enum&#34;: [ &#34;view&#34;, &#34;fixed&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;denoise&#34;: { &#34;description&#34;: &#34;Denoise&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;png&#34;, &#34;png16&#34;, &#34;jpeg&#34;, &#34;exr&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;fixed: height in pixels&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;quality&#34;: { &#34;description&#34;: &#34;jpeg: its quality&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;Samples per pixel&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;time_limit&#34;: { &#34;description&#34;: &#34;A time limit in seconds&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;transparent&#34;: { &#34;description&#34;: &#34;A transparent background&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;Width in pixels&#34;, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;set_render_settings&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses environment.image (an image file read).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/set_render_settings.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad set_render_settings">
+<meta property="og:title" content="set_render_settings">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Commands &gt; Render settings
+Schema-only JSON
+
+Native command JSON Schema
+    Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_render_settings&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;set_render_settings&quot;
+					Yes
+					
+			
+			
+					background
+					object
+					No
+					What the render shows behind the bodies; the fields given change, null gives a field its default
+			
+			
+					environment
+					object
+					No
+					The light around the design; the fields given change, null gives a field its default
+			
+			
+					film
+					object
+					No
+					The exposure; the fields given change, null gives a field its default
+			
+			
+					ground
+					object
+					No
+					The ground under the design; the fields given change, null gives a field its default
+			
+			
+					output
+					object
+					No
+					The image; the fields given change, null gives a field its default
+			
+	
+
+Structure: background
+    
+color — array&lt;number&gt;: color: the colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3
+
+Array item — number: minimum: 0; maximum: 1
+
+
+mode — string: The view&rsquo;s background, a colour, or the environment; enum: [&quot;view&quot;, &quot;color&quot;, &quot;environment&quot;]
+
+Structure: environment
+    
+image — string \| null: image: the HDR image file
+preset — string: The lighting; enum: [&quot;studio&quot;, &quot;studio_white&quot;, &quot;studio_dark&quot;, &quot;outdoor&quot;, &quot;image&quot;]
+rotation — number: Its rotation about Z, radians
+strength — number: Its strength (at most 100)
+sun_azimuth — number: outdoor: the sun&rsquo;s azimuth, radians
+sun_elevation — number: outdoor: the sun&rsquo;s elevation, radians
+
+Structure: film
+    
+exposure — number: Exposure in stops (-10 to 10)
+view_transform — string: How light becomes colours; enum: [&quot;standard&quot;, &quot;filmic&quot;, &quot;neutral&quot;]
+
+Structure: ground
+    
+height — number \| null: The ground&rsquo;s height, mm (null: under the design)
+reflections — boolean: Reflections on the ground
+shadows — boolean: Shadows on the ground
+
+Structure: output
+    
+aspect — string: The view&rsquo;s aspect or width x height; enum: [&quot;view&quot;, &quot;fixed&quot;]
+denoise — boolean: Denoise
+format — string: The file&rsquo;s format; enum: [&quot;png&quot;, &quot;png16&quot;, &quot;jpeg&quot;, &quot;exr&quot;]
+height — integer: fixed: height in pixels
+quality — integer: jpeg: its quality
+samples — integer: Samples per pixel
+time_limit — number: A time limit in seconds
+transparent — boolean: A transparent background
+width — integer: Width in pixels
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;background&#34;: {
+      &#34;color&#34;: [
+        1,
+        1,
+        1
+      ],
+      &#34;mode&#34;: &#34;color&#34;
+    },
+    &#34;cmd&#34;: &#34;set_render_settings&#34;,
+    &#34;film&#34;: {
+      &#34;exposure&#34;: 0.5,
+      &#34;view_transform&#34;: &#34;filmic&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_render_settings\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;background&#34;: {
+        &#34;color&#34;: [
+          1,
+          1,
+          1
+        ],
+        &#34;mode&#34;: &#34;color&#34;
+      },
+      &#34;cmd&#34;: &#34;set_render_settings&#34;,
+      &#34;film&#34;: {
+        &#34;exposure&#34;: 0.5,
+        &#34;view_transform&#34;: &#34;filmic&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;background&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;What the render shows behind the bodies; the fields given change, null gives a field its default&#34;,
+      &#34;properties&#34;: {
+        &#34;color&#34;: {
+          &#34;description&#34;: &#34;color: the colour: sRGB [r, g, b], each in [0, 1]&#34;,
+          &#34;items&#34;: {
+            &#34;maximum&#34;: 1,
+            &#34;minimum&#34;: 0,
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;mode&#34;: {
+          &#34;description&#34;: &#34;The view&#39;s background, a colour, or the environment&#34;,
+          &#34;enum&#34;: [
+            &#34;view&#34;,
+            &#34;color&#34;,
+            &#34;environment&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_render_settings&#34;
+    },
+    &#34;environment&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The light around the design; the fields given change, null gives a field its default&#34;,
+      &#34;properties&#34;: {
+        &#34;image&#34;: {
+          &#34;description&#34;: &#34;image: the HDR image file&#34;,
+          &#34;type&#34;: [
+            &#34;string&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;preset&#34;: {
+          &#34;description&#34;: &#34;The lighting&#34;,
+          &#34;enum&#34;: [
+            &#34;studio&#34;,
+            &#34;studio_white&#34;,
+            &#34;studio_dark&#34;,
+            &#34;outdoor&#34;,
+            &#34;image&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;rotation&#34;: {
+          &#34;description&#34;: &#34;Its rotation about Z, radians&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;strength&#34;: {
+          &#34;description&#34;: &#34;Its strength (at most 100)&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;sun_azimuth&#34;: {
+          &#34;description&#34;: &#34;outdoor: the sun&#39;s azimuth, radians&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;sun_elevation&#34;: {
+          &#34;description&#34;: &#34;outdoor: the sun&#39;s elevation, radians&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;film&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The exposure; the fields given change, null gives a field its default&#34;,
+      &#34;properties&#34;: {
+        &#34;exposure&#34;: {
+          &#34;description&#34;: &#34;Exposure in stops (-10 to 10)&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;view_transform&#34;: {
+          &#34;description&#34;: &#34;How light becomes colours&#34;,
+          &#34;enum&#34;: [
+            &#34;standard&#34;,
+            &#34;filmic&#34;,
+            &#34;neutral&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;ground&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The ground under the design; the fields given change, null gives a field its default&#34;,
+      &#34;properties&#34;: {
+        &#34;height&#34;: {
+          &#34;description&#34;: &#34;The ground&#39;s height, mm (null: under the design)&#34;,
+          &#34;type&#34;: [
+            &#34;number&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;reflections&#34;: {
+          &#34;description&#34;: &#34;Reflections on the ground&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;shadows&#34;: {
+          &#34;description&#34;: &#34;Shadows on the ground&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;output&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The image; the fields given change, null gives a field its default&#34;,
+      &#34;properties&#34;: {
+        &#34;aspect&#34;: {
+          &#34;description&#34;: &#34;The view&#39;s aspect or width x height&#34;,
+          &#34;enum&#34;: [
+            &#34;view&#34;,
+            &#34;fixed&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;denoise&#34;: {
+          &#34;description&#34;: &#34;Denoise&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;format&#34;: {
+          &#34;description&#34;: &#34;The file&#39;s format&#34;,
+          &#34;enum&#34;: [
+            &#34;png&#34;,
+            &#34;png16&#34;,
+            &#34;jpeg&#34;,
+            &#34;exr&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;height&#34;: {
+          &#34;description&#34;: &#34;fixed: height in pixels&#34;,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;quality&#34;: {
+          &#34;description&#34;: &#34;jpeg: its quality&#34;,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;samples&#34;: {
+          &#34;description&#34;: &#34;Samples per pixel&#34;,
+          &#34;type&#34;: &#34;integer&#34;
+        },
+        &#34;time_limit&#34;: {
+          &#34;description&#34;: &#34;A time limit in seconds&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;transparent&#34;: {
+          &#34;description&#34;: &#34;A transparent background&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;width&#34;: {
+          &#34;description&#34;: &#34;Width in pixels&#34;,
+          &#34;type&#34;: &#34;integer&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;set_render_settings&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;MCP refuses environment.image (an image file read).&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +365,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad set_render_settings">
+	<meta itemprop="name" content="set_render_settings">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Commands &gt; Render settings
+Schema-only JSON Native command JSON Schema Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {“command”: “set_render_settings”}.
+Field Type Required here Description / constraints cmd &#34;set_render_settings&#34; Yes background object No What the render shows behind the bodies; the fields given change, null gives a field its default environment object No The light around the design; the fields given change, null gives a field its default film object No The exposure; the fields given change, null gives a field its default ground object No The ground under the design; the fields given change, null gives a field its default output object No The image; the fields given change, null gives a field its default Structure: background color — array&lt;number&gt;: color: the colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 Array item — number: minimum: 0; maximum: 1 mode — string: The view’s background, a colour, or the environment; enum: [&#34;view&#34;, &#34;color&#34;, &#34;environment&#34;] Structure: environment image — string \| null: image: the HDR image file preset — string: The lighting; enum: [&#34;studio&#34;, &#34;studio_white&#34;, &#34;studio_dark&#34;, &#34;outdoor&#34;, &#34;image&#34;] rotation — number: Its rotation about Z, radians strength — number: Its strength (at most 100) sun_azimuth — number: outdoor: the sun’s azimuth, radians sun_elevation — number: outdoor: the sun’s elevation, radians Structure: film exposure — number: Exposure in stops (-10 to 10) view_transform — string: How light becomes colours; enum: [&#34;standard&#34;, &#34;filmic&#34;, &#34;neutral&#34;] Structure: ground height — number \| null: The ground’s height, mm (null: under the design) reflections — boolean: Reflections on the ground shadows — boolean: Shadows on the ground Structure: output aspect — string: The view’s aspect or width x height; enum: [&#34;view&#34;, &#34;fixed&#34;] denoise — boolean: Denoise format — string: The file’s format; enum: [&#34;png&#34;, &#34;png16&#34;, &#34;jpeg&#34;, &#34;exr&#34;] height — integer: fixed: height in pixels quality — integer: jpeg: its quality samples — integer: Samples per pixel time_limit — number: A time limit in seconds transparent — boolean: A transparent background width — integer: Width in pixels Upstream examples (not replay-verified) [ { &#34;background&#34;: { &#34;color&#34;: [ 1, 1, 1 ], &#34;mode&#34;: &#34;color&#34; }, &#34;cmd&#34;: &#34;set_render_settings&#34;, &#34;film&#34;: { &#34;exposure&#34;: 0.5, &#34;view_transform&#34;: &#34;filmic&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_render_settings\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;background&#34;: { &#34;color&#34;: [ 1, 1, 1 ], &#34;mode&#34;: &#34;color&#34; }, &#34;cmd&#34;: &#34;set_render_settings&#34;, &#34;film&#34;: { &#34;exposure&#34;: 0.5, &#34;view_transform&#34;: &#34;filmic&#34; } } ], &#34;properties&#34;: { &#34;background&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the render shows behind the bodies; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;color&#34;: { &#34;description&#34;: &#34;color: the colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;The view&#39;s background, a colour, or the environment&#34;, &#34;enum&#34;: [ &#34;view&#34;, &#34;color&#34;, &#34;environment&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_render_settings&#34; }, &#34;environment&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The light around the design; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;image&#34;: { &#34;description&#34;: &#34;image: the HDR image file&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;preset&#34;: { &#34;description&#34;: &#34;The lighting&#34;, &#34;enum&#34;: [ &#34;studio&#34;, &#34;studio_white&#34;, &#34;studio_dark&#34;, &#34;outdoor&#34;, &#34;image&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;Its rotation about Z, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;strength&#34;: { &#34;description&#34;: &#34;Its strength (at most 100)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;sun_azimuth&#34;: { &#34;description&#34;: &#34;outdoor: the sun&#39;s azimuth, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;sun_elevation&#34;: { &#34;description&#34;: &#34;outdoor: the sun&#39;s elevation, radians&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;film&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The exposure; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;exposure&#34;: { &#34;description&#34;: &#34;Exposure in stops (-10 to 10)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;view_transform&#34;: { &#34;description&#34;: &#34;How light becomes colours&#34;, &#34;enum&#34;: [ &#34;standard&#34;, &#34;filmic&#34;, &#34;neutral&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;ground&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The ground under the design; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;height&#34;: { &#34;description&#34;: &#34;The ground&#39;s height, mm (null: under the design)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;reflections&#34;: { &#34;description&#34;: &#34;Reflections on the ground&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;shadows&#34;: { &#34;description&#34;: &#34;Shadows on the ground&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;output&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The image; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;aspect&#34;: { &#34;description&#34;: &#34;The view&#39;s aspect or width x height&#34;, &#34;enum&#34;: [ &#34;view&#34;, &#34;fixed&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;denoise&#34;: { &#34;description&#34;: &#34;Denoise&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;png&#34;, &#34;png16&#34;, &#34;jpeg&#34;, &#34;exr&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;fixed: height in pixels&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;quality&#34;: { &#34;description&#34;: &#34;jpeg: its quality&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;Samples per pixel&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;time_limit&#34;: { &#34;description&#34;: &#34;A time limit in seconds&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;transparent&#34;: { &#34;description&#34;: &#34;A transparent background&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;Width in pixels&#34;, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;set_render_settings&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses environment.image (an image file read).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1144">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad set_render_settings">
+	<meta name="twitter:title" content="set_render_settings">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Commands &gt; Render settings
+Schema-only JSON Native command JSON Schema Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {“command”: “set_render_settings”}.
+Field Type Required here Description / constraints cmd &#34;set_render_settings&#34; Yes background object No What the render shows behind the bodies; the fields given change, null gives a field its default environment object No The light around the design; the fields given change, null gives a field its default film object No The exposure; the fields given change, null gives a field its default ground object No The ground under the design; the fields given change, null gives a field its default output object No The image; the fields given change, null gives a field its default Structure: background color — array&lt;number&gt;: color: the colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 Array item — number: minimum: 0; maximum: 1 mode — string: The view’s background, a colour, or the environment; enum: [&#34;view&#34;, &#34;color&#34;, &#34;environment&#34;] Structure: environment image — string \| null: image: the HDR image file preset — string: The lighting; enum: [&#34;studio&#34;, &#34;studio_white&#34;, &#34;studio_dark&#34;, &#34;outdoor&#34;, &#34;image&#34;] rotation — number: Its rotation about Z, radians strength — number: Its strength (at most 100) sun_azimuth — number: outdoor: the sun’s azimuth, radians sun_elevation — number: outdoor: the sun’s elevation, radians Structure: film exposure — number: Exposure in stops (-10 to 10) view_transform — string: How light becomes colours; enum: [&#34;standard&#34;, &#34;filmic&#34;, &#34;neutral&#34;] Structure: ground height — number \| null: The ground’s height, mm (null: under the design) reflections — boolean: Reflections on the ground shadows — boolean: Shadows on the ground Structure: output aspect — string: The view’s aspect or width x height; enum: [&#34;view&#34;, &#34;fixed&#34;] denoise — boolean: Denoise format — string: The file’s format; enum: [&#34;png&#34;, &#34;png16&#34;, &#34;jpeg&#34;, &#34;exr&#34;] height — integer: fixed: height in pixels quality — integer: jpeg: its quality samples — integer: Samples per pixel time_limit — number: A time limit in seconds transparent — boolean: A transparent background width — integer: Width in pixels Upstream examples (not replay-verified) [ { &#34;background&#34;: { &#34;color&#34;: [ 1, 1, 1 ], &#34;mode&#34;: &#34;color&#34; }, &#34;cmd&#34;: &#34;set_render_settings&#34;, &#34;film&#34;: { &#34;exposure&#34;: 0.5, &#34;view_transform&#34;: &#34;filmic&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_render_settings\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;background&#34;: { &#34;color&#34;: [ 1, 1, 1 ], &#34;mode&#34;: &#34;color&#34; }, &#34;cmd&#34;: &#34;set_render_settings&#34;, &#34;film&#34;: { &#34;exposure&#34;: 0.5, &#34;view_transform&#34;: &#34;filmic&#34; } } ], &#34;properties&#34;: { &#34;background&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the render shows behind the bodies; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;color&#34;: { &#34;description&#34;: &#34;color: the colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;The view&#39;s background, a colour, or the environment&#34;, &#34;enum&#34;: [ &#34;view&#34;, &#34;color&#34;, &#34;environment&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;set_render_settings&#34; }, &#34;environment&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The light around the design; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;image&#34;: { &#34;description&#34;: &#34;image: the HDR image file&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;preset&#34;: { &#34;description&#34;: &#34;The lighting&#34;, &#34;enum&#34;: [ &#34;studio&#34;, &#34;studio_white&#34;, &#34;studio_dark&#34;, &#34;outdoor&#34;, &#34;image&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;Its rotation about Z, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;strength&#34;: { &#34;description&#34;: &#34;Its strength (at most 100)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;sun_azimuth&#34;: { &#34;description&#34;: &#34;outdoor: the sun&#39;s azimuth, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;sun_elevation&#34;: { &#34;description&#34;: &#34;outdoor: the sun&#39;s elevation, radians&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;film&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The exposure; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;exposure&#34;: { &#34;description&#34;: &#34;Exposure in stops (-10 to 10)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;view_transform&#34;: { &#34;description&#34;: &#34;How light becomes colours&#34;, &#34;enum&#34;: [ &#34;standard&#34;, &#34;filmic&#34;, &#34;neutral&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;ground&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The ground under the design; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;height&#34;: { &#34;description&#34;: &#34;The ground&#39;s height, mm (null: under the design)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;reflections&#34;: { &#34;description&#34;: &#34;Reflections on the ground&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;shadows&#34;: { &#34;description&#34;: &#34;Shadows on the ground&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;output&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The image; the fields given change, null gives a field its default&#34;, &#34;properties&#34;: { &#34;aspect&#34;: { &#34;description&#34;: &#34;The view&#39;s aspect or width x height&#34;, &#34;enum&#34;: [ &#34;view&#34;, &#34;fixed&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;denoise&#34;: { &#34;description&#34;: &#34;Denoise&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;png&#34;, &#34;png16&#34;, &#34;jpeg&#34;, &#34;exr&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;fixed: height in pixels&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;quality&#34;: { &#34;description&#34;: &#34;jpeg: its quality&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;Samples per pixel&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;time_limit&#34;: { &#34;description&#34;: &#34;A time limit in seconds&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;transparent&#34;: { &#34;description&#34;: &#34;A transparent background&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;Width in pixels&#34;, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;set_render_settings&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses environment.image (an image file read).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,264 +488,445 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="set_render_settings.json">Native JSON</a></nav><h1>set_render_settings</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Render settings</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/set_render_settings.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {&quot;command&quot;: &quot;set_render_settings&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;set_render_settings&quot;</code></td><td></td></tr><tr><td><code>background</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>What the render shows behind the bodies; the fields given change, null gives a field its default<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>color</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">color: the colour: sRGB [r, g, b], each in [0, 1]</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>mode</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The view&#x27;s background, a colour, or the environment</div><div class="field-notes">Values: <code>&quot;view&quot;</code>, <code>&quot;color&quot;</code>, <code>&quot;environment&quot;</code></div></li></ul></details></td></tr><tr><td><code>environment</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The light around the design; the fields given change, null gives a field its default<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>image</code> <span class="nested-type"><code>string | null</code></span> <div class="nested-description">image: the HDR image file</div></li><li><code>preset</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The lighting</div><div class="field-notes">Values: <code>&quot;studio&quot;</code>, <code>&quot;studio_white&quot;</code>, <code>&quot;studio_dark&quot;</code>, <code>&quot;outdoor&quot;</code>, <code>&quot;image&quot;</code></div></li><li><code>rotation</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Its rotation about Z, radians</div></li><li><code>strength</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Its strength (at most 100)</div></li><li><code>sun_azimuth</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">outdoor: the sun&#x27;s azimuth, radians</div></li><li><code>sun_elevation</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">outdoor: the sun&#x27;s elevation, radians</div></li></ul></details></td></tr><tr><td><code>film</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The exposure; the fields given change, null gives a field its default<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>exposure</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Exposure in stops (-10 to 10)</div></li><li><code>view_transform</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">How light becomes colours</div><div class="field-notes">Values: <code>&quot;standard&quot;</code>, <code>&quot;filmic&quot;</code>, <code>&quot;neutral&quot;</code></div></li></ul></details></td></tr><tr><td><code>ground</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The ground under the design; the fields given change, null gives a field its default<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>height</code> <span class="nested-type"><code>number | null</code></span> <div class="nested-description">The ground&#x27;s height, mm (null: under the design)</div></li><li><code>reflections</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Reflections on the ground</div></li><li><code>shadows</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Shadows on the ground</div></li></ul></details></td></tr><tr><td><code>output</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The image; the fields given change, null gives a field its default<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>aspect</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The view&#x27;s aspect or width x height</div><div class="field-notes">Values: <code>&quot;view&quot;</code>, <code>&quot;fixed&quot;</code></div></li><li><code>denoise</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Denoise</div></li><li><code>format</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The file&#x27;s format</div><div class="field-notes">Values: <code>&quot;png&quot;</code>, <code>&quot;png16&quot;</code>, <code>&quot;jpeg&quot;</code>, <code>&quot;exr&quot;</code></div></li><li><code>height</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">fixed: height in pixels</div></li><li><code>quality</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">jpeg: its quality</div></li><li><code>samples</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">Samples per pixel</div></li><li><code>time_limit</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">A time limit in seconds</div></li><li><code>transparent</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">A transparent background</div></li><li><code>width</code> <span class="nested-type"><code>integer</code></span> <div class="nested-description">Width in pixels</div></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;background&quot;: {
-      &quot;color&quot;: [
-        1,
-        1,
-        1
-      ],
-      &quot;mode&quot;: &quot;color&quot;
-    },
-    &quot;cmd&quot;: &quot;set_render_settings&quot;,
-    &quot;film&quot;: {
-      &quot;exposure&quot;: 0.5,
-      &quot;view_transform&quot;: &quot;filmic&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_render_settings\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;background&quot;: {
-        &quot;color&quot;: [
-          1,
-          1,
-          1
-        ],
-        &quot;mode&quot;: &quot;color&quot;
-      },
-      &quot;cmd&quot;: &quot;set_render_settings&quot;,
-      &quot;film&quot;: {
-        &quot;exposure&quot;: 0.5,
-        &quot;view_transform&quot;: &quot;filmic&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;background&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;What the render shows behind the bodies; the fields given change, null gives a field its default&quot;,
-      &quot;properties&quot;: {
-        &quot;color&quot;: {
-          &quot;description&quot;: &quot;color: the colour: sRGB [r, g, b], each in [0, 1]&quot;,
-          &quot;items&quot;: {
-            &quot;maximum&quot;: 1,
-            &quot;minimum&quot;: 0,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;mode&quot;: {
-          &quot;description&quot;: &quot;The view&#x27;s background, a colour, or the environment&quot;,
-          &quot;enum&quot;: [
-            &quot;view&quot;,
-            &quot;color&quot;,
-            &quot;environment&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;set_render_settings&quot;
-    },
-    &quot;environment&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The light around the design; the fields given change, null gives a field its default&quot;,
-      &quot;properties&quot;: {
-        &quot;image&quot;: {
-          &quot;description&quot;: &quot;image: the HDR image file&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;preset&quot;: {
-          &quot;description&quot;: &quot;The lighting&quot;,
-          &quot;enum&quot;: [
-            &quot;studio&quot;,
-            &quot;studio_white&quot;,
-            &quot;studio_dark&quot;,
-            &quot;outdoor&quot;,
-            &quot;image&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;rotation&quot;: {
-          &quot;description&quot;: &quot;Its rotation about Z, radians&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;strength&quot;: {
-          &quot;description&quot;: &quot;Its strength (at most 100)&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;sun_azimuth&quot;: {
-          &quot;description&quot;: &quot;outdoor: the sun&#x27;s azimuth, radians&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;sun_elevation&quot;: {
-          &quot;description&quot;: &quot;outdoor: the sun&#x27;s elevation, radians&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;film&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The exposure; the fields given change, null gives a field its default&quot;,
-      &quot;properties&quot;: {
-        &quot;exposure&quot;: {
-          &quot;description&quot;: &quot;Exposure in stops (-10 to 10)&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;view_transform&quot;: {
-          &quot;description&quot;: &quot;How light becomes colours&quot;,
-          &quot;enum&quot;: [
-            &quot;standard&quot;,
-            &quot;filmic&quot;,
-            &quot;neutral&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;ground&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The ground under the design; the fields given change, null gives a field its default&quot;,
-      &quot;properties&quot;: {
-        &quot;height&quot;: {
-          &quot;description&quot;: &quot;The ground&#x27;s height, mm (null: under the design)&quot;,
-          &quot;type&quot;: [
-            &quot;number&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;reflections&quot;: {
-          &quot;description&quot;: &quot;Reflections on the ground&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;shadows&quot;: {
-          &quot;description&quot;: &quot;Shadows on the ground&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;output&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The image; the fields given change, null gives a field its default&quot;,
-      &quot;properties&quot;: {
-        &quot;aspect&quot;: {
-          &quot;description&quot;: &quot;The view&#x27;s aspect or width x height&quot;,
-          &quot;enum&quot;: [
-            &quot;view&quot;,
-            &quot;fixed&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;denoise&quot;: {
-          &quot;description&quot;: &quot;Denoise&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;format&quot;: {
-          &quot;description&quot;: &quot;The file&#x27;s format&quot;,
-          &quot;enum&quot;: [
-            &quot;png&quot;,
-            &quot;png16&quot;,
-            &quot;jpeg&quot;,
-            &quot;exr&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;height&quot;: {
-          &quot;description&quot;: &quot;fixed: height in pixels&quot;,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;quality&quot;: {
-          &quot;description&quot;: &quot;jpeg: its quality&quot;,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;samples&quot;: {
-          &quot;description&quot;: &quot;Samples per pixel&quot;,
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;time_limit&quot;: {
-          &quot;description&quot;: &quot;A time limit in seconds&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;transparent&quot;: {
-          &quot;description&quot;: &quot;A transparent background&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;width&quot;: {
-          &quot;description&quot;: &quot;Width in pixels&quot;,
-          &quot;type&quot;: &quot;integer&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;set_render_settings&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;MCP refuses environment.image (an image file read).&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Commands &gt; Render settings</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>set_render_settings</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/set_render_settings.json">Native JSON</a>
+</p>
+<p>Commands &gt; Render settings</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/set_render_settings.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_render_settings&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>set_render_settings</code></td>
-<td>per section (<code>environment</code>, <code>background</code>, <code>ground</code>, <code>film</code>, <code>output</code>) an object of the fields that change; <code>null</code> gives a field its default (none for <code>image</code> and <code>height</code>)</td>
-<td><code>changed</code>; undo step <code>Change Render Settings</code> unless nothing changes</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_render_settings&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>background</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>What the render shows behind the bodies; the fields given change, null gives a field its default</td>
+			</tr>
+			<tr>
+					<td><code>environment</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The light around the design; the fields given change, null gives a field its default</td>
+			</tr>
+			<tr>
+					<td><code>film</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The exposure; the fields given change, null gives a field its default</td>
+			</tr>
+			<tr>
+					<td><code>ground</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The ground under the design; the fields given change, null gives a field its default</td>
+			</tr>
+			<tr>
+					<td><code>output</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The image; the fields given change, null gives a field its default</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Commands &gt; Render lights</h3>
+<h3 data-hextra-search-id="structure-background">Structure: <code>background</code><span class="hx:absolute hx:-mt-20" id="structure-background"></span>
+    <a href="#structure-background" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>color</code> — <code>array&lt;number&gt;</code>: color: the colour: sRGB [r, g, b], each in [0, 1]; minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
+<li><code>Array item</code> — <code>number</code>: minimum: <code>0</code>; maximum: <code>1</code></li>
+</ul>
+</li>
+<li><code>mode</code> — <code>string</code>: The view&rsquo;s background, a colour, or the environment; enum: <code>[&quot;view&quot;, &quot;color&quot;, &quot;environment&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-environment">Structure: <code>environment</code><span class="hx:absolute hx:-mt-20" id="structure-environment"></span>
+    <a href="#structure-environment" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>image</code> — <code>string \| null</code>: image: the HDR image file</li>
+<li><code>preset</code> — <code>string</code>: The lighting; enum: <code>[&quot;studio&quot;, &quot;studio_white&quot;, &quot;studio_dark&quot;, &quot;outdoor&quot;, &quot;image&quot;]</code></li>
+<li><code>rotation</code> — <code>number</code>: Its rotation about Z, radians</li>
+<li><code>strength</code> — <code>number</code>: Its strength (at most 100)</li>
+<li><code>sun_azimuth</code> — <code>number</code>: outdoor: the sun&rsquo;s azimuth, radians</li>
+<li><code>sun_elevation</code> — <code>number</code>: outdoor: the sun&rsquo;s elevation, radians</li>
+</ul>
+<h3 data-hextra-search-id="structure-film">Structure: <code>film</code><span class="hx:absolute hx:-mt-20" id="structure-film"></span>
+    <a href="#structure-film" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>exposure</code> — <code>number</code>: Exposure in stops (-10 to 10)</li>
+<li><code>view_transform</code> — <code>string</code>: How light becomes colours; enum: <code>[&quot;standard&quot;, &quot;filmic&quot;, &quot;neutral&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-ground">Structure: <code>ground</code><span class="hx:absolute hx:-mt-20" id="structure-ground"></span>
+    <a href="#structure-ground" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>height</code> — <code>number \| null</code>: The ground&rsquo;s height, mm (null: under the design)</li>
+<li><code>reflections</code> — <code>boolean</code>: Reflections on the ground</li>
+<li><code>shadows</code> — <code>boolean</code>: Shadows on the ground</li>
+</ul>
+<h3 data-hextra-search-id="structure-output">Structure: <code>output</code><span class="hx:absolute hx:-mt-20" id="structure-output"></span>
+    <a href="#structure-output" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>aspect</code> — <code>string</code>: The view&rsquo;s aspect or width x height; enum: <code>[&quot;view&quot;, &quot;fixed&quot;]</code></li>
+<li><code>denoise</code> — <code>boolean</code>: Denoise</li>
+<li><code>format</code> — <code>string</code>: The file&rsquo;s format; enum: <code>[&quot;png&quot;, &quot;png16&quot;, &quot;jpeg&quot;, &quot;exr&quot;]</code></li>
+<li><code>height</code> — <code>integer</code>: fixed: height in pixels</li>
+<li><code>quality</code> — <code>integer</code>: jpeg: its quality</li>
+<li><code>samples</code> — <code>integer</code>: Samples per pixel</li>
+<li><code>time_limit</code> — <code>number</code>: A time limit in seconds</li>
+<li><code>transparent</code> — <code>boolean</code>: A transparent background</li>
+<li><code>width</code> — <code>integer</code>: Width in pixels</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;background&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;color&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;color&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_render_settings&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;film&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exposure&#34;</span>: <span style="color:#ae81ff">0.5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;view_transform&#34;</span>: <span style="color:#e6db74">&#34;filmic&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_render_settings\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;background&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;color&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;color&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_render_settings&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;film&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;exposure&#34;</span>: <span style="color:#ae81ff">0.5</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;view_transform&#34;</span>: <span style="color:#e6db74">&#34;filmic&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;background&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the render shows behind the bodies; the fields given change, null gives a field its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;color&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;color: the colour: sRGB [r, g, b], each in [0, 1]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;mode&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view&#39;s background, a colour, or the environment&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;view&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;color&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;environment&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_render_settings&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;environment&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The light around the design; the fields given change, null gives a field its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;image&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;image: the HDR image file&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;preset&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The lighting&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;studio&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;studio_white&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;studio_dark&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;outdoor&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;image&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rotation&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its rotation about Z, radians&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;strength&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its strength (at most 100)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;sun_azimuth&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;outdoor: the sun&#39;s azimuth, radians&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;sun_elevation&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;outdoor: the sun&#39;s elevation, radians&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;film&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The exposure; the fields given change, null gives a field its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;exposure&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Exposure in stops (-10 to 10)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;view_transform&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How light becomes colours&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;standard&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;filmic&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;neutral&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ground&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The ground under the design; the fields given change, null gives a field its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The ground&#39;s height, mm (null: under the design)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;reflections&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Reflections on the ground&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shadows&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Shadows on the ground&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;output&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image; the fields given change, null gives a field its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;aspect&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view&#39;s aspect or width x height&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;view&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;fixed&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;denoise&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Denoise&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file&#39;s format&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;png&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;png16&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;jpeg&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;exr&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;fixed: height in pixels&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;quality&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;jpeg: its quality&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;samples&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Samples per pixel&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;time_limit&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A time limit in seconds&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;transparent&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A transparent background&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Width in pixels&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_render_settings&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP refuses environment.image (an image file read).&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Commands &gt; Render settings</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_render_settings</code></td>
+					<td>per section (<code>environment</code>, <code>background</code>, <code>ground</code>, <code>film</code>, <code>output</code>) an object of the fields that change; <code>null</code> gives a field its default (none for <code>image</code> and <code>height</code>)</td>
+					<td><code>changed</code>; undo step <code>Change Render Settings</code> unless nothing changes</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="commands--render-lights">Commands &gt; Render lights<span class="hx:absolute hx:-mt-20" id="commands--render-lights"></span>
+    <a href="#commands--render-lights" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li>At most 64 lights; ids are unique. Values out of range, unknown fields
-or kinds and unknown ids are refused with the light's place
+or kinds and unknown ids are refused with the light&rsquo;s place
 (<code>lights.light1.power must be between 0 and 1000000, got -1</code>);
 nothing changes then. <code>set_render_settings</code> has no <code>lights</code>;
 <code>reset_render_settings</code> removes them with the other settings.</li>
 </ul>
-<h3>Commands &gt; Render output</h3>
-<p>The final render to an image file (mitcad#48; File &gt; Render Image and
-<code>mitcad-cli render</code>, <code>docs/rendering.md</code> &quot;Final render&quot;): the render
-settings' fifth section, <code>output</code>, with the same rules as the others
-(<code>set_render_settings</code> with <code>&quot;output&quot;: {...}</code>, null for a field's
+<h3 data-hextra-search-id="commands--render-output">Commands &gt; Render output<span class="hx:absolute hx:-mt-20" id="commands--render-output"></span>
+    <a href="#commands--render-output" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The final render to an image file (mitcad#48; File &gt; Render Image and
+<code>mitcad-cli render</code>, <code>docs/rendering.md</code> &ldquo;Final render&rdquo;): the render
+settings&rsquo; fifth section, <code>output</code>, with the same rules as the others
+(<code>set_render_settings</code> with <code>&quot;output&quot;: {...}</code>, null for a field&rsquo;s
 default; saved when not the defaults, so files of mitcad#47 open with
 them; compared field by field, <code>render.output.format png -&gt; exr</code>).</p>
-<h3>Commands &gt; Render shots</h3>
-<ul>
+<h3 data-hextra-search-id="commands--render-shots">Commands &gt; Render shots<span class="hx:absolute hx:-mt-20" id="commands--render-shots"></span>
+    <a href="#commands--render-shots" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li>At most 256 shots; ids and names are unique. Values out of range,
 unknown fields, a camera that looks nowhere and unknown ids are refused
-with the shot's place (<code>shots.shot1: up must not be along the line of sight</code>); nothing changes then. <code>set_render_settings</code> has no <code>shots</code>,
+with the shot&rsquo;s place (<code>shots.shot1: up must not be along the line of sight</code>); nothing changes then. <code>set_render_settings</code> has no <code>shots</code>,
 and <code>reset_render_settings</code> keeps them: they are cameras, not settings.</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,305 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad add_glue_flap – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_glue_flap.html" itemprop="url" />
+<title>add_glue_flap – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sheet process profiles &gt; Standard boxes
+Schema-only JSON Native command JSON Schema Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange’s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {“command”: “add_glue_flap”}.
+Field Type Required here Description / constraints cmd &#34;add_glue_flap&#34; Yes def object Yes A feature definition: its type and that type’s fields. model_reference {“feature”: “&lt;type&gt;”} gives a type’s fields and an example definition. inset number No How far the flap keeps in from each end of the edge, mm; 0 when left out; minimum: 0 taper number No How far each end slants in, degrees; 15 when left out; minimum: 0; maximum: 60 Structure: def type — string (required in this object): The feature type; enum: [&#34;sketch&#34;, &#34;extrude&#34;, &#34;fillet&#34;, &#34;chamfer&#34;, &#34;shell&#34;, &#34;draft&#34;, &#34;offset_face&#34;, &#34;delete_face&#34;, &#34;replace_face&#34;, &#34;split_body&#34;, &#34;split_face&#34;, &#34;construction_plane&#34;, &#34;construction_axis&#34;, &#34;construction_point&#34;, &#34;base&#34;, &#34;revolve&#34;, &#34;hole&#34;, &#34;thread&#34;, &#34;rectangular_pattern&#34;, &#34;circular_pattern&#34;, &#34;path_pattern&#34;, &#34;mirror&#34;, &#34;combine&#34;, &#34;move&#34;, &#34;align&#34;, &#34;scale&#34;, &#34;box&#34;, &#34;cylinder&#34;, &#34;sphere&#34;, &#34;torus&#34;, &#34;sweep&#34;, &#34;loft&#34;, &#34;pipe&#34;, &#34;coil&#34;, &#34;rib&#34;, &#34;web&#34;, &#34;component_from_bodies&#34;, &#34;move_occurrence&#34;, &#34;capture_position&#34;, &#34;helix&#34;, &#34;joint&#34;, &#34;as_built_joint&#34;, &#34;joint_origin&#34;, &#34;rigid_group&#34;, &#34;constraint_set&#34;, &#34;placeholder&#34;, &#34;pattern_at_points&#34;, &#34;sheet_rules&#34;, &#34;sheet_face&#34;, &#34;sheet_flange&#34;, &#34;sheet_bend&#34;, &#34;sheet_fold&#34;, &#34;sheet_corner_round&#34;, &#34;sheet_corner_chamfer&#34;, &#34;sheet_unfold&#34;, &#34;sheet_refold&#34;, &#34;sheet_cut&#34;, &#34;remove_body&#34;, &#34;sheet_corner_relief&#34;, &#34;derive&#34;, &#34;derived_part&#34;, &#34;bound_length&#34;, &#34;sheet_contour&#34;, &#34;sheet_perforate&#34;, &#34;sheet_convert&#34;, &#34;motion_link&#34;, &#34;emboss&#34;, &#34;bounding_solid&#34;, &#34;boundary_fill&#34;, &#34;mesh_convert&#34;, &#34;patch&#34;, &#34;stitch&#34;, &#34;thicken&#34;, &#34;offset_surface&#34;, &#34;ruled_surface&#34;, &#34;extend_surface&#34;, &#34;trim_surface&#34;, &#34;untrim_surface&#34;, &#34;unstitch&#34;, &#34;reverse_normal&#34;, &#34;blend_surface&#34;, &#34;boundary_surface&#34;, &#34;match_surface&#34;, &#34;fair_surface&#34;, &#34;plastic_rule&#34;, &#34;boss&#34;, &#34;lip&#34;, &#34;groove&#34;, &#34;snap_fit&#34;, &#34;rest&#34;, &#34;body_transfer&#34;, &#34;gear&#34;, &#34;move_face&#34;, &#34;scale_pattern&#34;, &#34;pulley&#34;, &#34;printable_bearing&#34;, &#34;dogbone&#34;, &#34;mortise_tenon&#34;, &#34;envelope&#34;, &#34;intersection_curve&#34;, &#34;spatial_sketch&#34;, &#34;flex&#34;, &#34;coordinate_system&#34;, &#34;helix_curve&#34;, &#34;form&#34;, &#34;edge_frame&#34;, &#34;fill_cavity&#34;, &#34;press_pull&#34;, &#34;finger_joint&#34;, &#34;t_nut_slot&#34;, &#34;flat_pack&#34;, &#34;panelize&#34;, &#34;mesh_decimate&#34;, &#34;mesh_repair&#34;, &#34;mesh_remove&#34;, &#34;mesh_segment&#34;, &#34;mesh_fit_surface&#34;, &#34;cone&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;add_glue_flap&#34;, &#34;def&#34;: { &#34;angle&#34;: 1.5, &#34;body&#34;: &#34;F3.b0&#34;, &#34;boundary&#34;: { &#34;curve&#34;: { &#34;segment&#34;: &#34;c6[c5,c7]&#34;, &#34;sketch&#34;: &#34;F2&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;panel&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } }, &#34;length&#34;: { &#34;mode&#34;: &#34;tangent&#34;, &#34;value&#34;: 30 }, &#34;position&#34;: &#34;inside&#34;, &#34;type&#34;: &#34;sheet_flange&#34; }, &#34;taper&#34;: 15 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#39;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_glue_flap\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;add_glue_flap&#34;, &#34;def&#34;: { &#34;angle&#34;: 1.5, &#34;body&#34;: &#34;F3.b0&#34;, &#34;boundary&#34;: { &#34;curve&#34;: { &#34;segment&#34;: &#34;c6[c5,c7]&#34;, &#34;sketch&#34;: &#34;F2&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;panel&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } }, &#34;length&#34;: { &#34;mode&#34;: &#34;tangent&#34;, &#34;value&#34;: 30 }, &#34;position&#34;: &#34;inside&#34;, &#34;type&#34;: &#34;sheet_flange&#34; }, &#34;taper&#34;: 15 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;add_glue_flap&#34; }, &#34;def&#34;: { &#34;description&#34;: &#34;A feature definition: its type and that type&#39;s fields. model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;} gives a type&#39;s fields and an example definition.&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;description&#34;: &#34;The feature type&#34;, &#34;enum&#34;: [ &#34;sketch&#34;, &#34;extrude&#34;, &#34;fillet&#34;, &#34;chamfer&#34;, &#34;shell&#34;, &#34;draft&#34;, &#34;offset_face&#34;, &#34;delete_face&#34;, &#34;replace_face&#34;, &#34;split_body&#34;, &#34;split_face&#34;, &#34;construction_plane&#34;, &#34;construction_axis&#34;, &#34;construction_point&#34;, &#34;base&#34;, &#34;revolve&#34;, &#34;hole&#34;, &#34;thread&#34;, &#34;rectangular_pattern&#34;, &#34;circular_pattern&#34;, &#34;path_pattern&#34;, &#34;mirror&#34;, &#34;combine&#34;, &#34;move&#34;, &#34;align&#34;, &#34;scale&#34;, &#34;box&#34;, &#34;cylinder&#34;, &#34;sphere&#34;, &#34;torus&#34;, &#34;sweep&#34;, &#34;loft&#34;, &#34;pipe&#34;, &#34;coil&#34;, &#34;rib&#34;, &#34;web&#34;, &#34;component_from_bodies&#34;, &#34;move_occurrence&#34;, &#34;capture_position&#34;, &#34;helix&#34;, &#34;joint&#34;, &#34;as_built_joint&#34;, &#34;joint_origin&#34;, &#34;rigid_group&#34;, &#34;constraint_set&#34;, &#34;placeholder&#34;, &#34;pattern_at_points&#34;, &#34;sheet_rules&#34;, &#34;sheet_face&#34;, &#34;sheet_flange&#34;, &#34;sheet_bend&#34;, &#34;sheet_fold&#34;, &#34;sheet_corner_round&#34;, &#34;sheet_corner_chamfer&#34;, &#34;sheet_unfold&#34;, &#34;sheet_refold&#34;, &#34;sheet_cut&#34;, &#34;remove_body&#34;, &#34;sheet_corner_relief&#34;, &#34;derive&#34;, &#34;derived_part&#34;, &#34;bound_length&#34;, &#34;sheet_contour&#34;, &#34;sheet_perforate&#34;, &#34;sheet_convert&#34;, &#34;motion_link&#34;, &#34;emboss&#34;, &#34;bounding_solid&#34;, &#34;boundary_fill&#34;, &#34;mesh_convert&#34;, &#34;patch&#34;, &#34;stitch&#34;, &#34;thicken&#34;, &#34;offset_surface&#34;, &#34;ruled_surface&#34;, &#34;extend_surface&#34;, &#34;trim_surface&#34;, &#34;untrim_surface&#34;, &#34;unstitch&#34;, &#34;reverse_normal&#34;, &#34;blend_surface&#34;, &#34;boundary_surface&#34;, &#34;match_surface&#34;, &#34;fair_surface&#34;, &#34;plastic_rule&#34;, &#34;boss&#34;, &#34;lip&#34;, &#34;groove&#34;, &#34;snap_fit&#34;, &#34;rest&#34;, &#34;body_transfer&#34;, &#34;gear&#34;, &#34;move_face&#34;, &#34;scale_pattern&#34;, &#34;pulley&#34;, &#34;printable_bearing&#34;, &#34;dogbone&#34;, &#34;mortise_tenon&#34;, &#34;envelope&#34;, &#34;intersection_curve&#34;, &#34;spatial_sketch&#34;, &#34;flex&#34;, &#34;coordinate_system&#34;, &#34;helix_curve&#34;, &#34;form&#34;, &#34;edge_frame&#34;, &#34;fill_cavity&#34;, &#34;press_pull&#34;, &#34;finger_joint&#34;, &#34;t_nut_slot&#34;, &#34;flat_pack&#34;, &#34;panelize&#34;, &#34;mesh_decimate&#34;, &#34;mesh_repair&#34;, &#34;mesh_remove&#34;, &#34;mesh_segment&#34;, &#34;mesh_fit_surface&#34;, &#34;cone&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-reference&#34;: &#34;model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;}&#34; }, &#34;inset&#34;: { &#34;description&#34;: &#34;How far the flap keeps in from each end of the edge, mm; 0 when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;taper&#34;: { &#34;description&#34;: &#34;How far each end slants in, degrees; 15 when left out&#34;, &#34;maximum&#34;: 60, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;def&#34; ], &#34;title&#34;: &#34;add_glue_flap&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;def is a sheet_flange definition (model_reference {\&#34;feature\&#34;: \&#34;sheet_flange\&#34;}).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_glue_flap.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad add_glue_flap">
+<meta property="og:title" content="add_glue_flap">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sheet process profiles &gt; Standard boxes
+Schema-only JSON
+
+Native command JSON Schema
+    Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&rsquo;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_glue_flap&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;add_glue_flap&quot;
+					Yes
+					
+			
+			
+					def
+					object
+					Yes
+					A feature definition: its type and that type&rsquo;s fields. model_reference {&ldquo;feature&rdquo;: &ldquo;&lt;type&gt;&rdquo;} gives a type&rsquo;s fields and an example definition.
+			
+			
+					inset
+					number
+					No
+					How far the flap keeps in from each end of the edge, mm; 0 when left out; minimum: 0
+			
+			
+					taper
+					number
+					No
+					How far each end slants in, degrees; 15 when left out; minimum: 0; maximum: 60
+			
+	
+
+Structure: def
+    
+type — string (required in this object): The feature type; enum: [&quot;sketch&quot;, &quot;extrude&quot;, &quot;fillet&quot;, &quot;chamfer&quot;, &quot;shell&quot;, &quot;draft&quot;, &quot;offset_face&quot;, &quot;delete_face&quot;, &quot;replace_face&quot;, &quot;split_body&quot;, &quot;split_face&quot;, &quot;construction_plane&quot;, &quot;construction_axis&quot;, &quot;construction_point&quot;, &quot;base&quot;, &quot;revolve&quot;, &quot;hole&quot;, &quot;thread&quot;, &quot;rectangular_pattern&quot;, &quot;circular_pattern&quot;, &quot;path_pattern&quot;, &quot;mirror&quot;, &quot;combine&quot;, &quot;move&quot;, &quot;align&quot;, &quot;scale&quot;, &quot;box&quot;, &quot;cylinder&quot;, &quot;sphere&quot;, &quot;torus&quot;, &quot;sweep&quot;, &quot;loft&quot;, &quot;pipe&quot;, &quot;coil&quot;, &quot;rib&quot;, &quot;web&quot;, &quot;component_from_bodies&quot;, &quot;move_occurrence&quot;, &quot;capture_position&quot;, &quot;helix&quot;, &quot;joint&quot;, &quot;as_built_joint&quot;, &quot;joint_origin&quot;, &quot;rigid_group&quot;, &quot;constraint_set&quot;, &quot;placeholder&quot;, &quot;pattern_at_points&quot;, &quot;sheet_rules&quot;, &quot;sheet_face&quot;, &quot;sheet_flange&quot;, &quot;sheet_bend&quot;, &quot;sheet_fold&quot;, &quot;sheet_corner_round&quot;, &quot;sheet_corner_chamfer&quot;, &quot;sheet_unfold&quot;, &quot;sheet_refold&quot;, &quot;sheet_cut&quot;, &quot;remove_body&quot;, &quot;sheet_corner_relief&quot;, &quot;derive&quot;, &quot;derived_part&quot;, &quot;bound_length&quot;, &quot;sheet_contour&quot;, &quot;sheet_perforate&quot;, &quot;sheet_convert&quot;, &quot;motion_link&quot;, &quot;emboss&quot;, &quot;bounding_solid&quot;, &quot;boundary_fill&quot;, &quot;mesh_convert&quot;, &quot;patch&quot;, &quot;stitch&quot;, &quot;thicken&quot;, &quot;offset_surface&quot;, &quot;ruled_surface&quot;, &quot;extend_surface&quot;, &quot;trim_surface&quot;, &quot;untrim_surface&quot;, &quot;unstitch&quot;, &quot;reverse_normal&quot;, &quot;blend_surface&quot;, &quot;boundary_surface&quot;, &quot;match_surface&quot;, &quot;fair_surface&quot;, &quot;plastic_rule&quot;, &quot;boss&quot;, &quot;lip&quot;, &quot;groove&quot;, &quot;snap_fit&quot;, &quot;rest&quot;, &quot;body_transfer&quot;, &quot;gear&quot;, &quot;move_face&quot;, &quot;scale_pattern&quot;, &quot;pulley&quot;, &quot;printable_bearing&quot;, &quot;dogbone&quot;, &quot;mortise_tenon&quot;, &quot;envelope&quot;, &quot;intersection_curve&quot;, &quot;spatial_sketch&quot;, &quot;flex&quot;, &quot;coordinate_system&quot;, &quot;helix_curve&quot;, &quot;form&quot;, &quot;edge_frame&quot;, &quot;fill_cavity&quot;, &quot;press_pull&quot;, &quot;finger_joint&quot;, &quot;t_nut_slot&quot;, &quot;flat_pack&quot;, &quot;panelize&quot;, &quot;mesh_decimate&quot;, &quot;mesh_repair&quot;, &quot;mesh_remove&quot;, &quot;mesh_segment&quot;, &quot;mesh_fit_surface&quot;, &quot;cone&quot;]
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;add_glue_flap&#34;,
+    &#34;def&#34;: {
+      &#34;angle&#34;: 1.5,
+      &#34;body&#34;: &#34;F3.b0&#34;,
+      &#34;boundary&#34;: {
+        &#34;curve&#34;: {
+          &#34;segment&#34;: &#34;c6[c5,c7]&#34;,
+          &#34;sketch&#34;: &#34;F2&#34;,
+          &#34;type&#34;: &#34;sketch&#34;
+        },
+        &#34;panel&#34;: {
+          &#34;feature&#34;: &#34;F3&#34;,
+          &#34;slot&#34;: 0
+        }
+      },
+      &#34;length&#34;: {
+        &#34;mode&#34;: &#34;tangent&#34;,
+        &#34;value&#34;: 30
+      },
+      &#34;position&#34;: &#34;inside&#34;,
+      &#34;type&#34;: &#34;sheet_flange&#34;
+    },
+    &#34;taper&#34;: 15
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#39;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_glue_flap\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;add_glue_flap&#34;,
+      &#34;def&#34;: {
+        &#34;angle&#34;: 1.5,
+        &#34;body&#34;: &#34;F3.b0&#34;,
+        &#34;boundary&#34;: {
+          &#34;curve&#34;: {
+            &#34;segment&#34;: &#34;c6[c5,c7]&#34;,
+            &#34;sketch&#34;: &#34;F2&#34;,
+            &#34;type&#34;: &#34;sketch&#34;
+          },
+          &#34;panel&#34;: {
+            &#34;feature&#34;: &#34;F3&#34;,
+            &#34;slot&#34;: 0
+          }
+        },
+        &#34;length&#34;: {
+          &#34;mode&#34;: &#34;tangent&#34;,
+          &#34;value&#34;: 30
+        },
+        &#34;position&#34;: &#34;inside&#34;,
+        &#34;type&#34;: &#34;sheet_flange&#34;
+      },
+      &#34;taper&#34;: 15
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;add_glue_flap&#34;
+    },
+    &#34;def&#34;: {
+      &#34;description&#34;: &#34;A feature definition: its type and that type&#39;s fields. model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;} gives a type&#39;s fields and an example definition.&#34;,
+      &#34;properties&#34;: {
+        &#34;type&#34;: {
+          &#34;description&#34;: &#34;The feature type&#34;,
+          &#34;enum&#34;: [
+            &#34;sketch&#34;,
+            &#34;extrude&#34;,
+            &#34;fillet&#34;,
+            &#34;chamfer&#34;,
+            &#34;shell&#34;,
+            &#34;draft&#34;,
+            &#34;offset_face&#34;,
+            &#34;delete_face&#34;,
+            &#34;replace_face&#34;,
+            &#34;split_body&#34;,
+            &#34;split_face&#34;,
+            &#34;construction_plane&#34;,
+            &#34;construction_axis&#34;,
+            &#34;construction_point&#34;,
+            &#34;base&#34;,
+            &#34;revolve&#34;,
+            &#34;hole&#34;,
+            &#34;thread&#34;,
+            &#34;rectangular_pattern&#34;,
+            &#34;circular_pattern&#34;,
+            &#34;path_pattern&#34;,
+            &#34;mirror&#34;,
+            &#34;combine&#34;,
+            &#34;move&#34;,
+            &#34;align&#34;,
+            &#34;scale&#34;,
+            &#34;box&#34;,
+            &#34;cylinder&#34;,
+            &#34;sphere&#34;,
+            &#34;torus&#34;,
+            &#34;sweep&#34;,
+            &#34;loft&#34;,
+            &#34;pipe&#34;,
+            &#34;coil&#34;,
+            &#34;rib&#34;,
+            &#34;web&#34;,
+            &#34;component_from_bodies&#34;,
+            &#34;move_occurrence&#34;,
+            &#34;capture_position&#34;,
+            &#34;helix&#34;,
+            &#34;joint&#34;,
+            &#34;as_built_joint&#34;,
+            &#34;joint_origin&#34;,
+            &#34;rigid_group&#34;,
+            &#34;constraint_set&#34;,
+            &#34;placeholder&#34;,
+            &#34;pattern_at_points&#34;,
+            &#34;sheet_rules&#34;,
+            &#34;sheet_face&#34;,
+            &#34;sheet_flange&#34;,
+            &#34;sheet_bend&#34;,
+            &#34;sheet_fold&#34;,
+            &#34;sheet_corner_round&#34;,
+            &#34;sheet_corner_chamfer&#34;,
+            &#34;sheet_unfold&#34;,
+            &#34;sheet_refold&#34;,
+            &#34;sheet_cut&#34;,
+            &#34;remove_body&#34;,
+            &#34;sheet_corner_relief&#34;,
+            &#34;derive&#34;,
+            &#34;derived_part&#34;,
+            &#34;bound_length&#34;,
+            &#34;sheet_contour&#34;,
+            &#34;sheet_perforate&#34;,
+            &#34;sheet_convert&#34;,
+            &#34;motion_link&#34;,
+            &#34;emboss&#34;,
+            &#34;bounding_solid&#34;,
+            &#34;boundary_fill&#34;,
+            &#34;mesh_convert&#34;,
+            &#34;patch&#34;,
+            &#34;stitch&#34;,
+            &#34;thicken&#34;,
+            &#34;offset_surface&#34;,
+            &#34;ruled_surface&#34;,
+            &#34;extend_surface&#34;,
+            &#34;trim_surface&#34;,
+            &#34;untrim_surface&#34;,
+            &#34;unstitch&#34;,
+            &#34;reverse_normal&#34;,
+            &#34;blend_surface&#34;,
+            &#34;boundary_surface&#34;,
+            &#34;match_surface&#34;,
+            &#34;fair_surface&#34;,
+            &#34;plastic_rule&#34;,
+            &#34;boss&#34;,
+            &#34;lip&#34;,
+            &#34;groove&#34;,
+            &#34;snap_fit&#34;,
+            &#34;rest&#34;,
+            &#34;body_transfer&#34;,
+            &#34;gear&#34;,
+            &#34;move_face&#34;,
+            &#34;scale_pattern&#34;,
+            &#34;pulley&#34;,
+            &#34;printable_bearing&#34;,
+            &#34;dogbone&#34;,
+            &#34;mortise_tenon&#34;,
+            &#34;envelope&#34;,
+            &#34;intersection_curve&#34;,
+            &#34;spatial_sketch&#34;,
+            &#34;flex&#34;,
+            &#34;coordinate_system&#34;,
+            &#34;helix_curve&#34;,
+            &#34;form&#34;,
+            &#34;edge_frame&#34;,
+            &#34;fill_cavity&#34;,
+            &#34;press_pull&#34;,
+            &#34;finger_joint&#34;,
+            &#34;t_nut_slot&#34;,
+            &#34;flat_pack&#34;,
+            &#34;panelize&#34;,
+            &#34;mesh_decimate&#34;,
+            &#34;mesh_repair&#34;,
+            &#34;mesh_remove&#34;,
+            &#34;mesh_segment&#34;,
+            &#34;mesh_fit_surface&#34;,
+            &#34;cone&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;type&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;,
+      &#34;x-mitcad-reference&#34;: &#34;model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;}&#34;
+    },
+    &#34;inset&#34;: {
+      &#34;description&#34;: &#34;How far the flap keeps in from each end of the edge, mm; 0 when left out&#34;,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;taper&#34;: {
+      &#34;description&#34;: &#34;How far each end slants in, degrees; 15 when left out&#34;,
+      &#34;maximum&#34;: 60,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;def&#34;
+  ],
+  &#34;title&#34;: &#34;add_glue_flap&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;def is a sheet_flange definition (model_reference {\&#34;feature\&#34;: \&#34;sheet_flange\&#34;}).&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +319,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad add_glue_flap">
+	<meta itemprop="name" content="add_glue_flap">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sheet process profiles &gt; Standard boxes
+Schema-only JSON Native command JSON Schema Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange’s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {“command”: “add_glue_flap”}.
+Field Type Required here Description / constraints cmd &#34;add_glue_flap&#34; Yes def object Yes A feature definition: its type and that type’s fields. model_reference {“feature”: “&lt;type&gt;”} gives a type’s fields and an example definition. inset number No How far the flap keeps in from each end of the edge, mm; 0 when left out; minimum: 0 taper number No How far each end slants in, degrees; 15 when left out; minimum: 0; maximum: 60 Structure: def type — string (required in this object): The feature type; enum: [&#34;sketch&#34;, &#34;extrude&#34;, &#34;fillet&#34;, &#34;chamfer&#34;, &#34;shell&#34;, &#34;draft&#34;, &#34;offset_face&#34;, &#34;delete_face&#34;, &#34;replace_face&#34;, &#34;split_body&#34;, &#34;split_face&#34;, &#34;construction_plane&#34;, &#34;construction_axis&#34;, &#34;construction_point&#34;, &#34;base&#34;, &#34;revolve&#34;, &#34;hole&#34;, &#34;thread&#34;, &#34;rectangular_pattern&#34;, &#34;circular_pattern&#34;, &#34;path_pattern&#34;, &#34;mirror&#34;, &#34;combine&#34;, &#34;move&#34;, &#34;align&#34;, &#34;scale&#34;, &#34;box&#34;, &#34;cylinder&#34;, &#34;sphere&#34;, &#34;torus&#34;, &#34;sweep&#34;, &#34;loft&#34;, &#34;pipe&#34;, &#34;coil&#34;, &#34;rib&#34;, &#34;web&#34;, &#34;component_from_bodies&#34;, &#34;move_occurrence&#34;, &#34;capture_position&#34;, &#34;helix&#34;, &#34;joint&#34;, &#34;as_built_joint&#34;, &#34;joint_origin&#34;, &#34;rigid_group&#34;, &#34;constraint_set&#34;, &#34;placeholder&#34;, &#34;pattern_at_points&#34;, &#34;sheet_rules&#34;, &#34;sheet_face&#34;, &#34;sheet_flange&#34;, &#34;sheet_bend&#34;, &#34;sheet_fold&#34;, &#34;sheet_corner_round&#34;, &#34;sheet_corner_chamfer&#34;, &#34;sheet_unfold&#34;, &#34;sheet_refold&#34;, &#34;sheet_cut&#34;, &#34;remove_body&#34;, &#34;sheet_corner_relief&#34;, &#34;derive&#34;, &#34;derived_part&#34;, &#34;bound_length&#34;, &#34;sheet_contour&#34;, &#34;sheet_perforate&#34;, &#34;sheet_convert&#34;, &#34;motion_link&#34;, &#34;emboss&#34;, &#34;bounding_solid&#34;, &#34;boundary_fill&#34;, &#34;mesh_convert&#34;, &#34;patch&#34;, &#34;stitch&#34;, &#34;thicken&#34;, &#34;offset_surface&#34;, &#34;ruled_surface&#34;, &#34;extend_surface&#34;, &#34;trim_surface&#34;, &#34;untrim_surface&#34;, &#34;unstitch&#34;, &#34;reverse_normal&#34;, &#34;blend_surface&#34;, &#34;boundary_surface&#34;, &#34;match_surface&#34;, &#34;fair_surface&#34;, &#34;plastic_rule&#34;, &#34;boss&#34;, &#34;lip&#34;, &#34;groove&#34;, &#34;snap_fit&#34;, &#34;rest&#34;, &#34;body_transfer&#34;, &#34;gear&#34;, &#34;move_face&#34;, &#34;scale_pattern&#34;, &#34;pulley&#34;, &#34;printable_bearing&#34;, &#34;dogbone&#34;, &#34;mortise_tenon&#34;, &#34;envelope&#34;, &#34;intersection_curve&#34;, &#34;spatial_sketch&#34;, &#34;flex&#34;, &#34;coordinate_system&#34;, &#34;helix_curve&#34;, &#34;form&#34;, &#34;edge_frame&#34;, &#34;fill_cavity&#34;, &#34;press_pull&#34;, &#34;finger_joint&#34;, &#34;t_nut_slot&#34;, &#34;flat_pack&#34;, &#34;panelize&#34;, &#34;mesh_decimate&#34;, &#34;mesh_repair&#34;, &#34;mesh_remove&#34;, &#34;mesh_segment&#34;, &#34;mesh_fit_surface&#34;, &#34;cone&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;add_glue_flap&#34;, &#34;def&#34;: { &#34;angle&#34;: 1.5, &#34;body&#34;: &#34;F3.b0&#34;, &#34;boundary&#34;: { &#34;curve&#34;: { &#34;segment&#34;: &#34;c6[c5,c7]&#34;, &#34;sketch&#34;: &#34;F2&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;panel&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } }, &#34;length&#34;: { &#34;mode&#34;: &#34;tangent&#34;, &#34;value&#34;: 30 }, &#34;position&#34;: &#34;inside&#34;, &#34;type&#34;: &#34;sheet_flange&#34; }, &#34;taper&#34;: 15 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#39;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_glue_flap\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;add_glue_flap&#34;, &#34;def&#34;: { &#34;angle&#34;: 1.5, &#34;body&#34;: &#34;F3.b0&#34;, &#34;boundary&#34;: { &#34;curve&#34;: { &#34;segment&#34;: &#34;c6[c5,c7]&#34;, &#34;sketch&#34;: &#34;F2&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;panel&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } }, &#34;length&#34;: { &#34;mode&#34;: &#34;tangent&#34;, &#34;value&#34;: 30 }, &#34;position&#34;: &#34;inside&#34;, &#34;type&#34;: &#34;sheet_flange&#34; }, &#34;taper&#34;: 15 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;add_glue_flap&#34; }, &#34;def&#34;: { &#34;description&#34;: &#34;A feature definition: its type and that type&#39;s fields. model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;} gives a type&#39;s fields and an example definition.&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;description&#34;: &#34;The feature type&#34;, &#34;enum&#34;: [ &#34;sketch&#34;, &#34;extrude&#34;, &#34;fillet&#34;, &#34;chamfer&#34;, &#34;shell&#34;, &#34;draft&#34;, &#34;offset_face&#34;, &#34;delete_face&#34;, &#34;replace_face&#34;, &#34;split_body&#34;, &#34;split_face&#34;, &#34;construction_plane&#34;, &#34;construction_axis&#34;, &#34;construction_point&#34;, &#34;base&#34;, &#34;revolve&#34;, &#34;hole&#34;, &#34;thread&#34;, &#34;rectangular_pattern&#34;, &#34;circular_pattern&#34;, &#34;path_pattern&#34;, &#34;mirror&#34;, &#34;combine&#34;, &#34;move&#34;, &#34;align&#34;, &#34;scale&#34;, &#34;box&#34;, &#34;cylinder&#34;, &#34;sphere&#34;, &#34;torus&#34;, &#34;sweep&#34;, &#34;loft&#34;, &#34;pipe&#34;, &#34;coil&#34;, &#34;rib&#34;, &#34;web&#34;, &#34;component_from_bodies&#34;, &#34;move_occurrence&#34;, &#34;capture_position&#34;, &#34;helix&#34;, &#34;joint&#34;, &#34;as_built_joint&#34;, &#34;joint_origin&#34;, &#34;rigid_group&#34;, &#34;constraint_set&#34;, &#34;placeholder&#34;, &#34;pattern_at_points&#34;, &#34;sheet_rules&#34;, &#34;sheet_face&#34;, &#34;sheet_flange&#34;, &#34;sheet_bend&#34;, &#34;sheet_fold&#34;, &#34;sheet_corner_round&#34;, &#34;sheet_corner_chamfer&#34;, &#34;sheet_unfold&#34;, &#34;sheet_refold&#34;, &#34;sheet_cut&#34;, &#34;remove_body&#34;, &#34;sheet_corner_relief&#34;, &#34;derive&#34;, &#34;derived_part&#34;, &#34;bound_length&#34;, &#34;sheet_contour&#34;, &#34;sheet_perforate&#34;, &#34;sheet_convert&#34;, &#34;motion_link&#34;, &#34;emboss&#34;, &#34;bounding_solid&#34;, &#34;boundary_fill&#34;, &#34;mesh_convert&#34;, &#34;patch&#34;, &#34;stitch&#34;, &#34;thicken&#34;, &#34;offset_surface&#34;, &#34;ruled_surface&#34;, &#34;extend_surface&#34;, &#34;trim_surface&#34;, &#34;untrim_surface&#34;, &#34;unstitch&#34;, &#34;reverse_normal&#34;, &#34;blend_surface&#34;, &#34;boundary_surface&#34;, &#34;match_surface&#34;, &#34;fair_surface&#34;, &#34;plastic_rule&#34;, &#34;boss&#34;, &#34;lip&#34;, &#34;groove&#34;, &#34;snap_fit&#34;, &#34;rest&#34;, &#34;body_transfer&#34;, &#34;gear&#34;, &#34;move_face&#34;, &#34;scale_pattern&#34;, &#34;pulley&#34;, &#34;printable_bearing&#34;, &#34;dogbone&#34;, &#34;mortise_tenon&#34;, &#34;envelope&#34;, &#34;intersection_curve&#34;, &#34;spatial_sketch&#34;, &#34;flex&#34;, &#34;coordinate_system&#34;, &#34;helix_curve&#34;, &#34;form&#34;, &#34;edge_frame&#34;, &#34;fill_cavity&#34;, &#34;press_pull&#34;, &#34;finger_joint&#34;, &#34;t_nut_slot&#34;, &#34;flat_pack&#34;, &#34;panelize&#34;, &#34;mesh_decimate&#34;, &#34;mesh_repair&#34;, &#34;mesh_remove&#34;, &#34;mesh_segment&#34;, &#34;mesh_fit_surface&#34;, &#34;cone&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-reference&#34;: &#34;model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;}&#34; }, &#34;inset&#34;: { &#34;description&#34;: &#34;How far the flap keeps in from each end of the edge, mm; 0 when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;taper&#34;: { &#34;description&#34;: &#34;How far each end slants in, degrees; 15 when left out&#34;, &#34;maximum&#34;: 60, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;def&#34; ], &#34;title&#34;: &#34;add_glue_flap&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;def is a sheet_flange definition (model_reference {\&#34;feature\&#34;: \&#34;sheet_flange\&#34;}).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1478">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad add_glue_flap">
+	<meta name="twitter:title" content="add_glue_flap">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sheet process profiles &gt; Standard boxes
+Schema-only JSON Native command JSON Schema Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange’s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {“command”: “add_glue_flap”}.
+Field Type Required here Description / constraints cmd &#34;add_glue_flap&#34; Yes def object Yes A feature definition: its type and that type’s fields. model_reference {“feature”: “&lt;type&gt;”} gives a type’s fields and an example definition. inset number No How far the flap keeps in from each end of the edge, mm; 0 when left out; minimum: 0 taper number No How far each end slants in, degrees; 15 when left out; minimum: 0; maximum: 60 Structure: def type — string (required in this object): The feature type; enum: [&#34;sketch&#34;, &#34;extrude&#34;, &#34;fillet&#34;, &#34;chamfer&#34;, &#34;shell&#34;, &#34;draft&#34;, &#34;offset_face&#34;, &#34;delete_face&#34;, &#34;replace_face&#34;, &#34;split_body&#34;, &#34;split_face&#34;, &#34;construction_plane&#34;, &#34;construction_axis&#34;, &#34;construction_point&#34;, &#34;base&#34;, &#34;revolve&#34;, &#34;hole&#34;, &#34;thread&#34;, &#34;rectangular_pattern&#34;, &#34;circular_pattern&#34;, &#34;path_pattern&#34;, &#34;mirror&#34;, &#34;combine&#34;, &#34;move&#34;, &#34;align&#34;, &#34;scale&#34;, &#34;box&#34;, &#34;cylinder&#34;, &#34;sphere&#34;, &#34;torus&#34;, &#34;sweep&#34;, &#34;loft&#34;, &#34;pipe&#34;, &#34;coil&#34;, &#34;rib&#34;, &#34;web&#34;, &#34;component_from_bodies&#34;, &#34;move_occurrence&#34;, &#34;capture_position&#34;, &#34;helix&#34;, &#34;joint&#34;, &#34;as_built_joint&#34;, &#34;joint_origin&#34;, &#34;rigid_group&#34;, &#34;constraint_set&#34;, &#34;placeholder&#34;, &#34;pattern_at_points&#34;, &#34;sheet_rules&#34;, &#34;sheet_face&#34;, &#34;sheet_flange&#34;, &#34;sheet_bend&#34;, &#34;sheet_fold&#34;, &#34;sheet_corner_round&#34;, &#34;sheet_corner_chamfer&#34;, &#34;sheet_unfold&#34;, &#34;sheet_refold&#34;, &#34;sheet_cut&#34;, &#34;remove_body&#34;, &#34;sheet_corner_relief&#34;, &#34;derive&#34;, &#34;derived_part&#34;, &#34;bound_length&#34;, &#34;sheet_contour&#34;, &#34;sheet_perforate&#34;, &#34;sheet_convert&#34;, &#34;motion_link&#34;, &#34;emboss&#34;, &#34;bounding_solid&#34;, &#34;boundary_fill&#34;, &#34;mesh_convert&#34;, &#34;patch&#34;, &#34;stitch&#34;, &#34;thicken&#34;, &#34;offset_surface&#34;, &#34;ruled_surface&#34;, &#34;extend_surface&#34;, &#34;trim_surface&#34;, &#34;untrim_surface&#34;, &#34;unstitch&#34;, &#34;reverse_normal&#34;, &#34;blend_surface&#34;, &#34;boundary_surface&#34;, &#34;match_surface&#34;, &#34;fair_surface&#34;, &#34;plastic_rule&#34;, &#34;boss&#34;, &#34;lip&#34;, &#34;groove&#34;, &#34;snap_fit&#34;, &#34;rest&#34;, &#34;body_transfer&#34;, &#34;gear&#34;, &#34;move_face&#34;, &#34;scale_pattern&#34;, &#34;pulley&#34;, &#34;printable_bearing&#34;, &#34;dogbone&#34;, &#34;mortise_tenon&#34;, &#34;envelope&#34;, &#34;intersection_curve&#34;, &#34;spatial_sketch&#34;, &#34;flex&#34;, &#34;coordinate_system&#34;, &#34;helix_curve&#34;, &#34;form&#34;, &#34;edge_frame&#34;, &#34;fill_cavity&#34;, &#34;press_pull&#34;, &#34;finger_joint&#34;, &#34;t_nut_slot&#34;, &#34;flat_pack&#34;, &#34;panelize&#34;, &#34;mesh_decimate&#34;, &#34;mesh_repair&#34;, &#34;mesh_remove&#34;, &#34;mesh_segment&#34;, &#34;mesh_fit_surface&#34;, &#34;cone&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;add_glue_flap&#34;, &#34;def&#34;: { &#34;angle&#34;: 1.5, &#34;body&#34;: &#34;F3.b0&#34;, &#34;boundary&#34;: { &#34;curve&#34;: { &#34;segment&#34;: &#34;c6[c5,c7]&#34;, &#34;sketch&#34;: &#34;F2&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;panel&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } }, &#34;length&#34;: { &#34;mode&#34;: &#34;tangent&#34;, &#34;value&#34;: 30 }, &#34;position&#34;: &#34;inside&#34;, &#34;type&#34;: &#34;sheet_flange&#34; }, &#34;taper&#34;: 15 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#39;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_glue_flap\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;add_glue_flap&#34;, &#34;def&#34;: { &#34;angle&#34;: 1.5, &#34;body&#34;: &#34;F3.b0&#34;, &#34;boundary&#34;: { &#34;curve&#34;: { &#34;segment&#34;: &#34;c6[c5,c7]&#34;, &#34;sketch&#34;: &#34;F2&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;panel&#34;: { &#34;feature&#34;: &#34;F3&#34;, &#34;slot&#34;: 0 } }, &#34;length&#34;: { &#34;mode&#34;: &#34;tangent&#34;, &#34;value&#34;: 30 }, &#34;position&#34;: &#34;inside&#34;, &#34;type&#34;: &#34;sheet_flange&#34; }, &#34;taper&#34;: 15 } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;add_glue_flap&#34; }, &#34;def&#34;: { &#34;description&#34;: &#34;A feature definition: its type and that type&#39;s fields. model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;} gives a type&#39;s fields and an example definition.&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;description&#34;: &#34;The feature type&#34;, &#34;enum&#34;: [ &#34;sketch&#34;, &#34;extrude&#34;, &#34;fillet&#34;, &#34;chamfer&#34;, &#34;shell&#34;, &#34;draft&#34;, &#34;offset_face&#34;, &#34;delete_face&#34;, &#34;replace_face&#34;, &#34;split_body&#34;, &#34;split_face&#34;, &#34;construction_plane&#34;, &#34;construction_axis&#34;, &#34;construction_point&#34;, &#34;base&#34;, &#34;revolve&#34;, &#34;hole&#34;, &#34;thread&#34;, &#34;rectangular_pattern&#34;, &#34;circular_pattern&#34;, &#34;path_pattern&#34;, &#34;mirror&#34;, &#34;combine&#34;, &#34;move&#34;, &#34;align&#34;, &#34;scale&#34;, &#34;box&#34;, &#34;cylinder&#34;, &#34;sphere&#34;, &#34;torus&#34;, &#34;sweep&#34;, &#34;loft&#34;, &#34;pipe&#34;, &#34;coil&#34;, &#34;rib&#34;, &#34;web&#34;, &#34;component_from_bodies&#34;, &#34;move_occurrence&#34;, &#34;capture_position&#34;, &#34;helix&#34;, &#34;joint&#34;, &#34;as_built_joint&#34;, &#34;joint_origin&#34;, &#34;rigid_group&#34;, &#34;constraint_set&#34;, &#34;placeholder&#34;, &#34;pattern_at_points&#34;, &#34;sheet_rules&#34;, &#34;sheet_face&#34;, &#34;sheet_flange&#34;, &#34;sheet_bend&#34;, &#34;sheet_fold&#34;, &#34;sheet_corner_round&#34;, &#34;sheet_corner_chamfer&#34;, &#34;sheet_unfold&#34;, &#34;sheet_refold&#34;, &#34;sheet_cut&#34;, &#34;remove_body&#34;, &#34;sheet_corner_relief&#34;, &#34;derive&#34;, &#34;derived_part&#34;, &#34;bound_length&#34;, &#34;sheet_contour&#34;, &#34;sheet_perforate&#34;, &#34;sheet_convert&#34;, &#34;motion_link&#34;, &#34;emboss&#34;, &#34;bounding_solid&#34;, &#34;boundary_fill&#34;, &#34;mesh_convert&#34;, &#34;patch&#34;, &#34;stitch&#34;, &#34;thicken&#34;, &#34;offset_surface&#34;, &#34;ruled_surface&#34;, &#34;extend_surface&#34;, &#34;trim_surface&#34;, &#34;untrim_surface&#34;, &#34;unstitch&#34;, &#34;reverse_normal&#34;, &#34;blend_surface&#34;, &#34;boundary_surface&#34;, &#34;match_surface&#34;, &#34;fair_surface&#34;, &#34;plastic_rule&#34;, &#34;boss&#34;, &#34;lip&#34;, &#34;groove&#34;, &#34;snap_fit&#34;, &#34;rest&#34;, &#34;body_transfer&#34;, &#34;gear&#34;, &#34;move_face&#34;, &#34;scale_pattern&#34;, &#34;pulley&#34;, &#34;printable_bearing&#34;, &#34;dogbone&#34;, &#34;mortise_tenon&#34;, &#34;envelope&#34;, &#34;intersection_curve&#34;, &#34;spatial_sketch&#34;, &#34;flex&#34;, &#34;coordinate_system&#34;, &#34;helix_curve&#34;, &#34;form&#34;, &#34;edge_frame&#34;, &#34;fill_cavity&#34;, &#34;press_pull&#34;, &#34;finger_joint&#34;, &#34;t_nut_slot&#34;, &#34;flat_pack&#34;, &#34;panelize&#34;, &#34;mesh_decimate&#34;, &#34;mesh_repair&#34;, &#34;mesh_remove&#34;, &#34;mesh_segment&#34;, &#34;mesh_fit_surface&#34;, &#34;cone&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-reference&#34;: &#34;model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;}&#34; }, &#34;inset&#34;: { &#34;description&#34;: &#34;How far the flap keeps in from each end of the edge, mm; 0 when left out&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;taper&#34;: { &#34;description&#34;: &#34;How far each end slants in, degrees; 15 when left out&#34;, &#34;maximum&#34;: 60, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;def&#34; ], &#34;title&#34;: &#34;add_glue_flap&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;def is a sheet_flange definition (model_reference {\&#34;feature\&#34;: \&#34;sheet_flange\&#34;}).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,243 +442,384 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="add_glue_flap.json">Native JSON</a></nav><h1>add_glue_flap</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sheet process profiles &gt; Standard boxes</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/add_glue_flap.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#x27;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {&quot;command&quot;: &quot;add_glue_flap&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;add_glue_flap&quot;</code></td><td></td></tr><tr><td><code>def</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>A feature definition: its type and that type&#x27;s fields. model_reference {&quot;feature&quot;: &quot;&lt;type&gt;&quot;} gives a type&#x27;s fields and an example definition.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The feature type</div><div class="field-notes">Values: <code>&quot;sketch&quot;</code>, <code>&quot;extrude&quot;</code>, <code>&quot;fillet&quot;</code>, <code>&quot;chamfer&quot;</code>, <code>&quot;shell&quot;</code>, <code>&quot;draft&quot;</code>, <code>&quot;offset_face&quot;</code>, <code>&quot;delete_face&quot;</code>, <code>&quot;replace_face&quot;</code>, <code>&quot;split_body&quot;</code>, <code>&quot;split_face&quot;</code>, <code>&quot;construction_plane&quot;</code>, <code>&quot;construction_axis&quot;</code>, <code>&quot;construction_point&quot;</code>, <code>&quot;base&quot;</code>, <code>&quot;revolve&quot;</code>, <code>&quot;hole&quot;</code>, <code>&quot;thread&quot;</code>, <code>&quot;rectangular_pattern&quot;</code>, <code>&quot;circular_pattern&quot;</code>, <code>&quot;path_pattern&quot;</code>, <code>&quot;mirror&quot;</code>, <code>&quot;combine&quot;</code>, <code>&quot;move&quot;</code>, <code>&quot;align&quot;</code>, <code>&quot;scale&quot;</code>, <code>&quot;box&quot;</code>, <code>&quot;cylinder&quot;</code>, <code>&quot;sphere&quot;</code>, <code>&quot;torus&quot;</code>, <code>&quot;sweep&quot;</code>, <code>&quot;loft&quot;</code>, <code>&quot;pipe&quot;</code>, <code>&quot;coil&quot;</code>, <code>&quot;rib&quot;</code>, <code>&quot;web&quot;</code>, <code>&quot;component_from_bodies&quot;</code>, <code>&quot;move_occurrence&quot;</code>, <code>&quot;capture_position&quot;</code>, <code>&quot;helix&quot;</code>, <code>&quot;joint&quot;</code>, <code>&quot;as_built_joint&quot;</code>, <code>&quot;joint_origin&quot;</code>, <code>&quot;rigid_group&quot;</code>, <code>&quot;constraint_set&quot;</code>, <code>&quot;placeholder&quot;</code>, <code>&quot;pattern_at_points&quot;</code>, <code>&quot;sheet_rules&quot;</code>, <code>&quot;sheet_face&quot;</code>, <code>&quot;sheet_flange&quot;</code>, <code>&quot;sheet_bend&quot;</code>, <code>&quot;sheet_fold&quot;</code>, <code>&quot;sheet_corner_round&quot;</code>, <code>&quot;sheet_corner_chamfer&quot;</code>, <code>&quot;sheet_unfold&quot;</code>, <code>&quot;sheet_refold&quot;</code>, <code>&quot;sheet_cut&quot;</code>, <code>&quot;remove_body&quot;</code>, <code>&quot;sheet_corner_relief&quot;</code>, <code>&quot;derive&quot;</code>, <code>&quot;derived_part&quot;</code>, <code>&quot;bound_length&quot;</code>, <code>&quot;sheet_contour&quot;</code>, <code>&quot;sheet_perforate&quot;</code>, <code>&quot;sheet_convert&quot;</code>, <code>&quot;motion_link&quot;</code>, <code>&quot;emboss&quot;</code>, <code>&quot;bounding_solid&quot;</code>, <code>&quot;boundary_fill&quot;</code>, <code>&quot;mesh_convert&quot;</code>, <code>&quot;patch&quot;</code>, <code>&quot;stitch&quot;</code>, <code>&quot;thicken&quot;</code>, <code>&quot;offset_surface&quot;</code>, <code>&quot;ruled_surface&quot;</code>, <code>&quot;extend_surface&quot;</code>, <code>&quot;trim_surface&quot;</code>, <code>&quot;untrim_surface&quot;</code>, <code>&quot;unstitch&quot;</code>, <code>&quot;reverse_normal&quot;</code>, <code>&quot;blend_surface&quot;</code>, <code>&quot;boundary_surface&quot;</code>, <code>&quot;match_surface&quot;</code>, <code>&quot;fair_surface&quot;</code>, <code>&quot;plastic_rule&quot;</code>, <code>&quot;boss&quot;</code>, <code>&quot;lip&quot;</code>, <code>&quot;groove&quot;</code>, <code>&quot;snap_fit&quot;</code>, <code>&quot;rest&quot;</code>, <code>&quot;body_transfer&quot;</code>, <code>&quot;gear&quot;</code>, <code>&quot;move_face&quot;</code>, <code>&quot;scale_pattern&quot;</code>, <code>&quot;pulley&quot;</code>, <code>&quot;printable_bearing&quot;</code>, <code>&quot;dogbone&quot;</code>, <code>&quot;mortise_tenon&quot;</code>, <code>&quot;envelope&quot;</code>, <code>&quot;intersection_curve&quot;</code>, <code>&quot;spatial_sketch&quot;</code>, <code>&quot;flex&quot;</code>, <code>&quot;coordinate_system&quot;</code>, <code>&quot;helix_curve&quot;</code>, <code>&quot;form&quot;</code>, <code>&quot;edge_frame&quot;</code>, <code>&quot;fill_cavity&quot;</code>, <code>&quot;press_pull&quot;</code>, <code>&quot;finger_joint&quot;</code>, <code>&quot;t_nut_slot&quot;</code>, <code>&quot;flat_pack&quot;</code>, <code>&quot;panelize&quot;</code>, <code>&quot;mesh_decimate&quot;</code>, <code>&quot;mesh_repair&quot;</code>, <code>&quot;mesh_remove&quot;</code>, <code>&quot;mesh_segment&quot;</code>, <code>&quot;mesh_fit_surface&quot;</code>, <code>&quot;cone&quot;</code></div></li></ul></details></td></tr><tr><td><code>inset</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>How far the flap keeps in from each end of the edge, mm; 0 when left out<div class="field-notes">minimum: <code>0</code></div></td></tr><tr><td><code>taper</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>How far each end slants in, degrees; 15 when left out<div class="field-notes">minimum: <code>0</code><br>maximum: <code>60</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;add_glue_flap&quot;,
-    &quot;def&quot;: {
-      &quot;angle&quot;: 1.5,
-      &quot;body&quot;: &quot;F3.b0&quot;,
-      &quot;boundary&quot;: {
-        &quot;curve&quot;: {
-          &quot;segment&quot;: &quot;c6[c5,c7]&quot;,
-          &quot;sketch&quot;: &quot;F2&quot;,
-          &quot;type&quot;: &quot;sketch&quot;
-        },
-        &quot;panel&quot;: {
-          &quot;feature&quot;: &quot;F3&quot;,
-          &quot;slot&quot;: 0
-        }
-      },
-      &quot;length&quot;: {
-        &quot;mode&quot;: &quot;tangent&quot;,
-        &quot;value&quot;: 30
-      },
-      &quot;position&quot;: &quot;inside&quot;,
-      &quot;type&quot;: &quot;sheet_flange&quot;
-    },
-    &quot;taper&quot;: 15
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#x27;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_glue_flap\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;add_glue_flap&quot;,
-      &quot;def&quot;: {
-        &quot;angle&quot;: 1.5,
-        &quot;body&quot;: &quot;F3.b0&quot;,
-        &quot;boundary&quot;: {
-          &quot;curve&quot;: {
-            &quot;segment&quot;: &quot;c6[c5,c7]&quot;,
-            &quot;sketch&quot;: &quot;F2&quot;,
-            &quot;type&quot;: &quot;sketch&quot;
-          },
-          &quot;panel&quot;: {
-            &quot;feature&quot;: &quot;F3&quot;,
-            &quot;slot&quot;: 0
-          }
-        },
-        &quot;length&quot;: {
-          &quot;mode&quot;: &quot;tangent&quot;,
-          &quot;value&quot;: 30
-        },
-        &quot;position&quot;: &quot;inside&quot;,
-        &quot;type&quot;: &quot;sheet_flange&quot;
-      },
-      &quot;taper&quot;: 15
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;add_glue_flap&quot;
-    },
-    &quot;def&quot;: {
-      &quot;description&quot;: &quot;A feature definition: its type and that type&#x27;s fields. model_reference {\&quot;feature\&quot;: \&quot;&lt;type&gt;\&quot;} gives a type&#x27;s fields and an example definition.&quot;,
-      &quot;properties&quot;: {
-        &quot;type&quot;: {
-          &quot;description&quot;: &quot;The feature type&quot;,
-          &quot;enum&quot;: [
-            &quot;sketch&quot;,
-            &quot;extrude&quot;,
-            &quot;fillet&quot;,
-            &quot;chamfer&quot;,
-            &quot;shell&quot;,
-            &quot;draft&quot;,
-            &quot;offset_face&quot;,
-            &quot;delete_face&quot;,
-            &quot;replace_face&quot;,
-            &quot;split_body&quot;,
-            &quot;split_face&quot;,
-            &quot;construction_plane&quot;,
-            &quot;construction_axis&quot;,
-            &quot;construction_point&quot;,
-            &quot;base&quot;,
-            &quot;revolve&quot;,
-            &quot;hole&quot;,
-            &quot;thread&quot;,
-            &quot;rectangular_pattern&quot;,
-            &quot;circular_pattern&quot;,
-            &quot;path_pattern&quot;,
-            &quot;mirror&quot;,
-            &quot;combine&quot;,
-            &quot;move&quot;,
-            &quot;align&quot;,
-            &quot;scale&quot;,
-            &quot;box&quot;,
-            &quot;cylinder&quot;,
-            &quot;sphere&quot;,
-            &quot;torus&quot;,
-            &quot;sweep&quot;,
-            &quot;loft&quot;,
-            &quot;pipe&quot;,
-            &quot;coil&quot;,
-            &quot;rib&quot;,
-            &quot;web&quot;,
-            &quot;component_from_bodies&quot;,
-            &quot;move_occurrence&quot;,
-            &quot;capture_position&quot;,
-            &quot;helix&quot;,
-            &quot;joint&quot;,
-            &quot;as_built_joint&quot;,
-            &quot;joint_origin&quot;,
-            &quot;rigid_group&quot;,
-            &quot;constraint_set&quot;,
-            &quot;placeholder&quot;,
-            &quot;pattern_at_points&quot;,
-            &quot;sheet_rules&quot;,
-            &quot;sheet_face&quot;,
-            &quot;sheet_flange&quot;,
-            &quot;sheet_bend&quot;,
-            &quot;sheet_fold&quot;,
-            &quot;sheet_corner_round&quot;,
-            &quot;sheet_corner_chamfer&quot;,
-            &quot;sheet_unfold&quot;,
-            &quot;sheet_refold&quot;,
-            &quot;sheet_cut&quot;,
-            &quot;remove_body&quot;,
-            &quot;sheet_corner_relief&quot;,
-            &quot;derive&quot;,
-            &quot;derived_part&quot;,
-            &quot;bound_length&quot;,
-            &quot;sheet_contour&quot;,
-            &quot;sheet_perforate&quot;,
-            &quot;sheet_convert&quot;,
-            &quot;motion_link&quot;,
-            &quot;emboss&quot;,
-            &quot;bounding_solid&quot;,
-            &quot;boundary_fill&quot;,
-            &quot;mesh_convert&quot;,
-            &quot;patch&quot;,
-            &quot;stitch&quot;,
-            &quot;thicken&quot;,
-            &quot;offset_surface&quot;,
-            &quot;ruled_surface&quot;,
-            &quot;extend_surface&quot;,
-            &quot;trim_surface&quot;,
-            &quot;untrim_surface&quot;,
-            &quot;unstitch&quot;,
-            &quot;reverse_normal&quot;,
-            &quot;blend_surface&quot;,
-            &quot;boundary_surface&quot;,
-            &quot;match_surface&quot;,
-            &quot;fair_surface&quot;,
-            &quot;plastic_rule&quot;,
-            &quot;boss&quot;,
-            &quot;lip&quot;,
-            &quot;groove&quot;,
-            &quot;snap_fit&quot;,
-            &quot;rest&quot;,
-            &quot;body_transfer&quot;,
-            &quot;gear&quot;,
-            &quot;move_face&quot;,
-            &quot;scale_pattern&quot;,
-            &quot;pulley&quot;,
-            &quot;printable_bearing&quot;,
-            &quot;dogbone&quot;,
-            &quot;mortise_tenon&quot;,
-            &quot;envelope&quot;,
-            &quot;intersection_curve&quot;,
-            &quot;spatial_sketch&quot;,
-            &quot;flex&quot;,
-            &quot;coordinate_system&quot;,
-            &quot;helix_curve&quot;,
-            &quot;form&quot;,
-            &quot;edge_frame&quot;,
-            &quot;fill_cavity&quot;,
-            &quot;press_pull&quot;,
-            &quot;finger_joint&quot;,
-            &quot;t_nut_slot&quot;,
-            &quot;flat_pack&quot;,
-            &quot;panelize&quot;,
-            &quot;mesh_decimate&quot;,
-            &quot;mesh_repair&quot;,
-            &quot;mesh_remove&quot;,
-            &quot;mesh_segment&quot;,
-            &quot;mesh_fit_surface&quot;,
-            &quot;cone&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;type&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;,
-      &quot;x-mitcad-reference&quot;: &quot;model_reference {\&quot;feature\&quot;: \&quot;&lt;type&gt;\&quot;}&quot;
-    },
-    &quot;inset&quot;: {
-      &quot;description&quot;: &quot;How far the flap keeps in from each end of the edge, mm; 0 when left out&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;taper&quot;: {
-      &quot;description&quot;: &quot;How far each end slants in, degrees; 15 when left out&quot;,
-      &quot;maximum&quot;: 60,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;def&quot;
-  ],
-  &quot;title&quot;: &quot;add_glue_flap&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;def is a sheet_flange definition (model_reference {\&quot;feature\&quot;: \&quot;sheet_flange\&quot;}).&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><h3>Standard boxes</h3>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;add_standard_box&quot;,&quot;style&quot;:&quot;fefco_0201&quot;,&quot;length&quot;:300,&quot;width&quot;:200,&quot;height&quot;:150,
- &quot;board&quot;:&quot;c_flute&quot;}
-</code></pre>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>add_glue_flap</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/add_glue_flap.json">Native JSON</a>
+</p>
+<p>Sheet process profiles &gt; Standard boxes</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/add_glue_flap.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&rsquo;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_glue_flap&rdquo;}.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;add_glue_flap&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>def</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>A feature definition: its type and that type&rsquo;s fields. model_reference {&ldquo;feature&rdquo;: &ldquo;&lt;type&gt;&rdquo;} gives a type&rsquo;s fields and an example definition.</td>
+			</tr>
+			<tr>
+					<td><code>inset</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>How far the flap keeps in from each end of the edge, mm; 0 when left out; minimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>taper</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>How far each end slants in, degrees; 15 when left out; minimum: <code>0</code>; maximum: <code>60</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-def">Structure: <code>def</code><span class="hx:absolute hx:-mt-20" id="structure-def"></span>
+    <a href="#structure-def" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>type</code> — <code>string</code> (required in this object): The feature type; enum: <code>[&quot;sketch&quot;, &quot;extrude&quot;, &quot;fillet&quot;, &quot;chamfer&quot;, &quot;shell&quot;, &quot;draft&quot;, &quot;offset_face&quot;, &quot;delete_face&quot;, &quot;replace_face&quot;, &quot;split_body&quot;, &quot;split_face&quot;, &quot;construction_plane&quot;, &quot;construction_axis&quot;, &quot;construction_point&quot;, &quot;base&quot;, &quot;revolve&quot;, &quot;hole&quot;, &quot;thread&quot;, &quot;rectangular_pattern&quot;, &quot;circular_pattern&quot;, &quot;path_pattern&quot;, &quot;mirror&quot;, &quot;combine&quot;, &quot;move&quot;, &quot;align&quot;, &quot;scale&quot;, &quot;box&quot;, &quot;cylinder&quot;, &quot;sphere&quot;, &quot;torus&quot;, &quot;sweep&quot;, &quot;loft&quot;, &quot;pipe&quot;, &quot;coil&quot;, &quot;rib&quot;, &quot;web&quot;, &quot;component_from_bodies&quot;, &quot;move_occurrence&quot;, &quot;capture_position&quot;, &quot;helix&quot;, &quot;joint&quot;, &quot;as_built_joint&quot;, &quot;joint_origin&quot;, &quot;rigid_group&quot;, &quot;constraint_set&quot;, &quot;placeholder&quot;, &quot;pattern_at_points&quot;, &quot;sheet_rules&quot;, &quot;sheet_face&quot;, &quot;sheet_flange&quot;, &quot;sheet_bend&quot;, &quot;sheet_fold&quot;, &quot;sheet_corner_round&quot;, &quot;sheet_corner_chamfer&quot;, &quot;sheet_unfold&quot;, &quot;sheet_refold&quot;, &quot;sheet_cut&quot;, &quot;remove_body&quot;, &quot;sheet_corner_relief&quot;, &quot;derive&quot;, &quot;derived_part&quot;, &quot;bound_length&quot;, &quot;sheet_contour&quot;, &quot;sheet_perforate&quot;, &quot;sheet_convert&quot;, &quot;motion_link&quot;, &quot;emboss&quot;, &quot;bounding_solid&quot;, &quot;boundary_fill&quot;, &quot;mesh_convert&quot;, &quot;patch&quot;, &quot;stitch&quot;, &quot;thicken&quot;, &quot;offset_surface&quot;, &quot;ruled_surface&quot;, &quot;extend_surface&quot;, &quot;trim_surface&quot;, &quot;untrim_surface&quot;, &quot;unstitch&quot;, &quot;reverse_normal&quot;, &quot;blend_surface&quot;, &quot;boundary_surface&quot;, &quot;match_surface&quot;, &quot;fair_surface&quot;, &quot;plastic_rule&quot;, &quot;boss&quot;, &quot;lip&quot;, &quot;groove&quot;, &quot;snap_fit&quot;, &quot;rest&quot;, &quot;body_transfer&quot;, &quot;gear&quot;, &quot;move_face&quot;, &quot;scale_pattern&quot;, &quot;pulley&quot;, &quot;printable_bearing&quot;, &quot;dogbone&quot;, &quot;mortise_tenon&quot;, &quot;envelope&quot;, &quot;intersection_curve&quot;, &quot;spatial_sketch&quot;, &quot;flex&quot;, &quot;coordinate_system&quot;, &quot;helix_curve&quot;, &quot;form&quot;, &quot;edge_frame&quot;, &quot;fill_cavity&quot;, &quot;press_pull&quot;, &quot;finger_joint&quot;, &quot;t_nut_slot&quot;, &quot;flat_pack&quot;, &quot;panelize&quot;, &quot;mesh_decimate&quot;, &quot;mesh_repair&quot;, &quot;mesh_remove&quot;, &quot;mesh_segment&quot;, &quot;mesh_fit_surface&quot;, &quot;cone&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_glue_flap&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;def&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">1.5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;boundary&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;curve&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;segment&#34;</span>: <span style="color:#e6db74">&#34;c6[c5,c7]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F2&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;sketch&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;panel&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;slot&#34;</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;length&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;tangent&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;position&#34;</span>: <span style="color:#e6db74">&#34;inside&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;sheet_flange&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;taper&#34;</span>: <span style="color:#ae81ff">15</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange&#39;s profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_glue_flap\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_glue_flap&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;def&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">1.5</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;boundary&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;curve&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;segment&#34;</span>: <span style="color:#e6db74">&#34;c6[c5,c7]&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F2&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;sketch&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;panel&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;slot&#34;</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;length&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;tangent&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;position&#34;</span>: <span style="color:#e6db74">&#34;inside&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;sheet_flange&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;taper&#34;</span>: <span style="color:#ae81ff">15</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;add_glue_flap&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;def&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature definition: its type and that type&#39;s fields. model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;} gives a type&#39;s fields and an example definition.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The feature type&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;extrude&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;fillet&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;shell&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;draft&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;offset_face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;delete_face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;replace_face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;split_body&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;split_face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;construction_plane&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;construction_axis&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;construction_point&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;base&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;revolve&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;hole&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;thread&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rectangular_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;circular_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;path_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mirror&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;combine&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;move&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;align&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;scale&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;box&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cylinder&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sphere&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;torus&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sweep&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;loft&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;pipe&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;coil&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rib&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;web&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;component_from_bodies&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;move_occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;capture_position&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;helix&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;as_built_joint&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;joint_origin&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rigid_group&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;constraint_set&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;placeholder&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;pattern_at_points&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_rules&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_flange&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_bend&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_fold&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_corner_round&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_corner_chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_unfold&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_refold&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_cut&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;remove_body&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_corner_relief&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;derive&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;derived_part&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;bound_length&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_contour&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_perforate&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sheet_convert&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;motion_link&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;emboss&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;bounding_solid&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;boundary_fill&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mesh_convert&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;patch&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;stitch&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;thicken&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;offset_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;ruled_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;extend_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;trim_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;untrim_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;unstitch&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;reverse_normal&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;blend_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;boundary_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;match_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;fair_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;plastic_rule&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;boss&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;lip&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;groove&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;snap_fit&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;rest&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;body_transfer&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;gear&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;move_face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;scale_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;pulley&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;printable_bearing&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;dogbone&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mortise_tenon&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;envelope&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;intersection_curve&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;spatial_sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;flex&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;coordinate_system&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;helix_curve&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;form&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;edge_frame&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;fill_cavity&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;press_pull&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;finger_joint&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;t_nut_slot&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;flat_pack&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;panelize&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mesh_decimate&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mesh_repair&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mesh_remove&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mesh_segment&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mesh_fit_surface&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cone&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;x-mitcad-reference&#34;</span>: <span style="color:#e6db74">&#34;model_reference {\&#34;feature\&#34;: \&#34;&lt;type&gt;\&#34;}&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;inset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the flap keeps in from each end of the edge, mm; 0 when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;taper&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far each end slants in, degrees; 15 when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">60</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;def&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;add_glue_flap&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;def is a sheet_flange definition (model_reference {\&#34;feature\&#34;: \&#34;sheet_flange\&#34;}).&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="standard-boxes">Standard boxes<span class="hx:absolute hx:-mt-20" id="standard-boxes"></span>
+    <a href="#standard-boxes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_standard_box&#34;</span>,<span style="color:#f92672">&#34;style&#34;</span>:<span style="color:#e6db74">&#34;fefco_0201&#34;</span>,<span style="color:#f92672">&#34;length&#34;</span>:<span style="color:#ae81ff">300</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">200</span>,<span style="color:#f92672">&#34;height&#34;</span>:<span style="color:#ae81ff">150</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;board&#34;</span>:<span style="color:#e6db74">&#34;c_flute&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>A board box of a standard style from its options (<code>sheet_process.rs</code>):
-board rules (<code>process</code> <code>board</code>, a measured <code>bend_deduction</code>), the blank's
+board rules (<code>process</code> <code>board</code>, a measured <code>bend_deduction</code>), the blank&rsquo;s
 outline as a sketch, its creases as another, a Face of the blank and a
-Fold at every crease, and the Flat Pattern item; one undo step &quot;Standard
-Box&quot;. The answer names the <code>rules</code>, <code>outline</code>, <code>creases</code>, <code>face</code>, <code>body</code>
+Fold at every crease, and the Flat Pattern item; one undo step &ldquo;Standard
+Box&rdquo;. The answer names the <code>rules</code>, <code>outline</code>, <code>creases</code>, <code>face</code>, <code>body</code>
 and <code>folds</code>. <code>length</code>, <code>width</code> and <code>height</code> are inside sizes, mm. The board
-is <code>board</code>, one of <code>sheet_process</code>'s <code>boards</code> (folding carton 0.5 mm, E, B,
+is <code>board</code>, one of <code>sheet_process</code>&rsquo;s <code>boards</code> (folding carton 0.5 mm, E, B,
 C flute and BC double wall corrugated board, corrugated polypropylene 3, 4
 and 5 mm), whose thickness, flute and crease deduction are taken unless
 <code>thickness</code>, <code>flute</code> or <code>deduction</code> are given (the deductions are starting
 values: calibrate them from a folded sample); without a board, <code>thickness</code>
 is needed and the deduction defaults to the thickness. <code>radius</code> (the
-creases' inside radius) defaults to an eighth of the thickness,
+creases&rsquo; inside radius) defaults to an eighth of the thickness,
 <code>glue_flap</code> to 30 mm, <code>tuck</code> to a third of the height, at most 20 mm.
 <code>&quot;folded&quot;: false</code> leaves the blank flat with its creases.</p>
 <p>Styles: <code>fefco_0201</code>, the regular slotted box (four flaps at each end,
@@ -388,55 +828,82 @@ end carton (a closing panel with its tuck at the top of one long side and
 at the bottom of the other, dust flaps on the short sides: its tuck and
 lock flaps). The blank (<code>blank</code>): the four side panels along x (short,
 long, short, long) and the glue flap after the last; creases fold at their
-middle, so two creases are a wall's straight plus one allowance apart; the
-long panels' end creases lie a thickness further out than the short
-panels', so their flaps fold over the short panels'; the glue flap folds
-under the first panel's free edge and touches it inside; slots between
-the flaps are a thickness wider than the creases' strips. The folds run:
-the short panels' flaps, then the long panels' (a stack outermost first,
+middle, so two creases are a wall&rsquo;s straight plus one allowance apart; the
+long panels&rsquo; end creases lie a thickness further out than the short
+panels&rsquo;, so their flaps fold over the short panels&rsquo;; the glue flap folds
+under the first panel&rsquo;s free edge and touches it inside; slots between
+the flaps are a thickness wider than the creases&rsquo; strips. The folds run:
+the short panels&rsquo; flaps, then the long panels&rsquo; (a stack outermost first,
 tucks before their closing panels), the glue flap, then the walls from the
-far end, so that each crease lies on the flat remainder of the blank's
-panel when it folds and no earlier bend's seam lies past a crease outside
+far end, so that each crease lies on the flat remainder of the blank&rsquo;s
+panel when it folds and no earlier bend&rsquo;s seam lies past a crease outside
 its ends (a fold refuses that). The slots reach half a crease strip into
-the band, and the walls' creases run past the blank at both ends, through
-the slots, so the whole side past a wall's crease folds with it. Sheets
+the band, and the walls&rsquo; creases run past the blank at both ends, through
+the slots, so the whole side past a wall&rsquo;s crease folds with it. Sheets
 that lie against each other in the folded box keep a seam gap (a tenth of
 the thickness, at least 0.05 mm), since a sheet body holds no two walls
-touching over a face: the long panels' flaps over the short panels', the
+touching over a face: the long panels&rsquo; flaps over the short panels&rsquo;, the
 glue flap inside the first panel, a tuck inside its wall. The first
-panel's flaps keep half a slot off its free edge, the glue flap and its
-crease a thickness clear of the flaps' creases, and a tuck end's dust flaps
+panel&rsquo;s flaps keep half a slot off its free edge, the glue flap and its
+crease a thickness clear of the flaps&rsquo; creases, and a tuck end&rsquo;s dust flaps
 clear of the tucks. Flaps that touch each other or a panel
 (the glue flap, a tuck inside the opposite wall) build: <code>cli.sheet_board_box</code>
 and <code>cli.sheet_board_polypropylene</code> fold and unfold both styles. Its options
 are kept in its rules (<code>standard_box</code>: style, sizes, board and the rest but
 <code>folded</code> and <code>component</code>), so the box is a part with options:</p>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;edit_standard_box&quot;,&quot;rules&quot;:&quot;F1&quot;,&quot;height&quot;:200}
-</code></pre>
-<p><code>edit_standard_box</code> makes the box's rules, blank outline and creases again
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;edit_standard_box&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;height&#34;</span>:<span style="color:#ae81ff">200</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>edit_standard_box</code> makes the box&rsquo;s rules, blank outline and creases again
 from its options with those given changed (null takes an option away),
-one undo step &quot;Edit Standard Box&quot;; its Face and Folds name the same curves
-and follow. Options that change the blank's shape (another style) are
-refused: &quot;these options change the shape of the box's blank: make the box
-again&quot;. With <code>&quot;component&quot;: true</code>, <code>add_standard_box</code> makes the box in a new
+one undo step &ldquo;Edit Standard Box&rdquo;; its Face and Folds name the same curves
+and follow. Options that change the blank&rsquo;s shape (another style) are
+refused: &ldquo;these options change the shape of the box&rsquo;s blank: make the box
+again&rdquo;. With <code>&quot;component&quot;: true</code>, <code>add_standard_box</code> makes the box in a new
 component of its own, activated (<code>FEFCO 0201 Box</code>, <code>ECMA A20 Carton</code>): a
 part to save into a library; the answer names it as <code>component</code>.</p>
 <p>A <strong>Glue Flap</strong> is a Flange whose wall is tapered, as glue flaps are:</p>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;add_glue_flap&quot;,&quot;taper&quot;:15,&quot;inset&quot;:2,&quot;def&quot;:{&quot;type&quot;:&quot;sheet_flange&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
- &quot;boundary&quot;:{&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},&quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c6[c5,c7]&quot;}},
- &quot;angle&quot;:1.5707963267948966,&quot;length&quot;:{&quot;mode&quot;:&quot;tangent&quot;,&quot;value&quot;:30},&quot;position&quot;:&quot;inside&quot;}}
-</code></pre>
-<p><code>add_glue_flap</code> makes the flange's profile sketch on its wall
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_glue_flap&#34;</span>,<span style="color:#f92672">&#34;taper&#34;</span>:<span style="color:#ae81ff">15</span>,<span style="color:#f92672">&#34;inset&#34;</span>:<span style="color:#ae81ff">2</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_flange&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;boundary&#34;</span>:{<span style="color:#f92672">&#34;panel&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},<span style="color:#f92672">&#34;curve&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sketch&#34;</span>,<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,<span style="color:#f92672">&#34;segment&#34;</span>:<span style="color:#e6db74">&#34;c6[c5,c7]&#34;</span>}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;angle&#34;</span>:<span style="color:#ae81ff">1.5707963267948966</span>,<span style="color:#f92672">&#34;length&#34;</span>:{<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;tangent&#34;</span>,<span style="color:#f92672">&#34;value&#34;</span>:<span style="color:#ae81ff">30</span>},<span style="color:#f92672">&#34;position&#34;</span>:<span style="color:#e6db74">&#34;inside&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>add_glue_flap</code> makes the flange&rsquo;s profile sketch on its wall
 (<code>sheet_flange_profile</code>), turns its rectangle into a trapezoid (its root
 along the edge <code>inset</code>, default 0, in from each end, its sides slanting in
 by <code>taper</code> degrees, default 15, 0 to 60) and adds the flange with that
-<code>profile</code>, one undo step &quot;Glue Flap&quot;; the answer has the flange's <code>uid</code> and
+<code>profile</code>, one undo step &ldquo;Glue Flap&rdquo;; the answer has the flange&rsquo;s <code>uid</code> and
 its <code>profile</code>. A taper and inset that leave no flap are refused in words.
 OCCT: <code>cli.sheet_glue_flap</code>; a <strong>reverse crease</strong> is a fold whose inside is on the
-sheet's back: its crease row is matched as <code>inner</code>/<code>outer</code> by its side, and
+sheet&rsquo;s back: its crease row is matched as <code>inner</code>/<code>outer</code> by its side, and
 the die line writes it on <code>CREASE_REVERSE</code>.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

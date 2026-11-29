@@ -8,15 +8,448 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_analysis – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_analysis.html" itemprop="url" />
+<title>edit_analysis – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Commands &gt; Analyses
+Schema-only JSON Native command JSON Schema Replaces an analysis’ definition (section, print or draft). Its reference: model_reference {“command”: “edit_analysis”}.
+Field Type Required here Description / constraints cmd &#34;edit_analysis&#34; Yes def object | object | object Yes What the analysis is, by its type: section, print or draft name string Yes The analysis by its name; minLength: 1 visible boolean No Shows it (hiding the others) or hides it; as it was when left out Structure: def oneOf 1 — object: The bodies cut at a plane: the side the section’s normal points to is cut away angle — number: How far the plane is turned about axis before the offset, radians, right-handed; default: 0 axis — string \| object: The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (“xy”, “xz”, “yz”, “x”, “y”, “z”), a construction feature “F5”, or an object such as {“body”, “face”}, {“body”, “edge”} or {“sketch”, “curve”} (model_reference {“section”: “Geometric references”}) axis_occurrence — string: The axis’ occurrence, a path from the root flip — boolean: The other side is cut away; default: false occurrence — string: The plane’s occurrence, a path from the root (O1/O4) offset — number: How far the section is from the plane along its normal, mm; default: 0 plane — string \| object (required in this object): The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (“xy”, “xz”, “yz”, “x”, “y”, “z”), a construction feature “F5”, or an object such as {“body”, “face”}, {“body”, “edge”} or {“sketch”, “curve”} (model_reference {“section”: “Geometric references”}) type — &#34;section&#34; (required in this object) oneOf 2 — object: Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one) bed_face — object: A planar face of one of the bodies on the bed, {“body”, “face”}; it only sets the direction bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1 Array item — string estimate — object: The print estimate enabled — boolean: The estimate is made; default: true filament_diameter — number: mm (default 1.75); exclusiveMinimum: 0 infill — number: A fraction; default: 0.15; minimum: 0; maximum: 1 layer_height — number: mm (default 0.2); exclusiveMinimum: 0 line_width — number: mm (default 0.4); exclusiveMinimum: 0 material — string \| null: A material by its id (pla) or name; null: each body’s own, else PLA price_per_kg — number \| null: Null: no cost top_bottom_layers — integer: default: 4; minimum: 0 walls — integer: default: 2; minimum: 0 min_gap — object: Narrow gaps between the bodies enabled — boolean: The check is made; default: true gap — number \| null: Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3 overhang — object: Overhangs angle — number: Faces steeper than this from the vertical, degrees; default: 45; minimum: 0; maximum: 90 enabled — boolean: The check is made; default: true thin_wall — object: Thin walls enabled — boolean: The check is made; default: true minimum — number: Walls thinner than this, mm (default 0.8); exclusiveMinimum: 0 type — &#34;print&#34; (required in this object) oneOf 3 — object: The bodies’ faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half) angle — number: The least draft a face needs, degrees; default: 1; minimum: 0; exclusiveMaximum: 90 bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1 Array item — string flip — boolean: The pull direction reversed; default: false occurrence — string: The pull reference’s occurrence, a path from the root (O1/O4) pull — string \| object \| null: The pull direction: a plane’s normal (an origin or construction plane, a planar face) or a line’s direction (an origin or construction axis, a straight edge, a sketch line); null: the design’s &#43;Z (model_reference {“section”: “Geometric references”}) type — &#34;draft&#34; (required in this object) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_analysis&#34;, &#34;def&#34;: { &#34;flip&#34;: true, &#34;offset&#34;: 20, &#34;plane&#34;: &#34;xz&#34;, &#34;type&#34;: &#34;section&#34; }, &#34;name&#34;: &#34;Section1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Replaces an analysis&#39; definition (section, print or draft). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_analysis\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_analysis&#34;, &#34;def&#34;: { &#34;flip&#34;: true, &#34;offset&#34;: 20, &#34;plane&#34;: &#34;xz&#34;, &#34;type&#34;: &#34;section&#34; }, &#34;name&#34;: &#34;Section1&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_analysis&#34; }, &#34;def&#34;: { &#34;description&#34;: &#34;What the analysis is, by its type: section, print or draft&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bodies cut at a plane: the side the section&#39;s normal points to is cut away&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How far the plane is turned about axis before the offset, radians, right-handed&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;axis&#34;: { &#34;description&#34;: &#34;The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;axis_occurrence&#34;: { &#34;description&#34;: &#34;The axis&#39; occurrence, a path from the root&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The other side is cut away&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The plane&#39;s occurrence, a path from the root (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How far the section is from the plane along its normal, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;type&#34;: { &#34;const&#34;: &#34;section&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;plane&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)&#34;, &#34;properties&#34;: { &#34;bed_face&#34;: { &#34;description&#34;: &#34;A planar face of one of the bodies on the bed, {\&#34;body\&#34;, \&#34;face\&#34;}; it only sets the direction&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;estimate&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The print estimate&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The estimate is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;filament_diameter&#34;: { &#34;description&#34;: &#34;mm (default 1.75)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;infill&#34;: { &#34;default&#34;: 0.15, &#34;description&#34;: &#34;A fraction&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;layer_height&#34;: { &#34;description&#34;: &#34;mm (default 0.2)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;line_width&#34;: { &#34;description&#34;: &#34;mm (default 0.4)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;material&#34;: { &#34;description&#34;: &#34;A material by its id (pla) or name; null: each body&#39;s own, else PLA&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;price_per_kg&#34;: { &#34;description&#34;: &#34;Null: no cost&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;top_bottom_layers&#34;: { &#34;default&#34;: 4, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;walls&#34;: { &#34;default&#34;: 2, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;min_gap&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Narrow gaps between the bodies&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;overhang&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Overhangs&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 45, &#34;description&#34;: &#34;Faces steeper than this from the vertical, degrees&#34;, &#34;maximum&#34;: 90, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;thin_wall&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Thin walls&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;minimum&#34;: { &#34;description&#34;: &#34;Walls thinner than this, mm (default 0.8)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: { &#34;const&#34;: &#34;print&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bodies&#39; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 1, &#34;description&#34;: &#34;The least draft a face needs, degrees&#34;, &#34;exclusiveMaximum&#34;: 90, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The pull direction reversed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The pull reference&#39;s occurrence, a path from the root (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;pull&#34;: { &#34;description&#34;: &#34;The pull direction: a plane&#39;s normal (an origin or construction plane, a planar face) or a line&#39;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#39;s &#43;Z (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34;, &#34;null&#34; ] }, &#34;type&#34;: { &#34;const&#34;: &#34;draft&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;type&#34;: &#34;object&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The analysis by its name&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;visible&#34;: { &#34;description&#34;: &#34;Shows it (hiding the others) or hides it; as it was when left out&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;def&#34; ], &#34;title&#34;: &#34;edit_analysis&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_analysis.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_analysis">
+<meta property="og:title" content="edit_analysis">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Commands &gt; Analyses
+Schema-only JSON
+
+Native command JSON Schema
+    Replaces an analysis&rsquo; definition (section, print or draft). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_analysis&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_analysis&quot;
+					Yes
+					
+			
+			
+					def
+					object | object | object
+					Yes
+					What the analysis is, by its type: section, print or draft
+			
+			
+					name
+					string
+					Yes
+					The analysis by its name; minLength: 1
+			
+			
+					visible
+					boolean
+					No
+					Shows it (hiding the others) or hides it; as it was when left out
+			
+	
+
+Structure: def
+    
+oneOf 1 — object: The bodies cut at a plane: the side the section&rsquo;s normal points to is cut away
+
+angle — number: How far the plane is turned about axis before the offset, radians, right-handed; default: 0
+axis — string \| object: The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (&ldquo;xy&rdquo;, &ldquo;xz&rdquo;, &ldquo;yz&rdquo;, &ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;), a construction feature &ldquo;F5&rdquo;, or an object such as {&ldquo;body&rdquo;, &ldquo;face&rdquo;}, {&ldquo;body&rdquo;, &ldquo;edge&rdquo;} or {&ldquo;sketch&rdquo;, &ldquo;curve&rdquo;} (model_reference {&ldquo;section&rdquo;: &ldquo;Geometric references&rdquo;})
+axis_occurrence — string: The axis&rsquo; occurrence, a path from the root
+flip — boolean: The other side is cut away; default: false
+occurrence — string: The plane&rsquo;s occurrence, a path from the root (O1/O4)
+offset — number: How far the section is from the plane along its normal, mm; default: 0
+plane — string \| object (required in this object): The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (&ldquo;xy&rdquo;, &ldquo;xz&rdquo;, &ldquo;yz&rdquo;, &ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;), a construction feature &ldquo;F5&rdquo;, or an object such as {&ldquo;body&rdquo;, &ldquo;face&rdquo;}, {&ldquo;body&rdquo;, &ldquo;edge&rdquo;} or {&ldquo;sketch&rdquo;, &ldquo;curve&rdquo;} (model_reference {&ldquo;section&rdquo;: &ldquo;Geometric references&rdquo;})
+type — &quot;section&quot; (required in this object)
+
+
+oneOf 2 — object: Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)
+
+bed_face — object: A planar face of one of the bodies on the bed, {&ldquo;body&rdquo;, &ldquo;face&rdquo;}; it only sets the direction
+bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1
+
+Array item — string
+
+
+estimate — object: The print estimate
+
+enabled — boolean: The estimate is made; default: true
+filament_diameter — number: mm (default 1.75); exclusiveMinimum: 0
+infill — number: A fraction; default: 0.15; minimum: 0; maximum: 1
+layer_height — number: mm (default 0.2); exclusiveMinimum: 0
+line_width — number: mm (default 0.4); exclusiveMinimum: 0
+material — string \| null: A material by its id (pla) or name; null: each body&rsquo;s own, else PLA
+price_per_kg — number \| null: Null: no cost
+top_bottom_layers — integer: default: 4; minimum: 0
+walls — integer: default: 2; minimum: 0
+
+
+min_gap — object: Narrow gaps between the bodies
+
+enabled — boolean: The check is made; default: true
+gap — number \| null: Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3
+
+
+overhang — object: Overhangs
+
+angle — number: Faces steeper than this from the vertical, degrees; default: 45; minimum: 0; maximum: 90
+enabled — boolean: The check is made; default: true
+
+
+thin_wall — object: Thin walls
+
+enabled — boolean: The check is made; default: true
+minimum — number: Walls thinner than this, mm (default 0.8); exclusiveMinimum: 0
+
+
+type — &quot;print&quot; (required in this object)
+
+
+oneOf 3 — object: The bodies&rsquo; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)
+
+angle — number: The least draft a face needs, degrees; default: 1; minimum: 0; exclusiveMaximum: 90
+bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1
+
+Array item — string
+
+
+flip — boolean: The pull direction reversed; default: false
+occurrence — string: The pull reference&rsquo;s occurrence, a path from the root (O1/O4)
+pull — string \| object \| null: The pull direction: a plane&rsquo;s normal (an origin or construction plane, a planar face) or a line&rsquo;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&rsquo;s &#43;Z (model_reference {&ldquo;section&rdquo;: &ldquo;Geometric references&rdquo;})
+type — &quot;draft&quot; (required in this object)
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;edit_analysis&#34;,
+    &#34;def&#34;: {
+      &#34;flip&#34;: true,
+      &#34;offset&#34;: 20,
+      &#34;plane&#34;: &#34;xz&#34;,
+      &#34;type&#34;: &#34;section&#34;
+    },
+    &#34;name&#34;: &#34;Section1&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Replaces an analysis&#39; definition (section, print or draft). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_analysis\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;edit_analysis&#34;,
+      &#34;def&#34;: {
+        &#34;flip&#34;: true,
+        &#34;offset&#34;: 20,
+        &#34;plane&#34;: &#34;xz&#34;,
+        &#34;type&#34;: &#34;section&#34;
+      },
+      &#34;name&#34;: &#34;Section1&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_analysis&#34;
+    },
+    &#34;def&#34;: {
+      &#34;description&#34;: &#34;What the analysis is, by its type: section, print or draft&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;description&#34;: &#34;The bodies cut at a plane: the side the section&#39;s normal points to is cut away&#34;,
+          &#34;properties&#34;: {
+            &#34;angle&#34;: {
+              &#34;default&#34;: 0,
+              &#34;description&#34;: &#34;How far the plane is turned about axis before the offset, radians, right-handed&#34;,
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;axis&#34;: {
+              &#34;description&#34;: &#34;The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;,
+              &#34;type&#34;: [
+                &#34;string&#34;,
+                &#34;object&#34;
+              ]
+            },
+            &#34;axis_occurrence&#34;: {
+              &#34;description&#34;: &#34;The axis&#39; occurrence, a path from the root&#34;,
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;flip&#34;: {
+              &#34;default&#34;: false,
+              &#34;description&#34;: &#34;The other side is cut away&#34;,
+              &#34;type&#34;: &#34;boolean&#34;
+            },
+            &#34;occurrence&#34;: {
+              &#34;description&#34;: &#34;The plane&#39;s occurrence, a path from the root (O1/O4)&#34;,
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;offset&#34;: {
+              &#34;default&#34;: 0,
+              &#34;description&#34;: &#34;How far the section is from the plane along its normal, mm&#34;,
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;plane&#34;: {
+              &#34;description&#34;: &#34;The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;,
+              &#34;type&#34;: [
+                &#34;string&#34;,
+                &#34;object&#34;
+              ]
+            },
+            &#34;type&#34;: {
+              &#34;const&#34;: &#34;section&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;type&#34;,
+            &#34;plane&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        },
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;description&#34;: &#34;Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)&#34;,
+          &#34;properties&#34;: {
+            &#34;bed_face&#34;: {
+              &#34;description&#34;: &#34;A planar face of one of the bodies on the bed, {\&#34;body\&#34;, \&#34;face\&#34;}; it only sets the direction&#34;,
+              &#34;type&#34;: &#34;object&#34;
+            },
+            &#34;bodies&#34;: {
+              &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;,
+              &#34;items&#34;: {
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;minItems&#34;: 1,
+              &#34;type&#34;: &#34;array&#34;
+            },
+            &#34;estimate&#34;: {
+              &#34;additionalProperties&#34;: false,
+              &#34;description&#34;: &#34;The print estimate&#34;,
+              &#34;properties&#34;: {
+                &#34;enabled&#34;: {
+                  &#34;default&#34;: true,
+                  &#34;description&#34;: &#34;The estimate is made&#34;,
+                  &#34;type&#34;: &#34;boolean&#34;
+                },
+                &#34;filament_diameter&#34;: {
+                  &#34;description&#34;: &#34;mm (default 1.75)&#34;,
+                  &#34;exclusiveMinimum&#34;: 0,
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;infill&#34;: {
+                  &#34;default&#34;: 0.15,
+                  &#34;description&#34;: &#34;A fraction&#34;,
+                  &#34;maximum&#34;: 1,
+                  &#34;minimum&#34;: 0,
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;layer_height&#34;: {
+                  &#34;description&#34;: &#34;mm (default 0.2)&#34;,
+                  &#34;exclusiveMinimum&#34;: 0,
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;line_width&#34;: {
+                  &#34;description&#34;: &#34;mm (default 0.4)&#34;,
+                  &#34;exclusiveMinimum&#34;: 0,
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;material&#34;: {
+                  &#34;description&#34;: &#34;A material by its id (pla) or name; null: each body&#39;s own, else PLA&#34;,
+                  &#34;type&#34;: [
+                    &#34;string&#34;,
+                    &#34;null&#34;
+                  ]
+                },
+                &#34;price_per_kg&#34;: {
+                  &#34;description&#34;: &#34;Null: no cost&#34;,
+                  &#34;type&#34;: [
+                    &#34;number&#34;,
+                    &#34;null&#34;
+                  ]
+                },
+                &#34;top_bottom_layers&#34;: {
+                  &#34;default&#34;: 4,
+                  &#34;minimum&#34;: 0,
+                  &#34;type&#34;: &#34;integer&#34;
+                },
+                &#34;walls&#34;: {
+                  &#34;default&#34;: 2,
+                  &#34;minimum&#34;: 0,
+                  &#34;type&#34;: &#34;integer&#34;
+                }
+              },
+              &#34;type&#34;: &#34;object&#34;
+            },
+            &#34;min_gap&#34;: {
+              &#34;additionalProperties&#34;: false,
+              &#34;description&#34;: &#34;Narrow gaps between the bodies&#34;,
+              &#34;properties&#34;: {
+                &#34;enabled&#34;: {
+                  &#34;default&#34;: true,
+                  &#34;description&#34;: &#34;The check is made&#34;,
+                  &#34;type&#34;: &#34;boolean&#34;
+                },
+                &#34;gap&#34;: {
+                  &#34;description&#34;: &#34;Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3&#34;,
+                  &#34;type&#34;: [
+                    &#34;number&#34;,
+                    &#34;null&#34;
+                  ]
+                }
+              },
+              &#34;type&#34;: &#34;object&#34;
+            },
+            &#34;overhang&#34;: {
+              &#34;additionalProperties&#34;: false,
+              &#34;description&#34;: &#34;Overhangs&#34;,
+              &#34;properties&#34;: {
+                &#34;angle&#34;: {
+                  &#34;default&#34;: 45,
+                  &#34;description&#34;: &#34;Faces steeper than this from the vertical, degrees&#34;,
+                  &#34;maximum&#34;: 90,
+                  &#34;minimum&#34;: 0,
+                  &#34;type&#34;: &#34;number&#34;
+                },
+                &#34;enabled&#34;: {
+                  &#34;default&#34;: true,
+                  &#34;description&#34;: &#34;The check is made&#34;,
+                  &#34;type&#34;: &#34;boolean&#34;
+                }
+              },
+              &#34;type&#34;: &#34;object&#34;
+            },
+            &#34;thin_wall&#34;: {
+              &#34;additionalProperties&#34;: false,
+              &#34;description&#34;: &#34;Thin walls&#34;,
+              &#34;properties&#34;: {
+                &#34;enabled&#34;: {
+                  &#34;default&#34;: true,
+                  &#34;description&#34;: &#34;The check is made&#34;,
+                  &#34;type&#34;: &#34;boolean&#34;
+                },
+                &#34;minimum&#34;: {
+                  &#34;description&#34;: &#34;Walls thinner than this, mm (default 0.8)&#34;,
+                  &#34;exclusiveMinimum&#34;: 0,
+                  &#34;type&#34;: &#34;number&#34;
+                }
+              },
+              &#34;type&#34;: &#34;object&#34;
+            },
+            &#34;type&#34;: {
+              &#34;const&#34;: &#34;print&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;type&#34;,
+            &#34;bodies&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        },
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;description&#34;: &#34;The bodies&#39; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)&#34;,
+          &#34;properties&#34;: {
+            &#34;angle&#34;: {
+              &#34;default&#34;: 1,
+              &#34;description&#34;: &#34;The least draft a face needs, degrees&#34;,
+              &#34;exclusiveMaximum&#34;: 90,
+              &#34;minimum&#34;: 0,
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;bodies&#34;: {
+              &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;,
+              &#34;items&#34;: {
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;minItems&#34;: 1,
+              &#34;type&#34;: &#34;array&#34;
+            },
+            &#34;flip&#34;: {
+              &#34;default&#34;: false,
+              &#34;description&#34;: &#34;The pull direction reversed&#34;,
+              &#34;type&#34;: &#34;boolean&#34;
+            },
+            &#34;occurrence&#34;: {
+              &#34;description&#34;: &#34;The pull reference&#39;s occurrence, a path from the root (O1/O4)&#34;,
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;pull&#34;: {
+              &#34;description&#34;: &#34;The pull direction: a plane&#39;s normal (an origin or construction plane, a planar face) or a line&#39;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#39;s &#43;Z (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;,
+              &#34;type&#34;: [
+                &#34;string&#34;,
+                &#34;object&#34;,
+                &#34;null&#34;
+              ]
+            },
+            &#34;type&#34;: {
+              &#34;const&#34;: &#34;draft&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;type&#34;,
+            &#34;bodies&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;The analysis by its name&#34;,
+      &#34;minLength&#34;: 1,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;visible&#34;: {
+      &#34;description&#34;: &#34;Shows it (hiding the others) or hides it; as it was when left out&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;name&#34;,
+    &#34;def&#34;
+  ],
+  &#34;title&#34;: &#34;edit_analysis&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +462,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_analysis">
+	<meta itemprop="name" content="edit_analysis">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Commands &gt; Analyses
+Schema-only JSON Native command JSON Schema Replaces an analysis’ definition (section, print or draft). Its reference: model_reference {“command”: “edit_analysis”}.
+Field Type Required here Description / constraints cmd &#34;edit_analysis&#34; Yes def object | object | object Yes What the analysis is, by its type: section, print or draft name string Yes The analysis by its name; minLength: 1 visible boolean No Shows it (hiding the others) or hides it; as it was when left out Structure: def oneOf 1 — object: The bodies cut at a plane: the side the section’s normal points to is cut away angle — number: How far the plane is turned about axis before the offset, radians, right-handed; default: 0 axis — string \| object: The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (“xy”, “xz”, “yz”, “x”, “y”, “z”), a construction feature “F5”, or an object such as {“body”, “face”}, {“body”, “edge”} or {“sketch”, “curve”} (model_reference {“section”: “Geometric references”}) axis_occurrence — string: The axis’ occurrence, a path from the root flip — boolean: The other side is cut away; default: false occurrence — string: The plane’s occurrence, a path from the root (O1/O4) offset — number: How far the section is from the plane along its normal, mm; default: 0 plane — string \| object (required in this object): The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (“xy”, “xz”, “yz”, “x”, “y”, “z”), a construction feature “F5”, or an object such as {“body”, “face”}, {“body”, “edge”} or {“sketch”, “curve”} (model_reference {“section”: “Geometric references”}) type — &#34;section&#34; (required in this object) oneOf 2 — object: Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one) bed_face — object: A planar face of one of the bodies on the bed, {“body”, “face”}; it only sets the direction bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1 Array item — string estimate — object: The print estimate enabled — boolean: The estimate is made; default: true filament_diameter — number: mm (default 1.75); exclusiveMinimum: 0 infill — number: A fraction; default: 0.15; minimum: 0; maximum: 1 layer_height — number: mm (default 0.2); exclusiveMinimum: 0 line_width — number: mm (default 0.4); exclusiveMinimum: 0 material — string \| null: A material by its id (pla) or name; null: each body’s own, else PLA price_per_kg — number \| null: Null: no cost top_bottom_layers — integer: default: 4; minimum: 0 walls — integer: default: 2; minimum: 0 min_gap — object: Narrow gaps between the bodies enabled — boolean: The check is made; default: true gap — number \| null: Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3 overhang — object: Overhangs angle — number: Faces steeper than this from the vertical, degrees; default: 45; minimum: 0; maximum: 90 enabled — boolean: The check is made; default: true thin_wall — object: Thin walls enabled — boolean: The check is made; default: true minimum — number: Walls thinner than this, mm (default 0.8); exclusiveMinimum: 0 type — &#34;print&#34; (required in this object) oneOf 3 — object: The bodies’ faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half) angle — number: The least draft a face needs, degrees; default: 1; minimum: 0; exclusiveMaximum: 90 bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1 Array item — string flip — boolean: The pull direction reversed; default: false occurrence — string: The pull reference’s occurrence, a path from the root (O1/O4) pull — string \| object \| null: The pull direction: a plane’s normal (an origin or construction plane, a planar face) or a line’s direction (an origin or construction axis, a straight edge, a sketch line); null: the design’s &#43;Z (model_reference {“section”: “Geometric references”}) type — &#34;draft&#34; (required in this object) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_analysis&#34;, &#34;def&#34;: { &#34;flip&#34;: true, &#34;offset&#34;: 20, &#34;plane&#34;: &#34;xz&#34;, &#34;type&#34;: &#34;section&#34; }, &#34;name&#34;: &#34;Section1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Replaces an analysis&#39; definition (section, print or draft). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_analysis\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_analysis&#34;, &#34;def&#34;: { &#34;flip&#34;: true, &#34;offset&#34;: 20, &#34;plane&#34;: &#34;xz&#34;, &#34;type&#34;: &#34;section&#34; }, &#34;name&#34;: &#34;Section1&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_analysis&#34; }, &#34;def&#34;: { &#34;description&#34;: &#34;What the analysis is, by its type: section, print or draft&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bodies cut at a plane: the side the section&#39;s normal points to is cut away&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How far the plane is turned about axis before the offset, radians, right-handed&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;axis&#34;: { &#34;description&#34;: &#34;The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;axis_occurrence&#34;: { &#34;description&#34;: &#34;The axis&#39; occurrence, a path from the root&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The other side is cut away&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The plane&#39;s occurrence, a path from the root (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How far the section is from the plane along its normal, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;type&#34;: { &#34;const&#34;: &#34;section&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;plane&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)&#34;, &#34;properties&#34;: { &#34;bed_face&#34;: { &#34;description&#34;: &#34;A planar face of one of the bodies on the bed, {\&#34;body\&#34;, \&#34;face\&#34;}; it only sets the direction&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;estimate&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The print estimate&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The estimate is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;filament_diameter&#34;: { &#34;description&#34;: &#34;mm (default 1.75)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;infill&#34;: { &#34;default&#34;: 0.15, &#34;description&#34;: &#34;A fraction&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;layer_height&#34;: { &#34;description&#34;: &#34;mm (default 0.2)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;line_width&#34;: { &#34;description&#34;: &#34;mm (default 0.4)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;material&#34;: { &#34;description&#34;: &#34;A material by its id (pla) or name; null: each body&#39;s own, else PLA&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;price_per_kg&#34;: { &#34;description&#34;: &#34;Null: no cost&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;top_bottom_layers&#34;: { &#34;default&#34;: 4, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;walls&#34;: { &#34;default&#34;: 2, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;min_gap&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Narrow gaps between the bodies&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;overhang&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Overhangs&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 45, &#34;description&#34;: &#34;Faces steeper than this from the vertical, degrees&#34;, &#34;maximum&#34;: 90, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;thin_wall&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Thin walls&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;minimum&#34;: { &#34;description&#34;: &#34;Walls thinner than this, mm (default 0.8)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: { &#34;const&#34;: &#34;print&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bodies&#39; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 1, &#34;description&#34;: &#34;The least draft a face needs, degrees&#34;, &#34;exclusiveMaximum&#34;: 90, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The pull direction reversed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The pull reference&#39;s occurrence, a path from the root (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;pull&#34;: { &#34;description&#34;: &#34;The pull direction: a plane&#39;s normal (an origin or construction plane, a planar face) or a line&#39;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#39;s &#43;Z (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34;, &#34;null&#34; ] }, &#34;type&#34;: { &#34;const&#34;: &#34;draft&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;type&#34;: &#34;object&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The analysis by its name&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;visible&#34;: { &#34;description&#34;: &#34;Shows it (hiding the others) or hides it; as it was when left out&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;def&#34; ], &#34;title&#34;: &#34;edit_analysis&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2230">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_analysis">
+	<meta name="twitter:title" content="edit_analysis">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Commands &gt; Analyses
+Schema-only JSON Native command JSON Schema Replaces an analysis’ definition (section, print or draft). Its reference: model_reference {“command”: “edit_analysis”}.
+Field Type Required here Description / constraints cmd &#34;edit_analysis&#34; Yes def object | object | object Yes What the analysis is, by its type: section, print or draft name string Yes The analysis by its name; minLength: 1 visible boolean No Shows it (hiding the others) or hides it; as it was when left out Structure: def oneOf 1 — object: The bodies cut at a plane: the side the section’s normal points to is cut away angle — number: How far the plane is turned about axis before the offset, radians, right-handed; default: 0 axis — string \| object: The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (“xy”, “xz”, “yz”, “x”, “y”, “z”), a construction feature “F5”, or an object such as {“body”, “face”}, {“body”, “edge”} or {“sketch”, “curve”} (model_reference {“section”: “Geometric references”}) axis_occurrence — string: The axis’ occurrence, a path from the root flip — boolean: The other side is cut away; default: false occurrence — string: The plane’s occurrence, a path from the root (O1/O4) offset — number: How far the section is from the plane along its normal, mm; default: 0 plane — string \| object (required in this object): The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (“xy”, “xz”, “yz”, “x”, “y”, “z”), a construction feature “F5”, or an object such as {“body”, “face”}, {“body”, “edge”} or {“sketch”, “curve”} (model_reference {“section”: “Geometric references”}) type — &#34;section&#34; (required in this object) oneOf 2 — object: Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one) bed_face — object: A planar face of one of the bodies on the bed, {“body”, “face”}; it only sets the direction bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1 Array item — string estimate — object: The print estimate enabled — boolean: The estimate is made; default: true filament_diameter — number: mm (default 1.75); exclusiveMinimum: 0 infill — number: A fraction; default: 0.15; minimum: 0; maximum: 1 layer_height — number: mm (default 0.2); exclusiveMinimum: 0 line_width — number: mm (default 0.4); exclusiveMinimum: 0 material — string \| null: A material by its id (pla) or name; null: each body’s own, else PLA price_per_kg — number \| null: Null: no cost top_bottom_layers — integer: default: 4; minimum: 0 walls — integer: default: 2; minimum: 0 min_gap — object: Narrow gaps between the bodies enabled — boolean: The check is made; default: true gap — number \| null: Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3 overhang — object: Overhangs angle — number: Faces steeper than this from the vertical, degrees; default: 45; minimum: 0; maximum: 90 enabled — boolean: The check is made; default: true thin_wall — object: Thin walls enabled — boolean: The check is made; default: true minimum — number: Walls thinner than this, mm (default 0.8); exclusiveMinimum: 0 type — &#34;print&#34; (required in this object) oneOf 3 — object: The bodies’ faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half) angle — number: The least draft a face needs, degrees; default: 1; minimum: 0; exclusiveMaximum: 90 bodies — array&lt;string&gt; (required in this object): The bodies (uids, F2.b0); minItems: 1 Array item — string flip — boolean: The pull direction reversed; default: false occurrence — string: The pull reference’s occurrence, a path from the root (O1/O4) pull — string \| object \| null: The pull direction: a plane’s normal (an origin or construction plane, a planar face) or a line’s direction (an origin or construction axis, a straight edge, a sketch line); null: the design’s &#43;Z (model_reference {“section”: “Geometric references”}) type — &#34;draft&#34; (required in this object) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_analysis&#34;, &#34;def&#34;: { &#34;flip&#34;: true, &#34;offset&#34;: 20, &#34;plane&#34;: &#34;xz&#34;, &#34;type&#34;: &#34;section&#34; }, &#34;name&#34;: &#34;Section1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Replaces an analysis&#39; definition (section, print or draft). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_analysis\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_analysis&#34;, &#34;def&#34;: { &#34;flip&#34;: true, &#34;offset&#34;: 20, &#34;plane&#34;: &#34;xz&#34;, &#34;type&#34;: &#34;section&#34; }, &#34;name&#34;: &#34;Section1&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_analysis&#34; }, &#34;def&#34;: { &#34;description&#34;: &#34;What the analysis is, by its type: section, print or draft&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bodies cut at a plane: the side the section&#39;s normal points to is cut away&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How far the plane is turned about axis before the offset, radians, right-handed&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;axis&#34;: { &#34;description&#34;: &#34;The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;axis_occurrence&#34;: { &#34;description&#34;: &#34;The axis&#39; occurrence, a path from the root&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The other side is cut away&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The plane&#39;s occurrence, a path from the root (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How far the section is from the plane along its normal, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;type&#34;: { &#34;const&#34;: &#34;section&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;plane&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)&#34;, &#34;properties&#34;: { &#34;bed_face&#34;: { &#34;description&#34;: &#34;A planar face of one of the bodies on the bed, {\&#34;body\&#34;, \&#34;face\&#34;}; it only sets the direction&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;estimate&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The print estimate&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The estimate is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;filament_diameter&#34;: { &#34;description&#34;: &#34;mm (default 1.75)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;infill&#34;: { &#34;default&#34;: 0.15, &#34;description&#34;: &#34;A fraction&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;layer_height&#34;: { &#34;description&#34;: &#34;mm (default 0.2)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;line_width&#34;: { &#34;description&#34;: &#34;mm (default 0.4)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;material&#34;: { &#34;description&#34;: &#34;A material by its id (pla) or name; null: each body&#39;s own, else PLA&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;price_per_kg&#34;: { &#34;description&#34;: &#34;Null: no cost&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;top_bottom_layers&#34;: { &#34;default&#34;: 4, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;walls&#34;: { &#34;default&#34;: 2, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;min_gap&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Narrow gaps between the bodies&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;type&#34;: &#34;object&#34; }, &#34;overhang&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Overhangs&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 45, &#34;description&#34;: &#34;Faces steeper than this from the vertical, degrees&#34;, &#34;maximum&#34;: 90, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;thin_wall&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Thin walls&#34;, &#34;properties&#34;: { &#34;enabled&#34;: { &#34;default&#34;: true, &#34;description&#34;: &#34;The check is made&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;minimum&#34;: { &#34;description&#34;: &#34;Walls thinner than this, mm (default 0.8)&#34;, &#34;exclusiveMinimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: { &#34;const&#34;: &#34;print&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bodies&#39; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)&#34;, &#34;properties&#34;: { &#34;angle&#34;: { &#34;default&#34;: 1, &#34;description&#34;: &#34;The least draft a face needs, degrees&#34;, &#34;exclusiveMaximum&#34;: 90, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies (uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;The pull direction reversed&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The pull reference&#39;s occurrence, a path from the root (O1/O4)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;pull&#34;: { &#34;description&#34;: &#34;The pull direction: a plane&#39;s normal (an origin or construction plane, a planar face) or a line&#39;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#39;s &#43;Z (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34;, &#34;null&#34; ] }, &#34;type&#34;: { &#34;const&#34;: &#34;draft&#34; } }, &#34;required&#34;: [ &#34;type&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;type&#34;: &#34;object&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The analysis by its name&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;visible&#34;: { &#34;description&#34;: &#34;Shows it (hiding the others) or hides it; as it was when left out&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;def&#34; ], &#34;title&#34;: &#34;edit_analysis&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,369 +585,569 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_analysis.json">Native JSON</a></nav><h1>edit_analysis</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Analyses</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_analysis.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Replaces an analysis&#x27; definition (section, print or draft). Its reference: model_reference {&quot;command&quot;: &quot;edit_analysis&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_analysis&quot;</code></td><td></td></tr><tr><td><code>def</code><br><span class="required-badge">Required</span></td><td><code>object | object | object</code></td><td>What the analysis is, by its type: section, print or draft<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The bodies cut at a plane: the side the section&#x27;s normal points to is cut away</div><ul class="schema-tree"><li><code>plane</code> <span class="nested-type"><code>string | object</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (&quot;xy&quot;, &quot;xz&quot;, &quot;yz&quot;, &quot;x&quot;, &quot;y&quot;, &quot;z&quot;), a construction feature &quot;F5&quot;, or an object such as {&quot;body&quot;, &quot;face&quot;}, {&quot;body&quot;, &quot;edge&quot;} or {&quot;sketch&quot;, &quot;curve&quot;} (model_reference {&quot;section&quot;: &quot;Geometric references&quot;})</div></li><li><code>type</code> <span class="nested-type"><code>&quot;section&quot;</code></span> <span class="nested-required">Required in this object</span></li><li><code>angle</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">How far the plane is turned about axis before the offset, radians, right-handed</div><div class="field-notes">Default: <code>0</code></div></li><li><code>axis</code> <span class="nested-type"><code>string | object</code></span> <div class="nested-description">The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (&quot;xy&quot;, &quot;xz&quot;, &quot;yz&quot;, &quot;x&quot;, &quot;y&quot;, &quot;z&quot;), a construction feature &quot;F5&quot;, or an object such as {&quot;body&quot;, &quot;face&quot;}, {&quot;body&quot;, &quot;edge&quot;} or {&quot;sketch&quot;, &quot;curve&quot;} (model_reference {&quot;section&quot;: &quot;Geometric references&quot;})</div></li><li><code>axis_occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The axis&#x27; occurrence, a path from the root</div></li><li><code>flip</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">The other side is cut away</div><div class="field-notes">Default: <code>false</code></div></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The plane&#x27;s occurrence, a path from the root (O1/O4)</div></li><li><code>offset</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">How far the section is from the plane along its normal, mm</div><div class="field-notes">Default: <code>0</code></div></li></ul></li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)</div><ul class="schema-tree"><li><code>bodies</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The bodies (uids, F2.b0)</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>type</code> <span class="nested-type"><code>&quot;print&quot;</code></span> <span class="nested-required">Required in this object</span></li><li><code>bed_face</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">A planar face of one of the bodies on the bed, {&quot;body&quot;, &quot;face&quot;}; it only sets the direction</div></li><li><code>estimate</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The print estimate</div><ul class="schema-tree"><li><code>enabled</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">The estimate is made</div><div class="field-notes">Default: <code>true</code></div></li><li><code>filament_diameter</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">mm (default 1.75)</div></li><li><code>infill</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">A fraction</div><div class="field-notes">Default: <code>0.15</code></div></li><li><code>layer_height</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">mm (default 0.2)</div></li><li><code>line_width</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">mm (default 0.4)</div></li><li><code>material</code> <span class="nested-type"><code>string | null</code></span> <div class="nested-description">A material by its id (pla) or name; null: each body&#x27;s own, else PLA</div></li><li><code>price_per_kg</code> <span class="nested-type"><code>number | null</code></span> <div class="nested-description">Null: no cost</div></li><li><code>top_bottom_layers</code> <span class="nested-type"><code>integer</code></span> <div class="field-notes">Default: <code>4</code></div></li><li><code>walls</code> <span class="nested-type"><code>integer</code></span> <div class="field-notes">Default: <code>2</code></div></li></ul></li><li><code>min_gap</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Narrow gaps between the bodies</div><ul class="schema-tree"><li><code>enabled</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">The check is made</div><div class="field-notes">Default: <code>true</code></div></li><li><code>gap</code> <span class="nested-type"><code>number | null</code></span> <div class="nested-description">Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3</div></li></ul></li><li><code>overhang</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Overhangs</div><ul class="schema-tree"><li><code>angle</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Faces steeper than this from the vertical, degrees</div><div class="field-notes">Default: <code>45</code></div></li><li><code>enabled</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">The check is made</div><div class="field-notes">Default: <code>true</code></div></li></ul></li><li><code>thin_wall</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Thin walls</div><ul class="schema-tree"><li><code>enabled</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">The check is made</div><div class="field-notes">Default: <code>true</code></div></li><li><code>minimum</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Walls thinner than this, mm (default 0.8)</div></li></ul></li></ul></li><li><code>oneOf 3</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The bodies&#x27; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)</div><ul class="schema-tree"><li><code>bodies</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The bodies (uids, F2.b0)</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li><li><code>type</code> <span class="nested-type"><code>&quot;draft&quot;</code></span> <span class="nested-required">Required in this object</span></li><li><code>angle</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">The least draft a face needs, degrees</div><div class="field-notes">Default: <code>1</code></div></li><li><code>flip</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">The pull direction reversed</div><div class="field-notes">Default: <code>false</code></div></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The pull reference&#x27;s occurrence, a path from the root (O1/O4)</div></li><li><code>pull</code> <span class="nested-type"><code>string | object | null</code></span> <div class="nested-description">The pull direction: a plane&#x27;s normal (an origin or construction plane, a planar face) or a line&#x27;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#x27;s +Z (model_reference {&quot;section&quot;: &quot;Geometric references&quot;})</div></li></ul></li></ul></details></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The analysis by its name<div class="field-notes">minLength: <code>1</code></div></td></tr><tr><td><code>visible</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Shows it (hiding the others) or hides it; as it was when left out</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;edit_analysis&quot;,
-    &quot;def&quot;: {
-      &quot;flip&quot;: true,
-      &quot;offset&quot;: 20,
-      &quot;plane&quot;: &quot;xz&quot;,
-      &quot;type&quot;: &quot;section&quot;
-    },
-    &quot;name&quot;: &quot;Section1&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Replaces an analysis&#x27; definition (section, print or draft). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_analysis\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;edit_analysis&quot;,
-      &quot;def&quot;: {
-        &quot;flip&quot;: true,
-        &quot;offset&quot;: 20,
-        &quot;plane&quot;: &quot;xz&quot;,
-        &quot;type&quot;: &quot;section&quot;
-      },
-      &quot;name&quot;: &quot;Section1&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_analysis&quot;
-    },
-    &quot;def&quot;: {
-      &quot;description&quot;: &quot;What the analysis is, by its type: section, print or draft&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;description&quot;: &quot;The bodies cut at a plane: the side the section&#x27;s normal points to is cut away&quot;,
-          &quot;properties&quot;: {
-            &quot;angle&quot;: {
-              &quot;default&quot;: 0,
-              &quot;description&quot;: &quot;How far the plane is turned about axis before the offset, radians, right-handed&quot;,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;axis&quot;: {
-              &quot;description&quot;: &quot;The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (\&quot;xy\&quot;, \&quot;xz\&quot;, \&quot;yz\&quot;, \&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;), a construction feature \&quot;F5\&quot;, or an object such as {\&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;body\&quot;, \&quot;edge\&quot;} or {\&quot;sketch\&quot;, \&quot;curve\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Geometric references\&quot;})&quot;,
-              &quot;type&quot;: [
-                &quot;string&quot;,
-                &quot;object&quot;
-              ]
-            },
-            &quot;axis_occurrence&quot;: {
-              &quot;description&quot;: &quot;The axis&#x27; occurrence, a path from the root&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;flip&quot;: {
-              &quot;default&quot;: false,
-              &quot;description&quot;: &quot;The other side is cut away&quot;,
-              &quot;type&quot;: &quot;boolean&quot;
-            },
-            &quot;occurrence&quot;: {
-              &quot;description&quot;: &quot;The plane&#x27;s occurrence, a path from the root (O1/O4)&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;offset&quot;: {
-              &quot;default&quot;: 0,
-              &quot;description&quot;: &quot;How far the section is from the plane along its normal, mm&quot;,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;plane&quot;: {
-              &quot;description&quot;: &quot;The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (\&quot;xy\&quot;, \&quot;xz\&quot;, \&quot;yz\&quot;, \&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;), a construction feature \&quot;F5\&quot;, or an object such as {\&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;body\&quot;, \&quot;edge\&quot;} or {\&quot;sketch\&quot;, \&quot;curve\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Geometric references\&quot;})&quot;,
-              &quot;type&quot;: [
-                &quot;string&quot;,
-                &quot;object&quot;
-              ]
-            },
-            &quot;type&quot;: {
-              &quot;const&quot;: &quot;section&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;type&quot;,
-            &quot;plane&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;description&quot;: &quot;Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)&quot;,
-          &quot;properties&quot;: {
-            &quot;bed_face&quot;: {
-              &quot;description&quot;: &quot;A planar face of one of the bodies on the bed, {\&quot;body\&quot;, \&quot;face\&quot;}; it only sets the direction&quot;,
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;bodies&quot;: {
-              &quot;description&quot;: &quot;The bodies (uids, F2.b0)&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;minItems&quot;: 1,
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;estimate&quot;: {
-              &quot;additionalProperties&quot;: false,
-              &quot;description&quot;: &quot;The print estimate&quot;,
-              &quot;properties&quot;: {
-                &quot;enabled&quot;: {
-                  &quot;default&quot;: true,
-                  &quot;description&quot;: &quot;The estimate is made&quot;,
-                  &quot;type&quot;: &quot;boolean&quot;
-                },
-                &quot;filament_diameter&quot;: {
-                  &quot;description&quot;: &quot;mm (default 1.75)&quot;,
-                  &quot;exclusiveMinimum&quot;: 0,
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;infill&quot;: {
-                  &quot;default&quot;: 0.15,
-                  &quot;description&quot;: &quot;A fraction&quot;,
-                  &quot;maximum&quot;: 1,
-                  &quot;minimum&quot;: 0,
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;layer_height&quot;: {
-                  &quot;description&quot;: &quot;mm (default 0.2)&quot;,
-                  &quot;exclusiveMinimum&quot;: 0,
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;line_width&quot;: {
-                  &quot;description&quot;: &quot;mm (default 0.4)&quot;,
-                  &quot;exclusiveMinimum&quot;: 0,
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;material&quot;: {
-                  &quot;description&quot;: &quot;A material by its id (pla) or name; null: each body&#x27;s own, else PLA&quot;,
-                  &quot;type&quot;: [
-                    &quot;string&quot;,
-                    &quot;null&quot;
-                  ]
-                },
-                &quot;price_per_kg&quot;: {
-                  &quot;description&quot;: &quot;Null: no cost&quot;,
-                  &quot;type&quot;: [
-                    &quot;number&quot;,
-                    &quot;null&quot;
-                  ]
-                },
-                &quot;top_bottom_layers&quot;: {
-                  &quot;default&quot;: 4,
-                  &quot;minimum&quot;: 0,
-                  &quot;type&quot;: &quot;integer&quot;
-                },
-                &quot;walls&quot;: {
-                  &quot;default&quot;: 2,
-                  &quot;minimum&quot;: 0,
-                  &quot;type&quot;: &quot;integer&quot;
-                }
-              },
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;min_gap&quot;: {
-              &quot;additionalProperties&quot;: false,
-              &quot;description&quot;: &quot;Narrow gaps between the bodies&quot;,
-              &quot;properties&quot;: {
-                &quot;enabled&quot;: {
-                  &quot;default&quot;: true,
-                  &quot;description&quot;: &quot;The check is made&quot;,
-                  &quot;type&quot;: &quot;boolean&quot;
-                },
-                &quot;gap&quot;: {
-                  &quot;description&quot;: &quot;Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3&quot;,
-                  &quot;type&quot;: [
-                    &quot;number&quot;,
-                    &quot;null&quot;
-                  ]
-                }
-              },
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;overhang&quot;: {
-              &quot;additionalProperties&quot;: false,
-              &quot;description&quot;: &quot;Overhangs&quot;,
-              &quot;properties&quot;: {
-                &quot;angle&quot;: {
-                  &quot;default&quot;: 45,
-                  &quot;description&quot;: &quot;Faces steeper than this from the vertical, degrees&quot;,
-                  &quot;maximum&quot;: 90,
-                  &quot;minimum&quot;: 0,
-                  &quot;type&quot;: &quot;number&quot;
-                },
-                &quot;enabled&quot;: {
-                  &quot;default&quot;: true,
-                  &quot;description&quot;: &quot;The check is made&quot;,
-                  &quot;type&quot;: &quot;boolean&quot;
-                }
-              },
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;thin_wall&quot;: {
-              &quot;additionalProperties&quot;: false,
-              &quot;description&quot;: &quot;Thin walls&quot;,
-              &quot;properties&quot;: {
-                &quot;enabled&quot;: {
-                  &quot;default&quot;: true,
-                  &quot;description&quot;: &quot;The check is made&quot;,
-                  &quot;type&quot;: &quot;boolean&quot;
-                },
-                &quot;minimum&quot;: {
-                  &quot;description&quot;: &quot;Walls thinner than this, mm (default 0.8)&quot;,
-                  &quot;exclusiveMinimum&quot;: 0,
-                  &quot;type&quot;: &quot;number&quot;
-                }
-              },
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;type&quot;: {
-              &quot;const&quot;: &quot;print&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;type&quot;,
-            &quot;bodies&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;description&quot;: &quot;The bodies&#x27; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)&quot;,
-          &quot;properties&quot;: {
-            &quot;angle&quot;: {
-              &quot;default&quot;: 1,
-              &quot;description&quot;: &quot;The least draft a face needs, degrees&quot;,
-              &quot;exclusiveMaximum&quot;: 90,
-              &quot;minimum&quot;: 0,
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;bodies&quot;: {
-              &quot;description&quot;: &quot;The bodies (uids, F2.b0)&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;minItems&quot;: 1,
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;flip&quot;: {
-              &quot;default&quot;: false,
-              &quot;description&quot;: &quot;The pull direction reversed&quot;,
-              &quot;type&quot;: &quot;boolean&quot;
-            },
-            &quot;occurrence&quot;: {
-              &quot;description&quot;: &quot;The pull reference&#x27;s occurrence, a path from the root (O1/O4)&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;pull&quot;: {
-              &quot;description&quot;: &quot;The pull direction: a plane&#x27;s normal (an origin or construction plane, a planar face) or a line&#x27;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#x27;s +Z (model_reference {\&quot;section\&quot;: \&quot;Geometric references\&quot;})&quot;,
-              &quot;type&quot;: [
-                &quot;string&quot;,
-                &quot;object&quot;,
-                &quot;null&quot;
-              ]
-            },
-            &quot;type&quot;: {
-              &quot;const&quot;: &quot;draft&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;type&quot;,
-            &quot;bodies&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;The analysis by its name&quot;,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;visible&quot;: {
-      &quot;description&quot;: &quot;Shows it (hiding the others) or hides it; as it was when left out&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;name&quot;,
-    &quot;def&quot;
-  ],
-  &quot;title&quot;: &quot;edit_analysis&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Commands &gt; Analyses</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_analysis</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/edit_analysis.json">Native JSON</a>
+</p>
+<p>Commands &gt; Analyses</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/edit_analysis.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Replaces an analysis&rsquo; definition (section, print or draft). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_analysis&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_analysis</code></td>
-<td><code>name</code>, <code>def</code>, <code>visible</code> (optional: true shows it and hides the others, false hides it; as it was when left out)</td>
-<td>undo step <code>Edit Section1</code> unless nothing changes</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_analysis&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>def</code></td>
+					<td><code>object | object | object</code></td>
+					<td>Yes</td>
+					<td>What the analysis is, by its type: section, print or draft</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The analysis by its name; minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>visible</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Shows it (hiding the others) or hides it; as it was when left out</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Commands &gt; Analyses</h3>
-<p>A <code>def</code> is <code>{&quot;type&quot;: &quot;section&quot;, &quot;plane&quot;: &lt;plane reference&gt;, &quot;offset&quot;: mm, &quot;flip&quot;: bool}</code> (<code>offset</code> default 0, <code>flip</code> default false): the bodies cut
+<h3 data-hextra-search-id="structure-def">Structure: <code>def</code><span class="hx:absolute hx:-mt-20" id="structure-def"></span>
+    <a href="#structure-def" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>object</code>: The bodies cut at a plane: the side the section&rsquo;s normal points to is cut away
+<ul>
+<li><code>angle</code> — <code>number</code>: How far the plane is turned about axis before the offset, radians, right-handed; default: <code>0</code></li>
+<li><code>axis</code> — <code>string \| object</code>: The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (&ldquo;xy&rdquo;, &ldquo;xz&rdquo;, &ldquo;yz&rdquo;, &ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;), a construction feature &ldquo;F5&rdquo;, or an object such as {&ldquo;body&rdquo;, &ldquo;face&rdquo;}, {&ldquo;body&rdquo;, &ldquo;edge&rdquo;} or {&ldquo;sketch&rdquo;, &ldquo;curve&rdquo;} (model_reference {&ldquo;section&rdquo;: &ldquo;Geometric references&rdquo;})</li>
+<li><code>axis_occurrence</code> — <code>string</code>: The axis&rsquo; occurrence, a path from the root</li>
+<li><code>flip</code> — <code>boolean</code>: The other side is cut away; default: <code>false</code></li>
+<li><code>occurrence</code> — <code>string</code>: The plane&rsquo;s occurrence, a path from the root (O1/O4)</li>
+<li><code>offset</code> — <code>number</code>: How far the section is from the plane along its normal, mm; default: <code>0</code></li>
+<li><code>plane</code> — <code>string \| object</code> (required in this object): The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (&ldquo;xy&rdquo;, &ldquo;xz&rdquo;, &ldquo;yz&rdquo;, &ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;), a construction feature &ldquo;F5&rdquo;, or an object such as {&ldquo;body&rdquo;, &ldquo;face&rdquo;}, {&ldquo;body&rdquo;, &ldquo;edge&rdquo;} or {&ldquo;sketch&rdquo;, &ldquo;curve&rdquo;} (model_reference {&ldquo;section&rdquo;: &ldquo;Geometric references&rdquo;})</li>
+<li><code>type</code> — <code>&quot;section&quot;</code> (required in this object)</li>
+</ul>
+</li>
+<li><code>oneOf 2</code> — <code>object</code>: Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)
+<ul>
+<li><code>bed_face</code> — <code>object</code>: A planar face of one of the bodies on the bed, {&ldquo;body&rdquo;, &ldquo;face&rdquo;}; it only sets the direction</li>
+<li><code>bodies</code> — <code>array&lt;string&gt;</code> (required in this object): The bodies (uids, F2.b0); minItems: <code>1</code>
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>estimate</code> — <code>object</code>: The print estimate
+<ul>
+<li><code>enabled</code> — <code>boolean</code>: The estimate is made; default: <code>true</code></li>
+<li><code>filament_diameter</code> — <code>number</code>: mm (default 1.75); exclusiveMinimum: <code>0</code></li>
+<li><code>infill</code> — <code>number</code>: A fraction; default: <code>0.15</code>; minimum: <code>0</code>; maximum: <code>1</code></li>
+<li><code>layer_height</code> — <code>number</code>: mm (default 0.2); exclusiveMinimum: <code>0</code></li>
+<li><code>line_width</code> — <code>number</code>: mm (default 0.4); exclusiveMinimum: <code>0</code></li>
+<li><code>material</code> — <code>string \| null</code>: A material by its id (pla) or name; null: each body&rsquo;s own, else PLA</li>
+<li><code>price_per_kg</code> — <code>number \| null</code>: Null: no cost</li>
+<li><code>top_bottom_layers</code> — <code>integer</code>: default: <code>4</code>; minimum: <code>0</code></li>
+<li><code>walls</code> — <code>integer</code>: default: <code>2</code>; minimum: <code>0</code></li>
+</ul>
+</li>
+<li><code>min_gap</code> — <code>object</code>: Narrow gaps between the bodies
+<ul>
+<li><code>enabled</code> — <code>boolean</code>: The check is made; default: <code>true</code></li>
+<li><code>gap</code> — <code>number \| null</code>: Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3</li>
+</ul>
+</li>
+<li><code>overhang</code> — <code>object</code>: Overhangs
+<ul>
+<li><code>angle</code> — <code>number</code>: Faces steeper than this from the vertical, degrees; default: <code>45</code>; minimum: <code>0</code>; maximum: <code>90</code></li>
+<li><code>enabled</code> — <code>boolean</code>: The check is made; default: <code>true</code></li>
+</ul>
+</li>
+<li><code>thin_wall</code> — <code>object</code>: Thin walls
+<ul>
+<li><code>enabled</code> — <code>boolean</code>: The check is made; default: <code>true</code></li>
+<li><code>minimum</code> — <code>number</code>: Walls thinner than this, mm (default 0.8); exclusiveMinimum: <code>0</code></li>
+</ul>
+</li>
+<li><code>type</code> — <code>&quot;print&quot;</code> (required in this object)</li>
+</ul>
+</li>
+<li><code>oneOf 3</code> — <code>object</code>: The bodies&rsquo; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)
+<ul>
+<li><code>angle</code> — <code>number</code>: The least draft a face needs, degrees; default: <code>1</code>; minimum: <code>0</code>; exclusiveMaximum: <code>90</code></li>
+<li><code>bodies</code> — <code>array&lt;string&gt;</code> (required in this object): The bodies (uids, F2.b0); minItems: <code>1</code>
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+<li><code>flip</code> — <code>boolean</code>: The pull direction reversed; default: <code>false</code></li>
+<li><code>occurrence</code> — <code>string</code>: The pull reference&rsquo;s occurrence, a path from the root (O1/O4)</li>
+<li><code>pull</code> — <code>string \| object \| null</code>: The pull direction: a plane&rsquo;s normal (an origin or construction plane, a planar face) or a line&rsquo;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&rsquo;s +Z (model_reference {&ldquo;section&rdquo;: &ldquo;Geometric references&rdquo;})</li>
+<li><code>type</code> — <code>&quot;draft&quot;</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_analysis&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;def&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;flip&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">20</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xz&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;section&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Section1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Replaces an analysis&#39; definition (section, print or draft). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_analysis\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_analysis&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;def&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flip&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">20</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xz&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;section&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Section1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_analysis&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;def&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the analysis is, by its type: section, print or draft&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies cut at a plane: the side the section&#39;s normal points to is cut away&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the plane is turned about axis before the offset, radians, right-handed&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;axis&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The line the plane turns about (a straight edge, a sketch line, a construction or origin axis); needed for an angle unless the plane is a face or an edge with an axis of its own: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;axis_occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The axis&#39; occurrence, a path from the root&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The other side is cut away&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane&#39;s occurrence, a path from the root (O1/O4)&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far the section is from the plane along its normal, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;plane&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The plane: an origin plane, a construction plane, a planar face or a fixed plane: an origin datum (\&#34;xy\&#34;, \&#34;xz\&#34;, \&#34;yz\&#34;, \&#34;x\&#34;, \&#34;y\&#34;, \&#34;z\&#34;), a construction feature \&#34;F5\&#34;, or an object such as {\&#34;body\&#34;, \&#34;face\&#34;}, {\&#34;body\&#34;, \&#34;edge\&#34;} or {\&#34;sketch\&#34;, \&#34;curve\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;section&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;type&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;plane&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;bed_face&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A planar face of one of the bodies on the bed, {\&#34;body\&#34;, \&#34;face\&#34;}; it only sets the direction&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies (uids, F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;estimate&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The print estimate&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;enabled&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The estimate is made&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;filament_diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;mm (default 1.75)&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;infill&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">0.15</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A fraction&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;layer_height&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;mm (default 0.2)&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;line_width&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;mm (default 0.4)&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;material&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A material by its id (pla) or name; null: each body&#39;s own, else PLA&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>                  ]
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;price_per_kg&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Null: no cost&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>                  ]
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;top_bottom_layers&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;walls&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;min_gap&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Narrow gaps between the bodies&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;enabled&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The check is made&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;gap&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Pairs of the bodies closer than this, mm, which fuse when printed in place; null: the parameter print_in_place_gap, else 0.3&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>                  ]
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;overhang&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Overhangs&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">45</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Faces steeper than this from the vertical, degrees&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">90</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;enabled&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The check is made&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;thin_wall&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Thin walls&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;enabled&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The check is made&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minimum&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Walls thinner than this, mm (default 0.8)&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;print&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;type&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;bodies&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies&#39; faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The least draft a face needs, degrees&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">90</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies (uids, F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pull direction reversed&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pull reference&#39;s occurrence, a path from the root (O1/O4)&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;pull&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pull direction: a plane&#39;s normal (an origin or construction plane, a planar face) or a line&#39;s direction (an origin or construction axis, a straight edge, a sketch line); null: the design&#39;s +Z (model_reference {\&#34;section\&#34;: \&#34;Geometric references\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;draft&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;type&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;bodies&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The analysis by its name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;visible&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Shows it (hiding the others) or hides it; as it was when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;def&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_analysis&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Commands &gt; Analyses</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_analysis</code></td>
+					<td><code>name</code>, <code>def</code>, <code>visible</code> (optional: true shows it and hides the others, false hides it; as it was when left out)</td>
+					<td>undo step <code>Edit Section1</code> unless nothing changes</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="commands--analyses">Commands &gt; Analyses<span class="hx:absolute hx:-mt-20" id="commands--analyses"></span>
+    <a href="#commands--analyses" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A <code>def</code> is <code>{&quot;type&quot;: &quot;section&quot;, &quot;plane&quot;: &lt;plane reference&gt;, &quot;offset&quot;: mm, &quot;flip&quot;: bool}</code> (<code>offset</code> default 0, <code>flip</code> default false): the bodies cut
 at <code>plane</code> moved by <code>offset</code> along its normal, the side the normal points
 to cut away; <code>flip</code> reverses the normal. The plane is a <a href="#references-to-geometry">plane
-reference</a> (origin plane, construction plane,
+reference</a>
+ (origin plane, construction plane,
 planar face, fixed plane); <code>add_analysis</code> and <code>edit_analysis</code> refuse one
 that is no plane at the marker, and other fields than these.</p>
 <p>A section can be turned by an angle about an axis (mitcad#823): <code>angle</code>
 (radians, default 0, not written when 0), <code>axis</code> (a line reference: a
 straight edge, a sketch line, a construction axis or an origin axis) and
-<code>axis_occurrence</code> (the axis' UID path from the design root, as
-<code>occurrence</code> is the plane's; inferred and checked the same way). The
+<code>axis_occurrence</code> (the axis&rsquo; UID path from the design root, as
+<code>occurrence</code> is the plane&rsquo;s; inferred and checked the same way). The
 picked plane is first turned rigidly by <code>angle</code> about the axis,
-right-handed about the axis' direction, in design coordinates after both
+right-handed about the axis&rsquo; direction, in design coordinates after both
 occurrence paths; then it is moved by <code>offset</code> along the turned normal;
 <code>flip</code> then reverses only the normal. An axis with angle 0 leaves the
 plane as it is. <code>add_analysis</code> and <code>edit_analysis</code> refuse a non-zero
-<code>angle</code> without an <code>axis</code>, and an axis along the plane's normal; an
+<code>angle</code> without an <code>axis</code>, and an axis along the plane&rsquo;s normal; an
 analysis whose axis cannot be found at the marker gets the <code>analyses</code>
-query's <code>error</code> and cuts nothing, as a plane that cannot be found. The
+query&rsquo;s <code>error</code> and cuts nothing, as a plane that cannot be found. The
 <code>section_plane</code> query takes the same three fields and then also returns
 <code>axis</code> (<code>{&quot;origin&quot;, &quot;direction&quot;}</code> in design coordinates) and the resolved
 <code>axis_occurrence</code>. Analyses without an angle are written as before; a
 MitCad older than mitcad#823 refuses a design with these fields. Drawing
 section views cut by a Section Analysis follow its angle.</p>
-<h2>Print analysis</h2>
-<p>Fields left out take these defaults, also inside <code>overhang</code>, <code>thin_wall</code>
+<h2 data-hextra-search-id="print-analysis">Print analysis<span class="hx:absolute hx:-mt-20" id="print-analysis"></span>
+    <a href="#print-analysis" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Fields left out take these defaults, also inside <code>overhang</code>, <code>thin_wall</code>
 and <code>estimate</code>; other fields are refused, in commands and in design files.
 <code>add_analysis</code> and <code>edit_analysis</code> refuse settings out of range, an
 unknown material, a body that is not there at the marker and a bed face
-that is not a planar face of one of the analysis' bodies. The <code>analyses</code>
+that is not a planar face of one of the analysis&rsquo; bodies. The <code>analyses</code>
 query gives each print analysis its file form with <code>down</code> (the unit print
 direction in design coordinates at the marker) or <code>error</code> (why a body or
 the bed face is not there; the analysis stays and the application shows
-it red with the reason). <code>enabled</code> is the application's: the queries
+it red with the reason). <code>enabled</code> is the application&rsquo;s: the queries
 below are asked for the parts that are on.</p>
-<h2>Draft analysis</h2>
-<p>Other fields are refused, in commands and in design files.
+<h2 data-hextra-search-id="draft-analysis">Draft analysis<span class="hx:absolute hx:-mt-20" id="draft-analysis"></span>
+    <a href="#draft-analysis" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Other fields are refused, in commands and in design files.
 <code>add_analysis</code> and <code>edit_analysis</code> refuse an angle out of range, no
 body, a body that is not there at the marker, and a pull reference that
 is neither a plane nor a line there (an origin point, a curved face, a
 circular edge). The <code>analyses</code> query gives each draft analysis its file
 form with <code>pull_direction</code> (the unit pull, flipped when it says so, in
 design coordinates at the marker) or <code>error</code> (why a body or the pull
-reference is not there, in words: &quot;the pull direction: …&quot;; the analysis
+reference is not there, in words: &ldquo;the pull direction: …&rdquo;; the analysis
 stays and the application shows it red with the reason). A design turned
-by Reorient keeps its pull with the bodies: the design's +Z, an origin
+by Reorient keeps its pull with the bodies: the design&rsquo;s +Z, an origin
 datum or a fixed plane or axis becomes the one the turn takes it to.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

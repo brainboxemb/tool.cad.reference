@@ -8,15 +8,217 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad retarget_comment – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/retarget_comment.html" itemprop="url" />
+<title>retarget_comment – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Comments
+Schema-only JSON Native command JSON Schema Pins a comment to another target. Result: changed. Its reference: model_reference {“command”: “retarget_comment”}.
+Field Type Required here Description / constraints cmd &#34;retarget_comment&#34; Yes id string Yes The comment (C3); minLength: 1 target object Yes What the comment is pinned to: {“feature”}, {“body”} with face, edge or vertex, {“sketch”} with curve, point, constraint or dimension, {“parameter”}, {“at”: [x, y, z]} (mm in its component’s coordinates) with component, or {“design”: true} (the whole design, also an empty one); occurrence places a body or a point’s component Structure: target at — array&lt;number&gt;: A free point, mm; minItems: 3; maxItems: 3 Array item — number body — string: A body (F2.b0) component — string \| null: The component a free point is in; left out, &#34;&#34; or null: the root constraint — string: A sketch’s constraint (k&lt;n&gt;) curve — string: A sketch’s curve (c&lt;n&gt;) design — true: The whole design, alone: no place, never orphaned dimension — string: A sketch’s dimension (k&lt;n&gt;) edge — string: An edge of the body, by its name face — string: A face of the body, by its name feature — string: A feature (F3) occurrence — string: The occurrence that places the body or the point’s component (O1/O4); &#34;&#34; the root’s parameter — string: A parameter, by its name point — string: A sketch’s point (p&lt;n&gt;) sketch — string: A sketch (its uid), with one of curve, point, constraint and dimension vertex — string: A vertex of the body, by its name Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;retarget_comment&#34;, &#34;id&#34;: &#34;C1&#34;, &#34;target&#34;: { &#34;feature&#34;: &#34;F3&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Pins a comment to another target. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;retarget_comment\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;retarget_comment&#34;, &#34;id&#34;: &#34;C1&#34;, &#34;target&#34;: { &#34;feature&#34;: &#34;F3&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;retarget_comment&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The comment (C3)&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;target&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the comment is pinned to: {\&#34;feature\&#34;}, {\&#34;body\&#34;} with face, edge or vertex, {\&#34;sketch\&#34;} with curve, point, constraint or dimension, {\&#34;parameter\&#34;}, {\&#34;at\&#34;: [x, y, z]} (mm in its component&#39;s coordinates) with component, or {\&#34;design\&#34;: true} (the whole design, also an empty one); occurrence places a body or a point&#39;s component&#34;, &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;A free point, mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;body&#34;: { &#34;description&#34;: &#34;A body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component a free point is in; left out, \&#34;\&#34; or null: the root&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;constraint&#34;: { &#34;description&#34;: &#34;A sketch&#39;s constraint (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;A sketch&#39;s curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;design&#34;: { &#34;const&#34;: true, &#34;description&#34;: &#34;The whole design, alone: no place, never orphaned&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;dimension&#34;: { &#34;description&#34;: &#34;A sketch&#39;s dimension (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;description&#34;: &#34;An edge of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A face of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;feature&#34;: { &#34;description&#34;: &#34;A feature (F3)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The occurrence that places the body or the point&#39;s component (O1/O4); \&#34;\&#34; the root&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameter&#34;: { &#34;description&#34;: &#34;A parameter, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;point&#34;: { &#34;description&#34;: &#34;A sketch&#39;s point (p&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;A sketch (its uid), with one of curve, point, constraint and dimension&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;description&#34;: &#34;A vertex of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;id&#34;, &#34;target&#34; ], &#34;title&#34;: &#34;retarget_comment&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/retarget_comment.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad retarget_comment">
+<meta property="og:title" content="retarget_comment">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Comments
+Schema-only JSON
+
+Native command JSON Schema
+    Pins a comment to another target. Result: changed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;retarget_comment&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;retarget_comment&quot;
+					Yes
+					
+			
+			
+					id
+					string
+					Yes
+					The comment (C3); minLength: 1
+			
+			
+					target
+					object
+					Yes
+					What the comment is pinned to: {&ldquo;feature&rdquo;}, {&ldquo;body&rdquo;} with face, edge or vertex, {&ldquo;sketch&rdquo;} with curve, point, constraint or dimension, {&ldquo;parameter&rdquo;}, {&ldquo;at&rdquo;: [x, y, z]} (mm in its component&rsquo;s coordinates) with component, or {&ldquo;design&rdquo;: true} (the whole design, also an empty one); occurrence places a body or a point&rsquo;s component
+			
+	
+
+Structure: target
+    
+at — array&lt;number&gt;: A free point, mm; minItems: 3; maxItems: 3
+
+Array item — number
+
+
+body — string: A body (F2.b0)
+component — string \| null: The component a free point is in; left out, &quot;&quot; or null: the root
+constraint — string: A sketch&rsquo;s constraint (k&lt;n&gt;)
+curve — string: A sketch&rsquo;s curve (c&lt;n&gt;)
+design — true: The whole design, alone: no place, never orphaned
+dimension — string: A sketch&rsquo;s dimension (k&lt;n&gt;)
+edge — string: An edge of the body, by its name
+face — string: A face of the body, by its name
+feature — string: A feature (F3)
+occurrence — string: The occurrence that places the body or the point&rsquo;s component (O1/O4); &quot;&quot; the root&rsquo;s
+parameter — string: A parameter, by its name
+point — string: A sketch&rsquo;s point (p&lt;n&gt;)
+sketch — string: A sketch (its uid), with one of curve, point, constraint and dimension
+vertex — string: A vertex of the body, by its name
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;retarget_comment&#34;,
+    &#34;id&#34;: &#34;C1&#34;,
+    &#34;target&#34;: {
+      &#34;feature&#34;: &#34;F3&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Pins a comment to another target. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;retarget_comment\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;retarget_comment&#34;,
+      &#34;id&#34;: &#34;C1&#34;,
+      &#34;target&#34;: {
+        &#34;feature&#34;: &#34;F3&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;retarget_comment&#34;
+    },
+    &#34;id&#34;: {
+      &#34;description&#34;: &#34;The comment (C3)&#34;,
+      &#34;minLength&#34;: 1,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;target&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;What the comment is pinned to: {\&#34;feature\&#34;}, {\&#34;body\&#34;} with face, edge or vertex, {\&#34;sketch\&#34;} with curve, point, constraint or dimension, {\&#34;parameter\&#34;}, {\&#34;at\&#34;: [x, y, z]} (mm in its component&#39;s coordinates) with component, or {\&#34;design\&#34;: true} (the whole design, also an empty one); occurrence places a body or a point&#39;s component&#34;,
+      &#34;properties&#34;: {
+        &#34;at&#34;: {
+          &#34;description&#34;: &#34;A free point, mm&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 3,
+          &#34;minItems&#34;: 3,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;body&#34;: {
+          &#34;description&#34;: &#34;A body (F2.b0)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;component&#34;: {
+          &#34;description&#34;: &#34;The component a free point is in; left out, \&#34;\&#34; or null: the root&#34;,
+          &#34;type&#34;: [
+            &#34;string&#34;,
+            &#34;null&#34;
+          ]
+        },
+        &#34;constraint&#34;: {
+          &#34;description&#34;: &#34;A sketch&#39;s constraint (k&lt;n&gt;)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;curve&#34;: {
+          &#34;description&#34;: &#34;A sketch&#39;s curve (c&lt;n&gt;)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;design&#34;: {
+          &#34;const&#34;: true,
+          &#34;description&#34;: &#34;The whole design, alone: no place, never orphaned&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;dimension&#34;: {
+          &#34;description&#34;: &#34;A sketch&#39;s dimension (k&lt;n&gt;)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;edge&#34;: {
+          &#34;description&#34;: &#34;An edge of the body, by its name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;face&#34;: {
+          &#34;description&#34;: &#34;A face of the body, by its name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;feature&#34;: {
+          &#34;description&#34;: &#34;A feature (F3)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;description&#34;: &#34;The occurrence that places the body or the point&#39;s component (O1/O4); \&#34;\&#34; the root&#39;s&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;parameter&#34;: {
+          &#34;description&#34;: &#34;A parameter, by its name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;point&#34;: {
+          &#34;description&#34;: &#34;A sketch&#39;s point (p&lt;n&gt;)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;sketch&#34;: {
+          &#34;description&#34;: &#34;A sketch (its uid), with one of curve, point, constraint and dimension&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;vertex&#34;: {
+          &#34;description&#34;: &#34;A vertex of the body, by its name&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;id&#34;,
+    &#34;target&#34;
+  ],
+  &#34;title&#34;: &#34;retarget_comment&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +231,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad retarget_comment">
+	<meta itemprop="name" content="retarget_comment">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Comments
+Schema-only JSON Native command JSON Schema Pins a comment to another target. Result: changed. Its reference: model_reference {“command”: “retarget_comment”}.
+Field Type Required here Description / constraints cmd &#34;retarget_comment&#34; Yes id string Yes The comment (C3); minLength: 1 target object Yes What the comment is pinned to: {“feature”}, {“body”} with face, edge or vertex, {“sketch”} with curve, point, constraint or dimension, {“parameter”}, {“at”: [x, y, z]} (mm in its component’s coordinates) with component, or {“design”: true} (the whole design, also an empty one); occurrence places a body or a point’s component Structure: target at — array&lt;number&gt;: A free point, mm; minItems: 3; maxItems: 3 Array item — number body — string: A body (F2.b0) component — string \| null: The component a free point is in; left out, &#34;&#34; or null: the root constraint — string: A sketch’s constraint (k&lt;n&gt;) curve — string: A sketch’s curve (c&lt;n&gt;) design — true: The whole design, alone: no place, never orphaned dimension — string: A sketch’s dimension (k&lt;n&gt;) edge — string: An edge of the body, by its name face — string: A face of the body, by its name feature — string: A feature (F3) occurrence — string: The occurrence that places the body or the point’s component (O1/O4); &#34;&#34; the root’s parameter — string: A parameter, by its name point — string: A sketch’s point (p&lt;n&gt;) sketch — string: A sketch (its uid), with one of curve, point, constraint and dimension vertex — string: A vertex of the body, by its name Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;retarget_comment&#34;, &#34;id&#34;: &#34;C1&#34;, &#34;target&#34;: { &#34;feature&#34;: &#34;F3&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Pins a comment to another target. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;retarget_comment\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;retarget_comment&#34;, &#34;id&#34;: &#34;C1&#34;, &#34;target&#34;: { &#34;feature&#34;: &#34;F3&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;retarget_comment&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The comment (C3)&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;target&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the comment is pinned to: {\&#34;feature\&#34;}, {\&#34;body\&#34;} with face, edge or vertex, {\&#34;sketch\&#34;} with curve, point, constraint or dimension, {\&#34;parameter\&#34;}, {\&#34;at\&#34;: [x, y, z]} (mm in its component&#39;s coordinates) with component, or {\&#34;design\&#34;: true} (the whole design, also an empty one); occurrence places a body or a point&#39;s component&#34;, &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;A free point, mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;body&#34;: { &#34;description&#34;: &#34;A body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component a free point is in; left out, \&#34;\&#34; or null: the root&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;constraint&#34;: { &#34;description&#34;: &#34;A sketch&#39;s constraint (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;A sketch&#39;s curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;design&#34;: { &#34;const&#34;: true, &#34;description&#34;: &#34;The whole design, alone: no place, never orphaned&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;dimension&#34;: { &#34;description&#34;: &#34;A sketch&#39;s dimension (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;description&#34;: &#34;An edge of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A face of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;feature&#34;: { &#34;description&#34;: &#34;A feature (F3)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The occurrence that places the body or the point&#39;s component (O1/O4); \&#34;\&#34; the root&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameter&#34;: { &#34;description&#34;: &#34;A parameter, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;point&#34;: { &#34;description&#34;: &#34;A sketch&#39;s point (p&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;A sketch (its uid), with one of curve, point, constraint and dimension&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;description&#34;: &#34;A vertex of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;id&#34;, &#34;target&#34; ], &#34;title&#34;: &#34;retarget_comment&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="710">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad retarget_comment">
+	<meta name="twitter:title" content="retarget_comment">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Comments
+Schema-only JSON Native command JSON Schema Pins a comment to another target. Result: changed. Its reference: model_reference {“command”: “retarget_comment”}.
+Field Type Required here Description / constraints cmd &#34;retarget_comment&#34; Yes id string Yes The comment (C3); minLength: 1 target object Yes What the comment is pinned to: {“feature”}, {“body”} with face, edge or vertex, {“sketch”} with curve, point, constraint or dimension, {“parameter”}, {“at”: [x, y, z]} (mm in its component’s coordinates) with component, or {“design”: true} (the whole design, also an empty one); occurrence places a body or a point’s component Structure: target at — array&lt;number&gt;: A free point, mm; minItems: 3; maxItems: 3 Array item — number body — string: A body (F2.b0) component — string \| null: The component a free point is in; left out, &#34;&#34; or null: the root constraint — string: A sketch’s constraint (k&lt;n&gt;) curve — string: A sketch’s curve (c&lt;n&gt;) design — true: The whole design, alone: no place, never orphaned dimension — string: A sketch’s dimension (k&lt;n&gt;) edge — string: An edge of the body, by its name face — string: A face of the body, by its name feature — string: A feature (F3) occurrence — string: The occurrence that places the body or the point’s component (O1/O4); &#34;&#34; the root’s parameter — string: A parameter, by its name point — string: A sketch’s point (p&lt;n&gt;) sketch — string: A sketch (its uid), with one of curve, point, constraint and dimension vertex — string: A vertex of the body, by its name Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;retarget_comment&#34;, &#34;id&#34;: &#34;C1&#34;, &#34;target&#34;: { &#34;feature&#34;: &#34;F3&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Pins a comment to another target. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;retarget_comment\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;retarget_comment&#34;, &#34;id&#34;: &#34;C1&#34;, &#34;target&#34;: { &#34;feature&#34;: &#34;F3&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;retarget_comment&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The comment (C3)&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;target&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What the comment is pinned to: {\&#34;feature\&#34;}, {\&#34;body\&#34;} with face, edge or vertex, {\&#34;sketch\&#34;} with curve, point, constraint or dimension, {\&#34;parameter\&#34;}, {\&#34;at\&#34;: [x, y, z]} (mm in its component&#39;s coordinates) with component, or {\&#34;design\&#34;: true} (the whole design, also an empty one); occurrence places a body or a point&#39;s component&#34;, &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;A free point, mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;body&#34;: { &#34;description&#34;: &#34;A body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component a free point is in; left out, \&#34;\&#34; or null: the root&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;constraint&#34;: { &#34;description&#34;: &#34;A sketch&#39;s constraint (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;A sketch&#39;s curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;design&#34;: { &#34;const&#34;: true, &#34;description&#34;: &#34;The whole design, alone: no place, never orphaned&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;dimension&#34;: { &#34;description&#34;: &#34;A sketch&#39;s dimension (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;description&#34;: &#34;An edge of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;description&#34;: &#34;A face of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;feature&#34;: { &#34;description&#34;: &#34;A feature (F3)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;The occurrence that places the body or the point&#39;s component (O1/O4); \&#34;\&#34; the root&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parameter&#34;: { &#34;description&#34;: &#34;A parameter, by its name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;point&#34;: { &#34;description&#34;: &#34;A sketch&#39;s point (p&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;A sketch (its uid), with one of curve, point, constraint and dimension&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;description&#34;: &#34;A vertex of the body, by its name&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;id&#34;, &#34;target&#34; ], &#34;title&#34;: &#34;retarget_comment&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,145 +354,289 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="retarget_comment.json">Native JSON</a></nav><h1>retarget_comment</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Comments</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/retarget_comment.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Pins a comment to another target. Result: changed. Its reference: model_reference {&quot;command&quot;: &quot;retarget_comment&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;retarget_comment&quot;</code></td><td></td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The comment (C3)<div class="field-notes">minLength: <code>1</code></div></td></tr><tr><td><code>target</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>What the comment is pinned to: {&quot;feature&quot;}, {&quot;body&quot;} with face, edge or vertex, {&quot;sketch&quot;} with curve, point, constraint or dimension, {&quot;parameter&quot;}, {&quot;at&quot;: [x, y, z]} (mm in its component&#x27;s coordinates) with component, or {&quot;design&quot;: true} (the whole design, also an empty one); occurrence places a body or a point&#x27;s component<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>at</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">A free point, mm</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>body</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A body (F2.b0)</div></li><li><code>component</code> <span class="nested-type"><code>string | null</code></span> <div class="nested-description">The component a free point is in; left out, &quot;&quot; or null: the root</div></li><li><code>constraint</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A sketch&#x27;s constraint (k&lt;n&gt;)</div></li><li><code>curve</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A sketch&#x27;s curve (c&lt;n&gt;)</div></li><li><code>design</code> <span class="nested-type"><code>true</code></span> <div class="nested-description">The whole design, alone: no place, never orphaned</div></li><li><code>dimension</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A sketch&#x27;s dimension (k&lt;n&gt;)</div></li><li><code>edge</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">An edge of the body, by its name</div></li><li><code>face</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A face of the body, by its name</div></li><li><code>feature</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A feature (F3)</div></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The occurrence that places the body or the point&#x27;s component (O1/O4); &quot;&quot; the root&#x27;s</div></li><li><code>parameter</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A parameter, by its name</div></li><li><code>point</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A sketch&#x27;s point (p&lt;n&gt;)</div></li><li><code>sketch</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A sketch (its uid), with one of curve, point, constraint and dimension</div></li><li><code>vertex</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A vertex of the body, by its name</div></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;retarget_comment&quot;,
-    &quot;id&quot;: &quot;C1&quot;,
-    &quot;target&quot;: {
-      &quot;feature&quot;: &quot;F3&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Pins a comment to another target. Result: changed. Its reference: model_reference {\&quot;command\&quot;: \&quot;retarget_comment\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;retarget_comment&quot;,
-      &quot;id&quot;: &quot;C1&quot;,
-      &quot;target&quot;: {
-        &quot;feature&quot;: &quot;F3&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;retarget_comment&quot;
-    },
-    &quot;id&quot;: {
-      &quot;description&quot;: &quot;The comment (C3)&quot;,
-      &quot;minLength&quot;: 1,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;target&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;What the comment is pinned to: {\&quot;feature\&quot;}, {\&quot;body\&quot;} with face, edge or vertex, {\&quot;sketch\&quot;} with curve, point, constraint or dimension, {\&quot;parameter\&quot;}, {\&quot;at\&quot;: [x, y, z]} (mm in its component&#x27;s coordinates) with component, or {\&quot;design\&quot;: true} (the whole design, also an empty one); occurrence places a body or a point&#x27;s component&quot;,
-      &quot;properties&quot;: {
-        &quot;at&quot;: {
-          &quot;description&quot;: &quot;A free point, mm&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;body&quot;: {
-          &quot;description&quot;: &quot;A body (F2.b0)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;component&quot;: {
-          &quot;description&quot;: &quot;The component a free point is in; left out, \&quot;\&quot; or null: the root&quot;,
-          &quot;type&quot;: [
-            &quot;string&quot;,
-            &quot;null&quot;
-          ]
-        },
-        &quot;constraint&quot;: {
-          &quot;description&quot;: &quot;A sketch&#x27;s constraint (k&lt;n&gt;)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;curve&quot;: {
-          &quot;description&quot;: &quot;A sketch&#x27;s curve (c&lt;n&gt;)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;design&quot;: {
-          &quot;const&quot;: true,
-          &quot;description&quot;: &quot;The whole design, alone: no place, never orphaned&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;dimension&quot;: {
-          &quot;description&quot;: &quot;A sketch&#x27;s dimension (k&lt;n&gt;)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;edge&quot;: {
-          &quot;description&quot;: &quot;An edge of the body, by its name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;face&quot;: {
-          &quot;description&quot;: &quot;A face of the body, by its name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;feature&quot;: {
-          &quot;description&quot;: &quot;A feature (F3)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;description&quot;: &quot;The occurrence that places the body or the point&#x27;s component (O1/O4); \&quot;\&quot; the root&#x27;s&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;parameter&quot;: {
-          &quot;description&quot;: &quot;A parameter, by its name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;point&quot;: {
-          &quot;description&quot;: &quot;A sketch&#x27;s point (p&lt;n&gt;)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;sketch&quot;: {
-          &quot;description&quot;: &quot;A sketch (its uid), with one of curve, point, constraint and dimension&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;vertex&quot;: {
-          &quot;description&quot;: &quot;A vertex of the body, by its name&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;id&quot;,
-    &quot;target&quot;
-  ],
-  &quot;title&quot;: &quot;retarget_comment&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Comments</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>retarget_comment</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/retarget_comment.json">Native JSON</a>
+</p>
+<p>Comments</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/retarget_comment.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Pins a comment to another target. Result: changed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;retarget_comment&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>retarget_comment</code></td>
-<td><code>id</code>, <code>target</code></td>
-<td><code>changed</code>; clears <code>orphaned</code> and takes the new target's place (none for a parameter or the whole design, never the old target's, mitcad#1315); undo step <code>Retarget C1</code>, none when nothing changes</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;retarget_comment&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The comment (C3); minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>target</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>What the comment is pinned to: {&ldquo;feature&rdquo;}, {&ldquo;body&rdquo;} with face, edge or vertex, {&ldquo;sketch&rdquo;} with curve, point, constraint or dimension, {&ldquo;parameter&rdquo;}, {&ldquo;at&rdquo;: [x, y, z]} (mm in its component&rsquo;s coordinates) with component, or {&ldquo;design&rdquo;: true} (the whole design, also an empty one); occurrence places a body or a point&rsquo;s component</td>
+			</tr>
+	</tbody>
 </table>
-</div></details>
+<h3 data-hextra-search-id="structure-target">Structure: <code>target</code><span class="hx:absolute hx:-mt-20" id="structure-target"></span>
+    <a href="#structure-target" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>at</code> — <code>array&lt;number&gt;</code>: A free point, mm; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>body</code> — <code>string</code>: A body (F2.b0)</li>
+<li><code>component</code> — <code>string \| null</code>: The component a free point is in; left out, &quot;&quot; or null: the root</li>
+<li><code>constraint</code> — <code>string</code>: A sketch&rsquo;s constraint (k&lt;n&gt;)</li>
+<li><code>curve</code> — <code>string</code>: A sketch&rsquo;s curve (c&lt;n&gt;)</li>
+<li><code>design</code> — <code>true</code>: The whole design, alone: no place, never orphaned</li>
+<li><code>dimension</code> — <code>string</code>: A sketch&rsquo;s dimension (k&lt;n&gt;)</li>
+<li><code>edge</code> — <code>string</code>: An edge of the body, by its name</li>
+<li><code>face</code> — <code>string</code>: A face of the body, by its name</li>
+<li><code>feature</code> — <code>string</code>: A feature (F3)</li>
+<li><code>occurrence</code> — <code>string</code>: The occurrence that places the body or the point&rsquo;s component (O1/O4); &quot;&quot; the root&rsquo;s</li>
+<li><code>parameter</code> — <code>string</code>: A parameter, by its name</li>
+<li><code>point</code> — <code>string</code>: A sketch&rsquo;s point (p&lt;n&gt;)</li>
+<li><code>sketch</code> — <code>string</code>: A sketch (its uid), with one of curve, point, constraint and dimension</li>
+<li><code>vertex</code> — <code>string</code>: A vertex of the body, by its name</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;retarget_comment&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;C1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;target&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Pins a comment to another target. Result: changed. Its reference: model_reference {\&#34;command\&#34;: \&#34;retarget_comment\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;retarget_comment&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;C1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;target&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;retarget_comment&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The comment (C3)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;target&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What the comment is pinned to: {\&#34;feature\&#34;}, {\&#34;body\&#34;} with face, edge or vertex, {\&#34;sketch\&#34;} with curve, point, constraint or dimension, {\&#34;parameter\&#34;}, {\&#34;at\&#34;: [x, y, z]} (mm in its component&#39;s coordinates) with component, or {\&#34;design\&#34;: true} (the whole design, also an empty one); occurrence places a body or a point&#39;s component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A free point, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A body (F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component a free point is in; left out, \&#34;\&#34; or null: the root&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;constraint&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch&#39;s constraint (k&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;curve&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch&#39;s curve (c&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;design&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The whole design, alone: no place, never orphaned&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dimension&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch&#39;s dimension (k&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An edge of the body, by its name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A face of the body, by its name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feature&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature (F3)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence that places the body or the point&#39;s component (O1/O4); \&#34;\&#34; the root&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A parameter, by its name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;point&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch&#39;s point (p&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A sketch (its uid), with one of curve, point, constraint and dimension&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A vertex of the body, by its name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;target&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;retarget_comment&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Comments</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>retarget_comment</code></td>
+					<td><code>id</code>, <code>target</code></td>
+					<td><code>changed</code>; clears <code>orphaned</code> and takes the new target&rsquo;s place (none for a parameter or the whole design, never the old target&rsquo;s, mitcad#1315); undo step <code>Retarget C1</code>, none when nothing changes</td>
+			</tr>
+	</tbody>
+</table>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,24 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad form.create – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/form.create.html" itemprop="url" />
+<title>form.create – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/form.create.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad form.create">
+<meta property="og:title" content="form.create">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON
+
+Native command JSON Schema
+    Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half&rsquo;s counts), closed, error when the Form failed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;form.create&rdquo;}.
     
   ">
 <meta
@@ -29,12 +38,19 @@
 
 
 
-	<meta itemprop="name" content="Mitcad form.create">
+	<meta itemprop="name" content="form.create">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}.">
+	<meta itemprop="wordCount" content="2077">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad form.create">
+	<meta name="twitter:title" content="form.create">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
+Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,378 +159,626 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="form.create.json">Native JSON</a></nav><h1>form.create</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/form.create.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half&#x27;s counts), closed, error when the Form failed. Its reference: model_reference {&quot;command&quot;: &quot;form.create&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;form.create&quot;</code></td><td></td></tr><tr><td><code>primitive</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The cage it starts from, by its type: box {size [x, y, z], segments [nx, ny, nz] (default 1 each)}, cylinder about z {diameter, height, segments (round, default 8), rows (default 1)}, sphere {diameter, segments (default 2)}, plane facing +z {size [x, y], segments [nx, ny]}, face {body, face, thickness} (a planar face&#x27;s outline; with thickness a slab), cage {cage} (a cage given whole), kept_cage {body} (the cage kept with an imported body); sizes in mm<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;box&quot;</code>, <code>&quot;cylinder&quot;</code>, <code>&quot;sphere&quot;</code>, <code>&quot;plane&quot;</code>, <code>&quot;face&quot;</code>, <code>&quot;cage&quot;</code>, <code>&quot;kept_cage&quot;</code></div></li><li><code>body</code> <span class="nested-type"><code>string</code></span> </li><li><code>cage</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&quot;feature&quot;: &quot;form&quot;})</div><ul class="schema-tree"><li><code>faces</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>id</code> <span class="nested-type"><code>integer</code></span> <span class="nested-required">Required in this object</span></li><li><code>vertices</code> <span class="nested-type"><code>array&lt;integer&gt;</code></span> <span class="nested-required">Required in this object</span><p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li></ul></li></ul></li><li><code>vertices</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>at</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">mm</div><p class="schema-note">Further nesting is available in the exact JSON Schema.</p></li><li><code>id</code> <span class="nested-type"><code>integer</code></span> <span class="nested-required">Required in this object</span></li></ul></li></ul></li><li><code>corners</code> <span class="nested-type"><code>array&lt;integer&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>integer</code></span> </li></ul></li><li><code>creases</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> </li></ul></li><li><code>next_face</code> <span class="nested-type"><code>integer</code></span> </li><li><code>next_vertex</code> <span class="nested-type"><code>integer</code></span> </li><li><code>symmetry</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>normal</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Towards the stored half</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>origin</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">A point of the plane</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li></ul></li><li><code>diameter</code> <span class="nested-type"><code>number</code></span> </li><li><code>face</code> <span class="nested-type"><code>string</code></span> </li><li><code>height</code> <span class="nested-type"><code>number</code></span> </li><li><code>rows</code> <span class="nested-type"><code>integer</code></span> </li><li><code>segments</code> <span class="nested-type"><code>integer | array</code></span> </li><li><code>size</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>thickness</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>center</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Where a box, cylinder, sphere or plane is centred, mm (a face&#x27;s outline stays where it is)<div class="field-notes">Default: <code>[0, 0, 0]</code><br>minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name; default the next Form&lt;n&gt;</td></tr><tr><td><code>operation</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>What it does with the bodies (an open cage: new_body only)<div class="field-notes">Default: <code>&quot;new_body&quot;</code><br>Values: <code>&quot;new_body&quot;</code>, <code>&quot;join&quot;</code>, <code>&quot;cut&quot;</code>, <code>&quot;intersect&quot;</code>, <code>&quot;new_component&quot;</code></div></td></tr><tr><td><code>participants</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The bodies (F2.b0) a join, cut or intersect acts on<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>symmetry</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>A symmetry plane; with an axis name the primitive&#x27;s segments along it are made even so that vertices lie on it: &quot;x&quot;, &quot;y&quot; or &quot;z&quot; (the plane square to that axis through center), or {&quot;origin&quot;: [x, y, z], &quot;normal&quot;: [x, y, z]} (the half on the side the normal points to is kept)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> <div class="field-notes">Values: <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, <code>&quot;z&quot;</code></div></li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>normal</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Its normal</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>origin</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">A point of the plane</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;form.create&quot;,
-    &quot;primitive&quot;: {
-      &quot;segments&quot;: [
-        2,
-        2,
-        1
-      ],
-      &quot;size&quot;: [
-        40,
-        30,
-        20
-      ],
-      &quot;type&quot;: &quot;box&quot;
-    }
-  },
-  {
-    &quot;cmd&quot;: &quot;form.create&quot;,
-    &quot;name&quot;: &quot;Handle&quot;,
-    &quot;primitive&quot;: {
-      &quot;diameter&quot;: 30,
-      &quot;height&quot;: 50,
-      &quot;type&quot;: &quot;cylinder&quot;
-    },
-    &quot;symmetry&quot;: &quot;x&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half&#x27;s counts), closed, error when the Form failed. Its reference: model_reference {\&quot;command\&quot;: \&quot;form.create\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;form.create&quot;,
-      &quot;primitive&quot;: {
-        &quot;segments&quot;: [
-          2,
-          2,
-          1
-        ],
-        &quot;size&quot;: [
-          40,
-          30,
-          20
-        ],
-        &quot;type&quot;: &quot;box&quot;
-      }
-    },
-    {
-      &quot;cmd&quot;: &quot;form.create&quot;,
-      &quot;name&quot;: &quot;Handle&quot;,
-      &quot;primitive&quot;: {
-        &quot;diameter&quot;: 30,
-        &quot;height&quot;: 50,
-        &quot;type&quot;: &quot;cylinder&quot;
-      },
-      &quot;symmetry&quot;: &quot;x&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;center&quot;: {
-      &quot;default&quot;: [
-        0,
-        0,
-        0
-      ],
-      &quot;description&quot;: &quot;Where a box, cylinder, sphere or plane is centred, mm (a face&#x27;s outline stays where it is)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;form.create&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name; default the next Form&lt;n&gt;&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;operation&quot;: {
-      &quot;default&quot;: &quot;new_body&quot;,
-      &quot;description&quot;: &quot;What it does with the bodies (an open cage: new_body only)&quot;,
-      &quot;enum&quot;: [
-        &quot;new_body&quot;,
-        &quot;join&quot;,
-        &quot;cut&quot;,
-        &quot;intersect&quot;,
-        &quot;new_component&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;participants&quot;: {
-      &quot;description&quot;: &quot;The bodies (F2.b0) a join, cut or intersect acts on&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;primitive&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The cage it starts from, by its type: box {size [x, y, z], segments [nx, ny, nz] (default 1 each)}, cylinder about z {diameter, height, segments (round, default 8), rows (default 1)}, sphere {diameter, segments (default 2)}, plane facing +z {size [x, y], segments [nx, ny]}, face {body, face, thickness} (a planar face&#x27;s outline; with thickness a slab), cage {cage} (a cage given whole), kept_cage {body} (the cage kept with an imported body); sizes in mm&quot;,
-      &quot;properties&quot;: {
-        &quot;body&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;cage&quot;: {
-          &quot;additionalProperties&quot;: false,
-          &quot;description&quot;: &quot;The cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&quot;feature\&quot;: \&quot;form\&quot;})&quot;,
-          &quot;properties&quot;: {
-            &quot;corners&quot;: {
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;integer&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;creases&quot;: {
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;object&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;faces&quot;: {
-              &quot;items&quot;: {
-                &quot;additionalProperties&quot;: false,
-                &quot;properties&quot;: {
-                  &quot;id&quot;: {
-                    &quot;minimum&quot;: 1,
-                    &quot;type&quot;: &quot;integer&quot;
-                  },
-                  &quot;vertices&quot;: {
-                    &quot;items&quot;: {
-                      &quot;type&quot;: &quot;integer&quot;
-                    },
-                    &quot;minItems&quot;: 3,
-                    &quot;type&quot;: &quot;array&quot;
-                  }
-                },
-                &quot;required&quot;: [
-                  &quot;id&quot;,
-                  &quot;vertices&quot;
-                ],
-                &quot;type&quot;: &quot;object&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;next_face&quot;: {
-              &quot;minimum&quot;: 0,
-              &quot;type&quot;: &quot;integer&quot;
-            },
-            &quot;next_vertex&quot;: {
-              &quot;minimum&quot;: 0,
-              &quot;type&quot;: &quot;integer&quot;
-            },
-            &quot;symmetry&quot;: {
-              &quot;additionalProperties&quot;: false,
-              &quot;properties&quot;: {
-                &quot;normal&quot;: {
-                  &quot;description&quot;: &quot;Towards the stored half&quot;,
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                },
-                &quot;origin&quot;: {
-                  &quot;description&quot;: &quot;A point of the plane&quot;,
-                  &quot;items&quot;: {
-                    &quot;type&quot;: &quot;number&quot;
-                  },
-                  &quot;maxItems&quot;: 3,
-                  &quot;minItems&quot;: 3,
-                  &quot;type&quot;: &quot;array&quot;
-                }
-              },
-              &quot;required&quot;: [
-                &quot;origin&quot;,
-                &quot;normal&quot;
-              ],
-              &quot;type&quot;: &quot;object&quot;
-            },
-            &quot;vertices&quot;: {
-              &quot;items&quot;: {
-                &quot;additionalProperties&quot;: false,
-                &quot;properties&quot;: {
-                  &quot;at&quot;: {
-                    &quot;description&quot;: &quot;mm&quot;,
-                    &quot;items&quot;: {
-                      &quot;type&quot;: &quot;number&quot;
-                    },
-                    &quot;maxItems&quot;: 3,
-                    &quot;minItems&quot;: 3,
-                    &quot;type&quot;: &quot;array&quot;
-                  },
-                  &quot;id&quot;: {
-                    &quot;minimum&quot;: 1,
-                    &quot;type&quot;: &quot;integer&quot;
-                  }
-                },
-                &quot;required&quot;: [
-                  &quot;id&quot;,
-                  &quot;at&quot;
-                ],
-                &quot;type&quot;: &quot;object&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;vertices&quot;,
-            &quot;faces&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;diameter&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;face&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;height&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;rows&quot;: {
-          &quot;type&quot;: &quot;integer&quot;
-        },
-        &quot;segments&quot;: {
-          &quot;type&quot;: [
-            &quot;integer&quot;,
-            &quot;array&quot;
-          ]
-        },
-        &quot;size&quot;: {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;thickness&quot;: {
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;type&quot;: {
-          &quot;enum&quot;: [
-            &quot;box&quot;,
-            &quot;cylinder&quot;,
-            &quot;sphere&quot;,
-            &quot;plane&quot;,
-            &quot;face&quot;,
-            &quot;cage&quot;,
-            &quot;kept_cage&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;type&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;symmetry&quot;: {
-      &quot;description&quot;: &quot;A symmetry plane; with an axis name the primitive&#x27;s segments along it are made even so that vertices lie on it: \&quot;x\&quot;, \&quot;y\&quot; or \&quot;z\&quot; (the plane square to that axis through center), or {\&quot;origin\&quot;: [x, y, z], \&quot;normal\&quot;: [x, y, z]} (the half on the side the normal points to is kept)&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;enum&quot;: [
-            &quot;x&quot;,
-            &quot;y&quot;,
-            &quot;z&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;normal&quot;: {
-              &quot;description&quot;: &quot;Its normal&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 3,
-              &quot;minItems&quot;: 3,
-              &quot;type&quot;: &quot;array&quot;
-            },
-            &quot;origin&quot;: {
-              &quot;description&quot;: &quot;A point of the plane&quot;,
-              &quot;items&quot;: {
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 3,
-              &quot;minItems&quot;: 3,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;origin&quot;,
-            &quot;normal&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;primitive&quot;
-  ],
-  &quot;title&quot;: &quot;form.create&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>form.create</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/form.create.json">Native JSON</a>
+</p>
+<p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/form.create.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half&rsquo;s counts), closed, error when the Form failed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;form.create&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>form.create</code></td>
-<td><code>primitive</code> (one of: <code>{&quot;type&quot;: &quot;box&quot;, &quot;size&quot;: [x, y, z], &quot;segments&quot;: [nx, ny, nz]}</code> (default 1 each), <code>{&quot;type&quot;: &quot;cylinder&quot;, &quot;diameter&quot;, &quot;height&quot;, &quot;segments&quot;</code> (round, default 8), <code>&quot;rows&quot;</code> (default 1)<code>}</code> about z with a cap at each end, <code>{&quot;type&quot;: &quot;sphere&quot;, &quot;diameter&quot;, &quot;segments&quot;}</code> (a box cage of that many a side on the sphere, default 2), <code>{&quot;type&quot;: &quot;plane&quot;, &quot;size&quot;: [x, y], &quot;segments&quot;: [nx, ny]}</code> (facing +z: a surface body), <code>{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;, &quot;thickness&quot;}</code> (a planar face's outline: one face, a surface body; with <code>thickness</code>, a slab standing on the face), <code>{&quot;type&quot;: &quot;cage&quot;, &quot;cage&quot;}</code> (a cage as the definition has it)); <code>center</code> [x, y, z] (default the origin; a face's outline stays where it is); <code>symmetry</code> (optional: <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code> or <code>&quot;z&quot;</code>, the plane through <code>center</code> square to that axis, the primitive's segments along it made even (a cylinder's round ones a multiple of four) so that vertices lie on it; or <code>{&quot;origin&quot;, &quot;normal&quot;}</code>); <code>operation</code> (default <code>new_body</code>), <code>participants</code>, <code>name</code></td>
-<td><code>uid</code>, <code>name</code> (<code>Form1</code>), <code>vertices</code>, <code>faces</code> (the stored half's counts), <code>closed</code>, <code>error</code> when the Form failed</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;form.create&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>primitive</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The cage it starts from, by its type: box {size [x, y, z], segments [nx, ny, nz] (default 1 each)}, cylinder about z {diameter, height, segments (round, default 8), rows (default 1)}, sphere {diameter, segments (default 2)}, plane facing +z {size [x, y], segments [nx, ny]}, face {body, face, thickness} (a planar face&rsquo;s outline; with thickness a slab), cage {cage} (a cage given whole), kept_cage {body} (the cage kept with an imported body); sizes in mm</td>
+			</tr>
+			<tr>
+					<td><code>center</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Where a box, cylinder, sphere or plane is centred, mm (a face&rsquo;s outline stays where it is); default: <code>[0, 0, 0]</code>; minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name; default the next Form&lt;n&gt;</td>
+			</tr>
+			<tr>
+					<td><code>operation</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>What it does with the bodies (an open cage: new_body only); default: <code>&quot;new_body&quot;</code>; enum: <code>[&quot;new_body&quot;, &quot;join&quot;, &quot;cut&quot;, &quot;intersect&quot;, &quot;new_component&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>participants</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The bodies (F2.b0) a join, cut or intersect acts on</td>
+			</tr>
+			<tr>
+					<td><code>symmetry</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>A symmetry plane; with an axis name the primitive&rsquo;s segments along it are made even so that vertices lie on it: &ldquo;x&rdquo;, &ldquo;y&rdquo; or &ldquo;z&rdquo; (the plane square to that axis through center), or {&ldquo;origin&rdquo;: [x, y, z], &ldquo;normal&rdquo;: [x, y, z]} (the half on the side the normal points to is kept)</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Forms from imported cages</h2>
-<p>A control cage another program made becomes a <a href="#form-subdivision-surfaces-from-a-control-cage-form-and-form-mitcad1757">Form</a>'s
+<h3 data-hextra-search-id="structure-center">Structure: <code>center</code><span class="hx:absolute hx:-mt-20" id="structure-center"></span>
+    <a href="#structure-center" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-participants">Structure: <code>participants</code><span class="hx:absolute hx:-mt-20" id="structure-participants"></span>
+    <a href="#structure-participants" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-primitive">Structure: <code>primitive</code><span class="hx:absolute hx:-mt-20" id="structure-primitive"></span>
+    <a href="#structure-primitive" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>body</code> — <code>string</code></li>
+<li><code>cage</code> — <code>object</code>: The cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&ldquo;feature&rdquo;: &ldquo;form&rdquo;})
+<ul>
+<li><code>corners</code> — <code>array&lt;integer&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>integer</code></li>
+</ul>
+</li>
+<li><code>creases</code> — <code>array&lt;object&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>faces</code> — <code>array&lt;object&gt;</code> (required in this object)
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>id</code> — <code>integer</code> (required in this object): minimum: <code>1</code></li>
+<li><code>vertices</code> — <code>array&lt;integer&gt;</code> (required in this object): minItems: <code>3</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>next_face</code> — <code>integer</code>: minimum: <code>0</code></li>
+<li><code>next_vertex</code> — <code>integer</code>: minimum: <code>0</code></li>
+<li><code>symmetry</code> — <code>object</code>
+<ul>
+<li><code>normal</code> — <code>array&lt;number&gt;</code> (required in this object): Towards the stored half; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>origin</code> — <code>array&lt;number&gt;</code> (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>vertices</code> — <code>array&lt;object&gt;</code> (required in this object)
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>at</code> — <code>array&lt;number&gt;</code> (required in this object): mm; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+<li><code>id</code> — <code>integer</code> (required in this object): minimum: <code>1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>diameter</code> — <code>number</code></li>
+<li><code>face</code> — <code>string</code></li>
+<li><code>height</code> — <code>number</code></li>
+<li><code>rows</code> — <code>integer</code></li>
+<li><code>segments</code> — <code>integer \| array</code></li>
+<li><code>size</code> — <code>array&lt;number&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>thickness</code> — <code>number</code></li>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;box&quot;, &quot;cylinder&quot;, &quot;sphere&quot;, &quot;plane&quot;, &quot;face&quot;, &quot;cage&quot;, &quot;kept_cage&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-symmetry">Structure: <code>symmetry</code><span class="hx:absolute hx:-mt-20" id="structure-symmetry"></span>
+    <a href="#structure-symmetry" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: enum: <code>[&quot;x&quot;, &quot;y&quot;, &quot;z&quot;]</code></li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>normal</code> — <code>array&lt;number&gt;</code> (required in this object): Its normal; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>origin</code> — <code>array&lt;number&gt;</code> (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;form.create&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;primitive&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;segments&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;size&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">40</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">30</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">20</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;box&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;form.create&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Handle&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;primitive&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">30</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">50</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;cylinder&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;symmetry&#34;</span>: <span style="color:#e6db74">&#34;x&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half&#39;s counts), closed, error when the Form failed. Its reference: model_reference {\&#34;command\&#34;: \&#34;form.create\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;form.create&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;primitive&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;segments&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;size&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">40</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">30</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">20</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;box&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;form.create&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Handle&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;primitive&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">30</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">50</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;cylinder&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;symmetry&#34;</span>: <span style="color:#e6db74">&#34;x&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a box, cylinder, sphere or plane is centred, mm (a face&#39;s outline stays where it is)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;form.create&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; default the next Form&lt;n&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;operation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it does with the bodies (an open cage: new_body only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;new_body&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;join&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;cut&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;intersect&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;new_component&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;participants&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies (F2.b0) a join, cut or intersect acts on&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;primitive&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The cage it starts from, by its type: box {size [x, y, z], segments [nx, ny, nz] (default 1 each)}, cylinder about z {diameter, height, segments (round, default 8), rows (default 1)}, sphere {diameter, segments (default 2)}, plane facing +z {size [x, y], segments [nx, ny]}, face {body, face, thickness} (a planar face&#39;s outline; with thickness a slab), cage {cage} (a cage given whole), kept_cage {body} (the cage kept with an imported body); sizes in mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cage&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&#34;feature\&#34;: \&#34;form\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;corners&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;creases&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;vertices&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                  }
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;vertices&#34;</span>
+</span></span><span style="display:flex;"><span>                ],
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;next_face&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;next_vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;symmetry&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;normal&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Towards the stored half&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point of the plane&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;origin&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;normal&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;vertices&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;mm&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    },
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>                  }
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#e6db74">&#34;at&#34;</span>
+</span></span><span style="display:flex;"><span>                ],
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;vertices&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;faces&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rows&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;segments&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;size&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;box&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cylinder&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sphere&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;plane&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;face&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;cage&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;kept_cage&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;symmetry&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A symmetry plane; with an axis name the primitive&#39;s segments along it are made even so that vertices lie on it: \&#34;x\&#34;, \&#34;y\&#34; or \&#34;z\&#34; (the plane square to that axis through center), or {\&#34;origin\&#34;: [x, y, z], \&#34;normal\&#34;: [x, y, z]} (the half on the side the normal points to is kept)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;z&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;normal&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its normal&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point of the plane&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;origin&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;normal&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;primitive&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;form.create&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>form.create</code></td>
+					<td><code>primitive</code> (one of: <code>{&quot;type&quot;: &quot;box&quot;, &quot;size&quot;: [x, y, z], &quot;segments&quot;: [nx, ny, nz]}</code> (default 1 each), <code>{&quot;type&quot;: &quot;cylinder&quot;, &quot;diameter&quot;, &quot;height&quot;, &quot;segments&quot;</code> (round, default 8), <code>&quot;rows&quot;</code> (default 1)<code>}</code> about z with a cap at each end, <code>{&quot;type&quot;: &quot;sphere&quot;, &quot;diameter&quot;, &quot;segments&quot;}</code> (a box cage of that many a side on the sphere, default 2), <code>{&quot;type&quot;: &quot;plane&quot;, &quot;size&quot;: [x, y], &quot;segments&quot;: [nx, ny]}</code> (facing +z: a surface body), <code>{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;, &quot;thickness&quot;}</code> (a planar face&rsquo;s outline: one face, a surface body; with <code>thickness</code>, a slab standing on the face), <code>{&quot;type&quot;: &quot;cage&quot;, &quot;cage&quot;}</code> (a cage as the definition has it)); <code>center</code> [x, y, z] (default the origin; a face&rsquo;s outline stays where it is); <code>symmetry</code> (optional: <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code> or <code>&quot;z&quot;</code>, the plane through <code>center</code> square to that axis, the primitive&rsquo;s segments along it made even (a cylinder&rsquo;s round ones a multiple of four) so that vertices lie on it; or <code>{&quot;origin&quot;, &quot;normal&quot;}</code>); <code>operation</code> (default <code>new_body</code>), <code>participants</code>, <code>name</code></td>
+					<td><code>uid</code>, <code>name</code> (<code>Form1</code>), <code>vertices</code>, <code>faces</code> (the stored half&rsquo;s counts), <code>closed</code>, <code>error</code> when the Form failed</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="forms-from-imported-cages">Forms from imported cages<span class="hx:absolute hx:-mt-20" id="forms-from-imported-cages"></span>
+    <a href="#forms-from-imported-cages" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A control cage another program made becomes a <a href="#form-subdivision-surfaces-from-a-control-cage-form-and-form-mitcad1757">Form</a>
+&rsquo;s
 cage where it maps onto one:</p>
 <ul>
 <li><strong><code>.f3d</code> Form bodies</strong> come in as the faces the file stores, their
 cages kept beside them (<a href="#control-cages-of-imported-form-bodies-mitcad1365">Control cages of imported Form
-bodies</a>). A kept cage
-maps onto a Form's when it is uniform: a surface of degree 3 whose
-control points are its vertices' own (no secondary points), each of
+bodies</a>
+). A kept cage
+maps onto a Form&rsquo;s when it is uniform: a surface of degree 3 whose
+control points are its vertices&rsquo; own (no secondary points), each of
 weight 1, and whose edges all have the same knot interval. Its vertices
 and faces get the ids 1, 2, … in order, its faces are turned to run
 counter-clockwise seen from outside, its creased edges between two
 faces are creases sharp for good and its corner vertices corners.
 <code>form.create</code> with <code>&quot;primitive&quot;: {&quot;type&quot;: &quot;kept_cage&quot;, &quot;body&quot;: &quot;F4.b0&quot;}</code>
 makes an editable Form of it, where it is (<code>center</code> is not used), in
-the active component (activate the body's component first); the
-imported body stays as it is: the Form's surface is the Catmull-Clark
-limit surface of the cage, the same as the stored faces on the cage's
+the active component (activate the body&rsquo;s component first); the
+imported body stays as it is: the Form&rsquo;s surface is the Catmull-Clark
+limit surface of the cage, the same as the stored faces on the cage&rsquo;s
 regular quads but not exactly near extraordinary vertices and
 T-junctions, so the import does not replace the body (hide or delete it
 once the Form is as wanted). A cage that does not map is refused in
-words (<code>a control point of the kept cage has a weight other than 1 (a rational surface), which a Form's cage does not have</code>, <code>the kept cage has control points beside its vertices' own, …</code>, <code>the edges of the kept cage have knot intervals that are not all the same, …</code>, <code>the body has no control cage kept with it</code>). The <code>.f3d</code> import report's <code>form_cages</code>
-says of each kept cage (<code>cage</code>, the file's entry; <code>body</code>) whether it
+words (<code>a control point of the kept cage has a weight other than 1 (a rational surface), which a Form's cage does not have</code>, <code>the kept cage has control points beside its vertices' own, …</code>, <code>the edges of the kept cage have knot intervals that are not all the same, …</code>, <code>the body has no control cage kept with it</code>). The <code>.f3d</code> import report&rsquo;s <code>form_cages</code>
+says of each kept cage (<code>cage</code>, the file&rsquo;s entry; <code>body</code>) whether it
 maps (<code>form</code>) and, if not, why in words (<code>why</code>); its text, <code>control cage of &lt;body&gt;: opens as an editable Form</code> or <code>… does not open as a Form, the body stays as stored: &lt;why&gt;</code>.</li>
 </ul>
-<h2>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></h2>
-<p>Every edit but <code>form.create</code> names its Form (<code>&quot;form&quot;: &quot;F3&quot;</code>) and the
+<h2 data-hextra-search-id="form-subdivision-surfaces-from-a-control-cage-form-and-form">Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code><span class="hx:absolute hx:-mt-20" id="form-subdivision-surfaces-from-a-control-cage-form-and-form"></span>
+    <a href="#form-subdivision-surfaces-from-a-control-cage-form-and-form" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Every edit but <code>form.create</code> names its Form (<code>&quot;form&quot;: &quot;F3&quot;</code>) and the
 vertices, edges and faces by their ids in the whole cage. On a symmetric
 cage an edit keeps the halves equal: a mirrored vertex moves its stored
 one by the mirror image of the motion, a vertex on the plane moves along
 the plane only, and extrusions and edge loops are made on the whole cage
 with their mirror images and the stored half cut from the result. An edit
-is one undo step (<code>Extrude in Form1</code>, <code>Insert Edge Loop in Form1</code>, ...);
+is one undo step (<code>Extrude in Form1</code>, <code>Insert Edge Loop in Form1</code>, &hellip;);
 one that is refused (an id the cage does not have, a cage the edit would
 leave invalid) or whose Form would then fail to evaluate leaves the
 document as it was. With <code>preview</code> nothing changes: the answer has
 <code>preview</code>, the edited <code>cage</code> (as <code>form_cage</code> gives it) and its <code>limit</code>
-mesh (as <code>form_limit</code> gives it, 3 steps), for an editor's drag.</p>
-</div></details>
+mesh (as <code>form_limit</code> gives it, 3 steps), for an editor&rsquo;s drag.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

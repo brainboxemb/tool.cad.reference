@@ -8,15 +8,252 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad add_measurement – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_measurement.html" itemprop="url" />
+<title>add_measurement – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Measurement objects
+Schema-only JSON Native command JSON Schema Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {“command”: “add_measurement”}.
+Field Type Required here Description / constraints a object Yes The first pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) cmd &#34;add_measurement&#34; Yes b object No The second pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) color string No #rrggbb, or auto (the automatic colour) kind string No What it measures; left out: what the picks give first; enum: [&#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;] name string No Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1) Structure: a body — string datum — string edge — string face — string occurrence — string vertex — string Structure: b body — string datum — string edge — string face — string occurrence — string vertex — string Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;b&#34;: { &#34;datum&#34;: &#34;yz&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;kind&#34;: &#34;angle&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;color&#34;: &#34;#ff8000&#34;, &#34;kind&#34;: &#34;offset&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_measurement\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;b&#34;: { &#34;datum&#34;: &#34;yz&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;kind&#34;: &#34;angle&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;color&#34;: &#34;#ff8000&#34;, &#34;kind&#34;: &#34;offset&#34; } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_measurement&#34; }, &#34;color&#34;: { &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;What it measures; left out: what the picks give first&#34;, &#34;enum&#34;: [ &#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34; ], &#34;title&#34;: &#34;add_measurement&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/add_measurement.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad add_measurement">
+<meta property="og:title" content="add_measurement">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Measurement objects
+Schema-only JSON
+
+Native command JSON Schema
+    Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_measurement&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					a
+					object
+					Yes
+					The first pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)
+			
+			
+					cmd
+					&quot;add_measurement&quot;
+					Yes
+					
+			
+			
+					b
+					object
+					No
+					The second pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)
+			
+			
+					color
+					string
+					No
+					#rrggbb, or auto (the automatic colour)
+			
+			
+					kind
+					string
+					No
+					What it measures; left out: what the picks give first; enum: [&quot;distance&quot;, &quot;angle&quot;, &quot;offset&quot;, &quot;axis_distance&quot;, &quot;center_distance&quot;, &quot;radius&quot;, &quot;diameter&quot;]
+			
+			
+					name
+					string
+					No
+					Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)
+			
+	
+
+Structure: a
+    
+body — string
+datum — string
+edge — string
+face — string
+occurrence — string
+vertex — string
+
+Structure: b
+    
+body — string
+datum — string
+edge — string
+face — string
+occurrence — string
+vertex — string
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;a&#34;: {
+      &#34;datum&#34;: &#34;xy&#34;
+    },
+    &#34;b&#34;: {
+      &#34;datum&#34;: &#34;yz&#34;
+    },
+    &#34;cmd&#34;: &#34;add_measurement&#34;,
+    &#34;kind&#34;: &#34;angle&#34;
+  },
+  {
+    &#34;a&#34;: {
+      &#34;body&#34;: &#34;F2.b0&#34;,
+      &#34;face&#34;: &#34;F2:top&#34;
+    },
+    &#34;b&#34;: {
+      &#34;body&#34;: &#34;F2.b0&#34;,
+      &#34;face&#34;: &#34;F2:bottom&#34;
+    },
+    &#34;cmd&#34;: &#34;add_measurement&#34;,
+    &#34;color&#34;: &#34;#ff8000&#34;,
+    &#34;kind&#34;: &#34;offset&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_measurement\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;a&#34;: {
+        &#34;datum&#34;: &#34;xy&#34;
+      },
+      &#34;b&#34;: {
+        &#34;datum&#34;: &#34;yz&#34;
+      },
+      &#34;cmd&#34;: &#34;add_measurement&#34;,
+      &#34;kind&#34;: &#34;angle&#34;
+    },
+    {
+      &#34;a&#34;: {
+        &#34;body&#34;: &#34;F2.b0&#34;,
+        &#34;face&#34;: &#34;F2:top&#34;
+      },
+      &#34;b&#34;: {
+        &#34;body&#34;: &#34;F2.b0&#34;,
+        &#34;face&#34;: &#34;F2:bottom&#34;
+      },
+      &#34;cmd&#34;: &#34;add_measurement&#34;,
+      &#34;color&#34;: &#34;#ff8000&#34;,
+      &#34;kind&#34;: &#34;offset&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;a&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;,
+      &#34;properties&#34;: {
+        &#34;body&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;datum&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;edge&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;face&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;vertex&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;b&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;,
+      &#34;properties&#34;: {
+        &#34;body&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;datum&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;edge&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;face&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;occurrence&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;vertex&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;add_measurement&#34;
+    },
+    &#34;color&#34;: {
+      &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;kind&#34;: {
+      &#34;description&#34;: &#34;What it measures; left out: what the picks give first&#34;,
+      &#34;enum&#34;: [
+        &#34;distance&#34;,
+        &#34;angle&#34;,
+        &#34;offset&#34;,
+        &#34;axis_distance&#34;,
+        &#34;center_distance&#34;,
+        &#34;radius&#34;,
+        &#34;diameter&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;a&#34;
+  ],
+  &#34;title&#34;: &#34;add_measurement&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +266,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad add_measurement">
+	<meta itemprop="name" content="add_measurement">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Measurement objects
+Schema-only JSON Native command JSON Schema Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {“command”: “add_measurement”}.
+Field Type Required here Description / constraints a object Yes The first pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) cmd &#34;add_measurement&#34; Yes b object No The second pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) color string No #rrggbb, or auto (the automatic colour) kind string No What it measures; left out: what the picks give first; enum: [&#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;] name string No Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1) Structure: a body — string datum — string edge — string face — string occurrence — string vertex — string Structure: b body — string datum — string edge — string face — string occurrence — string vertex — string Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;b&#34;: { &#34;datum&#34;: &#34;yz&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;kind&#34;: &#34;angle&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;color&#34;: &#34;#ff8000&#34;, &#34;kind&#34;: &#34;offset&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_measurement\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;b&#34;: { &#34;datum&#34;: &#34;yz&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;kind&#34;: &#34;angle&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;color&#34;: &#34;#ff8000&#34;, &#34;kind&#34;: &#34;offset&#34; } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_measurement&#34; }, &#34;color&#34;: { &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;What it measures; left out: what the picks give first&#34;, &#34;enum&#34;: [ &#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34; ], &#34;title&#34;: &#34;add_measurement&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1192">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad add_measurement">
+	<meta name="twitter:title" content="add_measurement">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Measurement objects
+Schema-only JSON Native command JSON Schema Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {“command”: “add_measurement”}.
+Field Type Required here Description / constraints a object Yes The first pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) cmd &#34;add_measurement&#34; Yes b object No The second pick: a body (“F2.b0”) with an optional face, edge or vertex by its name, or a datum (“F5”, “xy”), with the occurrence that places it (“O1/O4”; left out in the root) color string No #rrggbb, or auto (the automatic colour) kind string No What it measures; left out: what the picks give first; enum: [&#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34;] name string No Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1) Structure: a body — string datum — string edge — string face — string occurrence — string vertex — string Structure: b body — string datum — string edge — string face — string occurrence — string vertex — string Upstream examples (not replay-verified) [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;b&#34;: { &#34;datum&#34;: &#34;yz&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;kind&#34;: &#34;angle&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;color&#34;: &#34;#ff8000&#34;, &#34;kind&#34;: &#34;offset&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_measurement\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;a&#34;: { &#34;datum&#34;: &#34;xy&#34; }, &#34;b&#34;: { &#34;datum&#34;: &#34;yz&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;kind&#34;: &#34;angle&#34; }, { &#34;a&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:top&#34; }, &#34;b&#34;: { &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:bottom&#34; }, &#34;cmd&#34;: &#34;add_measurement&#34;, &#34;color&#34;: &#34;#ff8000&#34;, &#34;kind&#34;: &#34;offset&#34; } ], &#34;properties&#34;: { &#34;a&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;b&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;, &#34;properties&#34;: { &#34;body&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;datum&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;edge&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;face&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;vertex&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;add_measurement&#34; }, &#34;color&#34;: { &#34;description&#34;: &#34;#rrggbb, or auto (the automatic colour)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;description&#34;: &#34;What it measures; left out: what the picks give first&#34;, &#34;enum&#34;: [ &#34;distance&#34;, &#34;angle&#34;, &#34;offset&#34;, &#34;axis_distance&#34;, &#34;center_distance&#34;, &#34;radius&#34;, &#34;diameter&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;a&#34; ], &#34;title&#34;: &#34;add_measurement&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,238 +389,397 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="add_measurement.json">Native JSON</a></nav><h1>add_measurement</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Measurement objects</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/add_measurement.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {&quot;command&quot;: &quot;add_measurement&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>a</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The first pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>body</code> <span class="nested-type"><code>string</code></span> </li><li><code>datum</code> <span class="nested-type"><code>string</code></span> </li><li><code>edge</code> <span class="nested-type"><code>string</code></span> </li><li><code>face</code> <span class="nested-type"><code>string</code></span> </li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> </li><li><code>vertex</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;add_measurement&quot;</code></td><td></td></tr><tr><td><code>b</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>The second pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>body</code> <span class="nested-type"><code>string</code></span> </li><li><code>datum</code> <span class="nested-type"><code>string</code></span> </li><li><code>edge</code> <span class="nested-type"><code>string</code></span> </li><li><code>face</code> <span class="nested-type"><code>string</code></span> </li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> </li><li><code>vertex</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>color</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>#rrggbb, or auto (the automatic colour)</td></tr><tr><td><code>kind</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>What it measures; left out: what the picks give first<div class="field-notes">Values: <code>&quot;distance&quot;</code>, <code>&quot;angle&quot;</code>, <code>&quot;offset&quot;</code>, <code>&quot;axis_distance&quot;</code>, <code>&quot;center_distance&quot;</code>, <code>&quot;radius&quot;</code>, <code>&quot;diameter&quot;</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;a&quot;: {
-      &quot;datum&quot;: &quot;xy&quot;
-    },
-    &quot;b&quot;: {
-      &quot;datum&quot;: &quot;yz&quot;
-    },
-    &quot;cmd&quot;: &quot;add_measurement&quot;,
-    &quot;kind&quot;: &quot;angle&quot;
-  },
-  {
-    &quot;a&quot;: {
-      &quot;body&quot;: &quot;F2.b0&quot;,
-      &quot;face&quot;: &quot;F2:top&quot;
-    },
-    &quot;b&quot;: {
-      &quot;body&quot;: &quot;F2.b0&quot;,
-      &quot;face&quot;: &quot;F2:bottom&quot;
-    },
-    &quot;cmd&quot;: &quot;add_measurement&quot;,
-    &quot;color&quot;: &quot;#ff8000&quot;,
-    &quot;kind&quot;: &quot;offset&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_measurement\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;a&quot;: {
-        &quot;datum&quot;: &quot;xy&quot;
-      },
-      &quot;b&quot;: {
-        &quot;datum&quot;: &quot;yz&quot;
-      },
-      &quot;cmd&quot;: &quot;add_measurement&quot;,
-      &quot;kind&quot;: &quot;angle&quot;
-    },
-    {
-      &quot;a&quot;: {
-        &quot;body&quot;: &quot;F2.b0&quot;,
-        &quot;face&quot;: &quot;F2:top&quot;
-      },
-      &quot;b&quot;: {
-        &quot;body&quot;: &quot;F2.b0&quot;,
-        &quot;face&quot;: &quot;F2:bottom&quot;
-      },
-      &quot;cmd&quot;: &quot;add_measurement&quot;,
-      &quot;color&quot;: &quot;#ff8000&quot;,
-      &quot;kind&quot;: &quot;offset&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;a&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The first pick: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
-      &quot;properties&quot;: {
-        &quot;body&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;datum&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;edge&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;face&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;vertex&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;b&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;The second pick: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
-      &quot;properties&quot;: {
-        &quot;body&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;datum&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;edge&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;face&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;occurrence&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;vertex&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;add_measurement&quot;
-    },
-    &quot;color&quot;: {
-      &quot;description&quot;: &quot;#rrggbb, or auto (the automatic colour)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;kind&quot;: {
-      &quot;description&quot;: &quot;What it measures; left out: what the picks give first&quot;,
-      &quot;enum&quot;: [
-        &quot;distance&quot;,
-        &quot;angle&quot;,
-        &quot;offset&quot;,
-        &quot;axis_distance&quot;,
-        &quot;center_distance&quot;,
-        &quot;radius&quot;,
-        &quot;diameter&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;a&quot;
-  ],
-  &quot;title&quot;: &quot;add_measurement&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Measurement objects</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>add_measurement</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/add_measurement.json">Native JSON</a>
+</p>
+<p>Measurement objects</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/add_measurement.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_measurement&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>add_measurement</code></td>
-<td><code>a</code>, <code>b</code> (optional), <code>kind</code> (optional), <code>name</code> (the next free <code>&lt;Kind&gt;&lt;n&gt;</code> when left out), <code>color</code> (<code>auto</code> when left out)</td>
-<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The first pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)</td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;add_measurement&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>b</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The second pick: a body (&ldquo;F2.b0&rdquo;) with an optional face, edge or vertex by its name, or a datum (&ldquo;F5&rdquo;, &ldquo;xy&rdquo;), with the occurrence that places it (&ldquo;O1/O4&rdquo;; left out in the root)</td>
+			</tr>
+			<tr>
+					<td><code>color</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>#rrggbb, or auto (the automatic colour)</td>
+			</tr>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>What it measures; left out: what the picks give first; enum: <code>[&quot;distance&quot;, &quot;angle&quot;, &quot;offset&quot;, &quot;axis_distance&quot;, &quot;center_distance&quot;, &quot;radius&quot;, &quot;diameter&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Measurement objects</h2>
-<p>The kinds (<code>kind</code>) and the picks they take:</p>
+<h3 data-hextra-search-id="structure-a">Structure: <code>a</code><span class="hx:absolute hx:-mt-20" id="structure-a"></span>
+    <a href="#structure-a" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>body</code> — <code>string</code></li>
+<li><code>datum</code> — <code>string</code></li>
+<li><code>edge</code> — <code>string</code></li>
+<li><code>face</code> — <code>string</code></li>
+<li><code>occurrence</code> — <code>string</code></li>
+<li><code>vertex</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-b">Structure: <code>b</code><span class="hx:absolute hx:-mt-20" id="structure-b"></span>
+    <a href="#structure-b" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>body</code> — <code>string</code></li>
+<li><code>datum</code> — <code>string</code></li>
+<li><code>edge</code> — <code>string</code></li>
+<li><code>face</code> — <code>string</code></li>
+<li><code>occurrence</code> — <code>string</code></li>
+<li><code>vertex</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;yz&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_measurement&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;angle&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:top&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:bottom&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_measurement&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color&#34;</span>: <span style="color:#e6db74">&#34;#ff8000&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;offset&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked. Result: name, kind. Its reference: model_reference {\&#34;command\&#34;: \&#34;add_measurement\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;yz&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_measurement&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;angle&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:top&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:bottom&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_measurement&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;color&#34;</span>: <span style="color:#e6db74">&#34;#ff8000&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;offset&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;a&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The first pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;b&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The second pick: a body (\&#34;F2.b0\&#34;) with an optional face, edge or vertex by its name, or a datum (\&#34;F5\&#34;, \&#34;xy\&#34;), with the occurrence that places it (\&#34;O1/O4\&#34;; left out in the root)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;datum&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;vertex&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;add_measurement&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;#rrggbb, or auto (the automatic colour)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it measures; left out: what the picks give first&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;distance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;angle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;offset&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;axis_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;center_distance&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;radius&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;diameter&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;a&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;add_measurement&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Measurement objects</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_measurement</code></td>
+					<td><code>a</code>, <code>b</code> (optional), <code>kind</code> (optional), <code>name</code> (the next free <code>&lt;Kind&gt;&lt;n&gt;</code> when left out), <code>color</code> (<code>auto</code> when left out)</td>
+					<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="measurement-objects">Measurement objects<span class="hx:absolute hx:-mt-20" id="measurement-objects"></span>
+    <a href="#measurement-objects" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The kinds (<code>kind</code>) and the picks they take:</p>
 <ul>
 <li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those
 that are not there (<code>the measurement's picks: …</code>) and a kind they do not
 have (<code>the picks have no offset; they have distance, angle</code>). Without a
-<code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an
-arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then
+<code>kind</code> it takes the first the picks have of: a circle&rsquo;s <code>diameter</code> (an
+arc&rsquo;s <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then
 <code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then
 <code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a
-circle has nothing to keep. Names are the measurements' own (an
+circle has nothing to keep. Names are the measurements&rsquo; own (an
 analysis or a body may have the same). <code>set_measurement_kind</code> refuses a
 kind the picks do not have now.</li>
 </ul>
-<h2>Annotations</h2>
-<p>Dimensions and leader notes kept in the design (mitcad#702,
+<h2 data-hextra-search-id="annotations">Annotations<span class="hx:absolute hx:-mt-20" id="annotations"></span>
+    <a href="#annotations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Dimensions and leader notes kept in the design (mitcad#702,
 <code>core/model/src/document/annotations.rs</code>, <code>api/annotations.rs</code>,
-<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>:
+<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>
+:
 every measurement object is an annotation and the measurement commands are
 short forms of these. ISO 129 style and millimetres. An annotation is a
 dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code>
-<code>note</code>); it has the measurement's <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
+<code>note</code>); it has the measurement&rsquo;s <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>add_annotation</code></td>
-<td><code>a</code>, <code>b</code>, <code>kind</code> (as <code>add_measurement</code> chooses it when left out; <code>note</code> when a <code>text</code> is given), <code>name</code>, <code>color</code>, <code>group</code>, <code>visible</code>, the fields above, <code>view</code>, and <code>preview</code></td>
-<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</td>
-</tr>
-<tr>
-<td><code>edit_annotation</code></td>
-<td><code>name</code>, or <code>names</code> of several; any of <code>new_name</code>, <code>kind</code>, <code>color</code>, <code>group</code>, <code>visible</code>, <code>a</code>, <code>b</code>, <code>plane</code>, <code>line_offset</code>, <code>text_offset</code>, <code>format</code> (only the format's fields given change), <code>tolerance</code>, <code>text</code>, <code>at</code>; <code>null</code> sets a field back to its default</td>
-<td><code>changed</code>; one undo step <code>Edit Distance1</code> / <code>Edit 3 annotations</code>, none when nothing changes</td>
-</tr>
-<tr>
-<td><code>delete_annotation</code></td>
-<td><code>name</code>, or <code>names</code> of several</td>
-<td>one undo step <code>Delete Distance1</code> / <code>Delete 3 annotations</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_annotation</code></td>
+					<td><code>a</code>, <code>b</code>, <code>kind</code> (as <code>add_measurement</code> chooses it when left out; <code>note</code> when a <code>text</code> is given), <code>name</code>, <code>color</code>, <code>group</code>, <code>visible</code>, the fields above, <code>view</code>, and <code>preview</code></td>
+					<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</td>
+			</tr>
+			<tr>
+					<td><code>edit_annotation</code></td>
+					<td><code>name</code>, or <code>names</code> of several; any of <code>new_name</code>, <code>kind</code>, <code>color</code>, <code>group</code>, <code>visible</code>, <code>a</code>, <code>b</code>, <code>plane</code>, <code>line_offset</code>, <code>text_offset</code>, <code>format</code> (only the format&rsquo;s fields given change), <code>tolerance</code>, <code>text</code>, <code>at</code>; <code>null</code> sets a field back to its default</td>
+					<td><code>changed</code>; one undo step <code>Edit Distance1</code> / <code>Edit 3 annotations</code>, none when nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>delete_annotation</code></td>
+					<td><code>name</code>, or <code>names</code> of several</td>
+					<td>one undo step <code>Delete Distance1</code> / <code>Delete 3 annotations</code></td>
+			</tr>
+	</tbody>
 </table>
 <ul>
 <li><strong>Checked.</strong> A note points at one pick, which gives it a point (a body
 picked without <code>at</code> gives none), and needs a text; it has no format or
 tolerance, a dimension no <code>text</code>; a note stays a note and a dimension a
-dimension. A fit code is a length's (<code>a fit code is a length's tolerance</code>); codes not covered are refused with the reason. Several are
+dimension. A fit code is a length&rsquo;s (<code>a fit code is a length's tolerance</code>); codes not covered are refused with the reason. Several are
 edited without a new name or picks. Other picks or another kind draw
 the dimension afresh (its places back to the defaults; between an angle
 and a length its tolerance dropped too, here and in
 <code>set_measurement_kind</code>); picks whose kind is gone take their first (as
-<code>add_measurement</code>'s default). Another first pick drops a <code>plane</code> direction
-and a note's <code>at</code> (kept in the old pick's coordinates) unless given anew;
+<code>add_measurement</code>&rsquo;s default). Another first pick drops a <code>plane</code> direction
+and a note&rsquo;s <code>at</code> (kept in the old pick&rsquo;s coordinates) unless given anew;
 a note edited so must still give a point, as when added.</li>
 </ul>
-<h2>Annotations' look: text height, Auto colour and placement</h2>
-<p><strong>Auto colour.</strong> A new annotation's <code>color</code> is <code>auto</code> when none is given
+<h2 data-hextra-search-id="annotations-look-text-height-auto-colour-and-placement">Annotations&rsquo; look: text height, Auto colour and placement<span class="hx:absolute hx:-mt-20" id="annotations-look-text-height-auto-colour-and-placement"></span>
+    <a href="#annotations-look-text-height-auto-colour-and-placement" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Auto colour.</strong> A new annotation&rsquo;s <code>color</code> is <code>auto</code> when none is given
 (<code>add_annotation</code>, <code>add_measurement</code>): no colour of its own, the neutral
-annotation colour the application draws it in, which follows the view's
+annotation colour the application draws it in, which follows the view&rsquo;s
 background tone (near-black on a light background, light grey on a dark
 one). <code>color</code> takes <code>auto</code> in any case as it takes <code>#rrggbb</code>. The six
 colours new annotations took in turn before (<code>#d9480f</code>, <code>#1971c2</code>,
-<code>#2f9e44</code>, <code>#c2255c</code>, <code>#7048e8</code>, <code>#e67700</code>) were the program's, not the
-user's: an annotation stored in a design file with one of them is read as
+<code>#2f9e44</code>, <code>#c2255c</code>, <code>#7048e8</code>, <code>#e67700</code>) were the program&rsquo;s, not the
+user&rsquo;s: an annotation stored in a design file with one of them is read as
 <code>auto</code> (and saved so). A colour given in a command, or any other stored
-one, stays the annotation's own.</p>
-</div></details>
+one, stays the annotation&rsquo;s own.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,142 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad drive_joint – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/drive_joint.html" itemprop="url" />
+<title>drive_joint – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Joints &gt; Commands and queries
+Schema-only JSON Native command JSON Schema Drives a joint’s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {“command”: “drive_joint”}.
+Field Type Required here Description / constraints cmd &#34;drive_joint&#34; Yes joint string Yes A joint by its uid or name values object Yes The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (“30 deg”); null takes a motion’s value away occurrence string No A flexible occurrence: the joint of its component driven for it alone Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;drive_joint&#34;, &#34;joint&#34;: &#34;Revolute1&#34;, &#34;values&#34;: { &#34;rz&#34;: &#34;30 deg&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Drives a joint&#39;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\&#34;command\&#34;: \&#34;drive_joint\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;drive_joint&#34;, &#34;joint&#34;: &#34;Revolute1&#34;, &#34;values&#34;: { &#34;rz&#34;: &#34;30 deg&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;drive_joint&#34; }, &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A flexible occurrence: the joint of its component driven for it alone&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&#34;30 deg\&#34;); null takes a motion&#39;s value away&#34;, &#34;propertyNames&#34;: { &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ] }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;joint&#34;, &#34;values&#34; ], &#34;title&#34;: &#34;drive_joint&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/drive_joint.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad drive_joint">
+<meta property="og:title" content="drive_joint">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Joints &gt; Commands and queries
+Schema-only JSON
+
+Native command JSON Schema
+    Drives a joint&rsquo;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;drive_joint&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;drive_joint&quot;
+					Yes
+					
+			
+			
+					joint
+					string
+					Yes
+					A joint by its uid or name
+			
+			
+					values
+					object
+					Yes
+					The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (&ldquo;30 deg&rdquo;); null takes a motion&rsquo;s value away
+			
+			
+					occurrence
+					string
+					No
+					A flexible occurrence: the joint of its component driven for it alone
+			
+	
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;drive_joint&#34;,
+    &#34;joint&#34;: &#34;Revolute1&#34;,
+    &#34;values&#34;: {
+      &#34;rz&#34;: &#34;30 deg&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Drives a joint&#39;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\&#34;command\&#34;: \&#34;drive_joint\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;drive_joint&#34;,
+      &#34;joint&#34;: &#34;Revolute1&#34;,
+      &#34;values&#34;: {
+        &#34;rz&#34;: &#34;30 deg&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;drive_joint&#34;
+    },
+    &#34;joint&#34;: {
+      &#34;description&#34;: &#34;A joint by its uid or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;occurrence&#34;: {
+      &#34;description&#34;: &#34;A flexible occurrence: the joint of its component driven for it alone&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;values&#34;: {
+      &#34;description&#34;: &#34;The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&#34;30 deg\&#34;); null takes a motion&#39;s value away&#34;,
+      &#34;propertyNames&#34;: {
+        &#34;enum&#34;: [
+          &#34;tx&#34;,
+          &#34;ty&#34;,
+          &#34;tz&#34;,
+          &#34;rx&#34;,
+          &#34;ry&#34;,
+          &#34;rz&#34;
+        ]
+      },
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;joint&#34;,
+    &#34;values&#34;
+  ],
+  &#34;title&#34;: &#34;drive_joint&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +156,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad drive_joint">
+	<meta itemprop="name" content="drive_joint">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Joints &gt; Commands and queries
+Schema-only JSON Native command JSON Schema Drives a joint’s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {“command”: “drive_joint”}.
+Field Type Required here Description / constraints cmd &#34;drive_joint&#34; Yes joint string Yes A joint by its uid or name values object Yes The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (“30 deg”); null takes a motion’s value away occurrence string No A flexible occurrence: the joint of its component driven for it alone Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;drive_joint&#34;, &#34;joint&#34;: &#34;Revolute1&#34;, &#34;values&#34;: { &#34;rz&#34;: &#34;30 deg&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Drives a joint&#39;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\&#34;command\&#34;: \&#34;drive_joint\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;drive_joint&#34;, &#34;joint&#34;: &#34;Revolute1&#34;, &#34;values&#34;: { &#34;rz&#34;: &#34;30 deg&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;drive_joint&#34; }, &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A flexible occurrence: the joint of its component driven for it alone&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&#34;30 deg\&#34;); null takes a motion&#39;s value away&#34;, &#34;propertyNames&#34;: { &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ] }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;joint&#34;, &#34;values&#34; ], &#34;title&#34;: &#34;drive_joint&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2088">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad drive_joint">
+	<meta name="twitter:title" content="drive_joint">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Joints &gt; Commands and queries
+Schema-only JSON Native command JSON Schema Drives a joint’s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {“command”: “drive_joint”}.
+Field Type Required here Description / constraints cmd &#34;drive_joint&#34; Yes joint string Yes A joint by its uid or name values object Yes The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (“30 deg”); null takes a motion’s value away occurrence string No A flexible occurrence: the joint of its component driven for it alone Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;drive_joint&#34;, &#34;joint&#34;: &#34;Revolute1&#34;, &#34;values&#34;: { &#34;rz&#34;: &#34;30 deg&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Drives a joint&#39;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\&#34;command\&#34;: \&#34;drive_joint\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;drive_joint&#34;, &#34;joint&#34;: &#34;Revolute1&#34;, &#34;values&#34;: { &#34;rz&#34;: &#34;30 deg&#34; } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;drive_joint&#34; }, &#34;joint&#34;: { &#34;description&#34;: &#34;A joint by its uid or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;occurrence&#34;: { &#34;description&#34;: &#34;A flexible occurrence: the joint of its component driven for it alone&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&#34;30 deg\&#34;); null takes a motion&#39;s value away&#34;, &#34;propertyNames&#34;: { &#34;enum&#34;: [ &#34;tx&#34;, &#34;ty&#34;, &#34;tz&#34;, &#34;rx&#34;, &#34;ry&#34;, &#34;rz&#34; ] }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;joint&#34;, &#34;values&#34; ], &#34;title&#34;: &#34;drive_joint&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,131 +279,258 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="drive_joint.json">Native JSON</a></nav><h1>drive_joint</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/drive_joint.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Drives a joint&#x27;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {&quot;command&quot;: &quot;drive_joint&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;drive_joint&quot;</code></td><td></td></tr><tr><td><code>joint</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>A joint by its uid or name</td></tr><tr><td><code>values</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (&quot;30 deg&quot;); null takes a motion&#x27;s value away</td></tr><tr><td><code>occurrence</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A flexible occurrence: the joint of its component driven for it alone</td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;drive_joint&quot;,
-    &quot;joint&quot;: &quot;Revolute1&quot;,
-    &quot;values&quot;: {
-      &quot;rz&quot;: &quot;30 deg&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Drives a joint&#x27;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\&quot;command\&quot;: \&quot;drive_joint\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;drive_joint&quot;,
-      &quot;joint&quot;: &quot;Revolute1&quot;,
-      &quot;values&quot;: {
-        &quot;rz&quot;: &quot;30 deg&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;drive_joint&quot;
-    },
-    &quot;joint&quot;: {
-      &quot;description&quot;: &quot;A joint by its uid or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;occurrence&quot;: {
-      &quot;description&quot;: &quot;A flexible occurrence: the joint of its component driven for it alone&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;values&quot;: {
-      &quot;description&quot;: &quot;The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&quot;30 deg\&quot;); null takes a motion&#x27;s value away&quot;,
-      &quot;propertyNames&quot;: {
-        &quot;enum&quot;: [
-          &quot;tx&quot;,
-          &quot;ty&quot;,
-          &quot;tz&quot;,
-          &quot;rx&quot;,
-          &quot;ry&quot;,
-          &quot;rz&quot;
-        ]
-      },
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;joint&quot;,
-    &quot;values&quot;
-  ],
-  &quot;title&quot;: &quot;drive_joint&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Joints &gt; Commands and queries</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>drive_joint</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/drive_joint.json">Native JSON</a>
+</p>
+<p>Joints &gt; Commands and queries</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/drive_joint.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Drives a joint&rsquo;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;drive_joint&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>drive_joint</code></td>
-<td><code>joint</code> (uid or name; of a shared name the only joint, <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not unique</a>), <code>values</code> (per motion a <a href="#values">value</a>, or null to take the position away)</td>
-<td><code>uid</code>, <code>parameters</code> (created), <code>state</code>, <code>values</code>; one undo step <code>Drive Joint1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;drive_joint&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>A joint by its uid or name</td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (&ldquo;30 deg&rdquo;); null takes a motion&rsquo;s value away</td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A flexible occurrence: the joint of its component driven for it alone</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;drive_joint&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Revolute1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;rz&#34;</span>: <span style="color:#e6db74">&#34;30 deg&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Drives a joint&#39;s free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\&#34;command\&#34;: \&#34;drive_joint\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;drive_joint&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Revolute1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rz&#34;</span>: <span style="color:#e6db74">&#34;30 deg&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;drive_joint&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A joint by its uid or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A flexible occurrence: the joint of its component driven for it alone&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&#34;30 deg\&#34;); null takes a motion&#39;s value away&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;propertyNames&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;tx&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;ty&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;tz&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;rx&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;ry&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;rz&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;joint&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;values&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;drive_joint&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Joints &gt; Commands and queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drive_joint</code></td>
+					<td><code>joint</code> (uid or name; of a shared name the only joint, <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not unique</a>
+), <code>values</code> (per motion a <a href="#values">value</a>
+, or null to take the position away)</td>
+					<td><code>uid</code>, <code>parameters</code> (created), <code>state</code>, <code>values</code>; one undo step <code>Drive Joint1</code></td>
+			</tr>
+	</tbody>
 </table>
 <p>Joints &gt; Flexible subassemblies</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>drive_joint</code></td>
-<td>also <code>occurrence</code>: a flexible occurrence of the joint's component, or one the joint moves inside through flexible occurrences nested in it (mitcad#1805)</td>
-<td>the joint driven for that occurrence alone: <code>uid</code>, <code>occurrence</code>, <code>values</code> (its values there); with contact sets, <code>contact</code> and <code>warnings</code> where it stopped (mitcad#1805); one undo step <code>Drive Joint1 in Hinge:1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drive_joint</code></td>
+					<td>also <code>occurrence</code>: a flexible occurrence of the joint&rsquo;s component, or one the joint moves inside through flexible occurrences nested in it (mitcad#1805)</td>
+					<td>the joint driven for that occurrence alone: <code>uid</code>, <code>occurrence</code>, <code>values</code> (its values there); with contact sets, <code>contact</code> and <code>warnings</code> where it stopped (mitcad#1805); one undo step <code>Drive Joint1 in Hinge:1</code></td>
+			</tr>
+	</tbody>
 </table>
-<h4>Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut</h4>
-<p><strong>Parts that move through joints</strong> (mitcad#1667). An automatic scope leaves
+<h4 data-hextra-search-id="feature-definitions--extrude--assembly-scope-for-extrude-cut">Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut<span class="hx:absolute hx:-mt-20" id="feature-definitions--extrude--assembly-scope-for-extrude-cut"></span>
+    <a href="#feature-definitions--extrude--assembly-scope-for-extrude-cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Parts that move through joints</strong> (mitcad#1667). An automatic scope leaves
 alone a component that moves against the context through joints, so that a
-link's holes and recesses never cut the link it turns on and no body changes
-with the mechanism's pose (a joint drag, <code>drive_joint</code>, an animation). Its row
+link&rsquo;s holes and recesses never cut the link it turns on and no body changes
+with the mechanism&rsquo;s pose (a joint drag, <code>drive_joint</code>, an animation). Its row
 is unchecked and not <code>eligible</code> in the automatic scope, with the reason
 <code>Moves against this component through joints, so it is left out; check it to cut it as well.</code> and <code>&quot;joint_motion&quot;: true</code> (left out when false;
 mitcad#1789), which tells it from the rows unavailable for other reasons
 (linked, placed more than once): the Affected components list lets the user
 check it, and an explicit scope that includes it cuts it as any other
-target (the list's step from one scope to the other: <code>app/COMMANDS.md</code>,
-&quot;Extrude, Affected components&quot;). An explicit scope marks no row. What moves is read from the joints,
+target (the list&rsquo;s step from one scope to the other: <code>app/COMMANDS.md</code>,
+&ldquo;Extrude, Affected components&rdquo;). An explicit scope marks no row. What moves is read from the joints,
 as-built joints and rigid groups of the whole design that are not suppressed,
 wherever they are in the timeline (adding, suppressing or editing one
-evaluates the cut again): the joint solver's units, an occurrence placed in
-a joint's component with those its rigid joints and rigid groups join to it,
+evaluates the cut again): the joint solver&rsquo;s units, an occurrence placed in
+a joint&rsquo;s component with those its rigid joints and rigid groups join to it,
 move when a joint with free motions connects them and no member is grounded
-or joined rigidly to its component's own geometry. Below the occurrences the
-context's path and a target's path share, the target moves against the
+or joined rigidly to its component&rsquo;s own geometry. Below the occurrences the
+context&rsquo;s path and a target&rsquo;s path share, the target moves against the
 context when their first occurrences are different units of which one moves,
-or an occurrence further down either path moves. The context's own component
+or an occurrence further down either path moves. The context&rsquo;s own component
 is always cut (mitcad#769). Assembly constraint sets do not count. Occurrences
 no joint names do not move: an automatic cut still reaches them, and a
 designer moving one by hand changes what it cuts, as before.</p>
-<h4>Commands &gt; Timeline and parameters &gt; Feature names are not unique</h4>
-<p>A field that takes a feature by uid or name (a script's <code>feature</code> and
-<code>sketch</code> expectations, <code>export_sketch</code>'s <code>sketch</code>, the <code>joint</code> of
+<h4 data-hextra-search-id="commands--timeline-and-parameters--feature-names-are-not-unique">Commands &gt; Timeline and parameters &gt; Feature names are not unique<span class="hx:absolute hx:-mt-20" id="commands--timeline-and-parameters--feature-names-are-not-unique"></span>
+    <a href="#commands--timeline-and-parameters--feature-names-are-not-unique" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A field that takes a feature by uid or name (a script&rsquo;s <code>feature</code> and
+<code>sketch</code> expectations, <code>export_sketch</code>&rsquo;s <code>sketch</code>, the <code>joint</code> of
 <code>drive_joint</code> (also previewed), <code>add_motion_link</code>, <code>add_motion_study</code>,
 <code>edit_motion_study</code>, <code>set_study_key</code> and <code>remove_study_key</code>, the
-<code>profiles</code> query's <code>sketch</code>) reads it so:</p>
+<code>profiles</code> query&rsquo;s <code>sketch</code>) reads it so:</p>
 <ul>
 <li>
 <p>the uid of an existing feature is that feature;</p>
@@ -283,29 +546,43 @@ of that kind: a <code>sketch</code> field and one sketch named Holder find that
 sketch.</p>
 </li>
 </ul>
-<h3>Joints &gt; Feature definitions</h3>
-<ul>
+<h3 data-hextra-search-id="joints--feature-definitions">Joints &gt; Feature definitions<span class="hx:absolute hx:-mt-20" id="joints--feature-definitions"></span>
+    <a href="#joints--feature-definitions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>position</code>: per free motion of the kind, the value it is driven to (a
-<a href="#values">value</a>: <code>position.rz.position_angle</code>, <code>position.tz.position</code>),
+<a href="#values">value</a>
+: <code>position.rz.position_angle</code>, <code>position.tz.position</code>),
 within its limits (checked like <code>rest</code>). <code>drive_joint</code> and
 <code>drag_occurrence</code> set it.</li>
 </ul>
-<h3>Joints &gt; Commands and queries</h3>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;crank_angle&quot;, &quot;tz&quot;: null}}
-{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Rocker:1&quot;, &quot;point&quot;: [130, 0, 0], &quot;target&quot;: [140, -10, 0]}
-</code></pre>
+<h3 data-hextra-search-id="joints--commands-and-queries">Joints &gt; Commands and queries<span class="hx:absolute hx:-mt-20" id="joints--commands-and-queries"></span>
+    <a href="#joints--commands-and-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;drive_joint&#34;</span>, <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Joint1&#34;</span>, <span style="color:#f92672">&#34;values&#34;</span>: {<span style="color:#f92672">&#34;rz&#34;</span>: <span style="color:#e6db74">&#34;crank_angle&#34;</span>, <span style="color:#f92672">&#34;tz&#34;</span>: <span style="color:#66d9ef">null</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;drag_occurrence&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;Rocker:1&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">130</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;target&#34;</span>: [<span style="color:#ae81ff">140</span>, <span style="color:#ae81ff">-10</span>, <span style="color:#ae81ff">0</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
-<li><code>drive_joint</code> edits the joint's <code>position</code>: a parameter (<code>crank_angle</code>)
+<li><code>drive_joint</code> edits the joint&rsquo;s <code>position</code>: a parameter (<code>crank_angle</code>)
 makes the mechanism follow the parameter. With contact sets,
 <code>drive_joint</code>, <code>drag_occurrence</code> and <code>joint_drag</code> stop where bodies of
 a set touch (<a href="#motion-studies-and-contact-sets">Motion studies and contact
-sets</a>).</li>
+sets</a>
+).</li>
 </ul>
-<h3>Joints &gt; Animate Joint's frames</h3>
-<ul>
+<h3 data-hextra-search-id="joints--animate-joints-frames">Joints &gt; Animate Joint&rsquo;s frames<span class="hx:absolute hx:-mt-20" id="joints--animate-joints-frames"></span>
+    <a href="#joints--animate-joints-frames" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li>
-<p>Each frame is the joint solver's alone, as <code>joint_drag</code> solves a drag:
-the joints in effect at the marker in the joint's component, with
+<p>Each frame is the joint solver&rsquo;s alone, as <code>joint_drag</code> solves a drag:
+the joints in effect at the marker in the joint&rsquo;s component, with
 <code>motion</code> driven to the value (held within its limits) and the motions
 that motion links couple to it following (their own positions let go,
 as <code>drive_joint</code> lets them go), solved from the frame before (the
@@ -317,26 +594,39 @@ for all its frames at once and moves the bodies it shows.</p>
 <li>
 <p>Refused where only a recompute shows the motion, and the application
 then previews each frame (<code>drive_joint</code> with <code>from</code>, <a href="#motion-studies-and-contact-sets">Motion studies and
-contact sets</a>): while a contact set
+contact sets</a>
+): while a contact set
 applies (<code>contact sets apply: only a recompute checks where the bodies touch</code>), and when a joint of another component holds an occurrence
 inside one that moves. Also refused: a joint that is not in effect at
 the marker, a motion it does not have, values that are not finite, and
 values at which the joints do not hold (<code>the joints do not hold with rz at 95.000 deg</code>).</p>
 </li>
 </ul>
-<h3>Joints &gt; Flexible subassemblies</h3>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;}
-{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;90 deg&quot;}}
-{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Hinge:1/Arm:1&quot;, &quot;point&quot;: [50, 0, 0], &quot;target&quot;: [0, 50, 0]}
-</code></pre>
+<h3 data-hextra-search-id="joints--flexible-subassemblies">Joints &gt; Flexible subassemblies<span class="hx:absolute hx:-mt-20" id="joints--flexible-subassemblies"></span>
+    <a href="#joints--flexible-subassemblies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_occurrence_flexible&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;Hinge:1&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;drive_joint&#34;</span>, <span style="color:#f92672">&#34;joint&#34;</span>: <span style="color:#e6db74">&#34;Joint1&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;Hinge:1&#34;</span>, <span style="color:#f92672">&#34;values&#34;</span>: {<span style="color:#f92672">&#34;rz&#34;</span>: <span style="color:#e6db74">&#34;90 deg&#34;</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;drag_occurrence&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;Hinge:1/Arm:1&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">50</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;target&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">50</span>, <span style="color:#ae81ff">0</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li>
 <p><strong>Its own values.</strong> A flexible occurrence keeps its own values of its
-component's joints (the design file's occurrence <code>flexible</code>:
+component&rsquo;s joints (the design file&rsquo;s occurrence <code>flexible</code>:
 <code>position</code> and <code>start</code>, per joint uid and motion, mm and radians): a
 motion driven for it (<code>drive_joint</code> with <code>occurrence</code>, held within the
-motion's limits) and where its free motions start (kept by a drag).
-Without them a joint's motion is as the component has it (its
+motion&rsquo;s limits) and where its free motions start (kept by a drag).
+Without them a joint&rsquo;s motion is as the component has it (its
 position, rest value or start). Made rigid again, the occurrence drops
 them. Refused for an occurrence whose component has neither components
 in it nor joints of its own (<code>Plain:1 cannot be flexible: Plain has no components in it to move</code>), and <code>drive_joint</code> with an occurrence that
@@ -348,58 +638,58 @@ inside it).</p>
 <p><strong>Contact sets stop it</strong> (mitcad#1805). With contact sets,
 <code>drive_joint</code> with <code>occurrence</code> moves the joint from where it is for
 the occurrence toward the values and stops where bodies of a set
-touch, as the joint's own drive and a drag do: the occurrence's own
+touch, as the joint&rsquo;s own drive and a drag do: the occurrence&rsquo;s own
 positions are then where it stopped, and the answer has <code>contact</code> and
 <code>warnings</code>.</p>
 </li>
 <li>
 <p><strong>Nested flexible occurrences</strong> (mitcad#1805). The joints, constraint
-sets and motion links a flexible occurrence brings into its parent's
+sets and motion links a flexible occurrence brings into its parent&rsquo;s
 solve are brought on in the same way into the parent of each flexible
 occurrence of that parent, through the chain of flexible occurrences
 (<code>Frame:1/Hinge:1/Arm:1</code> moves the Arm inside Hinge:1 inside Frame:1
 for Frame:1 alone, when both are flexible), held where they are. A
 flexible occurrence keeps its own values of these nested joints as of
-its component's, by joint uid (<code>drive_joint</code> with it, a drag), so two
+its component&rsquo;s, by joint uid (<code>drive_joint</code> with it, a drag), so two
 flexible placements of one component inside it share them. A rigid
 occurrence on the way ends the chain: what is inside it is where its
 component places it.</p>
 </li>
 </ul>
-<h2>Motion studies and contact sets</h2>
-<ul>
+<h2 data-hextra-search-id="motion-studies-and-contact-sets">Motion studies and contact sets<span class="hx:absolute hx:-mt-20" id="motion-studies-and-contact-sets"></span>
+    <a href="#motion-studies-and-contact-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>
 <p><strong>Motions that stop at contact:</strong> <code>drive_joint</code>, <code>drag_occurrence</code> and
 the <code>joint_drag</code> query, <code>play_study</code>, and the previews below. A motion
-is sampled from where it starts (Drive Joint and a study's straight
+is sampled from where it starts (Drive Joint and a study&rsquo;s straight
 path: every 5° of a turn and 1 mm of a slide, at most 64 samples; a
-drag: every 2 mm of the grabbed point, at most 16; a study's playback:
-every step), each sample the document's state with the joints driven
+drag: every 2 mm of the grabbed point, at most 16; a study&rsquo;s playback:
+every step), each sample the document&rsquo;s state with the joints driven
 there and recomputed (the joints solved as Drive Joint solves them, so
 constraints and other joints follow), and at the first sample with a
 contact the step before it is bisected 14 times: the motion stops at the
-last state without one. Values are held within the joints' limits.
+last state without one. Values are held within the joints&rsquo; limits.
 Without contact sets nothing is sampled.</p>
 </li>
 <li>
-<p>A stopped motion's answer has <code>contact</code>: <code>set</code>, <code>bodies</code> (each <code>body</code>,
+<p>A stopped motion&rsquo;s answer has <code>contact</code>: <code>set</code>, <code>bodies</code> (each <code>body</code>,
 <code>name</code>, <code>occurrence</code> (path name), <code>path</code>), <code>fraction</code> (how far it went,
 0 to 1; not for drags) and <code>message</code> (<code>stopped at contact: Body2 (Pin:1) and Body3 (Wall:1) in Contact1</code>). <code>drive_joint</code> also gives the
 message in <code>warnings</code> (a panel shows it) and keeps the value where it
-stopped as the joint's position (a number, not the expression given).</p>
+stopped as the joint&rsquo;s position (a number, not the expression given).</p>
 </li>
 </ul>
-<h2>Motion links</h2>
-<ul>
+<h2 data-hextra-search-id="motion-links">Motion links<span class="hx:absolute hx:-mt-20" id="motion-links"></span>
+    <a href="#motion-links" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Solving:</strong> at its point of the timeline the link works out its
 relation and solves its two joints together with every joint, constraint
 and link sharing moving occurrences with them (<code>mitcad_solver::RigidCoupling</code>:
 one row <code>b − relation(a)</code>). A follower whose driver is driven (a
 position or a rest value, or followed from a driven motion) lets go of
 its own position; a driven follower whose driver is free drives the
-driver. <code>drive_joint</code> (and a study's keys) take away the positions of the
+driver. <code>drive_joint</code> (and a study&rsquo;s keys) take away the positions of the
 motions linked to the ones they drive (through links), so the last
-driven motion drives; a cam's follower is not driven (refused: drive the
+driven motion drives; a cam&rsquo;s follower is not driven (refused: drive the
 cam). Drags move linked joints together; the degrees of freedom count
 the link (two gears on revolute joints: one). A contact of a contact
 set stops the whole linked motion (the linked joints move in each
@@ -407,34 +697,38 @@ sample of Drive Joint, a drag, Animate Joint or a study). A free driving
 turn is known from the placements only within a turn: the solve takes
 the turn its follower says (a gear past half a turn keeps its mate).</li>
 </ul>
-<h2>A whole design linked with its components</h2>
-<p><code>insert_component</code> linked (the default) of a whole design that has
+<h2 data-hextra-search-id="a-whole-design-linked-with-its-components">A whole design linked with its components<span class="hx:absolute hx:-mt-20" id="a-whole-design-linked-with-its-components"></span>
+    <a href="#a-whole-design-linked-with-its-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>insert_component</code> linked (the default) of a whole design that has
 components (no <code>parts</code>, no <code>parameters</code>, not a library part) keeps the
-design's structure, read only, so that its occurrence can be made
-Flexible (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>)
+design&rsquo;s structure, read only, so that its occurrence can be made
+Flexible (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>
+)
 and moves as a flexible copy does:</p>
 <ul>
 <li>
 <p><strong>Read only.</strong> Every one of these components is refused as the linked
-component is (&quot;Key is part of Slider, which is linked from
-slider.mitcad; it changes only with that file&quot;): activating it, adding
+component is (&ldquo;Key is part of Slider, which is linked from
+slider.mitcad; it changes only with that file&rdquo;): activating it, adding
 or editing its features, <code>drive_joint</code> of their joints,
 <code>set_occurrence_transform</code>, <code>set_occurrence_grounded</code>, deleting an
 occurrence in it, and making an occurrence in it flexible. A drag moves
 a part of it only inside a flexible occurrence of the linked component,
 for that occurrence alone; otherwise it is refused. Shown and
-see-through stay this design's own.</p>
+see-through stay this design&rsquo;s own.</p>
 </li>
 <li>
 <p><strong>Flexible.</strong> The linked component has components in it, so its
 occurrence can be made flexible (<code>set_occurrence_flexible</code>): the
-design's joints then move in the parent for it alone (<code>drive_joint</code> with
-<code>occurrence</code>, drags, Animate), and the parent's joints may join the
-design's parts (<code>&quot;occurrence&quot;: &quot;O1/O3&quot;</code>).</p>
+design&rsquo;s joints then move in the parent for it alone (<code>drive_joint</code> with
+<code>occurrence</code>, drags, Animate), and the parent&rsquo;s joints may join the
+design&rsquo;s parts (<code>&quot;occurrence&quot;: &quot;O1/O3&quot;</code>).</p>
 </li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

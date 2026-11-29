@@ -8,15 +8,388 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_appearance – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_appearance.html" itemprop="url" />
+<title>edit_appearance – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Commands &gt; Appearances
+Schema-only JSON Native command JSON Schema Changes the given parameters of a document appearance (id). Its reference: model_reference {“command”: “edit_appearance”}.
+Field Type Required here Description / constraints cmd &#34;edit_appearance&#34; Yes base_color array&lt;number&gt; No The base colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 based_on string No create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) class string | null No Its class; null or other: none; enum: [&#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;, null] coat number No Clear coat, 0 to 1; minimum: 0; maximum: 1 coat_roughness number No The clear coat’s roughness, 0 to 1; minimum: 0; maximum: 1 emission number No Emitted light, 0 to 1000; minimum: 0; maximum: 1000 emission_color array&lt;number&gt; No The emitted light’s colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 id string No create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it); pattern: &#34;^[A-Za-z0-9_-]&#43;$&#34; ior number No The index of refraction, 1 to 5; minimum: 1; maximum: 5 metalness number No Metalness, 0 to 1; minimum: 0; maximum: 1 name string No Its name (Appearance&lt;n&gt; when left out) opacity number No Opacity, 0 to 1; minimum: 0; maximum: 1 roughness number No Roughness, 0 to 1; minimum: 0; maximum: 1 specular number No Specular, 0 to 1; minimum: 0; maximum: 1 texture object | null No The texture, or null for none: an image repeated over the body (path, or data: the image’s bytes as base64 with path the file’s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set’s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source transmission number No Transmission (see-through like glass), 0 to 1; minimum: 0; maximum: 1 Structure: base_color Array item — number: minimum: 0; maximum: 1 Structure: emission_color Array item — number: minimum: 0; maximum: 1 Structure: texture data — string: The image’s bytes as base64 (embedded: no file is read) metalness — object: The metalness map normal — object: The normal map occlusion — object: The occlusion map path — string (required in this object): The image file, relative to the design file’s folder or absolute; with data, the name of the file the image came from projection — string: How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body’s own texture coordinates); enum: [&#34;box&#34;, &#34;planar&#34;, &#34;uv&#34;] rotation — number: The image’s rotation, radians roughness — object: The roughness map size — array&lt;number&gt;: One repeat of the image on the body, [width, height] in mm; minItems: 2; maxItems: 2 Array item — number source — object: Where the set came from: {id, asset, resolution, license, url} Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_appearance&#34;, &#34;id&#34;: &#34;red_gloss&#34;, &#34;roughness&#34;: 0.4, &#34;texture&#34;: null } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given parameters of a document appearance (id). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_appearance\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_appearance&#34;, &#34;id&#34;: &#34;red_gloss&#34;, &#34;roughness&#34;: 0.4, &#34;texture&#34;: null } ], &#34;properties&#34;: { &#34;base_color&#34;: { &#34;description&#34;: &#34;The base colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;based_on&#34;: { &#34;description&#34;: &#34;create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;class&#34;: { &#34;description&#34;: &#34;Its class; null or other: none&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_appearance&#34; }, &#34;coat&#34;: { &#34;description&#34;: &#34;Clear coat, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;coat_roughness&#34;: { &#34;description&#34;: &#34;The clear coat&#39;s roughness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;emission&#34;: { &#34;description&#34;: &#34;Emitted light, 0 to 1000&#34;, &#34;maximum&#34;: 1000, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;emission_color&#34;: { &#34;description&#34;: &#34;The emitted light&#39;s colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)&#34;, &#34;pattern&#34;: &#34;^[A-Za-z0-9_-]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ior&#34;: { &#34;description&#34;: &#34;The index of refraction, 1 to 5&#34;, &#34;maximum&#34;: 5, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;number&#34; }, &#34;metalness&#34;: { &#34;description&#34;: &#34;Metalness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Appearance&lt;n&gt; when left out)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;opacity&#34;: { &#34;description&#34;: &#34;Opacity, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;roughness&#34;: { &#34;description&#34;: &#34;Roughness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;specular&#34;: { &#34;description&#34;: &#34;Specular, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;texture&#34;: { &#34;description&#34;: &#34;The texture, or null for none: an image repeated over the body (path, or data: the image&#39;s bytes as base64 with path the file&#39;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#39;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source&#34;, &#34;properties&#34;: { &#34;data&#34;: { &#34;description&#34;: &#34;The image&#39;s bytes as base64 (embedded: no file is read)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;metalness&#34;: { &#34;description&#34;: &#34;The metalness map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;normal&#34;: { &#34;description&#34;: &#34;The normal map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;occlusion&#34;: { &#34;description&#34;: &#34;The occlusion map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;The image file, relative to the design file&#39;s folder or absolute; with data, the name of the file the image came from&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;projection&#34;: { &#34;description&#34;: &#34;How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#39;s own texture coordinates)&#34;, &#34;enum&#34;: [ &#34;box&#34;, &#34;planar&#34;, &#34;uv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;The image&#39;s rotation, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;roughness&#34;: { &#34;description&#34;: &#34;The roughness map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;size&#34;: { &#34;description&#34;: &#34;One repeat of the image on the body, [width, height] in mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;Where the set came from: {id, asset, resolution, license, url}&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;path&#34; ], &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;transmission&#34;: { &#34;description&#34;: &#34;Transmission (see-through like glass), 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_appearance&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed.&#34;, &#34;MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_appearance.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_appearance">
+<meta property="og:title" content="edit_appearance">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Commands &gt; Appearances
+Schema-only JSON
+
+Native command JSON Schema
+    Changes the given parameters of a document appearance (id). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_appearance&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_appearance&quot;
+					Yes
+					
+			
+			
+					base_color
+					array&lt;number&gt;
+					No
+					The base colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3
+			
+			
+					based_on
+					string
+					No
+					create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)
+			
+			
+					class
+					string | null
+					No
+					Its class; null or other: none; enum: [&quot;metal&quot;, &quot;plastic&quot;, &quot;fdm_plastic&quot;, &quot;resin&quot;, &quot;wood&quot;, &quot;other&quot;, null]
+			
+			
+					coat
+					number
+					No
+					Clear coat, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					coat_roughness
+					number
+					No
+					The clear coat&rsquo;s roughness, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					emission
+					number
+					No
+					Emitted light, 0 to 1000; minimum: 0; maximum: 1000
+			
+			
+					emission_color
+					array&lt;number&gt;
+					No
+					The emitted light&rsquo;s colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3
+			
+			
+					id
+					string
+					No
+					create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it); pattern: &quot;^[A-Za-z0-9_-]&#43;$&quot;
+			
+			
+					ior
+					number
+					No
+					The index of refraction, 1 to 5; minimum: 1; maximum: 5
+			
+			
+					metalness
+					number
+					No
+					Metalness, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					name
+					string
+					No
+					Its name (Appearance&lt;n&gt; when left out)
+			
+			
+					opacity
+					number
+					No
+					Opacity, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					roughness
+					number
+					No
+					Roughness, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					specular
+					number
+					No
+					Specular, 0 to 1; minimum: 0; maximum: 1
+			
+			
+					texture
+					object | null
+					No
+					The texture, or null for none: an image repeated over the body (path, or data: the image&rsquo;s bytes as base64 with path the file&rsquo;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&rsquo;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source
+			
+			
+					transmission
+					number
+					No
+					Transmission (see-through like glass), 0 to 1; minimum: 0; maximum: 1
+			
+	
+
+Structure: base_color
+    
+Array item — number: minimum: 0; maximum: 1
+
+Structure: emission_color
+    
+Array item — number: minimum: 0; maximum: 1
+
+Structure: texture
+    
+data — string: The image&rsquo;s bytes as base64 (embedded: no file is read)
+metalness — object: The metalness map
+normal — object: The normal map
+occlusion — object: The occlusion map
+path — string (required in this object): The image file, relative to the design file&rsquo;s folder or absolute; with data, the name of the file the image came from
+projection — string: How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&rsquo;s own texture coordinates); enum: [&quot;box&quot;, &quot;planar&quot;, &quot;uv&quot;]
+rotation — number: The image&rsquo;s rotation, radians
+roughness — object: The roughness map
+size — array&lt;number&gt;: One repeat of the image on the body, [width, height] in mm; minItems: 2; maxItems: 2
+
+Array item — number
+
+
+source — object: Where the set came from: {id, asset, resolution, license, url}
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;edit_appearance&#34;,
+    &#34;id&#34;: &#34;red_gloss&#34;,
+    &#34;roughness&#34;: 0.4,
+    &#34;texture&#34;: null
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes the given parameters of a document appearance (id). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_appearance\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;edit_appearance&#34;,
+      &#34;id&#34;: &#34;red_gloss&#34;,
+      &#34;roughness&#34;: 0.4,
+      &#34;texture&#34;: null
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;base_color&#34;: {
+      &#34;description&#34;: &#34;The base colour: sRGB [r, g, b], each in [0, 1]&#34;,
+      &#34;items&#34;: {
+        &#34;maximum&#34;: 1,
+        &#34;minimum&#34;: 0,
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 3,
+      &#34;minItems&#34;: 3,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;based_on&#34;: {
+      &#34;description&#34;: &#34;create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;class&#34;: {
+      &#34;description&#34;: &#34;Its class; null or other: none&#34;,
+      &#34;enum&#34;: [
+        &#34;metal&#34;,
+        &#34;plastic&#34;,
+        &#34;fdm_plastic&#34;,
+        &#34;resin&#34;,
+        &#34;wood&#34;,
+        &#34;other&#34;,
+        null
+      ],
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_appearance&#34;
+    },
+    &#34;coat&#34;: {
+      &#34;description&#34;: &#34;Clear coat, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;coat_roughness&#34;: {
+      &#34;description&#34;: &#34;The clear coat&#39;s roughness, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;emission&#34;: {
+      &#34;description&#34;: &#34;Emitted light, 0 to 1000&#34;,
+      &#34;maximum&#34;: 1000,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;emission_color&#34;: {
+      &#34;description&#34;: &#34;The emitted light&#39;s colour: sRGB [r, g, b], each in [0, 1]&#34;,
+      &#34;items&#34;: {
+        &#34;maximum&#34;: 1,
+        &#34;minimum&#34;: 0,
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 3,
+      &#34;minItems&#34;: 3,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;id&#34;: {
+      &#34;description&#34;: &#34;create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)&#34;,
+      &#34;pattern&#34;: &#34;^[A-Za-z0-9_-]&#43;$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;ior&#34;: {
+      &#34;description&#34;: &#34;The index of refraction, 1 to 5&#34;,
+      &#34;maximum&#34;: 5,
+      &#34;minimum&#34;: 1,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;metalness&#34;: {
+      &#34;description&#34;: &#34;Metalness, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;Its name (Appearance&lt;n&gt; when left out)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;opacity&#34;: {
+      &#34;description&#34;: &#34;Opacity, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;roughness&#34;: {
+      &#34;description&#34;: &#34;Roughness, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;specular&#34;: {
+      &#34;description&#34;: &#34;Specular, 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;texture&#34;: {
+      &#34;description&#34;: &#34;The texture, or null for none: an image repeated over the body (path, or data: the image&#39;s bytes as base64 with path the file&#39;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#39;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source&#34;,
+      &#34;properties&#34;: {
+        &#34;data&#34;: {
+          &#34;description&#34;: &#34;The image&#39;s bytes as base64 (embedded: no file is read)&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;metalness&#34;: {
+          &#34;description&#34;: &#34;The metalness map&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;normal&#34;: {
+          &#34;description&#34;: &#34;The normal map&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;occlusion&#34;: {
+          &#34;description&#34;: &#34;The occlusion map&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;path&#34;: {
+          &#34;description&#34;: &#34;The image file, relative to the design file&#39;s folder or absolute; with data, the name of the file the image came from&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;projection&#34;: {
+          &#34;description&#34;: &#34;How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#39;s own texture coordinates)&#34;,
+          &#34;enum&#34;: [
+            &#34;box&#34;,
+            &#34;planar&#34;,
+            &#34;uv&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;rotation&#34;: {
+          &#34;description&#34;: &#34;The image&#39;s rotation, radians&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;roughness&#34;: {
+          &#34;description&#34;: &#34;The roughness map&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        },
+        &#34;size&#34;: {
+          &#34;description&#34;: &#34;One repeat of the image on the body, [width, height] in mm&#34;,
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;source&#34;: {
+          &#34;description&#34;: &#34;Where the set came from: {id, asset, resolution, license, url}&#34;,
+          &#34;type&#34;: &#34;object&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;path&#34;
+      ],
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;transmission&#34;: {
+      &#34;description&#34;: &#34;Transmission (see-through like glass), 0 to 1&#34;,
+      &#34;maximum&#34;: 1,
+      &#34;minimum&#34;: 0,
+      &#34;type&#34;: &#34;number&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;edit_appearance&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;id is needed.&#34;,
+    &#34;MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).&#34;,
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +402,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_appearance">
+	<meta itemprop="name" content="edit_appearance">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Commands &gt; Appearances
+Schema-only JSON Native command JSON Schema Changes the given parameters of a document appearance (id). Its reference: model_reference {“command”: “edit_appearance”}.
+Field Type Required here Description / constraints cmd &#34;edit_appearance&#34; Yes base_color array&lt;number&gt; No The base colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 based_on string No create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) class string | null No Its class; null or other: none; enum: [&#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;, null] coat number No Clear coat, 0 to 1; minimum: 0; maximum: 1 coat_roughness number No The clear coat’s roughness, 0 to 1; minimum: 0; maximum: 1 emission number No Emitted light, 0 to 1000; minimum: 0; maximum: 1000 emission_color array&lt;number&gt; No The emitted light’s colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 id string No create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it); pattern: &#34;^[A-Za-z0-9_-]&#43;$&#34; ior number No The index of refraction, 1 to 5; minimum: 1; maximum: 5 metalness number No Metalness, 0 to 1; minimum: 0; maximum: 1 name string No Its name (Appearance&lt;n&gt; when left out) opacity number No Opacity, 0 to 1; minimum: 0; maximum: 1 roughness number No Roughness, 0 to 1; minimum: 0; maximum: 1 specular number No Specular, 0 to 1; minimum: 0; maximum: 1 texture object | null No The texture, or null for none: an image repeated over the body (path, or data: the image’s bytes as base64 with path the file’s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set’s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source transmission number No Transmission (see-through like glass), 0 to 1; minimum: 0; maximum: 1 Structure: base_color Array item — number: minimum: 0; maximum: 1 Structure: emission_color Array item — number: minimum: 0; maximum: 1 Structure: texture data — string: The image’s bytes as base64 (embedded: no file is read) metalness — object: The metalness map normal — object: The normal map occlusion — object: The occlusion map path — string (required in this object): The image file, relative to the design file’s folder or absolute; with data, the name of the file the image came from projection — string: How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body’s own texture coordinates); enum: [&#34;box&#34;, &#34;planar&#34;, &#34;uv&#34;] rotation — number: The image’s rotation, radians roughness — object: The roughness map size — array&lt;number&gt;: One repeat of the image on the body, [width, height] in mm; minItems: 2; maxItems: 2 Array item — number source — object: Where the set came from: {id, asset, resolution, license, url} Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_appearance&#34;, &#34;id&#34;: &#34;red_gloss&#34;, &#34;roughness&#34;: 0.4, &#34;texture&#34;: null } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given parameters of a document appearance (id). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_appearance\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_appearance&#34;, &#34;id&#34;: &#34;red_gloss&#34;, &#34;roughness&#34;: 0.4, &#34;texture&#34;: null } ], &#34;properties&#34;: { &#34;base_color&#34;: { &#34;description&#34;: &#34;The base colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;based_on&#34;: { &#34;description&#34;: &#34;create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;class&#34;: { &#34;description&#34;: &#34;Its class; null or other: none&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_appearance&#34; }, &#34;coat&#34;: { &#34;description&#34;: &#34;Clear coat, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;coat_roughness&#34;: { &#34;description&#34;: &#34;The clear coat&#39;s roughness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;emission&#34;: { &#34;description&#34;: &#34;Emitted light, 0 to 1000&#34;, &#34;maximum&#34;: 1000, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;emission_color&#34;: { &#34;description&#34;: &#34;The emitted light&#39;s colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)&#34;, &#34;pattern&#34;: &#34;^[A-Za-z0-9_-]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ior&#34;: { &#34;description&#34;: &#34;The index of refraction, 1 to 5&#34;, &#34;maximum&#34;: 5, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;number&#34; }, &#34;metalness&#34;: { &#34;description&#34;: &#34;Metalness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Appearance&lt;n&gt; when left out)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;opacity&#34;: { &#34;description&#34;: &#34;Opacity, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;roughness&#34;: { &#34;description&#34;: &#34;Roughness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;specular&#34;: { &#34;description&#34;: &#34;Specular, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;texture&#34;: { &#34;description&#34;: &#34;The texture, or null for none: an image repeated over the body (path, or data: the image&#39;s bytes as base64 with path the file&#39;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#39;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source&#34;, &#34;properties&#34;: { &#34;data&#34;: { &#34;description&#34;: &#34;The image&#39;s bytes as base64 (embedded: no file is read)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;metalness&#34;: { &#34;description&#34;: &#34;The metalness map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;normal&#34;: { &#34;description&#34;: &#34;The normal map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;occlusion&#34;: { &#34;description&#34;: &#34;The occlusion map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;The image file, relative to the design file&#39;s folder or absolute; with data, the name of the file the image came from&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;projection&#34;: { &#34;description&#34;: &#34;How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#39;s own texture coordinates)&#34;, &#34;enum&#34;: [ &#34;box&#34;, &#34;planar&#34;, &#34;uv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;The image&#39;s rotation, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;roughness&#34;: { &#34;description&#34;: &#34;The roughness map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;size&#34;: { &#34;description&#34;: &#34;One repeat of the image on the body, [width, height] in mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;Where the set came from: {id, asset, resolution, license, url}&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;path&#34; ], &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;transmission&#34;: { &#34;description&#34;: &#34;Transmission (see-through like glass), 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_appearance&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed.&#34;, &#34;MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1530">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_appearance">
+	<meta name="twitter:title" content="edit_appearance">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Commands &gt; Appearances
+Schema-only JSON Native command JSON Schema Changes the given parameters of a document appearance (id). Its reference: model_reference {“command”: “edit_appearance”}.
+Field Type Required here Description / constraints cmd &#34;edit_appearance&#34; Yes base_color array&lt;number&gt; No The base colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 based_on string No create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) class string | null No Its class; null or other: none; enum: [&#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;, null] coat number No Clear coat, 0 to 1; minimum: 0; maximum: 1 coat_roughness number No The clear coat’s roughness, 0 to 1; minimum: 0; maximum: 1 emission number No Emitted light, 0 to 1000; minimum: 0; maximum: 1000 emission_color array&lt;number&gt; No The emitted light’s colour: sRGB [r, g, b], each in [0, 1]; minItems: 3; maxItems: 3 id string No create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it); pattern: &#34;^[A-Za-z0-9_-]&#43;$&#34; ior number No The index of refraction, 1 to 5; minimum: 1; maximum: 5 metalness number No Metalness, 0 to 1; minimum: 0; maximum: 1 name string No Its name (Appearance&lt;n&gt; when left out) opacity number No Opacity, 0 to 1; minimum: 0; maximum: 1 roughness number No Roughness, 0 to 1; minimum: 0; maximum: 1 specular number No Specular, 0 to 1; minimum: 0; maximum: 1 texture object | null No The texture, or null for none: an image repeated over the body (path, or data: the image’s bytes as base64 with path the file’s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set’s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source transmission number No Transmission (see-through like glass), 0 to 1; minimum: 0; maximum: 1 Structure: base_color Array item — number: minimum: 0; maximum: 1 Structure: emission_color Array item — number: minimum: 0; maximum: 1 Structure: texture data — string: The image’s bytes as base64 (embedded: no file is read) metalness — object: The metalness map normal — object: The normal map occlusion — object: The occlusion map path — string (required in this object): The image file, relative to the design file’s folder or absolute; with data, the name of the file the image came from projection — string: How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body’s own texture coordinates); enum: [&#34;box&#34;, &#34;planar&#34;, &#34;uv&#34;] rotation — number: The image’s rotation, radians roughness — object: The roughness map size — array&lt;number&gt;: One repeat of the image on the body, [width, height] in mm; minItems: 2; maxItems: 2 Array item — number source — object: Where the set came from: {id, asset, resolution, license, url} Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_appearance&#34;, &#34;id&#34;: &#34;red_gloss&#34;, &#34;roughness&#34;: 0.4, &#34;texture&#34;: null } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes the given parameters of a document appearance (id). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_appearance\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_appearance&#34;, &#34;id&#34;: &#34;red_gloss&#34;, &#34;roughness&#34;: 0.4, &#34;texture&#34;: null } ], &#34;properties&#34;: { &#34;base_color&#34;: { &#34;description&#34;: &#34;The base colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;based_on&#34;: { &#34;description&#34;: &#34;create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;class&#34;: { &#34;description&#34;: &#34;Its class; null or other: none&#34;, &#34;enum&#34;: [ &#34;metal&#34;, &#34;plastic&#34;, &#34;fdm_plastic&#34;, &#34;resin&#34;, &#34;wood&#34;, &#34;other&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_appearance&#34; }, &#34;coat&#34;: { &#34;description&#34;: &#34;Clear coat, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;coat_roughness&#34;: { &#34;description&#34;: &#34;The clear coat&#39;s roughness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;emission&#34;: { &#34;description&#34;: &#34;Emitted light, 0 to 1000&#34;, &#34;maximum&#34;: 1000, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;emission_color&#34;: { &#34;description&#34;: &#34;The emitted light&#39;s colour: sRGB [r, g, b], each in [0, 1]&#34;, &#34;items&#34;: { &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)&#34;, &#34;pattern&#34;: &#34;^[A-Za-z0-9_-]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ior&#34;: { &#34;description&#34;: &#34;The index of refraction, 1 to 5&#34;, &#34;maximum&#34;: 5, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;number&#34; }, &#34;metalness&#34;: { &#34;description&#34;: &#34;Metalness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name (Appearance&lt;n&gt; when left out)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;opacity&#34;: { &#34;description&#34;: &#34;Opacity, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;roughness&#34;: { &#34;description&#34;: &#34;Roughness, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;specular&#34;: { &#34;description&#34;: &#34;Specular, 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;texture&#34;: { &#34;description&#34;: &#34;The texture, or null for none: an image repeated over the body (path, or data: the image&#39;s bytes as base64 with path the file&#39;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#39;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source&#34;, &#34;properties&#34;: { &#34;data&#34;: { &#34;description&#34;: &#34;The image&#39;s bytes as base64 (embedded: no file is read)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;metalness&#34;: { &#34;description&#34;: &#34;The metalness map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;normal&#34;: { &#34;description&#34;: &#34;The normal map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;occlusion&#34;: { &#34;description&#34;: &#34;The occlusion map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;The image file, relative to the design file&#39;s folder or absolute; with data, the name of the file the image came from&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;projection&#34;: { &#34;description&#34;: &#34;How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#39;s own texture coordinates)&#34;, &#34;enum&#34;: [ &#34;box&#34;, &#34;planar&#34;, &#34;uv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;The image&#39;s rotation, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;roughness&#34;: { &#34;description&#34;: &#34;The roughness map&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;size&#34;: { &#34;description&#34;: &#34;One repeat of the image on the body, [width, height] in mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;source&#34;: { &#34;description&#34;: &#34;Where the set came from: {id, asset, resolution, license, url}&#34;, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;path&#34; ], &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;transmission&#34;: { &#34;description&#34;: &#34;Transmission (see-through like glass), 0 to 1&#34;, &#34;maximum&#34;: 1, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;edit_appearance&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;id is needed.&#34;, &#34;MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,229 +525,457 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_appearance.json">Native JSON</a></nav><h1>edit_appearance</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Appearances</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_appearance.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes the given parameters of a document appearance (id). Its reference: model_reference {&quot;command&quot;: &quot;edit_appearance&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_appearance&quot;</code></td><td></td></tr><tr><td><code>base_color</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>The base colour: sRGB [r, g, b], each in [0, 1]<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>based_on</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)</td></tr><tr><td><code>class</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Its class; null or other: none<div class="field-notes">Values: <code>&quot;metal&quot;</code>, <code>&quot;plastic&quot;</code>, <code>&quot;fdm_plastic&quot;</code>, <code>&quot;resin&quot;</code>, <code>&quot;wood&quot;</code>, <code>&quot;other&quot;</code>, <code>null</code></div></td></tr><tr><td><code>coat</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Clear coat, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>coat_roughness</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>The clear coat&#x27;s roughness, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>emission</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Emitted light, 0 to 1000<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1000</code></div></td></tr><tr><td><code>emission_color</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>The emitted light&#x27;s colour: sRGB [r, g, b], each in [0, 1]<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>id</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)</td></tr><tr><td><code>ior</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>The index of refraction, 1 to 5<div class="field-notes">minimum: <code>1</code><br>maximum: <code>5</code></div></td></tr><tr><td><code>metalness</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Metalness, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its name (Appearance&lt;n&gt; when left out)</td></tr><tr><td><code>opacity</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Opacity, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>roughness</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Roughness, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>specular</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Specular, 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr><tr><td><code>texture</code><br><span class="optional-badge">Not required here</span></td><td><code>object | null</code></td><td>The texture, or null for none: an image repeated over the body (path, or data: the image&#x27;s bytes as base64 with path the file&#x27;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#x27;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>path</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">The image file, relative to the design file&#x27;s folder or absolute; with data, the name of the file the image came from</div></li><li><code>data</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">The image&#x27;s bytes as base64 (embedded: no file is read)</div></li><li><code>metalness</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The metalness map</div></li><li><code>normal</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The normal map</div></li><li><code>occlusion</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The occlusion map</div></li><li><code>projection</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#x27;s own texture coordinates)</div><div class="field-notes">Values: <code>&quot;box&quot;</code>, <code>&quot;planar&quot;</code>, <code>&quot;uv&quot;</code></div></li><li><code>rotation</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">The image&#x27;s rotation, radians</div></li><li><code>roughness</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">The roughness map</div></li><li><code>size</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <div class="nested-description">One repeat of the image on the body, [width, height] in mm</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>source</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">Where the set came from: {id, asset, resolution, license, url}</div></li></ul></details></td></tr><tr><td><code>transmission</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>Transmission (see-through like glass), 0 to 1<div class="field-notes">minimum: <code>0</code><br>maximum: <code>1</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;edit_appearance&quot;,
-    &quot;id&quot;: &quot;red_gloss&quot;,
-    &quot;roughness&quot;: 0.4,
-    &quot;texture&quot;: null
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes the given parameters of a document appearance (id). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_appearance\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;edit_appearance&quot;,
-      &quot;id&quot;: &quot;red_gloss&quot;,
-      &quot;roughness&quot;: 0.4,
-      &quot;texture&quot;: null
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;base_color&quot;: {
-      &quot;description&quot;: &quot;The base colour: sRGB [r, g, b], each in [0, 1]&quot;,
-      &quot;items&quot;: {
-        &quot;maximum&quot;: 1,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;based_on&quot;: {
-      &quot;description&quot;: &quot;create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;class&quot;: {
-      &quot;description&quot;: &quot;Its class; null or other: none&quot;,
-      &quot;enum&quot;: [
-        &quot;metal&quot;,
-        &quot;plastic&quot;,
-        &quot;fdm_plastic&quot;,
-        &quot;resin&quot;,
-        &quot;wood&quot;,
-        &quot;other&quot;,
-        null
-      ],
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_appearance&quot;
-    },
-    &quot;coat&quot;: {
-      &quot;description&quot;: &quot;Clear coat, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;coat_roughness&quot;: {
-      &quot;description&quot;: &quot;The clear coat&#x27;s roughness, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;emission&quot;: {
-      &quot;description&quot;: &quot;Emitted light, 0 to 1000&quot;,
-      &quot;maximum&quot;: 1000,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;emission_color&quot;: {
-      &quot;description&quot;: &quot;The emitted light&#x27;s colour: sRGB [r, g, b], each in [0, 1]&quot;,
-      &quot;items&quot;: {
-        &quot;maximum&quot;: 1,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;id&quot;: {
-      &quot;description&quot;: &quot;create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)&quot;,
-      &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]+$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;ior&quot;: {
-      &quot;description&quot;: &quot;The index of refraction, 1 to 5&quot;,
-      &quot;maximum&quot;: 5,
-      &quot;minimum&quot;: 1,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;metalness&quot;: {
-      &quot;description&quot;: &quot;Metalness, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;Its name (Appearance&lt;n&gt; when left out)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;opacity&quot;: {
-      &quot;description&quot;: &quot;Opacity, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;roughness&quot;: {
-      &quot;description&quot;: &quot;Roughness, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;specular&quot;: {
-      &quot;description&quot;: &quot;Specular, 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;texture&quot;: {
-      &quot;description&quot;: &quot;The texture, or null for none: an image repeated over the body (path, or data: the image&#x27;s bytes as base64 with path the file&#x27;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#x27;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source&quot;,
-      &quot;properties&quot;: {
-        &quot;data&quot;: {
-          &quot;description&quot;: &quot;The image&#x27;s bytes as base64 (embedded: no file is read)&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;metalness&quot;: {
-          &quot;description&quot;: &quot;The metalness map&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;normal&quot;: {
-          &quot;description&quot;: &quot;The normal map&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;occlusion&quot;: {
-          &quot;description&quot;: &quot;The occlusion map&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;path&quot;: {
-          &quot;description&quot;: &quot;The image file, relative to the design file&#x27;s folder or absolute; with data, the name of the file the image came from&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;projection&quot;: {
-          &quot;description&quot;: &quot;How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#x27;s own texture coordinates)&quot;,
-          &quot;enum&quot;: [
-            &quot;box&quot;,
-            &quot;planar&quot;,
-            &quot;uv&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;rotation&quot;: {
-          &quot;description&quot;: &quot;The image&#x27;s rotation, radians&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;roughness&quot;: {
-          &quot;description&quot;: &quot;The roughness map&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        },
-        &quot;size&quot;: {
-          &quot;description&quot;: &quot;One repeat of the image on the body, [width, height] in mm&quot;,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;source&quot;: {
-          &quot;description&quot;: &quot;Where the set came from: {id, asset, resolution, license, url}&quot;,
-          &quot;type&quot;: &quot;object&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;path&quot;
-      ],
-      &quot;type&quot;: [
-        &quot;object&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;transmission&quot;: {
-      &quot;description&quot;: &quot;Transmission (see-through like glass), 0 to 1&quot;,
-      &quot;maximum&quot;: 1,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;number&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;edit_appearance&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;id is needed.&quot;,
-    &quot;MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).&quot;,
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Commands &gt; Appearances</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_appearance</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/commands/edit_appearance.json">Native JSON</a>
+</p>
+<p>Commands &gt; Appearances</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/schemas/edit_appearance.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes the given parameters of a document appearance (id). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_appearance&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_appearance</code></td>
-<td><code>id</code>, <code>name</code> and any parameters (<code>&quot;texture&quot;: null</code> removes the texture)</td>
-<td>undo step <code>Edit Appearance Red</code> unless nothing changes; the library's are refused (copy one with <code>based_on</code>)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_appearance&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>base_color</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>The base colour: sRGB [r, g, b], each in [0, 1]; minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>based_on</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)</td>
+			</tr>
+			<tr>
+					<td><code>class</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Its class; null or other: none; enum: <code>[&quot;metal&quot;, &quot;plastic&quot;, &quot;fdm_plastic&quot;, &quot;resin&quot;, &quot;wood&quot;, &quot;other&quot;, null]</code></td>
+			</tr>
+			<tr>
+					<td><code>coat</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Clear coat, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>coat_roughness</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>The clear coat&rsquo;s roughness, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>emission</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Emitted light, 0 to 1000; minimum: <code>0</code>; maximum: <code>1000</code></td>
+			</tr>
+			<tr>
+					<td><code>emission_color</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>The emitted light&rsquo;s colour: sRGB [r, g, b], each in [0, 1]; minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>id</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it); pattern: <code>&quot;^[A-Za-z0-9_-]+$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>ior</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>The index of refraction, 1 to 5; minimum: <code>1</code>; maximum: <code>5</code></td>
+			</tr>
+			<tr>
+					<td><code>metalness</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Metalness, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its name (Appearance&lt;n&gt; when left out)</td>
+			</tr>
+			<tr>
+					<td><code>opacity</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Opacity, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>roughness</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Roughness, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>specular</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Specular, 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>texture</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>The texture, or null for none: an image repeated over the body (path, or data: the image&rsquo;s bytes as base64 with path the file&rsquo;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&rsquo;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source</td>
+			</tr>
+			<tr>
+					<td><code>transmission</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Transmission (see-through like glass), 0 to 1; minimum: <code>0</code>; maximum: <code>1</code></td>
+			</tr>
+	</tbody>
 </table>
-<h3>Commands &gt; Textures</h3>
+<h3 data-hextra-search-id="structure-base_color">Structure: <code>base_color</code><span class="hx:absolute hx:-mt-20" id="structure-base_color"></span>
+    <a href="#structure-base_color" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code>: minimum: <code>0</code>; maximum: <code>1</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-emission_color">Structure: <code>emission_color</code><span class="hx:absolute hx:-mt-20" id="structure-emission_color"></span>
+    <a href="#structure-emission_color" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code>: minimum: <code>0</code>; maximum: <code>1</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-texture">Structure: <code>texture</code><span class="hx:absolute hx:-mt-20" id="structure-texture"></span>
+    <a href="#structure-texture" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>data</code> — <code>string</code>: The image&rsquo;s bytes as base64 (embedded: no file is read)</li>
+<li><code>metalness</code> — <code>object</code>: The metalness map</li>
+<li><code>normal</code> — <code>object</code>: The normal map</li>
+<li><code>occlusion</code> — <code>object</code>: The occlusion map</li>
+<li><code>path</code> — <code>string</code> (required in this object): The image file, relative to the design file&rsquo;s folder or absolute; with data, the name of the file the image came from</li>
+<li><code>projection</code> — <code>string</code>: How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&rsquo;s own texture coordinates); enum: <code>[&quot;box&quot;, &quot;planar&quot;, &quot;uv&quot;]</code></li>
+<li><code>rotation</code> — <code>number</code>: The image&rsquo;s rotation, radians</li>
+<li><code>roughness</code> — <code>object</code>: The roughness map</li>
+<li><code>size</code> — <code>array&lt;number&gt;</code>: One repeat of the image on the body, [width, height] in mm; minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>source</code> — <code>object</code>: Where the set came from: {id, asset, resolution, license, url}</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_appearance&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;red_gloss&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;roughness&#34;</span>: <span style="color:#ae81ff">0.4</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;texture&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes the given parameters of a document appearance (id). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_appearance\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_appearance&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;red_gloss&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;roughness&#34;</span>: <span style="color:#ae81ff">0.4</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;texture&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;base_color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The base colour: sRGB [r, g, b], each in [0, 1]&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;based_on&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;class&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its class; null or other: none&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;metal&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;plastic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fdm_plastic&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;resin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;wood&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;other&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_appearance&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;coat&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Clear coat, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;coat_roughness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The clear coat&#39;s roughness, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;emission&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Emitted light, 0 to 1000&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1000</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;emission_color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The emitted light&#39;s colour: sRGB [r, g, b], each in [0, 1]&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;create: its id (letters, digits, _ and -; the next free custom&lt;n&gt; when left out); edit: the appearance changed (needed: the API refuses an edit without it)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^[A-Za-z0-9_-]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ior&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The index of refraction, 1 to 5&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;metalness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Metalness, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name (Appearance&lt;n&gt; when left out)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;opacity&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Opacity, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;roughness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Roughness, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;specular&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Specular, 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;texture&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The texture, or null for none: an image repeated over the body (path, or data: the image&#39;s bytes as base64 with path the file&#39;s name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set&#39;s other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;data&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image&#39;s bytes as base64 (embedded: no file is read)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;metalness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The metalness map&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;normal&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The normal map&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;occlusion&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occlusion map&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image file, relative to the design file&#39;s folder or absolute; with data, the name of the file the image came from&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;projection&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body&#39;s own texture coordinates)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;box&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;planar&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;uv&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rotation&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The image&#39;s rotation, radians&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;roughness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The roughness map&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;size&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One repeat of the image on the body, [width, height] in mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the set came from: {id, asset, resolution, license, url}&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;path&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;transmission&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Transmission (see-through like glass), 0 to 1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_appearance&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;id is needed.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Commands &gt; Appearances</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_appearance</code></td>
+					<td><code>id</code>, <code>name</code> and any parameters (<code>&quot;texture&quot;: null</code> removes the texture)</td>
+					<td>undo step <code>Edit Appearance Red</code> unless nothing changes; the library&rsquo;s are refused (copy one with <code>based_on</code>)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="commands--textures">Commands &gt; Textures<span class="hx:absolute hx:-mt-20" id="commands--textures"></span>
+    <a href="#commands--textures" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>&quot;data&quot;</code> in a <code>create_appearance</code> or <code>edit_appearance</code> texture embeds the
 image: base64 of a PNG or JPEG file (checked by its first bytes; at most
 32 MB). <code>path</code> then names the file it came from. The <code>appearances</code> query
@@ -373,32 +983,35 @@ lists an embedded texture with <code>&quot;embedded&quot;: true</code> and <code
 (the digest of the image file) instead of its data; that form sent back
 keeps the embedded image (<code>&quot;embedded&quot;: true</code> without <code>data</code> keeps the
 image the appearance has, or that of <code>based_on</code> for a new one; refused
-when there is none), so the application changes a texture's size or
+when there is none), so the application changes a texture&rsquo;s size or
 rotation without sending the image again. A texture without <code>data</code> and
 <code>embedded</code> reads its file again.</li>
 </ul>
-<h3>Commands &gt; Texture map sets</h3>
-<p>is an optional object of the texture, <code>{&quot;path&quot;, &quot;data&quot;}</code>, a PNG or JPEG
-file as the base colour's: <code>path</code> relative to the design file's folder or
+<h3 data-hextra-search-id="commands--texture-map-sets">Commands &gt; Texture map sets<span class="hx:absolute hx:-mt-20" id="commands--texture-map-sets"></span>
+    <a href="#commands--texture-map-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>is an optional object of the texture, <code>{&quot;path&quot;, &quot;data&quot;}</code>, a PNG or JPEG
+file as the base colour&rsquo;s: <code>path</code> relative to the design file&rsquo;s folder or
 absolute, <code>data</code> (base64, at most 32 MB per image, each map one image)
-embeds it. The maps share the base colour's <code>size</code>, <code>rotation</code> and
+embeds it. The maps share the base colour&rsquo;s <code>size</code>, <code>rotation</code> and
 <code>projection</code>; a set needs its base colour image. A map left out of an
 <code>edit_appearance</code> texture is removed (the texture is replaced as a
 whole). A grey map (<code>roughness</code>, <code>metalness</code>, <code>occlusion</code>) may take its
 values from one colour channel of its image, <code>&quot;channel&quot;: &quot;red&quot;</code>,
 <code>&quot;green&quot;</code> or <code>&quot;blue&quot;</code> (mitcad#1862), where an image packs several maps,
-as a glTF file's image of roughness (green) and metalness (blue), whose
-occlusion is red; without it the image's grey value counts. Versions
+as a glTF file&rsquo;s image of roughness (green) and metalness (blue), whose
+occlusion is red; without it the image&rsquo;s grey value counts. Versions
 before it refuse <code>channel</code>. The <code>roughness</code> and <code>metalness</code> maps may
-scale their values by a <code>&quot;factor&quot;</code> from 0 to 1 (mitcad#1874: glTF's
-<code>roughnessFactor</code> and <code>metallicFactor</code>, which multiply its image's
-channels); without it the map's values count as they are. Another map
+scale their values by a <code>&quot;factor&quot;</code> from 0 to 1 (mitcad#1874: glTF&rsquo;s
+<code>roughnessFactor</code> and <code>metallicFactor</code>, which multiply its image&rsquo;s
+channels); without it the map&rsquo;s values count as they are. Another map
 with a factor, or a factor outside 0 to 1, is refused
 (<code>texture: normal: only the roughness and metalness maps take a factor</code>,
 <code>texture: roughness: the factor must be from 0 to 1, got 1.5</code>). Versions
 before it refuse <code>factor</code>.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

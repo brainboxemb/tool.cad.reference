@@ -8,15 +8,122 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>view.pick — 0.48.1 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/view.pick.html" itemprop="url" />
+<title>view.pick – CAD Reference</title>
+  <meta name="description" content="Pick by Ray
+Registry JSON Exact engine.describe JSON Input JSON Schema The rays to answer, and the app’s pixel parameters, which only the running app can answer.
+Field Type Required here Description / constraints all boolean | null No Every body each ray meets, nearest first, not only the nearest. cloud_radius number | null No Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns `clouds` on.; format: &#34;double&#34; clouds boolean | null No Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is given, so a call that names neither keeps its earlier answer). edge_px number | null No How near a pixel an edge counts: the running app’s.; format: &#34;double&#34; edges boolean | null No Edges and vertices near a pixel: the running app’s. frame string | null No The pixels’ frame (`window` or `model`): the running app’s. height number | null No A model render’s height for its pixels: the running app’s.; format: &#34;double&#34; include_ghosted boolean | null No Ghosted bodies: the running app’s. pixels array | null No Screenshot pixels: answered only by the running app. point_px number | null No Screen-space radius (points) around a pixel for picking point-cloud points: the running app’s. Giving it turns `clouds` on.; format: &#34;double&#34; rays array | null No World rays, answered in order. width number | null No A model render’s width for its pixels: the running app’s.; format: &#34;double&#34; Structure: pixels Array item — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number: format: &#34;double&#34; Structure: rays Array item — PickRay Referenced types PickRay object" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/view.pick.html" itemprop="url" />
 
-<meta property="og:title" content="view.pick — 0.48.1">
+<meta property="og:title" content="view.pick">
 <meta
   property="og:description"
   content="
     
-      
+      Pick by Ray
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    The rays to answer, and the app&rsquo;s pixel parameters, which only the running app can answer.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					all
+					boolean | null
+					No
+					Every body each ray meets, nearest first, not only the nearest.
+			
+			
+					cloud_radius
+					number | null
+					No
+					Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns `clouds` on.; format: &quot;double&quot;
+			
+			
+					clouds
+					boolean | null
+					No
+					Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is given, so a call that names neither keeps its earlier answer).
+			
+			
+					edge_px
+					number | null
+					No
+					How near a pixel an edge counts: the running app&rsquo;s.; format: &quot;double&quot;
+			
+			
+					edges
+					boolean | null
+					No
+					Edges and vertices near a pixel: the running app&rsquo;s.
+			
+			
+					frame
+					string | null
+					No
+					The pixels&rsquo; frame (`window` or `model`): the running app&rsquo;s.
+			
+			
+					height
+					number | null
+					No
+					A model render&rsquo;s height for its pixels: the running app&rsquo;s.; format: &quot;double&quot;
+			
+			
+					include_ghosted
+					boolean | null
+					No
+					Ghosted bodies: the running app&rsquo;s.
+			
+			
+					pixels
+					array | null
+					No
+					Screenshot pixels: answered only by the running app.
+			
+			
+					point_px
+					number | null
+					No
+					Screen-space radius (points) around a pixel for picking point-cloud points: the running app&rsquo;s. Giving it turns `clouds` on.; format: &quot;double&quot;
+			
+			
+					rays
+					array | null
+					No
+					World rays, answered in order.
+			
+			
+					width
+					number | null
+					No
+					A model render&rsquo;s width for its pixels: the running app&rsquo;s.; format: &quot;double&quot;
+			
+	
+
+Structure: pixels
+    
+Array item — array&lt;number&gt;: minItems: 2; maxItems: 2
+
+Array item — number: format: &quot;double&quot;
+
+
+
+Structure: rays
+    
+Array item — PickRay
+
+Referenced types
+    PickRay
+    object
     
   ">
 <meta
@@ -29,12 +136,19 @@
 
 
 
-	<meta itemprop="name" content="view.pick — 0.48.1">
+	<meta itemprop="name" content="view.pick">
+	<meta itemprop="description" content="Pick by Ray
+Registry JSON Exact engine.describe JSON Input JSON Schema The rays to answer, and the app’s pixel parameters, which only the running app can answer.
+Field Type Required here Description / constraints all boolean | null No Every body each ray meets, nearest first, not only the nearest. cloud_radius number | null No Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns `clouds` on.; format: &#34;double&#34; clouds boolean | null No Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is given, so a call that names neither keeps its earlier answer). edge_px number | null No How near a pixel an edge counts: the running app’s.; format: &#34;double&#34; edges boolean | null No Edges and vertices near a pixel: the running app’s. frame string | null No The pixels’ frame (`window` or `model`): the running app’s. height number | null No A model render’s height for its pixels: the running app’s.; format: &#34;double&#34; include_ghosted boolean | null No Ghosted bodies: the running app’s. pixels array | null No Screenshot pixels: answered only by the running app. point_px number | null No Screen-space radius (points) around a pixel for picking point-cloud points: the running app’s. Giving it turns `clouds` on.; format: &#34;double&#34; rays array | null No World rays, answered in order. width number | null No A model render’s width for its pixels: the running app’s.; format: &#34;double&#34; Structure: pixels Array item — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number: format: &#34;double&#34; Structure: rays Array item — PickRay Referenced types PickRay object">
+	<meta itemprop="wordCount" content="1258">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="view.pick — 0.48.1">
+	<meta name="twitter:title" content="view.pick">
+	<meta name="twitter:description" content="Pick by Ray
+Registry JSON Exact engine.describe JSON Input JSON Schema The rays to answer, and the app’s pixel parameters, which only the running app can answer.
+Field Type Required here Description / constraints all boolean | null No Every body each ray meets, nearest first, not only the nearest. cloud_radius number | null No Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns `clouds` on.; format: &#34;double&#34; clouds boolean | null No Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is given, so a call that names neither keeps its earlier answer). edge_px number | null No How near a pixel an edge counts: the running app’s.; format: &#34;double&#34; edges boolean | null No Edges and vertices near a pixel: the running app’s. frame string | null No The pixels’ frame (`window` or `model`): the running app’s. height number | null No A model render’s height for its pixels: the running app’s.; format: &#34;double&#34; include_ghosted boolean | null No Ghosted bodies: the running app’s. pixels array | null No Screenshot pixels: answered only by the running app. point_px number | null No Screen-space radius (points) around a pixel for picking point-cloud points: the running app’s. Giving it turns `clouds` on.; format: &#34;double&#34; rays array | null No World rays, answered in order. width number | null No A model render’s width for its pixels: the running app’s.; format: &#34;double&#34; Structure: pixels Array item — array&lt;number&gt;: minItems: 2; maxItems: 2 Array item — number: format: &#34;double&#34; Structure: rays Array item — PickRay Referenced types PickRay object">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,175 +257,698 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.48.1</a> / view</nav><h1><code>view.pick</code></h1><p class="api-subtitle">The rays to answer, and the app&#x27;s pixel parameters, which only the running app can answer.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/view.pick.json">Exact engine.describe JSON</a> · <a href="view.pick.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>all</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Every body each ray meets, nearest first, not only the nearest.</td></tr><tr><td><code>cloud_radius</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm;<br>0 disables point-cloud picks for rays). Giving it turns `clouds` on.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>clouds</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is<br>given, so a call that names neither keeps its earlier answer).</td></tr><tr><td><code>edge_px</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>How near a pixel an edge counts: the running app&#x27;s.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>edges</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Edges and vertices near a pixel: the running app&#x27;s.</td></tr><tr><td><code>frame</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The pixels&#x27; frame (`window` or `model`): the running app&#x27;s.</td></tr><tr><td><code>height</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>A model render&#x27;s height for its pixels: the running app&#x27;s.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>include_ghosted</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Ghosted bodies: the running app&#x27;s.</td></tr><tr><td><code>pixels</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>Screenshot pixels: answered only by the running app.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>point_px</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>Screen-space radius (points) around a pixel for picking point-cloud points: the running<br>app&#x27;s. Giving it turns `clouds` on.<div class="field-notes">format: <code>double</code></div></td></tr><tr><td><code>rays</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>World rays, answered in order.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>PickRay</code></span> </li></ul></details></td></tr><tr><td><code>width</code><br><span class="optional-badge">Not required here</span></td><td><code>number | null</code></td><td>A model render&#x27;s width for its pixels: the running app&#x27;s.<div class="field-notes">format: <code>double</code></div></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (1)</summary><h3><code>PickRay</code></h3><p><code>object</code></p><p>One world-space ray.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>dir</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td>Its direction (any length but zero).<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>origin</code><br><span class="required-badge">Required</span></td><td><code>array&lt;number&gt;</code></td><td>Where the ray starts, in world millimetres.<div class="field-notes">minItems: <code>3</code><br>maxItems: <code>3</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;PickRay&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;One world-space ray.&quot;,
-      &quot;properties&quot;: {
-        &quot;dir&quot;: {
-          &quot;description&quot;: &quot;Its direction (any length but zero).&quot;,
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;origin&quot;: {
-          &quot;description&quot;: &quot;Where the ray starts, in world millimetres.&quot;,
-          &quot;items&quot;: {
-            &quot;format&quot;: &quot;double&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 3,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;origin&quot;,
-        &quot;dir&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;The rays to answer, and the app&#x27;s pixel parameters, which only the running app can answer.&quot;,
-  &quot;properties&quot;: {
-    &quot;all&quot;: {
-      &quot;description&quot;: &quot;Every body each ray meets, nearest first, not only the nearest.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;cloud_radius&quot;: {
-      &quot;description&quot;: &quot;Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm;\n0 disables point-cloud picks for rays). Giving it turns `clouds` on.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;clouds&quot;: {
-      &quot;description&quot;: &quot;Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is\ngiven, so a call that names neither keeps its earlier answer).&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;edge_px&quot;: {
-      &quot;description&quot;: &quot;How near a pixel an edge counts: the running app&#x27;s.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;edges&quot;: {
-      &quot;description&quot;: &quot;Edges and vertices near a pixel: the running app&#x27;s.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;frame&quot;: {
-      &quot;description&quot;: &quot;The pixels&#x27; frame (`window` or `model`): the running app&#x27;s.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;height&quot;: {
-      &quot;description&quot;: &quot;A model render&#x27;s height for its pixels: the running app&#x27;s.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;include_ghosted&quot;: {
-      &quot;description&quot;: &quot;Ghosted bodies: the running app&#x27;s.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;pixels&quot;: {
-      &quot;description&quot;: &quot;Screenshot pixels: answered only by the running app.&quot;,
-      &quot;items&quot;: {
-        &quot;items&quot;: {
-          &quot;format&quot;: &quot;double&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;maxItems&quot;: 2,
-        &quot;minItems&quot;: 2,
-        &quot;type&quot;: &quot;array&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;point_px&quot;: {
-      &quot;description&quot;: &quot;Screen-space radius (points) around a pixel for picking point-cloud points: the running\napp&#x27;s. Giving it turns `clouds` on.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;rays&quot;: {
-      &quot;description&quot;: &quot;World rays, answered in order.&quot;,
-      &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/$defs/PickRay&quot;
-      },
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;width&quot;: {
-      &quot;description&quot;: &quot;A model render&#x27;s width for its pixels: the running app&#x27;s.&quot;,
-      &quot;format&quot;: &quot;double&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;title&quot;: &quot;ViewPickParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>One entry per ray, in order: `null` where the ray meets nothing, a hit<br>(`body`, `face`, `point`, `normal`, `depth`, with `edge` or `vertex` where the ray passes<br>through one, and `occurrence`, `occurrence_name`, `component` for a placed part&#x27;s body), or<br>with `all` a list of hits nearest first.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>frame</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>`rays`: the answers are of world rays, not of a view.</td></tr><tr><td><code>hits</code><br><span class="required-badge">Required</span></td><td><code>array&lt;any&gt;</code></td><td>One entry per ray.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>any</code></span> </li></ul></details></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;One entry per ray, in order: `null` where the ray meets nothing, a hit\n(`body`, `face`, `point`, `normal`, `depth`, with `edge` or `vertex` where the ray passes\nthrough one, and `occurrence`, `occurrence_name`, `component` for a placed part&#x27;s body), or\nwith `all` a list of hits nearest first.&quot;,
-  &quot;properties&quot;: {
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;frame&quot;: {
-      &quot;description&quot;: &quot;`rays`: the answers are of world rays, not of a view.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;hits&quot;: {
-      &quot;description&quot;: &quot;One entry per ray.&quot;,
-      &quot;items&quot;: true,
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;frame&quot;,
-    &quot;hits&quot;
-  ],
-  &quot;title&quot;: &quot;ViewPickResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>rays: [{origin: [x,y,z], dir: [x,y,z]}] (at most 1024); all?: bool (every body and point cloud each ray meets, nearest first); clouds?: bool (pick visible point-cloud points too; default: only when cloud_radius or point_px is given), cloud_radius?: mm (default 1.0, 0 disables point-cloud picks on rays) → frame: &quot;rays&quot;, hits: one per ray, null where it meets nothing, else for a body {pixel (the ray, echoed as the app echoes it), body, face, point, normal, depth} with edge or vertex (record index) where the ray passes through one and occurrence, occurrence_name, component for a placed part&#x27;s body, or for a point cloud {pixel, body: null, face: null, cloud, cloud_name, point_index, point, depth, distance_mm}; decided on exact geometry, the same answer headless as with the app. pixels, frame, width, height, edges, edge_px, point_px, include_ghosted: answered only by the running app</pre><p><a href="view.pick.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/view.pick.html">0.50.0</a></td><td>metadata changed</td><td>output: modified</td></tr><tr><td><a href="../../0.49.0/commands/view.pick.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.48.1 (current)</td><td>metadata changed</td><td>input: modified, output: modified</td></tr><tr><td><a href="../../0.45.0/commands/view.pick.html">0.45.0</a></td><td>added</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.45.0/commands/view.pick.html">0.45.0</a></li><li><a href="../../0.49.0/commands/view.pick.html">0.49.0</a></li><li><a href="../../0.50.0/commands/view.pick.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/" aria-current="true">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=body#commands"><span>body</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=browser#commands"><span>browser</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=component#commands"><span>component</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=construct#commands"><span>construct</span><small>24</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=doc#commands"><span>doc</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=drawing#commands"><span>drawing</span><small>124</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=file#commands"><span>file</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=frame#commands"><span>frame</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=inspect#commands"><span>inspect</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=joint#commands"><span>joint</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=layout#commands"><span>layout</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=select#commands"><span>select</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=sheet#commands"><span>sheet</span><small>17</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=sketch#commands"><span>sketch</span><small>137</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=timeline#commands"><span>timeline</span><small>22</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=view#commands" aria-current="true"><span>view</span><small>52</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.48.1/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a></nav>
+  <h1>view.pick</h1>
+  
+  
+  <div class="reference-markdown"><p>Pick by Ray</p>
+<p><a href="/tool.cad.reference/solidcraft/0.48.1/commands/view.pick.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/solidcraft/0.48.1/describe/view.pick.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The rays to answer, and the app&rsquo;s pixel parameters, which only the running app can answer.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>all</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Every body each ray meets, nearest first, not only the nearest.</td>
+			</tr>
+			<tr>
+					<td><code>cloud_radius</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns `clouds` on.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>clouds</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is given, so a call that names neither keeps its earlier answer).</td>
+			</tr>
+			<tr>
+					<td><code>edge_px</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>How near a pixel an edge counts: the running app&rsquo;s.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>edges</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Edges and vertices near a pixel: the running app&rsquo;s.</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>The pixels&rsquo; frame (`window` or `model`): the running app&rsquo;s.</td>
+			</tr>
+			<tr>
+					<td><code>height</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>A model render&rsquo;s height for its pixels: the running app&rsquo;s.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>include_ghosted</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Ghosted bodies: the running app&rsquo;s.</td>
+			</tr>
+			<tr>
+					<td><code>pixels</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>Screenshot pixels: answered only by the running app.</td>
+			</tr>
+			<tr>
+					<td><code>point_px</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Screen-space radius (points) around a pixel for picking point-cloud points: the running app&rsquo;s. Giving it turns `clouds` on.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>rays</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>World rays, answered in order.</td>
+			</tr>
+			<tr>
+					<td><code>width</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>A model render&rsquo;s width for its pixels: the running app&rsquo;s.; format: <code>&quot;double&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-pixels">Structure: <code>pixels</code><span class="hx:absolute hx:-mt-20" id="structure-pixels"></span>
+    <a href="#structure-pixels" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code>: format: <code>&quot;double&quot;</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-rays">Structure: <code>rays</code><span class="hx:absolute hx:-mt-20" id="structure-rays"></span>
+    <a href="#structure-rays" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>PickRay</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="pickray"><code>PickRay</code><span class="hx:absolute hx:-mt-20" id="pickray"></span>
+    <a href="#pickray" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One world-space ray.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dir</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>Its direction (any length but zero).; minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>origin</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>Yes</td>
+					<td>Where the ray starts, in world millimetres.; minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;PickRay&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One world-space ray.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;dir&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its direction (any length but zero).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the ray starts, in world millimetres.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;origin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dir&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The rays to answer, and the app&#39;s pixel parameters, which only the running app can answer.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;all&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Every body each ray meets, nearest first, not only the nearest.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cloud_radius&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm;\n0 disables point-cloud picks for rays). Giving it turns `clouds` on.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;clouds&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Pick visible point-cloud points too (default: only when `cloud_radius` or `point_px` is\ngiven, so a call that names neither keeps its earlier answer).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edge_px&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How near a pixel an edge counts: the running app&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edges&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Edges and vertices near a pixel: the running app&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pixels&#39; frame (`window` or `model`): the running app&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A model render&#39;s height for its pixels: the running app&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;include_ghosted&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Ghosted bodies: the running app&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pixels&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Screenshot pixels: answered only by the running app.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;point_px&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Screen-space radius (points) around a pixel for picking point-cloud points: the running\napp&#39;s. Giving it turns `clouds` on.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rays&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;World rays, answered in order.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/PickRay&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A model render&#39;s width for its pixels: the running app&#39;s.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ViewPickParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>One entry per ray, in order: `null` where the ray meets nothing, a hit (`body`, `face`, `point`, `normal`, `depth`, with `edge` or `vertex` where the ray passes through one, and `occurrence`, `occurrence_name`, `component` for a placed part&rsquo;s body), or with `all` a list of hits nearest first.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>`rays`: the answers are of world rays, not of a view.</td>
+			</tr>
+			<tr>
+					<td><code>hits</code></td>
+					<td><code>array&lt;any&gt;</code></td>
+					<td>Yes</td>
+					<td>One entry per ray.</td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-hits">Structure: <code>hits</code><span class="hx:absolute hx:-mt-20" id="structure-hits"></span>
+    <a href="#structure-hits" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>any</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One entry per ray, in order: `null` where the ray meets nothing, a hit\n(`body`, `face`, `point`, `normal`, `depth`, with `edge` or `vertex` where the ray passes\nthrough one, and `occurrence`, `occurrence_name`, `component` for a placed part&#39;s body), or\nwith `all` a list of hits nearest first.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`rays`: the answers are of world rays, not of a view.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;hits&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One entry per ray.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;frame&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;hits&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;ViewPickResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rays: [{origin: [x,y,z], dir: [x,y,z]}] (at most 1024); all?: bool (every body and point cloud each ray meets, nearest first); clouds?: bool (pick visible point-cloud points too; default: only when cloud_radius or point_px is given), cloud_radius?: mm (default 1.0, 0 disables point-cloud picks on rays) → frame: &#34;rays&#34;, hits: one per ray, null where it meets nothing, else for a body {pixel (the ray, echoed as the app echoes it), body, face, point, normal, depth} with edge or vertex (record index) where the ray passes through one and occurrence, occurrence_name, component for a placed part&#39;s body, or for a point cloud {pixel, body: null, face: null, cloud, cloud_name, point_index, point, depth, distance_mm}; decided on exact geometry, the same answer headless as with the app. pixels, frame, width, height, edges, edge_px, point_px, include_ghosted: answered only by the running app</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;inspect&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;view.pick&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Pick by Ray&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;rays: [{origin: [x,y,z], dir: [x,y,z]}] (at most 1024); all?: bool (every body and point cloud each ray meets, nearest first); clouds?: bool (pick visible point-cloud points too; default: only when cloud_radius or point_px is given), cloud_radius?: mm (default 1.0, 0 disables point-cloud picks on rays) → frame: \&#34;rays\&#34;, hits: one per ray, null where it meets nothing, else for a body {pixel (the ray, echoed as the app echoes it), body, face, point, normal, depth} with edge or vertex (record index) where the ray passes through one and occurrence, occurrence_name, component for a placed part&#39;s body, or for a point cloud {pixel, body: null, face: null, cloud, cloud_name, point_index, point, depth, distance_mm}; decided on exact geometry, the same answer headless as with the app. pixels, frame, width, height, edges, edge_px, point_px, include_ghosted: answered only by the running app&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/view.pick.html">0.50.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.49.0/commands/view.pick.html">0.49.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.48.1 (current)</td>
+					<td>metadata changed</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.45.0/commands/view.pick.html">0.45.0</a>
+</td>
+					<td>added</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

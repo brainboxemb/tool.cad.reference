@@ -8,15 +8,106 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad center_of_mass – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/center_of_mass.html" itemprop="url" />
+<title>center_of_mass – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Center of Mass
+Native reference text Center of Mass
+Query Fields Result center_of_mass center_of_mass (mm, design coordinates; null without bodies of a material), mass (kg), volume (mm³), bodies (counted, one per placement), without_material (how many placements of bodies without a material were left out, mitcad#1817), marker: {&#34;visible&#34;: bool}, or null without a marker Queries &gt; Analysis queries Query Fields Result datums origin (also the origin datums) per datum: uid, name, type and its geometry; display_size where set; a construction plane’s or axis’s drawn (where the application draws it: rect or segment, source, size; Display size of construction planes and axes ) datum uid (F3 or xy) type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them properties bodies (default all), components (Physical Properties’ extent ), density, densities {uid: g/cm³} bodies, one entry per placement of a body (placed bodies ): uid, name, occurrence (a body of a component), material, density, no_material: true when no material is set for it anywhere (the built-in default gives material, density and mass; mitcad#1816), component, component_name and component_bodies (the body’s component, its name and its own body count; not for the root’s bodies), path (the occurrence path by uids, O1/O4; not for the root’s bodies), part (a placed part’s body: its definition with the values and the body’s index as text, the same for equal parts), volume, area, mass, center_of_mass (design coordinates), inertia (3 × 3, at the centre of mass, along the design’s axes), principal_moments, principal_axes, bbox {min, max, size} along the design’s axes, faces, edges, vertices; total: volume, area, mass, center_of_mass, inertia, bbox, faces, edges, vertices; with components also components: uid, name, occurrence measure a, b (optional) selections a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&#34;offset&#34; or &#34;distance&#34;), main_points (the main dimension’s two endpoints), distance (the finite shapes’ minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes) interference bodies (default all), min_volume (mm³, default 1e-6) bodies (count), pairs: a, b, names, volume section plane, bodies (default all), world (default false) plane, per body edges, faces, length, area, clip, and the totals with cut, kept and removed (Section Analysis past every body ) compare_step file, bodies, step_body (name or index), samples, fuzzy, max_deviation, max_relative step_bodies, volume, step_volume, volume_only_mitcad, volume_only_step, relative_difference, max_deviation, mitcad_to_step and step_to_mitcad {max, rms, at, samples}, bounds_difference; with limits pass and exceeded Units: mm, mm², mm³, g/cm³, kg, kg mm², radians. Density: densities[uid], else the body’s material (its own, else the nearest component default up the occurrence path that places it), else density for bodies without one. A body with none of these has no material (mitcad#1817): material null, no_material true, no density, mass, inertia or principal_moments (its volume, area, center and box as any body’s), and the total then has no mass, inertia or center_of_mass but no_material, how many such entries it counts; the text answer says no material and no mass. Never steel unasked. Queries &gt; Physical Properties’ extent The properties query places the bodies as the design places them and also gives each body’s overall size and its topology, and their totals (physical_extent.rs):" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/center_of_mass.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad center_of_mass">
+<meta property="og:title" content="center_of_mass">
 <meta
   property="og:description"
   content="
     
-      
+      Queries · headless MCP
+Native JSON
+
+Center of Mass
+Native reference text
+    Center of Mass
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					center_of_mass
+					
+					center_of_mass (mm, design coordinates; null without bodies of a material), mass (kg), volume (mm³), bodies (counted, one per placement), without_material (how many placements of bodies without a material were left out, mitcad#1817), marker: {&quot;visible&quot;: bool}, or null without a marker
+			
+	
+
+Queries &gt; Analysis queries
+    
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					datums
+					origin (also the origin datums)
+					per datum: uid, name, type and its geometry; display_size where set; a construction plane&rsquo;s or axis&rsquo;s drawn (where the application draws it: rect or segment, source, size; Display size of construction planes and axes
+)
+			
+			
+					datum
+					uid (F3 or xy)
+					type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them
+			
+			
+					properties
+					bodies (default all), components (Physical Properties&rsquo; extent
+), density, densities {uid: g/cm³}
+					bodies, one entry per placement of a body (placed bodies
+): uid, name, occurrence (a body of a component), material, density, no_material: true when no material is set for it anywhere (the built-in default gives material, density and mass; mitcad#1816), component, component_name and component_bodies (the body&rsquo;s component, its name and its own body count; not for the root&rsquo;s bodies), path (the occurrence path by uids, O1/O4; not for the root&rsquo;s bodies), part (a placed part&rsquo;s body: its definition with the values and the body&rsquo;s index as text, the same for equal parts), volume, area, mass, center_of_mass (design coordinates), inertia (3 × 3, at the centre of mass, along the design&rsquo;s axes), principal_moments, principal_axes, bbox {min, max, size} along the design&rsquo;s axes, faces, edges, vertices; total: volume, area, mass, center_of_mass, inertia, bbox, faces, edges, vertices; with components also components: uid, name, occurrence
+			
+			
+					measure
+					a, b (optional) selections
+					a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&quot;offset&quot; or &quot;distance&quot;), main_points (the main dimension&rsquo;s two endpoints), distance (the finite shapes&rsquo; minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes)
+			
+			
+					interference
+					bodies (default all), min_volume (mm³, default 1e-6)
+					bodies (count), pairs: a, b, names, volume
+			
+			
+					section
+					plane, bodies (default all), world (default false)
+					plane, per body edges, faces, length, area, clip, and the totals with cut, kept and removed (Section Analysis past every body
+)
+			
+			
+					compare_step
+					file, bodies, step_body (name or index), samples, fuzzy, max_deviation, max_relative
+					step_bodies, volume, step_volume, volume_only_mitcad, volume_only_step, relative_difference, max_deviation, mitcad_to_step and step_to_mitcad {max, rms, at, samples}, bounds_difference; with limits pass and exceeded
+			
+	
+
+
+Units: mm, mm², mm³, g/cm³, kg, kg mm², radians. Density:
+densities[uid], else the body&rsquo;s material (its own, else the nearest
+component default up the occurrence path that places it), else
+density for bodies without one. A body with none of these has no
+material (mitcad#1817): material null, no_material true, no
+density, mass, inertia or principal_moments (its volume, area,
+center and box as any body&rsquo;s), and the total then has no mass,
+inertia or center_of_mass but no_material, how many such entries
+it counts; the text answer says no material and no mass. Never
+steel unasked.
+
+Queries &gt; Physical Properties&rsquo; extent
+    The properties query places the bodies as the design places them and
+also gives each body&rsquo;s overall size and its topology, and their totals
+(physical_extent.rs):
     
   ">
 <meta
@@ -29,12 +120,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad center_of_mass">
+	<meta itemprop="name" content="center_of_mass">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Center of Mass
+Native reference text Center of Mass
+Query Fields Result center_of_mass center_of_mass (mm, design coordinates; null without bodies of a material), mass (kg), volume (mm³), bodies (counted, one per placement), without_material (how many placements of bodies without a material were left out, mitcad#1817), marker: {&#34;visible&#34;: bool}, or null without a marker Queries &gt; Analysis queries Query Fields Result datums origin (also the origin datums) per datum: uid, name, type and its geometry; display_size where set; a construction plane’s or axis’s drawn (where the application draws it: rect or segment, source, size; Display size of construction planes and axes ) datum uid (F3 or xy) type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them properties bodies (default all), components (Physical Properties’ extent ), density, densities {uid: g/cm³} bodies, one entry per placement of a body (placed bodies ): uid, name, occurrence (a body of a component), material, density, no_material: true when no material is set for it anywhere (the built-in default gives material, density and mass; mitcad#1816), component, component_name and component_bodies (the body’s component, its name and its own body count; not for the root’s bodies), path (the occurrence path by uids, O1/O4; not for the root’s bodies), part (a placed part’s body: its definition with the values and the body’s index as text, the same for equal parts), volume, area, mass, center_of_mass (design coordinates), inertia (3 × 3, at the centre of mass, along the design’s axes), principal_moments, principal_axes, bbox {min, max, size} along the design’s axes, faces, edges, vertices; total: volume, area, mass, center_of_mass, inertia, bbox, faces, edges, vertices; with components also components: uid, name, occurrence measure a, b (optional) selections a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&#34;offset&#34; or &#34;distance&#34;), main_points (the main dimension’s two endpoints), distance (the finite shapes’ minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes) interference bodies (default all), min_volume (mm³, default 1e-6) bodies (count), pairs: a, b, names, volume section plane, bodies (default all), world (default false) plane, per body edges, faces, length, area, clip, and the totals with cut, kept and removed (Section Analysis past every body ) compare_step file, bodies, step_body (name or index), samples, fuzzy, max_deviation, max_relative step_bodies, volume, step_volume, volume_only_mitcad, volume_only_step, relative_difference, max_deviation, mitcad_to_step and step_to_mitcad {max, rms, at, samples}, bounds_difference; with limits pass and exceeded Units: mm, mm², mm³, g/cm³, kg, kg mm², radians. Density: densities[uid], else the body’s material (its own, else the nearest component default up the occurrence path that places it), else density for bodies without one. A body with none of these has no material (mitcad#1817): material null, no_material true, no density, mass, inertia or principal_moments (its volume, area, center and box as any body’s), and the total then has no mass, inertia or center_of_mass but no_material, how many such entries it counts; the text answer says no material and no mass. Never steel unasked. Queries &gt; Physical Properties’ extent The properties query places the bodies as the design places them and also gives each body’s overall size and its topology, and their totals (physical_extent.rs):">
+	<meta itemprop="wordCount" content="1019">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad center_of_mass">
+	<meta name="twitter:title" content="center_of_mass">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Center of Mass
+Native reference text Center of Mass
+Query Fields Result center_of_mass center_of_mass (mm, design coordinates; null without bodies of a material), mass (kg), volume (mm³), bodies (counted, one per placement), without_material (how many placements of bodies without a material were left out, mitcad#1817), marker: {&#34;visible&#34;: bool}, or null without a marker Queries &gt; Analysis queries Query Fields Result datums origin (also the origin datums) per datum: uid, name, type and its geometry; display_size where set; a construction plane’s or axis’s drawn (where the application draws it: rect or segment, source, size; Display size of construction planes and axes ) datum uid (F3 or xy) type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them properties bodies (default all), components (Physical Properties’ extent ), density, densities {uid: g/cm³} bodies, one entry per placement of a body (placed bodies ): uid, name, occurrence (a body of a component), material, density, no_material: true when no material is set for it anywhere (the built-in default gives material, density and mass; mitcad#1816), component, component_name and component_bodies (the body’s component, its name and its own body count; not for the root’s bodies), path (the occurrence path by uids, O1/O4; not for the root’s bodies), part (a placed part’s body: its definition with the values and the body’s index as text, the same for equal parts), volume, area, mass, center_of_mass (design coordinates), inertia (3 × 3, at the centre of mass, along the design’s axes), principal_moments, principal_axes, bbox {min, max, size} along the design’s axes, faces, edges, vertices; total: volume, area, mass, center_of_mass, inertia, bbox, faces, edges, vertices; with components also components: uid, name, occurrence measure a, b (optional) selections a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&#34;offset&#34; or &#34;distance&#34;), main_points (the main dimension’s two endpoints), distance (the finite shapes’ minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes) interference bodies (default all), min_volume (mm³, default 1e-6) bodies (count), pairs: a, b, names, volume section plane, bodies (default all), world (default false) plane, per body edges, faces, length, area, clip, and the totals with cut, kept and removed (Section Analysis past every body ) compare_step file, bodies, step_body (name or index), samples, fuzzy, max_deviation, max_relative step_bodies, volume, step_volume, volume_only_mitcad, volume_only_step, relative_difference, max_deviation, mitcad_to_step and step_to_mitcad {max, rms, at, samples}, bounds_difference; with limits pass and exceeded Units: mm, mm², mm³, g/cm³, kg, kg mm², radians. Density: densities[uid], else the body’s material (its own, else the nearest component default up the occurrence path that places it), else density for bodies without one. A body with none of these has no material (mitcad#1817): material null, no_material true, no density, mass, inertia or principal_moments (its volume, area, center and box as any body’s), and the total then has no mass, inertia or center_of_mass but no_material, how many such entries it counts; the text answer says no material and no mass. Never steel unasked. Queries &gt; Physical Properties’ extent The properties query places the bodies as the design places them and also gives each body’s overall size and its topology, and their totals (physical_extent.rs):">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,141 +243,205 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="center_of_mass.json">Native JSON</a></nav><h1>center_of_mass</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Center of Mass</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Center of Mass</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries" aria-current="true"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>center_of_mass</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/queries/center_of_mass.json">Native JSON</a>
+</p>
+<p>Center of Mass</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Center of Mass</p>
 <table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>center_of_mass</code></td>
-<td></td>
-<td><code>center_of_mass</code> (mm, design coordinates; null without bodies of a material), <code>mass</code> (kg), <code>volume</code> (mm³), <code>bodies</code> (counted, one per placement), <code>without_material</code> (how many placements of bodies without a material were left out, mitcad#1817), <code>marker</code>: <code>{&quot;visible&quot;: bool}</code>, or null without a marker</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>center_of_mass</code></td>
+					<td></td>
+					<td><code>center_of_mass</code> (mm, design coordinates; null without bodies of a material), <code>mass</code> (kg), <code>volume</code> (mm³), <code>bodies</code> (counted, one per placement), <code>without_material</code> (how many placements of bodies without a material were left out, mitcad#1817), <code>marker</code>: <code>{&quot;visible&quot;: bool}</code>, or null without a marker</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Queries &gt; Analysis queries</h3>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>datums</code></td>
-<td><code>origin</code> (also the origin datums)</td>
-<td>per datum: <code>uid</code>, <code>name</code>, <code>type</code> and its geometry; <code>display_size</code> where set; a construction plane's or axis's <code>drawn</code> (where the application draws it: <code>rect</code> or <code>segment</code>, <code>source</code>, <code>size</code>; <a href="#display-size-of-construction-planes-and-axes-mitcad1748">Display size of construction planes and axes</a>)</td>
-</tr>
-<tr>
-<td><code>datum</code></td>
-<td><code>uid</code> (<code>F3</code> or <code>xy</code>)</td>
-<td><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code> and <code>drawn</code> as <code>datums</code> gives them</td>
-</tr>
-<tr>
-<td><code>properties</code></td>
-<td><code>bodies</code> (default all), <code>components</code> (<a href="#physical-properties-extent-mitcad1095">Physical Properties' extent</a>), <code>density</code>, <code>densities</code> {uid: g/cm³}</td>
-<td><code>bodies</code>, one entry per placement of a body (<a href="#physical-properties-extent-mitcad1095">placed bodies</a>): <code>uid</code>, <code>name</code>, <code>occurrence</code> (a body of a component), <code>material</code>, <code>density</code>, <code>no_material</code>: true when no material is set for it anywhere (the built-in default gives <code>material</code>, <code>density</code> and <code>mass</code>; mitcad#1816), <code>component</code>, <code>component_name</code> and <code>component_bodies</code> (the body's component, its name and its own body count; not for the root's bodies), <code>path</code> (the occurrence path by uids, <code>O1/O4</code>; not for the root's bodies), <code>part</code> (a placed part's body: its definition with the values and the body's index as text, the same for equal parts), <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code> (design coordinates), <code>inertia</code> (3 × 3, at the centre of mass, along the design's axes), <code>principal_moments</code>, <code>principal_axes</code>, <code>bbox</code> {<code>min</code>, <code>max</code>, <code>size</code>} along the design's axes, <code>faces</code>, <code>edges</code>, <code>vertices</code>; <code>total</code>: <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code>, <code>inertia</code>, <code>bbox</code>, <code>faces</code>, <code>edges</code>, <code>vertices</code>; with <code>components</code> also <code>components</code>: <code>uid</code>, <code>name</code>, <code>occurrence</code></td>
-</tr>
-<tr>
-<td><code>measure</code></td>
-<td><code>a</code>, <code>b</code> (optional) selections</td>
-<td><code>a</code>, <code>b</code>: <code>kind</code> and <code>volume</code>, <code>area</code>, <code>length</code>, <code>point</code>, <code>circle</code> {<code>center</code>, <code>axis</code>, <code>radius</code>, <code>sweep</code>}, <code>axis</code> {<code>origin</code>, <code>direction</code>} (<em>Measure with axes</em>), <code>plane</code> {<code>origin</code>, <code>normal</code>} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with <code>b</code> also <code>between</code>: <code>main</code> (<code>&quot;offset&quot;</code> or <code>&quot;distance&quot;</code>), <code>main_points</code> (the main dimension's two endpoints), <code>distance</code> (the finite shapes' minimum), <code>on_a</code>, <code>on_b</code>, <code>inside</code>, <code>angle</code> (null unless both have a normal, a direction or an axis), <code>offset</code> (only for two parallel planes, <em>Measure in the design</em>), <code>axis_distance</code>, <code>axis_points</code>, <code>center_distance</code> (<em>Measure with axes</em>)</td>
-</tr>
-<tr>
-<td><code>interference</code></td>
-<td><code>bodies</code> (default all), <code>min_volume</code> (mm³, default 1e-6)</td>
-<td><code>bodies</code> (count), <code>pairs</code>: <code>a</code>, <code>b</code>, <code>names</code>, <code>volume</code></td>
-</tr>
-<tr>
-<td><code>section</code></td>
-<td><code>plane</code>, <code>bodies</code> (default all), <code>world</code> (default false)</td>
-<td><code>plane</code>, per body <code>edges</code>, <code>faces</code>, <code>length</code>, <code>area</code>, <code>clip</code>, and the totals with <code>cut</code>, <code>kept</code> and <code>removed</code> (<a href="#section-analysis-past-every-body-mitcad824">Section Analysis past every body</a>)</td>
-</tr>
-<tr>
-<td><code>compare_step</code></td>
-<td><code>file</code>, <code>bodies</code>, <code>step_body</code> (name or index), <code>samples</code>, <code>fuzzy</code>, <code>max_deviation</code>, <code>max_relative</code></td>
-<td><code>step_bodies</code>, <code>volume</code>, <code>step_volume</code>, <code>volume_only_mitcad</code>, <code>volume_only_step</code>, <code>relative_difference</code>, <code>max_deviation</code>, <code>mitcad_to_step</code> and <code>step_to_mitcad</code> {<code>max</code>, <code>rms</code>, <code>at</code>, <code>samples</code>}, <code>bounds_difference</code>; with limits <code>pass</code> and <code>exceeded</code></td>
-</tr>
-</tbody>
+<h3 data-hextra-search-id="queries--analysis-queries">Queries &gt; Analysis queries<span class="hx:absolute hx:-mt-20" id="queries--analysis-queries"></span>
+    <a href="#queries--analysis-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>datums</code></td>
+					<td><code>origin</code> (also the origin datums)</td>
+					<td>per datum: <code>uid</code>, <code>name</code>, <code>type</code> and its geometry; <code>display_size</code> where set; a construction plane&rsquo;s or axis&rsquo;s <code>drawn</code> (where the application draws it: <code>rect</code> or <code>segment</code>, <code>source</code>, <code>size</code>; <a href="#display-size-of-construction-planes-and-axes-mitcad1748">Display size of construction planes and axes</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>datum</code></td>
+					<td><code>uid</code> (<code>F3</code> or <code>xy</code>)</td>
+					<td><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code> and <code>drawn</code> as <code>datums</code> gives them</td>
+			</tr>
+			<tr>
+					<td><code>properties</code></td>
+					<td><code>bodies</code> (default all), <code>components</code> (<a href="#physical-properties-extent-mitcad1095">Physical Properties&rsquo; extent</a>
+), <code>density</code>, <code>densities</code> {uid: g/cm³}</td>
+					<td><code>bodies</code>, one entry per placement of a body (<a href="#physical-properties-extent-mitcad1095">placed bodies</a>
+): <code>uid</code>, <code>name</code>, <code>occurrence</code> (a body of a component), <code>material</code>, <code>density</code>, <code>no_material</code>: true when no material is set for it anywhere (the built-in default gives <code>material</code>, <code>density</code> and <code>mass</code>; mitcad#1816), <code>component</code>, <code>component_name</code> and <code>component_bodies</code> (the body&rsquo;s component, its name and its own body count; not for the root&rsquo;s bodies), <code>path</code> (the occurrence path by uids, <code>O1/O4</code>; not for the root&rsquo;s bodies), <code>part</code> (a placed part&rsquo;s body: its definition with the values and the body&rsquo;s index as text, the same for equal parts), <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code> (design coordinates), <code>inertia</code> (3 × 3, at the centre of mass, along the design&rsquo;s axes), <code>principal_moments</code>, <code>principal_axes</code>, <code>bbox</code> {<code>min</code>, <code>max</code>, <code>size</code>} along the design&rsquo;s axes, <code>faces</code>, <code>edges</code>, <code>vertices</code>; <code>total</code>: <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code>, <code>inertia</code>, <code>bbox</code>, <code>faces</code>, <code>edges</code>, <code>vertices</code>; with <code>components</code> also <code>components</code>: <code>uid</code>, <code>name</code>, <code>occurrence</code></td>
+			</tr>
+			<tr>
+					<td><code>measure</code></td>
+					<td><code>a</code>, <code>b</code> (optional) selections</td>
+					<td><code>a</code>, <code>b</code>: <code>kind</code> and <code>volume</code>, <code>area</code>, <code>length</code>, <code>point</code>, <code>circle</code> {<code>center</code>, <code>axis</code>, <code>radius</code>, <code>sweep</code>}, <code>axis</code> {<code>origin</code>, <code>direction</code>} (<em>Measure with axes</em>), <code>plane</code> {<code>origin</code>, <code>normal</code>} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with <code>b</code> also <code>between</code>: <code>main</code> (<code>&quot;offset&quot;</code> or <code>&quot;distance&quot;</code>), <code>main_points</code> (the main dimension&rsquo;s two endpoints), <code>distance</code> (the finite shapes&rsquo; minimum), <code>on_a</code>, <code>on_b</code>, <code>inside</code>, <code>angle</code> (null unless both have a normal, a direction or an axis), <code>offset</code> (only for two parallel planes, <em>Measure in the design</em>), <code>axis_distance</code>, <code>axis_points</code>, <code>center_distance</code> (<em>Measure with axes</em>)</td>
+			</tr>
+			<tr>
+					<td><code>interference</code></td>
+					<td><code>bodies</code> (default all), <code>min_volume</code> (mm³, default 1e-6)</td>
+					<td><code>bodies</code> (count), <code>pairs</code>: <code>a</code>, <code>b</code>, <code>names</code>, <code>volume</code></td>
+			</tr>
+			<tr>
+					<td><code>section</code></td>
+					<td><code>plane</code>, <code>bodies</code> (default all), <code>world</code> (default false)</td>
+					<td><code>plane</code>, per body <code>edges</code>, <code>faces</code>, <code>length</code>, <code>area</code>, <code>clip</code>, and the totals with <code>cut</code>, <code>kept</code> and <code>removed</code> (<a href="#section-analysis-past-every-body-mitcad824">Section Analysis past every body</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>compare_step</code></td>
+					<td><code>file</code>, <code>bodies</code>, <code>step_body</code> (name or index), <code>samples</code>, <code>fuzzy</code>, <code>max_deviation</code>, <code>max_relative</code></td>
+					<td><code>step_bodies</code>, <code>volume</code>, <code>step_volume</code>, <code>volume_only_mitcad</code>, <code>volume_only_step</code>, <code>relative_difference</code>, <code>max_deviation</code>, <code>mitcad_to_step</code> and <code>step_to_mitcad</code> {<code>max</code>, <code>rms</code>, <code>at</code>, <code>samples</code>}, <code>bounds_difference</code>; with limits <code>pass</code> and <code>exceeded</code></td>
+			</tr>
+	</tbody>
 </table>
 <ul>
 <li>Units: mm, mm², mm³, g/cm³, kg, kg mm², radians. Density:
-<code>densities[uid]</code>, else the body's material (its own, else the nearest
+<code>densities[uid]</code>, else the body&rsquo;s material (its own, else the nearest
 component default up the occurrence path that places it), else
 <code>density</code> for bodies without one. A body with none of these has no
 material (mitcad#1817): <code>material</code> null, <code>no_material</code> true, no
 <code>density</code>, <code>mass</code>, <code>inertia</code> or <code>principal_moments</code> (its volume, area,
-center and box as any body's), and the total then has no <code>mass</code>,
+center and box as any body&rsquo;s), and the total then has no <code>mass</code>,
 <code>inertia</code> or <code>center_of_mass</code> but <code>no_material</code>, how many such entries
 it counts; the text answer says <code>no material</code> and <code>no mass</code>. Never
 steel unasked.</li>
 </ul>
-<h3>Queries &gt; Physical Properties' extent</h3>
-<p>The <code>properties</code> query places the bodies as the design places them and
-also gives each body's overall size and its topology, and their totals
+<h3 data-hextra-search-id="queries--physical-properties-extent">Queries &gt; Physical Properties&rsquo; extent<span class="hx:absolute hx:-mt-20" id="queries--physical-properties-extent"></span>
+    <a href="#queries--physical-properties-extent" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>properties</code> query places the bodies as the design places them and
+also gives each body&rsquo;s overall size and its topology, and their totals
 (<code>physical_extent.rs</code>):</p>
 <ul>
 <li><strong>Placed bodies</strong> (mitcad#1110): a body counts once per occurrence that
-places it, as the <a href="#center-of-mass">Center of Mass</a> query counts it.
-<code>bodies</code> has one entry per placement, in the document's order of the
-bodies and the assembly's order of the occurrences; the entry of a
-body of a component has <code>occurrence</code>, the path's name (<code>Arm:2</code>,
-<code>Frame:1/Arm:2</code>), and the root's bodies have none. Each entry's
-<code>center_of_mass</code>, <code>inertia</code> and <code>principal_axes</code> are in the design's
+places it, as the <a href="#center-of-mass">Center of Mass</a>
+ query counts it.
+<code>bodies</code> has one entry per placement, in the document&rsquo;s order of the
+bodies and the assembly&rsquo;s order of the occurrences; the entry of a
+body of a component has <code>occurrence</code>, the path&rsquo;s name (<code>Arm:2</code>,
+<code>Frame:1/Arm:2</code>), and the root&rsquo;s bodies have none. Each entry&rsquo;s
+<code>center_of_mass</code>, <code>inertia</code> and <code>principal_axes</code> are in the design&rsquo;s
 coordinates, moved and turned by its occurrence (mass, volume, area and
 the principal moments do not change with a rigid placement), and its
 <code>material</code> and <code>density</code> are what the body has on that occurrence
 path: its own material, else the nearest component default up the
-path, else the root's, else none (<code>no_material</code>, no mass, mitcad#1817).
-Each body's properties are computed
+path, else the root&rsquo;s, else none (<code>no_material</code>, no mass, mitcad#1817).
+Each body&rsquo;s properties are computed
 once per density. A body asked for in <code>bodies</code> and also in a component
 of <code>components</code> counts once per occurrence. The total adds every entry,
 so a component placed twice counts twice; over every body (neither
 <code>bodies</code> nor <code>components</code>, every body of a material) its <code>mass</code>,
 <code>volume</code> and <code>center_of_mass</code>
-are the <code>center_of_mass</code> query's. A body that no occurrence places (a
+are the <code>center_of_mass</code> query&rsquo;s. A body that no occurrence places (a
 component placed nowhere) has one entry, in its own coordinates; the
 <code>center_of_mass</code> query leaves it out.</li>
 </ul>
 <p>Tests: <code>physical_properties_tests</code> (core/model-tests/analysis: two boxes,
-one in a turned component, along the design's axes; the counts; a
-component's bodies with its sub-component's; a component placed twice
+one in a turned component, along the design&rsquo;s axes; the counts; a
+component&rsquo;s bodies with its sub-component&rsquo;s; a component placed twice
 and moved, an entry per occurrence with the total the <code>center_of_mass</code>
-query's; an occurrence in a component with a default material), the
+query&rsquo;s; an occurrence in a component with a default material), the
 unit test of the turned inertia tensor in <code>physical_extent.rs</code>, <code>cli.analysis</code>
 (<code>tools/cli/tests/analysis.json</code>, on the OCCT kernel), the Physical
 Properties steps of <code>tools/ui-modify-test.sh</code> and
 <code>tools/ui-windows-workflow-test.ps1</code>.</p>
-<h2>Center of Mass</h2>
-<ul>
+<h2 data-hextra-search-id="center-of-mass">Center of Mass<span class="hx:absolute hx:-mt-20" id="center-of-mass"></span>
+    <a href="#center-of-mass" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li><strong>Display state</strong>, as the Origin folder is (<a href="#visibility-and-display">Visibility and
-display</a>): the commands recompute nothing, a
+display</a>
+): the commands recompute nothing, a
 project does not version them, and the design file keeps the marker in
 its display state, <code>&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}</code>
-(left out without a marker). The <code>document</code> query's <code>display</code> has
+(left out without a marker). The <code>document</code> query&rsquo;s <code>display</code> has
 <code>center_of_mass</code> (<code>{&quot;visible&quot;: bool}</code>) while there is a marker.</li>
 </ul>
-<h2>How volumes and areas are computed</h2>
-<p>Every volume, area, centre of mass, mass and inertia a query gives comes
-from one integration of the body's faces in the geometry facade (the
-analysis library's <code>volume_properties</code> and <code>surface_properties</code>,
-mitcad#140): the <code>bodies</code> and <code>instances</code> queries' <code>volume</code>, <code>area</code> and
+<h2 data-hextra-search-id="how-volumes-and-areas-are-computed">How volumes and areas are computed<span class="hx:absolute hx:-mt-20" id="how-volumes-and-areas-are-computed"></span>
+    <a href="#how-volumes-and-areas-are-computed" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Every volume, area, centre of mass, mass and inertia a query gives comes
+from one integration of the body&rsquo;s faces in the geometry facade (the
+analysis library&rsquo;s <code>volume_properties</code> and <code>surface_properties</code>,
+mitcad#140): the <code>bodies</code> and <code>instances</code> queries&rsquo; <code>volume</code>, <code>area</code> and
 <code>center</code>, <code>properties</code> (Physical Properties: <code>volume</code>, <code>area</code>, <code>mass</code>,
-<code>center_of_mass</code>, <code>inertia</code>), <code>measure</code>'s <code>volume</code> and <code>area</code>,
-<code>section</code>'s <code>area</code>, <code>interference</code>'s <code>volume</code>, the BOM's and the
-reports' masses and volumes, the print estimates (<a href="#print-analysis">Print analysis</a> and
-the Make tab's), the design checks (<code>&quot;volume&quot;</code>, <code>&quot;area&quot;</code>) and the
-imports' reports. So the same body gives the same value everywhere.</p>
-</div></details>
+<code>center_of_mass</code>, <code>inertia</code>), <code>measure</code>&rsquo;s <code>volume</code> and <code>area</code>,
+<code>section</code>&rsquo;s <code>area</code>, <code>interference</code>&rsquo;s <code>volume</code>, the BOM&rsquo;s and the
+reports&rsquo; masses and volumes, the print estimates (<a href="#print-analysis">Print analysis</a>
+ and
+the Make tab&rsquo;s), the design checks (<code>&quot;volume&quot;</code>, <code>&quot;area&quot;</code>) and the
+imports&rsquo; reports. So the same body gives the same value everywhere.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

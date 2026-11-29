@@ -8,15 +8,262 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sketch.edit_pattern – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.edit_pattern.html" itemprop="url" />
+<title>sketch.edit_pattern – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Changes a pattern; the copies follow. Its reference: model_reference {“command”: “sketch.edit_pattern”}.
+Field Type Required here Description / constraints cmd &#34;sketch.edit_pattern&#34; Yes pattern string Yes The pattern (k&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; angle number | string No A circular pattern’s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) center string | array&lt;number | string&gt; No A circular pattern’s centre: an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) count integer | array No n, or [n1, n2] direction array&lt;number&gt; No A rectangular pattern’s first direction; minItems: 2; maxItems: 2 direction2 array | null No A rectangular pattern’s second direction; null: a quarter turn from the first; minItems: 2; maxItems: 2 entities array&lt;string&gt; No The originals spacing array&lt;number | string&gt; No A rectangular pattern’s spacing; minItems: 2; maxItems: 2 Structure: center oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: direction Array item — number Structure: direction2 Array item — number Structure: entities Array item — string Structure: spacing Array item — number \| string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;, &#34;count&#34;: 8, &#34;pattern&#34;: &#34;k5&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a pattern; the copies follow. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_pattern\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;, &#34;count&#34;: 8, &#34;pattern&#34;: &#34;k5&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;angle&#34;: { &#34;description&#34;: &#34;A circular pattern&#39;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;center&#34;: { &#34;description&#34;: &#34;A circular pattern&#39;s centre: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_pattern&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;n, or [n1, n2]&#34;, &#34;type&#34;: [ &#34;integer&#34;, &#34;array&#34; ] }, &#34;direction&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s first direction&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;direction2&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s second direction; null: a quarter turn from the first&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;entities&#34;: { &#34;description&#34;: &#34;The originals&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;The pattern (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s spacing&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;pattern&#34; ], &#34;title&#34;: &#34;sketch.edit_pattern&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/sketch.edit_pattern.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sketch.edit_pattern">
+<meta property="og:title" content="sketch.edit_pattern">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    Changes a pattern; the copies follow. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.edit_pattern&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;sketch.edit_pattern&quot;
+					Yes
+					
+			
+			
+					pattern
+					string
+					Yes
+					The pattern (k&lt;n&gt;)
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+			
+					angle
+					number | string
+					No
+					A circular pattern&rsquo;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+			
+			
+					center
+					string | array&lt;number | string&gt;
+					No
+					A circular pattern&rsquo;s centre: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h &#43; 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})
+			
+			
+					count
+					integer | array
+					No
+					n, or [n1, n2]
+			
+			
+					direction
+					array&lt;number&gt;
+					No
+					A rectangular pattern&rsquo;s first direction; minItems: 2; maxItems: 2
+			
+			
+					direction2
+					array | null
+					No
+					A rectangular pattern&rsquo;s second direction; null: a quarter turn from the first; minItems: 2; maxItems: 2
+			
+			
+					entities
+					array&lt;string&gt;
+					No
+					The originals
+			
+			
+					spacing
+					array&lt;number | string&gt;
+					No
+					A rectangular pattern&rsquo;s spacing; minItems: 2; maxItems: 2
+			
+	
+
+Structure: center
+    
+oneOf 1 — string: pattern: &quot;^p[0-9]&#43;$&quot;
+oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2
+
+Array item — number \| string
+
+
+
+Structure: direction
+    
+Array item — number
+
+Structure: direction2
+    
+Array item — number
+
+Structure: entities
+    
+Array item — string
+
+Structure: spacing
+    
+Array item — number \| string
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;,
+    &#34;count&#34;: 8,
+    &#34;pattern&#34;: &#34;k5&#34;,
+    &#34;sketch&#34;: &#34;F1&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes a pattern; the copies follow. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_pattern\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;,
+      &#34;count&#34;: 8,
+      &#34;pattern&#34;: &#34;k5&#34;,
+      &#34;sketch&#34;: &#34;F1&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;angle&#34;: {
+      &#34;description&#34;: &#34;A circular pattern&#39;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    },
+    &#34;center&#34;: {
+      &#34;description&#34;: &#34;A circular pattern&#39;s centre: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        {
+          &#34;items&#34;: {
+            &#34;type&#34;: [
+              &#34;number&#34;,
+              &#34;string&#34;
+            ]
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      ]
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.edit_pattern&#34;
+    },
+    &#34;count&#34;: {
+      &#34;description&#34;: &#34;n, or [n1, n2]&#34;,
+      &#34;type&#34;: [
+        &#34;integer&#34;,
+        &#34;array&#34;
+      ]
+    },
+    &#34;direction&#34;: {
+      &#34;description&#34;: &#34;A rectangular pattern&#39;s first direction&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;direction2&#34;: {
+      &#34;description&#34;: &#34;A rectangular pattern&#39;s second direction; null: a quarter turn from the first&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: [
+        &#34;array&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;entities&#34;: {
+      &#34;description&#34;: &#34;The originals&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;pattern&#34;: {
+      &#34;description&#34;: &#34;The pattern (k&lt;n&gt;)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;spacing&#34;: {
+      &#34;description&#34;: &#34;A rectangular pattern&#39;s spacing&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: [
+          &#34;number&#34;,
+          &#34;string&#34;
+        ]
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;,
+    &#34;pattern&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.edit_pattern&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +276,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sketch.edit_pattern">
+	<meta itemprop="name" content="sketch.edit_pattern">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Changes a pattern; the copies follow. Its reference: model_reference {“command”: “sketch.edit_pattern”}.
+Field Type Required here Description / constraints cmd &#34;sketch.edit_pattern&#34; Yes pattern string Yes The pattern (k&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; angle number | string No A circular pattern’s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) center string | array&lt;number | string&gt; No A circular pattern’s centre: an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) count integer | array No n, or [n1, n2] direction array&lt;number&gt; No A rectangular pattern’s first direction; minItems: 2; maxItems: 2 direction2 array | null No A rectangular pattern’s second direction; null: a quarter turn from the first; minItems: 2; maxItems: 2 entities array&lt;string&gt; No The originals spacing array&lt;number | string&gt; No A rectangular pattern’s spacing; minItems: 2; maxItems: 2 Structure: center oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: direction Array item — number Structure: direction2 Array item — number Structure: entities Array item — string Structure: spacing Array item — number \| string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;, &#34;count&#34;: 8, &#34;pattern&#34;: &#34;k5&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a pattern; the copies follow. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_pattern\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;, &#34;count&#34;: 8, &#34;pattern&#34;: &#34;k5&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;angle&#34;: { &#34;description&#34;: &#34;A circular pattern&#39;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;center&#34;: { &#34;description&#34;: &#34;A circular pattern&#39;s centre: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_pattern&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;n, or [n1, n2]&#34;, &#34;type&#34;: [ &#34;integer&#34;, &#34;array&#34; ] }, &#34;direction&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s first direction&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;direction2&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s second direction; null: a quarter turn from the first&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;entities&#34;: { &#34;description&#34;: &#34;The originals&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;The pattern (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s spacing&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;pattern&#34; ], &#34;title&#34;: &#34;sketch.edit_pattern&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1593">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sketch.edit_pattern">
+	<meta name="twitter:title" content="sketch.edit_pattern">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Changes a pattern; the copies follow. Its reference: model_reference {“command”: “sketch.edit_pattern”}.
+Field Type Required here Description / constraints cmd &#34;sketch.edit_pattern&#34; Yes pattern string Yes The pattern (k&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; angle number | string No A circular pattern’s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) center string | array&lt;number | string&gt; No A circular pattern’s centre: an existing point “p&lt;n&gt;”, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (“w”, “w/2”, “h &#43; 3”), kept as a dimension from the sketch’s origin so that the point follows the parameters (model_reference {“section”: “Point coordinates as expressions”}) count integer | array No n, or [n1, n2] direction array&lt;number&gt; No A rectangular pattern’s first direction; minItems: 2; maxItems: 2 direction2 array | null No A rectangular pattern’s second direction; null: a quarter turn from the first; minItems: 2; maxItems: 2 entities array&lt;string&gt; No The originals spacing array&lt;number | string&gt; No A rectangular pattern’s spacing; minItems: 2; maxItems: 2 Structure: center oneOf 1 — string: pattern: &#34;^p[0-9]&#43;$&#34; oneOf 2 — array&lt;number \| string&gt;: minItems: 2; maxItems: 2 Array item — number \| string Structure: direction Array item — number Structure: direction2 Array item — number Structure: entities Array item — string Structure: spacing Array item — number \| string Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;, &#34;count&#34;: 8, &#34;pattern&#34;: &#34;k5&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a pattern; the copies follow. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_pattern\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;sketch.edit_pattern&#34;, &#34;count&#34;: 8, &#34;pattern&#34;: &#34;k5&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;angle&#34;: { &#34;description&#34;: &#34;A circular pattern&#39;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;center&#34;: { &#34;description&#34;: &#34;A circular pattern&#39;s centre: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h &#43; 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;, &#34;oneOf&#34;: [ { &#34;pattern&#34;: &#34;^p[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_pattern&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;n, or [n1, n2]&#34;, &#34;type&#34;: [ &#34;integer&#34;, &#34;array&#34; ] }, &#34;direction&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s first direction&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;direction2&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s second direction; null: a quarter turn from the first&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;entities&#34;: { &#34;description&#34;: &#34;The originals&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;The pattern (k&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;A rectangular pattern&#39;s spacing&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;pattern&#34; ], &#34;title&#34;: &#34;sketch.edit_pattern&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,146 +399,332 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.edit_pattern.json">Native JSON</a></nav><h1>sketch.edit_pattern</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/sketch.edit_pattern.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes a pattern; the copies follow. Its reference: model_reference {&quot;command&quot;: &quot;sketch.edit_pattern&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;sketch.edit_pattern&quot;</code></td><td></td></tr><tr><td><code>pattern</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The pattern (k&lt;n&gt;)</td></tr><tr><td><code>sketch</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sketch (a planar sketch&#x27;s uid)</td></tr><tr><td><code>angle</code><br><span class="optional-badge">Not required here</span></td><td><code>number | string</code></td><td>A circular pattern&#x27;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr><tr><td><code>center</code><br><span class="optional-badge">Not required here</span></td><td><code>string | array&lt;number | string&gt;</code></td><td>A circular pattern&#x27;s centre: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> </li><li><code>oneOf 2</code> <span class="nested-type"><code>array&lt;number | string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number | string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>count</code><br><span class="optional-badge">Not required here</span></td><td><code>integer | array</code></td><td>n, or [n1, n2]</td></tr><tr><td><code>direction</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>A rectangular pattern&#x27;s first direction<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>direction2</code><br><span class="optional-badge">Not required here</span></td><td><code>array | null</code></td><td>A rectangular pattern&#x27;s second direction; null: a quarter turn from the first<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>entities</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The originals<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>spacing</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number | string&gt;</code></td><td>A rectangular pattern&#x27;s spacing<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number | string</code></span> </li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;sketch.edit_pattern&quot;,
-    &quot;count&quot;: 8,
-    &quot;pattern&quot;: &quot;k5&quot;,
-    &quot;sketch&quot;: &quot;F1&quot;
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes a pattern; the copies follow. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.edit_pattern\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;sketch.edit_pattern&quot;,
-      &quot;count&quot;: 8,
-      &quot;pattern&quot;: &quot;k5&quot;,
-      &quot;sketch&quot;: &quot;F1&quot;
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;angle&quot;: {
-      &quot;description&quot;: &quot;A circular pattern&#x27;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    },
-    &quot;center&quot;: {
-      &quot;description&quot;: &quot;A circular pattern&#x27;s centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: [
-              &quot;number&quot;,
-              &quot;string&quot;
-            ]
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ]
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;sketch.edit_pattern&quot;
-    },
-    &quot;count&quot;: {
-      &quot;description&quot;: &quot;n, or [n1, n2]&quot;,
-      &quot;type&quot;: [
-        &quot;integer&quot;,
-        &quot;array&quot;
-      ]
-    },
-    &quot;direction&quot;: {
-      &quot;description&quot;: &quot;A rectangular pattern&#x27;s first direction&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;direction2&quot;: {
-      &quot;description&quot;: &quot;A rectangular pattern&#x27;s second direction; null: a quarter turn from the first&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: [
-        &quot;array&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;entities&quot;: {
-      &quot;description&quot;: &quot;The originals&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;pattern&quot;: {
-      &quot;description&quot;: &quot;The pattern (k&lt;n&gt;)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;sketch&quot;: {
-      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
-      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;spacing&quot;: {
-      &quot;description&quot;: &quot;A rectangular pattern&#x27;s spacing&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: [
-          &quot;number&quot;,
-          &quot;string&quot;
-        ]
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;sketch&quot;,
-    &quot;pattern&quot;
-  ],
-  &quot;title&quot;: &quot;sketch.edit_pattern&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Sketch commands</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sketch.edit_pattern</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/sketch.edit_pattern.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/sketch.edit_pattern.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes a pattern; the copies follow. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.edit_pattern&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sketch.edit_pattern</code></td>
-<td><code>pattern</code> (<code>k5</code>), and any of <code>count</code> (n, or [n1, n2]), <code>angle</code>, <code>spacing</code>, <code>direction</code>, <code>direction2</code> (<code>null</code>: back to a quarter turn from the first; left out: kept), <code>center</code> (as <code>sketch.circular_pattern</code>'s), <code>entities</code> (the originals)</td>
-<td>the copies follow</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.edit_pattern&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>pattern</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The pattern (k&lt;n&gt;)</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>A circular pattern&rsquo;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+			</tr>
+			<tr>
+					<td><code>center</code></td>
+					<td><code>string | array&lt;number | string&gt;</code></td>
+					<td>No</td>
+					<td>A circular pattern&rsquo;s centre: an existing point &ldquo;p&lt;n&gt;&rdquo;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&ldquo;w&rdquo;, &ldquo;w/2&rdquo;, &ldquo;h + 3&rdquo;), kept as a dimension from the sketch&rsquo;s origin so that the point follows the parameters (model_reference {&ldquo;section&rdquo;: &ldquo;Point coordinates as expressions&rdquo;})</td>
+			</tr>
+			<tr>
+					<td><code>count</code></td>
+					<td><code>integer | array</code></td>
+					<td>No</td>
+					<td>n, or [n1, n2]</td>
+			</tr>
+			<tr>
+					<td><code>direction</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>A rectangular pattern&rsquo;s first direction; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>direction2</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>A rectangular pattern&rsquo;s second direction; null: a quarter turn from the first; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>entities</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The originals</td>
+			</tr>
+			<tr>
+					<td><code>spacing</code></td>
+					<td><code>array&lt;number | string&gt;</code></td>
+					<td>No</td>
+					<td>A rectangular pattern&rsquo;s spacing; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>Values</h2>
+<h3 data-hextra-search-id="structure-center">Structure: <code>center</code><span class="hx:absolute hx:-mt-20" id="structure-center"></span>
+    <a href="#structure-center" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>string</code>: pattern: <code>&quot;^p[0-9]+$&quot;</code></li>
+<li><code>oneOf 2</code> — <code>array&lt;number \| string&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
-<li><strong>A sketch pattern's spacing (either direction) or circular angle may
+<li><code>Array item</code> — <code>number \| string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-direction">Structure: <code>direction</code><span class="hx:absolute hx:-mt-20" id="structure-direction"></span>
+    <a href="#structure-direction" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-direction2">Structure: <code>direction2</code><span class="hx:absolute hx:-mt-20" id="structure-direction2"></span>
+    <a href="#structure-direction2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-entities">Structure: <code>entities</code><span class="hx:absolute hx:-mt-20" id="structure-entities"></span>
+    <a href="#structure-entities" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-spacing">Structure: <code>spacing</code><span class="hx:absolute hx:-mt-20" id="structure-spacing"></span>
+    <a href="#structure-spacing" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number \| string</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;count&#34;</span>: <span style="color:#ae81ff">8</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;k5&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes a pattern; the copies follow. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_pattern\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;count&#34;</span>: <span style="color:#ae81ff">8</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;k5&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A circular pattern&#39;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A circular pattern&#39;s centre: an existing point \&#34;p&lt;n&gt;\&#34;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&#34;w\&#34;, \&#34;w/2\&#34;, \&#34;h + 3\&#34;), kept as a dimension from the sketch&#39;s origin so that the point follows the parameters (model_reference {\&#34;section\&#34;: \&#34;Point coordinates as expressions\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^p[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_pattern&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;count&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;n, or [n1, n2]&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A rectangular pattern&#39;s first direction&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;direction2&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A rectangular pattern&#39;s second direction; null: a quarter turn from the first&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;entities&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The originals&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pattern&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pattern (k&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;spacing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A rectangular pattern&#39;s spacing&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;pattern&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.edit_pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.edit_pattern</code></td>
+					<td><code>pattern</code> (<code>k5</code>), and any of <code>count</code> (n, or [n1, n2]), <code>angle</code>, <code>spacing</code>, <code>direction</code>, <code>direction2</code> (<code>null</code>: back to a quarter turn from the first; left out: kept), <code>center</code> (as <code>sketch.circular_pattern</code>&rsquo;s), <code>entities</code> (the originals)</td>
+					<td>the copies follow</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="values">Values<span class="hx:absolute hx:-mt-20" id="values"></span>
+    <a href="#values" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A sketch pattern&rsquo;s spacing (either direction) or circular angle may
 use a driven dimension of its own sketch</strong> (mitcad#2057), directly
 (<code>sketch.edit_pattern</code> with <code>&quot;spacing&quot;: [&quot;d5&quot;, 10]</code>) or through
 parameters (its own <code>d6</code> set to <code>d5</code>), as a driving dimension does: the
@@ -296,23 +738,23 @@ driven dimension that measures a copy, a copy constrained or
 dimensioned to the measured geometry) is a circular dependency, refused
 the same way with the pattern named (<code>Sketch1: the pattern k8 (d3, d4) uses d3 and can move what the driven dimension k7 (d3) measures, so d3 would depend on itself. A pattern's spacing or angle can use …</code>), at the
 command and in a recompute. Pattern counts are plain numbers, not
-values. A 3D sketch's planar patterns keep the rule above.</li>
+values. A 3D sketch&rsquo;s planar patterns keep the rule above.</li>
 </ul>
-<h3>Feature definitions &gt; sketch</h3>
-<ul>
+<h3 data-hextra-search-id="feature-definitions--sketch">Feature definitions &gt; sketch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sketch"></span>
+    <a href="#feature-definitions--sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>patterns</code>: copy groups, <code>{&quot;id&quot;: &quot;k5&quot;, &quot;type&quot;: &quot;circular&quot;, &quot;center&quot;: &quot;p3&quot;, &quot;count&quot;: 6, &quot;angle&quot;: &quot;d4&quot;, &quot;entities&quot;: [&quot;c2&quot;, &quot;p7&quot;], &quot;copies&quot;: [{&quot;index&quot;: [1, 0], &quot;entities&quot;: {&quot;c2&quot;: &quot;c9&quot;, &quot;p7&quot;: &quot;p10&quot;}}, …]}</code> or
 <code>{&quot;type&quot;: &quot;rectangular&quot;, &quot;direction&quot;: [1, 0], &quot;count&quot;: [3, 2], &quot;symmetric&quot;: [true, false], &quot;spacing&quot;: [&quot;d5&quot;, &quot;d6&quot;], …}</code>, with <code>&quot;direction2&quot;: [0.5, 0.866]</code> when its
 second direction is not a quarter turn counter-clockwise from the first
 (mitcad#1969; left out otherwise, and in older files). Each solve binds every copy to its
-original with the pattern's transform (solver constraints <code>Translated</code>,
+original with the pattern&rsquo;s transform (solver constraints <code>Translated</code>,
 <code>Rotated</code>, <code>TurnedDirection</code>, <code>EqualSize</code>; not stored as constraints),
 so the copies follow the originals and add no degrees of freedom. Each
 copy is bound through its neighbour instance one step toward the
-originals (mitcad#677), so the solve's cost grows about linearly with
+originals (mitcad#677), so the solve&rsquo;s cost grows about linearly with
 the copies. Slots
 <code>patterns[k5].angle</code>, <code>.spacing1</code>, <code>.spacing2</code>. A new count regenerates
 the copies, keeping those that stay. A <code>symmetric</code> direction (an odd
-count) has the originals at its middle instance: the copies' indices
+count) has the originals at its middle instance: the copies&rsquo; indices
 count from the end against the direction, and the originals are the
 instance <code>[count / 2, 0]</code>. Copies cannot be patterned again or moved on
 their own.
@@ -320,7 +762,7 @@ their own.
 <li><strong>Copies deleted, patterns freed</strong> (mitcad#2007, GitHub
 mitcad/Mitcad#432). <code>sketch.remove</code> of a copy (a curve or a point of
 one instance, while its original stays) leaves that instance out:
-its index goes into the record's <code>skipped</code> (<code>&quot;skipped&quot;: [[2, 0]]</code>,
+its index goes into the record&rsquo;s <code>skipped</code> (<code>&quot;skipped&quot;: [[2, 0]]</code>,
 sorted; left out when none, and in older files; no new file version,
 and an older MitCad refuses a design with one, as an unknown field),
 the pattern makes it
@@ -332,19 +774,19 @@ makes that instance anew). Deleting the last copy, every instance
 left out while an original stays (one <code>sketch.remove</code> or several),
 removes the pattern as Free Pattern does, in the same command and undo
 step (mitcad#2058, GitHub mitcad/Mitcad#471): the originals stay as
-plain sketch geometry, the edit releases the pattern's spacing or
-angle parameters that nothing else uses, and the <code>notes</code> say <code>the pattern was removed with its last copy</code> (the agents' text: <code>pattern k5 was removed with its last copy</code>). Every sketch edit does this
+plain sketch geometry, the edit releases the pattern&rsquo;s spacing or
+angle parameters that nothing else uses, and the <code>notes</code> say <code>the pattern was removed with its last copy</code> (the agents&rsquo; text: <code>pattern k5 was removed with its last copy</code>). Every sketch edit does this
 (<code>SketchEdit::sync_patterns</code>), so a design saved with such a record
 (0.66.0) loses it, with the same note, on the next edit of that
 sketch; opening it changes nothing. Deleting an original still takes
 all its copies. <code>sketch.trim</code>, <code>sketch.extend</code>, <code>sketch.fillet</code> and
-<code>sketch.chamfer</code> on a pattern's curve (an original or a copy) first
+<code>sketch.chamfer</code> on a pattern&rsquo;s curve (an original or a copy) first
 free that pattern, as <code>sketch.remove</code> of the pattern (<code>k5</code>) does, in
 the same undo step (<code>SketchEdit::free_patterns_of</code>): the record goes,
 and since the solve bound the copies to their originals without stored
 constraints, every curve keeps its id, shape, shared points and the
-user's constraints; nothing makes the copies again afterwards. The
-command's <code>notes</code> say <code>the pattern's copies are now plain sketch geometry</code> (one for each pattern freed; the agents' text names it,
+user&rsquo;s constraints; nothing makes the copies again afterwards. The
+command&rsquo;s <code>notes</code> say <code>the pattern's copies are now plain sketch geometry</code> (one for each pattern freed; the agents&rsquo; text names it,
 <code>pattern k5's copies are now plain sketch geometry</code>). Before, a deleted
 or trimmed copy was made again after the edit (a trim left a stray
 piece beside it). Tests:
@@ -358,28 +800,43 @@ piece beside it). Tests:
 </ul>
 </li>
 </ul>
-<h2>Equal spacing in sketches</h2>
-<ul>
+<h2 data-hextra-search-id="equal-spacing-in-sketches">Equal spacing in sketches<span class="hx:absolute hx:-mt-20" id="equal-spacing-in-sketches"></span>
+    <a href="#equal-spacing-in-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
 <li>Refused, with nothing changed: anchors that are all instances
 (originals or copies) of one sketch pattern (its spacing governs them:
 <code>sketch.edit_pattern</code>), and, like other constraints and driving
 dimensions, a spacing the other constraints already imply (redundant) or
 contradict (conflicting).</li>
 </ul>
-<h2>Point coordinates as expressions in 3D sketches</h2>
-<p><strong>Planar position fields.</strong> A field that is only read once cannot follow
-parameters, and a text in it is refused in words: <code>sketch.move</code>'s <code>by</code>
-(<code>&quot;by&quot; of a move is read once, so it cannot follow parameters: give numbers</code>), <code>from</code>, <code>to</code> and <code>rotate</code>'s <code>center</code> (<code>… give numbers or an existing point</code>), and <code>sketch.scale</code>'s <code>center</code>. A circular pattern's
+<h2 data-hextra-search-id="point-coordinates-as-expressions-in-3d-sketches">Point coordinates as expressions in 3D sketches<span class="hx:absolute hx:-mt-20" id="point-coordinates-as-expressions-in-3d-sketches"></span>
+    <a href="#point-coordinates-as-expressions-in-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Planar position fields.</strong> A field that is only read once cannot follow
+parameters, and a text in it is refused in words: <code>sketch.move</code>&rsquo;s <code>by</code>
+(<code>&quot;by&quot; of a move is read once, so it cannot follow parameters: give numbers</code>), <code>from</code>, <code>to</code> and <code>rotate</code>&rsquo;s <code>center</code> (<code>… give numbers or an existing point</code>), and <code>sketch.scale</code>&rsquo;s <code>center</code>. A circular pattern&rsquo;s
 <code>center</code> (<code>sketch.circular_pattern</code>, <code>sketch.edit_pattern</code>) is a point of
 the sketch: written with an expression, the new centre point is held by
 signed <code>horizontal_distance</code> and <code>vertical_distance</code> dimensions from the
 origin in both coordinates (a number coordinate as a length of its own,
 <code>&quot;0 mm&quot;</code>) instead of being fixed, so that the pattern follows the
 parameters:</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.circular_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;], &quot;center&quot;: [&quot;w/2&quot;, 0], &quot;count&quot;: 6}
-</code></pre>
-</div></details>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.circular_pattern&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;entities&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>], <span style="color:#f92672">&#34;center&#34;</span>: [<span style="color:#e6db74">&#34;w/2&#34;</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;count&#34;</span>: <span style="color:#ae81ff">6</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

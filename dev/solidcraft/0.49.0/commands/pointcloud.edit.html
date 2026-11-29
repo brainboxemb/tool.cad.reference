@@ -8,15 +8,150 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>pointcloud.edit — 0.49.0 – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.49.0/commands/pointcloud.edit.html" itemprop="url" />
+<title>pointcloud.edit – CAD Reference</title>
+  <meta name="description" content="Edit Point Cloud
+Registry JSON Exact engine.describe JSON Input JSON Schema Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with `units`, which scales them, and `matrix`, which moves them.
+Field Type Required here Description / constraints cloud IdOrName Yes The point cloud, by id or name. color CloudColor | null No The one colour of every point. Given on its own it colours the points with it; `null` means the file’s colours. color_by CloudColorBy | null No How the points are coloured. color_range CloudRange | null No The range the colour ramp runs between. `null` works the range out. filters CloudFilters No Which elements are shown: only what every filter keeps. `null` removes the cloud’s filters. height_range CloudRange | null No The same as `color_range`, which is read first when both are given. matrix MoveMatrix | null No Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it. `null` leaves the placement as it is. name string | null No Its new name. Another cloud may not already have it.; default: null point_size CloudPointSize | null No The size of a point on screen, in pixels. tolerance MatrixTolerance | null No With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it. units CloudUnits | null No The file’s length unit: the points are scaled from the unit they were read as to this one. visible boolean | null No Whether it is drawn.; default: null Structure: color anyOf 1 — CloudColor anyOf 2 — null Structure: color_by anyOf 1 — CloudColorBy anyOf 2 — null Structure: color_range anyOf 1 — CloudRange anyOf 2 — null Structure: height_range anyOf 1 — CloudRange anyOf 2 — null Structure: matrix anyOf 1 — MoveMatrix anyOf 2 — null Structure: point_size anyOf 1 — CloudPointSize anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: units anyOf 1 — CloudUnits anyOf 2 — null Referenced types CloudColor array&lt;number&gt;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.49.0/commands/pointcloud.edit.html" itemprop="url" />
 
-<meta property="og:title" content="pointcloud.edit — 0.49.0">
+<meta property="og:title" content="pointcloud.edit">
 <meta
   property="og:description"
   content="
     
-      
+      Edit Point Cloud
+Registry JSON
+
+Exact engine.describe JSON
+
+Input JSON Schema
+    Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with `units`, which scales them, and `matrix`, which moves them.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cloud
+					IdOrName
+					Yes
+					The point cloud, by id or name.
+			
+			
+					color
+					CloudColor | null
+					No
+					The one colour of every point. Given on its own it colours the points with it; `null` means the file&rsquo;s colours.
+			
+			
+					color_by
+					CloudColorBy | null
+					No
+					How the points are coloured.
+			
+			
+					color_range
+					CloudRange | null
+					No
+					The range the colour ramp runs between. `null` works the range out.
+			
+			
+					filters
+					CloudFilters
+					No
+					Which elements are shown: only what every filter keeps. `null` removes the cloud&rsquo;s filters.
+			
+			
+					height_range
+					CloudRange | null
+					No
+					The same as `color_range`, which is read first when both are given.
+			
+			
+					matrix
+					MoveMatrix | null
+					No
+					Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it. `null` leaves the placement as it is.
+			
+			
+					name
+					string | null
+					No
+					Its new name. Another cloud may not already have it.; default: null
+			
+			
+					point_size
+					CloudPointSize | null
+					No
+					The size of a point on screen, in pixels.
+			
+			
+					tolerance
+					MatrixTolerance | null
+					No
+					With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it.
+			
+			
+					units
+					CloudUnits | null
+					No
+					The file&rsquo;s length unit: the points are scaled from the unit they were read as to this one.
+			
+			
+					visible
+					boolean | null
+					No
+					Whether it is drawn.; default: null
+			
+	
+
+Structure: color
+    
+anyOf 1 — CloudColor
+anyOf 2 — null
+
+Structure: color_by
+    
+anyOf 1 — CloudColorBy
+anyOf 2 — null
+
+Structure: color_range
+    
+anyOf 1 — CloudRange
+anyOf 2 — null
+
+Structure: height_range
+    
+anyOf 1 — CloudRange
+anyOf 2 — null
+
+Structure: matrix
+    
+anyOf 1 — MoveMatrix
+anyOf 2 — null
+
+Structure: point_size
+    
+anyOf 1 — CloudPointSize
+anyOf 2 — null
+
+Structure: tolerance
+    
+anyOf 1 — MatrixTolerance
+anyOf 2 — null
+
+Structure: units
+    
+anyOf 1 — CloudUnits
+anyOf 2 — null
+
+Referenced types
+    CloudColor
+    array&lt;number&gt;
     
   ">
 <meta
@@ -29,12 +164,19 @@
 
 
 
-	<meta itemprop="name" content="pointcloud.edit — 0.49.0">
+	<meta itemprop="name" content="pointcloud.edit">
+	<meta itemprop="description" content="Edit Point Cloud
+Registry JSON Exact engine.describe JSON Input JSON Schema Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with `units`, which scales them, and `matrix`, which moves them.
+Field Type Required here Description / constraints cloud IdOrName Yes The point cloud, by id or name. color CloudColor | null No The one colour of every point. Given on its own it colours the points with it; `null` means the file’s colours. color_by CloudColorBy | null No How the points are coloured. color_range CloudRange | null No The range the colour ramp runs between. `null` works the range out. filters CloudFilters No Which elements are shown: only what every filter keeps. `null` removes the cloud’s filters. height_range CloudRange | null No The same as `color_range`, which is read first when both are given. matrix MoveMatrix | null No Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it. `null` leaves the placement as it is. name string | null No Its new name. Another cloud may not already have it.; default: null point_size CloudPointSize | null No The size of a point on screen, in pixels. tolerance MatrixTolerance | null No With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it. units CloudUnits | null No The file’s length unit: the points are scaled from the unit they were read as to this one. visible boolean | null No Whether it is drawn.; default: null Structure: color anyOf 1 — CloudColor anyOf 2 — null Structure: color_by anyOf 1 — CloudColorBy anyOf 2 — null Structure: color_range anyOf 1 — CloudRange anyOf 2 — null Structure: height_range anyOf 1 — CloudRange anyOf 2 — null Structure: matrix anyOf 1 — MoveMatrix anyOf 2 — null Structure: point_size anyOf 1 — CloudPointSize anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: units anyOf 1 — CloudUnits anyOf 2 — null Referenced types CloudColor array&lt;number&gt;">
+	<meta itemprop="wordCount" content="2051">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="pointcloud.edit — 0.49.0">
+	<meta name="twitter:title" content="pointcloud.edit">
+	<meta name="twitter:description" content="Edit Point Cloud
+Registry JSON Exact engine.describe JSON Input JSON Schema Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with `units`, which scales them, and `matrix`, which moves them.
+Field Type Required here Description / constraints cloud IdOrName Yes The point cloud, by id or name. color CloudColor | null No The one colour of every point. Given on its own it colours the points with it; `null` means the file’s colours. color_by CloudColorBy | null No How the points are coloured. color_range CloudRange | null No The range the colour ramp runs between. `null` works the range out. filters CloudFilters No Which elements are shown: only what every filter keeps. `null` removes the cloud’s filters. height_range CloudRange | null No The same as `color_range`, which is read first when both are given. matrix MoveMatrix | null No Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it. `null` leaves the placement as it is. name string | null No Its new name. Another cloud may not already have it.; default: null point_size CloudPointSize | null No The size of a point on screen, in pixels. tolerance MatrixTolerance | null No With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it. units CloudUnits | null No The file’s length unit: the points are scaled from the unit they were read as to this one. visible boolean | null No Whether it is drawn.; default: null Structure: color anyOf 1 — CloudColor anyOf 2 — null Structure: color_by anyOf 1 — CloudColorBy anyOf 2 — null Structure: color_range anyOf 1 — CloudRange anyOf 2 — null Structure: height_range anyOf 1 — CloudRange anyOf 2 — null Structure: matrix anyOf 1 — MoveMatrix anyOf 2 — null Structure: point_size anyOf 1 — CloudPointSize anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: units anyOf 1 — CloudUnits anyOf 2 — null Referenced types CloudColor array&lt;number&gt;">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,315 +285,932 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.49.0</a> / pointcloud</nav><h1><code>pointcloud.edit</code></h1><p class="api-subtitle">Edit a point cloud: its name, whether it is drawn, the size of its points, how they are
-coloured and which of them are shown. A key left out keeps what the cloud has; the points
-themselves change only with `units`, which scales them, and `matrix`, which moves them.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/pointcloud.edit.json">Exact engine.describe JSON</a> · <a href="pointcloud.edit.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cloud</code><br><span class="required-badge">Required</span></td><td><code>IdOrName</code></td><td>The point cloud, by id or name.</td></tr><tr><td><code>color</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudColor | null</code></td><td>The one colour of every point. Given on its own it colours the points with it; `null`<br>means the file&#x27;s colours.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CloudColor</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>color_by</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudColorBy | null</code></td><td>How the points are coloured.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CloudColorBy</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>color_range</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudRange | null</code></td><td>The range the colour ramp runs between. `null` works the range out.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CloudRange</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>filters</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudFilters</code></td><td>Which elements are shown: only what every filter keeps. `null` removes the cloud&#x27;s filters.</td></tr><tr><td><code>height_range</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudRange | null</code></td><td>The same as `color_range`, which is read first when both are given.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CloudRange</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>matrix</code><br><span class="optional-badge">Not required here</span></td><td><code>MoveMatrix | null</code></td><td>Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it.<br>`null` leaves the placement as it is.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>MoveMatrix</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Its new name. Another cloud may not already have it.<div class="field-notes">Default: <code>null</code></div></td></tr><tr><td><code>point_size</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudPointSize | null</code></td><td>The size of a point on screen, in pixels.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CloudPointSize</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>tolerance</code><br><span class="optional-badge">Not required here</span></td><td><code>MatrixTolerance | null</code></td><td>With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>MatrixTolerance</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>units</code><br><span class="optional-badge">Not required here</span></td><td><code>CloudUnits | null</code></td><td>The file&#x27;s length unit: the points are scaled from the unit they were read as to this one.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CloudUnits</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr><tr><td><code>visible</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean | null</code></td><td>Whether it is drawn.<div class="field-notes">Default: <code>null</code></div></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (10)</summary><h3><code>CloudColor</code></h3><p><code>array&lt;number&gt;</code></p><p>A colour as [r, g, b], each from 0 to 1.</p><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul><h3><code>CloudColorBy</code></h3><p><code>string</code></p><p>`file` (the file&#x27;s colours), `single` (one colour), `height` (a ramp by height, blue low to red high) or a property&#x27;s name (a ramp over its values, or a palette for whole numbers). Any other text is a property&#x27;s name; the cloud must have it.</p><h3><code>CloudFilters</code></h3><p><code>array&lt;PointCloudFilter&gt; | null</code></p><p>At most 8 filters, each {property, range: [low, high]} (both ends included) or {property, values: [whole numbers]} for a property with named values, at most 256 of them. The cloud must have the property. `null` means no filters.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;PointCloudFilter&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>PointCloudFilter</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul><h3><code>CloudPointSize</code></h3><p><code>number</code></p><p>A point&#x27;s size on screen, in pixels.</p><h3><code>CloudRange</code></h3><p><code>array&lt;number&gt;</code></p><p>A range as [low, high], lowest first, each end a finite coordinate within 1e9.</p><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul><h3><code>CloudUnits</code></h3><p><code>string</code></p><p>The file&#x27;s length unit. Matching ignores case.</p><p><code>&quot;mm&quot;</code>, <code>&quot;cm&quot;</code>, <code>&quot;m&quot;</code>, <code>&quot;in&quot;</code>, <code>&quot;ft&quot;</code></p><h3><code>IdOrName</code></h3><p><code>number | string</code></p><p>A feature&#x27;s id (a number) or its name.</p><h3><code>MatrixTolerance</code></h3><p><code>number</code></p><p>A number above 0 and at most 0.001.</p><h3><code>MoveMatrix</code></h3><p><code>array&lt;number&gt; | array&lt;number&gt; | array&lt;array&lt;number&gt;&gt;</code></p><p>A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 2</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>anyOf 3</code> <span class="nested-type"><code>array&lt;array&lt;number&gt;&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></li></ul><h3><code>PointCloudFilter</code></h3><p><code>object | object</code></p><p>A filter on one of a point cloud&#x27;s properties.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>property</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The property it filters.</td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
-  &quot;$defs&quot;: {
-    &quot;CloudColor&quot;: {
-      &quot;description&quot;: &quot;A colour as [r, g, b], each from 0 to 1.&quot;,
-      &quot;items&quot;: {
-        &quot;maximum&quot;: 1,
-        &quot;minimum&quot;: 0,
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 3,
-      &quot;minItems&quot;: 3,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;CloudColorBy&quot;: {
-      &quot;description&quot;: &quot;`file` (the file&#x27;s colours), `single` (one colour), `height` (a ramp by height, blue low to red high) or a property&#x27;s name (a ramp over its values, or a palette for whole numbers). Any other text is a property&#x27;s name; the cloud must have it.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;CloudFilters&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;$ref&quot;: &quot;#/$defs/PointCloudFilter&quot;
-          },
-          &quot;maxItems&quot;: 8,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;At most 8 filters, each {property, range: [low, high]} (both ends included) or {property, values: [whole numbers]} for a property with named values, at most 256 of them. The cloud must have the property. `null` means no filters.&quot;
-    },
-    &quot;CloudPointSize&quot;: {
-      &quot;description&quot;: &quot;A point&#x27;s size on screen, in pixels.&quot;,
-      &quot;maximum&quot;: 16.0,
-      &quot;minimum&quot;: 0.5,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;CloudRange&quot;: {
-      &quot;description&quot;: &quot;A range as [low, high], lowest first, each end a finite coordinate within 1e9.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;CloudUnits&quot;: {
-      &quot;description&quot;: &quot;The file&#x27;s length unit. Matching ignores case.&quot;,
-      &quot;enum&quot;: [
-        &quot;mm&quot;,
-        &quot;cm&quot;,
-        &quot;m&quot;,
-        &quot;in&quot;,
-        &quot;ft&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;IdOrName&quot;: {
-      &quot;description&quot;: &quot;A feature&#x27;s id (a number) or its name.&quot;,
-      &quot;type&quot;: [
-        &quot;number&quot;,
-        &quot;string&quot;
-      ]
-    },
-    &quot;MatrixTolerance&quot;: {
-      &quot;description&quot;: &quot;A number above 0 and at most 0.001.&quot;,
-      &quot;exclusiveMinimum&quot;: 0,
-      &quot;maximum&quot;: 0.001,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;MoveMatrix&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 12,
-          &quot;minItems&quot;: 12,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 16,
-          &quot;minItems&quot;: 16,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        {
-          &quot;items&quot;: {
-            &quot;items&quot;: {
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;maxItems&quot;: 4,
-            &quot;minItems&quot;: 4,
-            &quot;type&quot;: &quot;array&quot;
-          },
-          &quot;maxItems&quot;: 4,
-          &quot;minItems&quot;: 3,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.&quot;
-    },
-    &quot;PointCloudFilter&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;description&quot;: &quot;Whose value lies in the range, both ends included.&quot;,
-          &quot;properties&quot;: {
-            &quot;range&quot;: {
-              &quot;items&quot;: {
-                &quot;format&quot;: &quot;double&quot;,
-                &quot;type&quot;: &quot;number&quot;
-              },
-              &quot;maxItems&quot;: 2,
-              &quot;minItems&quot;: 2,
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;range&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;description&quot;: &quot;Which are one of these whole numbers, for a property with named values.&quot;,
-          &quot;properties&quot;: {
-            &quot;values&quot;: {
-              &quot;items&quot;: {
-                &quot;format&quot;: &quot;int32&quot;,
-                &quot;type&quot;: &quot;integer&quot;
-              },
-              &quot;type&quot;: &quot;array&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;values&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;A filter on one of a point cloud&#x27;s properties.&quot;,
-      &quot;properties&quot;: {
-        &quot;property&quot;: {
-          &quot;description&quot;: &quot;The property it filters.&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;property&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Edit a point cloud: its name, whether it is drawn, the size of its points, how they are\ncoloured and which of them are shown. A key left out keeps what the cloud has; the points\nthemselves change only with `units`, which scales them, and `matrix`, which moves them.&quot;,
-  &quot;properties&quot;: {
-    &quot;cloud&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;,
-      &quot;description&quot;: &quot;The point cloud, by id or name.&quot;
-    },
-    &quot;color&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CloudColor&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The one colour of every point. Given on its own it colours the points with it; `null`\nmeans the file&#x27;s colours.&quot;
-    },
-    &quot;color_by&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CloudColorBy&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;How the points are coloured.&quot;
-    },
-    &quot;color_range&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CloudRange&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The range the colour ramp runs between. `null` works the range out.&quot;
-    },
-    &quot;filters&quot;: {
-      &quot;$ref&quot;: &quot;#/$defs/CloudFilters&quot;,
-      &quot;description&quot;: &quot;Which elements are shown: only what every filter keeps. `null` removes the cloud&#x27;s filters.&quot;
-    },
-    &quot;height_range&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CloudRange&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The same as `color_range`, which is read first when both are given.&quot;
-    },
-    &quot;matrix&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/MoveMatrix&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it.\n`null` leaves the placement as it is.&quot;
-    },
-    &quot;name&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Its new name. Another cloud may not already have it.&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;null&quot;
-      ]
-    },
-    &quot;point_size&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CloudPointSize&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The size of a point on screen, in pixels.&quot;
-    },
-    &quot;tolerance&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/MatrixTolerance&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it.&quot;
-    },
-    &quot;units&quot;: {
-      &quot;anyOf&quot;: [
-        {
-          &quot;$ref&quot;: &quot;#/$defs/CloudUnits&quot;
-        },
-        {
-          &quot;type&quot;: &quot;null&quot;
-        }
-      ],
-      &quot;description&quot;: &quot;The file&#x27;s length unit: the points are scaled from the unit they were read as to this one.&quot;
-    },
-    &quot;visible&quot;: {
-      &quot;default&quot;: null,
-      &quot;description&quot;: &quot;Whether it is drawn.&quot;,
-      &quot;type&quot;: [
-        &quot;boolean&quot;,
-        &quot;null&quot;
-      ]
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cloud&quot;
-  ],
-  &quot;title&quot;: &quot;PointCloudEditParams&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `pointcloud.edit` returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cloud</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The cloud that was edited, by id.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>finished_sketch</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Name of the sketch finished before this edit started.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;description&quot;: &quot;What `pointcloud.edit` returns.&quot;,
-  &quot;properties&quot;: {
-    &quot;cloud&quot;: {
-      &quot;description&quot;: &quot;The cloud that was edited, by id.&quot;,
-      &quot;format&quot;: &quot;uint64&quot;,
-      &quot;minimum&quot;: 0,
-      &quot;type&quot;: &quot;integer&quot;
-    },
-    &quot;finished_sketch&quot;: {
-      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;param_warnings&quot;: {
-      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cloud&quot;
-  ],
-  &quot;title&quot;: &quot;PointCloudEditResult&quot;,
-  &quot;type&quot;: &quot;object&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>cloud: id or name; name?; visible?; point_size?: pixels (0.5…16); color_by?: file|single|height or a property&#x27;s name (the file&#x27;s colours, the default; one colour; a ramp by height, blue low to red high; or by any property of the file, a ramp over its values or a palette for whole numbers); color?: [r, g, b] 0…1 (the single colour; given alone it sets color_by single, null sets color_by file); color_range?: [low, high] the ramp runs between (design Z in mm by height), or null for the automatic range (by height all but the lowest and highest 2 % of the points; by a property the values it takes over what the filters keep); height_range?: the same as color_range; units?: mm|cm|m|in|ft (the file&#x27;s length unit: the points are scaled from the unit they came in as); matrix?: [12 or 16 numbers] (where the cloud sits: a rigid row-major 3x4 or 4x4 matrix, as occurrence.move takes it); tolerance?; filters?: [{property, range: [low, high]} or {property, values: [whole numbers]} for a property with named values], or null (only what every filter keeps is shown) → cloud</pre><p><a href="pointcloud.edit.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/pointcloud.edit.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.49.0 (current)</td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/pointcloud.edit.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/pointcloud.edit.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/pointcloud.edit.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.42.0/commands/pointcloud.edit.html">0.42.0</a></td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.42.0/commands/pointcloud.edit.html">0.42.0</a></li><li><a href="../../0.43.0/commands/pointcloud.edit.html">0.43.0</a></li><li><a href="../../0.45.0/commands/pointcloud.edit.html">0.45.0</a></li><li><a href="../../0.48.1/commands/pointcloud.edit.html">0.48.1</a></li><li><a href="../../0.50.0/commands/pointcloud.edit.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.49.0/" aria-current="true">0.49.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=assembly#commands"><span>assembly</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=body#commands"><span>body</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=browser#commands"><span>browser</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=component#commands"><span>component</span><small>33</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=construct#commands"><span>construct</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=doc#commands"><span>doc</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=document#commands"><span>document</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=drawing#commands"><span>drawing</span><small>124</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=file#commands"><span>file</span><small>28</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=frame#commands"><span>frame</span><small>11</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=inspect#commands"><span>inspect</span><small>23</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=joint#commands"><span>joint</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=layout#commands"><span>layout</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=mesh#commands"><span>mesh</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=motion#commands"><span>motion</span><small>12</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=occurrence#commands"><span>occurrence</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=plugin#commands"><span>plugin</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=pointcloud#commands" aria-current="true"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=select#commands"><span>select</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=sheet#commands"><span>sheet</span><small>18</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=sketch#commands"><span>sketch</span><small>139</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=solid#commands"><span>solid</span><small>37</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=surface#commands"><span>surface</span><small>19</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=tab#commands"><span>tab</span><small>30</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=timeline#commands"><span>timeline</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=view#commands"><span>view</span><small>52</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/changes.html">Version changes</a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/dev/solidcraft/0.49.0/">0.49.0</a></nav>
+  <h1>pointcloud.edit</h1>
+  
+  
+  <div class="reference-markdown"><p>Edit Point Cloud</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.49.0/commands/pointcloud.edit.json">Registry JSON</a>
+</p>
+<p><a href="/tool.cad.reference/dev/solidcraft/0.49.0/describe/pointcloud.edit.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with `units`, which scales them, and `matrix`, which moves them.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cloud</code></td>
+					<td><code>IdOrName</code></td>
+					<td>Yes</td>
+					<td>The point cloud, by id or name.</td>
+			</tr>
+			<tr>
+					<td><code>color</code></td>
+					<td><code>CloudColor | null</code></td>
+					<td>No</td>
+					<td>The one colour of every point. Given on its own it colours the points with it; `null` means the file&rsquo;s colours.</td>
+			</tr>
+			<tr>
+					<td><code>color_by</code></td>
+					<td><code>CloudColorBy | null</code></td>
+					<td>No</td>
+					<td>How the points are coloured.</td>
+			</tr>
+			<tr>
+					<td><code>color_range</code></td>
+					<td><code>CloudRange | null</code></td>
+					<td>No</td>
+					<td>The range the colour ramp runs between. `null` works the range out.</td>
+			</tr>
+			<tr>
+					<td><code>filters</code></td>
+					<td><code>CloudFilters</code></td>
+					<td>No</td>
+					<td>Which elements are shown: only what every filter keeps. `null` removes the cloud&rsquo;s filters.</td>
+			</tr>
+			<tr>
+					<td><code>height_range</code></td>
+					<td><code>CloudRange | null</code></td>
+					<td>No</td>
+					<td>The same as `color_range`, which is read first when both are given.</td>
+			</tr>
+			<tr>
+					<td><code>matrix</code></td>
+					<td><code>MoveMatrix | null</code></td>
+					<td>No</td>
+					<td>Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it. `null` leaves the placement as it is.</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Its new name. Another cloud may not already have it.; default: <code>null</code></td>
+			</tr>
+			<tr>
+					<td><code>point_size</code></td>
+					<td><code>CloudPointSize | null</code></td>
+					<td>No</td>
+					<td>The size of a point on screen, in pixels.</td>
+			</tr>
+			<tr>
+					<td><code>tolerance</code></td>
+					<td><code>MatrixTolerance | null</code></td>
+					<td>No</td>
+					<td>With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it.</td>
+			</tr>
+			<tr>
+					<td><code>units</code></td>
+					<td><code>CloudUnits | null</code></td>
+					<td>No</td>
+					<td>The file&rsquo;s length unit: the points are scaled from the unit they were read as to this one.</td>
+			</tr>
+			<tr>
+					<td><code>visible</code></td>
+					<td><code>boolean | null</code></td>
+					<td>No</td>
+					<td>Whether it is drawn.; default: <code>null</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-color">Structure: <code>color</code><span class="hx:absolute hx:-mt-20" id="structure-color"></span>
+    <a href="#structure-color" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CloudColor</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-color_by">Structure: <code>color_by</code><span class="hx:absolute hx:-mt-20" id="structure-color_by"></span>
+    <a href="#structure-color_by" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CloudColorBy</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-color_range">Structure: <code>color_range</code><span class="hx:absolute hx:-mt-20" id="structure-color_range"></span>
+    <a href="#structure-color_range" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CloudRange</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-height_range">Structure: <code>height_range</code><span class="hx:absolute hx:-mt-20" id="structure-height_range"></span>
+    <a href="#structure-height_range" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CloudRange</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-matrix">Structure: <code>matrix</code><span class="hx:absolute hx:-mt-20" id="structure-matrix"></span>
+    <a href="#structure-matrix" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>MoveMatrix</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-point_size">Structure: <code>point_size</code><span class="hx:absolute hx:-mt-20" id="structure-point_size"></span>
+    <a href="#structure-point_size" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CloudPointSize</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-tolerance">Structure: <code>tolerance</code><span class="hx:absolute hx:-mt-20" id="structure-tolerance"></span>
+    <a href="#structure-tolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>MatrixTolerance</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-units">Structure: <code>units</code><span class="hx:absolute hx:-mt-20" id="structure-units"></span>
+    <a href="#structure-units" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <code>CloudUnits</code></li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="cloudcolor"><code>CloudColor</code><span class="hx:absolute hx:-mt-20" id="cloudcolor"></span>
+    <a href="#cloudcolor" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt;</code></p>
+<p>A colour as [r, g, b], each from 0 to 1.; minItems: <code>3</code>; maxItems: <code>3</code></p>
+<ul>
+<li><code>Array item</code> — <code>number</code>: minimum: <code>0</code>; maximum: <code>1</code></li>
+</ul>
+<h4 data-hextra-search-id="cloudcolorby"><code>CloudColorBy</code><span class="hx:absolute hx:-mt-20" id="cloudcolorby"></span>
+    <a href="#cloudcolorby" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>`file` (the file&rsquo;s colours), `single` (one colour), `height` (a ramp by height, blue low to red high) or a property&rsquo;s name (a ramp over its values, or a palette for whole numbers). Any other text is a property&rsquo;s name; the cloud must have it.</p>
+<h4 data-hextra-search-id="cloudfilters"><code>CloudFilters</code><span class="hx:absolute hx:-mt-20" id="cloudfilters"></span>
+    <a href="#cloudfilters" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;PointCloudFilter&gt; \| null</code></p>
+<p>At most 8 filters, each {property, range: [low, high]} (both ends included) or {property, values: [whole numbers]} for a property with named values, at most 256 of them. The cloud must have the property. `null` means no filters.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;PointCloudFilter&gt;</code>: maxItems: <code>8</code>
+<ul>
+<li><code>Array item</code> — <code>PointCloudFilter</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h4 data-hextra-search-id="cloudpointsize"><code>CloudPointSize</code><span class="hx:absolute hx:-mt-20" id="cloudpointsize"></span>
+    <a href="#cloudpointsize" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>A point&rsquo;s size on screen, in pixels.; minimum: <code>0.5</code>; maximum: <code>16.0</code></p>
+<h4 data-hextra-search-id="cloudrange"><code>CloudRange</code><span class="hx:absolute hx:-mt-20" id="cloudrange"></span>
+    <a href="#cloudrange" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt;</code></p>
+<p>A range as [low, high], lowest first, each end a finite coordinate within 1e9.; minItems: <code>2</code>; maxItems: <code>2</code></p>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h4 data-hextra-search-id="cloudunits"><code>CloudUnits</code><span class="hx:absolute hx:-mt-20" id="cloudunits"></span>
+    <a href="#cloudunits" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>The file&rsquo;s length unit. Matching ignores case.; enum: <code>[&quot;mm&quot;, &quot;cm&quot;, &quot;m&quot;, &quot;in&quot;, &quot;ft&quot;]</code></p>
+<h4 data-hextra-search-id="idorname"><code>IdOrName</code><span class="hx:absolute hx:-mt-20" id="idorname"></span>
+    <a href="#idorname" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A feature&rsquo;s id (a number) or its name.</p>
+<h4 data-hextra-search-id="matrixtolerance"><code>MatrixTolerance</code><span class="hx:absolute hx:-mt-20" id="matrixtolerance"></span>
+    <a href="#matrixtolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>A number above 0 and at most 0.001.; maximum: <code>0.001</code>; exclusiveMinimum: <code>0</code></p>
+<h4 data-hextra-search-id="movematrix"><code>MoveMatrix</code><span class="hx:absolute hx:-mt-20" id="movematrix"></span>
+    <a href="#movematrix" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| array&lt;number&gt; \| array&lt;array&lt;number&gt;&gt;</code></p>
+<p>A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>12</code>; maxItems: <code>12</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 2</code> — <code>array&lt;number&gt;</code>: minItems: <code>16</code>; maxItems: <code>16</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>anyOf 3</code> — <code>array&lt;array&lt;number&gt;&gt;</code>: minItems: <code>3</code>; maxItems: <code>4</code>
+<ul>
+<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 data-hextra-search-id="pointcloudfilter"><code>PointCloudFilter</code><span class="hx:absolute hx:-mt-20" id="pointcloudfilter"></span>
+    <a href="#pointcloudfilter" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object \| object</code></p>
+<p>A filter on one of a point cloud&rsquo;s properties.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>property</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The property it filters.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CloudColor&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A colour as [r, g, b], each from 0 to 1.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CloudColorBy&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`file` (the file&#39;s colours), `single` (one colour), `height` (a ramp by height, blue low to red high) or a property&#39;s name (a ramp over its values, or a palette for whole numbers). Any other text is a property&#39;s name; the cloud must have it.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CloudFilters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/PointCloudFilter&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">8</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;At most 8 filters, each {property, range: [low, high]} (both ends included) or {property, values: [whole numbers]} for a property with named values, at most 256 of them. The cloud must have the property. `null` means no filters.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CloudPointSize&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point&#39;s size on screen, in pixels.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">16.0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0.5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CloudRange&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A range as [low, high], lowest first, each end a finite coordinate within 1e9.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CloudUnits&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file&#39;s length unit. Matching ignores case.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;mm&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;cm&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;m&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;in&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ft&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;IdOrName&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature&#39;s id (a number) or its name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MatrixTolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A number above 0 and at most 0.001.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">0.001</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MoveMatrix&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">12</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">12</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">16</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">16</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;PointCloudFilter&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whose value lies in the range, both ends included.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;range&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;range&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which are one of these whole numbers, for a property with named values.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;int32&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;values&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A filter on one of a point cloud&#39;s properties.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;property&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The property it filters.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;property&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Edit a point cloud: its name, whether it is drawn, the size of its points, how they are\ncoloured and which of them are shown. A key left out keeps what the cloud has; the points\nthemselves change only with `units`, which scales them, and `matrix`, which moves them.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cloud&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/IdOrName&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The point cloud, by id or name.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudColor&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The one colour of every point. Given on its own it colours the points with it; `null`\nmeans the file&#39;s colours.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color_by&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudColorBy&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How the points are coloured.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;color_range&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudRange&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The range the colour ramp runs between. `null` works the range out.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;filters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudFilters&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which elements are shown: only what every filter keeps. `null` removes the cloud&#39;s filters.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height_range&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudRange&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The same as `color_range`, which is read first when both are given.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;matrix&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MoveMatrix&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as `occurrence.move` takes it.\n`null` leaves the placement as it is.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its new name. Another cloud may not already have it.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;point_size&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudPointSize&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The size of a point on screen, in pixels.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MatrixTolerance&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With `matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with it.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;units&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/CloudUnits&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The file&#39;s length unit: the points are scaled from the unit they were read as to this one.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;visible&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whether it is drawn.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cloud&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;PointCloudEditParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `pointcloud.edit` returns.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cloud</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The cloud that was edited, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `pointcloud.edit` returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cloud&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The cloud that was edited, by id.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint64&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cloud&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;PointCloudEditResult&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>cloud: id or name; name?; visible?; point_size?: pixels (0.5…16); color_by?: file|single|height or a property&#39;s name (the file&#39;s colours, the default; one colour; a ramp by height, blue low to red high; or by any property of the file, a ramp over its values or a palette for whole numbers); color?: [r, g, b] 0…1 (the single colour; given alone it sets color_by single, null sets color_by file); color_range?: [low, high] the ramp runs between (design Z in mm by height), or null for the automatic range (by height all but the lowest and highest 2 % of the points; by a property the values it takes over what the filters keep); height_range?: the same as color_range; units?: mm|cm|m|in|ft (the file&#39;s length unit: the points are scaled from the unit they came in as); matrix?: [12 or 16 numbers] (where the cloud sits: a rigid row-major 3x4 or 4x4 matrix, as occurrence.move takes it); tolerance?; filters?: [{property, range: [low, high]} or {property, values: [whole numbers]} for a property with named values], or null (only what every filter keeps is shown) → cloud</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;edit&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;pointcloud.edit&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Edit Point Cloud&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;cloud: id or name; name?; visible?; point_size?: pixels (0.5…16); color_by?: file|single|height or a property&#39;s name (the file&#39;s colours, the default; one colour; a ramp by height, blue low to red high; or by any property of the file, a ramp over its values or a palette for whole numbers); color?: [r, g, b] 0…1 (the single colour; given alone it sets color_by single, null sets color_by file); color_range?: [low, high] the ramp runs between (design Z in mm by height), or null for the automatic range (by height all but the lowest and highest 2 % of the points; by a property the values it takes over what the filters keep); height_range?: the same as color_range; units?: mm|cm|m|in|ft (the file&#39;s length unit: the points are scaled from the unit they came in as); matrix?: [12 or 16 numbers] (where the cloud sits: a rigid row-major 3x4 or 4x4 matrix, as occurrence.move takes it); tolerance?; filters?: [{property, range: [low, high]} or {property, values: [whole numbers]} for a property with named values], or null (only what every filter keeps is shown) → cloud&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.50.0/commands/pointcloud.edit.html">0.50.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td>0.49.0 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.48.1/commands/pointcloud.edit.html">0.48.1</a>
+</td>
+					<td>unchanged</td>
+					<td>output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.45.0/commands/pointcloud.edit.html">0.45.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/pointcloud.edit.html">0.43.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.42.0/commands/pointcloud.edit.html">0.42.0</a>
+</td>
+					<td>baseline</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,579 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad edit_drawing_view – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_drawing_view.html" itemprop="url" />
+<title>edit_drawing_view – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Drawings in the design
+Schema-only JSON Native command JSON Schema Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {“command”: “edit_drawing_view”}.
+Field Type Required here Description / constraints cmd &#34;edit_drawing_view&#34; Yes drawing string Yes The drawing: its id (D1) or name view integer Yes The view by its id in the drawing (the drawing query lists them); minimum: 1 add_break object No A break: two sheet points whose coordinates along direction bound the band taken out aligned boolean No Kept in line with its parent breaks array&lt;object&gt; No The breaks, all of them (an empty list removes them) center array&lt;number&gt; No A detail’s circle: its centre: [x, y] in sheet mm; minItems: 2; maxItems: 2 center_marks boolean No Centre marks and centre lines worked out from the model direction string | object No A base view’s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {“toward_eye”: [x, y, z], “x_axis”: [x, y, z]} or {“toward_eye”, “up”} (a camera’s); the front when left out flip boolean No A section seen the other way; default: false hatch boolean No A section’s cut faces hatched label string No Its label; &#34;&#34; for the default label_move array&lt;number&gt; No Its label moved by this on the sheet (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2 label_offset array&lt;number&gt; No Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm; minItems: 2; maxItems: 2 letter string No A section’s or a detail’s letter model_annotations boolean No The model’s annotations it sees square on move array&lt;number&gt; No Moved by this (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2 place array&lt;number&gt; No Its anchor’s new place: [x, y] in sheet mm; minItems: 2; maxItems: 2 radius number No A detail’s circle: its radius on the sheet, mm retrieved_dimensions boolean No The sketch dimensions it sees square on rotation number No How far it is turned on the sheet, degrees counter-clockwise scale string | number No “1:2”, “2:1” or a positive number; “parent” for its parent’s; “fit” for one that fits the sheet (a base view’s) side string No A projected view’s side of its parent; enum: [&#34;right&#34;, &#34;left&#34;, &#34;above&#34;, &#34;below&#34;, &#34;above_right&#34;, &#34;above_left&#34;, &#34;below_right&#34;, &#34;below_left&#34;] style object No How the view is drawn subject object No What a base view shows: {“type”: “design”} (the bodies shown now), {“type”: “occurrence”, “occurrence”: “O1/O4”} or {“type”: “bodies”, “bodies”: [{“body”: “F2.b0”, “occurrence”: “O1”}]} Structure: add_break direction — string (required in this object): enum: [&#34;horizontal&#34;, &#34;vertical&#34;] from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number gap — number: Paper left between the sides, mm (6) to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number Structure: breaks Array item — object: A break: two sheet points whose coordinates along direction bound the band taken out direction — string (required in this object): enum: [&#34;horizontal&#34;, &#34;vertical&#34;] from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number gap — number: Paper left between the sides, mm (6) to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number Structure: center Array item — number Structure: label_move Array item — number Structure: label_offset Array item — number Structure: move Array item — number Structure: place Array item — number Structure: style hidden_lines — boolean: default: false polygonal — boolean: Projected from a triangulation (quicker on large bodies); default: false shaded — boolean: default: false tangent_edges — boolean: default: false Structure: subject type — string (required in this object): enum: [&#34;design&#34;, &#34;occurrence&#34;, &#34;bodies&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;scale&#34;: &#34;1:1&#34;, &#34;style&#34;: { &#34;hidden_lines&#34;: true }, &#34;view&#34;: 2 }, { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 10, 0 ], &#34;view&#34;: 1 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_view\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;scale&#34;: &#34;1:1&#34;, &#34;style&#34;: { &#34;hidden_lines&#34;: true }, &#34;view&#34;: 2 }, { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 10, 0 ], &#34;view&#34;: 1 } ], &#34;properties&#34;: { &#34;add_break&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;from&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;to&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34;, &#34;from&#34;, &#34;to&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;aligned&#34;: { &#34;description&#34;: &#34;Kept in line with its parent&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;breaks&#34;: { &#34;description&#34;: &#34;The breaks, all of them (an empty list removes them)&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;from&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;to&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34;, &#34;from&#34;, &#34;to&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;center&#34;: { &#34;description&#34;: &#34;A detail&#39;s circle: its centre: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;center_marks&#34;: { &#34;description&#34;: &#34;Centre marks and centre lines worked out from the model&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_view&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;A base view&#39;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&#34;toward_eye\&#34;: [x, y, z], \&#34;x_axis\&#34;: [x, y, z]} or {\&#34;toward_eye\&#34;, \&#34;up\&#34;} (a camera&#39;s); the front when left out&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A section seen the other way&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;hatch&#34;: { &#34;description&#34;: &#34;A section&#39;s cut faces hatched&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;label&#34;: { &#34;description&#34;: &#34;Its label; \&#34;\&#34; for the default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;label_move&#34;: { &#34;description&#34;: &#34;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;label_offset&#34;: { &#34;description&#34;: &#34;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;letter&#34;: { &#34;description&#34;: &#34;A section&#39;s or a detail&#39;s letter&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;model_annotations&#34;: { &#34;description&#34;: &#34;The model&#39;s annotations it sees square on&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;move&#34;: { &#34;description&#34;: &#34;Moved by this (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;place&#34;: { &#34;description&#34;: &#34;Its anchor&#39;s new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;radius&#34;: { &#34;description&#34;: &#34;A detail&#39;s circle: its radius on the sheet, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;retrieved_dimensions&#34;: { &#34;description&#34;: &#34;The sketch dimensions it sees square on&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;How far it is turned on the sheet, degrees counter-clockwise&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;scale&#34;: { &#34;description&#34;: &#34;\&#34;1:2\&#34;, \&#34;2:1\&#34; or a positive number; \&#34;parent\&#34; for its parent&#39;s; \&#34;fit\&#34; for one that fits the sheet (a base view&#39;s)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34; ] }, &#34;side&#34;: { &#34;description&#34;: &#34;A projected view&#39;s side of its parent&#34;, &#34;enum&#34;: [ &#34;right&#34;, &#34;left&#34;, &#34;above&#34;, &#34;below&#34;, &#34;above_right&#34;, &#34;above_left&#34;, &#34;below_right&#34;, &#34;below_left&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How the view is drawn&#34;, &#34;properties&#34;: { &#34;hidden_lines&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;polygonal&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Projected from a triangulation (quicker on large bodies)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;shaded&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;tangent_edges&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;subject&#34;: { &#34;description&#34;: &#34;What a base view shows: {\&#34;type\&#34;: \&#34;design\&#34;} (the bodies shown now), {\&#34;type\&#34;: \&#34;occurrence\&#34;, \&#34;occurrence\&#34;: \&#34;O1/O4\&#34;} or {\&#34;type\&#34;: \&#34;bodies\&#34;, \&#34;bodies\&#34;: [{\&#34;body\&#34;: \&#34;F2.b0\&#34;, \&#34;occurrence\&#34;: \&#34;O1\&#34;}]}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;design&#34;, &#34;occurrence&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;view&#34;: { &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;view&#34; ], &#34;title&#34;: &#34;edit_drawing_view&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_drawing_view.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad edit_drawing_view">
+<meta property="og:title" content="edit_drawing_view">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Drawings in the design
+Schema-only JSON
+
+Native command JSON Schema
+    Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_drawing_view&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;edit_drawing_view&quot;
+					Yes
+					
+			
+			
+					drawing
+					string
+					Yes
+					The drawing: its id (D1) or name
+			
+			
+					view
+					integer
+					Yes
+					The view by its id in the drawing (the drawing query lists them); minimum: 1
+			
+			
+					add_break
+					object
+					No
+					A break: two sheet points whose coordinates along direction bound the band taken out
+			
+			
+					aligned
+					boolean
+					No
+					Kept in line with its parent
+			
+			
+					breaks
+					array&lt;object&gt;
+					No
+					The breaks, all of them (an empty list removes them)
+			
+			
+					center
+					array&lt;number&gt;
+					No
+					A detail&rsquo;s circle: its centre: [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					center_marks
+					boolean
+					No
+					Centre marks and centre lines worked out from the model
+			
+			
+					direction
+					string | object
+					No
+					A base view&rsquo;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {&ldquo;toward_eye&rdquo;: [x, y, z], &ldquo;x_axis&rdquo;: [x, y, z]} or {&ldquo;toward_eye&rdquo;, &ldquo;up&rdquo;} (a camera&rsquo;s); the front when left out
+			
+			
+					flip
+					boolean
+					No
+					A section seen the other way; default: false
+			
+			
+					hatch
+					boolean
+					No
+					A section&rsquo;s cut faces hatched
+			
+			
+					label
+					string
+					No
+					Its label; &quot;&quot; for the default
+			
+			
+					label_move
+					array&lt;number&gt;
+					No
+					Its label moved by this on the sheet (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					label_offset
+					array&lt;number&gt;
+					No
+					Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					letter
+					string
+					No
+					A section&rsquo;s or a detail&rsquo;s letter
+			
+			
+					model_annotations
+					boolean
+					No
+					The model&rsquo;s annotations it sees square on
+			
+			
+					move
+					array&lt;number&gt;
+					No
+					Moved by this (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					place
+					array&lt;number&gt;
+					No
+					Its anchor&rsquo;s new place: [x, y] in sheet mm; minItems: 2; maxItems: 2
+			
+			
+					radius
+					number
+					No
+					A detail&rsquo;s circle: its radius on the sheet, mm
+			
+			
+					retrieved_dimensions
+					boolean
+					No
+					The sketch dimensions it sees square on
+			
+			
+					rotation
+					number
+					No
+					How far it is turned on the sheet, degrees counter-clockwise
+			
+			
+					scale
+					string | number
+					No
+					&ldquo;1:2&rdquo;, &ldquo;2:1&rdquo; or a positive number; &ldquo;parent&rdquo; for its parent&rsquo;s; &ldquo;fit&rdquo; for one that fits the sheet (a base view&rsquo;s)
+			
+			
+					side
+					string
+					No
+					A projected view&rsquo;s side of its parent; enum: [&quot;right&quot;, &quot;left&quot;, &quot;above&quot;, &quot;below&quot;, &quot;above_right&quot;, &quot;above_left&quot;, &quot;below_right&quot;, &quot;below_left&quot;]
+			
+			
+					style
+					object
+					No
+					How the view is drawn
+			
+			
+					subject
+					object
+					No
+					What a base view shows: {&ldquo;type&rdquo;: &ldquo;design&rdquo;} (the bodies shown now), {&ldquo;type&rdquo;: &ldquo;occurrence&rdquo;, &ldquo;occurrence&rdquo;: &ldquo;O1/O4&rdquo;} or {&ldquo;type&rdquo;: &ldquo;bodies&rdquo;, &ldquo;bodies&rdquo;: [{&ldquo;body&rdquo;: &ldquo;F2.b0&rdquo;, &ldquo;occurrence&rdquo;: &ldquo;O1&rdquo;}]}
+			
+	
+
+Structure: add_break
+    
+direction — string (required in this object): enum: [&quot;horizontal&quot;, &quot;vertical&quot;]
+from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2
+
+Array item — number
+
+
+gap — number: Paper left between the sides, mm (6)
+to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2
+
+Array item — number
+
+
+
+Structure: breaks
+    
+Array item — object: A break: two sheet points whose coordinates along direction bound the band taken out
+
+direction — string (required in this object): enum: [&quot;horizontal&quot;, &quot;vertical&quot;]
+from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2
+
+Array item — number
+
+
+gap — number: Paper left between the sides, mm (6)
+to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2
+
+Array item — number
+
+
+
+
+
+Structure: center
+    
+Array item — number
+
+Structure: label_move
+    
+Array item — number
+
+Structure: label_offset
+    
+Array item — number
+
+Structure: move
+    
+Array item — number
+
+Structure: place
+    
+Array item — number
+
+Structure: style
+    
+hidden_lines — boolean: default: false
+polygonal — boolean: Projected from a triangulation (quicker on large bodies); default: false
+shaded — boolean: default: false
+tangent_edges — boolean: default: false
+
+Structure: subject
+    
+type — string (required in this object): enum: [&quot;design&quot;, &quot;occurrence&quot;, &quot;bodies&quot;]
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;edit_drawing_view&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;scale&#34;: &#34;1:1&#34;,
+    &#34;style&#34;: {
+      &#34;hidden_lines&#34;: true
+    },
+    &#34;view&#34;: 2
+  },
+  {
+    &#34;cmd&#34;: &#34;edit_drawing_view&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;move&#34;: [
+      10,
+      0
+    ],
+    &#34;view&#34;: 1
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_view\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;edit_drawing_view&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;scale&#34;: &#34;1:1&#34;,
+      &#34;style&#34;: {
+        &#34;hidden_lines&#34;: true
+      },
+      &#34;view&#34;: 2
+    },
+    {
+      &#34;cmd&#34;: &#34;edit_drawing_view&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;move&#34;: [
+        10,
+        0
+      ],
+      &#34;view&#34;: 1
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;add_break&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;,
+      &#34;properties&#34;: {
+        &#34;direction&#34;: {
+          &#34;enum&#34;: [
+            &#34;horizontal&#34;,
+            &#34;vertical&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;from&#34;: {
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;gap&#34;: {
+          &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;,
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;to&#34;: {
+          &#34;items&#34;: {
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;maxItems&#34;: 2,
+          &#34;minItems&#34;: 2,
+          &#34;type&#34;: &#34;array&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;direction&#34;,
+        &#34;from&#34;,
+        &#34;to&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;aligned&#34;: {
+      &#34;description&#34;: &#34;Kept in line with its parent&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;breaks&#34;: {
+      &#34;description&#34;: &#34;The breaks, all of them (an empty list removes them)&#34;,
+      &#34;items&#34;: {
+        &#34;additionalProperties&#34;: false,
+        &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;,
+        &#34;properties&#34;: {
+          &#34;direction&#34;: {
+            &#34;enum&#34;: [
+              &#34;horizontal&#34;,
+              &#34;vertical&#34;
+            ],
+            &#34;type&#34;: &#34;string&#34;
+          },
+          &#34;from&#34;: {
+            &#34;items&#34;: {
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;maxItems&#34;: 2,
+            &#34;minItems&#34;: 2,
+            &#34;type&#34;: &#34;array&#34;
+          },
+          &#34;gap&#34;: {
+            &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;,
+            &#34;type&#34;: &#34;number&#34;
+          },
+          &#34;to&#34;: {
+            &#34;items&#34;: {
+              &#34;type&#34;: &#34;number&#34;
+            },
+            &#34;maxItems&#34;: 2,
+            &#34;minItems&#34;: 2,
+            &#34;type&#34;: &#34;array&#34;
+          }
+        },
+        &#34;required&#34;: [
+          &#34;direction&#34;,
+          &#34;from&#34;,
+          &#34;to&#34;
+        ],
+        &#34;type&#34;: &#34;object&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;center&#34;: {
+      &#34;description&#34;: &#34;A detail&#39;s circle: its centre: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;center_marks&#34;: {
+      &#34;description&#34;: &#34;Centre marks and centre lines worked out from the model&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_drawing_view&#34;
+    },
+    &#34;direction&#34;: {
+      &#34;description&#34;: &#34;A base view&#39;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&#34;toward_eye\&#34;: [x, y, z], \&#34;x_axis\&#34;: [x, y, z]} or {\&#34;toward_eye\&#34;, \&#34;up\&#34;} (a camera&#39;s); the front when left out&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;object&#34;
+      ]
+    },
+    &#34;drawing&#34;: {
+      &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;flip&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;A section seen the other way&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;hatch&#34;: {
+      &#34;description&#34;: &#34;A section&#39;s cut faces hatched&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;label&#34;: {
+      &#34;description&#34;: &#34;Its label; \&#34;\&#34; for the default&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;label_move&#34;: {
+      &#34;description&#34;: &#34;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;label_offset&#34;: {
+      &#34;description&#34;: &#34;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;letter&#34;: {
+      &#34;description&#34;: &#34;A section&#39;s or a detail&#39;s letter&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;model_annotations&#34;: {
+      &#34;description&#34;: &#34;The model&#39;s annotations it sees square on&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;move&#34;: {
+      &#34;description&#34;: &#34;Moved by this (a drag): [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;place&#34;: {
+      &#34;description&#34;: &#34;Its anchor&#39;s new place: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;radius&#34;: {
+      &#34;description&#34;: &#34;A detail&#39;s circle: its radius on the sheet, mm&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;retrieved_dimensions&#34;: {
+      &#34;description&#34;: &#34;The sketch dimensions it sees square on&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;rotation&#34;: {
+      &#34;description&#34;: &#34;How far it is turned on the sheet, degrees counter-clockwise&#34;,
+      &#34;type&#34;: &#34;number&#34;
+    },
+    &#34;scale&#34;: {
+      &#34;description&#34;: &#34;\&#34;1:2\&#34;, \&#34;2:1\&#34; or a positive number; \&#34;parent\&#34; for its parent&#39;s; \&#34;fit\&#34; for one that fits the sheet (a base view&#39;s)&#34;,
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;number&#34;
+      ]
+    },
+    &#34;side&#34;: {
+      &#34;description&#34;: &#34;A projected view&#39;s side of its parent&#34;,
+      &#34;enum&#34;: [
+        &#34;right&#34;,
+        &#34;left&#34;,
+        &#34;above&#34;,
+        &#34;below&#34;,
+        &#34;above_right&#34;,
+        &#34;above_left&#34;,
+        &#34;below_right&#34;,
+        &#34;below_left&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;style&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;How the view is drawn&#34;,
+      &#34;properties&#34;: {
+        &#34;hidden_lines&#34;: {
+          &#34;default&#34;: false,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;polygonal&#34;: {
+          &#34;default&#34;: false,
+          &#34;description&#34;: &#34;Projected from a triangulation (quicker on large bodies)&#34;,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;shaded&#34;: {
+          &#34;default&#34;: false,
+          &#34;type&#34;: &#34;boolean&#34;
+        },
+        &#34;tangent_edges&#34;: {
+          &#34;default&#34;: false,
+          &#34;type&#34;: &#34;boolean&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;subject&#34;: {
+      &#34;description&#34;: &#34;What a base view shows: {\&#34;type\&#34;: \&#34;design\&#34;} (the bodies shown now), {\&#34;type\&#34;: \&#34;occurrence\&#34;, \&#34;occurrence\&#34;: \&#34;O1/O4\&#34;} or {\&#34;type\&#34;: \&#34;bodies\&#34;, \&#34;bodies\&#34;: [{\&#34;body\&#34;: \&#34;F2.b0\&#34;, \&#34;occurrence\&#34;: \&#34;O1\&#34;}]}&#34;,
+      &#34;properties&#34;: {
+        &#34;type&#34;: {
+          &#34;enum&#34;: [
+            &#34;design&#34;,
+            &#34;occurrence&#34;,
+            &#34;bodies&#34;
+          ],
+          &#34;type&#34;: &#34;string&#34;
+        }
+      },
+      &#34;required&#34;: [
+        &#34;type&#34;
+      ],
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;view&#34;: {
+      &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;,
+      &#34;minimum&#34;: 1,
+      &#34;type&#34;: &#34;integer&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;drawing&#34;,
+    &#34;view&#34;
+  ],
+  &#34;title&#34;: &#34;edit_drawing_view&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +593,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad edit_drawing_view">
+	<meta itemprop="name" content="edit_drawing_view">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Drawings in the design
+Schema-only JSON Native command JSON Schema Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {“command”: “edit_drawing_view”}.
+Field Type Required here Description / constraints cmd &#34;edit_drawing_view&#34; Yes drawing string Yes The drawing: its id (D1) or name view integer Yes The view by its id in the drawing (the drawing query lists them); minimum: 1 add_break object No A break: two sheet points whose coordinates along direction bound the band taken out aligned boolean No Kept in line with its parent breaks array&lt;object&gt; No The breaks, all of them (an empty list removes them) center array&lt;number&gt; No A detail’s circle: its centre: [x, y] in sheet mm; minItems: 2; maxItems: 2 center_marks boolean No Centre marks and centre lines worked out from the model direction string | object No A base view’s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {“toward_eye”: [x, y, z], “x_axis”: [x, y, z]} or {“toward_eye”, “up”} (a camera’s); the front when left out flip boolean No A section seen the other way; default: false hatch boolean No A section’s cut faces hatched label string No Its label; &#34;&#34; for the default label_move array&lt;number&gt; No Its label moved by this on the sheet (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2 label_offset array&lt;number&gt; No Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm; minItems: 2; maxItems: 2 letter string No A section’s or a detail’s letter model_annotations boolean No The model’s annotations it sees square on move array&lt;number&gt; No Moved by this (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2 place array&lt;number&gt; No Its anchor’s new place: [x, y] in sheet mm; minItems: 2; maxItems: 2 radius number No A detail’s circle: its radius on the sheet, mm retrieved_dimensions boolean No The sketch dimensions it sees square on rotation number No How far it is turned on the sheet, degrees counter-clockwise scale string | number No “1:2”, “2:1” or a positive number; “parent” for its parent’s; “fit” for one that fits the sheet (a base view’s) side string No A projected view’s side of its parent; enum: [&#34;right&#34;, &#34;left&#34;, &#34;above&#34;, &#34;below&#34;, &#34;above_right&#34;, &#34;above_left&#34;, &#34;below_right&#34;, &#34;below_left&#34;] style object No How the view is drawn subject object No What a base view shows: {“type”: “design”} (the bodies shown now), {“type”: “occurrence”, “occurrence”: “O1/O4”} or {“type”: “bodies”, “bodies”: [{“body”: “F2.b0”, “occurrence”: “O1”}]} Structure: add_break direction — string (required in this object): enum: [&#34;horizontal&#34;, &#34;vertical&#34;] from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number gap — number: Paper left between the sides, mm (6) to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number Structure: breaks Array item — object: A break: two sheet points whose coordinates along direction bound the band taken out direction — string (required in this object): enum: [&#34;horizontal&#34;, &#34;vertical&#34;] from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number gap — number: Paper left between the sides, mm (6) to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number Structure: center Array item — number Structure: label_move Array item — number Structure: label_offset Array item — number Structure: move Array item — number Structure: place Array item — number Structure: style hidden_lines — boolean: default: false polygonal — boolean: Projected from a triangulation (quicker on large bodies); default: false shaded — boolean: default: false tangent_edges — boolean: default: false Structure: subject type — string (required in this object): enum: [&#34;design&#34;, &#34;occurrence&#34;, &#34;bodies&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;scale&#34;: &#34;1:1&#34;, &#34;style&#34;: { &#34;hidden_lines&#34;: true }, &#34;view&#34;: 2 }, { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 10, 0 ], &#34;view&#34;: 1 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_view\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;scale&#34;: &#34;1:1&#34;, &#34;style&#34;: { &#34;hidden_lines&#34;: true }, &#34;view&#34;: 2 }, { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 10, 0 ], &#34;view&#34;: 1 } ], &#34;properties&#34;: { &#34;add_break&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;from&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;to&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34;, &#34;from&#34;, &#34;to&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;aligned&#34;: { &#34;description&#34;: &#34;Kept in line with its parent&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;breaks&#34;: { &#34;description&#34;: &#34;The breaks, all of them (an empty list removes them)&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;from&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;to&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34;, &#34;from&#34;, &#34;to&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;center&#34;: { &#34;description&#34;: &#34;A detail&#39;s circle: its centre: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;center_marks&#34;: { &#34;description&#34;: &#34;Centre marks and centre lines worked out from the model&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_view&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;A base view&#39;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&#34;toward_eye\&#34;: [x, y, z], \&#34;x_axis\&#34;: [x, y, z]} or {\&#34;toward_eye\&#34;, \&#34;up\&#34;} (a camera&#39;s); the front when left out&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A section seen the other way&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;hatch&#34;: { &#34;description&#34;: &#34;A section&#39;s cut faces hatched&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;label&#34;: { &#34;description&#34;: &#34;Its label; \&#34;\&#34; for the default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;label_move&#34;: { &#34;description&#34;: &#34;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;label_offset&#34;: { &#34;description&#34;: &#34;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;letter&#34;: { &#34;description&#34;: &#34;A section&#39;s or a detail&#39;s letter&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;model_annotations&#34;: { &#34;description&#34;: &#34;The model&#39;s annotations it sees square on&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;move&#34;: { &#34;description&#34;: &#34;Moved by this (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;place&#34;: { &#34;description&#34;: &#34;Its anchor&#39;s new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;radius&#34;: { &#34;description&#34;: &#34;A detail&#39;s circle: its radius on the sheet, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;retrieved_dimensions&#34;: { &#34;description&#34;: &#34;The sketch dimensions it sees square on&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;How far it is turned on the sheet, degrees counter-clockwise&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;scale&#34;: { &#34;description&#34;: &#34;\&#34;1:2\&#34;, \&#34;2:1\&#34; or a positive number; \&#34;parent\&#34; for its parent&#39;s; \&#34;fit\&#34; for one that fits the sheet (a base view&#39;s)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34; ] }, &#34;side&#34;: { &#34;description&#34;: &#34;A projected view&#39;s side of its parent&#34;, &#34;enum&#34;: [ &#34;right&#34;, &#34;left&#34;, &#34;above&#34;, &#34;below&#34;, &#34;above_right&#34;, &#34;above_left&#34;, &#34;below_right&#34;, &#34;below_left&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How the view is drawn&#34;, &#34;properties&#34;: { &#34;hidden_lines&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;polygonal&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Projected from a triangulation (quicker on large bodies)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;shaded&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;tangent_edges&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;subject&#34;: { &#34;description&#34;: &#34;What a base view shows: {\&#34;type\&#34;: \&#34;design\&#34;} (the bodies shown now), {\&#34;type\&#34;: \&#34;occurrence\&#34;, \&#34;occurrence\&#34;: \&#34;O1/O4\&#34;} or {\&#34;type\&#34;: \&#34;bodies\&#34;, \&#34;bodies\&#34;: [{\&#34;body\&#34;: \&#34;F2.b0\&#34;, \&#34;occurrence\&#34;: \&#34;O1\&#34;}]}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;design&#34;, &#34;occurrence&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;view&#34;: { &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;view&#34; ], &#34;title&#34;: &#34;edit_drawing_view&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3068">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad edit_drawing_view">
+	<meta name="twitter:title" content="edit_drawing_view">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Drawings in the design
+Schema-only JSON Native command JSON Schema Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {“command”: “edit_drawing_view”}.
+Field Type Required here Description / constraints cmd &#34;edit_drawing_view&#34; Yes drawing string Yes The drawing: its id (D1) or name view integer Yes The view by its id in the drawing (the drawing query lists them); minimum: 1 add_break object No A break: two sheet points whose coordinates along direction bound the band taken out aligned boolean No Kept in line with its parent breaks array&lt;object&gt; No The breaks, all of them (an empty list removes them) center array&lt;number&gt; No A detail’s circle: its centre: [x, y] in sheet mm; minItems: 2; maxItems: 2 center_marks boolean No Centre marks and centre lines worked out from the model direction string | object No A base view’s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {“toward_eye”: [x, y, z], “x_axis”: [x, y, z]} or {“toward_eye”, “up”} (a camera’s); the front when left out flip boolean No A section seen the other way; default: false hatch boolean No A section’s cut faces hatched label string No Its label; &#34;&#34; for the default label_move array&lt;number&gt; No Its label moved by this on the sheet (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2 label_offset array&lt;number&gt; No Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm; minItems: 2; maxItems: 2 letter string No A section’s or a detail’s letter model_annotations boolean No The model’s annotations it sees square on move array&lt;number&gt; No Moved by this (a drag): [x, y] in sheet mm; minItems: 2; maxItems: 2 place array&lt;number&gt; No Its anchor’s new place: [x, y] in sheet mm; minItems: 2; maxItems: 2 radius number No A detail’s circle: its radius on the sheet, mm retrieved_dimensions boolean No The sketch dimensions it sees square on rotation number No How far it is turned on the sheet, degrees counter-clockwise scale string | number No “1:2”, “2:1” or a positive number; “parent” for its parent’s; “fit” for one that fits the sheet (a base view’s) side string No A projected view’s side of its parent; enum: [&#34;right&#34;, &#34;left&#34;, &#34;above&#34;, &#34;below&#34;, &#34;above_right&#34;, &#34;above_left&#34;, &#34;below_right&#34;, &#34;below_left&#34;] style object No How the view is drawn subject object No What a base view shows: {“type”: “design”} (the bodies shown now), {“type”: “occurrence”, “occurrence”: “O1/O4”} or {“type”: “bodies”, “bodies”: [{“body”: “F2.b0”, “occurrence”: “O1”}]} Structure: add_break direction — string (required in this object): enum: [&#34;horizontal&#34;, &#34;vertical&#34;] from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number gap — number: Paper left between the sides, mm (6) to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number Structure: breaks Array item — object: A break: two sheet points whose coordinates along direction bound the band taken out direction — string (required in this object): enum: [&#34;horizontal&#34;, &#34;vertical&#34;] from — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number gap — number: Paper left between the sides, mm (6) to — array&lt;number&gt; (required in this object): minItems: 2; maxItems: 2 Array item — number Structure: center Array item — number Structure: label_move Array item — number Structure: label_offset Array item — number Structure: move Array item — number Structure: place Array item — number Structure: style hidden_lines — boolean: default: false polygonal — boolean: Projected from a triangulation (quicker on large bodies); default: false shaded — boolean: default: false tangent_edges — boolean: default: false Structure: subject type — string (required in this object): enum: [&#34;design&#34;, &#34;occurrence&#34;, &#34;bodies&#34;] Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;scale&#34;: &#34;1:1&#34;, &#34;style&#34;: { &#34;hidden_lines&#34;: true }, &#34;view&#34;: 2 }, { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 10, 0 ], &#34;view&#34;: 1 } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_view\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;scale&#34;: &#34;1:1&#34;, &#34;style&#34;: { &#34;hidden_lines&#34;: true }, &#34;view&#34;: 2 }, { &#34;cmd&#34;: &#34;edit_drawing_view&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 10, 0 ], &#34;view&#34;: 1 } ], &#34;properties&#34;: { &#34;add_break&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;from&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;to&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34;, &#34;from&#34;, &#34;to&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;aligned&#34;: { &#34;description&#34;: &#34;Kept in line with its parent&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;breaks&#34;: { &#34;description&#34;: &#34;The breaks, all of them (an empty list removes them)&#34;, &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;, &#34;properties&#34;: { &#34;direction&#34;: { &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;from&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;gap&#34;: { &#34;description&#34;: &#34;Paper left between the sides, mm (6)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;to&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;direction&#34;, &#34;from&#34;, &#34;to&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;center&#34;: { &#34;description&#34;: &#34;A detail&#39;s circle: its centre: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;center_marks&#34;: { &#34;description&#34;: &#34;Centre marks and centre lines worked out from the model&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_view&#34; }, &#34;direction&#34;: { &#34;description&#34;: &#34;A base view&#39;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&#34;toward_eye\&#34;: [x, y, z], \&#34;x_axis\&#34;: [x, y, z]} or {\&#34;toward_eye\&#34;, \&#34;up\&#34;} (a camera&#39;s); the front when left out&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;flip&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;A section seen the other way&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;hatch&#34;: { &#34;description&#34;: &#34;A section&#39;s cut faces hatched&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;label&#34;: { &#34;description&#34;: &#34;Its label; \&#34;\&#34; for the default&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;label_move&#34;: { &#34;description&#34;: &#34;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;label_offset&#34;: { &#34;description&#34;: &#34;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;letter&#34;: { &#34;description&#34;: &#34;A section&#39;s or a detail&#39;s letter&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;model_annotations&#34;: { &#34;description&#34;: &#34;The model&#39;s annotations it sees square on&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;move&#34;: { &#34;description&#34;: &#34;Moved by this (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;place&#34;: { &#34;description&#34;: &#34;Its anchor&#39;s new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;radius&#34;: { &#34;description&#34;: &#34;A detail&#39;s circle: its radius on the sheet, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;retrieved_dimensions&#34;: { &#34;description&#34;: &#34;The sketch dimensions it sees square on&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;rotation&#34;: { &#34;description&#34;: &#34;How far it is turned on the sheet, degrees counter-clockwise&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;scale&#34;: { &#34;description&#34;: &#34;\&#34;1:2\&#34;, \&#34;2:1\&#34; or a positive number; \&#34;parent\&#34; for its parent&#39;s; \&#34;fit\&#34; for one that fits the sheet (a base view&#39;s)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34; ] }, &#34;side&#34;: { &#34;description&#34;: &#34;A projected view&#39;s side of its parent&#34;, &#34;enum&#34;: [ &#34;right&#34;, &#34;left&#34;, &#34;above&#34;, &#34;below&#34;, &#34;above_right&#34;, &#34;above_left&#34;, &#34;below_right&#34;, &#34;below_left&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How the view is drawn&#34;, &#34;properties&#34;: { &#34;hidden_lines&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;polygonal&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Projected from a triangulation (quicker on large bodies)&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;shaded&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; }, &#34;tangent_edges&#34;: { &#34;default&#34;: false, &#34;type&#34;: &#34;boolean&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;subject&#34;: { &#34;description&#34;: &#34;What a base view shows: {\&#34;type\&#34;: \&#34;design\&#34;} (the bodies shown now), {\&#34;type\&#34;: \&#34;occurrence\&#34;, \&#34;occurrence\&#34;: \&#34;O1/O4\&#34;} or {\&#34;type\&#34;: \&#34;bodies\&#34;, \&#34;bodies\&#34;: [{\&#34;body\&#34;: \&#34;F2.b0\&#34;, \&#34;occurrence\&#34;: \&#34;O1\&#34;}]}&#34;, &#34;properties&#34;: { &#34;type&#34;: { &#34;enum&#34;: [ &#34;design&#34;, &#34;occurrence&#34;, &#34;bodies&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;type&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;view&#34;: { &#34;description&#34;: &#34;The view by its id in the drawing (the drawing query lists them)&#34;, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;view&#34; ], &#34;title&#34;: &#34;edit_drawing_view&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,441 +716,757 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_drawing_view.json">Native JSON</a></nav><h1>edit_drawing_view</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Drawings in the design</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/edit_drawing_view.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {&quot;command&quot;: &quot;edit_drawing_view&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;edit_drawing_view&quot;</code></td><td></td></tr><tr><td><code>drawing</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The drawing: its id (D1) or name</td></tr><tr><td><code>view</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The view by its id in the drawing (the drawing query lists them)<div class="field-notes">minimum: <code>1</code></div></td></tr><tr><td><code>add_break</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>A break: two sheet points whose coordinates along direction bound the band taken out<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>direction</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;horizontal&quot;</code>, <code>&quot;vertical&quot;</code></div></li><li><code>from</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>to</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>gap</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Paper left between the sides, mm (6)</div></li></ul></details></td></tr><tr><td><code>aligned</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Kept in line with its parent</td></tr><tr><td><code>breaks</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;object&gt;</code></td><td>The breaks, all of them (an empty list removes them)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <div class="nested-description">A break: two sheet points whose coordinates along direction bound the band taken out</div><ul class="schema-tree"><li><code>direction</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;horizontal&quot;</code>, <code>&quot;vertical&quot;</code></div></li><li><code>from</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>to</code> <span class="nested-type"><code>array&lt;number&gt;</code></span> <span class="nested-required">Required in this object</span><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></li><li><code>gap</code> <span class="nested-type"><code>number</code></span> <div class="nested-description">Paper left between the sides, mm (6)</div></li></ul></li></ul></details></td></tr><tr><td><code>center</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>A detail&#x27;s circle: its centre: [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>center_marks</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Centre marks and centre lines worked out from the model</td></tr><tr><td><code>direction</code><br><span class="optional-badge">Not required here</span></td><td><code>string | object</code></td><td>A base view&#x27;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {&quot;toward_eye&quot;: [x, y, z], &quot;x_axis&quot;: [x, y, z]} or {&quot;toward_eye&quot;, &quot;up&quot;} (a camera&#x27;s); the front when left out</td></tr><tr><td><code>flip</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>A section seen the other way<div class="field-notes">Default: <code>false</code></div></td></tr><tr><td><code>hatch</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>A section&#x27;s cut faces hatched</td></tr><tr><td><code>label</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Its label; &quot;&quot; for the default</td></tr><tr><td><code>label_move</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Its label moved by this on the sheet (a drag): [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>label_offset</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>letter</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A section&#x27;s or a detail&#x27;s letter</td></tr><tr><td><code>model_annotations</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>The model&#x27;s annotations it sees square on</td></tr><tr><td><code>move</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Moved by this (a drag): [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>place</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;number&gt;</code></td><td>Its anchor&#x27;s new place: [x, y] in sheet mm<div class="field-notes">minItems: <code>2</code><br>maxItems: <code>2</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number</code></span> </li></ul></details></td></tr><tr><td><code>radius</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>A detail&#x27;s circle: its radius on the sheet, mm</td></tr><tr><td><code>retrieved_dimensions</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>The sketch dimensions it sees square on</td></tr><tr><td><code>rotation</code><br><span class="optional-badge">Not required here</span></td><td><code>number</code></td><td>How far it is turned on the sheet, degrees counter-clockwise</td></tr><tr><td><code>scale</code><br><span class="optional-badge">Not required here</span></td><td><code>string | number</code></td><td>&quot;1:2&quot;, &quot;2:1&quot; or a positive number; &quot;parent&quot; for its parent&#x27;s; &quot;fit&quot; for one that fits the sheet (a base view&#x27;s)</td></tr><tr><td><code>side</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>A projected view&#x27;s side of its parent<div class="field-notes">Values: <code>&quot;right&quot;</code>, <code>&quot;left&quot;</code>, <code>&quot;above&quot;</code>, <code>&quot;below&quot;</code>, <code>&quot;above_right&quot;</code>, <code>&quot;above_left&quot;</code>, <code>&quot;below_right&quot;</code>, <code>&quot;below_left&quot;</code></div></td></tr><tr><td><code>style</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>How the view is drawn<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>hidden_lines</code> <span class="nested-type"><code>boolean</code></span> <div class="field-notes">Default: <code>false</code></div></li><li><code>polygonal</code> <span class="nested-type"><code>boolean</code></span> <div class="nested-description">Projected from a triangulation (quicker on large bodies)</div><div class="field-notes">Default: <code>false</code></div></li><li><code>shaded</code> <span class="nested-type"><code>boolean</code></span> <div class="field-notes">Default: <code>false</code></div></li><li><code>tangent_edges</code> <span class="nested-type"><code>boolean</code></span> <div class="field-notes">Default: <code>false</code></div></li></ul></details></td></tr><tr><td><code>subject</code><br><span class="optional-badge">Not required here</span></td><td><code>object</code></td><td>What a base view shows: {&quot;type&quot;: &quot;design&quot;} (the bodies shown now), {&quot;type&quot;: &quot;occurrence&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;} or {&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}]}<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>type</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="field-notes">Values: <code>&quot;design&quot;</code>, <code>&quot;occurrence&quot;</code>, <code>&quot;bodies&quot;</code></div></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;edit_drawing_view&quot;,
-    &quot;drawing&quot;: &quot;D1&quot;,
-    &quot;scale&quot;: &quot;1:1&quot;,
-    &quot;style&quot;: {
-      &quot;hidden_lines&quot;: true
-    },
-    &quot;view&quot;: 2
-  },
-  {
-    &quot;cmd&quot;: &quot;edit_drawing_view&quot;,
-    &quot;drawing&quot;: &quot;D1&quot;,
-    &quot;move&quot;: [
-      10,
-      0
-    ],
-    &quot;view&quot;: 1
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_drawing_view\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;edit_drawing_view&quot;,
-      &quot;drawing&quot;: &quot;D1&quot;,
-      &quot;scale&quot;: &quot;1:1&quot;,
-      &quot;style&quot;: {
-        &quot;hidden_lines&quot;: true
-      },
-      &quot;view&quot;: 2
-    },
-    {
-      &quot;cmd&quot;: &quot;edit_drawing_view&quot;,
-      &quot;drawing&quot;: &quot;D1&quot;,
-      &quot;move&quot;: [
-        10,
-        0
-      ],
-      &quot;view&quot;: 1
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;add_break&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;A break: two sheet points whose coordinates along direction bound the band taken out&quot;,
-      &quot;properties&quot;: {
-        &quot;direction&quot;: {
-          &quot;enum&quot;: [
-            &quot;horizontal&quot;,
-            &quot;vertical&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;from&quot;: {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;gap&quot;: {
-          &quot;description&quot;: &quot;Paper left between the sides, mm (6)&quot;,
-          &quot;type&quot;: &quot;number&quot;
-        },
-        &quot;to&quot;: {
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;maxItems&quot;: 2,
-          &quot;minItems&quot;: 2,
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;direction&quot;,
-        &quot;from&quot;,
-        &quot;to&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;aligned&quot;: {
-      &quot;description&quot;: &quot;Kept in line with its parent&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;breaks&quot;: {
-      &quot;description&quot;: &quot;The breaks, all of them (an empty list removes them)&quot;,
-      &quot;items&quot;: {
-        &quot;additionalProperties&quot;: false,
-        &quot;description&quot;: &quot;A break: two sheet points whose coordinates along direction bound the band taken out&quot;,
-        &quot;properties&quot;: {
-          &quot;direction&quot;: {
-            &quot;enum&quot;: [
-              &quot;horizontal&quot;,
-              &quot;vertical&quot;
-            ],
-            &quot;type&quot;: &quot;string&quot;
-          },
-          &quot;from&quot;: {
-            &quot;items&quot;: {
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;maxItems&quot;: 2,
-            &quot;minItems&quot;: 2,
-            &quot;type&quot;: &quot;array&quot;
-          },
-          &quot;gap&quot;: {
-            &quot;description&quot;: &quot;Paper left between the sides, mm (6)&quot;,
-            &quot;type&quot;: &quot;number&quot;
-          },
-          &quot;to&quot;: {
-            &quot;items&quot;: {
-              &quot;type&quot;: &quot;number&quot;
-            },
-            &quot;maxItems&quot;: 2,
-            &quot;minItems&quot;: 2,
-            &quot;type&quot;: &quot;array&quot;
-          }
-        },
-        &quot;required&quot;: [
-          &quot;direction&quot;,
-          &quot;from&quot;,
-          &quot;to&quot;
-        ],
-        &quot;type&quot;: &quot;object&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;center&quot;: {
-      &quot;description&quot;: &quot;A detail&#x27;s circle: its centre: [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;center_marks&quot;: {
-      &quot;description&quot;: &quot;Centre marks and centre lines worked out from the model&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;edit_drawing_view&quot;
-    },
-    &quot;direction&quot;: {
-      &quot;description&quot;: &quot;A base view&#x27;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&quot;toward_eye\&quot;: [x, y, z], \&quot;x_axis\&quot;: [x, y, z]} or {\&quot;toward_eye\&quot;, \&quot;up\&quot;} (a camera&#x27;s); the front when left out&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;object&quot;
-      ]
-    },
-    &quot;drawing&quot;: {
-      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;flip&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;A section seen the other way&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;hatch&quot;: {
-      &quot;description&quot;: &quot;A section&#x27;s cut faces hatched&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;label&quot;: {
-      &quot;description&quot;: &quot;Its label; \&quot;\&quot; for the default&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;label_move&quot;: {
-      &quot;description&quot;: &quot;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;label_offset&quot;: {
-      &quot;description&quot;: &quot;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;letter&quot;: {
-      &quot;description&quot;: &quot;A section&#x27;s or a detail&#x27;s letter&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;model_annotations&quot;: {
-      &quot;description&quot;: &quot;The model&#x27;s annotations it sees square on&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;move&quot;: {
-      &quot;description&quot;: &quot;Moved by this (a drag): [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;place&quot;: {
-      &quot;description&quot;: &quot;Its anchor&#x27;s new place: [x, y] in sheet mm&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;number&quot;
-      },
-      &quot;maxItems&quot;: 2,
-      &quot;minItems&quot;: 2,
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;radius&quot;: {
-      &quot;description&quot;: &quot;A detail&#x27;s circle: its radius on the sheet, mm&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;retrieved_dimensions&quot;: {
-      &quot;description&quot;: &quot;The sketch dimensions it sees square on&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    },
-    &quot;rotation&quot;: {
-      &quot;description&quot;: &quot;How far it is turned on the sheet, degrees counter-clockwise&quot;,
-      &quot;type&quot;: &quot;number&quot;
-    },
-    &quot;scale&quot;: {
-      &quot;description&quot;: &quot;\&quot;1:2\&quot;, \&quot;2:1\&quot; or a positive number; \&quot;parent\&quot; for its parent&#x27;s; \&quot;fit\&quot; for one that fits the sheet (a base view&#x27;s)&quot;,
-      &quot;type&quot;: [
-        &quot;string&quot;,
-        &quot;number&quot;
-      ]
-    },
-    &quot;side&quot;: {
-      &quot;description&quot;: &quot;A projected view&#x27;s side of its parent&quot;,
-      &quot;enum&quot;: [
-        &quot;right&quot;,
-        &quot;left&quot;,
-        &quot;above&quot;,
-        &quot;below&quot;,
-        &quot;above_right&quot;,
-        &quot;above_left&quot;,
-        &quot;below_right&quot;,
-        &quot;below_left&quot;
-      ],
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;style&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;How the view is drawn&quot;,
-      &quot;properties&quot;: {
-        &quot;hidden_lines&quot;: {
-          &quot;default&quot;: false,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;polygonal&quot;: {
-          &quot;default&quot;: false,
-          &quot;description&quot;: &quot;Projected from a triangulation (quicker on large bodies)&quot;,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;shaded&quot;: {
-          &quot;default&quot;: false,
-          &quot;type&quot;: &quot;boolean&quot;
-        },
-        &quot;tangent_edges&quot;: {
-          &quot;default&quot;: false,
-          &quot;type&quot;: &quot;boolean&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;subject&quot;: {
-      &quot;description&quot;: &quot;What a base view shows: {\&quot;type\&quot;: \&quot;design\&quot;} (the bodies shown now), {\&quot;type\&quot;: \&quot;occurrence\&quot;, \&quot;occurrence\&quot;: \&quot;O1/O4\&quot;} or {\&quot;type\&quot;: \&quot;bodies\&quot;, \&quot;bodies\&quot;: [{\&quot;body\&quot;: \&quot;F2.b0\&quot;, \&quot;occurrence\&quot;: \&quot;O1\&quot;}]}&quot;,
-      &quot;properties&quot;: {
-        &quot;type&quot;: {
-          &quot;enum&quot;: [
-            &quot;design&quot;,
-            &quot;occurrence&quot;,
-            &quot;bodies&quot;
-          ],
-          &quot;type&quot;: &quot;string&quot;
-        }
-      },
-      &quot;required&quot;: [
-        &quot;type&quot;
-      ],
-      &quot;type&quot;: &quot;object&quot;
-    },
-    &quot;view&quot;: {
-      &quot;description&quot;: &quot;The view by its id in the drawing (the drawing query lists them)&quot;,
-      &quot;minimum&quot;: 1,
-      &quot;type&quot;: &quot;integer&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;drawing&quot;,
-    &quot;view&quot;
-  ],
-  &quot;title&quot;: &quot;edit_drawing_view&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Drawings in the design</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>edit_drawing_view</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/edit_drawing_view.json">Native JSON</a>
+</p>
+<p>Drawings in the design</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/edit_drawing_view.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_drawing_view&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>edit_drawing_view</code></td>
-<td><code>drawing</code>, <code>view</code>, and what changes (below)</td>
-<td>undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_drawing_view&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The drawing: its id (D1) or name</td>
+			</tr>
+			<tr>
+					<td><code>view</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The view by its id in the drawing (the drawing query lists them); minimum: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>add_break</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A break: two sheet points whose coordinates along direction bound the band taken out</td>
+			</tr>
+			<tr>
+					<td><code>aligned</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Kept in line with its parent</td>
+			</tr>
+			<tr>
+					<td><code>breaks</code></td>
+					<td><code>array&lt;object&gt;</code></td>
+					<td>No</td>
+					<td>The breaks, all of them (an empty list removes them)</td>
+			</tr>
+			<tr>
+					<td><code>center</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>A detail&rsquo;s circle: its centre: [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>center_marks</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Centre marks and centre lines worked out from the model</td>
+			</tr>
+			<tr>
+					<td><code>direction</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>A base view&rsquo;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {&ldquo;toward_eye&rdquo;: [x, y, z], &ldquo;x_axis&rdquo;: [x, y, z]} or {&ldquo;toward_eye&rdquo;, &ldquo;up&rdquo;} (a camera&rsquo;s); the front when left out</td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>A section seen the other way; default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>hatch</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>A section&rsquo;s cut faces hatched</td>
+			</tr>
+			<tr>
+					<td><code>label</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its label; &quot;&quot; for the default</td>
+			</tr>
+			<tr>
+					<td><code>label_move</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Its label moved by this on the sheet (a drag): [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>label_offset</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>letter</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A section&rsquo;s or a detail&rsquo;s letter</td>
+			</tr>
+			<tr>
+					<td><code>model_annotations</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>The model&rsquo;s annotations it sees square on</td>
+			</tr>
+			<tr>
+					<td><code>move</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Moved by this (a drag): [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>place</code></td>
+					<td><code>array&lt;number&gt;</code></td>
+					<td>No</td>
+					<td>Its anchor&rsquo;s new place: [x, y] in sheet mm; minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>radius</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>A detail&rsquo;s circle: its radius on the sheet, mm</td>
+			</tr>
+			<tr>
+					<td><code>retrieved_dimensions</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>The sketch dimensions it sees square on</td>
+			</tr>
+			<tr>
+					<td><code>rotation</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>How far it is turned on the sheet, degrees counter-clockwise</td>
+			</tr>
+			<tr>
+					<td><code>scale</code></td>
+					<td><code>string | number</code></td>
+					<td>No</td>
+					<td>&ldquo;1:2&rdquo;, &ldquo;2:1&rdquo; or a positive number; &ldquo;parent&rdquo; for its parent&rsquo;s; &ldquo;fit&rdquo; for one that fits the sheet (a base view&rsquo;s)</td>
+			</tr>
+			<tr>
+					<td><code>side</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A projected view&rsquo;s side of its parent; enum: <code>[&quot;right&quot;, &quot;left&quot;, &quot;above&quot;, &quot;below&quot;, &quot;above_right&quot;, &quot;above_left&quot;, &quot;below_right&quot;, &quot;below_left&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>style</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>How the view is drawn</td>
+			</tr>
+			<tr>
+					<td><code>subject</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>What a base view shows: {&ldquo;type&rdquo;: &ldquo;design&rdquo;} (the bodies shown now), {&ldquo;type&rdquo;: &ldquo;occurrence&rdquo;, &ldquo;occurrence&rdquo;: &ldquo;O1/O4&rdquo;} or {&ldquo;type&rdquo;: &ldquo;bodies&rdquo;, &ldquo;bodies&rdquo;: [{&ldquo;body&rdquo;: &ldquo;F2.b0&rdquo;, &ldquo;occurrence&rdquo;: &ldquo;O1&rdquo;}]}</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Drawings in the design</h2>
-<p><strong>Projected once, inside the command</strong> (mitcad#1997). A view added or
+<h3 data-hextra-search-id="structure-add_break">Structure: <code>add_break</code><span class="hx:absolute hx:-mt-20" id="structure-add_break"></span>
+    <a href="#structure-add_break" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>direction</code> — <code>string</code> (required in this object): enum: <code>[&quot;horizontal&quot;, &quot;vertical&quot;]</code></li>
+<li><code>from</code> — <code>array&lt;number&gt;</code> (required in this object): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>gap</code> — <code>number</code>: Paper left between the sides, mm (6)</li>
+<li><code>to</code> — <code>array&lt;number&gt;</code> (required in this object): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-breaks">Structure: <code>breaks</code><span class="hx:absolute hx:-mt-20" id="structure-breaks"></span>
+    <a href="#structure-breaks" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code>: A break: two sheet points whose coordinates along direction bound the band taken out
+<ul>
+<li><code>direction</code> — <code>string</code> (required in this object): enum: <code>[&quot;horizontal&quot;, &quot;vertical&quot;]</code></li>
+<li><code>from</code> — <code>array&lt;number&gt;</code> (required in this object): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>gap</code> — <code>number</code>: Paper left between the sides, mm (6)</li>
+<li><code>to</code> — <code>array&lt;number&gt;</code> (required in this object): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-center">Structure: <code>center</code><span class="hx:absolute hx:-mt-20" id="structure-center"></span>
+    <a href="#structure-center" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-label_move">Structure: <code>label_move</code><span class="hx:absolute hx:-mt-20" id="structure-label_move"></span>
+    <a href="#structure-label_move" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-label_offset">Structure: <code>label_offset</code><span class="hx:absolute hx:-mt-20" id="structure-label_offset"></span>
+    <a href="#structure-label_offset" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-move">Structure: <code>move</code><span class="hx:absolute hx:-mt-20" id="structure-move"></span>
+    <a href="#structure-move" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-place">Structure: <code>place</code><span class="hx:absolute hx:-mt-20" id="structure-place"></span>
+    <a href="#structure-place" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-style">Structure: <code>style</code><span class="hx:absolute hx:-mt-20" id="structure-style"></span>
+    <a href="#structure-style" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>hidden_lines</code> — <code>boolean</code>: default: <code>false</code></li>
+<li><code>polygonal</code> — <code>boolean</code>: Projected from a triangulation (quicker on large bodies); default: <code>false</code></li>
+<li><code>shaded</code> — <code>boolean</code>: default: <code>false</code></li>
+<li><code>tangent_edges</code> — <code>boolean</code>: default: <code>false</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-subject">Structure: <code>subject</code><span class="hx:absolute hx:-mt-20" id="structure-subject"></span>
+    <a href="#structure-subject" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>type</code> — <code>string</code> (required in this object): enum: <code>[&quot;design&quot;, &quot;occurrence&quot;, &quot;bodies&quot;]</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_view&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;scale&#34;</span>: <span style="color:#e6db74">&#34;1:1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;style&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;hidden_lines&#34;</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_view&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;move&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_view\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_view&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;scale&#34;</span>: <span style="color:#e6db74">&#34;1:1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;style&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;hidden_lines&#34;</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_view&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;move&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;add_break&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;vertical&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;gap&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Paper left between the sides, mm (6)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;direction&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;from&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;to&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;aligned&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Kept in line with its parent&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;breaks&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The breaks, all of them (an empty list removes them)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A break: two sheet points whose coordinates along direction bound the band taken out&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;vertical&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;gap&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Paper left between the sides, mm (6)&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;direction&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;from&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;to&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A detail&#39;s circle: its centre: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center_marks&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Centre marks and centre lines worked out from the model&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_view&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;direction&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A base view&#39;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&#34;toward_eye\&#34;: [x, y, z], \&#34;x_axis\&#34;: [x, y, z]} or {\&#34;toward_eye\&#34;, \&#34;up\&#34;} (a camera&#39;s); the front when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The drawing: its id (D1) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A section seen the other way&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;hatch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A section&#39;s cut faces hatched&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;label&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its label; \&#34;\&#34; for the default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;label_move&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;label_offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;letter&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A section&#39;s or a detail&#39;s letter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;model_annotations&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The model&#39;s annotations it sees square on&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;move&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Moved by this (a drag): [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;place&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its anchor&#39;s new place: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;radius&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A detail&#39;s circle: its radius on the sheet, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;retrieved_dimensions&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch dimensions it sees square on&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rotation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far it is turned on the sheet, degrees counter-clockwise&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;scale&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;\&#34;1:2\&#34;, \&#34;2:1\&#34; or a positive number; \&#34;parent\&#34; for its parent&#39;s; \&#34;fit\&#34; for one that fits the sheet (a base view&#39;s)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;side&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A projected view&#39;s side of its parent&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;right&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;above&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;below&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;above_right&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;above_left&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;below_right&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;below_left&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;style&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How the view is drawn&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;hidden_lines&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;polygonal&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Projected from a triangulation (quicker on large bodies)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shaded&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;tangent_edges&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;subject&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What a base view shows: {\&#34;type\&#34;: \&#34;design\&#34;} (the bodies shown now), {\&#34;type\&#34;: \&#34;occurrence\&#34;, \&#34;occurrence\&#34;: \&#34;O1/O4\&#34;} or {\&#34;type\&#34;: \&#34;bodies\&#34;, \&#34;bodies\&#34;: [{\&#34;body\&#34;: \&#34;F2.b0\&#34;, \&#34;occurrence\&#34;: \&#34;O1\&#34;}]}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;design&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;bodies&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view by its id in the drawing (the drawing query lists them)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;drawing&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;view&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_view&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Drawings in the design</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_drawing_view</code></td>
+					<td><code>drawing</code>, <code>view</code>, and what changes (below)</td>
+					<td>undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="drawings-in-the-design">Drawings in the design<span class="hx:absolute hx:-mt-20" id="drawings-in-the-design"></span>
+    <a href="#drawings-in-the-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Projected once, inside the command</strong> (mitcad#1997). A view added or
 edited is projected at the scale it keeps inside its command:
-<code>add_drawing_view</code>, <code>edit_drawing_view</code> (all but a move or a label's
+<code>add_drawing_view</code>, <code>edit_drawing_view</code> (all but a move or a label&rsquo;s
 move) and <code>edit_drawing_sheet</code> (when its projection method turns views)
 work their sheet out before they keep it, so the <code>drawing</code> query after
-them takes every view from the cache, and the work is the command's job
-in the application (its progress after 400 ms, its Cancel). A base view's
+them takes every view from the cache, and the work is the command&rsquo;s job
+in the application (its progress after 400 ms, its Cancel). A base view&rsquo;s
 scale that fits the sheet (<code>&quot;fit&quot;</code>, left out, or <code>&quot;parent&quot;</code> on a base
 view) comes from the boxes of its bodies seen along it, not from a
 projection: the view is projected once, at that scale (only a kernel
-without bodies' boxes projects it first to measure it). In a job the
-kernel's projection is given up on a Cancel (OCCT's hidden-line removal
+without bodies&rsquo; boxes projects it first to measure it). In a job the
+kernel&rsquo;s projection is given up on a Cancel (OCCT&rsquo;s hidden-line removal
 looks at no progress, <code>core/ffi/src/kernel/abandon.rs</code>) and the command
 is refused (<code>the computation was canceled</code>), the drawing as it was; the
-kernel's time limit (300 s, <code>MITCAD_KERNEL_TIME_LIMIT</code>) gives a
+kernel&rsquo;s time limit (300 s, <code>MITCAD_KERNEL_TIME_LIMIT</code>) gives a
 projection up too, and the view is then not drawn (its <code>error</code>). For
-tests the job's delay (<code>RecomputeMonitor::set_test_delay</code>; the
-application's <code>MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000</code>)
+tests the job&rsquo;s delay (<code>RecomputeMonitor::set_test_delay</code>; the
+application&rsquo;s <code>MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000</code>)
 holds each projection that long, ending early on a cancel.</p>
 <p><strong>A drawing keeps what was put into it</strong> (mitcad#1293, GitHub #144).
 Visibility in the 3D view decides nothing a view draws: a view placed
 with the whole component (<code>design</code>, the default) records the bodies
 shown at that moment, each with its occurrence (none for the
-component's own bodies), so that hiding or showing in the 3D view later
+component&rsquo;s own bodies), so that hiding or showing in the 3D view later
 does not change it and a component added later does not appear in it;
 more comes in only by editing the view (<code>edit_drawing_view</code> with
-<code>subject</code>: the application's Shows list). <code>edit_drawing_view</code> with
+<code>subject</code>: the application&rsquo;s Shows list). <code>edit_drawing_view</code> with
 <code>&quot;subject&quot;: {&quot;type&quot;: &quot;design&quot;}</code> records what the 3D view shows then
-(the application's Update from Model; undo step <code>Update view 1 of Drawing1</code> when nothing else changes); with nothing of the component
+(the application&rsquo;s Update from Model; undo step <code>Update view 1 of Drawing1</code> when nothing else changes); with nothing of the component
 shown it is refused (<code>nothing of the design is shown in the 3D view: …</code>)
 and the view keeps its subject. Its projected, section and detail views
-follow, as they show their parent's subject. A recorded body or
+follow, as they show their parent&rsquo;s subject. A recorded body or
 occurrence that is deleted from the design leaves the view drawing the
-rest with a warning naming it (<code>warnings</code> of the view, <code>the occurrence O3 is gone</code>, <code>the body F9.b0 is gone</code>, and the sheet's <code>view 1: …</code>);
+rest with a warning naming it (<code>warnings</code> of the view, <code>the occurrence O3 is gone</code>, <code>the body F9.b0 is gone</code>, and the sheet&rsquo;s <code>view 1: …</code>);
 only a view with nothing of its subject left is not drawn (<code>error</code>).
 A design file written before mitcad#1293 has no <code>subject</code> on such views
 (the whole component, as the 3D view showed it): the first recompute
 after it is read pins each of them to the bodies shown then, no undo
 step and no change to save (a save writes the list), and the <code>recompute</code>
-command's answer has one <code>info</code> notice per drawing pinned (<code>Drawing1 now keeps what its views showed when the design was opened (2 bodies): hiding, showing or adding components no longer changes them</code>;
-<code>Document::take_drawing_notes</code>). The title block's material and mass are
-those of the bodies the drawing's views show (its component's shown
-bodies while it has no view). File › Export Drawing's layout records
+command&rsquo;s answer has one <code>info</code> notice per drawing pinned (<code>Drawing1 now keeps what its views showed when the design was opened (2 bodies): hiding, showing or adding components no longer changes them</code>;
+<code>Document::take_drawing_notes</code>). The title block&rsquo;s material and mass are
+those of the bodies the drawing&rsquo;s views show (its component&rsquo;s shown
+bodies while it has no view). File › Export Drawing&rsquo;s layout records
 its bodies where the 3D view shows them (wherever the design places
 them when nowhere).</p>
-<p><code>edit_drawing_view</code> takes <code>place</code> (the anchor's new place) or <code>move</code>
-(<code>[dx, dy]</code>, a drag), <code>scale</code> (<code>&quot;parent&quot;</code>: the parent's again; a base view, which has no
+<p><code>edit_drawing_view</code> takes <code>place</code> (the anchor&rsquo;s new place) or <code>move</code>
+(<code>[dx, dy]</code>, a drag), <code>scale</code> (<code>&quot;parent&quot;</code>: the parent&rsquo;s again; a base view, which has no
 parent, takes the one that fits the sheet, as <code>&quot;fit&quot;</code> does), <code>style</code>,
-<code>label</code> (<code>&quot;&quot;</code>: the default), a base view's <code>direction</code> and <code>subject</code>, a
-projected view's <code>side</code>, a section's <code>letter</code>, <code>hatch</code> and <code>flip</code>, a
-detail's <code>center</code> and <code>radius</code> (on the sheet) and <code>letter</code>, <code>breaks</code> (all
+<code>label</code> (<code>&quot;&quot;</code>: the default), a base view&rsquo;s <code>direction</code> and <code>subject</code>, a
+projected view&rsquo;s <code>side</code>, a section&rsquo;s <code>letter</code>, <code>hatch</code> and <code>flip</code>, a
+detail&rsquo;s <code>center</code> and <code>radius</code> (on the sheet) and <code>letter</code>, <code>breaks</code> (all
 of them, <code>[]</code> none) or <code>add_break</code>, and <code>aligned</code>. A view that moves
 takes the views that come from it along. A projected or section view is
 kept in line with its parent (<code>aligned</code>, true): one beside its parent
-keeps its parent's y, one above or below its x (a section the axis its
-view shares with the parent's; a view of a detail lines up with the
-detail's centre); <code>&quot;aligned&quot;: false</code> lets it go. A break:
-<code>{&quot;direction&quot;: &quot;horizontal&quot; | &quot;vertical&quot;, &quot;from&quot;: [x, y], &quot;to&quot;: [x, y], &quot;gap&quot;: 6}</code>, two sheet points whose coordinates along the view's x
+keeps its parent&rsquo;s y, one above or below its x (a section the axis its
+view shares with the parent&rsquo;s; a view of a detail lines up with the
+detail&rsquo;s centre); <code>&quot;aligned&quot;: false</code> lets it go. A break:
+<code>{&quot;direction&quot;: &quot;horizontal&quot; | &quot;vertical&quot;, &quot;from&quot;: [x, y], &quot;to&quot;: [x, y], &quot;gap&quot;: 6}</code>, two sheet points whose coordinates along the view&rsquo;s x
 (horizontal) or y (vertical) bound the band taken out; the two sides
 close up to <code>gap</code> millimetres of paper with a break line at each. A
-break is its own view's: the views in line with it keep their length.</p>
-<h2>Annotations on drawing views</h2>
-<p><strong>Views.</strong> <code>add_drawing_view</code> and <code>edit_drawing_view</code> take
+break is its own view&rsquo;s: the views in line with it keep their length.</p>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Views.</strong> <code>add_drawing_view</code> and <code>edit_drawing_view</code> take
 <code>center_marks</code> (on when a view is added: a centre mark on each circle
-the view sees end on that turns half way round at least, a half hole's
+the view sees end on that turns half way round at least, a half hole&rsquo;s
 too, concentric ones once, and a centreline on each round face it sees
-from the side whose ends do; inside a detail's circle, outside breaks
-and behind a section's plane only; a view without hidden lines marks only
+from the side whose ends do; inside a detail&rsquo;s circle, outside breaks
+and behind a section&rsquo;s plane only; a view without hidden lines marks only
 the circles and round faces it draws, not the holes the part hides, such
 as a cross hole seen from the side through a bar, mitcad#1286) and
 <code>retrieved_dimensions</code> (off: the
 dimensions of the sketches that shape the bodies the view shows (those
 of the features that made or name them, and of their components'
 features that neither make nor name a body), seen square on, where the
-view shows them (behind a section's plane, in a detail's circle, beside
-breaks), written by #702's engine; the root's drawings; not on pictorial
-views). A component's sketch dimensions are drawn where its occurrences
+view shows them (behind a section&rsquo;s plane, in a detail&rsquo;s circle, beside
+breaks), written by #702&rsquo;s engine; the root&rsquo;s drawings; not on pictorial
+views). A component&rsquo;s sketch dimensions are drawn where its occurrences
 put them: once for each placement of its bodies the view shows, through
-that occurrence's transform (mitcad#744; a sketch of the drawing's own
+that occurrence&rsquo;s transform (mitcad#744; a sketch of the drawing&rsquo;s own
 component that made a body of another component where it is), and the
 square-on test and the section, detail and break filters take them
-there; the sheet's <code>sketch_dimensions</code> place them the same way. A sketch
-dimension a view retrieves is not drawn again by the sheet's
-<code>sketch_dimensions</code>. A view's deletion takes its annotations along.</p>
-<h2>Drawing defaults, sketches, patterns and turned views</h2>
-<p><strong>A view turned on the sheet.</strong> <code>edit_drawing_view</code> takes <code>rotation</code>:
+there; the sheet&rsquo;s <code>sketch_dimensions</code> place them the same way. A sketch
+dimension a view retrieves is not drawn again by the sheet&rsquo;s
+<code>sketch_dimensions</code>. A view&rsquo;s deletion takes its annotations along.</p>
+<h2 data-hextra-search-id="drawing-defaults-sketches-patterns-and-turned-views">Drawing defaults, sketches, patterns and turned views<span class="hx:absolute hx:-mt-20" id="drawing-defaults-sketches-patterns-and-turned-views"></span>
+    <a href="#drawing-defaults-sketches-patterns-and-turned-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A view turned on the sheet.</strong> <code>edit_drawing_view</code> takes <code>rotation</code>:
 how far the view is turned on the sheet, degrees counter-clockwise
 (normalised to -180 to 180), about the middle of its box, which stays
 where it is (refused for a detail, which turns with its parent: <code>a detail turns with its parent</code>). Its x axis turns the other way about
 its direction to the eye (<code>DrawingSheet::axes</code>); a view from it takes
-its parent's axes as turned, so a projected view looks from its side of
+its parent&rsquo;s axes as turned, so a projected view looks from its side of
 the turned view, and a projected view turned on its own no longer keeps
 in line with its parent. An isometric view stays pictorial however it
-is turned. The <code>drawing</code> query gives each view's <code>rotation</code>; files its
-<code>rotation</code> (left out when 0). The view's group keeps its direction's id
+is turned. The <code>drawing</code> query gives each view&rsquo;s <code>rotation</code>; files its
+<code>rotation</code> (left out when 0). The view&rsquo;s group keeps its direction&rsquo;s id
 (<code>view-front</code>).</p>
-<h2>Cut sheets</h2>
-<p>The generic drawing commands work on a cut sheet's parts as on views:
+<h2 data-hextra-search-id="cut-sheets">Cut sheets<span class="hx:absolute hx:-mt-20" id="cut-sheets"></span>
+    <a href="#cut-sheets" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The generic drawing commands work on a cut sheet&rsquo;s parts as on views:
 <code>edit_drawing_view</code> with <code>place</code>, <code>move</code> or <code>rotation</code> (any other field
 is refused), <code>delete_drawing_view</code>, <code>edit_drawing</code> (its name),
 <code>delete_drawing</code>; <code>add_drawing_view</code> is refused. <code>export_drawing</code> with
 the cut sheet as <code>drawing</code> writes it as <code>export_cut_sheet</code> does, without
 labels.</p>
-<h2>The model's items in drawing views</h2>
-<p><strong>A view's <code>model_annotations</code></strong> (<code>add_drawing_view</code>, <code>edit_drawing_view</code>;
-off when left out; the <code>drawing</code> query's views and the file list it,
-left out when off): the model's shown annotations whose plane the view
-sees square on, each laid out by the drawing's engine (the same as the
-drawing's own annotations: its paper text height, its defaults, the
-drawing's decimals where the annotation has none) with the model's value,
+<h2 data-hextra-search-id="the-models-items-in-drawing-views">The model&rsquo;s items in drawing views<span class="hx:absolute hx:-mt-20" id="the-models-items-in-drawing-views"></span>
+    <a href="#the-models-items-in-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A view&rsquo;s <code>model_annotations</code></strong> (<code>add_drawing_view</code>, <code>edit_drawing_view</code>;
+off when left out; the <code>drawing</code> query&rsquo;s views and the file list it,
+left out when off): the model&rsquo;s shown annotations whose plane the view
+sees square on, each laid out by the drawing&rsquo;s engine (the same as the
+drawing&rsquo;s own annotations: its paper text height, its defaults, the
+drawing&rsquo;s decimals where the annotation has none) with the model&rsquo;s value,
 format, tolerance, letter, frame and words, worked out whenever the sheet
 is drawn, so they follow the model:</p>
 <ul>
@@ -590,29 +1479,32 @@ leader); an angle between its rays;</p>
 </li>
 <li>
 <p>a note, a material or process note and a hole callout a note on a
-leader to the arrow's point with the model's lines; a datum label a
+leader to the arrow&rsquo;s point with the model&rsquo;s lines; a datum label a
 datum label of its letter; a feature control frame a frame (one that
-stands under a dimension on a leader to that dimension's first point);</p>
+stands under a dimension on a leader to that dimension&rsquo;s first point);</p>
 </li>
 <li>
 <p>a hole callout (and a frame under it) where the view sees its hole end
 on, whatever its own plane.</p>
 </li>
 </ul>
-<h2>Curved outlines and extreme points on drawing views; labels moved</h2>
-<p><strong>A view's label moved.</strong> A section's label (<code>SECTION A-A</code>), a detail's
-(<code>DETAIL B (2:1)</code>) and any view's own <code>label</code> is drawn under the middle of
-the view's box, moved by the view's <code>label_offset</code> (sheet mm), which
+<h2 data-hextra-search-id="curved-outlines-and-extreme-points-on-drawing-views-labels-moved">Curved outlines and extreme points on drawing views; labels moved<span class="hx:absolute hx:-mt-20" id="curved-outlines-and-extreme-points-on-drawing-views-labels-moved"></span>
+    <a href="#curved-outlines-and-extreme-points-on-drawing-views-labels-moved" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A view&rsquo;s label moved.</strong> A section&rsquo;s label (<code>SECTION A-A</code>), a detail&rsquo;s
+(<code>DETAIL B (2:1)</code>) and any view&rsquo;s own <code>label</code> is drawn under the middle of
+the view&rsquo;s box, moved by the view&rsquo;s <code>label_offset</code> (sheet mm), which
 <code>edit_drawing_view</code> sets: <code>label_move</code> (a drag: added to it) or
 <code>label_offset</code> (where it goes; <code>[0, 0]</code> puts it back under the view; undo
 step <code>Move the label of view 2 of Drawing1</code> when nothing else changes).
-The offset is from the label's own place, so it moves with the view. The
-<code>drawing</code> query lists each view's <code>label_offset</code> (null when it was not
+The offset is from the label&rsquo;s own place, so it moves with the view. The
+<code>drawing</code> query lists each view&rsquo;s <code>label_offset</code> (null when it was not
 moved) and, on the sheet asked for, its <code>label_box</code> (on the sheet, where
-the application starts a drag). Files: a view's <code>label_offset</code>, left out
+the application starts a drag). Files: a view&rsquo;s <code>label_offset</code>, left out
 when none.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

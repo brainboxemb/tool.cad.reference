@@ -8,15 +8,122 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad appearances – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/appearances.html" itemprop="url" />
+<title>appearances – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Queries
+Native reference text Queries
+Query Fields Result appearances the library’s and the document’s appearances with their parameters (Appearances ) Commands &gt; Appearances The appearances query lists the library’s appearances in the application’s order, then the document’s: id, name, the parameters, library (true for the built-in ones), display_color (sRGB: the colour of the shaded view and exports; the base colour), class (its own, a library appearance’s by its id, else other; mitcad#1102), bodies (the uids of bodies that use it, also those not at the marker) and faces ({&#34;body&#34;, &#34;face&#34;} of faces that use it). Commands &gt; Textures &#34;data&#34; in a create_appearance or edit_appearance texture embeds the image: base64 of a PNG or JPEG file (checked by its first bytes; at most 32 MB). path then names the file it came from. The appearances query lists an embedded texture with &#34;embedded&#34;: true and &#34;image_sha256&#34; (the digest of the image file) instead of its data; that form sent back keeps the embedded image (&#34;embedded&#34;: true without data keeps the image the appearance has, or that of based_on for a new one; refused when there is none), so the application changes a texture’s size or rotation without sending the image again. A texture without data and embedded reads its file again. Commands &gt; Texture map sets Listing: the appearances query lists each embedded map image as the base colour’s, {&#34;path&#34;, &#34;embedded&#34;: true, &#34;image_sha256&#34;}, and source as given. That form sent back keeps the images. &#34;embedded&#34;: true with image_sha256 keeps the image of that digest the design embeds, also another appearance’s (so a set is reused without sending its images again; refused when the design has none of that digest); without image_sha256 it keeps the image of the same map of the texture it replaces (or of based_on). Commands &gt; Built-in wood and panel textures Listed as embedded images: the appearances query lists each image as &#34;embedded&#34;: true with its image_sha256, as a design’s embedded ones, path &lt;id&gt;-color.jpg, &lt;id&gt;-normal.jpg, &lt;id&gt;-roughness.jpg, and source {&#34;id&#34;: &#34;mitcad&#34;, &#34;asset&#34;: &#34;&lt;id&gt;&#34;, &#34;resolution&#34;: &#34;1k&#34;, &#34;license&#34;: &#34;MIT&#34;}; appearance_image gives the bytes. The query lists no image data for any appearance (the images are megabytes, and the application asks often). Import and export &gt; .f3d import with the timeline The result: file, design, items (timeline items), counts (items per outcome: parametric, partial, fallback, skipped) and report: per design parameters (imported, as values, renamed, skipped, mismatched), items (index, name, type, outcome, features, verified, note (the agents’ text, with the sketch’s ids) and note_message (the same in plain words, which the import report shows; mitcad#1741), component when not the root, geometric_deviation: the largest distance in mm beyond 0.001 mm at which a lookup of its decoded inputs took the replay’s geometry for the file’s, when one did; exact_retry when it was tried again on the file’s stored state before it: state, bodies (keep or replace), the replayed bodies kept and replaced and whether it matched there, mitcad#283), retry_question (item, answer: where the import asked about those bodies, and the answer), geometric_tolerance (the option used), history (states, built, matched, reached_end), bodies (each of the file’s stored solids with file_volume, the replayed body it matched, volume_difference, max_deviation, relative_difference; the last is missing when the boolean differences did not finish in time, were left out because every sample lay within 0.01 mm, or gave more than the deviations allow; file_faces and mitcad_faces, the faces of both, mitcad#1175), extra_bodies, warnings (among them one that names the final bodies that are not those stored in the file: a stored body the replay has none for, a volume more than 1e-6 relative or a number of faces other than the file’s, a replayed body the file does not store, mitcad#1175), components (components made, occurrences placed, external occurrences of other documents placed as occurrences of empty components, linked those of them filled from their documents’ files, placed_inside the captured positions inside them that placed copied occurrences, items per component), joints (joints that came in as joints, their fixed_sides and inserted_sides (on components of other documents), joints kept_as_built, as_built joints, joint origins, grounded occurrences, captured positions, skipped items), references (the documents the design refers to, below), appearances (below), stopped when the import was stopped, low_memory when it ran low on memory, and upright for a design modelled with another up direction (below)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/appearances.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad appearances">
+<meta property="og:title" content="appearances">
 <meta
   property="og:description"
   content="
     
-      
+      Queries · headless MCP
+Native JSON
+
+Queries
+Native reference text
+    Queries
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					appearances
+					
+					the library&rsquo;s and the document&rsquo;s appearances with their parameters (Appearances
+)
+			
+	
+
+Commands &gt; Appearances
+    
+The appearances query lists the library&rsquo;s appearances in the
+application&rsquo;s order, then the document&rsquo;s: id, name, the
+parameters, library (true for the built-in ones), display_color
+(sRGB: the colour of the shaded view and exports; the base colour),
+class (its own, a library appearance&rsquo;s by its id, else other;
+mitcad#1102),
+bodies (the uids of bodies that use it, also those not at the marker)
+and faces ({&quot;body&quot;, &quot;face&quot;} of faces that use it).
+
+Commands &gt; Textures
+    
+&quot;data&quot; in a create_appearance or edit_appearance texture embeds the
+image: base64 of a PNG or JPEG file (checked by its first bytes; at most
+32 MB). path then names the file it came from. The appearances query
+lists an embedded texture with &quot;embedded&quot;: true and &quot;image_sha256&quot;
+(the digest of the image file) instead of its data; that form sent back
+keeps the embedded image (&quot;embedded&quot;: true without data keeps the
+image the appearance has, or that of based_on for a new one; refused
+when there is none), so the application changes a texture&rsquo;s size or
+rotation without sending the image again. A texture without data and
+embedded reads its file again.
+
+Commands &gt; Texture map sets
+    
+Listing: the appearances query lists each embedded map image as
+the base colour&rsquo;s, {&quot;path&quot;, &quot;embedded&quot;: true, &quot;image_sha256&quot;}, and
+source as given. That form sent back keeps the images. &quot;embedded&quot;: true with image_sha256 keeps the image of that digest the design
+embeds, also another appearance&rsquo;s (so a set is reused without sending
+its images again; refused when the design has none of that digest);
+without image_sha256 it keeps the image of the same map of the
+texture it replaces (or of based_on).
+
+Commands &gt; Built-in wood and panel textures
+    
+Listed as embedded images: the appearances query lists each image
+as &quot;embedded&quot;: true with its image_sha256, as a design&rsquo;s embedded
+ones, path &lt;id&gt;-color.jpg, &lt;id&gt;-normal.jpg, &lt;id&gt;-roughness.jpg,
+and source {&quot;id&quot;: &quot;mitcad&quot;, &quot;asset&quot;: &quot;&lt;id&gt;&quot;, &quot;resolution&quot;: &quot;1k&quot;, &quot;license&quot;: &quot;MIT&quot;}; appearance_image gives the bytes. The query lists
+no image data for any appearance (the images are megabytes, and the
+application asks often).
+
+Import and export &gt; .f3d import with the timeline
+    The result: file, design, items (timeline items), counts (items
+per outcome: parametric, partial, fallback, skipped) and
+report: per design parameters (imported, as values, renamed,
+skipped, mismatched), items (index, name, type, outcome,
+features, verified, note (the agents&rsquo; text, with the sketch&rsquo;s ids)
+and note_message (the same in plain words, which the import report
+shows; mitcad#1741), component when not the root,
+geometric_deviation: the largest distance in mm beyond 0.001 mm at
+which a lookup of its decoded inputs took the replay&rsquo;s geometry for the
+file&rsquo;s, when one did; exact_retry when it was tried again on the
+file&rsquo;s stored state before it: state, bodies (keep or replace),
+the replayed bodies kept and replaced and whether it matched
+there, mitcad#283), retry_question (item, answer: where the
+import asked about those bodies, and the answer), geometric_tolerance
+(the option used),
+history (states, built, matched, reached_end), bodies (each
+of the file&rsquo;s stored solids with file_volume, the replayed body it
+matched, volume_difference, max_deviation, relative_difference;
+the last is missing when the boolean differences did not finish in
+time, were left out because every sample lay within 0.01 mm, or gave
+more than the deviations allow; file_faces and mitcad_faces, the
+faces of both, mitcad#1175),
+extra_bodies, warnings (among them one that names the final bodies
+that are not those stored in the file: a stored body the replay has none
+for, a volume more than 1e-6 relative or a number of faces other than
+the file&rsquo;s, a replayed body the file does not store, mitcad#1175),
+components (components made,
+occurrences placed, external occurrences of other documents placed
+as occurrences of empty components, linked those of them filled from their
+documents&rsquo; files, placed_inside the captured positions inside them
+that placed copied occurrences, items per component), joints
+(joints that came in as joints, their fixed_sides and
+inserted_sides (on components of other documents), joints
+kept_as_built, as_built joints, joint origins, grounded
+occurrences, captured positions, skipped items), references (the
+documents the design refers to, below), appearances (below), stopped
+when the import was stopped, low_memory when it ran low on memory, and
+upright for a design modelled with another up direction (below).
     
   ">
 <meta
@@ -29,12 +136,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad appearances">
+	<meta itemprop="name" content="appearances">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Queries
+Native reference text Queries
+Query Fields Result appearances the library’s and the document’s appearances with their parameters (Appearances ) Commands &gt; Appearances The appearances query lists the library’s appearances in the application’s order, then the document’s: id, name, the parameters, library (true for the built-in ones), display_color (sRGB: the colour of the shaded view and exports; the base colour), class (its own, a library appearance’s by its id, else other; mitcad#1102), bodies (the uids of bodies that use it, also those not at the marker) and faces ({&#34;body&#34;, &#34;face&#34;} of faces that use it). Commands &gt; Textures &#34;data&#34; in a create_appearance or edit_appearance texture embeds the image: base64 of a PNG or JPEG file (checked by its first bytes; at most 32 MB). path then names the file it came from. The appearances query lists an embedded texture with &#34;embedded&#34;: true and &#34;image_sha256&#34; (the digest of the image file) instead of its data; that form sent back keeps the embedded image (&#34;embedded&#34;: true without data keeps the image the appearance has, or that of based_on for a new one; refused when there is none), so the application changes a texture’s size or rotation without sending the image again. A texture without data and embedded reads its file again. Commands &gt; Texture map sets Listing: the appearances query lists each embedded map image as the base colour’s, {&#34;path&#34;, &#34;embedded&#34;: true, &#34;image_sha256&#34;}, and source as given. That form sent back keeps the images. &#34;embedded&#34;: true with image_sha256 keeps the image of that digest the design embeds, also another appearance’s (so a set is reused without sending its images again; refused when the design has none of that digest); without image_sha256 it keeps the image of the same map of the texture it replaces (or of based_on). Commands &gt; Built-in wood and panel textures Listed as embedded images: the appearances query lists each image as &#34;embedded&#34;: true with its image_sha256, as a design’s embedded ones, path &lt;id&gt;-color.jpg, &lt;id&gt;-normal.jpg, &lt;id&gt;-roughness.jpg, and source {&#34;id&#34;: &#34;mitcad&#34;, &#34;asset&#34;: &#34;&lt;id&gt;&#34;, &#34;resolution&#34;: &#34;1k&#34;, &#34;license&#34;: &#34;MIT&#34;}; appearance_image gives the bytes. The query lists no image data for any appearance (the images are megabytes, and the application asks often). Import and export &gt; .f3d import with the timeline The result: file, design, items (timeline items), counts (items per outcome: parametric, partial, fallback, skipped) and report: per design parameters (imported, as values, renamed, skipped, mismatched), items (index, name, type, outcome, features, verified, note (the agents’ text, with the sketch’s ids) and note_message (the same in plain words, which the import report shows; mitcad#1741), component when not the root, geometric_deviation: the largest distance in mm beyond 0.001 mm at which a lookup of its decoded inputs took the replay’s geometry for the file’s, when one did; exact_retry when it was tried again on the file’s stored state before it: state, bodies (keep or replace), the replayed bodies kept and replaced and whether it matched there, mitcad#283), retry_question (item, answer: where the import asked about those bodies, and the answer), geometric_tolerance (the option used), history (states, built, matched, reached_end), bodies (each of the file’s stored solids with file_volume, the replayed body it matched, volume_difference, max_deviation, relative_difference; the last is missing when the boolean differences did not finish in time, were left out because every sample lay within 0.01 mm, or gave more than the deviations allow; file_faces and mitcad_faces, the faces of both, mitcad#1175), extra_bodies, warnings (among them one that names the final bodies that are not those stored in the file: a stored body the replay has none for, a volume more than 1e-6 relative or a number of faces other than the file’s, a replayed body the file does not store, mitcad#1175), components (components made, occurrences placed, external occurrences of other documents placed as occurrences of empty components, linked those of them filled from their documents’ files, placed_inside the captured positions inside them that placed copied occurrences, items per component), joints (joints that came in as joints, their fixed_sides and inserted_sides (on components of other documents), joints kept_as_built, as_built joints, joint origins, grounded occurrences, captured positions, skipped items), references (the documents the design refers to, below), appearances (below), stopped when the import was stopped, low_memory when it ran low on memory, and upright for a design modelled with another up direction (below).">
+	<meta itemprop="wordCount" content="2506">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad appearances">
+	<meta name="twitter:title" content="appearances">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Queries
+Native reference text Queries
+Query Fields Result appearances the library’s and the document’s appearances with their parameters (Appearances ) Commands &gt; Appearances The appearances query lists the library’s appearances in the application’s order, then the document’s: id, name, the parameters, library (true for the built-in ones), display_color (sRGB: the colour of the shaded view and exports; the base colour), class (its own, a library appearance’s by its id, else other; mitcad#1102), bodies (the uids of bodies that use it, also those not at the marker) and faces ({&#34;body&#34;, &#34;face&#34;} of faces that use it). Commands &gt; Textures &#34;data&#34; in a create_appearance or edit_appearance texture embeds the image: base64 of a PNG or JPEG file (checked by its first bytes; at most 32 MB). path then names the file it came from. The appearances query lists an embedded texture with &#34;embedded&#34;: true and &#34;image_sha256&#34; (the digest of the image file) instead of its data; that form sent back keeps the embedded image (&#34;embedded&#34;: true without data keeps the image the appearance has, or that of based_on for a new one; refused when there is none), so the application changes a texture’s size or rotation without sending the image again. A texture without data and embedded reads its file again. Commands &gt; Texture map sets Listing: the appearances query lists each embedded map image as the base colour’s, {&#34;path&#34;, &#34;embedded&#34;: true, &#34;image_sha256&#34;}, and source as given. That form sent back keeps the images. &#34;embedded&#34;: true with image_sha256 keeps the image of that digest the design embeds, also another appearance’s (so a set is reused without sending its images again; refused when the design has none of that digest); without image_sha256 it keeps the image of the same map of the texture it replaces (or of based_on). Commands &gt; Built-in wood and panel textures Listed as embedded images: the appearances query lists each image as &#34;embedded&#34;: true with its image_sha256, as a design’s embedded ones, path &lt;id&gt;-color.jpg, &lt;id&gt;-normal.jpg, &lt;id&gt;-roughness.jpg, and source {&#34;id&#34;: &#34;mitcad&#34;, &#34;asset&#34;: &#34;&lt;id&gt;&#34;, &#34;resolution&#34;: &#34;1k&#34;, &#34;license&#34;: &#34;MIT&#34;}; appearance_image gives the bytes. The query lists no image data for any appearance (the images are megabytes, and the application asks often). Import and export &gt; .f3d import with the timeline The result: file, design, items (timeline items), counts (items per outcome: parametric, partial, fallback, skipped) and report: per design parameters (imported, as values, renamed, skipped, mismatched), items (index, name, type, outcome, features, verified, note (the agents’ text, with the sketch’s ids) and note_message (the same in plain words, which the import report shows; mitcad#1741), component when not the root, geometric_deviation: the largest distance in mm beyond 0.001 mm at which a lookup of its decoded inputs took the replay’s geometry for the file’s, when one did; exact_retry when it was tried again on the file’s stored state before it: state, bodies (keep or replace), the replayed bodies kept and replaced and whether it matched there, mitcad#283), retry_question (item, answer: where the import asked about those bodies, and the answer), geometric_tolerance (the option used), history (states, built, matched, reached_end), bodies (each of the file’s stored solids with file_volume, the replayed body it matched, volume_difference, max_deviation, relative_difference; the last is missing when the boolean differences did not finish in time, were left out because every sample lay within 0.01 mm, or gave more than the deviations allow; file_faces and mitcad_faces, the faces of both, mitcad#1175), extra_bodies, warnings (among them one that names the final bodies that are not those stored in the file: a stored body the replay has none for, a volume more than 1e-6 relative or a number of faces other than the file’s, a replayed body the file does not store, mitcad#1175), components (components made, occurrences placed, external occurrences of other documents placed as occurrences of empty components, linked those of them filled from their documents’ files, placed_inside the captured positions inside them that placed copied occurrences, items per component), joints (joints that came in as joints, their fixed_sides and inserted_sides (on components of other documents), joints kept_as_built, as_built joints, joint origins, grounded occurrences, captured positions, skipped items), references (the documents the design refers to, below), appearances (below), stopped when the import was stopped, low_memory when it ran low on memory, and upright for a design modelled with another up direction (below).">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,37 +259,92 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="appearances.json">Native JSON</a></nav><h1>appearances</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries" aria-current="true"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>appearances</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/queries/appearances.json">Native JSON</a>
+</p>
+<p>Queries</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Queries</p>
 <table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>appearances</code></td>
-<td></td>
-<td>the library's and the document's appearances with their parameters (<a href="#appearances">Appearances</a>)</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>appearances</code></td>
+					<td></td>
+					<td>the library&rsquo;s and the document&rsquo;s appearances with their parameters (<a href="#appearances">Appearances</a>
+)</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Commands &gt; Appearances</h3>
-<ul>
-<li>The <code>appearances</code> query lists the library's appearances in the
-application's order, then the document's: <code>id</code>, <code>name</code>, the
+<h3 data-hextra-search-id="commands--appearances">Commands &gt; Appearances<span class="hx:absolute hx:-mt-20" id="commands--appearances"></span>
+    <a href="#commands--appearances" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>The <code>appearances</code> query lists the library&rsquo;s appearances in the
+application&rsquo;s order, then the document&rsquo;s: <code>id</code>, <code>name</code>, the
 parameters, <code>library</code> (true for the built-in ones), <code>display_color</code>
 (sRGB: the colour of the shaded view and exports; the base colour),
-<code>class</code> (its own, a library appearance's by its id, else <code>other</code>;
+<code>class</code> (its own, a library appearance&rsquo;s by its id, else <code>other</code>;
 mitcad#1102),
 <code>bodies</code> (the uids of bodies that use it, also those not at the marker)
 and <code>faces</code> (<code>{&quot;body&quot;, &quot;face&quot;}</code> of faces that use it).</li>
 </ul>
-<h3>Commands &gt; Textures</h3>
-<ul>
+<h3 data-hextra-search-id="commands--textures">Commands &gt; Textures<span class="hx:absolute hx:-mt-20" id="commands--textures"></span>
+    <a href="#commands--textures" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>&quot;data&quot;</code> in a <code>create_appearance</code> or <code>edit_appearance</code> texture embeds the
 image: base64 of a PNG or JPEG file (checked by its first bytes; at most
 32 MB). <code>path</code> then names the file it came from. The <code>appearances</code> query
@@ -181,47 +352,47 @@ lists an embedded texture with <code>&quot;embedded&quot;: true</code> and <code
 (the digest of the image file) instead of its data; that form sent back
 keeps the embedded image (<code>&quot;embedded&quot;: true</code> without <code>data</code> keeps the
 image the appearance has, or that of <code>based_on</code> for a new one; refused
-when there is none), so the application changes a texture's size or
+when there is none), so the application changes a texture&rsquo;s size or
 rotation without sending the image again. A texture without <code>data</code> and
 <code>embedded</code> reads its file again.</li>
 </ul>
-<h3>Commands &gt; Texture map sets</h3>
-<ul>
+<h3 data-hextra-search-id="commands--texture-map-sets">Commands &gt; Texture map sets<span class="hx:absolute hx:-mt-20" id="commands--texture-map-sets"></span>
+    <a href="#commands--texture-map-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><strong>Listing:</strong> the <code>appearances</code> query lists each embedded map image as
-the base colour's, <code>{&quot;path&quot;, &quot;embedded&quot;: true, &quot;image_sha256&quot;}</code>, and
+the base colour&rsquo;s, <code>{&quot;path&quot;, &quot;embedded&quot;: true, &quot;image_sha256&quot;}</code>, and
 <code>source</code> as given. That form sent back keeps the images. <code>&quot;embedded&quot;: true</code> with <code>image_sha256</code> keeps the image of that digest the design
-embeds, also another appearance's (so a set is reused without sending
+embeds, also another appearance&rsquo;s (so a set is reused without sending
 its images again; refused when the design has none of that digest);
 without <code>image_sha256</code> it keeps the image of the same map of the
 texture it replaces (or of <code>based_on</code>).</li>
 </ul>
-<h3>Commands &gt; Built-in wood and panel textures</h3>
-<ul>
+<h3 data-hextra-search-id="commands--built-in-wood-and-panel-textures">Commands &gt; Built-in wood and panel textures<span class="hx:absolute hx:-mt-20" id="commands--built-in-wood-and-panel-textures"></span>
+    <a href="#commands--built-in-wood-and-panel-textures" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><strong>Listed as embedded images:</strong> the <code>appearances</code> query lists each image
-as <code>&quot;embedded&quot;: true</code> with its <code>image_sha256</code>, as a design's embedded
+as <code>&quot;embedded&quot;: true</code> with its <code>image_sha256</code>, as a design&rsquo;s embedded
 ones, <code>path</code> <code>&lt;id&gt;-color.jpg</code>, <code>&lt;id&gt;-normal.jpg</code>, <code>&lt;id&gt;-roughness.jpg</code>,
 and <code>source</code> <code>{&quot;id&quot;: &quot;mitcad&quot;, &quot;asset&quot;: &quot;&lt;id&gt;&quot;, &quot;resolution&quot;: &quot;1k&quot;, &quot;license&quot;: &quot;MIT&quot;}</code>; <code>appearance_image</code> gives the bytes. The query lists
 no image data for any appearance (the images are megabytes, and the
 application asks often).</li>
 </ul>
-<h3>Import and export &gt; .f3d import with the timeline</h3>
-<p>The result: <code>file</code>, <code>design</code>, <code>items</code> (timeline items), <code>counts</code> (items
+<h3 data-hextra-search-id="import-and-export--f3d-import-with-the-timeline">Import and export &gt; .f3d import with the timeline<span class="hx:absolute hx:-mt-20" id="import-and-export--f3d-import-with-the-timeline"></span>
+    <a href="#import-and-export--f3d-import-with-the-timeline" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The result: <code>file</code>, <code>design</code>, <code>items</code> (timeline items), <code>counts</code> (items
 per outcome: <code>parametric</code>, <code>partial</code>, <code>fallback</code>, <code>skipped</code>) and
 <code>report</code>: per design <code>parameters</code> (imported, as values, renamed,
 skipped, mismatched), <code>items</code> (<code>index</code>, <code>name</code>, <code>type</code>, <code>outcome</code>,
-<code>features</code>, <code>verified</code>, <code>note</code> (the agents' text, with the sketch's ids)
+<code>features</code>, <code>verified</code>, <code>note</code> (the agents&rsquo; text, with the sketch&rsquo;s ids)
 and <code>note_message</code> (the same in plain words, which the import report
 shows; mitcad#1741), <code>component</code> when not the root,
 <code>geometric_deviation</code>: the largest distance in mm beyond 0.001 mm at
-which a lookup of its decoded inputs took the replay's geometry for the
-file's, when one did; <code>exact_retry</code> when it was tried again on the
-file's stored state before it: <code>state</code>, <code>bodies</code> (<code>keep</code> or <code>replace</code>),
+which a lookup of its decoded inputs took the replay&rsquo;s geometry for the
+file&rsquo;s, when one did; <code>exact_retry</code> when it was tried again on the
+file&rsquo;s stored state before it: <code>state</code>, <code>bodies</code> (<code>keep</code> or <code>replace</code>),
 the replayed bodies <code>kept</code> and <code>replaced</code> and whether it <code>matched</code>
 there, mitcad#283), <code>retry_question</code> (<code>item</code>, <code>answer</code>: where the
 import asked about those bodies, and the answer), <code>geometric_tolerance</code>
 (the option used),
 <code>history</code> (<code>states</code>, <code>built</code>, <code>matched</code>, <code>reached_end</code>), <code>bodies</code> (each
-of the file's stored solids with <code>file_volume</code>, the replayed body it
+of the file&rsquo;s stored solids with <code>file_volume</code>, the replayed body it
 matched, <code>volume_difference</code>, <code>max_deviation</code>, <code>relative_difference</code>;
 the last is missing when the boolean differences did not finish in
 time, were left out because every sample lay within 0.01 mm, or gave
@@ -230,11 +401,11 @@ faces of both, mitcad#1175),
 <code>extra_bodies</code>, <code>warnings</code> (among them one that names the final bodies
 that are not those stored in the file: a stored body the replay has none
 for, a volume more than 1e-6 relative or a number of faces other than
-the file's, a replayed body the file does not store, mitcad#1175),
+the file&rsquo;s, a replayed body the file does not store, mitcad#1175),
 <code>components</code> (<code>components</code> made,
 <code>occurrences</code> placed, <code>external</code> occurrences of other documents placed
 as occurrences of empty components, <code>linked</code> those of them filled from their
-documents' files, <code>placed_inside</code> the captured positions inside them
+documents&rsquo; files, <code>placed_inside</code> the captured positions inside them
 that placed copied occurrences, <code>items</code> per component), <code>joints</code>
 (<code>joints</code> that came in as joints, their <code>fixed_sides</code> and
 <code>inserted_sides</code> (on components of other documents), joints
@@ -243,47 +414,47 @@ occurrences, captured <code>positions</code>, <code>skipped</code> items), <code
 documents the design refers to, below), <code>appearances</code> (below), <code>stopped</code>
 when the import was stopped, <code>low_memory</code> when it ran low on memory, and
 <code>upright</code> for a design modelled with another up direction (below).</p>
-<h4>Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file</h4>
-<p>The report's <code>appearances</code>: <code>bodies</code>, <code>bodies_set</code> (the stored design's
-solids, and those whose replayed body got the file's appearance),
+<h4 data-hextra-search-id="import-and-export--f3d-import-with-the-timeline--appearances-and-materials-of-the-file">Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file<span class="hx:absolute hx:-mt-20" id="import-and-export--f3d-import-with-the-timeline--appearances-and-materials-of-the-file"></span>
+    <a href="#import-and-export--f3d-import-with-the-timeline--appearances-and-materials-of-the-file" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The report&rsquo;s <code>appearances</code>: <code>bodies</code>, <code>bodies_set</code> (the stored design&rsquo;s
+solids, and those whose replayed body got the file&rsquo;s appearance),
 <code>faces</code>, <code>faces_set</code>, <code>materials</code>, <code>materials_set</code>, <code>overrides</code>,
 <code>overrides_set</code>, <code>not_in_design</code> (body records of bodies the stored
-design does not hold: a snapshot blob's copies of bodies the history
+design does not hold: a snapshot blob&rsquo;s copies of bodies the history
 holds, bodies taken by later operations), <code>hidden</code> and <code>hidden_set</code> (the
-file's bodies whose light bulb is off, and those hidden, mitcad#1175;
+file&rsquo;s bodies whose light bulb is off, and those hidden, mitcad#1175;
 left out when none),
 <code>appearances</code> (each made: <code>id</code>, <code>name</code>, <code>asset</code>, <code>schema</code>, <code>preset</code>,
-<code>base_color</code>, <code>notes</code> on what MitCad's parameters do not hold —
+<code>base_color</code>, <code>notes</code> on what MitCad&rsquo;s parameters do not hold —
 translucency, emission, bump maps — and <code>texture</code>: the image the colour
 comes from with its <code>size</code> and <code>offset</code> in mm and <code>rotation</code>, which the
 file does not hold, and <code>maps</code>: the images of its other maps by
-MitCad's map name, <code>roughness</code>, <code>normal</code>, <code>bump</code>, <code>cutout</code>, mitcad#313,
+MitCad&rsquo;s map name, <code>roughness</code>, <code>normal</code>, <code>bump</code>, <code>cutout</code>, mitcad#313,
 which it does not hold either, so no texture set is made from them), <code>physical_materials</code> (<code>asset</code>, <code>preset</code>, <code>name</code>,
 <code>category</code>, <code>classification</code>, <code>density</code> kg/m³, <code>mitcad</code>, <code>bodies</code>) and
 <code>gaps</code> (what did not come in, and why). The readable report gives a line
 <code>appearances: bodies x/y, faces x/y, …</code>. Left out when the file has none.</p>
-<h3>Import and export &gt; FreeCAD import (.FCStd)</h3>
-<p>What the document gets:</p>
+<h3 data-hextra-search-id="import-and-export--freecad-import-fcstd">Import and export &gt; FreeCAD import (.FCStd)<span class="hx:absolute hx:-mt-20" id="import-and-export--freecad-import-fcstd"></span>
+    <a href="#import-and-export--freecad-import-fcstd" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>What the document gets:</p>
 <ul>
 <li>Colours (mitcad#793), of stored bodies and of those the history makes
-alike: each colour of FreeCAD's view (0.21 <code>ShapeColor</code>, <code>Transparency</code>
+alike: each colour of FreeCAD&rsquo;s view (0.21 <code>ShapeColor</code>, <code>Transparency</code>
 and <code>DiffuseColor</code> per face; 1.0 <code>ShapeAppearance</code>, one material or one
 per face) is one document appearance, <code>FreeCAD colour &lt;r&gt; &lt;g&gt; &lt;b&gt;</code> (with
 its opacity when not opaque), made once however many bodies and faces
-have it (<code>appearances</code> in the report). A body gets its object's colour
-(with colours per face the one most faces have), FreeCAD's default grey
-none; a face of another colour gets that colour's appearance
-(<code>set_face_appearance</code>): on a stored body the face at FreeCAD's index,
+have it (<code>appearances</code> in the report). A body gets its object&rsquo;s colour
+(with colours per face the one most faces have), FreeCAD&rsquo;s default grey
+none; a face of another colour gets that colour&rsquo;s appearance
+(<code>set_face_appearance</code>): on a stored body the face at FreeCAD&rsquo;s index,
 on a rebuilt one (also one ending in a fallback) the face of the same
-geometry, found as references are; faces not found (merged by FreeCAD's
-<code>Refine</code>) are counted in a warning. The report's bodies give
+geometry, found as references are; faces not found (merged by FreeCAD&rsquo;s
+<code>Refine</code>) are counted in a warning. The report&rsquo;s bodies give
 <code>appearance</code> and <code>face_appearances</code>. No physical materials.</li>
 </ul>
-<h3>Import and export &gt; IFC import</h3>
-<p>The command's result: <code>file</code>, <code>products</code>, <code>bodies</code> and <code>report</code>:
+<h3 data-hextra-search-id="import-and-export--ifc-import">Import and export &gt; IFC import<span class="hx:absolute hx:-mt-20" id="import-and-export--ifc-import"></span>
+    <a href="#import-and-export--ifc-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The command&rsquo;s result: <code>file</code>, <code>products</code>, <code>bodies</code> and <code>report</code>:
 <code>format</code> (<code>ifc</code>), <code>file</code>, <code>schema</code> (<code>IFC2X3</code>, <code>IFC4</code>, <code>IFC4X3</code>),
 <code>schema_name</code>, <code>view_definition</code>, <code>originating_system</code>, <code>project</code>,
-<code>length_unit</code>, <code>angle_unit</code>, <code>units</code> (the document's units when set),
+<code>length_unit</code>, <code>angle_unit</code>, <code>units</code> (the document&rsquo;s units when set),
 <code>products</code> (each: <code>id</code>, <code>global_id</code>, <code>kind</code>, <code>class</code>, <code>name</code>,
 <code>outcome</code>, <code>component</code>, <code>bodies</code>, <code>occurrences</code>, <code>features</code>,
 <code>parametric</code> and <code>stored</code> (item kinds), <code>volume</code>, <code>quantity</code>,
@@ -291,14 +462,14 @@ geometry, found as references are; faces not found (merged by FreeCAD's
 <code>maps</code> (each: <code>map</code>, <code>name</code>, <code>component</code>, <code>occurrences</code>, <code>bodies</code>,
 <code>volume</code>, <code>notes</code>), <code>components</code>, <code>storey_planes</code>, <code>grid_axes</code>,
 <code>appearances</code>, <code>features</code>, <code>bodies</code>, <code>quantities</code> (<code>compared</code>, <code>agree</code>,
-<code>worst</code>, <code>differ</code>), <code>total_volume</code> (mm³, each map's bodies counted once
+<code>worst</code>, <code>differ</code>), <code>total_volume</code> (mm³, each map&rsquo;s bodies counted once
 per occurrence), <code>warnings</code>, <code>low_memory</code>, <code>seconds</code>, <code>read_seconds</code>,
 <code>instances</code>, <code>left_out_instances</code>, <code>text_report</code>.</p>
-<h3>Import and export &gt; .rvt import</h3>
-<p>The command's result: <code>file</code>, <code>design</code> (the family's name, else the
-file's), <code>bodies</code> and <code>report</code>: <code>format</code> (<code>rvt</code> or <code>rfa</code>), <code>kind</code>
+<h3 data-hextra-search-id="import-and-export--rvt-import">Import and export &gt; .rvt import<span class="hx:absolute hx:-mt-20" id="import-and-export--rvt-import"></span>
+    <a href="#import-and-export--rvt-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The command&rsquo;s result: <code>file</code>, <code>design</code> (the family&rsquo;s name, else the
+file&rsquo;s), <code>bodies</code> and <code>report</code>: <code>format</code> (<code>rvt</code> or <code>rfa</code>), <code>kind</code>
 (<code>project</code>, <code>family</code>), <code>release</code> and <code>build</code> (from <code>BasicFileInfo</code>),
-<code>family</code> and <code>family_categories</code> (a family's <code>PartAtom</code>),
+<code>family</code> and <code>family_categories</code> (a family&rsquo;s <code>PartAtom</code>),
 <code>external_files</code> (linked models and other files by name: <code>name</code>, <code>kind</code>,
 <code>element</code>), <code>preview</code> (<code>bytes</code>, <code>size</code>), <code>schema</code> (<code>classes</code>,
 <code>id_width</code>, <code>unknown_encodings</code>), <code>elements</code> (<code>declared</code>,
@@ -308,7 +479,7 @@ file's), <code>bodies</code> and <code>report</code>: <code>format</code> (<code
 <code>features</code>, <code>bodies</code>, <code>meshes</code>, <code>boxes</code>; <code>features</code> and <code>built</code> (elements
 built as features, by kind), <code>fallbacks</code> (elements of those kinds that
 came in as meshes or boxes), <code>reference</code>, <code>reference_agree</code> (the
-reference's solids agreed with, by IFC class) and <code>reference_unmatched</code>
+reference&rsquo;s solids agreed with, by IFC class) and <code>reference_unmatched</code>
 (its walls, slabs, roofs, columns, beams and members no feature agrees
 with, and why), <code>bodies</code>, <code>meshes</code>, <code>oriented_boxes</code>, <code>boxes</code>,
 <code>level_planes</code>, <code>grid_axes</code>, <code>grid_arcs</code>, <code>appearances</code>, <code>links</code> (<code>id</code>,
@@ -324,84 +495,91 @@ per element (<code>id</code>, <code>link</code>, <code>global_id</code>, <code>k
 <code>reference_volume</code>, <code>volume_difference</code>, <code>box_difference</code>, <code>hidden</code>,
 <code>notes</code>)), <code>warnings</code> and
 <code>seconds</code>.</p>
-<h3>Files and version history &gt; Comparison of versions</h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>identical</code>, <code>summary</code></td>
-<td>nothing differs; one line, <code>d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified</code></td>
-</tr>
-<tr>
-<td><code>document</code></td>
-<td>field changes: <code>field</code>, <code>from</code>, <code>to</code> (null: not there), <code>text</code></td>
-</tr>
-<tr>
-<td><code>parameters</code></td>
-<td><code>kind</code> (<code>added</code>, <code>deleted</code>, <code>modified</code>), <code>name</code>, <code>renamed_from</code>, <code>owner</code>, <code>owner_name</code>, <code>from</code> and <code>to</code> (<code>expression</code>, <code>unit</code>, <code>value</code>, <code>text</code>, <code>comment</code>, <code>kind</code>, <code>owner</code>, <code>favorite</code>, <code>group</code> when the parameter is in one), <code>fields</code> (what differs), <code>text</code></td>
-</tr>
-<tr>
-<td><code>features</code></td>
-<td>in <code>to</code>'s order, deleted ones where they were: <code>kind</code> (also <code>moved</code>), <code>uid</code>, <code>name</code>, <code>type</code>, <code>from_index</code>, <code>to_index</code>, <code>moved</code>, <code>fields</code> (field changes), <code>values</code> (<code>slot</code>, <code>label</code>, <code>from_parameter</code>, <code>to_parameter</code>, <code>from</code>, <code>to</code> in mm or rad, <code>from_text</code>, <code>to_text</code>, <code>text</code>), <code>sketch</code> (<code>entities</code>, <code>constraints</code>, <code>dimensions</code>: <code>from</code>, <code>to</code> counts and <code>added</code>, <code>deleted</code>, <code>modified</code> ids; <code>moved</code>), <code>text</code></td>
-</tr>
-<tr>
-<td><code>components</code>, <code>occurrences</code>, <code>bodies</code>, <code>groups</code>, <code>views</code>, <code>analyses</code>, <code>appearances</code>, <code>flat_patterns</code></td>
-<td><code>kind</code>, <code>uid</code> (not for groups, views and analyses; the body's for Flat Patterns), <code>name</code>, <code>fields</code>, <code>text</code></td>
-</tr>
-<tr>
-<td><code>geometry</code></td>
-<td>with the geometry: <code>bodies</code> (those that differ: <code>kind</code>, <code>uid</code>, <code>name</code>, <code>volume</code> and <code>area</code> as <code>from</code>, <code>to</code>, <code>change</code>, <code>relative</code>, <code>text</code>), <code>volume</code>, <code>area</code> (sums), <code>errors</code></td>
-</tr>
-</tbody>
+<h3 data-hextra-search-id="files-and-version-history--comparison-of-versions">Files and version history &gt; Comparison of versions<span class="hx:absolute hx:-mt-20" id="files-and-version-history--comparison-of-versions"></span>
+    <a href="#files-and-version-history--comparison-of-versions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Content</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>identical</code>, <code>summary</code></td>
+					<td>nothing differs; one line, <code>d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified</code></td>
+			</tr>
+			<tr>
+					<td><code>document</code></td>
+					<td>field changes: <code>field</code>, <code>from</code>, <code>to</code> (null: not there), <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>kind</code> (<code>added</code>, <code>deleted</code>, <code>modified</code>), <code>name</code>, <code>renamed_from</code>, <code>owner</code>, <code>owner_name</code>, <code>from</code> and <code>to</code> (<code>expression</code>, <code>unit</code>, <code>value</code>, <code>text</code>, <code>comment</code>, <code>kind</code>, <code>owner</code>, <code>favorite</code>, <code>group</code> when the parameter is in one), <code>fields</code> (what differs), <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>features</code></td>
+					<td>in <code>to</code>&rsquo;s order, deleted ones where they were: <code>kind</code> (also <code>moved</code>), <code>uid</code>, <code>name</code>, <code>type</code>, <code>from_index</code>, <code>to_index</code>, <code>moved</code>, <code>fields</code> (field changes), <code>values</code> (<code>slot</code>, <code>label</code>, <code>from_parameter</code>, <code>to_parameter</code>, <code>from</code>, <code>to</code> in mm or rad, <code>from_text</code>, <code>to_text</code>, <code>text</code>), <code>sketch</code> (<code>entities</code>, <code>constraints</code>, <code>dimensions</code>: <code>from</code>, <code>to</code> counts and <code>added</code>, <code>deleted</code>, <code>modified</code> ids; <code>moved</code>), <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>components</code>, <code>occurrences</code>, <code>bodies</code>, <code>groups</code>, <code>views</code>, <code>analyses</code>, <code>appearances</code>, <code>flat_patterns</code></td>
+					<td><code>kind</code>, <code>uid</code> (not for groups, views and analyses; the body&rsquo;s for Flat Patterns), <code>name</code>, <code>fields</code>, <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>geometry</code></td>
+					<td>with the geometry: <code>bodies</code> (those that differ: <code>kind</code>, <code>uid</code>, <code>name</code>, <code>volume</code> and <code>area</code> as <code>from</code>, <code>to</code>, <code>change</code>, <code>relative</code>, <code>text</code>), <code>volume</code>, <code>area</code> (sums), <code>errors</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>Materials</h2>
-<table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>create_material</code></td>
-<td><code>id</code> (the next free <code>custom&lt;n&gt;</code> when left out), <code>name</code> (<code>Material 1</code>, <code>Material 2</code>, ... when left out, never <code>New …</code>, mitcad#828; a copy <code>&lt;its source's name&gt; (copy)</code>, <code>(copy 2)</code>, ..., a copy of a copy counted on from its source's name, mitcad#655, mitcad#828; free among the design's and the libraries' names), <code>density</code>, <code>appearance</code>, <code>filament</code>, <code>class</code> (<code>metal</code>, <code>plastic</code>, <code>fdm_plastic</code>, <code>resin</code>, <code>wood</code> or <code>other</code>, mitcad#655, mitcad#1102, mitcad#1552: stored on the material, but <code>plastic</code> for <code>fdm_plastic</code> when the material has print settings, which make it an FDM plastic anyway; left out, a copy keeps its source's class and a new one is stored as worked out, see <code>library_items</code>; a new <code>wood</code> one without <code>appearance</code> or <code>appearances</code> gets the class's look, <code>wood_oak</code>, mitcad#1552), <code>based_on</code> (a material whose fields it starts from, by id, or a library's item <code>{library, id}</code>: Duplicate, with the appearance it carries; 1 g/cm³ and nothing else without it), <code>version</code>, <code>origin</code>, <code>project</code>, <code>properties</code>, <code>reference</code> and <code>dataset</code> (<a href="#material-properties">Material properties</a>); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>)</td>
-<td><code>id</code>; undo step <code>Create Material Acme PETG</code> (with a library item's appearance, one step)</td>
-</tr>
-<tr>
-<td><code>edit_material</code></td>
-<td><code>id</code>, and the fields that change: <code>name</code>, <code>density</code>, <code>appearance</code> (null: none), <code>filament</code> (its keys are set, a key with null removed), <code>class</code>, <code>version</code>, <code>origin</code>, <code>properties</code>, <code>reference</code> (<a href="#material-properties">Material properties</a>); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>)</td>
-<td>undo step <code>Edit Material Acme PETG</code> unless nothing changes; a built-in one is refused (<code>create_material</code> with <code>based_on</code>, or with its id, makes one the design can change)</td>
-</tr>
-<tr>
-<td><code>delete_material</code></td>
-<td><code>id</code>; with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>)</td>
-<td><code>bodies</code> and <code>components</code> that named it: they use the built-in of the same id when the deleted one took its place, else none of their own; undo step <code>Delete Material Acme PETG</code></td>
-</tr>
-<tr>
-<td><code>set_component_material</code></td>
-<td><code>component</code> (uid, <code>C0</code> the root, or name), <code>material</code> (an id, or null: none of its own), <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>: <code>material</code> is that library's item), <code>project</code></td>
-<td>undo step <code>Set Default Material of Arm</code> unless nothing changes; a library's item is copied in first (or the design's copy of it reused) in the same step</td>
-</tr>
-<tr>
-<td><code>set_body_material</code></td>
-<td><code>uid</code>, <code>material</code>, <code>appearance</code>, <code>library</code>, <code>project</code></td>
-<td>as <code>set_component_material</code> with a library; see <a href="#visibility-and-display">Visibility and display</a></td>
-</tr>
-</tbody>
+<h2 data-hextra-search-id="materials">Materials<span class="hx:absolute hx:-mt-20" id="materials"></span>
+    <a href="#materials" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>create_material</code></td>
+					<td><code>id</code> (the next free <code>custom&lt;n&gt;</code> when left out), <code>name</code> (<code>Material 1</code>, <code>Material 2</code>, &hellip; when left out, never <code>New …</code>, mitcad#828; a copy <code>&lt;its source's name&gt; (copy)</code>, <code>(copy 2)</code>, &hellip;, a copy of a copy counted on from its source&rsquo;s name, mitcad#655, mitcad#828; free among the design&rsquo;s and the libraries&rsquo; names), <code>density</code>, <code>appearance</code>, <code>filament</code>, <code>class</code> (<code>metal</code>, <code>plastic</code>, <code>fdm_plastic</code>, <code>resin</code>, <code>wood</code> or <code>other</code>, mitcad#655, mitcad#1102, mitcad#1552: stored on the material, but <code>plastic</code> for <code>fdm_plastic</code> when the material has print settings, which make it an FDM plastic anyway; left out, a copy keeps its source&rsquo;s class and a new one is stored as worked out, see <code>library_items</code>; a new <code>wood</code> one without <code>appearance</code> or <code>appearances</code> gets the class&rsquo;s look, <code>wood_oak</code>, mitcad#1552), <code>based_on</code> (a material whose fields it starts from, by id, or a library&rsquo;s item <code>{library, id}</code>: Duplicate, with the appearance it carries; 1 g/cm³ and nothing else without it), <code>version</code>, <code>origin</code>, <code>project</code>, <code>properties</code>, <code>reference</code> and <code>dataset</code> (<a href="#material-properties">Material properties</a>
+); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td><code>id</code>; undo step <code>Create Material Acme PETG</code> (with a library item&rsquo;s appearance, one step)</td>
+			</tr>
+			<tr>
+					<td><code>edit_material</code></td>
+					<td><code>id</code>, and the fields that change: <code>name</code>, <code>density</code>, <code>appearance</code> (null: none), <code>filament</code> (its keys are set, a key with null removed), <code>class</code>, <code>version</code>, <code>origin</code>, <code>properties</code>, <code>reference</code> (<a href="#material-properties">Material properties</a>
+); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td>undo step <code>Edit Material Acme PETG</code> unless nothing changes; a built-in one is refused (<code>create_material</code> with <code>based_on</code>, or with its id, makes one the design can change)</td>
+			</tr>
+			<tr>
+					<td><code>delete_material</code></td>
+					<td><code>id</code>; with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td><code>bodies</code> and <code>components</code> that named it: they use the built-in of the same id when the deleted one took its place, else none of their own; undo step <code>Delete Material Acme PETG</code></td>
+			</tr>
+			<tr>
+					<td><code>set_component_material</code></td>
+					<td><code>component</code> (uid, <code>C0</code> the root, or name), <code>material</code> (an id, or null: none of its own), <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>: <code>material</code> is that library&rsquo;s item), <code>project</code></td>
+					<td>undo step <code>Set Default Material of Arm</code> unless nothing changes; a library&rsquo;s item is copied in first (or the design&rsquo;s copy of it reused) in the same step</td>
+			</tr>
+			<tr>
+					<td><code>set_body_material</code></td>
+					<td><code>uid</code>, <code>material</code>, <code>appearance</code>, <code>library</code>, <code>project</code></td>
+					<td>as <code>set_component_material</code> with a library; see <a href="#visibility-and-display">Visibility and display</a>
+</td>
+			</tr>
+	</tbody>
 </table>
-<h2>A filament's colour is its appearance</h2>
-<ul>
-<li><strong>A material's appearances.</strong> A <a href="#materials">material</a> keeps its
+<h2 data-hextra-search-id="a-filaments-colour-is-its-appearance">A filament&rsquo;s colour is its appearance<span class="hx:absolute hx:-mt-20" id="a-filaments-colour-is-its-appearance"></span>
+    <a href="#a-filaments-colour-is-its-appearance" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A material&rsquo;s appearances.</strong> A <a href="#materials">material</a>
+ keeps its
 default <code>appearance</code> and <code>appearances</code>: the others it offers, in their
 order (PLA Basic: Bright Green, then Black, White, Translucent Blue).
-The <code>materials</code> query gives each material's <code>appearances</code>: every one it
+The <code>materials</code> query gives each material&rsquo;s <code>appearances</code>: every one it
 offers, its default first (the default alone without a list, none
 without an appearance). <code>create_material</code> and <code>edit_material</code> take
 <code>appearances</code>, every appearance it offers in order, in the place of its
@@ -410,45 +588,49 @@ default (none for an empty list); each must exist. <code>appearance</code> alone
 makes one of the list the default (the old default staying in the
 list), or replaces the default with another one as before; with
 <code>appearances</code> too, it is the default and the list keeps the others.
-<code>library_items</code> gives a material row's <code>appearances</code> too.</li>
+<code>library_items</code> gives a material row&rsquo;s <code>appearances</code> too.</li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>create_material</code>, <code>edit_material</code></td>
-<td>as in <a href="#materials">Materials</a>, and <code>appearances</code> (every appearance it offers, in order)</td>
-<td>as there</td>
-</tr>
-<tr>
-<td><code>set_body_material</code></td>
-<td>as in <a href="#visibility-and-display">Visibility and display</a>, and <code>appearance_id</code></td>
-<td><code>{}</code>; one undo step <code>Set Material of Body1</code> (with the material's list when it grows)</td>
-</tr>
-<tr>
-<td><code>set_component_material</code></td>
-<td>as in <a href="#materials">Materials</a>, and <code>appearance_id</code></td>
-<td><code>{}</code>; one undo step <code>Set Default Material of Arm</code></td>
-</tr>
-<tr>
-<td><code>set_body_appearance</code></td>
-<td>as in <a href="#appearances">Appearances</a></td>
-<td><code>{}</code>; one undo step <code>Set Appearance of Body1</code>, with the material's list when the appearance joins it</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>create_material</code>, <code>edit_material</code></td>
+					<td>as in <a href="#materials">Materials</a>
+, and <code>appearances</code> (every appearance it offers, in order)</td>
+					<td>as there</td>
+			</tr>
+			<tr>
+					<td><code>set_body_material</code></td>
+					<td>as in <a href="#visibility-and-display">Visibility and display</a>
+, and <code>appearance_id</code></td>
+					<td><code>{}</code>; one undo step <code>Set Material of Body1</code> (with the material&rsquo;s list when it grows)</td>
+			</tr>
+			<tr>
+					<td><code>set_component_material</code></td>
+					<td>as in <a href="#materials">Materials</a>
+, and <code>appearance_id</code></td>
+					<td><code>{}</code>; one undo step <code>Set Default Material of Arm</code></td>
+			</tr>
+			<tr>
+					<td><code>set_body_appearance</code></td>
+					<td>as in <a href="#appearances">Appearances</a>
+</td>
+					<td><code>{}</code>; one undo step <code>Set Appearance of Body1</code>, with the material&rsquo;s list when the appearance joins it</td>
+			</tr>
+	</tbody>
 </table>
 <ul>
-<li><strong>A library's material</strong> (mitcad#1067; <code>print_library.rs</code>,
+<li><strong>A library&rsquo;s material</strong> (mitcad#1067; <code>print_library.rs</code>,
 <code>document/print_library.rs</code>, <code>document/library_items.rs</code>) keeps its
 whole list: its file carries every appearance of the list that is not
-the library's, the default's in <code>appearance</code> as before and the others
-in <code>appearances</code> (in the list's order; left out when there are none, so
+the library&rsquo;s, the default&rsquo;s in <code>appearance</code> as before and the others
+in <code>appearances</code> (in the list&rsquo;s order; left out when there are none, so
 a material of one appearance is written as before). <code>save_to_print_library</code>,
 <code>create_material</code> and <code>edit_material</code> with a <code>library</code> carry them from
 the design (or from the item duplicated). Inserting the item into a
@@ -459,22 +641,22 @@ whole list: a carried appearance the design does not have is added; one
 the design has of the same id and look is used; one of the same id and
 another look comes under a free id (<code>translucent_blue_1</code>) in its place of
 the list, and counts as the same when a newer version is compared.
-Another of the list that is neither the library's nor carried nor the
-design's is left out. A <em>default</em> that is none of these (mitcad#1242:
+Another of the list that is neither the library&rsquo;s nor carried nor the
+design&rsquo;s is left out. A <em>default</em> that is none of these (mitcad#1242:
 a slicer import or an older version wrote the item without it) refuses
 only a change that names it (<code>appearance</code>): <code>edit_material</code> and
 <code>create_material</code> with a <code>library</code> (a rename, a density, print
 settings, a Duplicate of the item) and <code>merge_materials</code> go on. When
-it is the material's own color, <code>&lt;id&gt;_colour</code> of its id or of the one
+it is the material&rsquo;s own color, <code>&lt;id&gt;_colour</code> of its id or of the one
 it was copied from (<code>based_on</code>), its <code>-</code> and <code>/</code> as <code>_</code>
 (<code>generic-tpu-bbl-a1m</code> → <code>generic_tpu_bbl_a1m_colour</code>), it is made
-again as an import makes it (the library's white plastic in the
-material's filament color: its own <code>filament_colour</code>, else a slicer's
+again as an import makes it (the library&rsquo;s white plastic in the
+material&rsquo;s filament color: its own <code>filament_colour</code>, else a slicer&rsquo;s
 <code>default_filament_colour</code> it keeps, else the neutral gray <code>#BFBFBF</code>;
-named <code>&lt;name&gt; color</code>, an FDM plastic's look) and the file carries it
+named <code>&lt;name&gt; color</code>, an FDM plastic&rsquo;s look) and the file carries it
 from then on (a design copy showing it gets it too); another id stays
-the default, carried by none, and the answer's <code>warnings</code> names it
-(<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row's
+the default, carried by none, and the answer&rsquo;s <code>warnings</code> names it
+(<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row&rsquo;s
 <code>carried_appearances</code> (<code>id</code>, <code>name</code>, <code>base_color</code>, <code>display_color</code>), so
 that its appearances are named and coloured before the design has them.</li>
 </ul>
@@ -482,8 +664,11 @@ that its appearances are named and coloured before the design has them.</li>
 <code>appearances</code> offers its default alone, and one with a <code>filament_colour</code>
 gets that colour as an appearance of its list; a library file without
 <code>appearances</code> carries its default appearance alone.</p>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

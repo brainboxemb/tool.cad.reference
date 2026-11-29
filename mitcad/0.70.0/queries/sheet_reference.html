@@ -8,15 +8,53 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad sheet_reference – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/sheet_reference.html" itemprop="url" />
+<title>sheet_reference – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references
+Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;face&#34;:&#34;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&#34;} {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;edge&#34;:&#34;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&#34;,&#34;at&#34;:[5,10,0]} {&#34;query&#34;:&#34;sheet_seam&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},&#34;moving&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:1}} sheet_reference names what a face or edge of a sheet body picked in the view stands for. Sheet faces are named by their domains: sheet_front(&lt;slot&gt;) and sheet_back for a panel, sheet_bend_front/sheet_bend_back for a bend, and sheet_side&lt;slot&gt;(&lt;curve&gt;) (sheet_bend_side on a bend) for the wall along a boundary curve, whose key is &lt;S&gt;:sheet_curve(&lt;segment&gt;) for a sketch curve or &lt;G&gt;:sheet_curve(&lt;slot&gt;) for a generated one. The answer has body and domain ({kind, id}); a wall, or the edge between a wall and its own panel’s surface, adds boundary (the Flange/Bend form {panel, curve, piece?}), pieces (how many pieces of the curve the panel has) and straight; the edge between two walls of one panel adds corner (the Corner Round/Chamfer form, incoming and outgoing in the contour’s direction, with pieces when the curves have several) and straight. When a curve has several pieces, at (a point of the pick in the body’s coordinates) chooses the nearest; without it piece is left out and the feature reports the ambiguity. The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them: on a panel’s surface, an at outside the named panel’s material that lies on another panel’s surface picks that panel. A face of another kind, a domain the sheet does not have or a body that is no sheet at the marker fail. sheet_seam gives the two boundaries of the registered seam two panels share (a coplanar seam a Bend can fold), stationary first; none or several fail." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/sheet_reference.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad sheet_reference">
+<meta property="og:title" content="sheet_reference">
 <meta
   property="og:description"
   content="
     
-      
+      Queries · headless MCP
+Native JSON
+
+Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references
+Native reference text
+    Picks as semantic references
+    
+
+{&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;face&#34;:&#34;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&#34;}
+{&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;edge&#34;:&#34;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&#34;,&#34;at&#34;:[5,10,0]}
+{&#34;query&#34;:&#34;sheet_seam&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},&#34;moving&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:1}}
+  
+    
+
+  
+
+
+sheet_reference names what a face or edge of a sheet body picked in the view
+stands for. Sheet faces are named by their domains: sheet_front(&lt;slot&gt;) and
+sheet_back for a panel, sheet_bend_front/sheet_bend_back for a bend, and
+sheet_side&lt;slot&gt;(&lt;curve&gt;) (sheet_bend_side on a bend) for the wall along a
+boundary curve, whose key is &lt;S&gt;:sheet_curve(&lt;segment&gt;) for a sketch curve or
+&lt;G&gt;:sheet_curve(&lt;slot&gt;) for a generated one. The answer has body and
+domain ({kind, id}); a wall, or the edge between a wall and its own
+panel&rsquo;s surface, adds boundary (the Flange/Bend form {panel, curve, piece?}), pieces (how many pieces of the curve the panel has) and
+straight; the edge between two walls of one panel adds corner (the
+Corner Round/Chamfer form, incoming and outgoing in the contour&rsquo;s direction,
+with pieces when the curves have several) and straight. When a curve has
+several pieces, at (a point of the pick in the body&rsquo;s coordinates) chooses
+the nearest; without it piece is left out and the feature reports the
+ambiguity. The kernel joins the coplanar caps of panels that meet at a seam
+into one face named after one of them: on a panel&rsquo;s surface, an at outside
+the named panel&rsquo;s material that lies on another panel&rsquo;s surface picks that
+panel. A face of another kind, a domain the sheet does not have or a body
+that is no sheet at the marker fail. sheet_seam gives the two boundaries of
+the registered seam two panels share (a coplanar seam a Bend can fold),
+stationary first; none or several fail.
     
   ">
 <meta
@@ -29,12 +67,19 @@
 
 
 
-	<meta itemprop="name" content="Mitcad sheet_reference">
+	<meta itemprop="name" content="sheet_reference">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references
+Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;face&#34;:&#34;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&#34;} {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;edge&#34;:&#34;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&#34;,&#34;at&#34;:[5,10,0]} {&#34;query&#34;:&#34;sheet_seam&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},&#34;moving&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:1}} sheet_reference names what a face or edge of a sheet body picked in the view stands for. Sheet faces are named by their domains: sheet_front(&lt;slot&gt;) and sheet_back for a panel, sheet_bend_front/sheet_bend_back for a bend, and sheet_side&lt;slot&gt;(&lt;curve&gt;) (sheet_bend_side on a bend) for the wall along a boundary curve, whose key is &lt;S&gt;:sheet_curve(&lt;segment&gt;) for a sketch curve or &lt;G&gt;:sheet_curve(&lt;slot&gt;) for a generated one. The answer has body and domain ({kind, id}); a wall, or the edge between a wall and its own panel’s surface, adds boundary (the Flange/Bend form {panel, curve, piece?}), pieces (how many pieces of the curve the panel has) and straight; the edge between two walls of one panel adds corner (the Corner Round/Chamfer form, incoming and outgoing in the contour’s direction, with pieces when the curves have several) and straight. When a curve has several pieces, at (a point of the pick in the body’s coordinates) chooses the nearest; without it piece is left out and the feature reports the ambiguity. The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them: on a panel’s surface, an at outside the named panel’s material that lies on another panel’s surface picks that panel. A face of another kind, a domain the sheet does not have or a body that is no sheet at the marker fail. sheet_seam gives the two boundaries of the registered seam two panels share (a coplanar seam a Bend can fold), stationary first; none or several fail.">
+	<meta itemprop="wordCount" content="1609">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad sheet_reference">
+	<meta name="twitter:title" content="sheet_reference">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references
+Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;face&#34;:&#34;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&#34;} {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;edge&#34;:&#34;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&#34;,&#34;at&#34;:[5,10,0]} {&#34;query&#34;:&#34;sheet_seam&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},&#34;moving&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:1}} sheet_reference names what a face or edge of a sheet body picked in the view stands for. Sheet faces are named by their domains: sheet_front(&lt;slot&gt;) and sheet_back for a panel, sheet_bend_front/sheet_bend_back for a bend, and sheet_side&lt;slot&gt;(&lt;curve&gt;) (sheet_bend_side on a bend) for the wall along a boundary curve, whose key is &lt;S&gt;:sheet_curve(&lt;segment&gt;) for a sketch curve or &lt;G&gt;:sheet_curve(&lt;slot&gt;) for a generated one. The answer has body and domain ({kind, id}); a wall, or the edge between a wall and its own panel’s surface, adds boundary (the Flange/Bend form {panel, curve, piece?}), pieces (how many pieces of the curve the panel has) and straight; the edge between two walls of one panel adds corner (the Corner Round/Chamfer form, incoming and outgoing in the contour’s direction, with pieces when the curves have several) and straight. When a curve has several pieces, at (a point of the pick in the body’s coordinates) chooses the nearest; without it piece is left out and the feature reports the ambiguity. The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them: on a panel’s surface, an at outside the named panel’s material that lies on another panel’s surface picks that panel. A face of another kind, a domain the sheet does not have or a body that is no sheet at the marker fail. sheet_seam gives the two boundaries of the registered seam two panels share (a coplanar seam a Bend can fold), stationary first; none or several fail.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,12 +188,78 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_reference.json">Native JSON</a></nav><h1>sheet_reference</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h3>Picks as semantic references</h3>
-<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&quot;}
-{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;edge&quot;:&quot;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&quot;,&quot;at&quot;:[5,10,0]}
-{&quot;query&quot;:&quot;sheet_seam&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},&quot;moving&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:1}}
-</code></pre>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries" aria-current="true"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>sheet_reference</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/queries/sheet_reference.json">Native JSON</a>
+</p>
+<p>Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="picks-as-semantic-references">Picks as semantic references<span class="hx:absolute hx:-mt-20" id="picks-as-semantic-references"></span>
+    <a href="#picks-as-semantic-references" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;sheet_reference&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;sheet_reference&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;edge&#34;</span>:<span style="color:#e6db74">&#34;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&#34;</span>,<span style="color:#f92672">&#34;at&#34;</span>:[<span style="color:#ae81ff">5</span>,<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">0</span>]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;sheet_seam&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},<span style="color:#f92672">&#34;moving&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">1</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p><code>sheet_reference</code> names what a face or edge of a sheet body picked in the view
 stands for. Sheet faces are named by their domains: <code>sheet_front(&lt;slot&gt;)</code> and
 <code>sheet_back</code> for a panel, <code>sheet_bend_front</code>/<code>sheet_bend_back</code> for a bend, and
@@ -156,34 +267,34 @@ stands for. Sheet faces are named by their domains: <code>sheet_front(&lt;slot&g
 boundary curve, whose key is <code>&lt;S&gt;:sheet_curve(&lt;segment&gt;)</code> for a sketch curve or
 <code>&lt;G&gt;:sheet_curve(&lt;slot&gt;)</code> for a generated one. The answer has <code>body</code> and
 <code>domain</code> (<code>{kind, id}</code>); a wall, or the edge between a wall and its own
-panel's surface, adds <code>boundary</code> (the Flange/Bend form <code>{panel, curve, piece?}</code>), <code>pieces</code> (how many pieces of the curve the panel has) and
+panel&rsquo;s surface, adds <code>boundary</code> (the Flange/Bend form <code>{panel, curve, piece?}</code>), <code>pieces</code> (how many pieces of the curve the panel has) and
 <code>straight</code>; the edge between two walls of one panel adds <code>corner</code> (the
-Corner Round/Chamfer form, incoming and outgoing in the contour's direction,
+Corner Round/Chamfer form, incoming and outgoing in the contour&rsquo;s direction,
 with pieces when the curves have several) and <code>straight</code>. When a curve has
-several pieces, <code>at</code> (a point of the pick in the body's coordinates) chooses
+several pieces, <code>at</code> (a point of the pick in the body&rsquo;s coordinates) chooses
 the nearest; without it <code>piece</code> is left out and the feature reports the
 ambiguity. The kernel joins the coplanar caps of panels that meet at a seam
-into one face named after one of them: on a panel's surface, an <code>at</code> outside
-the named panel's material that lies on another panel's surface picks that
+into one face named after one of them: on a panel&rsquo;s surface, an <code>at</code> outside
+the named panel&rsquo;s material that lies on another panel&rsquo;s surface picks that
 panel. A face of another kind, a domain the sheet does not have or a body
 that is no sheet at the marker fail. <code>sheet_seam</code> gives the two boundaries of
 the registered seam two panels share (a coplanar seam a Bend can fold),
 stationary first; none or several fail.</p>
-<h2>Sheet rules and base Face</h2>
-<p>Shape and sheet domains are one evaluated result, including cache restoration.
+<h2 data-hextra-search-id="sheet-rules-and-base-face">Sheet rules and base Face<span class="hx:absolute hx:-mt-20" id="sheet-rules-and-base-face"></span>
+    <a href="#sheet-rules-and-base-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Shape and sheet domains are one evaluated result, including cache restoration.
 Ordinary Booleans, scales and face operations invalidate affected sheet meaning;
 they retain the solid. An ordinary feature (or a base feature) that replaces a
-valid sheet's body goes through the sheet-domain adapter first (mitcad#242):
-where its result is still the sheet's material changed through the thickness of
+valid sheet&rsquo;s body goes through the sheet-domain adapter first (mitcad#242):
+where its result is still the sheet&rsquo;s material changed through the thickness of
 planar charts (a cut, a hole, a mirror or pattern of them, a rounded or bevelled
-contour corner), each planar chart's new outline is read from the result's
+contour corner), each planar chart&rsquo;s new outline is read from the result&rsquo;s
 faces on its front surface, the material it lost is removed from the domains as
 <code>sheet_cut</code> removes regions (new curves are generated curves of the feature,
-<code>F&lt;feature&gt;/g&lt;k&gt;</code>), and the rebuilt sheet must have the result's volume, area
+<code>F&lt;feature&gt;/g&lt;k&gt;</code>), and the rebuilt sheet must have the result&rsquo;s volume, area
 and centre of mass; the body then stays a valid sheet. Otherwise (material
 added, a bend changed, walls not normal to the material, faces on the surfaces
 broken by a dressup) the sheet is invalidated with that reason (<code>ordinary modelling replaced this body and the sheet-domain adapter could not re-derive its material: …</code>). An ordinary fillet or chamfer the domains cannot hold (a
-countersink at a hole's edge, a rounded surface edge) is instead kept as a
+countersink at a hole&rsquo;s edge, a rounded surface edge) is instead kept as a
 <code>change</code> overlay of the sheet (<code>sheet_state.overlays</code>: <code>{&quot;feature&quot;, &quot;type&quot;: &quot;change&quot;, &quot;placement&quot;, &quot;removed&quot;}</code>): every later sheet feature rebuilds the
 solid from the domains and makes the material it changed again (its body
 before it against its result, moved with the body), and the developed form
@@ -191,36 +302,36 @@ before it against its result, moved with the body), and the developed form
 <code>sheet_reference</code> names an edge such an ordinary feature named (a thickness
 edge at a panel corner) by where it runs: the corner whose vertex it joins on
 the front and back surfaces. A straight edge such a feature named on a
-panel's front or back surface (the outline of material a Join added to a
+panel&rsquo;s front or back surface (the outline of material a Join added to a
 panel in its plane, mitcad#2117) is the boundary it runs along: the answer
 of a picked wall (<code>boundary</code>, <code>pieces</code>, <code>straight</code>, <code>axial</code>) with its
 <code>domain</code> and the <code>surface</code> it lies on (<code>front</code>, <code>back</code>), when exactly one
-straight boundary piece of the panels' charts holds both its ends; a planar
+straight boundary piece of the panels&rsquo; charts holds both its ends; a planar
 face such a feature named, with <code>at</code>, is the panel whose surface holds that
 point on its material (<code>domain</code>).</p>
 <p>An ordinary Fillet of constant radii, or Chamfer of equal distances, whose
 edges are all thickness edges at panel corners of a valid sheet, one at
-least beside a bend (a wall's side meeting its bend, mitcad#1765), rounds or
+least beside a bend (a wall&rsquo;s side meeting its bend, mitcad#1765), rounds or
 bevels them as <code>sheet_corner_round</code> and <code>sheet_corner_chamfer</code> do in the
 developed outline, so the body stays a sheet whose Flat Pattern has them;
 the feature warns <code>Fillet1 rounds a corner beside a bend: rounded through the thickness in the sheet's flat outline, as Corner Round does</code> (<code>bevels … as Corner Chamfer does</code>), and a corner it cannot trim there fails with
-the reason in words. <code>sheet_reference</code> on the edge between a panel's wall
-and a bend's side (<code>E{F6:sheet_bend_side0(…)|F6:sheet_side0(…)}</code>) answers
-the panel's corner between that wall and its tangent line to the bend.</p>
-<h2>Folded sheet features</h2>
-<p>Omitted offsets are zero. Start/end are nonnegative distances along the
+the reason in words. <code>sheet_reference</code> on the edge between a panel&rsquo;s wall
+and a bend&rsquo;s side (<code>E{F6:sheet_bend_side0(…)|F6:sheet_side0(…)}</code>) answers
+the panel&rsquo;s corner between that wall and its tangent line to the bend.</p>
+<h2 data-hextra-search-id="folded-sheet-features">Folded sheet features<span class="hx:absolute hx:-mt-20" id="folded-sheet-features"></span>
+    <a href="#folded-sheet-features" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Omitted offsets are zero. Start/end are nonnegative distances along the
 canonical axial direction <code>e</code>, chosen with <code>e cross outward = material normal</code>.
 They leave positive axial width. Instead of offsets a flange may take
 <code>&quot;width&quot;: {&quot;type&quot;: &quot;middle&quot;, &quot;before&quot;: b, &quot;after&quot;: a}</code> (mitcad#242): it
-covers <code>b</code> from the boundary's midpoint towards the start of <code>e</code> and <code>a</code>
+covers <code>b</code> from the boundary&rsquo;s midpoint towards the start of <code>e</code> and <code>a</code>
 towards its end. Such a width may pass an end of the boundary: the bend
 covers the boundary only, and the wall continues past it beside the bend,
-cut back at its root by the relief depth so that the bend's side stays
+cut back at its root by the relief depth so that the bend&rsquo;s side stays
 free (the <code>sheet_reference</code> answer for a straight boundary gives its
 <code>axial</code> start and end, where these are measured from). An optional
 <code>&quot;root&quot;</code> in the width sets that cut-back instead; <code>0</code> starts the
-overhangs at the bend's moving tangent line, beside the bend's side (the
-<code>.ipt</code> flanges' overhangs, mitcad#242); it must not be negative. Endpoints inside
+overhangs at the bend&rsquo;s moving tangent line, beside the bend&rsquo;s side (the
+<code>.ipt</code> flanges&rsquo; overhangs, mitcad#242); it must not be negative. Endpoints inside
 material receive reliefs
 outside the selected axial interval, opening through the moving side to its
 free boundary. Explicit <code>relief</code> overrides the complete <code>bend_relief</code> rule.
@@ -235,58 +346,63 @@ pattern do not currently support this construction. New bend relief
 definitions use a rectangular or round slot. A saved bend <code>tear</code> keeps its
 original rectangular slot, width, depth and curve references, with a
 warning. It can be edited in place or changed to a supported shape.</p>
-<h3>Sheet-metal command UI and Flat Pattern DXF &gt; The edges of stored corners</h3>
-<p><code>sheet_corner_edges</code> gives the thickness edge each corner of a
+<h3 data-hextra-search-id="sheet-metal-command-ui-and-flat-pattern-dxf--the-edges-of-stored-corners">Sheet-metal command UI and Flat Pattern DXF &gt; The edges of stored corners<span class="hx:absolute hx:-mt-20" id="sheet-metal-command-ui-and-flat-pattern-dxf--the-edges-of-stored-corners"></span>
+    <a href="#sheet-metal-command-ui-and-flat-pattern-dxf--the-edges-of-stored-corners" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sheet_corner_edges</code> gives the thickness edge each corner of a
 <code>sheet_corner_round</code> or <code>sheet_corner_chamfer</code> (the form <code>sheet_reference</code>
 answers, pieces included) lies on in the body at the marker, in the
-corners' order: <code>{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;: [&quot;E{F6:sheet_bend_side0(F6:sheet_curve(40))|F6:sheet_side0(F5:sheet_curve(c2[c1,c3]))}&quot;]}</code>.
-It is the body's edge between a wall along one of the corner's curves and
+corners&rsquo; order: <code>{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;: [&quot;E{F6:sheet_bend_side0(F6:sheet_curve(40))|F6:sheet_side0(F5:sheet_curve(c2[c1,c3]))}&quot;]}</code>.
+It is the body&rsquo;s edge between a wall along one of the corner&rsquo;s curves and
 another wall, of the same panel for a corner between two walls or the
 side of a bend for a corner beside a bend (mitcad#1765, whose tangent line
 to the bend has no wall), that <code>sheet_reference</code> names as that corner
-(the edge's middle choosing among pieces). A corner the body has no edge
-for is <code>null</code>: one the feature's own round or bevel took away (asked
+(the edge&rsquo;s middle choosing among pieces). A corner the body has no edge
+for is <code>null</code>: one the feature&rsquo;s own round or bevel took away (asked
 after it), or curves that no longer meet. Where the kernel lists no edge
 between two walls of the body, a corner between two walls is the edge
 named after the walls of its curves. A body that is no sheet at the marker
 fails, as for <code>sheet_reference</code>. The command UI asks it when it edits a
 Corner Round or Corner Chamfer, once the timeline is rolled back to the
 feature, so the view highlights the corners where the feature finds them
-(<a href="../../../app/COMMANDS.md#sheet-metal">app/COMMANDS.md</a>). It is an MCP
+(<a href="../../../app/COMMANDS.md#sheet-metal">app/COMMANDS.md</a>
+). It is an MCP
 read-only query.</p>
-<h3>Sheet-metal command UI and Flat Pattern DXF &gt; DXF export</h3>
-<p>All four (five) layers are declared even when empty. Coordinates are the
-pattern's frame (the fixed panel's material axes on the viewed side; <code>back</code>
+<h3 data-hextra-search-id="sheet-metal-command-ui-and-flat-pattern-dxf--dxf-export">Sheet-metal command UI and Flat Pattern DXF &gt; DXF export<span class="hx:absolute hx:-mt-20" id="sheet-metal-command-ui-and-flat-pattern-dxf--dxf-export"></span>
+    <a href="#sheet-metal-command-ui-and-flat-pattern-dxf--dxf-export" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>All four (five) layers are declared even when empty. Coordinates are the
+pattern&rsquo;s frame (the fixed panel&rsquo;s material axes on the viewed side; <code>back</code>
 mirrors <code>x</code>), so the drawing stays put when the body is edited, and are
-written in <code>units</code> (the design's length unit when left out, mitcad#1408;
+written in <code>units</code> (the design&rsquo;s length unit when left out, mitcad#1408;
 <code>mm</code>, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code> and the other units <code>set_units</code> reads; <code>unit</code> is
 its older name) with <code>$INSUNITS</code> and <code>$MEASUREMENT</code> set
-(<a href="#the-length-unit-of-dxf-exports-mitcad1408">DXF units</a>).
+(<a href="#the-length-unit-of-dxf-exports-mitcad1408">DXF units</a>
+).
 <code>version</code> is <code>r2000</code> (default) or <code>r12</code>. The answer has <code>path</code>, <code>body</code>, <code>unit</code>
 and <code>units</code> (both the unit written), <code>stationary</code>, <code>reference_side</code>, <code>entities</code>, <code>layers</code> (<code>name</code>, <code>entities</code>),
 <code>bends</code> (<code>up</code>, <code>down</code>) and <code>bounds</code> (in the unit). <code>mitcad-cli export-flat</code>
-runs it; MCP's <code>model_export</code> takes <code>format: &quot;dxf&quot;</code> with <code>flat_pattern</code> (the
+runs it; MCP&rsquo;s <code>model_export</code> takes <code>format: &quot;dxf&quot;</code> with <code>flat_pattern</code> (the
 body) instead of <code>sketch</code>. The <code>sheet_reference</code>, <code>sheet_seam</code> and
 <code>sheet_bodies</code> queries are MCP read-only queries, and the sheet feature types
 and <code>set_flat_pattern</code>/<code>remove_flat_pattern</code> are MCP model commands.</p>
-<h2>Mirrors and patterns of sheet metal bodies</h2>
-<p>A <code>mirror</code> or a pattern of bodies (<code>objects: {type: bodies}</code>) whose body is
+<h2 data-hextra-search-id="mirrors-and-patterns-of-sheet-metal-bodies">Mirrors and patterns of sheet metal bodies<span class="hx:absolute hx:-mt-20" id="mirrors-and-patterns-of-sheet-metal-bodies"></span>
+    <a href="#mirrors-and-patterns-of-sheet-metal-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A <code>mirror</code> or a pattern of bodies (<code>objects: {type: bodies}</code>) whose body is
 a valid sheet metal body keeps the copies sheets (<code>core/model/src/sheet/body_copy.rs</code>,
-<code>docs/sheet-metal.md</code>, &quot;Implementation notes (mitcad#1450)&quot;):</p>
+<code>docs/sheet-metal.md</code>, &ldquo;Implementation notes (mitcad#1450)&rdquo;):</p>
 <ul>
-<li><strong>As a new body</strong> (<code>F&lt;pattern&gt;.b&lt;k&gt;</code>): the copy takes the source's sheet
-state carried by the element's transform, its charts, bends, ports and
+<li><strong>As a new body</strong> (<code>F&lt;pattern&gt;.b&lt;k&gt;</code>): the copy takes the source&rsquo;s sheet
+state carried by the element&rsquo;s transform, its charts, bends, ports and
 straight-cut overlays moved with the material (a mirror turns each
-planar chart's material side with its plane). Its domains keep their
-identities (a sheet's domains are named per body), so later sheet
+planar chart&rsquo;s material side with its plane). Its domains keep their
+identities (a sheet&rsquo;s domains are named per body), so later sheet
 features on the copy name the same panels as on the original, with the
-copy's body: <code>{&quot;type&quot;:&quot;sheet_fold&quot;,&quot;body&quot;:&quot;F6.b0&quot;,&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},...}</code>.
-The copy's faces keep the copy's names (<code>F6:inst1(F3:sheet_back(0))</code>);
+copy&rsquo;s body: <code>{&quot;type&quot;:&quot;sheet_fold&quot;,&quot;body&quot;:&quot;F6.b0&quot;,&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},...}</code>.
+The copy&rsquo;s faces keep the copy&rsquo;s names (<code>F6:inst1(F3:sheet_back(0))</code>);
 <code>sheet_reference</code> reads the domain inside them. Fold, Flange, Cut,
 Unfold and the Flat Pattern work on it.</li>
 </ul>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

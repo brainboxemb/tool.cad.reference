@@ -8,15 +8,85 @@
 <link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
-<title>Mitcad revolve – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/features/revolve.html" itemprop="url" />
+<title>revolve – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; revolve
+Native reference text revolve {&#34;type&#34;: &#34;revolve&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;axis&#34;: &#34;y&#34;, &#34;extent&#34;: {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: 1.5708}, &#34;operation&#34;: &#34;new_body&#34;} surface, curves: a surface revolution, walls without caps (Surface modelling , mitcad#455). axis: a line reference: a sketch line {&#34;sketch&#34;: uid, &#34;curve&#34;: &#34;c4&#34;} (from its start to its end; any line, also a construction or centre line), an origin axis, a construction axis &#34;F7&#34;, a straight edge {&#34;body&#34;: b, &#34;edge&#34;: e} or a fixed axis. project_axis: true projects it into the sketch plane (isProjectAxis in .f3d designs). extent (positive by the right hand rule about the axis direction): {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: a} (one side; negative turns the other way), {&#34;type&#34;: &#34;full&#34;}, {&#34;type&#34;: &#34;symmetric&#34;, &#34;angle&#34;: a} (a to each side, as .f3d designs measure it), {&#34;type&#34;: &#34;two_sides&#34;, &#34;angle1&#34;: a1, &#34;angle2&#34;: a2} (a1 not negative; a negative a2, mitcad#955, ends side two past the profile: the turn runs from -a2 to a1, so a1 &#43; a2 must be more than zero; not for a body face) or {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: &lt;object&gt;} (the positive way to the first face of the object reached; with a body’s &#34;through&#34;: true, mitcad#539, through the body to its last face, where the turn leaves it for the last time: the pieces of the turn are taken in the order of their angles about the axis up to the last one inside the body; geometry/tests/test_revolve.cpp, test_to_object). object_links (mitcad#762): the body of another component that the to_object object is or is a face of, with where it is seen, {&#34;F2.b0&#34;: {&#34;source&#34;: &#34;O1&#34;, &#34;target&#34;: &#34;O2&#34;}}, as an extrusion’s object_links: the body is read in its component and moved into the revolution’s coordinates by the occurrences’ placements at its point of the timeline. Without a link another component’s body fails the revolution; a link for a body that is not the object’s is refused. operation, participants: as for extrude. profile_face (optional, mitcad#539): {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1[c4,c2])&#34;}, a planar face of a body as the profile instead of profiles, as an extrusion’s profile_face: its bounded area, holes kept, turned about the axis by Kernel::revolve_face (geometry/src/face_revolve.cpp). The face is found by its topological name on every recompute; the feature depends on its body and on the features the name refers to. Extents angle, full, symmetric and two_sides (as for profiles: a negative single angle turns the other way, a side of nothing leaves one side); no profiles, surface, curves, project_axis or to_object (refused: a revolution of a body face …). A face that is gone, not planar, a mesh body’s, names several faces, crosses the axis or has the axis through it fails the feature; no other profile is taken instead. Faces: side(&lt;edge&gt;) from each edge of the face off the axis (by the edge’s name in the body, an edge without one by its index among the face’s edges), start(&lt;face&gt;) and end(&lt;face&gt;) keyed by the stored face reference, as for profiles below; a full turn has no caps. The profile may touch the axis. Regions that touch are united into one face before the turn (turned apart and fused, two parts of one surface that their shared edge cut in two were merged back into a face built wrong). A profile that straddles the axis line (an imported one: an edge on the axis with a part beyond it) is parted at the line and each part turns on its own side. An axis that passes through a profile is refused. Faces are named as an extrusion’s (a face across two regions carries both their segments’ names); a full turn has no caps." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/features/revolve.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad revolve">
+<meta property="og:title" content="revolve">
 <meta
   property="og:description"
   content="
     
-      
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; revolve
+Native reference text
+    revolve
+    
+
+{&#34;type&#34;: &#34;revolve&#34;,
+ &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}],
+ &#34;axis&#34;: &#34;y&#34;,
+ &#34;extent&#34;: {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: 1.5708},
+ &#34;operation&#34;: &#34;new_body&#34;}
+  
+    
+
+  
+
+
+
+surface, curves: a surface revolution, walls without caps (Surface
+modelling
+, mitcad#455).
+axis: a line reference: a sketch line {&quot;sketch&quot;: uid, &quot;curve&quot;: &quot;c4&quot;} (from its start to its end; any line, also a construction or
+centre line), an origin axis, a construction axis &quot;F7&quot;, a straight
+edge {&quot;body&quot;: b, &quot;edge&quot;: e} or a fixed axis. project_axis: true
+projects it into the sketch plane (isProjectAxis in .f3d designs).
+extent (positive by the right hand rule about the axis direction):
+{&quot;type&quot;: &quot;angle&quot;, &quot;angle&quot;: a} (one side; negative turns the other
+way), {&quot;type&quot;: &quot;full&quot;}, {&quot;type&quot;: &quot;symmetric&quot;, &quot;angle&quot;: a} (a to each
+side, as .f3d designs measure it), {&quot;type&quot;: &quot;two_sides&quot;, &quot;angle1&quot;: a1, &quot;angle2&quot;: a2} (a1 not negative; a negative a2, mitcad#955, ends side
+two past the profile: the turn runs from -a2 to a1, so a1 &#43; a2 must be
+more than zero; not for a body face) or {&quot;type&quot;: &quot;to_object&quot;, &quot;object&quot;: &lt;object&gt;} (the
+positive way to the first face of the object reached; with a body&rsquo;s
+&quot;through&quot;: true, mitcad#539, through the body to its last face, where
+the turn leaves it for the last time: the pieces of the turn are taken
+in the order of their angles about the axis up to the last one inside
+the body; geometry/tests/test_revolve.cpp, test_to_object).
+object_links (mitcad#762): the body of another component that the
+to_object object is or is a face of, with where it is seen, {&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}, as an extrusion&rsquo;s object_links: the
+body is read in its component and moved into the revolution&rsquo;s
+coordinates by the occurrences&rsquo; placements at its point of the timeline.
+Without a link another component&rsquo;s body fails the revolution; a link for
+a body that is not the object&rsquo;s is refused.
+operation, participants: as for extrude.
+profile_face (optional, mitcad#539): {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1[c4,c2])&quot;}, a planar face of a body as the profile instead
+of profiles, as an extrusion&rsquo;s profile_face: its bounded area, holes
+kept, turned about the axis by Kernel::revolve_face
+(geometry/src/face_revolve.cpp). The face is found by its topological
+name on every recompute; the feature depends on its body and on the
+features the name refers to. Extents angle, full, symmetric and
+two_sides (as for profiles: a negative single angle turns the other
+way, a side of nothing leaves one side); no profiles, surface,
+curves, project_axis or to_object (refused: a revolution of a body face …). A face that is gone, not planar, a mesh body&rsquo;s, names
+several faces, crosses the axis or has the axis through it fails the
+feature; no other profile is taken instead. Faces: side(&lt;edge&gt;) from
+each edge of the face off the axis (by the edge&rsquo;s name in the body, an
+edge without one by its index among the face&rsquo;s edges), start(&lt;face&gt;)
+and end(&lt;face&gt;) keyed by the stored face reference, as for profiles
+below; a full turn has no caps.
+
+The profile may touch the axis. Regions that touch are united into one
+face before the turn (turned apart and fused, two parts of one surface
+that their shared edge cut in two were merged back into a face built
+wrong). A profile that straddles the axis line (an imported one: an edge
+on the axis with a part beyond it) is parted at the line and each part
+turns on its own side. An axis that passes through a profile is refused.
+Faces are named as an extrusion&rsquo;s (a face across two regions carries both
+their segments&rsquo; names); a full turn has no caps.
     
   ">
 <meta
@@ -29,12 +99,19 @@
 
 
 
-	<meta itemprop="name" content="Mitcad revolve">
+	<meta itemprop="name" content="revolve">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; revolve
+Native reference text revolve {&#34;type&#34;: &#34;revolve&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;axis&#34;: &#34;y&#34;, &#34;extent&#34;: {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: 1.5708}, &#34;operation&#34;: &#34;new_body&#34;} surface, curves: a surface revolution, walls without caps (Surface modelling , mitcad#455). axis: a line reference: a sketch line {&#34;sketch&#34;: uid, &#34;curve&#34;: &#34;c4&#34;} (from its start to its end; any line, also a construction or centre line), an origin axis, a construction axis &#34;F7&#34;, a straight edge {&#34;body&#34;: b, &#34;edge&#34;: e} or a fixed axis. project_axis: true projects it into the sketch plane (isProjectAxis in .f3d designs). extent (positive by the right hand rule about the axis direction): {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: a} (one side; negative turns the other way), {&#34;type&#34;: &#34;full&#34;}, {&#34;type&#34;: &#34;symmetric&#34;, &#34;angle&#34;: a} (a to each side, as .f3d designs measure it), {&#34;type&#34;: &#34;two_sides&#34;, &#34;angle1&#34;: a1, &#34;angle2&#34;: a2} (a1 not negative; a negative a2, mitcad#955, ends side two past the profile: the turn runs from -a2 to a1, so a1 &#43; a2 must be more than zero; not for a body face) or {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: &lt;object&gt;} (the positive way to the first face of the object reached; with a body’s &#34;through&#34;: true, mitcad#539, through the body to its last face, where the turn leaves it for the last time: the pieces of the turn are taken in the order of their angles about the axis up to the last one inside the body; geometry/tests/test_revolve.cpp, test_to_object). object_links (mitcad#762): the body of another component that the to_object object is or is a face of, with where it is seen, {&#34;F2.b0&#34;: {&#34;source&#34;: &#34;O1&#34;, &#34;target&#34;: &#34;O2&#34;}}, as an extrusion’s object_links: the body is read in its component and moved into the revolution’s coordinates by the occurrences’ placements at its point of the timeline. Without a link another component’s body fails the revolution; a link for a body that is not the object’s is refused. operation, participants: as for extrude. profile_face (optional, mitcad#539): {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1[c4,c2])&#34;}, a planar face of a body as the profile instead of profiles, as an extrusion’s profile_face: its bounded area, holes kept, turned about the axis by Kernel::revolve_face (geometry/src/face_revolve.cpp). The face is found by its topological name on every recompute; the feature depends on its body and on the features the name refers to. Extents angle, full, symmetric and two_sides (as for profiles: a negative single angle turns the other way, a side of nothing leaves one side); no profiles, surface, curves, project_axis or to_object (refused: a revolution of a body face …). A face that is gone, not planar, a mesh body’s, names several faces, crosses the axis or has the axis through it fails the feature; no other profile is taken instead. Faces: side(&lt;edge&gt;) from each edge of the face off the axis (by the edge’s name in the body, an edge without one by its index among the face’s edges), start(&lt;face&gt;) and end(&lt;face&gt;) keyed by the stored face reference, as for profiles below; a full turn has no caps. The profile may touch the axis. Regions that touch are united into one face before the turn (turned apart and fused, two parts of one surface that their shared edge cut in two were merged back into a face built wrong). A profile that straddles the axis line (an imported one: an edge on the axis with a part beyond it) is parted at the line and each part turns on its own side. An axis that passes through a profile is refused. Faces are named as an extrusion’s (a face across two regions carries both their segments’ names); a full turn has no caps.">
+	<meta itemprop="wordCount" content="601">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad revolve">
+	<meta name="twitter:title" content="revolve">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; revolve
+Native reference text revolve {&#34;type&#34;: &#34;revolve&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;axis&#34;: &#34;y&#34;, &#34;extent&#34;: {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: 1.5708}, &#34;operation&#34;: &#34;new_body&#34;} surface, curves: a surface revolution, walls without caps (Surface modelling , mitcad#455). axis: a line reference: a sketch line {&#34;sketch&#34;: uid, &#34;curve&#34;: &#34;c4&#34;} (from its start to its end; any line, also a construction or centre line), an origin axis, a construction axis &#34;F7&#34;, a straight edge {&#34;body&#34;: b, &#34;edge&#34;: e} or a fixed axis. project_axis: true projects it into the sketch plane (isProjectAxis in .f3d designs). extent (positive by the right hand rule about the axis direction): {&#34;type&#34;: &#34;angle&#34;, &#34;angle&#34;: a} (one side; negative turns the other way), {&#34;type&#34;: &#34;full&#34;}, {&#34;type&#34;: &#34;symmetric&#34;, &#34;angle&#34;: a} (a to each side, as .f3d designs measure it), {&#34;type&#34;: &#34;two_sides&#34;, &#34;angle1&#34;: a1, &#34;angle2&#34;: a2} (a1 not negative; a negative a2, mitcad#955, ends side two past the profile: the turn runs from -a2 to a1, so a1 &#43; a2 must be more than zero; not for a body face) or {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: &lt;object&gt;} (the positive way to the first face of the object reached; with a body’s &#34;through&#34;: true, mitcad#539, through the body to its last face, where the turn leaves it for the last time: the pieces of the turn are taken in the order of their angles about the axis up to the last one inside the body; geometry/tests/test_revolve.cpp, test_to_object). object_links (mitcad#762): the body of another component that the to_object object is or is a face of, with where it is seen, {&#34;F2.b0&#34;: {&#34;source&#34;: &#34;O1&#34;, &#34;target&#34;: &#34;O2&#34;}}, as an extrusion’s object_links: the body is read in its component and moved into the revolution’s coordinates by the occurrences’ placements at its point of the timeline. Without a link another component’s body fails the revolution; a link for a body that is not the object’s is refused. operation, participants: as for extrude. profile_face (optional, mitcad#539): {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1[c4,c2])&#34;}, a planar face of a body as the profile instead of profiles, as an extrusion’s profile_face: its bounded area, holes kept, turned about the axis by Kernel::revolve_face (geometry/src/face_revolve.cpp). The face is found by its topological name on every recompute; the feature depends on its body and on the features the name refers to. Extents angle, full, symmetric and two_sides (as for profiles: a negative single angle turns the other way, a side of nothing leaves one side); no profiles, surface, curves, project_axis or to_object (refused: a revolution of a body face …). A face that is gone, not planar, a mesh body’s, names several faces, crosses the axis or has the axis through it fails the feature; no other profile is taken instead. Faces: side(&lt;edge&gt;) from each edge of the face off the axis (by the edge’s name in the body, an edge without one by its index among the face’s edges), start(&lt;face&gt;) and end(&lt;face&gt;) keyed by the stored face reference, as for profiles below; a full turn has no caps. The profile may touch the axis. Regions that touch are united into one face before the turn (turned apart and fused, two parts of one surface that their shared edge cut in two were merged back into a face built wrong). A profile that straddles the axis line (an imported one: an edge on the axis with a part beyond it) is parted at the line and each part turns on its own side. An axis that passes through a profile is refused. Faces are named as an extrusion’s (a face across two regions carries both their segments’ names); a full turn has no caps.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,21 +220,84 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="revolve.json">Native JSON</a></nav><h1>revolve</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; revolve</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;revolve&quot;,
- &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
- &quot;axis&quot;: &quot;y&quot;,
- &quot;extent&quot;: {&quot;type&quot;: &quot;angle&quot;, &quot;angle&quot;: 1.5708},
- &quot;operation&quot;: &quot;new_body&quot;}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h3>revolve</h3>
-<pre><code class="language-json">{&quot;type&quot;: &quot;revolve&quot;,
- &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
- &quot;axis&quot;: &quot;y&quot;,
- &quot;extent&quot;: {&quot;type&quot;: &quot;angle&quot;, &quot;angle&quot;: 1.5708},
- &quot;operation&quot;: &quot;new_body&quot;}
-</code></pre>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-commands"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-features" aria-current="true"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>revolve</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.70.0/features/revolve.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; revolve</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="revolve">revolve<span class="hx:absolute hx:-mt-20" id="revolve"></span>
+    <a href="#revolve" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;revolve&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;axis&#34;</span>: <span style="color:#e6db74">&#34;y&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;extent&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;angle&#34;</span>, <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">1.5708</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <ul>
 <li><code>surface</code>, <code>curves</code>: a surface revolution, walls without caps (<a href="#surface-modelling">Surface
-modelling</a>, mitcad#455).</li>
+modelling</a>
+, mitcad#455).</li>
 <li><code>axis</code>: a line reference: a sketch line <code>{&quot;sketch&quot;: uid, &quot;curve&quot;: &quot;c4&quot;}</code> (from its start to its end; any line, also a construction or
 centre line), an origin axis, a construction axis <code>&quot;F7&quot;</code>, a straight
 edge <code>{&quot;body&quot;: b, &quot;edge&quot;: e}</code> or a fixed axis. <code>project_axis: true</code>
@@ -168,31 +308,31 @@ way), <code>{&quot;type&quot;: &quot;full&quot;}</code>, <code>{&quot;type&quot;
 side, as .f3d designs measure it), <code>{&quot;type&quot;: &quot;two_sides&quot;, &quot;angle1&quot;: a1, &quot;angle2&quot;: a2}</code> (a1 not negative; a negative a2, mitcad#955, ends side
 two past the profile: the turn runs from -a2 to a1, so a1 + a2 must be
 more than zero; not for a body face) or <code>{&quot;type&quot;: &quot;to_object&quot;, &quot;object&quot;: &lt;object&gt;}</code> (the
-positive way to the first face of the object reached; with a body's
+positive way to the first face of the object reached; with a body&rsquo;s
 <code>&quot;through&quot;: true</code>, mitcad#539, through the body to its last face, where
 the turn leaves it for the last time: the pieces of the turn are taken
 in the order of their angles about the axis up to the last one inside
 the body; <code>geometry/tests/test_revolve.cpp</code>, <code>test_to_object</code>).</li>
 <li><code>object_links</code> (mitcad#762): the body of another component that the
-<code>to_object</code> object is or is a face of, with where it is seen, <code>{&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>, as an extrusion's <code>object_links</code>: the
-body is read in its component and moved into the revolution's
-coordinates by the occurrences' placements at its point of the timeline.
-Without a link another component's body fails the revolution; a link for
-a body that is not the object's is refused.</li>
+<code>to_object</code> object is or is a face of, with where it is seen, <code>{&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>, as an extrusion&rsquo;s <code>object_links</code>: the
+body is read in its component and moved into the revolution&rsquo;s
+coordinates by the occurrences&rsquo; placements at its point of the timeline.
+Without a link another component&rsquo;s body fails the revolution; a link for
+a body that is not the object&rsquo;s is refused.</li>
 <li><code>operation</code>, <code>participants</code>: as for extrude.</li>
 <li><code>profile_face</code> (optional, mitcad#539): <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1[c4,c2])&quot;}</code>, a planar face of a body as the profile instead
-of <code>profiles</code>, as an extrusion's <code>profile_face</code>: its bounded area, holes
+of <code>profiles</code>, as an extrusion&rsquo;s <code>profile_face</code>: its bounded area, holes
 kept, turned about the axis by <code>Kernel::revolve_face</code>
 (<code>geometry/src/face_revolve.cpp</code>). The face is found by its topological
 name on every recompute; the feature depends on its body and on the
 features the name refers to. Extents <code>angle</code>, <code>full</code>, <code>symmetric</code> and
 <code>two_sides</code> (as for profiles: a negative single angle turns the other
 way, a side of nothing leaves one side); no <code>profiles</code>, <code>surface</code>,
-<code>curves</code>, <code>project_axis</code> or <code>to_object</code> (refused: <code>a revolution of a body face …</code>). A face that is gone, not planar, a mesh body's, names
+<code>curves</code>, <code>project_axis</code> or <code>to_object</code> (refused: <code>a revolution of a body face …</code>). A face that is gone, not planar, a mesh body&rsquo;s, names
 several faces, crosses the axis or has the axis through it fails the
 feature; no other profile is taken instead. Faces: <code>side(&lt;edge&gt;)</code> from
-each edge of the face off the axis (by the edge's name in the body, an
-edge without one by its index among the face's edges), <code>start(&lt;face&gt;)</code>
+each edge of the face off the axis (by the edge&rsquo;s name in the body, an
+edge without one by its index among the face&rsquo;s edges), <code>start(&lt;face&gt;)</code>
 and <code>end(&lt;face&gt;)</code> keyed by the stored face reference, as for profiles
 below; a full turn has no caps.</li>
 </ul>
@@ -202,10 +342,13 @@ that their shared edge cut in two were merged back into a face built
 wrong). A profile that straddles the axis line (an imported one: an edge
 on the axis with a part beyond it) is parted at the line and each part
 turns on its own side. An axis that passes through a profile is refused.
-Faces are named as an extrusion's (a face across two regions carries both
-their segments' names); a full turn has no caps.</p>
-</div></details>
+Faces are named as an extrusion&rsquo;s (a face across two regions carries both
+their segments&rsquo; names); a full turn has no caps.</p>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

@@ -8,15 +8,344 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad move_to_component – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/move_to_component.html" itemprop="url" />
+<title>move_to_component – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Moving features into components
+Schema-only JSON Native command JSON Schema Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {“command”: “move_to_component”}.
+Field Type Required here Description / constraints cmd &#34;move_to_component&#34; Yes bodies array&lt;string&gt; No The bodies to move (body uids, F2.b0) component string No The component: its uid (C2; C0 the root) or name destination object | object No An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path features array&lt;string&gt; No Instead of bodies: the features to move (F3) groups array&lt;array&lt;string&gt;&gt; No Instead: groups of bodies, a component of each name string No The new component’s name (one component) names array&lt;string&gt; No The components’ names, one per group source_occurrence string No Where the bodies are seen; default the first path to their component: occurrence ids from the root, “O1/O4”; &#34;&#34; the root itself together boolean No Bodies a feature ties go into one component; default: false Structure: bodies Array item — string Structure: destination oneOf 1 — object component — string (required in this object): pattern: &#34;^C[0-9]&#43;$&#34; kind — &#34;existing&#34; (required in this object) occurrence — string (required in this object) oneOf 2 — object kind — &#34;new&#34; (required in this object) name — string parent — string (required in this object): pattern: &#34;^C[0-9]&#43;$&#34; parent_occurrence — string (required in this object) Structure: features Array item — string Structure: groups Array item — array&lt;string&gt; Array item — string Structure: names Array item — string Upstream examples (not replay-verified) [ { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;groups&#34;: [ [ &#34;F2.b0&#34; ], [ &#34;F4.b0&#34; ] ], &#34;names&#34;: [ &#34;Base&#34;, &#34;Lid&#34; ] }, { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;destination&#34;: { &#34;kind&#34;: &#34;new&#34;, &#34;name&#34;: &#34;Pin&#34;, &#34;parent&#34;: &#34;C1&#34;, &#34;parent_occurrence&#34;: &#34;O1&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\&#34;command\&#34;: \&#34;move_to_component\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;groups&#34;: [ [ &#34;F2.b0&#34; ], [ &#34;F4.b0&#34; ] ], &#34;names&#34;: [ &#34;Base&#34;, &#34;Lid&#34; ] }, { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;destination&#34;: { &#34;kind&#34;: &#34;new&#34;, &#34;name&#34;: &#34;Pin&#34;, &#34;parent&#34;: &#34;C1&#34;, &#34;parent_occurrence&#34;: &#34;O1&#34; } } ], &#34;properties&#34;: { &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies to move (body uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;move_to_component&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;destination&#34;: { &#34;description&#34;: &#34;An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;component&#34;: { &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;const&#34;: &#34;existing&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34;, &#34;component&#34;, &#34;occurrence&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;kind&#34;: { &#34;const&#34;: &#34;new&#34; }, &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;parent&#34;: { &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parent_occurrence&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34;, &#34;parent&#34;, &#34;parent_occurrence&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;features&#34;: { &#34;description&#34;: &#34;Instead of bodies: the features to move (F3)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;groups&#34;: { &#34;description&#34;: &#34;Instead: groups of bodies, a component of each&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The new component&#39;s name (one component)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;names&#34;: { &#34;description&#34;: &#34;The components&#39; names, one per group&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;source_occurrence&#34;: { &#34;description&#34;: &#34;Where the bodies are seen; default the first path to their component: occurrence ids from the root, \&#34;O1/O4\&#34;; \&#34;\&#34; the root itself&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;together&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Bodies a feature ties go into one component&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;move_to_component&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/move_to_component.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad move_to_component">
+<meta property="og:title" content="move_to_component">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Moving features into components
+Schema-only JSON
+
+Native command JSON Schema
+    Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;move_to_component&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;move_to_component&quot;
+					Yes
+					
+			
+			
+					bodies
+					array&lt;string&gt;
+					No
+					The bodies to move (body uids, F2.b0)
+			
+			
+					component
+					string
+					No
+					The component: its uid (C2; C0 the root) or name
+			
+			
+					destination
+					object | object
+					No
+					An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path
+			
+			
+					features
+					array&lt;string&gt;
+					No
+					Instead of bodies: the features to move (F3)
+			
+			
+					groups
+					array&lt;array&lt;string&gt;&gt;
+					No
+					Instead: groups of bodies, a component of each
+			
+			
+					name
+					string
+					No
+					The new component&rsquo;s name (one component)
+			
+			
+					names
+					array&lt;string&gt;
+					No
+					The components&rsquo; names, one per group
+			
+			
+					source_occurrence
+					string
+					No
+					Where the bodies are seen; default the first path to their component: occurrence ids from the root, &ldquo;O1/O4&rdquo;; &quot;&quot; the root itself
+			
+			
+					together
+					boolean
+					No
+					Bodies a feature ties go into one component; default: false
+			
+	
+
+Structure: bodies
+    
+Array item — string
+
+Structure: destination
+    
+oneOf 1 — object
+
+component — string (required in this object): pattern: &quot;^C[0-9]&#43;$&quot;
+kind — &quot;existing&quot; (required in this object)
+occurrence — string (required in this object)
+
+
+oneOf 2 — object
+
+kind — &quot;new&quot; (required in this object)
+name — string
+parent — string (required in this object): pattern: &quot;^C[0-9]&#43;$&quot;
+parent_occurrence — string (required in this object)
+
+
+
+Structure: features
+    
+Array item — string
+
+Structure: groups
+    
+Array item — array&lt;string&gt;
+
+Array item — string
+
+
+
+Structure: names
+    
+Array item — string
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;bodies&#34;: [
+      &#34;F2.b0&#34;
+    ],
+    &#34;cmd&#34;: &#34;move_to_component&#34;,
+    &#34;name&#34;: &#34;Bracket&#34;
+  },
+  {
+    &#34;cmd&#34;: &#34;move_to_component&#34;,
+    &#34;groups&#34;: [
+      [
+        &#34;F2.b0&#34;
+      ],
+      [
+        &#34;F4.b0&#34;
+      ]
+    ],
+    &#34;names&#34;: [
+      &#34;Base&#34;,
+      &#34;Lid&#34;
+    ]
+  },
+  {
+    &#34;bodies&#34;: [
+      &#34;F2.b0&#34;
+    ],
+    &#34;cmd&#34;: &#34;move_to_component&#34;,
+    &#34;destination&#34;: {
+      &#34;kind&#34;: &#34;new&#34;,
+      &#34;name&#34;: &#34;Pin&#34;,
+      &#34;parent&#34;: &#34;C1&#34;,
+      &#34;parent_occurrence&#34;: &#34;O1&#34;
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\&#34;command\&#34;: \&#34;move_to_component\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;bodies&#34;: [
+        &#34;F2.b0&#34;
+      ],
+      &#34;cmd&#34;: &#34;move_to_component&#34;,
+      &#34;name&#34;: &#34;Bracket&#34;
+    },
+    {
+      &#34;cmd&#34;: &#34;move_to_component&#34;,
+      &#34;groups&#34;: [
+        [
+          &#34;F2.b0&#34;
+        ],
+        [
+          &#34;F4.b0&#34;
+        ]
+      ],
+      &#34;names&#34;: [
+        &#34;Base&#34;,
+        &#34;Lid&#34;
+      ]
+    },
+    {
+      &#34;bodies&#34;: [
+        &#34;F2.b0&#34;
+      ],
+      &#34;cmd&#34;: &#34;move_to_component&#34;,
+      &#34;destination&#34;: {
+        &#34;kind&#34;: &#34;new&#34;,
+        &#34;name&#34;: &#34;Pin&#34;,
+        &#34;parent&#34;: &#34;C1&#34;,
+        &#34;parent_occurrence&#34;: &#34;O1&#34;
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;bodies&#34;: {
+      &#34;description&#34;: &#34;The bodies to move (body uids, F2.b0)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;move_to_component&#34;
+    },
+    &#34;component&#34;: {
+      &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;destination&#34;: {
+      &#34;description&#34;: &#34;An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path&#34;,
+      &#34;oneOf&#34;: [
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;properties&#34;: {
+            &#34;component&#34;: {
+              &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;,
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;kind&#34;: {
+              &#34;const&#34;: &#34;existing&#34;
+            },
+            &#34;occurrence&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;kind&#34;,
+            &#34;component&#34;,
+            &#34;occurrence&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        },
+        {
+          &#34;additionalProperties&#34;: false,
+          &#34;properties&#34;: {
+            &#34;kind&#34;: {
+              &#34;const&#34;: &#34;new&#34;
+            },
+            &#34;name&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;parent&#34;: {
+              &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;,
+              &#34;type&#34;: &#34;string&#34;
+            },
+            &#34;parent_occurrence&#34;: {
+              &#34;type&#34;: &#34;string&#34;
+            }
+          },
+          &#34;required&#34;: [
+            &#34;kind&#34;,
+            &#34;parent&#34;,
+            &#34;parent_occurrence&#34;
+          ],
+          &#34;type&#34;: &#34;object&#34;
+        }
+      ]
+    },
+    &#34;features&#34;: {
+      &#34;description&#34;: &#34;Instead of bodies: the features to move (F3)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;groups&#34;: {
+      &#34;description&#34;: &#34;Instead: groups of bodies, a component of each&#34;,
+      &#34;items&#34;: {
+        &#34;items&#34;: {
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;type&#34;: &#34;array&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;The new component&#39;s name (one component)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;names&#34;: {
+      &#34;description&#34;: &#34;The components&#39; names, one per group&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;string&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;source_occurrence&#34;: {
+      &#34;description&#34;: &#34;Where the bodies are seen; default the first path to their component: occurrence ids from the root, \&#34;O1/O4\&#34;; \&#34;\&#34; the root itself&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;together&#34;: {
+      &#34;default&#34;: false,
+      &#34;description&#34;: &#34;Bodies a feature ties go into one component&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;
+  ],
+  &#34;title&#34;: &#34;move_to_component&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +358,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad move_to_component">
+	<meta itemprop="name" content="move_to_component">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Moving features into components
+Schema-only JSON Native command JSON Schema Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {“command”: “move_to_component”}.
+Field Type Required here Description / constraints cmd &#34;move_to_component&#34; Yes bodies array&lt;string&gt; No The bodies to move (body uids, F2.b0) component string No The component: its uid (C2; C0 the root) or name destination object | object No An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path features array&lt;string&gt; No Instead of bodies: the features to move (F3) groups array&lt;array&lt;string&gt;&gt; No Instead: groups of bodies, a component of each name string No The new component’s name (one component) names array&lt;string&gt; No The components’ names, one per group source_occurrence string No Where the bodies are seen; default the first path to their component: occurrence ids from the root, “O1/O4”; &#34;&#34; the root itself together boolean No Bodies a feature ties go into one component; default: false Structure: bodies Array item — string Structure: destination oneOf 1 — object component — string (required in this object): pattern: &#34;^C[0-9]&#43;$&#34; kind — &#34;existing&#34; (required in this object) occurrence — string (required in this object) oneOf 2 — object kind — &#34;new&#34; (required in this object) name — string parent — string (required in this object): pattern: &#34;^C[0-9]&#43;$&#34; parent_occurrence — string (required in this object) Structure: features Array item — string Structure: groups Array item — array&lt;string&gt; Array item — string Structure: names Array item — string Upstream examples (not replay-verified) [ { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;groups&#34;: [ [ &#34;F2.b0&#34; ], [ &#34;F4.b0&#34; ] ], &#34;names&#34;: [ &#34;Base&#34;, &#34;Lid&#34; ] }, { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;destination&#34;: { &#34;kind&#34;: &#34;new&#34;, &#34;name&#34;: &#34;Pin&#34;, &#34;parent&#34;: &#34;C1&#34;, &#34;parent_occurrence&#34;: &#34;O1&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\&#34;command\&#34;: \&#34;move_to_component\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;groups&#34;: [ [ &#34;F2.b0&#34; ], [ &#34;F4.b0&#34; ] ], &#34;names&#34;: [ &#34;Base&#34;, &#34;Lid&#34; ] }, { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;destination&#34;: { &#34;kind&#34;: &#34;new&#34;, &#34;name&#34;: &#34;Pin&#34;, &#34;parent&#34;: &#34;C1&#34;, &#34;parent_occurrence&#34;: &#34;O1&#34; } } ], &#34;properties&#34;: { &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies to move (body uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;move_to_component&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;destination&#34;: { &#34;description&#34;: &#34;An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;component&#34;: { &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;const&#34;: &#34;existing&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34;, &#34;component&#34;, &#34;occurrence&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;kind&#34;: { &#34;const&#34;: &#34;new&#34; }, &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;parent&#34;: { &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parent_occurrence&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34;, &#34;parent&#34;, &#34;parent_occurrence&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;features&#34;: { &#34;description&#34;: &#34;Instead of bodies: the features to move (F3)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;groups&#34;: { &#34;description&#34;: &#34;Instead: groups of bodies, a component of each&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The new component&#39;s name (one component)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;names&#34;: { &#34;description&#34;: &#34;The components&#39; names, one per group&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;source_occurrence&#34;: { &#34;description&#34;: &#34;Where the bodies are seen; default the first path to their component: occurrence ids from the root, \&#34;O1/O4\&#34;; \&#34;\&#34; the root itself&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;together&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Bodies a feature ties go into one component&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;move_to_component&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1835">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad move_to_component">
+	<meta name="twitter:title" content="move_to_component">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Moving features into components
+Schema-only JSON Native command JSON Schema Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {“command”: “move_to_component”}.
+Field Type Required here Description / constraints cmd &#34;move_to_component&#34; Yes bodies array&lt;string&gt; No The bodies to move (body uids, F2.b0) component string No The component: its uid (C2; C0 the root) or name destination object | object No An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path features array&lt;string&gt; No Instead of bodies: the features to move (F3) groups array&lt;array&lt;string&gt;&gt; No Instead: groups of bodies, a component of each name string No The new component’s name (one component) names array&lt;string&gt; No The components’ names, one per group source_occurrence string No Where the bodies are seen; default the first path to their component: occurrence ids from the root, “O1/O4”; &#34;&#34; the root itself together boolean No Bodies a feature ties go into one component; default: false Structure: bodies Array item — string Structure: destination oneOf 1 — object component — string (required in this object): pattern: &#34;^C[0-9]&#43;$&#34; kind — &#34;existing&#34; (required in this object) occurrence — string (required in this object) oneOf 2 — object kind — &#34;new&#34; (required in this object) name — string parent — string (required in this object): pattern: &#34;^C[0-9]&#43;$&#34; parent_occurrence — string (required in this object) Structure: features Array item — string Structure: groups Array item — array&lt;string&gt; Array item — string Structure: names Array item — string Upstream examples (not replay-verified) [ { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;groups&#34;: [ [ &#34;F2.b0&#34; ], [ &#34;F4.b0&#34; ] ], &#34;names&#34;: [ &#34;Base&#34;, &#34;Lid&#34; ] }, { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;destination&#34;: { &#34;kind&#34;: &#34;new&#34;, &#34;name&#34;: &#34;Pin&#34;, &#34;parent&#34;: &#34;C1&#34;, &#34;parent_occurrence&#34;: &#34;O1&#34; } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\&#34;command\&#34;: \&#34;move_to_component\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;name&#34;: &#34;Bracket&#34; }, { &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;groups&#34;: [ [ &#34;F2.b0&#34; ], [ &#34;F4.b0&#34; ] ], &#34;names&#34;: [ &#34;Base&#34;, &#34;Lid&#34; ] }, { &#34;bodies&#34;: [ &#34;F2.b0&#34; ], &#34;cmd&#34;: &#34;move_to_component&#34;, &#34;destination&#34;: { &#34;kind&#34;: &#34;new&#34;, &#34;name&#34;: &#34;Pin&#34;, &#34;parent&#34;: &#34;C1&#34;, &#34;parent_occurrence&#34;: &#34;O1&#34; } } ], &#34;properties&#34;: { &#34;bodies&#34;: { &#34;description&#34;: &#34;The bodies to move (body uids, F2.b0)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;move_to_component&#34; }, &#34;component&#34;: { &#34;description&#34;: &#34;The component: its uid (C2; C0 the root) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;destination&#34;: { &#34;description&#34;: &#34;An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;component&#34;: { &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;kind&#34;: { &#34;const&#34;: &#34;existing&#34; }, &#34;occurrence&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34;, &#34;component&#34;, &#34;occurrence&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;kind&#34;: { &#34;const&#34;: &#34;new&#34; }, &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;parent&#34;: { &#34;pattern&#34;: &#34;^C[0-9]&#43;$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;parent_occurrence&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;kind&#34;, &#34;parent&#34;, &#34;parent_occurrence&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;features&#34;: { &#34;description&#34;: &#34;Instead of bodies: the features to move (F3)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;groups&#34;: { &#34;description&#34;: &#34;Instead: groups of bodies, a component of each&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The new component&#39;s name (one component)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;names&#34;: { &#34;description&#34;: &#34;The components&#39; names, one per group&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;source_occurrence&#34;: { &#34;description&#34;: &#34;Where the bodies are seen; default the first path to their component: occurrence ids from the root, \&#34;O1/O4\&#34;; \&#34;\&#34; the root itself&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;together&#34;: { &#34;default&#34;: false, &#34;description&#34;: &#34;Bodies a feature ties go into one component&#34;, &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34; ], &#34;title&#34;: &#34;move_to_component&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,214 +481,413 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="move_to_component.json">Native JSON</a></nav><h1>move_to_component</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Moving features into components</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/move_to_component.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {&quot;command&quot;: &quot;move_to_component&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;move_to_component&quot;</code></td><td></td></tr><tr><td><code>bodies</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The bodies to move (body uids, F2.b0)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>component</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The component: its uid (C2; C0 the root) or name</td></tr><tr><td><code>destination</code><br><span class="optional-badge">Not required here</span></td><td><code>object | object</code></td><td>An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>component</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>kind</code> <span class="nested-type"><code>&quot;existing&quot;</code></span> <span class="nested-required">Required in this object</span></li><li><code>occurrence</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li></ul></li><li><code>oneOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>kind</code> <span class="nested-type"><code>&quot;new&quot;</code></span> <span class="nested-required">Required in this object</span></li><li><code>parent</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>parent_occurrence</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>name</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>features</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>Instead of bodies: the features to move (F3)<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>groups</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;array&lt;string&gt;&gt;</code></td><td>Instead: groups of bodies, a component of each<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>array&lt;string&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>name</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The new component&#x27;s name (one component)</td></tr><tr><td><code>names</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>The components&#x27; names, one per group<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>source_occurrence</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>Where the bodies are seen; default the first path to their component: occurrence ids from the root, &quot;O1/O4&quot;; &quot;&quot; the root itself</td></tr><tr><td><code>together</code><br><span class="optional-badge">Not required here</span></td><td><code>boolean</code></td><td>Bodies a feature ties go into one component<div class="field-notes">Default: <code>false</code></div></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;bodies&quot;: [
-      &quot;F2.b0&quot;
-    ],
-    &quot;cmd&quot;: &quot;move_to_component&quot;,
-    &quot;name&quot;: &quot;Bracket&quot;
-  },
-  {
-    &quot;cmd&quot;: &quot;move_to_component&quot;,
-    &quot;groups&quot;: [
-      [
-        &quot;F2.b0&quot;
-      ],
-      [
-        &quot;F4.b0&quot;
-      ]
-    ],
-    &quot;names&quot;: [
-      &quot;Base&quot;,
-      &quot;Lid&quot;
-    ]
-  },
-  {
-    &quot;bodies&quot;: [
-      &quot;F2.b0&quot;
-    ],
-    &quot;cmd&quot;: &quot;move_to_component&quot;,
-    &quot;destination&quot;: {
-      &quot;kind&quot;: &quot;new&quot;,
-      &quot;name&quot;: &quot;Pin&quot;,
-      &quot;parent&quot;: &quot;C1&quot;,
-      &quot;parent_occurrence&quot;: &quot;O1&quot;
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\&quot;command\&quot;: \&quot;move_to_component\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;bodies&quot;: [
-        &quot;F2.b0&quot;
-      ],
-      &quot;cmd&quot;: &quot;move_to_component&quot;,
-      &quot;name&quot;: &quot;Bracket&quot;
-    },
-    {
-      &quot;cmd&quot;: &quot;move_to_component&quot;,
-      &quot;groups&quot;: [
-        [
-          &quot;F2.b0&quot;
-        ],
-        [
-          &quot;F4.b0&quot;
-        ]
-      ],
-      &quot;names&quot;: [
-        &quot;Base&quot;,
-        &quot;Lid&quot;
-      ]
-    },
-    {
-      &quot;bodies&quot;: [
-        &quot;F2.b0&quot;
-      ],
-      &quot;cmd&quot;: &quot;move_to_component&quot;,
-      &quot;destination&quot;: {
-        &quot;kind&quot;: &quot;new&quot;,
-        &quot;name&quot;: &quot;Pin&quot;,
-        &quot;parent&quot;: &quot;C1&quot;,
-        &quot;parent_occurrence&quot;: &quot;O1&quot;
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;bodies&quot;: {
-      &quot;description&quot;: &quot;The bodies to move (body uids, F2.b0)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;move_to_component&quot;
-    },
-    &quot;component&quot;: {
-      &quot;description&quot;: &quot;The component: its uid (C2; C0 the root) or name&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;destination&quot;: {
-      &quot;description&quot;: &quot;An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path&quot;,
-      &quot;oneOf&quot;: [
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;component&quot;: {
-              &quot;pattern&quot;: &quot;^C[0-9]+$&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;kind&quot;: {
-              &quot;const&quot;: &quot;existing&quot;
-            },
-            &quot;occurrence&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;kind&quot;,
-            &quot;component&quot;,
-            &quot;occurrence&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        },
-        {
-          &quot;additionalProperties&quot;: false,
-          &quot;properties&quot;: {
-            &quot;kind&quot;: {
-              &quot;const&quot;: &quot;new&quot;
-            },
-            &quot;name&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;parent&quot;: {
-              &quot;pattern&quot;: &quot;^C[0-9]+$&quot;,
-              &quot;type&quot;: &quot;string&quot;
-            },
-            &quot;parent_occurrence&quot;: {
-              &quot;type&quot;: &quot;string&quot;
-            }
-          },
-          &quot;required&quot;: [
-            &quot;kind&quot;,
-            &quot;parent&quot;,
-            &quot;parent_occurrence&quot;
-          ],
-          &quot;type&quot;: &quot;object&quot;
-        }
-      ]
-    },
-    &quot;features&quot;: {
-      &quot;description&quot;: &quot;Instead of bodies: the features to move (F3)&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;groups&quot;: {
-      &quot;description&quot;: &quot;Instead: groups of bodies, a component of each&quot;,
-      &quot;items&quot;: {
-        &quot;items&quot;: {
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;type&quot;: &quot;array&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;The new component&#x27;s name (one component)&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;names&quot;: {
-      &quot;description&quot;: &quot;The components&#x27; names, one per group&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;
-      },
-      &quot;type&quot;: &quot;array&quot;
-    },
-    &quot;source_occurrence&quot;: {
-      &quot;description&quot;: &quot;Where the bodies are seen; default the first path to their component: occurrence ids from the root, \&quot;O1/O4\&quot;; \&quot;\&quot; the root itself&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;together&quot;: {
-      &quot;default&quot;: false,
-      &quot;description&quot;: &quot;Bodies a feature ties go into one component&quot;,
-      &quot;type&quot;: &quot;boolean&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;
-  ],
-  &quot;title&quot;: &quot;move_to_component&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Moving features into components</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>move_to_component</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/move_to_component.json">Native JSON</a>
+</p>
+<p>Moving features into components</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/move_to_component.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;move_to_component&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>move_to_component</code></td>
-<td><code>component</code> (default the root), <code>bodies</code>, <code>features</code>, or <code>groups</code>; <code>name</code> or <code>names</code>; <code>together</code> (default false); optional <code>source_occurrence</code> and <code>destination</code> below</td>
-<td><code>components</code>: <code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code>, <code>features</code>; explicit destinations also return <code>created</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;move_to_component&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The bodies to move (body uids, F2.b0)</td>
+			</tr>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The component: its uid (C2; C0 the root) or name</td>
+			</tr>
+			<tr>
+					<td><code>destination</code></td>
+					<td><code>object | object</code></td>
+					<td>No</td>
+					<td>An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path</td>
+			</tr>
+			<tr>
+					<td><code>features</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>Instead of bodies: the features to move (F3)</td>
+			</tr>
+			<tr>
+					<td><code>groups</code></td>
+					<td><code>array&lt;array&lt;string&gt;&gt;</code></td>
+					<td>No</td>
+					<td>Instead: groups of bodies, a component of each</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The new component&rsquo;s name (one component)</td>
+			</tr>
+			<tr>
+					<td><code>names</code></td>
+					<td><code>array&lt;string&gt;</code></td>
+					<td>No</td>
+					<td>The components&rsquo; names, one per group</td>
+			</tr>
+			<tr>
+					<td><code>source_occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Where the bodies are seen; default the first path to their component: occurrence ids from the root, &ldquo;O1/O4&rdquo;; &quot;&quot; the root itself</td>
+			</tr>
+			<tr>
+					<td><code>together</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Bodies a feature ties go into one component; default: <code>false</code></td>
+			</tr>
+	</tbody>
 </table>
-<h2>Moving features into components</h2>
-<p>A design often starts in the root: sketches, extrudes and fillets made
+<h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
+    <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-destination">Structure: <code>destination</code><span class="hx:absolute hx:-mt-20" id="structure-destination"></span>
+    <a href="#structure-destination" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>oneOf 1</code> — <code>object</code>
+<ul>
+<li><code>component</code> — <code>string</code> (required in this object): pattern: <code>&quot;^C[0-9]+$&quot;</code></li>
+<li><code>kind</code> — <code>&quot;existing&quot;</code> (required in this object)</li>
+<li><code>occurrence</code> — <code>string</code> (required in this object)</li>
+</ul>
+</li>
+<li><code>oneOf 2</code> — <code>object</code>
+<ul>
+<li><code>kind</code> — <code>&quot;new&quot;</code> (required in this object)</li>
+<li><code>name</code> — <code>string</code></li>
+<li><code>parent</code> — <code>string</code> (required in this object): pattern: <code>&quot;^C[0-9]+$&quot;</code></li>
+<li><code>parent_occurrence</code> — <code>string</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-features">Structure: <code>features</code><span class="hx:absolute hx:-mt-20" id="structure-features"></span>
+    <a href="#structure-features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-groups">Structure: <code>groups</code><span class="hx:absolute hx:-mt-20" id="structure-groups"></span>
+    <a href="#structure-groups" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>array&lt;string&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-names">Structure: <code>names</code><span class="hx:absolute hx:-mt-20" id="structure-names"></span>
+    <a href="#structure-names" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;F2.b0&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Bracket&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;groups&#34;</span>: [
+</span></span><span style="display:flex;"><span>      [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;F2.b0&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;F4.b0&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;names&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;Base&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;Lid&#34;</span>
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;F2.b0&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;destination&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;new&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Pin&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;parent&#34;</span>: <span style="color:#e6db74">&#34;C1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;parent_occurrence&#34;</span>: <span style="color:#e6db74">&#34;O1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\&#34;command\&#34;: \&#34;move_to_component\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;bodies&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;F2.b0&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Bracket&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;groups&#34;</span>: [
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;F2.b0&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;F4.b0&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;names&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;Base&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;Lid&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;bodies&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;F2.b0&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;destination&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;new&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Pin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parent&#34;</span>: <span style="color:#e6db74">&#34;C1&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parent_occurrence&#34;</span>: <span style="color:#e6db74">&#34;O1&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The bodies to move (body uids, F2.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component: its uid (C2; C0 the root) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;destination&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;oneOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^C[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;existing&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;kind&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;component&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;occurrence&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;new&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;parent&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^C[0-9]+$&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;parent_occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;kind&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;parent&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;parent_occurrence&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;features&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Instead of bodies: the features to move (F3)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;groups&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Instead: groups of bodies, a component of each&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The new component&#39;s name (one component)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;names&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The components&#39; names, one per group&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;source_occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the bodies are seen; default the first path to their component: occurrence ids from the root, \&#34;O1/O4\&#34;; \&#34;\&#34; the root itself&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;together&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Bodies a feature ties go into one component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;move_to_component&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Moving features into components</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td><code>component</code> (default the root), <code>bodies</code>, <code>features</code>, or <code>groups</code>; <code>name</code> or <code>names</code>; <code>together</code> (default false); optional <code>source_occurrence</code> and <code>destination</code> below</td>
+					<td><code>components</code>: <code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code>, <code>features</code>; explicit destinations also return <code>created</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="moving-features-into-components">Moving features into components<span class="hx:absolute hx:-mt-20" id="moving-features-into-components"></span>
+    <a href="#moving-features-into-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A design often starts in the root: sketches, extrudes and fillets made
 there, and components only later. The root then holds modelled bodies
 and components (a hybrid assembly), and Create Components from Bodies
 moves a body into a component without the features that made it.
@@ -391,22 +928,23 @@ moving body), refuses it in every case.</p>
 <p><strong>Nothing moves:</strong> features keep their uids, timeline order,
 parameters and the topological names of what they make. References
 from elsewhere take the new occurrence into their paths: sketch planes
-and projections of other components and combines' tools
-(<a href="#geometry-of-other-components">Geometry of other components</a>),
+and projections of other components and combines&rsquo; tools
+(<a href="#geometry-of-other-components">Geometry of other components</a>
+),
 joint and constraint origins, Isolate, comments on the moved bodies and
-the drawings' recorded view bodies and picks of them (mitcad#1318); a
-moved feature's own links are
+the drawings&rsquo; recorded view bodies and picks of them (mitcad#1318); a
+moved feature&rsquo;s own links are
 seen from the new occurrence. The move is refused when a feature that
 worked fails after it, or a definition that checked no longer does.</p>
 </li>
 <li>
-<p><strong>Cut scopes follow</strong> (mitcad#859): a moved extrusion's <code>cut_scope</code>
+<p><strong>Cut scopes follow</strong> (mitcad#859): a moved extrusion&rsquo;s <code>cut_scope</code>
 (also a saved one of an extrusion that does not cut) takes the
 destination as its <code>context</code> (the component and its occurrence path)
-and so do its targets in the component it left; any scope's
+and so do its targets in the component it left; any scope&rsquo;s
 <code>excluded_bodies</code> of the bodies that went name their new place. What
-the component keeps stays named where it is: an automatic scope's
-exclusion of it, and another component's cut into it, then name both
+the component keeps stays named where it is: an automatic scope&rsquo;s
+exclusion of it, and another component&rsquo;s cut into it, then name both
 places. The same holds for an explicit <code>destination</code> and for
 <code>move_history_into_component</code>.</p>
 </li>
@@ -422,74 +960,98 @@ Refused when one of them also works on a body that stays.</p>
 </li>
 </ul>
 <table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>move_to_component</code></td>
-<td><code>component</code> (default the root), <code>bodies</code>, <code>features</code>, or <code>groups</code>; <code>name</code> or <code>names</code>; <code>together</code> (default false); optional <code>source_occurrence</code> and <code>destination</code> below</td>
-<td><code>components</code>: <code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code>, <code>features</code>; explicit destinations also return <code>created</code></td>
-</tr>
-<tr>
-<td><code>move_history_into_component</code></td>
-<td><code>feature</code></td>
-<td><code>component</code>, <code>name</code>, <code>features</code></td>
-</tr>
-<tr>
-<td><code>set_hybrid_assembly</code></td>
-<td><code>allowed</code> (default true)</td>
-<td></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td><code>component</code> (default the root), <code>bodies</code>, <code>features</code>, or <code>groups</code>; <code>name</code> or <code>names</code>; <code>together</code> (default false); optional <code>source_occurrence</code> and <code>destination</code> below</td>
+					<td><code>components</code>: <code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code>, <code>features</code>; explicit destinations also return <code>created</code></td>
+			</tr>
+			<tr>
+					<td><code>move_history_into_component</code></td>
+					<td><code>feature</code></td>
+					<td><code>component</code>, <code>name</code>, <code>features</code></td>
+			</tr>
+			<tr>
+					<td><code>set_hybrid_assembly</code></td>
+					<td><code>allowed</code> (default true)</td>
+					<td></td>
+			</tr>
+	</tbody>
 </table>
 <table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>move_to_component</code></td>
-<td>as the command, without the top-level <code>name</code> and <code>names</code></td>
-<td><code>component</code>, <code>name</code>, <code>everything</code>, <code>bodies</code> (the component's at the marker: <code>uid</code>, <code>name</code>), <code>hybrid_assembly</code>, <code>groups</code> (<code>bodies</code> with names, <code>features</code> with <code>uid</code>, <code>name</code>, <code>type</code>), <code>conflicts</code> (<code>feature</code>, <code>name</code>, <code>groups</code> (indices), <code>staying</code> bodies, <code>message</code>), <code>together</code> (the expanded groups, or null), <code>problems</code>, <code>destinations</code>, <code>keep_together</code> (the requested boolean)</td>
-</tr>
-<tr>
-<td><code>feature_references</code></td>
-<td><code>def</code> (a definition as <code>add_feature</code> takes it)</td>
-<td><code>features</code> it refers to, <code>components</code> they are in</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td>as the command, without the top-level <code>name</code> and <code>names</code></td>
+					<td><code>component</code>, <code>name</code>, <code>everything</code>, <code>bodies</code> (the component&rsquo;s at the marker: <code>uid</code>, <code>name</code>), <code>hybrid_assembly</code>, <code>groups</code> (<code>bodies</code> with names, <code>features</code> with <code>uid</code>, <code>name</code>, <code>type</code>), <code>conflicts</code> (<code>feature</code>, <code>name</code>, <code>groups</code> (indices), <code>staying</code> bodies, <code>message</code>), <code>together</code> (the expanded groups, or null), <code>problems</code>, <code>destinations</code>, <code>keep_together</code> (the requested boolean)</td>
+			</tr>
+			<tr>
+					<td><code>feature_references</code></td>
+					<td><code>def</code> (a definition as <code>add_feature</code> takes it)</td>
+					<td><code>features</code> it refers to, <code>components</code> they are in</td>
+			</tr>
+	</tbody>
 </table>
-<h3>Moving features into components &gt; Choosing an existing or new destination</h3>
-<p>An existing component is identified by its UID and its full occurrence
+<h3 data-hextra-search-id="moving-features-into-components--choosing-an-existing-or-new-destination">Moving features into components &gt; Choosing an existing or new destination<span class="hx:absolute hx:-mt-20" id="moving-features-into-components--choosing-an-existing-or-new-destination"></span>
+    <a href="#moving-features-into-components--choosing-an-existing-or-new-destination" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>An existing component is identified by its UID and its full occurrence
 path from the root:</p>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;move_to_component&quot;,&quot;component&quot;:&quot;C1&quot;,&quot;features&quot;:[&quot;F5&quot;],
- &quot;source_occurrence&quot;:&quot;O1&quot;,
- &quot;destination&quot;:{&quot;kind&quot;:&quot;existing&quot;,&quot;component&quot;:&quot;C3&quot;,&quot;occurrence&quot;:&quot;O2/O4&quot;}}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;move_to_component&#34;</span>,<span style="color:#f92672">&#34;component&#34;</span>:<span style="color:#e6db74">&#34;C1&#34;</span>,<span style="color:#f92672">&#34;features&#34;</span>:[<span style="color:#e6db74">&#34;F5&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;source_occurrence&#34;</span>:<span style="color:#e6db74">&#34;O1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;destination&#34;</span>:{<span style="color:#f92672">&#34;kind&#34;</span>:<span style="color:#e6db74">&#34;existing&#34;</span>,<span style="color:#f92672">&#34;component&#34;</span>:<span style="color:#e6db74">&#34;C3&#34;</span>,<span style="color:#f92672">&#34;occurrence&#34;</span>:<span style="color:#e6db74">&#34;O2/O4&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>To create the component in the same atomic move, specify its parent and
 optionally its name:</p>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;move_to_component&quot;,&quot;features&quot;:[&quot;F1&quot;],
- &quot;destination&quot;:{&quot;kind&quot;:&quot;new&quot;,&quot;parent&quot;:&quot;C0&quot;,&quot;parent_occurrence&quot;:&quot;&quot;,&quot;name&quot;:&quot;Housing&quot;}}
-</code></pre>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;move_to_component&#34;</span>,<span style="color:#f92672">&#34;features&#34;</span>:[<span style="color:#e6db74">&#34;F1&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;destination&#34;</span>:{<span style="color:#f92672">&#34;kind&#34;</span>:<span style="color:#e6db74">&#34;new&#34;</span>,<span style="color:#f92672">&#34;parent&#34;</span>:<span style="color:#e6db74">&#34;C0&#34;</span>,<span style="color:#f92672">&#34;parent_occurrence&#34;</span>:<span style="color:#e6db74">&#34;&#34;</span>,<span style="color:#f92672">&#34;name&#34;</span>:<span style="color:#e6db74">&#34;Housing&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
 <p>The empty occurrence path is the root. <code>source_occurrence</code> may be omitted
 when there is exactly one placement of the source. Both source and target
-(or a new component's parent) must have one placement in the whole design;
+(or a new component&rsquo;s parent) must have one placement in the whole design;
 this includes repetitions through an ancestor. A repeated or unplaced
 component is refused rather than selecting an arbitrary instance of its
 shared definition. Source and destination paths are checked again when the
 command executes.</p>
-<h2>Design policy</h2>
-<p><strong>Enforcement.</strong> Every JSON command and preview (<code>Document::command</code>,
-<code>run_script</code>, <code>preview</code>, the bridge's <code>add_base_feature</code>) is checked:
+<h2 data-hextra-search-id="design-policy">Design policy<span class="hx:absolute hx:-mt-20" id="design-policy"></span>
+    <a href="#design-policy" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Enforcement.</strong> Every JSON command and preview (<code>Document::command</code>,
+<code>run_script</code>, <code>preview</code>, the bridge&rsquo;s <code>add_base_feature</code>) is checked:
 the change is computed on a copy of the definition and refused, with the
 reason, when it adds a violation, before anything is evaluated or
 committed. Violations are counted per owner, setting, object and owner on
@@ -503,25 +1065,28 @@ refused atomically. Importers that call the model directly replay a file
 as it is and are not checked (<code>Document::without_policy_checks</code> around
 commands they run). Activating an owner is always allowed; nothing is
 redirected into another component, except a new component (below).</p>
-<h2>Body transfers</h2>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>transfer_bodies</code></td>
-<td><code>bodies</code>, <code>source_occurrence</code></td>
-<td><code>component</code>, <code>name</code> (the bodies' component), <code>source_occurrence</code>, <code>bodies</code> (<code>uid</code>, <code>name</code>), <code>destinations</code>: every placed component by occurrence path, the root first, as <code>move_to_component</code>'s rows (<code>component</code>, <code>name</code>, <code>occurrence</code>, <code>path</code>, <code>parent_occurrence</code>, <code>eligible</code>, <code>reason</code>)</td>
-</tr>
-</tbody>
+<h2 data-hextra-search-id="body-transfers">Body transfers<span class="hx:absolute hx:-mt-20" id="body-transfers"></span>
+    <a href="#body-transfers" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>transfer_bodies</code></td>
+					<td><code>bodies</code>, <code>source_occurrence</code></td>
+					<td><code>component</code>, <code>name</code> (the bodies&rsquo; component), <code>source_occurrence</code>, <code>bodies</code> (<code>uid</code>, <code>name</code>), <code>destinations</code>: every placed component by occurrence path, the root first, as <code>move_to_component</code>&rsquo;s rows (<code>component</code>, <code>name</code>, <code>occurrence</code>, <code>path</code>, <code>parent_occurrence</code>, <code>eligible</code>, <code>reason</code>)</td>
+			</tr>
+	</tbody>
 </table>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     

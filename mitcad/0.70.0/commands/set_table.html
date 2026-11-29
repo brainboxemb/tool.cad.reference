@@ -8,15 +8,225 @@
 <link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
-<title>Mitcad set_table – CAD Reference</title>
-  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/set_table.html" itemprop="url" />
+<title>set_table – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Tables
+Schema-only JSON Native command JSON Schema Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {“command”: “set_table”}.
+Field Type Required here Description / constraints cmd &#34;set_table&#34; Yes name string Yes The table’s name, by the parameter name rules table object Yes Its content Structure: table columns — array&lt;object&gt; Array item — object name — string (required in this object) unit — string (required in this object): Any unit a parameter takes (mm, in, deg, mm^2), &#34;&#34; for unitless, or Text comment — string: A comment; default: &#34;&#34; rows — array&lt;array&lt;number \| string \| null&gt;&gt;: A cell per column: a number in the column’s unit, a text, or null Array item — array&lt;number \| string \| null&gt; Array item — number \| string \| null Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_table&#34;, &#34;name&#34;: &#34;Screws&#34;, &#34;table&#34;: { &#34;columns&#34;: [ { &#34;name&#34;: &#34;Size&#34;, &#34;unit&#34;: &#34;Text&#34; }, { &#34;name&#34;: &#34;dk&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;rows&#34;: [ [ &#34;M5&#34;, 8.5 ], [ &#34;M6&#34;, 10 ] ] } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_table\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_table&#34;, &#34;name&#34;: &#34;Screws&#34;, &#34;table&#34;: { &#34;columns&#34;: [ { &#34;name&#34;: &#34;Size&#34;, &#34;unit&#34;: &#34;Text&#34; }, { &#34;name&#34;: &#34;dk&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;rows&#34;: [ [ &#34;M5&#34;, 8.5 ], [ &#34;M6&#34;, 10 ] ] } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_table&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The table&#39;s name, by the parameter name rules&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;table&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Its content&#34;, &#34;properties&#34;: { &#34;columns&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;Any unit a parameter takes (mm, in, deg, mm^2), \&#34;\&#34; for unitless, or Text&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34;, &#34;unit&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;comment&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;A comment&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;rows&#34;: { &#34;description&#34;: &#34;A cell per column: a number in the column&#39;s unit, a text, or null&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;table&#34; ], &#34;title&#34;: &#34;set_table&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/set_table.html" itemprop="url" />
 
-<meta property="og:title" content="Mitcad set_table">
+<meta property="og:title" content="set_table">
 <meta
   property="og:description"
   content="
     
-      
+      Commands · headless MCP
+Native JSON
+
+Tables
+Schema-only JSON
+
+Native command JSON Schema
+    Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_table&rdquo;}.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					cmd
+					&quot;set_table&quot;
+					Yes
+					
+			
+			
+					name
+					string
+					Yes
+					The table&rsquo;s name, by the parameter name rules
+			
+			
+					table
+					object
+					Yes
+					Its content
+			
+	
+
+Structure: table
+    
+columns — array&lt;object&gt;
+
+Array item — object
+
+name — string (required in this object)
+unit — string (required in this object): Any unit a parameter takes (mm, in, deg, mm^2), &quot;&quot; for unitless, or Text
+
+
+
+
+comment — string: A comment; default: &quot;&quot;
+rows — array&lt;array&lt;number \| string \| null&gt;&gt;: A cell per column: a number in the column&rsquo;s unit, a text, or null
+
+Array item — array&lt;number \| string \| null&gt;
+
+Array item — number \| string \| null
+
+
+
+
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;set_table&#34;,
+    &#34;name&#34;: &#34;Screws&#34;,
+    &#34;table&#34;: {
+      &#34;columns&#34;: [
+        {
+          &#34;name&#34;: &#34;Size&#34;,
+          &#34;unit&#34;: &#34;Text&#34;
+        },
+        {
+          &#34;name&#34;: &#34;dk&#34;,
+          &#34;unit&#34;: &#34;mm&#34;
+        }
+      ],
+      &#34;rows&#34;: [
+        [
+          &#34;M5&#34;,
+          8.5
+        ],
+        [
+          &#34;M6&#34;,
+          10
+        ]
+      ]
+    }
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_table\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;set_table&#34;,
+      &#34;name&#34;: &#34;Screws&#34;,
+      &#34;table&#34;: {
+        &#34;columns&#34;: [
+          {
+            &#34;name&#34;: &#34;Size&#34;,
+            &#34;unit&#34;: &#34;Text&#34;
+          },
+          {
+            &#34;name&#34;: &#34;dk&#34;,
+            &#34;unit&#34;: &#34;mm&#34;
+          }
+        ],
+        &#34;rows&#34;: [
+          [
+            &#34;M5&#34;,
+            8.5
+          ],
+          [
+            &#34;M6&#34;,
+            10
+          ]
+        ]
+      }
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_table&#34;
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;The table&#39;s name, by the parameter name rules&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;table&#34;: {
+      &#34;additionalProperties&#34;: false,
+      &#34;description&#34;: &#34;Its content&#34;,
+      &#34;properties&#34;: {
+        &#34;columns&#34;: {
+          &#34;items&#34;: {
+            &#34;additionalProperties&#34;: false,
+            &#34;properties&#34;: {
+              &#34;name&#34;: {
+                &#34;type&#34;: &#34;string&#34;
+              },
+              &#34;unit&#34;: {
+                &#34;description&#34;: &#34;Any unit a parameter takes (mm, in, deg, mm^2), \&#34;\&#34; for unitless, or Text&#34;,
+                &#34;type&#34;: &#34;string&#34;
+              }
+            },
+            &#34;required&#34;: [
+              &#34;name&#34;,
+              &#34;unit&#34;
+            ],
+            &#34;type&#34;: &#34;object&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        },
+        &#34;comment&#34;: {
+          &#34;default&#34;: &#34;&#34;,
+          &#34;description&#34;: &#34;A comment&#34;,
+          &#34;type&#34;: &#34;string&#34;
+        },
+        &#34;rows&#34;: {
+          &#34;description&#34;: &#34;A cell per column: a number in the column&#39;s unit, a text, or null&#34;,
+          &#34;items&#34;: {
+            &#34;items&#34;: {
+              &#34;type&#34;: [
+                &#34;number&#34;,
+                &#34;string&#34;,
+                &#34;null&#34;
+              ]
+            },
+            &#34;type&#34;: &#34;array&#34;
+          },
+          &#34;type&#34;: &#34;array&#34;
+        }
+      },
+      &#34;type&#34;: &#34;object&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;name&#34;,
+    &#34;table&#34;
+  ],
+  &#34;title&#34;: &#34;set_table&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
     
   ">
 <meta
@@ -29,12 +239,21 @@
 
 
 
-	<meta itemprop="name" content="Mitcad set_table">
+	<meta itemprop="name" content="set_table">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Tables
+Schema-only JSON Native command JSON Schema Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {“command”: “set_table”}.
+Field Type Required here Description / constraints cmd &#34;set_table&#34; Yes name string Yes The table’s name, by the parameter name rules table object Yes Its content Structure: table columns — array&lt;object&gt; Array item — object name — string (required in this object) unit — string (required in this object): Any unit a parameter takes (mm, in, deg, mm^2), &#34;&#34; for unitless, or Text comment — string: A comment; default: &#34;&#34; rows — array&lt;array&lt;number \| string \| null&gt;&gt;: A cell per column: a number in the column’s unit, a text, or null Array item — array&lt;number \| string \| null&gt; Array item — number \| string \| null Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_table&#34;, &#34;name&#34;: &#34;Screws&#34;, &#34;table&#34;: { &#34;columns&#34;: [ { &#34;name&#34;: &#34;Size&#34;, &#34;unit&#34;: &#34;Text&#34; }, { &#34;name&#34;: &#34;dk&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;rows&#34;: [ [ &#34;M5&#34;, 8.5 ], [ &#34;M6&#34;, 10 ] ] } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_table\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_table&#34;, &#34;name&#34;: &#34;Screws&#34;, &#34;table&#34;: { &#34;columns&#34;: [ { &#34;name&#34;: &#34;Size&#34;, &#34;unit&#34;: &#34;Text&#34; }, { &#34;name&#34;: &#34;dk&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;rows&#34;: [ [ &#34;M5&#34;, 8.5 ], [ &#34;M6&#34;, 10 ] ] } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_table&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The table&#39;s name, by the parameter name rules&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;table&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Its content&#34;, &#34;properties&#34;: { &#34;columns&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;Any unit a parameter takes (mm, in, deg, mm^2), \&#34;\&#34; for unitless, or Text&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34;, &#34;unit&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;comment&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;A comment&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;rows&#34;: { &#34;description&#34;: &#34;A cell per column: a number in the column&#39;s unit, a text, or null&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;table&#34; ], &#34;title&#34;: &#34;set_table&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1035">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mitcad set_table">
+	<meta name="twitter:title" content="set_table">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Tables
+Schema-only JSON Native command JSON Schema Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {“command”: “set_table”}.
+Field Type Required here Description / constraints cmd &#34;set_table&#34; Yes name string Yes The table’s name, by the parameter name rules table object Yes Its content Structure: table columns — array&lt;object&gt; Array item — object name — string (required in this object) unit — string (required in this object): Any unit a parameter takes (mm, in, deg, mm^2), &#34;&#34; for unitless, or Text comment — string: A comment; default: &#34;&#34; rows — array&lt;array&lt;number \| string \| null&gt;&gt;: A cell per column: a number in the column’s unit, a text, or null Array item — array&lt;number \| string \| null&gt; Array item — number \| string \| null Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_table&#34;, &#34;name&#34;: &#34;Screws&#34;, &#34;table&#34;: { &#34;columns&#34;: [ { &#34;name&#34;: &#34;Size&#34;, &#34;unit&#34;: &#34;Text&#34; }, { &#34;name&#34;: &#34;dk&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;rows&#34;: [ [ &#34;M5&#34;, 8.5 ], [ &#34;M6&#34;, 10 ] ] } } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_table\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_table&#34;, &#34;name&#34;: &#34;Screws&#34;, &#34;table&#34;: { &#34;columns&#34;: [ { &#34;name&#34;: &#34;Size&#34;, &#34;unit&#34;: &#34;Text&#34; }, { &#34;name&#34;: &#34;dk&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;rows&#34;: [ [ &#34;M5&#34;, 8.5 ], [ &#34;M6&#34;, 10 ] ] } } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_table&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The table&#39;s name, by the parameter name rules&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;table&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Its content&#34;, &#34;properties&#34;: { &#34;columns&#34;: { &#34;items&#34;: { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;Any unit a parameter takes (mm, in, deg, mm^2), \&#34;\&#34; for unitless, or Text&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34;, &#34;unit&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;comment&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;A comment&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;rows&#34;: { &#34;description&#34;: &#34;A cell per column: a number in the column&#39;s unit, a text, or null&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;table&#34; ], &#34;title&#34;: &#34;set_table&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
 
   
 
@@ -143,169 +362,313 @@
   </nav>
 </div>
 
-<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
-  <nav><a href="../">Mitcad 0.70.0</a> · <a href="set_table.json">Native JSON</a></nav><h1>set_table</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Tables</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/set_table.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {&quot;command&quot;: &quot;set_table&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;set_table&quot;</code></td><td></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The table&#x27;s name, by the parameter name rules</td></tr><tr><td><code>table</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>Its content<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>columns</code> <span class="nested-type"><code>array&lt;object&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>name</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span></li><li><code>unit</code> <span class="nested-type"><code>string</code></span> <span class="nested-required">Required in this object</span><div class="nested-description">Any unit a parameter takes (mm, in, deg, mm^2), &quot;&quot; for unitless, or Text</div></li></ul></li></ul></li><li><code>comment</code> <span class="nested-type"><code>string</code></span> <div class="nested-description">A comment</div><div class="field-notes">Default: <code>&quot;&quot;</code></div></li><li><code>rows</code> <span class="nested-type"><code>array&lt;array&lt;number | string | null&gt;&gt;</code></span> <div class="nested-description">A cell per column: a number in the column&#x27;s unit, a text, or null</div><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>array&lt;number | string | null&gt;</code></span> <ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>number | string | null</code></span> </li></ul></li></ul></li></ul></details></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
-  {
-    &quot;cmd&quot;: &quot;set_table&quot;,
-    &quot;name&quot;: &quot;Screws&quot;,
-    &quot;table&quot;: {
-      &quot;columns&quot;: [
-        {
-          &quot;name&quot;: &quot;Size&quot;,
-          &quot;unit&quot;: &quot;Text&quot;
-        },
-        {
-          &quot;name&quot;: &quot;dk&quot;,
-          &quot;unit&quot;: &quot;mm&quot;
-        }
-      ],
-      &quot;rows&quot;: [
-        [
-          &quot;M5&quot;,
-          8.5
-        ],
-        [
-          &quot;M6&quot;,
-          10
-        ]
-      ]
-    }
-  }
-]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
-  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;additionalProperties&quot;: false,
-  &quot;description&quot;: &quot;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_table\&quot;}.&quot;,
-  &quot;examples&quot;: [
-    {
-      &quot;cmd&quot;: &quot;set_table&quot;,
-      &quot;name&quot;: &quot;Screws&quot;,
-      &quot;table&quot;: {
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;Size&quot;,
-            &quot;unit&quot;: &quot;Text&quot;
-          },
-          {
-            &quot;name&quot;: &quot;dk&quot;,
-            &quot;unit&quot;: &quot;mm&quot;
-          }
-        ],
-        &quot;rows&quot;: [
-          [
-            &quot;M5&quot;,
-            8.5
-          ],
-          [
-            &quot;M6&quot;,
-            10
-          ]
-        ]
-      }
-    }
-  ],
-  &quot;properties&quot;: {
-    &quot;cmd&quot;: {
-      &quot;const&quot;: &quot;set_table&quot;
-    },
-    &quot;name&quot;: {
-      &quot;description&quot;: &quot;The table&#x27;s name, by the parameter name rules&quot;,
-      &quot;type&quot;: &quot;string&quot;
-    },
-    &quot;table&quot;: {
-      &quot;additionalProperties&quot;: false,
-      &quot;description&quot;: &quot;Its content&quot;,
-      &quot;properties&quot;: {
-        &quot;columns&quot;: {
-          &quot;items&quot;: {
-            &quot;additionalProperties&quot;: false,
-            &quot;properties&quot;: {
-              &quot;name&quot;: {
-                &quot;type&quot;: &quot;string&quot;
-              },
-              &quot;unit&quot;: {
-                &quot;description&quot;: &quot;Any unit a parameter takes (mm, in, deg, mm^2), \&quot;\&quot; for unitless, or Text&quot;,
-                &quot;type&quot;: &quot;string&quot;
-              }
-            },
-            &quot;required&quot;: [
-              &quot;name&quot;,
-              &quot;unit&quot;
-            ],
-            &quot;type&quot;: &quot;object&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        },
-        &quot;comment&quot;: {
-          &quot;default&quot;: &quot;&quot;,
-          &quot;description&quot;: &quot;A comment&quot;,
-          &quot;type&quot;: &quot;string&quot;
-        },
-        &quot;rows&quot;: {
-          &quot;description&quot;: &quot;A cell per column: a number in the column&#x27;s unit, a text, or null&quot;,
-          &quot;items&quot;: {
-            &quot;items&quot;: {
-              &quot;type&quot;: [
-                &quot;number&quot;,
-                &quot;string&quot;,
-                &quot;null&quot;
-              ]
-            },
-            &quot;type&quot;: &quot;array&quot;
-          },
-          &quot;type&quot;: &quot;array&quot;
-        }
-      },
-      &quot;type&quot;: &quot;object&quot;
-    }
-  },
-  &quot;required&quot;: [
-    &quot;cmd&quot;,
-    &quot;name&quot;,
-    &quot;table&quot;
-  ],
-  &quot;title&quot;: &quot;set_table&quot;,
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;x-mitcad-restrictions&quot;: [
-    &quot;Headless: the document handle is required.&quot;,
-    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
-  ],
-  &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Tables</p>
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details open>
+    <summary>API navigation</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/" aria-current="true">0.70.0</a>
+      
+      </div>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-commands" aria-current="true"><span>commands</span><small>345</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-features"><span>features</span><small>118</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-queries"><span>queries</span><small>177</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.70.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
+  <h1>set_table</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/commands/set_table.json">Native JSON</a>
+</p>
+<p>Tables</p>
+<p><a href="/tool.cad.reference/mitcad/0.70.0/schemas/set_table.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_table&rdquo;}.</p>
 <table>
-<thead>
-<tr>
-<th></th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>command <code>set_table</code></td>
-<td><code>name</code>, <code>table</code>: <code>comment</code>, <code>columns</code> [{<code>name</code>, <code>unit</code>}], <code>rows</code> (arrays of cells: numbers in the column's unit, texts, null)</td>
-<td><code>changed</code>: the parameters whose values changed; <code>moves</code>: the configuration options it moved (<a href="#configurations-and-tables">Configurations and tables</a>, mitcad#806); creates the table or replaces it; one undo step <code>Edit Table &lt;name&gt;</code>, none for the same table</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description / constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_table&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The table&rsquo;s name, by the parameter name rules</td>
+			</tr>
+			<tr>
+					<td><code>table</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>Its content</td>
+			</tr>
+	</tbody>
 </table>
-<h2>Configurations and tables</h2>
+<h3 data-hextra-search-id="structure-table">Structure: <code>table</code><span class="hx:absolute hx:-mt-20" id="structure-table"></span>
+    <a href="#structure-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>columns</code> — <code>array&lt;object&gt;</code>
 <ul>
-<li><strong>A table edit</strong> (<code>set_table</code>, a CSV import) that takes an option's
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>name</code> — <code>string</code> (required in this object)</li>
+<li><code>unit</code> — <code>string</code> (required in this object): Any unit a parameter takes (mm, in, deg, mm^2), &quot;&quot; for unitless, or Text</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>comment</code> — <code>string</code>: A comment; default: <code>&quot;&quot;</code></li>
+<li><code>rows</code> — <code>array&lt;array&lt;number \| string \| null&gt;&gt;</code>: A cell per column: a number in the column&rsquo;s unit, a text, or null
+<ul>
+<li><code>Array item</code> — <code>array&lt;number \| string \| null&gt;</code>
+<ul>
+<li><code>Array item</code> — <code>number \| string \| null</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_table&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Screws&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;table&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;columns&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Size&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;unit&#34;</span>: <span style="color:#e6db74">&#34;Text&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;dk&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;unit&#34;</span>: <span style="color:#e6db74">&#34;mm&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;rows&#34;</span>: [
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;M5&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">8.5</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;M6&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_table\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_table&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Screws&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;table&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;columns&#34;</span>: [
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Size&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;unit&#34;</span>: <span style="color:#e6db74">&#34;Text&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;dk&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;unit&#34;</span>: <span style="color:#e6db74">&#34;mm&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rows&#34;</span>: [
+</span></span><span style="display:flex;"><span>          [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;M5&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">8.5</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;M6&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_table&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The table&#39;s name, by the parameter name rules&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;table&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its content&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;columns&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;unit&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Any unit a parameter takes (mm, in, deg, mm^2), \&#34;\&#34; for unitless, or Text&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;unit&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;comment&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A comment&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rows&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A cell per column: a number in the column&#39;s unit, a text, or null&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>              ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;table&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_table&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Tables</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>command <code>set_table</code></td>
+					<td><code>name</code>, <code>table</code>: <code>comment</code>, <code>columns</code> [{<code>name</code>, <code>unit</code>}], <code>rows</code> (arrays of cells: numbers in the column&rsquo;s unit, texts, null)</td>
+					<td><code>changed</code>: the parameters whose values changed; <code>moves</code>: the configuration options it moved (<a href="#configurations-and-tables">Configurations and tables</a>
+, mitcad#806); creates the table or replaces it; one undo step <code>Edit Table &lt;name&gt;</code>, none for the same table</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="configurations-and-tables">Configurations and tables<span class="hx:absolute hx:-mt-20" id="configurations-and-tables"></span>
+    <a href="#configurations-and-tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A table edit</strong> (<code>set_table</code>, a CSV import) that takes an option&rsquo;s
 value out of its column moves the option before the parameters are
 evaluated with the new table: to the nearest value for a number (the
-lower of two as near), else to the default row's value when the column
-still has it, else to the column's first value. The cascade then runs as
-after any change, and <code>set_table</code>'s answer lists every move in <code>moves</code>
+lower of two as near), else to the default row&rsquo;s value when the column
+still has it, else to the column&rsquo;s first value. The cascade then runs as
+after any change, and <code>set_table</code>&rsquo;s answer lists every move in <code>moves</code>
 (<code>Size M7 → M6: its possible values Screws.Size</code>), and so does
-<code>import_table_csv</code>'s (mitcad#849; Rust:
+<code>import_table_csv</code>&rsquo;s (mitcad#849; Rust:
 <code>Document::configuration_moves</code>). A driven
 option is not moved: the edit is refused when its value would fail, as
 for any parameter. The edit and the moves are one undo step.</li>
 </ul>
-<h2>Tables</h2>
-<p>A design keeps named tables of data (screw sizes, standard dimensions)
+<h2 data-hextra-search-id="tables">Tables<span class="hx:absolute hx:-mt-20" id="tables"></span>
+    <a href="#tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A design keeps named tables of data (screw sizes, standard dimensions)
 that parameter expressions look values up in with <code>Table.Column</code> and the
 lookup functions <code>XLOOKUP</code>, <code>MATCH</code> and <code>INDEX</code> (mitcad#667; the design is
-<a href="../../../docs/table-lookups.md">docs/table-lookups.md</a>; <code>tables.rs</code>,
+<a href="../../../docs/table-lookups.md">docs/table-lookups.md</a>
+; <code>tables.rs</code>,
 <code>document/tables.rs</code>, <code>api/tables.rs</code>):</p>
 <ul>
 <li><strong>Edits re-evaluate.</strong> <code>set_table</code> re-evaluates every parameter that
@@ -317,86 +680,90 @@ nothing changes; a column a parameter uses cannot be left out
 the usual rule: only those whose parameters changed value, so an edit
 that changes no used value recomputes nothing.</li>
 </ul>
-<h2>Tables as CSV</h2>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Fields</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>query <code>table_csv</code></td>
-<td><code>name</code></td>
-<td><code>csv</code>: the table as CSV, <code>rows</code>: its number of rows</td>
-</tr>
-<tr>
-<td>query <code>table_csv_preview</code></td>
-<td><code>name</code>, <code>csv</code></td>
-<td>what <code>import_table_csv</code> would do; nothing changes</td>
-</tr>
-<tr>
-<td>command <code>import_table_csv</code></td>
-<td><code>name</code>, <code>csv</code></td>
-<td>what it did, as the preview, and <code>moves</code>: the configuration options it moved, as <code>set_table</code>'s (<a href="#configurations-and-tables">Configurations and tables</a>, mitcad#849; empty when the table is already as the file has it); one undo step <code>Import Table &lt;name&gt;</code>, none when the table is already as the file has it</td>
-</tr>
-</tbody>
+<h2 data-hextra-search-id="tables-as-csv">Tables as CSV<span class="hx:absolute hx:-mt-20" id="tables-as-csv"></span>
+    <a href="#tables-as-csv" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>query <code>table_csv</code></td>
+					<td><code>name</code></td>
+					<td><code>csv</code>: the table as CSV, <code>rows</code>: its number of rows</td>
+			</tr>
+			<tr>
+					<td>query <code>table_csv_preview</code></td>
+					<td><code>name</code>, <code>csv</code></td>
+					<td>what <code>import_table_csv</code> would do; nothing changes</td>
+			</tr>
+			<tr>
+					<td>command <code>import_table_csv</code></td>
+					<td><code>name</code>, <code>csv</code></td>
+					<td>what it did, as the preview, and <code>moves</code>: the configuration options it moved, as <code>set_table</code>&rsquo;s (<a href="#configurations-and-tables">Configurations and tables</a>
+, mitcad#849; empty when the table is already as the file has it); one undo step <code>Import Table &lt;name&gt;</code>, none when the table is already as the file has it</td>
+			</tr>
+	</tbody>
 </table>
 <p>The preview and the import answer:</p>
 <table>
-<thead>
-<tr>
-<th>Field</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>name</code></td>
-<td>the table's</td>
-</tr>
-<tr>
-<td><code>created</code></td>
-<td>the import makes the table (else it replaces the one of its name)</td>
-</tr>
-<tr>
-<td><code>unchanged</code></td>
-<td>the table is already as the file has it</td>
-</tr>
-<tr>
-<td><code>columns</code></td>
-<td>in the file's order: <code>name</code> (the file's), <code>renamed</code> (the table's, when the file's cannot be used; left out otherwise), <code>unit</code> (<code>mm</code>, <code>&quot;&quot;</code>, <code>Text</code>), <code>inferred</code> (the header had no unit)</td>
-</tr>
-<tr>
-<td><code>rows</code></td>
-<td>the cells as the table keeps them: numbers in their column's unit, texts, null for an empty or refused cell</td>
-</tr>
-<tr>
-<td><code>refused</code></td>
-<td>cells: <code>line</code> (the header is line 1), <code>column</code> (the table's name; empty for a cell beyond the last column), <code>text</code>, <code>reason</code></td>
-</tr>
-<tr>
-<td><code>changed</code></td>
-<td>parameters whose values change: <code>name</code>, <code>from</code>, <code>to</code> (<code>8.5 mm</code>, a text as it is)</td>
-</tr>
-<tr>
-<td><code>failing</code></td>
-<td>parameters that would fail: <code>name</code>, <code>error</code></td>
-</tr>
-<tr>
-<td><code>summary</code></td>
-<td><code>new table Screws: 5 columns, 3 rows, 1 renamed, 2 inferred, 1 cell refused, 2 parameters change, 1 parameter fails</code> (the nought counts after the rows left out); <code>Screws replaced: …</code>, <code>Screws unchanged: …</code></td>
-</tr>
-<tr>
-<td><code>moves</code></td>
-<td>the import only: the configuration options it moved (<code>option</code>, <code>from</code>, <code>to</code>, <code>from_expression</code>, <code>to_expression</code>, <code>rule</code>, <code>text</code>), as <code>set_table</code>'s; the preview does not move anything and has no <code>moves</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>name</code></td>
+					<td>the table&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>created</code></td>
+					<td>the import makes the table (else it replaces the one of its name)</td>
+			</tr>
+			<tr>
+					<td><code>unchanged</code></td>
+					<td>the table is already as the file has it</td>
+			</tr>
+			<tr>
+					<td><code>columns</code></td>
+					<td>in the file&rsquo;s order: <code>name</code> (the file&rsquo;s), <code>renamed</code> (the table&rsquo;s, when the file&rsquo;s cannot be used; left out otherwise), <code>unit</code> (<code>mm</code>, <code>&quot;&quot;</code>, <code>Text</code>), <code>inferred</code> (the header had no unit)</td>
+			</tr>
+			<tr>
+					<td><code>rows</code></td>
+					<td>the cells as the table keeps them: numbers in their column&rsquo;s unit, texts, null for an empty or refused cell</td>
+			</tr>
+			<tr>
+					<td><code>refused</code></td>
+					<td>cells: <code>line</code> (the header is line 1), <code>column</code> (the table&rsquo;s name; empty for a cell beyond the last column), <code>text</code>, <code>reason</code></td>
+			</tr>
+			<tr>
+					<td><code>changed</code></td>
+					<td>parameters whose values change: <code>name</code>, <code>from</code>, <code>to</code> (<code>8.5 mm</code>, a text as it is)</td>
+			</tr>
+			<tr>
+					<td><code>failing</code></td>
+					<td>parameters that would fail: <code>name</code>, <code>error</code></td>
+			</tr>
+			<tr>
+					<td><code>summary</code></td>
+					<td><code>new table Screws: 5 columns, 3 rows, 1 renamed, 2 inferred, 1 cell refused, 2 parameters change, 1 parameter fails</code> (the nought counts after the rows left out); <code>Screws replaced: …</code>, <code>Screws unchanged: …</code></td>
+			</tr>
+			<tr>
+					<td><code>moves</code></td>
+					<td>the import only: the configuration options it moved (<code>option</code>, <code>from</code>, <code>to</code>, <code>from_expression</code>, <code>to_expression</code>, <code>rule</code>, <code>text</code>), as <code>set_table</code>&rsquo;s; the preview does not move anything and has no <code>moves</code></td>
+			</tr>
+	</tbody>
 </table>
-</div></details>
+</div>
 </main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
 
       <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
     
