@@ -1,0 +1,95 @@
+"""Assemble stable and development reference views from one build checkout."""
+import argparse
+from html import escape
+import json
+from pathlib import Path
+import shutil
+
+from .publish import git, remote_sha, fetch_parent, output_tree, publish_tree
+
+
+def page(title, body):
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title><style>
+body{{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}}
+a{{color:#1261a0}} code{{overflow-wrap:anywhere}} table{{border-collapse:collapse;width:100%}}
+td,th{{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}}
+nav{{padding-bottom:1rem;border-bottom:1px solid #d5dce2}} small{{color:#526371}}
+</style></head><body>{body}</body></html>"""
+
+
+def render_scope(source, target, lane):
+    target.mkdir(parents=True, exist_ok=True)
+    index = json.loads((source / "index.json").read_text(encoding="utf-8"))
+    sha = (source / "SOURCE_COMMIT.txt").read_text(encoding="utf-8").strip()
+    if len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
+        raise ValueError(f"Invalid source commit in {source}")
+    shutil.copytree(source, target, dirs_exist_ok=True)
+    switch = '<a href="dev/">Development preview</a>' if lane == "main" else '<a href="../">Stable reference</a>'
+    parts = [f"<nav>{switch} · <a href='index.json'>Machine index</a></nav>", f"<h1>CAD reference — {lane}</h1>", f"<p><small>Source commit: <code>{sha}</code></small></p>"]
+    for backend, versions in index.items():
+        parts.append(f"<h2>{escape(backend)}</h2><ul>")
+        for item in versions:
+            version = item["version"]
+            prefix = f"{backend}/{version}"
+            if not item["registry"]:
+                parts.append(f"<li>{escape(version)} — historical evidence only</li>")
+                continue
+            base = target / prefix
+            ids = json.loads((base / "index.json").read_text(encoding="utf-8"))
+            parts.append(f'<li><a href="{escape(prefix)}/">{escape(version)}</a> — {len(ids)} commands</li>')
+            rows = []
+            for key in ids:
+                record = json.loads((base / "commands" / f"{key}.json").read_text(encoding="utf-8"))
+                rows.append(f'<tr><td><a href="commands/{escape(key)}.json"><code>{escape(key)}</code></a></td><td>{escape(str(record.get("label", "")))}</td><td>{escape(str(record.get("params", "")))}</td></tr>')
+            changes = ""
+            if "compared_to" in item:
+                old = item["compared_to"]
+                diff = json.loads((base / f"changes-from-{old}.json").read_text(encoding="utf-8"))
+                changes = f'<h2>Changes from {escape(old)}</h2><p><a href="changes-from-{escape(old)}.json">Exact JSON diff</a> · <a href="changes-from-{escape(old)}.md">Markdown diff</a></p>'
+                for category in ("added", "removed", "changed"):
+                    entries = diff[category]
+                    changes += f"<details><summary>{category.title()} ({len(entries)})</summary><ul>"
+                    changes += "".join(f"<li><code>{escape(key)}</code></li>" for key in entries)
+                    changes += "</ul></details>"
+            content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}<h2>Command registry</h2><table><thead><tr><th>Command ID</th><th>Label</th><th>Parameters</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
+        parts.append("</ul>")
+    (target / "index.html").write_text(page("CAD reference", "".join(parts)), encoding="utf-8")
+
+
+def assemble(build, out):
+    if out.exists() and any(out.iterdir()):
+        raise ValueError("Pages output must be empty")
+    for lane in ("main", "dev"):
+        if not (build / lane / "index.json").is_file():
+            raise ValueError(f"Missing build scope {lane}")
+    render_scope(build / "main", out, "main")
+    render_scope(build / "dev", out / "dev", "dev")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+
+
+def publish_pages(repo, build, out):
+    source = git(build, "rev-parse", "HEAD")
+    if remote_sha(repo, "build") != source:
+        raise RuntimeError("Build advanced; refusing stale Pages publication")
+    assemble(build, out)
+    (out / "BUILD_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
+    tree = output_tree(repo, out)
+    parent = fetch_parent(repo, "gh-pages")
+    if remote_sha(repo, "build") != source:
+        raise RuntimeError("Build advanced during Pages assembly")
+    return publish_tree(repo, "gh-pages", tree, parent, f"Pages from build {source}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--publish", action="store_true")
+    args = parser.parse_args()
+    if args.publish:
+        print(publish_pages(Path.cwd(), args.build.resolve(), args.out.resolve()))
+    else:
+        assemble(args.build, args.out)
