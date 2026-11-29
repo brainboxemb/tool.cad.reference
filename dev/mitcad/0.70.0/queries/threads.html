@@ -1,242 +1,556 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad threads</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="threads.json">Native JSON</a></nav><h1>threads</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad threads – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/threads.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `threads` | `cosmetic` (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and measuring its face cost a design with modelled threads 0.3-0.6 s each time the window showed it, mitcad#878) | threads on the bodies (thread features and tapped holes): `feature`, `name`, `body`, `face`, `standard`, `designation`, `class`, `right_handed`, `modeled`, `major_diameter`, `minor_diameter`, `pitch`, a multi-start thread&#x27;s `starts` and `lead` (mitcad#893), and from the face `internal`, `radius`, `start`, `end` (points on the axis where the thread begins and ends; a cosmetic thread&#x27;s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class&#x27;s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move `start` and `end` to where their cones meet the crest (mitcad#433, mitcad#628). A tapped hole&#x27;s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread&#x27;s faces made from it are on the body (mitcad#436, mitcad#628); a result stored before mitcad#628 keeps only the walls left without any piece, and a part&#x27;s wall in it is measured at the marker |
+<meta property="og:title" content="Mitcad threads">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/threads.html"><meta property="article:section" content="mitcad">
 
-### Feature definitions &gt; thread
 
-- `modeled`: build the 60° profile on the faces (ISO metric, Unified,
-  tyre valve, forming screw, custom, and NPT with `taper`), or the
-  trapezoidal 30° one (trapezoidal, mitcad#893; the others, Whitworth and
-  ISO 7-1, are cosmetic only); otherwise cosmetic: no
-  geometry, listed by the `threads` query (a cosmetic thread&#x27;s end
-  chamfers, below, and a tapering taper pipe thread&#x27;s cone are cut into
-  the geometry). The profile is ISO 68-1&#x27;s: flanks at
-  30° to the radius, half a pitch wide at the pitch diameter, flat crests
-  and roots on the major and minor diameters. Along the threaded part the
-  material becomes the thread: removed beyond the profile, and added up
-  to the crest where the face lies inside it (a shaft thinner than the
-  major diameter, a bore wider than the minor one). The part ends in
-  planes across the axis, and runs out through ends of the face with no
-  material beyond them (a shaft&#x27;s free end, a hole&#x27;s mouth). A straight
-  one&#x27;s grooves also run out by a pitch through an end of the face beyond
-  which material lies only on the material&#x27;s side of the crest
-  (mitcad#1300): a cone or a countersink that opens away from a hole&#x27;s
-  thread, a shaft&#x27;s end chamfer or a neck narrowing away from its thread.
-  They cut into that face as far as they reach it and fade out of it,
-  with no flat, unthreaded lip at the face&#x27;s end. Material past the end
-  on the crest&#x27;s other side (a hole&#x27;s floor, a hole or shaft going on, a
-  shoulder) stops them flat at the end, as does `ends` `flat`. A partial
-  thread&#x27;s ends inside the face run out along a chamfer&#x27;s cone where
-  `chamfer` asks for them (below). Threads of designs saved before keep
-  their flat ends (`ends`, below).
 
-- `taper` (`true`; taper pipe threads `npt` and `iso_taper` only,
-  mitcad#733): the thread is tapered 1:16 on the diameter. Without it (a
-  thread saved before) a taper pipe thread is straight, as it was:
-  cosmetic only, its size&#x27;s diameters, no cone, its end chamfers cut.
-  The Thread panel sets it for new NPT and ISO 7-1 threads (*Tapered*).
-  A tapering thread&#x27;s diameters shrink by 1/16 of the length into an
-  internal thread from where it starts and grows along an external one.
-  It starts at the face&#x27;s free end (nothing of the body beyond it: a
-  hole&#x27;s mouth, a shaft&#x27;s end) where only one end is free, else at the
-  end `location` names (`high_end` by default; a part measured from it
-  starts there). Its diameters there are the size&#x27;s unless given: NPT
-  (ASME B1.20.1) the pitch diameter E1 = E0 + L1/16 at an internal
-  thread&#x27;s opening (the hand-tight plane) and E0 = D − (0.05 D + 1.1) P
-  at an external thread&#x27;s end, the major and minor diameters h = 0.8 P
-  above and below it; ISO 7-1 the gauge diameter (the major diameter) at
-  an `Rc` thread&#x27;s opening and the gauge length before it at an `R`
-  thread&#x27;s end, h = 0.640327 P. Even cosmetic it changes the geometry:
-  it cuts the cone of its minor diameter out of a bore (the tapered bore
-  of a tapped pipe hole) or what lies outside the cone of its major
-  diameter off a shaft, over its part, where the cone lies off the face;
-  the cone&#x27;s faces are named `&lt;feature&gt;:thread_taper(&lt;face&gt;)`. A modelled
-  NPT thread sweeps its profile, flanks square to the axis, along the
-  tapered helix (no teeth are added where the face lies inside the crest:
-  they stay short, as a tap leaves them). It has no end chamfers:
-  `chamfer` is left out with a warning (not refused); the `threads`
-  query gives its `taper` (0.0625).
 
-- `chamfer` (mitcad#304): `&quot;start&quot;`, `&quot;end&quot;` or `&quot;both&quot;`, none when
-  left out: a cone cut at those ends of each face, before the profile, so
-  that the first turn starts on the cone and leaves no knife edge. The
-  start is the end `location` names (`high_end` by default, also for a
-  thread over the whole face), the end the other one. Only free ends get
-  one: ends the thread reaches with nothing of the body beyond them (a
-  shaft&#x27;s free end, a hole&#x27;s mouth; not the shoulder under a bolt&#x27;s head,
-  nor a cone or countersink the grooves run out into: it is the chamfer
-  already). An external thread&#x27;s cone widens from `chamfer_diameter` at
-  the end into the material at `chamfer_angle` to the axis, cutting off
-  what lies outside it; an internal thread&#x27;s (a countersink) narrows from
-  `chamfer_diameter`, cutting off what lies inside it. A cosmetic thread
-  gets the same cones (its only geometry), and the `threads` query starts
-  its rings where a cone meets the cylinder.
-  - At a modelled straight thread&#x27;s end inside the face (a partial
-    thread&#x27;s; mitcad#1300) the chamfer is the thread&#x27;s run-out: the
-    grooves, and the cut of the face to the crest, go on past the end
-    inside a cone at `chamfer_angle`, for an internal thread narrowing
-    from the major diameter (the root, moved by a radial clearance) at
-    the end to the face&#x27;s diameter, for an external one widening from the
-    minor diameter to the face&#x27;s, so that they fade out of the face with
-    no flat wall; `chamfer_diameter` does not apply there. The run-out
-    ends at the face&#x27;s end. Without a chamfer at that end, the end stays
-    flat. A cosmetic thread&#x27;s end inside the face gets nothing.
+	<meta itemprop="name" content="Mitcad threads">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad threads">
 
-#### Feature definitions &gt; thread &gt; Custom and multi-start threads, modelled trapezoidal threads
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-- A custom thread (`&quot;standard&quot;: &quot;custom&quot;`) takes its size from `custom`:
-  `major` (the major diameter D) and `pitch` (P), expressions, so it
-  follows parameter changes. It has no `designation` and no `class` (one
-  fails: &quot;a custom thread has no tolerance class&quot;), and is the 60-degree
-  profile of ISO 68-1 at that size: D1 = D − 5H/4, D2 = D − 3H/4, H =
-  0.866025 P. The pitch must leave a core (P &lt; 0.9238 D; &quot;too coarse&quot;
-  otherwise). Cosmetic or modelled like a size of the table, with the
-  same `diameters`, clearances, `angle`, part and end chamfers (their
-  default diameter from its minor or major diameter). Without `custom`
-  the feature fails (&quot;a custom thread needs its size&quot;), and `custom` on a
-  standard size fails. The `threads` query lists it with `standard`
-  `custom` and `designation` `&lt;D&gt;x&lt;P&gt;` (`12x3`). A tapped hole takes the
-  same `custom` in its `thread` (its bore D1).
+  
 
-- `starts` (an expression, a whole number from 1 to 64; 1 when left
-  out): a modelled thread&#x27;s number of starts. Its grooves are evenly
-  spaced round the axis, a pitch apart along it, each on a helix of lead
-  `starts` × P: the first is placed as `angle` says, rising a lead a turn,
-  the others are it turned by 360°/`starts`. In every section through the
-  axis its profile is a single-start thread&#x27;s of the same pitch. A
-  designation with a lead gives its own starts (`Tr10x4(P2)`: 2, lead 4);
-  `starts` may only repeat it (&quot;Tr10x4(P2) has 2 starts …&quot;). Any size
-  takes `starts`; the Thread and Hole panels offer it for Custom. The
-  `threads` query gives a multi-start thread&#x27;s `starts` and `lead`.
 
-### Import and export &gt; .f3d import with the timeline
 
-| Field | Meaning |
-|---|---|
-| `design` | the document of an `.f3z` package (its label or the part after `!`); when left out, the root design its `Manifest.json` names, else the one with the longest timeline |
-| `dump` | an external dump (JSON, `core/import/SCHEMA.md` §2) replayed instead of the file&#x27;s own design streams; the file still gives the bodies |
-| `no_verify` | do not check the replay against the ASM history (and take only first guesses) |
-| `no_fallback` | leave items that cannot be replayed out instead of using the file&#x27;s bodies |
-| `no_compare` | compare the final bodies by volume only, not by surface deviation |
-| `geometric_tolerance` | mm, greater than 0 (default 0.01; the application&#x27;s Preferences, General, *Import tolerance*): how far the replay&#x27;s geometry may be from the file&#x27;s where no exact result is (mitcad#224). The decoded edges, faces and vertices are looked for in the replay within 0.001 mm first (a fillet&#x27;s edge by its middle, ends, or circle centre, radius and plane), then within this tolerance; a match found so keeps the uniqueness rules, counts as `read` where the input was decoded and the match is unique, and the item&#x27;s report gives its `geometric_deviation`. It is also the distance within which an item&#x27;s new faces must lie on the file&#x27;s in the history&#x27;s geometric check (`core/import/docs/f3d-fallbacks.md`), and the distance a sketch&#x27;s solved points may lie from the file&#x27;s where the sketch&#x27;s regions stay the file&#x27;s (mitcad#396; else 1e-4 mm); volume and area checks keep their relative tolerances |
-| `retry_bodies` | `keep` (default), `replace` or `ask` (mitcad#283): what a retry of an item on the file&#x27;s stored state before it does with the replayed bodies that match that state (exactly, or within `geometric_tolerance`). `keep`: they stay, parametric, and only the bodies that differ are brought to the state (nothing differs: no retry, and the item takes the file&#x27;s bodies if it fails); `replace`: the stored bodies replace them too; `ask`: the user is asked through the document&#x27;s job (`JobControl::question`, `answer`) the first time a retry would replace a body that matches, and the answer holds for the rest of the import, its tries and the documents it refers to (kept without a job). See *Retries on the file&#x27;s exact state* in `core/import/docs/f3d-fallbacks.md` |
-| `time_limit` | seconds; after them the remaining items take the file&#x27;s bodies without trying definitions |
-| `own_start_time_scale` | a factor above 0 (default 1; mitcad#847) on the time an item is first tried from its own start, the state before the operations no item names right before its own (half of the item&#x27;s 60 s): the checks of a debug build give its slowdown (`mitcad-cli import-f3d --own-start-time-scale`), so that an item that gives its state that way does not hang on the build or the load beside it. It scales a thread&#x27;s sizing offset&#x27;s 2 s too (mitcad#874), the other short time of a route tried first. The item&#x27;s other routes keep their times. Passed on to the documents the design refers to |
-| `hang_limit` | seconds without progress after which the import is taken to hang in the geometry kernel (a new document only; the import makes progress between kernel calls, also in its own long loops, so only a kernel call that does not return counts, mitcad#82): the import runs on a thread of its own and is run again with the item it hung on taking the file&#x27;s bodies (hung comparing the final bodies: by volume only; elsewhere: the stored bodies without the timeline); the report warns. The try given up stops once its kernel call returns (before its next item or definition; a definition&#x27;s long kernel operations stop inside) and its result is dropped (mitcad#71) |
-| `text` | `import_f3d_timeline` returns a readable report |
-| `report_path` | also write the JSON report to this file |
-| `list` | `import_f3d_timeline` only lists the designs: `{&quot;designs&quot;: [{&quot;label&quot;, &quot;items&quot;}]}` |
-| `memory_limit` | MiB the import may take besides the process&#x27;s own limits (mitcad#80): low on memory (85 % of the tightest limit, or from 50 % on growing so fast that it would get there within 0.1 s; always watched), the import cuts the definition being tried short and tries no more until the memory recovers; those items take the file&#x27;s bodies, and the report&#x27;s `low_memory` (`item`, `name`, `memory`, `items`) and a warning say so (`core/import/docs/f3d-performance.md`, *Memory*) |
-| `threads` | how many threads the import uses at once (mitcad#95, mitcad#103; default 1, the application gives the logical cores up to 8): workers evaluate the definitions ranked after the one being evaluated, each on its own copy of the document, and the import takes their results in rank order; the file&#x27;s bodies are read and the history&#x27;s bodies built ahead of the replay on the same threads. It is the same import as with one thread, only faster (`core/import/docs/f3d-performance.md`, *Definitions evaluated in parallel*, *Work beside the replay*) |
-| `learn` | a directory for the learning dump (mitcad#96): one JSON line per modelling item with its raw record, its candidates and the one the history accepted (`core/import/docs/f3d-learning.md`, *Learning the undecoded inputs*); `MITCAD_IMPORT_LEARN` when left out |
-| `references` | folders searched for the documents the design refers to (its components of other documents, mitcad#196), besides the reference folder next to it (`&lt;design&gt; vN.refs`): see *Components of other documents* below |
-| `reference_files` | files of documents the design refers to, by the documents&#x27; URNs (`{&quot;urn:…?version=2&quot;: &quot;C:/…/Part v2.f3d&quot;}`; the application&#x27;s file dialogs); their folders are searched too |
-| `skipped_references` | URNs of documents the user chose not to give: reported `skipped` rather than `missing` |
-| `no_references` | the components of other documents stay empty (no document is imported) |
-| `list_references` | `import_f3d_timeline` only lists the documents the design refers to and where their files are, importing nothing: `{&quot;documents&quot;: [{&quot;document&quot;, &quot;name&quot;, &quot;version&quot;, &quot;occurrences&quot;, &quot;file&quot;, &quot;design&quot;, &quot;found&quot;, &quot;note&quot;, &quot;parent&quot;, &quot;depth&quot;}], &quot;folders&quot;, &quot;warnings&quot;}`; documents found are followed into their own references (`parent`: the URN of the document that refers to one) |
-| `accept_deviations` | which items whose decoded definition builds a result that deviates from the file&#x27;s stay parametric with it (mitcad#379; see *Deviating results kept at import* below): `true` or `&quot;all&quot;` every one, an array of timeline indices (`[88]`) or `&quot;88,93&quot;` those; left out, `false` or `&quot;none&quot;` (the default): none, they take the file&#x27;s bodies. Not passed on to the documents the design refers to |
 
-## Drawings
 
-`export_drawing` (mitcad#471, `api/drawing.rs`, `crate::drawing`) writes
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="threads.json">Native JSON</a></nav><h1>threads</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threads</code></td>
+<td><code>cosmetic</code> (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and measuring its face cost a design with modelled threads 0.3-0.6 s each time the window showed it, mitcad#878)</td>
+<td>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread's <code>starts</code> and <code>lead</code> (mitcad#893), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread's end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class's diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest (mitcad#433, mitcad#628). A tapped hole's modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread's faces made from it are on the body (mitcad#436, mitcad#628); a result stored before mitcad#628 keeps only the walls left without any piece, and a part's wall in it is measured at the marker</td>
+</tr>
+</tbody>
+</table>
+<h3>Feature definitions &gt; thread</h3>
+<ul>
+<li>
+<p><code>modeled</code>: build the 60° profile on the faces (ISO metric, Unified,
+tyre valve, forming screw, custom, and NPT with <code>taper</code>), or the
+trapezoidal 30° one (trapezoidal, mitcad#893; the others, Whitworth and
+ISO 7-1, are cosmetic only); otherwise cosmetic: no
+geometry, listed by the <code>threads</code> query (a cosmetic thread's end
+chamfers, below, and a tapering taper pipe thread's cone are cut into
+the geometry). The profile is ISO 68-1's: flanks at
+30° to the radius, half a pitch wide at the pitch diameter, flat crests
+and roots on the major and minor diameters. Along the threaded part the
+material becomes the thread: removed beyond the profile, and added up
+to the crest where the face lies inside it (a shaft thinner than the
+major diameter, a bore wider than the minor one). The part ends in
+planes across the axis, and runs out through ends of the face with no
+material beyond them (a shaft's free end, a hole's mouth). A straight
+one's grooves also run out by a pitch through an end of the face beyond
+which material lies only on the material's side of the crest
+(mitcad#1300): a cone or a countersink that opens away from a hole's
+thread, a shaft's end chamfer or a neck narrowing away from its thread.
+They cut into that face as far as they reach it and fade out of it,
+with no flat, unthreaded lip at the face's end. Material past the end
+on the crest's other side (a hole's floor, a hole or shaft going on, a
+shoulder) stops them flat at the end, as does <code>ends</code> <code>flat</code>. A partial
+thread's ends inside the face run out along a chamfer's cone where
+<code>chamfer</code> asks for them (below). Threads of designs saved before keep
+their flat ends (<code>ends</code>, below).</p>
+</li>
+<li>
+<p><code>taper</code> (<code>true</code>; taper pipe threads <code>npt</code> and <code>iso_taper</code> only,
+mitcad#733): the thread is tapered 1:16 on the diameter. Without it (a
+thread saved before) a taper pipe thread is straight, as it was:
+cosmetic only, its size's diameters, no cone, its end chamfers cut.
+The Thread panel sets it for new NPT and ISO 7-1 threads (<em>Tapered</em>).
+A tapering thread's diameters shrink by 1/16 of the length into an
+internal thread from where it starts and grows along an external one.
+It starts at the face's free end (nothing of the body beyond it: a
+hole's mouth, a shaft's end) where only one end is free, else at the
+end <code>location</code> names (<code>high_end</code> by default; a part measured from it
+starts there). Its diameters there are the size's unless given: NPT
+(ASME B1.20.1) the pitch diameter E1 = E0 + L1/16 at an internal
+thread's opening (the hand-tight plane) and E0 = D − (0.05 D + 1.1) P
+at an external thread's end, the major and minor diameters h = 0.8 P
+above and below it; ISO 7-1 the gauge diameter (the major diameter) at
+an <code>Rc</code> thread's opening and the gauge length before it at an <code>R</code>
+thread's end, h = 0.640327 P. Even cosmetic it changes the geometry:
+it cuts the cone of its minor diameter out of a bore (the tapered bore
+of a tapped pipe hole) or what lies outside the cone of its major
+diameter off a shaft, over its part, where the cone lies off the face;
+the cone's faces are named <code>&lt;feature&gt;:thread_taper(&lt;face&gt;)</code>. A modelled
+NPT thread sweeps its profile, flanks square to the axis, along the
+tapered helix (no teeth are added where the face lies inside the crest:
+they stay short, as a tap leaves them). It has no end chamfers:
+<code>chamfer</code> is left out with a warning (not refused); the <code>threads</code>
+query gives its <code>taper</code> (0.0625).</p>
+</li>
+<li>
+<p><code>chamfer</code> (mitcad#304): <code>&quot;start&quot;</code>, <code>&quot;end&quot;</code> or <code>&quot;both&quot;</code>, none when
+left out: a cone cut at those ends of each face, before the profile, so
+that the first turn starts on the cone and leaves no knife edge. The
+start is the end <code>location</code> names (<code>high_end</code> by default, also for a
+thread over the whole face), the end the other one. Only free ends get
+one: ends the thread reaches with nothing of the body beyond them (a
+shaft's free end, a hole's mouth; not the shoulder under a bolt's head,
+nor a cone or countersink the grooves run out into: it is the chamfer
+already). An external thread's cone widens from <code>chamfer_diameter</code> at
+the end into the material at <code>chamfer_angle</code> to the axis, cutting off
+what lies outside it; an internal thread's (a countersink) narrows from
+<code>chamfer_diameter</code>, cutting off what lies inside it. A cosmetic thread
+gets the same cones (its only geometry), and the <code>threads</code> query starts
+its rings where a cone meets the cylinder.</p>
+<ul>
+<li>At a modelled straight thread's end inside the face (a partial
+thread's; mitcad#1300) the chamfer is the thread's run-out: the
+grooves, and the cut of the face to the crest, go on past the end
+inside a cone at <code>chamfer_angle</code>, for an internal thread narrowing
+from the major diameter (the root, moved by a radial clearance) at
+the end to the face's diameter, for an external one widening from the
+minor diameter to the face's, so that they fade out of the face with
+no flat wall; <code>chamfer_diameter</code> does not apply there. The run-out
+ends at the face's end. Without a chamfer at that end, the end stays
+flat. A cosmetic thread's end inside the face gets nothing.</li>
+</ul>
+</li>
+</ul>
+<h4>Feature definitions &gt; thread &gt; Custom and multi-start threads, modelled trapezoidal threads</h4>
+<ul>
+<li>
+<p>A custom thread (<code>&quot;standard&quot;: &quot;custom&quot;</code>) takes its size from <code>custom</code>:
+<code>major</code> (the major diameter D) and <code>pitch</code> (P), expressions, so it
+follows parameter changes. It has no <code>designation</code> and no <code>class</code> (one
+fails: &quot;a custom thread has no tolerance class&quot;), and is the 60-degree
+profile of ISO 68-1 at that size: D1 = D − 5H/4, D2 = D − 3H/4, H =
+0.866025 P. The pitch must leave a core (P &lt; 0.9238 D; &quot;too coarse&quot;
+otherwise). Cosmetic or modelled like a size of the table, with the
+same <code>diameters</code>, clearances, <code>angle</code>, part and end chamfers (their
+default diameter from its minor or major diameter). Without <code>custom</code>
+the feature fails (&quot;a custom thread needs its size&quot;), and <code>custom</code> on a
+standard size fails. The <code>threads</code> query lists it with <code>standard</code>
+<code>custom</code> and <code>designation</code> <code>&lt;D&gt;x&lt;P&gt;</code> (<code>12x3</code>). A tapped hole takes the
+same <code>custom</code> in its <code>thread</code> (its bore D1).</p>
+</li>
+<li>
+<p><code>starts</code> (an expression, a whole number from 1 to 64; 1 when left
+out): a modelled thread's number of starts. Its grooves are evenly
+spaced round the axis, a pitch apart along it, each on a helix of lead
+<code>starts</code> × P: the first is placed as <code>angle</code> says, rising a lead a turn,
+the others are it turned by 360°/<code>starts</code>. In every section through the
+axis its profile is a single-start thread's of the same pitch. A
+designation with a lead gives its own starts (<code>Tr10x4(P2)</code>: 2, lead 4);
+<code>starts</code> may only repeat it (&quot;Tr10x4(P2) has 2 starts …&quot;). Any size
+takes <code>starts</code>; the Thread and Hole panels offer it for Custom. The
+<code>threads</code> query gives a multi-start thread's <code>starts</code> and <code>lead</code>.</p>
+</li>
+</ul>
+<h3>Import and export &gt; .f3d import with the timeline</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>design</code></td>
+<td>the document of an <code>.f3z</code> package (its label or the part after <code>!</code>); when left out, the root design its <code>Manifest.json</code> names, else the one with the longest timeline</td>
+</tr>
+<tr>
+<td><code>dump</code></td>
+<td>an external dump (JSON, <code>core/import/SCHEMA.md</code> §2) replayed instead of the file's own design streams; the file still gives the bodies</td>
+</tr>
+<tr>
+<td><code>no_verify</code></td>
+<td>do not check the replay against the ASM history (and take only first guesses)</td>
+</tr>
+<tr>
+<td><code>no_fallback</code></td>
+<td>leave items that cannot be replayed out instead of using the file's bodies</td>
+</tr>
+<tr>
+<td><code>no_compare</code></td>
+<td>compare the final bodies by volume only, not by surface deviation</td>
+</tr>
+<tr>
+<td><code>geometric_tolerance</code></td>
+<td>mm, greater than 0 (default 0.01; the application's Preferences, General, <em>Import tolerance</em>): how far the replay's geometry may be from the file's where no exact result is (mitcad#224). The decoded edges, faces and vertices are looked for in the replay within 0.001 mm first (a fillet's edge by its middle, ends, or circle centre, radius and plane), then within this tolerance; a match found so keeps the uniqueness rules, counts as <code>read</code> where the input was decoded and the match is unique, and the item's report gives its <code>geometric_deviation</code>. It is also the distance within which an item's new faces must lie on the file's in the history's geometric check (<code>core/import/docs/f3d-fallbacks.md</code>), and the distance a sketch's solved points may lie from the file's where the sketch's regions stay the file's (mitcad#396; else 1e-4 mm); volume and area checks keep their relative tolerances</td>
+</tr>
+<tr>
+<td><code>retry_bodies</code></td>
+<td><code>keep</code> (default), <code>replace</code> or <code>ask</code> (mitcad#283): what a retry of an item on the file's stored state before it does with the replayed bodies that match that state (exactly, or within <code>geometric_tolerance</code>). <code>keep</code>: they stay, parametric, and only the bodies that differ are brought to the state (nothing differs: no retry, and the item takes the file's bodies if it fails); <code>replace</code>: the stored bodies replace them too; <code>ask</code>: the user is asked through the document's job (<code>JobControl::question</code>, <code>answer</code>) the first time a retry would replace a body that matches, and the answer holds for the rest of the import, its tries and the documents it refers to (kept without a job). See <em>Retries on the file's exact state</em> in <code>core/import/docs/f3d-fallbacks.md</code></td>
+</tr>
+<tr>
+<td><code>time_limit</code></td>
+<td>seconds; after them the remaining items take the file's bodies without trying definitions</td>
+</tr>
+<tr>
+<td><code>own_start_time_scale</code></td>
+<td>a factor above 0 (default 1; mitcad#847) on the time an item is first tried from its own start, the state before the operations no item names right before its own (half of the item's 60 s): the checks of a debug build give its slowdown (<code>mitcad-cli import-f3d --own-start-time-scale</code>), so that an item that gives its state that way does not hang on the build or the load beside it. It scales a thread's sizing offset's 2 s too (mitcad#874), the other short time of a route tried first. The item's other routes keep their times. Passed on to the documents the design refers to</td>
+</tr>
+<tr>
+<td><code>hang_limit</code></td>
+<td>seconds without progress after which the import is taken to hang in the geometry kernel (a new document only; the import makes progress between kernel calls, also in its own long loops, so only a kernel call that does not return counts, mitcad#82): the import runs on a thread of its own and is run again with the item it hung on taking the file's bodies (hung comparing the final bodies: by volume only; elsewhere: the stored bodies without the timeline); the report warns. The try given up stops once its kernel call returns (before its next item or definition; a definition's long kernel operations stop inside) and its result is dropped (mitcad#71)</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>import_f3d_timeline</code> returns a readable report</td>
+</tr>
+<tr>
+<td><code>report_path</code></td>
+<td>also write the JSON report to this file</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>import_f3d_timeline</code> only lists the designs: <code>{&quot;designs&quot;: [{&quot;label&quot;, &quot;items&quot;}]}</code></td>
+</tr>
+<tr>
+<td><code>memory_limit</code></td>
+<td>MiB the import may take besides the process's own limits (mitcad#80): low on memory (85 % of the tightest limit, or from 50 % on growing so fast that it would get there within 0.1 s; always watched), the import cuts the definition being tried short and tries no more until the memory recovers; those items take the file's bodies, and the report's <code>low_memory</code> (<code>item</code>, <code>name</code>, <code>memory</code>, <code>items</code>) and a warning say so (<code>core/import/docs/f3d-performance.md</code>, <em>Memory</em>)</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>how many threads the import uses at once (mitcad#95, mitcad#103; default 1, the application gives the logical cores up to 8): workers evaluate the definitions ranked after the one being evaluated, each on its own copy of the document, and the import takes their results in rank order; the file's bodies are read and the history's bodies built ahead of the replay on the same threads. It is the same import as with one thread, only faster (<code>core/import/docs/f3d-performance.md</code>, <em>Definitions evaluated in parallel</em>, <em>Work beside the replay</em>)</td>
+</tr>
+<tr>
+<td><code>learn</code></td>
+<td>a directory for the learning dump (mitcad#96): one JSON line per modelling item with its raw record, its candidates and the one the history accepted (<code>core/import/docs/f3d-learning.md</code>, <em>Learning the undecoded inputs</em>); <code>MITCAD_IMPORT_LEARN</code> when left out</td>
+</tr>
+<tr>
+<td><code>references</code></td>
+<td>folders searched for the documents the design refers to (its components of other documents, mitcad#196), besides the reference folder next to it (<code>&lt;design&gt; vN.refs</code>): see <em>Components of other documents</em> below</td>
+</tr>
+<tr>
+<td><code>reference_files</code></td>
+<td>files of documents the design refers to, by the documents' URNs (<code>{&quot;urn:…?version=2&quot;: &quot;C:/…/Part v2.f3d&quot;}</code>; the application's file dialogs); their folders are searched too</td>
+</tr>
+<tr>
+<td><code>skipped_references</code></td>
+<td>URNs of documents the user chose not to give: reported <code>skipped</code> rather than <code>missing</code></td>
+</tr>
+<tr>
+<td><code>no_references</code></td>
+<td>the components of other documents stay empty (no document is imported)</td>
+</tr>
+<tr>
+<td><code>list_references</code></td>
+<td><code>import_f3d_timeline</code> only lists the documents the design refers to and where their files are, importing nothing: <code>{&quot;documents&quot;: [{&quot;document&quot;, &quot;name&quot;, &quot;version&quot;, &quot;occurrences&quot;, &quot;file&quot;, &quot;design&quot;, &quot;found&quot;, &quot;note&quot;, &quot;parent&quot;, &quot;depth&quot;}], &quot;folders&quot;, &quot;warnings&quot;}</code>; documents found are followed into their own references (<code>parent</code>: the URN of the document that refers to one)</td>
+</tr>
+<tr>
+<td><code>accept_deviations</code></td>
+<td>which items whose decoded definition builds a result that deviates from the file's stay parametric with it (mitcad#379; see <em>Deviating results kept at import</em> below): <code>true</code> or <code>&quot;all&quot;</code> every one, an array of timeline indices (<code>[88]</code>) or <code>&quot;88,93&quot;</code> those; left out, <code>false</code> or <code>&quot;none&quot;</code> (the default): none, they take the file's bodies. Not passed on to the documents the design refers to</td>
+</tr>
+</tbody>
+</table>
+<h2>Drawings</h2>
+<p><code>export_drawing</code> (mitcad#471, <code>api/drawing.rs</code>, <code>crate::drawing</code>) writes
 the bodies at the marker as a drawing on a sheet: orthographic views with
 hidden lines removed, the overall sizes of the views, the diameters of round
 holes, a hole table with their threads and a title block, as a PDF, SVG, DXF or
-DWG file. The views come from the kernel (`Kernel::project_view`: OCCT&#x27;s
-hidden line removal, `geometry/include/mitcad/geometry/drawing.hpp`), the
-holes from `Kernel::round_holes`, their threads from the `threads` query.
+DWG file. The views come from the kernel (<code>Kernel::project_view</code>: OCCT's
+hidden line removal, <code>geometry/include/mitcad/geometry/drawing.hpp</code>), the
+holes from <code>Kernel::round_holes</code>, their threads from the <code>threads</code> query.
 A tangent edge is an edge between faces that meet smoothly (normals within
-0.001 rad all along it, a fillet&#x27;s edges) however the body was made: the
+0.001 rad all along it, a fillet's edges) however the body was made: the
 projection finds them on a copy of each body before it projects
-(mitcad#1438; OCCT&#x27;s hidden line removal goes by the continuity stored on
+(mitcad#1438; OCCT's hidden line removal goes by the continuity stored on
 an edge, which edges made by later fillets, booleans and imports lack, so
-such edges were drawn as visible edges with `tangent_edges` false). Seams
-and edges between faces of one surface are not drawn at all.
-
-Threads by ISO 6410 (`convention::with_threads`): every thread the `threads`
+such edges were drawn as visible edges with <code>tangent_edges</code> false). Seams
+and edges between faces of one surface are not drawn at all.</p>
+<p>Threads by ISO 6410 (<code>convention::with_threads</code>): every thread the <code>threads</code>
 query lists on a body a view shows, modelled or cosmetic (a hole or a shaft
-with a thread&#x27;s designation and no flanks), is drawn by convention instead
-of its geometry. In a view across its axis the crests (an external thread&#x27;s
-major diameter, an internal one&#x27;s minor) are drawn with the visible pen,
-the roots with the narrow one, and the thread&#x27;s end with a visible line
+with a thread's designation and no flanks), is drawn by convention instead
+of its geometry. In a view across its axis the crests (an external thread's
+major diameter, an internal one's minor) are drawn with the visible pen,
+the roots with the narrow one, and the thread's end with a visible line
 across the major diameter where no face ends it; looking along its axis the
 crest circle is drawn whole and the root circle as a narrow three-quarter
-arc (open at the upper right). The thread&#x27;s own lines (crests, helices,
+arc (open at the upper right). The thread's own lines (crests, helices,
 flanks, the curves where its end chamfers cut them) are left out; the
-faces&#x27; edges across the thread stay (its end faces, a groove&#x27;s), and in
-a pictorial view the circles about its axis. Only lines on the thread&#x27;s
+faces' edges across the thread stay (its end faces, a groove's), and in
+a pictorial view the circles about its axis. Only lines on the thread's
 own surface are left out, not everything of the threaded body that its
 outline covers (mitcad#1145): across the axis, a straight line goes when
-both its ends lie on a crest&#x27;s or a root&#x27;s radius on one side of the axis,
+both its ends lie on a crest's or a root's radius on one side of the axis,
 and a curve when it runs like a helix (it turns back across the axis only
-on the thread&#x27;s outline, between the root&#x27;s and the crest&#x27;s radius, and
+on the thread's outline, between the root's and the crest's radius, and
 in a view square to the axis runs one way along it); curves that lie on
 one circle and together go a quarter of the way round or more (a cross
-hole&#x27;s edge, in pieces where the thread&#x27;s faces cut it) stay. In a
+hole's edge, in pieces where the thread's faces cut it) stay. In a
 triangulated view, which gives a helix as straight pieces and arcs, a
-straight piece goes when it starts on a crest&#x27;s or a root&#x27;s radius or
-continues the thread&#x27;s lines end to end. Looking along the axis, circles
-(and the spirals where an end chamfer cuts the flanks) from the root&#x27;s
-radius to the crest&#x27;s go, and an external thread&#x27;s end chamfer circle a
-thread&#x27;s depth inside the minor diameter; a narrower bore below a tapped
-hole and a flat&#x27;s chord stay. So a cross hole, a socket, a flat or a
-keyway on the threaded body is drawn as the kernel drew it. Only the threaded body&#x27;s own
-lines are left out and replaced: the kernel&#x27;s projection records each
-line&#x27;s body (`ViewEdge::source`, the index of the shape among those
-projected; OCCT&#x27;s hidden-line removal is asked for each shape&#x27;s lines on
-their own), so every other body&#x27;s lines (a nut&#x27;s bore and faces, a pin in
+straight piece goes when it starts on a crest's or a root's radius or
+continues the thread's lines end to end. Looking along the axis, circles
+(and the spirals where an end chamfer cuts the flanks) from the root's
+radius to the crest's go, and an external thread's end chamfer circle a
+thread's depth inside the minor diameter; a narrower bore below a tapped
+hole and a flat's chord stay. So a cross hole, a socket, a flat or a
+keyway on the threaded body is drawn as the kernel drew it. Only the threaded body's own
+lines are left out and replaced: the kernel's projection records each
+line's body (<code>ViewEdge::source</code>, the index of the shape among those
+projected; OCCT's hidden-line removal is asked for each shape's lines on
+their own), so every other body's lines (a nut's bore and faces, a pin in
 front of the thread) stay as the kernel drew them. Hidden-line removal: each part
-of the convention&#x27;s lines takes, along the axis, the visibility the
-kernel&#x27;s hidden-line removal gave the lines it replaces, so where a nut, a
+of the convention's lines takes, along the axis, the visibility the
+kernel's hidden-line removal gave the lines it replaces, so where a nut, a
 wall or another body hides the thread its lines are hidden (dashed when the
 view shows hidden edges, else left out); end on, the crest and root circles
 each take that of the lines near them. A view at an angle to the axis
 (isometric; ISO 6410 has no pictorial representation, so the simplified one
 ISO 128 allows there) draws the thread on its cylinder the same way: the
-crests&#x27; outlines wide, the roots&#x27; narrow, and where no face ends it the
-thread&#x27;s end as the half of its crest circle the eye sees. A taper pipe
-thread (the query&#x27;s `taper`) is drawn with its crest and root lines
+crests' outlines wide, the roots' narrow, and where no face ends it the
+thread's end as the half of its crest circle the eye sees. A taper pipe
+thread (the query's <code>taper</code>) is drawn with its crest and root lines
 following the taper from the diameters where it starts: an external one
 widens away from its narrow end, an internal one narrows away from its
 mouth (which end, from the lines it replaces, else from the face that ends
-it); end on, its circles are those where it starts.
+it); end on, its circles are those where it starts.</p>
+<h2>Pulleys</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>toothed</code> (a pulley), <code>idler</code> (smooth, for the belt's back or as a tensioner), <code>toothed_idler</code> (teeth on a bearing bore)</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td><code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>: needed with teeth; optional for an <code>idler</code> (the belt's pitch, and the check that two pulleys share a belt)</td>
+</tr>
+<tr>
+<td><code>plane</code>, <code>center</code></td>
+<td>where the axis meets its plane (the plane's normal), in the plane's coordinates. Not with <code>belt_with</code></td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>turns the pulley about its axis: tooth 1 is centred on the plane's x axis without it; the keyway and the first set screw lie in this direction. Not with <code>belt_with</code> (refused: <code>belt_with.angle</code> places the pulley, its teeth then start on that plane's x axis)</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td>the toothed kinds' number of teeth: whole, from the profile's minimum (12 for HTD 5M, 10 for the others) to 1000</td>
+</tr>
+<tr>
+<td><code>diameter</code></td>
+<td>an <code>idler</code>'s running diameter (instead of <code>teeth</code>)</td>
+</tr>
+<tr>
+<td><code>belt_width</code>, <code>clearance</code></td>
+<td>mm; the toothed (running) width is <code>belt_width + clearance</code>, the clearance 1 mm without it</td>
+</tr>
+<tr>
+<td><code>pitch_correction</code></td>
+<td>mm added to the outside diameter (a pitch-diameter correction, e.g. for backlash), at most a quarter of the pitch either way; 0 without it. The belt's values keep the nominal pitch diameter</td>
+</tr>
+<tr>
+<td><code>flanges</code></td>
+<td><code>sides</code> (<code>none</code>, <code>one</code>, <code>both</code>; <code>both</code> without it), <code>diameter</code> (more than the outside diameter; optional, mitcad#656: without it the outside diameter plus, all round, the profile's groove depth and 1 mm, MitCad's default; the outside diameter plus 2 mm without a profile), <code>thickness</code>. One flange lies on the plane's side, away from the hub</td>
+</tr>
+<tr>
+<td><code>hub</code></td>
+<td><code>diameter</code> (optional, mitcad#656: without it the bore (a seated pulley's too) plus a wall all round of 2 mm, or of a set screw's tap drill when that is more; half the root diameter without a bore, at least two walls), <code>length</code>: after the toothed part and the second flange, away from the plane</td>
+</tr>
+<tr>
+<td><code>bore</code></td>
+<td><code>{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}</code> or <code>{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}</code> (the size's minor diameter, its tap drill), through the whole pulley; it stays 0.5 mm inside the groove bottoms (an idler's running face) with its keyway</td>
+</tr>
+<tr>
+<td><code>keyway</code></td>
+<td>a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm, at the pulley's <code>angle</code></td>
+</tr>
+<tr>
+<td><code>set_screws</code></td>
+<td><code>count</code> (1 to 4, 90 degrees apart from <code>angle</code>), <code>thread</code> (a tap drill of that size, radial from the axis through the hub; listed as cosmetic threads by <code>threads</code>), <code>position</code> (mm from the hub's outer end along the axis; the hub's middle without it). Needs a hub</td>
+</tr>
+<tr>
+<td><code>belt_with</code></td>
+<td><code>{&quot;pulley&quot;: &quot;F3&quot;, &quot;center_distance&quot;: 80, &quot;angle&quot;: &lt;angle&gt;}</code>: in the plane of an earlier pulley feature of the same component, at <code>center_distance</code> from its centre in the direction <code>angle</code> (from its plane's x axis; 0 without it), for one belt round both. The two share the belt profile (an idler without one takes the other's); their pitch circles must not overlap</td>
+</tr>
+<tr>
+<td><code>seat</code></td>
+<td>on a shaft instead of <code>plane</code> and <code>center</code> (<a href="#seats-on-shafts">Seats on shafts</a>, mitcad#578): the pulley's plane (where its first flange starts) at the seat's offset along the shaft, running along the shaft from it; not with <code>belt_with</code> (a pulley running with a seated one lies in its plane). Without <code>bore</code> the bore is plain, the shaft's diameter plus <code>bore_clearance</code>, and follows the shaft (a <code>keyway</code> in it too); a <code>thread</code> bore stays the thread's; a plain <code>bore</code> of its own is refused</td>
+</tr>
+<tr>
+<td><code>bore_clearance</code></td>
+<td>mm added to the shaft's diameter for a seated pulley's plain bore (0 without it; a printed fit 0.2, say); only with <code>seat</code> and without <code>bore</code></td>
+</tr>
+<tr>
+<td><code>operation</code>, <code>participants</code></td>
+<td>as an extrusion's</td>
+</tr>
+</tbody>
+</table>
+<h2>Tables on drawing views</h2>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Picks</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hole_table</code></td>
+<td>none, or one point: its origin</td>
+<td>the round holes of the bodies the view shows that the view sees end on (<code>Kernel::round_holes</code>, with the threads of the <code>threads</code> query, as File › Export Drawing finds them), where it shows them (in a detail's circle, beside breaks, behind a section's plane), tagged in the view beside each hole and listed</td>
+</tr>
+<tr>
+<td><code>parts_list</code></td>
+<td>none</td>
+<td>the components the view shows, each once with how many of its occurrences the view shows; numbered</td>
+</tr>
+<tr>
+<td><code>balloon</code></td>
+<td>one: an edge or a face of a component's body</td>
+<td>that component's number in a parts list, in a circle on a leader to the pick</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+</main>
 
-## Pulleys
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
 
-| Field | Value |
-|---|---|
-| `kind` | `toothed` (a pulley), `idler` (smooth, for the belt&#x27;s back or as a tensioner), `toothed_idler` (teeth on a bearing bore) |
-| `profile` | `gt2_2mm`, `gt2_3mm`, `htd_3m`, `htd_5m`, `t5`, `xl`: needed with teeth; optional for an `idler` (the belt&#x27;s pitch, and the check that two pulleys share a belt) |
-| `plane`, `center` | where the axis meets its plane (the plane&#x27;s normal), in the plane&#x27;s coordinates. Not with `belt_with` |
-| `angle` | turns the pulley about its axis: tooth 1 is centred on the plane&#x27;s x axis without it; the keyway and the first set screw lie in this direction. Not with `belt_with` (refused: `belt_with.angle` places the pulley, its teeth then start on that plane&#x27;s x axis) |
-| `teeth` | the toothed kinds&#x27; number of teeth: whole, from the profile&#x27;s minimum (12 for HTD 5M, 10 for the others) to 1000 |
-| `diameter` | an `idler`&#x27;s running diameter (instead of `teeth`) |
-| `belt_width`, `clearance` | mm; the toothed (running) width is `belt_width + clearance`, the clearance 1 mm without it |
-| `pitch_correction` | mm added to the outside diameter (a pitch-diameter correction, e.g. for backlash), at most a quarter of the pitch either way; 0 without it. The belt&#x27;s values keep the nominal pitch diameter |
-| `flanges` | `sides` (`none`, `one`, `both`; `both` without it), `diameter` (more than the outside diameter; optional, mitcad#656: without it the outside diameter plus, all round, the profile&#x27;s groove depth and 1 mm, MitCad&#x27;s default; the outside diameter plus 2 mm without a profile), `thickness`. One flange lies on the plane&#x27;s side, away from the hub |
-| `hub` | `diameter` (optional, mitcad#656: without it the bore (a seated pulley&#x27;s too) plus a wall all round of 2 mm, or of a set screw&#x27;s tap drill when that is more; half the root diameter without a bore, at least two walls), `length`: after the toothed part and the second flange, away from the plane |
-| `bore` | `{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}` or `{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}` (the size&#x27;s minor diameter, its tap drill), through the whole pulley; it stays 0.5 mm inside the groove bottoms (an idler&#x27;s running face) with its keyway |
-| `keyway` | a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm, at the pulley&#x27;s `angle` |
-| `set_screws` | `count` (1 to 4, 90 degrees apart from `angle`), `thread` (a tap drill of that size, radial from the axis through the hub; listed as cosmetic threads by `threads`), `position` (mm from the hub&#x27;s outer end along the axis; the hub&#x27;s middle without it). Needs a hub |
-| `belt_with` | `{&quot;pulley&quot;: &quot;F3&quot;, &quot;center_distance&quot;: 80, &quot;angle&quot;: &lt;angle&gt;}`: in the plane of an earlier pulley feature of the same component, at `center_distance` from its centre in the direction `angle` (from its plane&#x27;s x axis; 0 without it), for one belt round both. The two share the belt profile (an idler without one takes the other&#x27;s); their pitch circles must not overlap |
-| `seat` | on a shaft instead of `plane` and `center` ([Seats on shafts](#seats-on-shafts), mitcad#578): the pulley&#x27;s plane (where its first flange starts) at the seat&#x27;s offset along the shaft, running along the shaft from it; not with `belt_with` (a pulley running with a seated one lies in its plane). Without `bore` the bore is plain, the shaft&#x27;s diameter plus `bore_clearance`, and follows the shaft (a `keyway` in it too); a `thread` bore stays the thread&#x27;s; a plain `bore` of its own is refused |
-| `bore_clearance` | mm added to the shaft&#x27;s diameter for a seated pulley&#x27;s plain bore (0 without it; a printed fit 0.2, say); only with `seat` and without `bore` |
-| `operation`, `participants` | as an extrusion&#x27;s |
-
-## Tables on drawing views
-
-| `type` | Picks | What it is |
-|---|---|---|
-| `hole_table` | none, or one point: its origin | the round holes of the bodies the view shows that the view sees end on (`Kernel::round_holes`, with the threads of the `threads` query, as File › Export Drawing finds them), where it shows them (in a detail&#x27;s circle, beside breaks, behind a section&#x27;s plane), tagged in the view beside each hole and listed |
-| `parts_list` | none | the components the view shows, each once with how many of its occurrences the view shows; numbered |
-| `balloon` | one: an edge or a face of a component&#x27;s body | that component&#x27;s number in a parts list, in a circle on a leader to the pick |
-</pre></details></body></html>
+  </body>
+</html>

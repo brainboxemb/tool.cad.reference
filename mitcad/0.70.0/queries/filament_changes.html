@@ -1,123 +1,277 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad filament_changes</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="filament_changes.json">Native JSON</a></nav><h1>filament_changes</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Filament changes at print heights</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Filament changes at print heights
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad filament_changes – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/filament_changes.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `filament_changes` | `plate` (id or name; the design&#x27;s own schedule when left out), `trial` (an event not in the schedule: [a trial event](#a-trial-event-mitcad1800)) | `plate` (`{id, name}` or null), `inherited` (the plate takes the design&#x27;s), `layer_height`, `first_layer_height` (the plate&#x27;s process), `changes`: `[{height, kind, material, appearance, message, material_name, color, boundary, print_z, layer}]` (`boundary` the layer boundary it happens at, `print_z` what the slicer gets, `layer` that layer&#x27;s number from 1; `left_out` for the earlier of two on one boundary; `error` for an unknown material), `notes`, `schedules`: `[{plate, name, events}]` of the whole design; with `trial` also `trial`: `{height, place, body, warning}` |
+<meta property="og:title" content="Mitcad filament_changes">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/filament_changes.html"><meta property="article:section" content="mitcad">
 
-## Filament changes at print heights
 
-**Export** (`export` of a 3MF with a `dialect`; the result&#x27;s
-`filament_changes` lists each event written: `{plate, height, print_z,
-layer, kind, material}`, `plate` from 0 in the design&#x27;s plates&#x27; order):
 
-- **PrusaSlicer** (`Metadata/Prusa_Slicer_custom_gcode_per_print_z.xml`,
-  as PrusaSlicer 2.9.7&#x27;s own reader and writer in
-  `src/libslic3r/Format/3mf.cpp` take it): a `custom_gcodes_per_print_z`
-  element per bed (`bed_idx`; bed 0 always, the others with events), a
-  `code` per event and the `mode`. A change is a colour change (`type`
-  0, M600 from the printer profile) of the plate&#x27;s extruder (`extruder` 1
-  in a project of one filament) with the filament&#x27;s `color`; a pause is
-  `type` 1 with its message as `extra`. A colour change keeps the first
-  filament&#x27;s settings: a warning says so when the two differ in type or
-  temperatures.
 
-- **The Bambu family** (Bambu Studio, OrcaSlicer, QIDI Studio:
-  `Metadata/custom_gcode_per_layer.xml`, as their `bbs_3mf.cpp` /
-  `qds_3mf.cpp` take it): `custom_gcodes_per_layer` with a `plate` per
-  plate (`plate_info id` from 1), a `layer` per event (`top_z`) and the
-  `mode`. Their G-code export leaves colour changes out, so a change is a
-  filament change (`type` 2) to the filament&#x27;s own slot (`extruder` from
-  1), which the export adds to the project&#x27;s filaments, in
-  `MultiAsSingle` mode; a pause is `type` 1. A change to the filament
-  already printing changes nothing there: left out with a warning (a
-  pause stops for a new spool).
-  - *Prime tower off.* When every plate&#x27;s parts print with one filament
-    (the second filament slot is only the manual change&#x27;s), the project&#x27;s
-    `enable_prime_tower` is written `0` (and named in the process&#x27;s
-    `different_settings_to_system`), with a warning when the design had
-    turned it on. With it on, the slicers build a tower for every plate
-    of two filaments at the project&#x27;s `wipe_tower_x` / `wipe_tower_y`
-    (per plate; their defaults are a corner of their own printers&#x27; beds,
-    and the export does not know the tower&#x27;s depth, which they compute
-    from the purge volumes): on a printer of another bed it falls
-    outside the printable area, and Bambu Studio and QIDI Studio stop
-    with -104 (&quot;G-code outside of the printable area&quot;). A manual change
-    needs no tower: the printer purges the old filament in its own
-    filament-change G-code, and the tower&#x27;s other layers would only
-    print waste. A project with a plate whose parts print with several
-    filaments keeps the slicer&#x27;s tower.
-  - *Filament count.* The slicers count a project&#x27;s filaments by its
-    `filament_diameter` list (OrcaSlicer&#x27;s `ToolOrdering`:
-    `num_filaments = filament_diameter.size()`), and with one entry they
-    take a filament change as a colour change, whose G-code their export
-    leaves out (`GCode.cpp`, `emit_custom_gcode_per_print_z`: &quot;inserting
-    color gcode is removed&quot;): a real OrcaSlicer run wrote no change. So a
-    project of several filament slots always has `filament_diameter`
-    with an entry per slot (1.75, their default, where no slot sets it).
-    With two, a `MultiAsSingle` change becomes a tool change of that
-    layer (`ToolOrdering`&#x27;s `custom_tool_changes`), which runs the
-    printer&#x27;s `change_filament_gcode` and writes `T&lt;n&gt;`.
-  - *Filament change G-code.* For such manual changes (the prime tower
-    off) on a printer without a `change_filament_gcode` of its own, the
-    export writes `{if previous_extruder &gt; -1}{if previous_extruder !=
-    next_extruder}M600{endif}{endif}`, with a warning: M600 (Marlin&#x27;s
-    filament change, PrusaSlicer&#x27;s default colour change) at each change,
-    not at the print&#x27;s first filament, for which the slicers run the same
-    G-code with `previous_extruder` -1 (`GCode::set_extruder`). The
-    slicers still write the tool change `T&lt;n&gt;`, which a printer of one
-    extruder ignores or reports. A printer&#x27;s own G-code stays. The M600
-    is written only where the change G-code that counts is the file&#x27;s
-    (mitcad#2235, the rule of the relative extrusion reset below): the
-    printer names no system preset of the export&#x27;s own slicer (no preset
-    name, or only a name another member of the family has), or its
-    printer block (one kept from an imported project included) lists
-    `change_filament_gcode` in `different_settings_to_system`. A printer
-    that names a preset of the export&#x27;s own slicer and does not list it
-    keeps the key to that preset (for a printer of several extruders or
-    a filament changer, its own tool change): it is not written or
-    listed, and there is no warning.
-  - *Relative extrusion.* Every Bambu-family export (with changes or
-    without): with `use_relative_e_distances` on (the slicers&#x27; default
-    when the printer does not say) and no line resetting E (`G92 E0`) in
-    `before_layer_change_gcode` or `layer_change_gcode`, the export adds
-    `G92 E0` as the last line of `before_layer_change_gcode` (where the
-    family&#x27;s own printer profiles keep it), writes
-    `use_relative_e_distances` `1` when the printer did not say, and
-    names both in the printer&#x27;s `different_settings_to_system`.
-    OrcaSlicer refuses a project with relative E and no reset at each
-    layer (its `Print::validate`). Relative E stays, as the prime tower
-    needs it; a printer with relative E off is left as it is. This is
-    done only where the layer G-code that counts is the file&#x27;s
-    (mitcad#2211): the printer names no system preset of the export&#x27;s
-    own slicer (no preset name, or only a name another member of the
-    family has, which this slicer may lack and then uses its built-in
-    defaults), or its printer block (one kept from an imported project
-    included) lists `before_layer_change_gcode` or `layer_change_gcode`
-    in `different_settings_to_system`. A printer that names a preset of
-    the export&#x27;s own slicer and does not list either keeps both keys and
-    `use_relative_e_distances` to that preset: none of them is written
-    or listed by this step, so the slicer does not report modified
-    G-code the design never set.
+	<meta itemprop="name" content="Mitcad filament_changes">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad filament_changes">
 
-- **PrusaSlicer** is not changed by these: it writes a colour change
-  (M600 from its printer profile) and no second filament.
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-- **Cura** keeps no such events in a project (they are post-processing
-  scripts of the machine&#x27;s settings): nothing is written, and a warning
-  names each event&#x27;s layer and height to add in Cura (Extensions, Post
-  Processing: Filament Change or Pause at Height).
+  
 
-- **Without a dialect** nothing is written, with a warning.
 
-```json
-{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="filament_changes.json">Native JSON</a></nav><h1>filament_changes</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Filament changes at print heights</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Filament changes at print heights</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filament_changes</code></td>
+<td><code>plate</code> (id or name; the design's own schedule when left out), <code>trial</code> (an event not in the schedule: <a href="#a-trial-event-mitcad1800">a trial event</a>)</td>
+<td><code>plate</code> (<code>{id, name}</code> or null), <code>inherited</code> (the plate takes the design's), <code>layer_height</code>, <code>first_layer_height</code> (the plate's process), <code>changes</code>: <code>[{height, kind, material, appearance, message, material_name, color, boundary, print_z, layer}]</code> (<code>boundary</code> the layer boundary it happens at, <code>print_z</code> what the slicer gets, <code>layer</code> that layer's number from 1; <code>left_out</code> for the earlier of two on one boundary; <code>error</code> for an unknown material), <code>notes</code>, <code>schedules</code>: <code>[{plate, name, events}]</code> of the whole design; with <code>trial</code> also <code>trial</code>: <code>{height, place, body, warning}</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Filament changes at print heights</h2>
+<p><strong>Export</strong> (<code>export</code> of a 3MF with a <code>dialect</code>; the result's
+<code>filament_changes</code> lists each event written: <code>{plate, height, print_z, layer, kind, material}</code>, <code>plate</code> from 0 in the design's plates' order):</p>
+<ul>
+<li>
+<p><strong>PrusaSlicer</strong> (<code>Metadata/Prusa_Slicer_custom_gcode_per_print_z.xml</code>,
+as PrusaSlicer 2.9.7's own reader and writer in
+<code>src/libslic3r/Format/3mf.cpp</code> take it): a <code>custom_gcodes_per_print_z</code>
+element per bed (<code>bed_idx</code>; bed 0 always, the others with events), a
+<code>code</code> per event and the <code>mode</code>. A change is a colour change (<code>type</code>
+0, M600 from the printer profile) of the plate's extruder (<code>extruder</code> 1
+in a project of one filament) with the filament's <code>color</code>; a pause is
+<code>type</code> 1 with its message as <code>extra</code>. A colour change keeps the first
+filament's settings: a warning says so when the two differ in type or
+temperatures.</p>
+</li>
+<li>
+<p><strong>The Bambu family</strong> (Bambu Studio, OrcaSlicer, QIDI Studio:
+<code>Metadata/custom_gcode_per_layer.xml</code>, as their <code>bbs_3mf.cpp</code> /
+<code>qds_3mf.cpp</code> take it): <code>custom_gcodes_per_layer</code> with a <code>plate</code> per
+plate (<code>plate_info id</code> from 1), a <code>layer</code> per event (<code>top_z</code>) and the
+<code>mode</code>. Their G-code export leaves colour changes out, so a change is a
+filament change (<code>type</code> 2) to the filament's own slot (<code>extruder</code> from
+1), which the export adds to the project's filaments, in
+<code>MultiAsSingle</code> mode; a pause is <code>type</code> 1. A change to the filament
+already printing changes nothing there: left out with a warning (a
+pause stops for a new spool).</p>
+<ul>
+<li><em>Prime tower off.</em> When every plate's parts print with one filament
+(the second filament slot is only the manual change's), the project's
+<code>enable_prime_tower</code> is written <code>0</code> (and named in the process's
+<code>different_settings_to_system</code>), with a warning when the design had
+turned it on. With it on, the slicers build a tower for every plate
+of two filaments at the project's <code>wipe_tower_x</code> / <code>wipe_tower_y</code>
+(per plate; their defaults are a corner of their own printers' beds,
+and the export does not know the tower's depth, which they compute
+from the purge volumes): on a printer of another bed it falls
+outside the printable area, and Bambu Studio and QIDI Studio stop
+with -104 (&quot;G-code outside of the printable area&quot;). A manual change
+needs no tower: the printer purges the old filament in its own
+filament-change G-code, and the tower's other layers would only
+print waste. A project with a plate whose parts print with several
+filaments keeps the slicer's tower.</li>
+<li><em>Filament count.</em> The slicers count a project's filaments by its
+<code>filament_diameter</code> list (OrcaSlicer's <code>ToolOrdering</code>:
+<code>num_filaments = filament_diameter.size()</code>), and with one entry they
+take a filament change as a colour change, whose G-code their export
+leaves out (<code>GCode.cpp</code>, <code>emit_custom_gcode_per_print_z</code>: &quot;inserting
+color gcode is removed&quot;): a real OrcaSlicer run wrote no change. So a
+project of several filament slots always has <code>filament_diameter</code>
+with an entry per slot (1.75, their default, where no slot sets it).
+With two, a <code>MultiAsSingle</code> change becomes a tool change of that
+layer (<code>ToolOrdering</code>'s <code>custom_tool_changes</code>), which runs the
+printer's <code>change_filament_gcode</code> and writes <code>T&lt;n&gt;</code>.</li>
+<li><em>Filament change G-code.</em> For such manual changes (the prime tower
+off) on a printer without a <code>change_filament_gcode</code> of its own, the
+export writes <code>{if previous_extruder &gt; -1}{if previous_extruder != next_extruder}M600{endif}{endif}</code>, with a warning: M600 (Marlin's
+filament change, PrusaSlicer's default colour change) at each change,
+not at the print's first filament, for which the slicers run the same
+G-code with <code>previous_extruder</code> -1 (<code>GCode::set_extruder</code>). The
+slicers still write the tool change <code>T&lt;n&gt;</code>, which a printer of one
+extruder ignores or reports. A printer's own G-code stays. The M600
+is written only where the change G-code that counts is the file's
+(mitcad#2235, the rule of the relative extrusion reset below): the
+printer names no system preset of the export's own slicer (no preset
+name, or only a name another member of the family has), or its
+printer block (one kept from an imported project included) lists
+<code>change_filament_gcode</code> in <code>different_settings_to_system</code>. A printer
+that names a preset of the export's own slicer and does not list it
+keeps the key to that preset (for a printer of several extruders or
+a filament changer, its own tool change): it is not written or
+listed, and there is no warning.</li>
+<li><em>Relative extrusion.</em> Every Bambu-family export (with changes or
+without): with <code>use_relative_e_distances</code> on (the slicers' default
+when the printer does not say) and no line resetting E (<code>G92 E0</code>) in
+<code>before_layer_change_gcode</code> or <code>layer_change_gcode</code>, the export adds
+<code>G92 E0</code> as the last line of <code>before_layer_change_gcode</code> (where the
+family's own printer profiles keep it), writes
+<code>use_relative_e_distances</code> <code>1</code> when the printer did not say, and
+names both in the printer's <code>different_settings_to_system</code>.
+OrcaSlicer refuses a project with relative E and no reset at each
+layer (its <code>Print::validate</code>). Relative E stays, as the prime tower
+needs it; a printer with relative E off is left as it is. This is
+done only where the layer G-code that counts is the file's
+(mitcad#2211): the printer names no system preset of the export's
+own slicer (no preset name, or only a name another member of the
+family has, which this slicer may lack and then uses its built-in
+defaults), or its printer block (one kept from an imported project
+included) lists <code>before_layer_change_gcode</code> or <code>layer_change_gcode</code>
+in <code>different_settings_to_system</code>. A printer that names a preset of
+the export's own slicer and does not list either keeps both keys and
+<code>use_relative_e_distances</code> to that preset: none of them is written
+or listed by this step, so the slicer does not report modified
+G-code the design never set.</li>
+</ul>
+</li>
+<li>
+<p><strong>PrusaSlicer</strong> is not changed by these: it writes a colour change
+(M600 from its printer profile) and no second filament.</p>
+</li>
+<li>
+<p><strong>Cura</strong> keeps no such events in a project (they are post-processing
+scripts of the machine's settings): nothing is written, and a warning
+names each event's layer and height to add in Cura (Extensions, Post
+Processing: Filament Change or Pause at Height).</p>
+</li>
+<li>
+<p><strong>Without a dialect</strong> nothing is written, with a warning.</p>
+</li>
+</ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
   {&quot;height&quot;: 10, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
   {&quot;height&quot;: 4, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;}]}
 {&quot;query&quot;: &quot;filament_changes&quot;}
@@ -127,32 +281,76 @@ layer, kind, material}`, `plate` from 0 in the design&#x27;s plates&#x27; order)
                {&quot;height&quot;: 10.0, &quot;kind&quot;: &quot;change&quot;, &quot;material&quot;: &quot;pla_two&quot;,
                 &quot;appearance&quot;: &quot;blue_pla&quot;, &quot;material_name&quot;: &quot;PLA Two&quot;, &quot;color&quot;: &quot;#0000FF&quot;,
                 &quot;boundary&quot;: 10.0, &quot;print_z&quot;: 10.2, &quot;layer&quot;: 51, ...}], ...}
-```
-
-Tests: `print_changes` (validation, layer rounding, the events placed,
-the triangles cut into bands), `core/model-tests/print/src/filament_change_tests.rs`
+</code></pre>
+<p>Tests: <code>print_changes</code> (validation, layer rounding, the events placed,
+the triangles cut into bands), <code>core/model-tests/print/src/filament_change_tests.rs</code>
 (mock kernel: the two-colour box edited, undone, redone, saved and
-reopened; each slicer&#x27;s file read back; a rotated print bed; two bodies
-sharing a plate and a conflict; a plate&#x27;s own schedule; `model_render`&#x27;s
-and USDZ&#x27;s print colours).
-
-### Filament changes at print heights &gt; Filament changes at planes and faces
-
-| Field | In | Meaning |
-|---|---|---|
-| `at` | `set_filament_changes` events, the file | The plane or face (a reference) instead of `height` |
-| `body` | the same | The body an event at a plane is measured from (none: the plate&#x27;s first) |
-| `height` | `filament_changes` rows | The height used: given, or worked out (null when left out) |
-| `source` | `filament_changes` rows, the export&#x27;s `filament_changes` | `height`, `plane` or `face` |
-| `place` | `filament_changes` rows | Where it is, in words (`10 mm`, `Plane3`, `a face of Body1`) |
-| `at`, `body`, `places` | `filament_changes` rows; `at`, `body` in the export&#x27;s events | The reference, the body measured from, a face&#x27;s place |
-| `left_out`, `warning` | `filament_changes` rows | Left out, and why in words |
-| `found_as` | `filament_changes` rows | A face an edit renamed, by the name it is found as (Auto Fix writes it) |
-| `event` | `filament_changes` rows | The event as the schedule keeps it (to edit and set again) |
-| `start`, `choices` | the `filament_changes` result | The filament the plate starts with (its first body&#x27;s `{material, appearance, name}`) and what a change can change to: each of the design&#x27;s own materials in each appearance it offers, `{material, appearance, name, color}` (Send to Slicer&#x27;s rows) |
-
-```json
-{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
+reopened; each slicer's file read back; a rotated print bed; two bodies
+sharing a plate and a conflict; a plate's own schedule; <code>model_render</code>'s
+and USDZ's print colours).</p>
+<h3>Filament changes at print heights &gt; Filament changes at planes and faces</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>In</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>at</code></td>
+<td><code>set_filament_changes</code> events, the file</td>
+<td>The plane or face (a reference) instead of <code>height</code></td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>the same</td>
+<td>The body an event at a plane is measured from (none: the plate's first)</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>filament_changes</code> rows</td>
+<td>The height used: given, or worked out (null when left out)</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>filament_changes</code> rows, the export's <code>filament_changes</code></td>
+<td><code>height</code>, <code>plane</code> or <code>face</code></td>
+</tr>
+<tr>
+<td><code>place</code></td>
+<td><code>filament_changes</code> rows</td>
+<td>Where it is, in words (<code>10 mm</code>, <code>Plane3</code>, <code>a face of Body1</code>)</td>
+</tr>
+<tr>
+<td><code>at</code>, <code>body</code>, <code>places</code></td>
+<td><code>filament_changes</code> rows; <code>at</code>, <code>body</code> in the export's events</td>
+<td>The reference, the body measured from, a face's place</td>
+</tr>
+<tr>
+<td><code>left_out</code>, <code>warning</code></td>
+<td><code>filament_changes</code> rows</td>
+<td>Left out, and why in words</td>
+</tr>
+<tr>
+<td><code>found_as</code></td>
+<td><code>filament_changes</code> rows</td>
+<td>A face an edit renamed, by the name it is found as (Auto Fix writes it)</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td><code>filament_changes</code> rows</td>
+<td>The event as the schedule keeps it (to edit and set again)</td>
+</tr>
+<tr>
+<td><code>start</code>, <code>choices</code></td>
+<td>the <code>filament_changes</code> result</td>
+<td>The filament the plate starts with (its first body's <code>{material, appearance, name}</code>) and what a change can change to: each of the design's own materials in each appearance it offers, <code>{material, appearance, name, color}</code> (Send to Slicer's rows)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
   {&quot;at&quot;: &quot;F5&quot;, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
   {&quot;at&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&quot;},
    &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the nuts&quot;}]}
@@ -162,30 +360,34 @@ and USDZ&#x27;s print colours).
                {&quot;height&quot;: 40.0, &quot;source&quot;: &quot;face&quot;, &quot;place&quot;: &quot;a face of Body1&quot;,
                 &quot;places&quot;: [{&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;F2:end(…)&quot;}],
                 &quot;left_out&quot;: true, ...}], ...}
-```
-
-Tests: `core/model-tests/print/src/filament_change_tests.rs` (mock kernel:
+</code></pre>
+<p>Tests: <code>core/model-tests/print/src/filament_change_tests.rs</code> (mock kernel:
 a change at a construction plane follows its offset, one at a face follows
-the body&#x27;s growth, a plane not level in the print orientation is left out
+the body's growth, a plane not level in the print orientation is left out
 with its warning, two bodies at different levels warn once, save and
 reopen keep the references; the Bambu-family and PrusaSlicer events carry
-the plane&#x27;s height and move with it); `print_changes` (the references&#x27;
-validation, the ring&#x27;s segments).
-
-### Filament changes at print heights &gt; A trial event
-
-The `filament_changes` query also takes `trial`, one event as
-`set_filament_changes` takes it, which is not in the schedule (Filament
-Change&#x27;s plane or face picked, before its OK): the result&#x27;s `trial` is
-`{height, place, body, warning}`, where it would be on the plate (`plate`;
-the design&#x27;s schedule when left out), measured as the schedule&#x27;s own events
-are: `height` above the print bed (null when it would be left out, then
-with its `warning` in words), `place` in words and, at a plane or face,
-the `body` it is measured from. Nothing changes. Test:
-`a_trial_event_gives_its_height_without_changing_the_schedule`.
-
-```json
-{&quot;query&quot;: &quot;filament_changes&quot;, &quot;trial&quot;: {&quot;at&quot;: &quot;F5&quot;, &quot;kind&quot;: &quot;pause&quot;}}
+the plane's height and move with it); <code>print_changes</code> (the references'
+validation, the ring's segments).</p>
+<h3>Filament changes at print heights &gt; A trial event</h3>
+<p>The <code>filament_changes</code> query also takes <code>trial</code>, one event as
+<code>set_filament_changes</code> takes it, which is not in the schedule (Filament
+Change's plane or face picked, before its OK): the result's <code>trial</code> is
+<code>{height, place, body, warning}</code>, where it would be on the plate (<code>plate</code>;
+the design's schedule when left out), measured as the schedule's own events
+are: <code>height</code> above the print bed (null when it would be left out, then
+with its <code>warning</code> in words), <code>place</code> in words and, at a plane or face,
+the <code>body</code> it is measured from. Nothing changes. Test:
+<code>a_trial_event_gives_its_height_without_changing_the_schedule</code>.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;filament_changes&quot;, &quot;trial&quot;: {&quot;at&quot;: &quot;F5&quot;, &quot;kind&quot;: &quot;pause&quot;}}
 → {&quot;changes&quot;: [...], &quot;trial&quot;: {&quot;height&quot;: 15.0, &quot;place&quot;: &quot;Plane1&quot;, &quot;body&quot;: &quot;F2.b0&quot;}, ...}
-```
-</pre></details></body></html>
+</code></pre>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

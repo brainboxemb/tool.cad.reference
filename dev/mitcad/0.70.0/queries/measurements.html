@@ -1,242 +1,457 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad measurements</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="measurements.json">Native JSON</a></nav><h1>measurements</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Measurement objects</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Measurement objects
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad measurements – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/measurements.html" itemprop="url" />
 
-Measurements kept in the design (mitcad#649; since mitcad#702 they are
-[Annotations](#annotations), and these commands are their short forms;
-`core/model/src/document/annotations.rs`, `api/measurements.rs`): the
-application&#x27;s Annotations window. Each has a `name` (`Distance1`, `Angle1`,
-…), a `color` (`#rrggbb`, or `auto`: [Annotations&#x27; look](#annotations-look-text-height-auto-colour-and-placement)), a light bulb (`visible`), the `kind` of value
-it shows and one or two picks `a` and `b`, given as the `measure` query&#x27;s
-selections as fields (*Analysis queries*: `{&quot;body&quot;, &quot;face&quot; | &quot;edge&quot; |
-&quot;vertex&quot;, &quot;occurrence&quot;}` or `{&quot;datum&quot;, &quot;occurrence&quot;}`). The picks refer to
+<meta property="og:title" content="Mitcad measurements">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/measurements.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="Mitcad measurements">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad measurements">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="measurements.json">Native JSON</a></nav><h1>measurements</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Measurement objects</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Measurement objects</h2>
+<p>Measurements kept in the design (mitcad#649; since mitcad#702 they are
+<a href="#annotations">Annotations</a>, and these commands are their short forms;
+<code>core/model/src/document/annotations.rs</code>, <code>api/measurements.rs</code>): the
+application's Annotations window. Each has a <code>name</code> (<code>Distance1</code>, <code>Angle1</code>,
+…), a <code>color</code> (<code>#rrggbb</code>, or <code>auto</code>: <a href="#annotations-look-text-height-auto-colour-and-placement">Annotations' look</a>), a light bulb (<code>visible</code>), the <code>kind</code> of value
+it shows and one or two picks <code>a</code> and <code>b</code>, given as the <code>measure</code> query's
+selections as fields (<em>Analysis queries</em>: <code>{&quot;body&quot;, &quot;face&quot; | &quot;edge&quot; | &quot;vertex&quot;, &quot;occurrence&quot;}</code> or <code>{&quot;datum&quot;, &quot;occurrence&quot;}</code>). The picks refer to
 geometry by topological names, so a measurement follows the model: it is
-measured at the timeline marker whenever it is asked for, as the `measure`
-query measures its picks (in the design&#x27;s coordinates, *Measure in the
-design*, *Measure with axes*).
-
-| Command | Fields | Result |
-|---|---|---|
-| `add_measurement` | `a`, `b` (optional), `kind` (optional), `name` (the next free `&lt;Kind&gt;&lt;n&gt;` when left out), `color` (`auto` when left out) | `name`, `kind`; undo step `Add Distance1` |
-| `rename_measurement` | `name`, `new_name` | undo step `Rename Distance1` |
-| `set_measurement_color` | `name`, `color` (`#rrggbb` or `auto`, any case; stored in lower case) | undo step `Colour of Distance1` unless nothing changes |
-| `set_measurement_visible` | `name`, `visible` | undo step `Show Distance1` / `Hide Distance1` unless nothing changes |
-| `set_measurement_kind` | `name`, `kind` | undo step `Kind of Distance1` unless nothing changes |
-| `delete_measurement` | `name` | undo step `Delete Distance1` |
-
-The kinds (`kind`) and the picks they take:
-
-| `kind` | Picks | Value | Default name |
-|---|---|---|---|
-| `distance` | two | the closest distance (`between.distance`), mm | `Distance&lt;n&gt;` |
-| `angle` | two, each with a normal, a direction or an axis | `between.angle`, radians | `Angle&lt;n&gt;` |
-| `offset` | two parallel planes (planar faces, datum planes) | `between.offset`, mm | `Offset&lt;n&gt;` |
-| `axis_distance` | two, one with an axis at least | `between.axis_distance`, mm | `AxisDistance&lt;n&gt;` |
-| `center_distance` | two circles or arcs | `between.center_distance`, mm | `CenterDistance&lt;n&gt;` |
-| `radius` | one with a circle (a round edge or face) | the circle&#x27;s radius, mm | `Radius&lt;n&gt;` |
-| `diameter` | one with a circle | twice the radius, mm | `Diameter&lt;n&gt;` |
-
-- **Kept.** `add_measurement` measures the picks first and refuses those
-  that are not there (`the measurement&#x27;s picks: …`) and a kind they do not
-  have (`the picks have no offset; they have distance, angle`). Without a
-  `kind` it takes the first the picks have of: a circle&#x27;s `diameter` (an
-  arc&#x27;s `radius`); of two picks `offset`, then `axis_distance`, then
-  `center_distance`, then `distance` (each when longer than 1e-6 mm), then
-  `angle` (two picks that touch), else `distance`. One pick without a
-  circle has nothing to keep. Names are the measurements&#x27; own (an
-  analysis or a body may have the same). `set_measurement_kind` refuses a
-  kind the picks do not have now.
-- **Nothing recomputed.** The commands are undo steps that change no
-  geometry and recompute nothing. The measurements are saved in the
-  design file (`&quot;measurements&quot;: [{&quot;name&quot;, &quot;kind&quot;, &quot;color&quot;, &quot;visible&quot;
-  (only when false), &quot;a&quot;, &quot;b&quot;}]`, left out when there are none; as
-  `&quot;annotations&quot;` once one has a field of the annotations, *Annotations*
-  below; their values are not stored), the comparison of versions lists
-  them by name, and Move to
-  another parent rewrites their picks&#x27; occurrence paths.
-
-The `measurements` query (the same as `annotations`) lists them in the
-order added: the file form (`name`, `kind`, `color`, `visible`, `a`, `b`,
-and the annotations&#x27; fields) and, measured at the marker:
-
-- `values`: every value the picks have now, by kind (`{&quot;distance&quot;: 40,
-  &quot;angle&quot;: 0, &quot;offset&quot;: 40}`);
-- `value`: the one of its own `kind`;
-- where its dimension is drawn, in the design&#x27;s coordinates: `points`
-  (`[p, q]`: a length&#x27;s two ends — the closest points, for `offset` the
-  closest point on `a` and its foot on `b`&#x27;s plane along the normal, for
-  `axis_distance` the `axis_points`, for `center_distance` the two
-  centres; a `radius` from the centre to a point of the circle, a
-  `diameter` across it) with, for a circle, `center`, `axis` (its unit
-  normal) and `radius`; for an `angle` `arc`: `{&quot;center&quot;, &quot;from&quot;, &quot;to&quot;}`,
-  the corner and the unit rays that bound the sector measured (the angle
-  between them is the value): where two lines come closest, where two
-  planes meet nearest the closest points (the rays in the planes, square
-  to where they meet), where a line meets a plane (the line and its shadow
-  in the plane); parallel picks have the middle of the closest points and
-  no sector;
-- or `error` instead of `value` and the geometry: `a pick is not there:
-  &lt;why&gt;` (a body or a face that is gone, rolled back or no longer named so)
-  or `the picks have no &lt;kind&gt; now`. Such a measurement is broken: it stays
-  in the design and is measured again when its picks come back (an undo,
-  the marker rolled forward). A broken one is a warning about it (`level`
-  `warning` and its `notices`, mitcad#1040), unless its picks (its plane&#x27;s
-  pick, a frame&#x27;s dimension&#x27;s picks) name a feature after the timeline
-  marker (mitcad#1756: a sketch edited rolls the timeline back to it): then
-  it is `&quot;rolled_back&quot;: true`, with its `error` and without `level` or
-  `notices`, rolled back as those features are
-  (`Document::annotation_rolled_back`, `MeasurePick::features`: a body&#x27;s
-  maker, the features of a face&#x27;s, an edge&#x27;s or a vertex&#x27;s name, a datum
-  feature). With the marker at the end a pick that is gone is broken.
-
-When the values are worked out (mitcad#716):
-
-- **Hidden ones only when asked.** A hidden one (`&quot;visible&quot;: false`) is
-  not drawn, so it is not measured: it is listed in its file form with
-  `&quot;measured&quot;: false` and without `values`, `value`, the geometry,
-  `label` (a leader&#x27;s `label` stays) and `deviations`; `error` only when a
-  pick&#x27;s body or datum is not there at the marker (known without
-  measuring). `{&quot;query&quot;: &quot;annotations&quot;, &quot;measure_hidden&quot;: true}` (or
-  `measurements`) measures them too, answering every one as shown ones
-  are answered; the application asks so for its Annotations window and
-  the editor of one.
-- **Measured again only when changed.** The model keeps what each pair of
-  picks gave, keyed by the picks as named, each picked body&#x27;s shape
-  version (the recompute&#x27;s, which changes whenever the shape does: the
-  `bodies` query&#x27;s `version`), its component and placement, and each
-  picked datum as placed. A command that changes none of these — a
-  rename, a colour, a light bulb, a change to other bodies, an annotation
-  hidden or shown — answers from what was kept; an undo back to a shape
-  measured before as well. Failures are measured again each time. The
-  last 256 kept are held, in memory only, or twice as many as there are
-  annotations when that is more, so that every annotation&#x27;s picks and
-  plane&#x27;s pick stay kept (mitcad#758).
-- Two planar faces in parallel planes are measured from a few points of
-  each (a point inside it, its vertices) whose foot on the other&#x27;s plane
-  lies in the other face: the gap of the planes, with that point and its
-  foot as the closest points, instead of the general distance of every
-  edge and vertex of the two faces (seconds for two walls with rows of
-  holes); when no such point is found, the general distance. The
-  `measure` query&#x27;s two faces take the same way.
-
-The application (`app/COMMANDS.md`, *Measurement objects*, *Annotations*)
+measured at the timeline marker whenever it is asked for, as the <code>measure</code>
+query measures its picks (in the design's coordinates, <em>Measure in the
+design</em>, <em>Measure with axes</em>).</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_measurement</code></td>
+<td><code>a</code>, <code>b</code> (optional), <code>kind</code> (optional), <code>name</code> (the next free <code>&lt;Kind&gt;&lt;n&gt;</code> when left out), <code>color</code> (<code>auto</code> when left out)</td>
+<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code></td>
+</tr>
+<tr>
+<td><code>rename_measurement</code></td>
+<td><code>name</code>, <code>new_name</code></td>
+<td>undo step <code>Rename Distance1</code></td>
+</tr>
+<tr>
+<td><code>set_measurement_color</code></td>
+<td><code>name</code>, <code>color</code> (<code>#rrggbb</code> or <code>auto</code>, any case; stored in lower case)</td>
+<td>undo step <code>Colour of Distance1</code> unless nothing changes</td>
+</tr>
+<tr>
+<td><code>set_measurement_visible</code></td>
+<td><code>name</code>, <code>visible</code></td>
+<td>undo step <code>Show Distance1</code> / <code>Hide Distance1</code> unless nothing changes</td>
+</tr>
+<tr>
+<td><code>set_measurement_kind</code></td>
+<td><code>name</code>, <code>kind</code></td>
+<td>undo step <code>Kind of Distance1</code> unless nothing changes</td>
+</tr>
+<tr>
+<td><code>delete_measurement</code></td>
+<td><code>name</code></td>
+<td>undo step <code>Delete Distance1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The kinds (<code>kind</code>) and the picks they take:</p>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Picks</th>
+<th>Value</th>
+<th>Default name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>distance</code></td>
+<td>two</td>
+<td>the closest distance (<code>between.distance</code>), mm</td>
+<td><code>Distance&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>two, each with a normal, a direction or an axis</td>
+<td><code>between.angle</code>, radians</td>
+<td><code>Angle&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>two parallel planes (planar faces, datum planes)</td>
+<td><code>between.offset</code>, mm</td>
+<td><code>Offset&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>axis_distance</code></td>
+<td>two, one with an axis at least</td>
+<td><code>between.axis_distance</code>, mm</td>
+<td><code>AxisDistance&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>center_distance</code></td>
+<td>two circles or arcs</td>
+<td><code>between.center_distance</code>, mm</td>
+<td><code>CenterDistance&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>one with a circle (a round edge or face)</td>
+<td>the circle's radius, mm</td>
+<td><code>Radius&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>diameter</code></td>
+<td>one with a circle</td>
+<td>twice the radius, mm</td>
+<td><code>Diameter&lt;n&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those
+that are not there (<code>the measurement's picks: …</code>) and a kind they do not
+have (<code>the picks have no offset; they have distance, angle</code>). Without a
+<code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an
+arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then
+<code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then
+<code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a
+circle has nothing to keep. Names are the measurements' own (an
+analysis or a body may have the same). <code>set_measurement_kind</code> refuses a
+kind the picks do not have now.</li>
+<li><strong>Nothing recomputed.</strong> The commands are undo steps that change no
+geometry and recompute nothing. The measurements are saved in the
+design file (<code>&quot;measurements&quot;: [{&quot;name&quot;, &quot;kind&quot;, &quot;color&quot;, &quot;visible&quot; (only when false), &quot;a&quot;, &quot;b&quot;}]</code>, left out when there are none; as
+<code>&quot;annotations&quot;</code> once one has a field of the annotations, <em>Annotations</em>
+below; their values are not stored), the comparison of versions lists
+them by name, and Move to
+another parent rewrites their picks' occurrence paths.</li>
+</ul>
+<p>The <code>measurements</code> query (the same as <code>annotations</code>) lists them in the
+order added: the file form (<code>name</code>, <code>kind</code>, <code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>,
+and the annotations' fields) and, measured at the marker:</p>
+<ul>
+<li><code>values</code>: every value the picks have now, by kind (<code>{&quot;distance&quot;: 40, &quot;angle&quot;: 0, &quot;offset&quot;: 40}</code>);</li>
+<li><code>value</code>: the one of its own <code>kind</code>;</li>
+<li>where its dimension is drawn, in the design's coordinates: <code>points</code>
+(<code>[p, q]</code>: a length's two ends — the closest points, for <code>offset</code> the
+closest point on <code>a</code> and its foot on <code>b</code>'s plane along the normal, for
+<code>axis_distance</code> the <code>axis_points</code>, for <code>center_distance</code> the two
+centres; a <code>radius</code> from the centre to a point of the circle, a
+<code>diameter</code> across it) with, for a circle, <code>center</code>, <code>axis</code> (its unit
+normal) and <code>radius</code>; for an <code>angle</code> <code>arc</code>: <code>{&quot;center&quot;, &quot;from&quot;, &quot;to&quot;}</code>,
+the corner and the unit rays that bound the sector measured (the angle
+between them is the value): where two lines come closest, where two
+planes meet nearest the closest points (the rays in the planes, square
+to where they meet), where a line meets a plane (the line and its shadow
+in the plane); parallel picks have the middle of the closest points and
+no sector;</li>
+<li>or <code>error</code> instead of <code>value</code> and the geometry: <code>a pick is not there: &lt;why&gt;</code> (a body or a face that is gone, rolled back or no longer named so)
+or <code>the picks have no &lt;kind&gt; now</code>. Such a measurement is broken: it stays
+in the design and is measured again when its picks come back (an undo,
+the marker rolled forward). A broken one is a warning about it (<code>level</code>
+<code>warning</code> and its <code>notices</code>, mitcad#1040), unless its picks (its plane's
+pick, a frame's dimension's picks) name a feature after the timeline
+marker (mitcad#1756: a sketch edited rolls the timeline back to it): then
+it is <code>&quot;rolled_back&quot;: true</code>, with its <code>error</code> and without <code>level</code> or
+<code>notices</code>, rolled back as those features are
+(<code>Document::annotation_rolled_back</code>, <code>MeasurePick::features</code>: a body's
+maker, the features of a face's, an edge's or a vertex's name, a datum
+feature). With the marker at the end a pick that is gone is broken.</li>
+</ul>
+<p>When the values are worked out (mitcad#716):</p>
+<ul>
+<li><strong>Hidden ones only when asked.</strong> A hidden one (<code>&quot;visible&quot;: false</code>) is
+not drawn, so it is not measured: it is listed in its file form with
+<code>&quot;measured&quot;: false</code> and without <code>values</code>, <code>value</code>, the geometry,
+<code>label</code> (a leader's <code>label</code> stays) and <code>deviations</code>; <code>error</code> only when a
+pick's body or datum is not there at the marker (known without
+measuring). <code>{&quot;query&quot;: &quot;annotations&quot;, &quot;measure_hidden&quot;: true}</code> (or
+<code>measurements</code>) measures them too, answering every one as shown ones
+are answered; the application asks so for its Annotations window and
+the editor of one.</li>
+<li><strong>Measured again only when changed.</strong> The model keeps what each pair of
+picks gave, keyed by the picks as named, each picked body's shape
+version (the recompute's, which changes whenever the shape does: the
+<code>bodies</code> query's <code>version</code>), its component and placement, and each
+picked datum as placed. A command that changes none of these — a
+rename, a colour, a light bulb, a change to other bodies, an annotation
+hidden or shown — answers from what was kept; an undo back to a shape
+measured before as well. Failures are measured again each time. The
+last 256 kept are held, in memory only, or twice as many as there are
+annotations when that is more, so that every annotation's picks and
+plane's pick stay kept (mitcad#758).</li>
+<li>Two planar faces in parallel planes are measured from a few points of
+each (a point inside it, its vertices) whose foot on the other's plane
+lies in the other face: the gap of the planes, with that point and its
+foot as the closest points, instead of the general distance of every
+edge and vertex of the two faces (seconds for two walls with rows of
+holes); when no such point is found, the general distance. The
+<code>measure</code> query's two faces take the same way.</li>
+</ul>
+<p>The application (<code>app/COMMANDS.md</code>, <em>Measurement objects</em>, <em>Annotations</em>)
 keeps a measurement from the Measure panel, lists them in its Annotations
-window, draws the shown ones in the view and in its snapshots.
-
-Tests: `measurement_tests` (kept with a default kind, name and colour;
+window, draws the shown ones in the view and in its snapshots.</p>
+<p>Tests: <code>measurement_tests</code> (kept with a default kind, name and colour;
 measured again after a parameter change and its undo; refused picks and
 kinds; renamed, recoloured, hidden, changed and deleted as undo steps;
 saved and read back, measured after reopening, listed by the comparison of
 versions, broken entries of a file refused; a pick that is gone breaks the
 measurement until the marker or an undo brings it back),
-`api::measurements::tests` (the corners and rays of angles between planes,
-lines, an axis and a plane, parallel picks), `document::annotations::tests`
-(colours, kinds, the picks a kind needs), on the mock kernel&#x27;s measure of
-the picks&#x27; boxes (`MockKernel::measures_selections`); `tools/ui-measurement-objects-test.sh`
-and `tools/ui-windows-measurement-objects-test.ps1`
-(`app.ui-windows-measurement-objects`).
-
-
-## Queries
-
-Other queries: [analysis](#analysis-queries), [components](#component-commands-and-queries),
-`dxf_info` ([DXF](#dxf-into-sketches)), `cache` ([Caches](#caches)),
-`tangent_chains` ([Tangent chains](#tangent-chains)), `measurements` and
-`annotations`
-([Measurement objects](#measurement-objects), [Annotations](#annotations)).
-
-## Annotations
-
-Dimensions and leader notes kept in the design (mitcad#702,
-`core/model/src/document/annotations.rs`, `api/annotations.rs`,
-`iso286.rs`), grown from the [measurement objects](#measurement-objects):
+<code>api::measurements::tests</code> (the corners and rays of angles between planes,
+lines, an axis and a plane, parallel picks), <code>document::annotations::tests</code>
+(colours, kinds, the picks a kind needs), on the mock kernel's measure of
+the picks' boxes (<code>MockKernel::measures_selections</code>); <code>tools/ui-measurement-objects-test.sh</code>
+and <code>tools/ui-windows-measurement-objects-test.ps1</code>
+(<code>app.ui-windows-measurement-objects</code>).</p>
+<h2>Queries</h2>
+<p>Other queries: <a href="#analysis-queries">analysis</a>, <a href="#component-commands-and-queries">components</a>,
+<code>dxf_info</code> (<a href="#dxf-into-sketches">DXF</a>), <code>cache</code> (<a href="#caches">Caches</a>),
+<code>tangent_chains</code> (<a href="#tangent-chains">Tangent chains</a>), <code>measurements</code> and
+<code>annotations</code>
+(<a href="#measurement-objects">Measurement objects</a>, <a href="#annotations">Annotations</a>).</p>
+<h2>Annotations</h2>
+<p>Dimensions and leader notes kept in the design (mitcad#702,
+<code>core/model/src/document/annotations.rs</code>, <code>api/annotations.rs</code>,
+<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>:
 every measurement object is an annotation and the measurement commands are
 short forms of these. ISO 129 style and millimetres. An annotation is a
-dimension (`kind` one of the measurement kinds) or a leader note (`kind`
-`note`); it has the measurement&#x27;s `name`, `color`, `visible` and picks, and:
-
-- **The file.** While every annotation has only the fields of the
-  measurement objects of mitcad#649 (a dimension&#x27;s `name`, `kind`,
-  `color`, `visible`, `a`, `b`: plain measurements made through the API)
-  they are written as `measurements`, which older versions read; once one
-  has another field, all are written as `annotations`. Both are read. The
-  application&#x27;s Keep stores a `plane` and the places from the view, so a
-  design with dimensions kept from the view needs this version.
-
-The `annotations` query lists them as the `measurements` query does (the
-file form; `values`, `value`, `points` … of a dimension, or `error`), and,
-where the annotation is not broken:
-
-- `label`: a dimension&#x27;s value in words — `main` (the own text before, the
-  prefix, the value in the document&#x27;s length unit — written after the
-  value unless millimetres — or degrees, a symmetric tolerance `±0.1` or a
-  fit code), `upper` and `lower` stacked after it (deviations `+0.2`
-  `-0.1`, a zero as `0`; limits; a fit&#x27;s deviations with `brackets`; a
-  tolerance with the decimals it needs, up to four, both of a stack with
-  the same, not the value&#x27;s),
-  `after`, `tolerance` (the tolerance alone in words), `warning`, and
-  `text`, all on one line (`Ø20 H7 (+0.021/0) THRU`, `10.1/9.9`); a
-  note&#x27;s `lines` and `text` (`Deburr / all edges`, also when broken);
-
-- `deviations`: `{&quot;upper&quot;, &quot;lower&quot;}` of its tolerance (mm or degrees);
-
-- `drawing`, in the design&#x27;s coordinates: `plane` (`origin`; `x` and `y`,
-  the unit axes `text_offset` is along — a length&#x27;s dimension line and
-  across it, the tangent at an angle&#x27;s arc&#x27;s middle and its radius there,
-  a circle&#x27;s `across` of its axis and square to it, a note&#x27;s text and up —
-  and `normal`; a right-handed frame), `line_offset` and `text_offset` (the
-  ones in use: dragging adds to them), `extension_lines` (from a measured point
-  to the dimension line: the application leaves a gap at the point and
-  runs past the line), `dimension_lines` (a length&#x27;s line, run on under
-  text moved past an end; a radius from the centre or a diameter across,
-  run on to text outside the circle; a note&#x27;s leader from its text to its
-  point), `arcs` (`center`, `radius`, `from`, `to` unit rays, `normal`),
-  `arrows` (`tip` and the unit `direction` it points along: outwards at a
-  length&#x27;s ends and on a rim, along an angle&#x27;s arc, at a note&#x27;s point),
-  `center` (a circle&#x27;s, for its centre mark), `text` (`at`: its middle
-  on the line, or a note&#x27;s start; `direction` and `up`, unit vectors in
-  the plane) and `text_height` (mm, the design&#x27;s, mitcad#894). A length&#x27;s
-  extension line starts at its measured point, or at its bodies&#x27; outline
-  on the line&#x27;s side where its pick is a plane. The application keeps the
-  text readable within its plane (ISO 129-1), sets it `text_height` high
-  in the plane (at least 9 pixels on screen) and sizes arrowheads by it.
-
-### Annotations &gt; Datums and feature control frames
-
-Tests: `annotation_tests` (added with a group, format, tolerance and
+dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code>
+<code>note</code>); it has the measurement's <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
+<ul>
+<li><strong>The file.</strong> While every annotation has only the fields of the
+measurement objects of mitcad#649 (a dimension's <code>name</code>, <code>kind</code>,
+<code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>: plain measurements made through the API)
+they are written as <code>measurements</code>, which older versions read; once one
+has another field, all are written as <code>annotations</code>. Both are read. The
+application's Keep stores a <code>plane</code> and the places from the view, so a
+design with dimensions kept from the view needs this version.</li>
+</ul>
+<p>The <code>annotations</code> query lists them as the <code>measurements</code> query does (the
+file form; <code>values</code>, <code>value</code>, <code>points</code> … of a dimension, or <code>error</code>), and,
+where the annotation is not broken:</p>
+<ul>
+<li>
+<p><code>label</code>: a dimension's value in words — <code>main</code> (the own text before, the
+prefix, the value in the document's length unit — written after the
+value unless millimetres — or degrees, a symmetric tolerance <code>±0.1</code> or a
+fit code), <code>upper</code> and <code>lower</code> stacked after it (deviations <code>+0.2</code>
+<code>-0.1</code>, a zero as <code>0</code>; limits; a fit's deviations with <code>brackets</code>; a
+tolerance with the decimals it needs, up to four, both of a stack with
+the same, not the value's),
+<code>after</code>, <code>tolerance</code> (the tolerance alone in words), <code>warning</code>, and
+<code>text</code>, all on one line (<code>Ø20 H7 (+0.021/0) THRU</code>, <code>10.1/9.9</code>); a
+note's <code>lines</code> and <code>text</code> (<code>Deburr / all edges</code>, also when broken);</p>
+</li>
+<li>
+<p><code>deviations</code>: <code>{&quot;upper&quot;, &quot;lower&quot;}</code> of its tolerance (mm or degrees);</p>
+</li>
+<li>
+<p><code>drawing</code>, in the design's coordinates: <code>plane</code> (<code>origin</code>; <code>x</code> and <code>y</code>,
+the unit axes <code>text_offset</code> is along — a length's dimension line and
+across it, the tangent at an angle's arc's middle and its radius there,
+a circle's <code>across</code> of its axis and square to it, a note's text and up —
+and <code>normal</code>; a right-handed frame), <code>line_offset</code> and <code>text_offset</code> (the
+ones in use: dragging adds to them), <code>extension_lines</code> (from a measured point
+to the dimension line: the application leaves a gap at the point and
+runs past the line), <code>dimension_lines</code> (a length's line, run on under
+text moved past an end; a radius from the centre or a diameter across,
+run on to text outside the circle; a note's leader from its text to its
+point), <code>arcs</code> (<code>center</code>, <code>radius</code>, <code>from</code>, <code>to</code> unit rays, <code>normal</code>),
+<code>arrows</code> (<code>tip</code> and the unit <code>direction</code> it points along: outwards at a
+length's ends and on a rim, along an angle's arc, at a note's point),
+<code>center</code> (a circle's, for its centre mark), <code>text</code> (<code>at</code>: its middle
+on the line, or a note's start; <code>direction</code> and <code>up</code>, unit vectors in
+the plane) and <code>text_height</code> (mm, the design's, mitcad#894). A length's
+extension line starts at its measured point, or at its bodies' outline
+on the line's side where its pick is a plane. The application keeps the
+text readable within its plane (ISO 129-1), sets it <code>text_height</code> high
+in the plane (at least 9 pixels on screen) and sizes arrowheads by it.</p>
+</li>
+</ul>
+<h3>Annotations &gt; Datums and feature control frames</h3>
+<p>Tests: <code>annotation_tests</code> (added with a group, format, tolerance and
 places, the stored form and reading back, refused fields; datums and
-feature control frames: letters, ISO 1101&#x27;s rules, a frame under a
-dimension, edited, saved and read back, the characteristics&#x27; list, a
+feature control frames: letters, ISO 1101's rules, a frame under a
+dimension, edited, saved and read back, the characteristics' list, a
 frame following its renamed dimension and not drawn under a hidden one,
-`on` refused for a leader, itself and nothing and `null` for a leader,
-datum names and frames&#x27; datums following their letters, letters past Z,
+<code>on</code> refused for a leader, itself and nothing and <code>null</code> for a leader,
+datum names and frames' datums following their letters, letters past Z,
 points refused, a frame under a dimension from a point, frames of a
 deleted dimension on leaders again, the next datum letter (not one a
 frame refers to), a new letter refused when a frame would refer to it
 twice, a saved state opened again, a frame under a dimension from a
-body, a frame&#x27;s zone in inches; older files&#x27; `measurements` opened unchanged
+body, a frame's zone in inches; older files' <code>measurements</code> opened unchanged
 in value, written so while they need nothing more, both lists read; a
-note on a component&#x27;s face following its occurrence, a body without a
-point refused; a view seen along a length; a length&#x27;s drawing in its
+note on a component's face following its occurrence, a body without a
+point refused; a view seen along a length; a length's drawing in its
 plane, its text and line moved,
 following a parameter, back to the defaults, a picked plane and a broken
-one; a view&#x27;s plane and places; notes pointing at a face&#x27;s point,
-following it, refused fields, broken; fit codes&#x27; deviations and the size
+one; a view's plane and places; notes pointing at a face's point,
+following it, refused fields, broken; fit codes' deviations and the size
 range; several edited,
 undone, renamed, given other picks and deleted as one step; rolled back
 with the features after the marker without a warning, broken with the
 marker at the end, mitcad#1756),
-`api::annotations::tests` (values, prefixes, decimals, own text and every
-tolerance in words, with their own decimals, a radius&#x27; fit; the layouts
+<code>api::annotations::tests</code> (values, prefixes, decimals, own text and every
+tolerance in words, with their own decimals, a radius' fit; the layouts
 of a length, a circle, an angle and a
-note), `iso286::tests` (ISO 286-2&#x27;s classes at 20 mm, range bounds,
+note), <code>iso286::tests</code> (ISO 286-2's classes at 20 mm, range bounds,
 intermediate ranges, Δ, K8, JS rounding and half micrometres, a size a
 hair over a bound, codes refused),
-`document::annotations::tests` (checks of fields, older measurements read
-and written the same).
-</pre></details></body></html>
+<code>document::annotations::tests</code> (checks of fields, older measurements read
+and written the same).</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

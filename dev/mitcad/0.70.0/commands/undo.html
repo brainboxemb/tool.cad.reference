@@ -1,11 +1,154 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad undo</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="undo.json">Native JSON</a></nav><h1>undo</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Undo, revisions and the saved state</p><h2>Native command JSON Schema</h2><p><a href="../schemas/undo.json">Schema-only JSON</a></p><pre>{
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad undo – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/undo.html" itemprop="url" />
+
+<meta property="og:title" content="Mitcad undo">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/undo.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="Mitcad undo">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad undo">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="undo.json">Native JSON</a></nav><h1>undo</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Undo, revisions and the saved state</p><div class="api-eyebrow">Native input contract</div><p><a href="../schemas/undo.json">Schema-only JSON</a></p><section class="api-section" id="native-command-json-schema"><h2>Native command JSON Schema</h2><p>Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {&quot;command&quot;: &quot;undo&quot;}.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>cmd</code><br><span class="required-badge">Required</span></td><td><code>&quot;undo&quot;</code></td><td></td></tr></tbody></table></div><h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p><pre>[
+  {
+    &quot;cmd&quot;: &quot;undo&quot;
+  }
+]</pre><details class="api-disclosure raw-schema"><summary>Exact Native command JSON Schema (JSON)</summary><pre>{
   &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
   &quot;additionalProperties&quot;: false,
   &quot;description&quot;: &quot;Undoes the last undo step. Result: label (null when there was none). Its reference: model_reference {\&quot;command\&quot;: \&quot;undo\&quot;}.&quot;,
@@ -30,60 +173,177 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
     &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
   ],
   &quot;x-mitcad-server&quot;: &quot;headless&quot;
-}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Undo, revisions and the saved state
-
-| Command | Fields | Result |
-|---|---|---|
-| `undo`, `redo` | | `label` of the step, or null |
-
-## Commands
-
-A command that brings a warning to a feature that was there before it
-says so in its result (mitcad#1729): `&quot;warnings&quot;` lists each warning such
+}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><h2>Native reference text</h2><details class="api-disclosure"><summary>Read native documentation</summary><div class="native-markdown"><p>Commands &gt; Undo, revisions and the saved state</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>undo</code>, <code>redo</code></td>
+<td></td>
+<td><code>label</code> of the step, or null</td>
+</tr>
+</tbody>
+</table>
+<h2>Commands</h2>
+<p>A command that brings a warning to a feature that was there before it
+says so in its result (mitcad#1729): <code>&quot;warnings&quot;</code> lists each warning such
 a feature has now and did not have before the command, as
-`&quot;&lt;feature&#x27;s name&gt;: &lt;warning&gt;&quot;` in timeline order, the text the `feature`
-query gives (with the names, for agents), and `&quot;warning_messages&quot;` says
-the same in plain words. So `set_parameter`, `suppress_feature`,
-`set_marker`, `undo` and the others tell, for example, that a driven
+<code>&quot;&lt;feature's name&gt;: &lt;warning&gt;&quot;</code> in timeline order, the text the <code>feature</code>
+query gives (with the names, for agents), and <code>&quot;warning_messages&quot;</code> says
+the same in plain words. So <code>set_parameter</code>, <code>suppress_feature</code>,
+<code>set_marker</code>, <code>undo</code> and the others tell, for example, that a driven
 dimension split an extruded profile and the extrude kept its region as
-the pieces (`&quot;Extrude1: region r{…} found as r{…} + r{…} after a change in
-Sketch1&quot;`), without a look at the timeline; a warning that stays as it
-was is not repeated, and one that goes brings nothing. In `add_feature`
-and `edit_feature` they come after the feature&#x27;s own warnings (which are
-without its name; no `&quot;warning_messages&quot;` there); in a sketch command
+the pieces (<code>&quot;Extrude1: region r{…} found as r{…} + r{…} after a change in Sketch1&quot;</code>), without a look at the timeline; a warning that stays as it
+was is not repeated, and one that goes brings nothing. In <code>add_feature</code>
+and <code>edit_feature</code> they come after the feature's own warnings (which are
+without its name; no <code>&quot;warning_messages&quot;</code> there); in a sketch command
 after its own, in both lists. A feature the command added is left out
-(`add_feature` gives its own, an import reports its items). A command
-whose `&quot;warnings&quot;` say something else (an export&#x27;s, a count) keeps them
-as they are. In every case each is also a warning among the result&#x27;s
-`&quot;notices&quot;`, with the feature&#x27;s uid as its `target` and its places.
-Tests: `core.model.sketch-refs` (`profile_selection_tests.rs`), `cli.mcp`
-(`mcp-test.py`, with `&quot;timeline&quot;: &quot;none&quot;`).
+(<code>add_feature</code> gives its own, an import reports its items). A command
+whose <code>&quot;warnings&quot;</code> say something else (an export's, a count) keeps them
+as they are. In every case each is also a warning among the result's
+<code>&quot;notices&quot;</code>, with the feature's uid as its <code>target</code> and its places.
+Tests: <code>core.model.sketch-refs</code> (<code>profile_selection_tests.rs</code>), <code>cli.mcp</code>
+(<code>mcp-test.py</code>, with <code>&quot;timeline&quot;: &quot;none&quot;</code>).</p>
+<h2>Queries</h2>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document</code></td>
+<td></td>
+<td><code>features</code>, <code>marker</code>, <code>bodies</code> (count), <code>undo</code>, <code>redo</code> (labels or null), <code>undo_depth</code>, <code>units</code> {<code>length</code>, <code>angle</code>}, <code>warnings</code> (what loading the file changed, such as renamed parameters), <code>revision</code>, <code>modified</code> (not the state last marked saved), <code>display</code> {<code>origin</code>, <code>isolated</code>}; with components <code>components</code>, <code>occurrences</code> (counts), <code>active_component</code></td>
+</tr>
+<tr>
+<td><code>timeline</code></td>
+<td></td>
+<td><code>marker</code>, <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature, mitcad#1040; null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="#acknowledged-warnings-mitcad1935">Acknowledged warnings</a>) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see <a href="#notices">Notices</a>), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="#the-imports-outcomes-on-the-timeline">The import's outcomes on the timeline</a>), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see <a href="#features-that-follow-an-operation-change-mitcad2185">Features that follow an operation change</a>), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="#project-again">Project Again</a> repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each, mitcad#177)</td>
+</tr>
+<tr>
+<td><code>feature</code></td>
+<td><code>uid</code></td>
+<td><code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code>, <code>error</code> (only a failure), <code>level</code>, <code>notices</code> (when any), <code>visible</code>, <code>visible_set</code>, <code>warnings</code> (when any; also as notices), <code>import</code> (the import note, when any), <code>missing_profiles</code> (when any: the <code>profiles</code> references of its definition that no region of their sketch shares a curve with any more, <code>{&quot;sketch&quot;, &quot;region&quot;}</code>; an edit panel leaves them out, mitcad#1264), <code>def</code> (parameters by name)</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td></td>
+<td><code>name</code>, <code>expression</code>, <code>unit</code> (<code>&quot;&quot;</code> for unitless), <code>value</code> (mm or rad), <code>text</code> (the value in its unit, <code>&quot;12.5 mm&quot;</code>), <code>comment</code>, <code>kind</code> (<code>user</code>, <code>model</code>, <code>reference</code>: a driven dimension's, read-only), <code>owner</code> (the feature of a model or reference parameter), <code>dependencies</code> (names its expression and its limits use), <code>favorite</code>, <code>group</code> (a user parameter's group, only when it is in one; <a href="#parameter-groups-mitcad2180">Parameter groups</a>); for a user parameter something uses <code>used_by</code> (what keeps <code>delete_parameter</code> from deleting it, in words: features, bindings, CAM setups and operations, <code>the rule &lt;name&gt;</code>, <code>the configurations</code>, and the parameters whose expressions use it, a feature's as <code>d1 of the feature Extrude1</code>; mitcad#2202); with limits also <code>limits</code>, <code>unclamped</code>, <code>unclamped_text</code>, <code>limited</code>, <code>limit_message</code>, <code>limit_references</code>, and <code>intrinsic</code> for a feature's own limits (<a href="#parameter-limits">Parameter limits</a>)</td>
+</tr>
+<tr>
+<td><code>parameter_groups</code></td>
+<td></td>
+<td><code>groups</code>: every group of user parameters, a parent before its subgroups, in the order they were made: <code>path</code>, <code>name</code> (its own), <code>parent</code> (<code>&quot;&quot;</code> at the top), <code>parameters</code> (the names in it, not in its subgroups) (<a href="#parameter-groups-mitcad2180">Parameter groups</a>)</td>
+</tr>
+<tr>
+<td><code>evaluate</code></td>
+<td><code>expression</code>, <code>kind</code>: <code>length</code> (default), <code>angle</code> or <code>unitless</code>; <code>parameter</code> (optional, <a href="#parameter-limits">Parameter limits</a>)</td>
+<td><code>value</code> (mm or rad), <code>text</code> (in the document's unit, <code>&quot;40 mm&quot;</code>), <code>references</code> (parameter names used), <code>expression</code> (with decimal points: <code>&quot;d1 * 1,5&quot;</code> gives <code>&quot;d1 * 1.5&quot;</code>); with <code>parameter</code> also <code>limited</code>, <code>limited_value</code>, <code>limited_text</code></td>
+</tr>
+<tr>
+<td><code>appearances</code></td>
+<td></td>
+<td>the library's and the document's appearances with their parameters (<a href="#appearances">Appearances</a>)</td>
+</tr>
+<tr>
+<td><code>appearance_image</code></td>
+<td><code>id</code>, <code>map</code> (<code>base_color</code> default, <code>normal</code>, <code>roughness</code>, <code>metalness</code>, <code>occlusion</code>)</td>
+<td>an embedded image of an appearance's texture set: <code>data</code> (base64), <code>format</code>, <code>sha256</code> (<a href="#textures">Textures</a>, <a href="#texture-map-sets">Texture map sets</a>)</td>
+</tr>
+<tr>
+<td><code>render_settings</code></td>
+<td></td>
+<td>the document's render settings, every section and field (<a href="#render-settings">Render settings</a>)</td>
+</tr>
+<tr>
+<td><code>bodies</code></td>
+<td><code>properties</code>, <code>volumes</code>, <code>versions</code>, <code>bbox</code>, <code>bbox_known</code></td>
+<td><code>uid</code>, <code>name</code>, <code>component</code> (when not the root's), <code>visible</code>, <code>material</code>, <code>appearance</code>, <code>face_appearances</code> (<a href="#appearances-of-faces">Appearances of faces</a>) (when set), <code>mesh</code>: true for a mesh body (<a href="#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>); with <code>&quot;properties&quot;: true</code> also <code>kind</code> (<code>solid</code>, <code>sheet</code>: faces or open shells, <code>mesh</code>, <code>empty</code>), <code>volume</code>, <code>area</code>, <code>center</code>, <code>bbox</code> {<code>min</code>, <code>max</code>} (in the component's coordinates), <code>faces</code>, <code>edges</code> (counts); with <code>&quot;volumes&quot;: true</code> only <code>volume</code> (cheaper); with <code>&quot;versions&quot;: true</code> also <code>version</code>, the shape's version as 32 hexadecimal digits, which changes whenever the body's shape does (mitcad#689: MCP's command results list the bodies a command changed); with <code>&quot;bbox&quot;: true</code> also <code>bbox</code> without the other properties (mitcad#714: the boxes in MCP's <code>changes</code>), measured beside each other, except for the bodies <code>bbox_known</code> names ({uid: version}) at their current versions (mitcad#2021: MCP's snapshot after a command measures only the bodies it added or changed)</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td><code>hashes</code>, <code>sketch</code> (optional, mitcad#1269: a sketch's uid or name, as <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not unique</a> reads it; only that sketch's regions; a name or uid no sketch has is refused), <code>measures</code> (optional, mitcad#1587: each region's <code>area</code> and <code>center</code>; MCP asks for them), <code>point</code> (optional, <code>[u, v]</code> in sketch coordinates, mitcad#1587: only the region that holds it)</td>
+<td><code>sketch</code>, <code>sketch_name</code>, <code>region</code>, <code>consumed</code> (an extrude uses it), <code>face_bounded</code>: true when an implicit supporting-face boundary participates; <code>outline</code> (mitcad#2194: whether the region is in its sketch's outline set, false for a hole's disc; left out for a face-bounded region and for a sketch whose closed curves cross) and <code>curves_cross</code> (true on every region of a sketch whose closed curves cross, see <a href="#the-outline-set-mitcad2194">The outline set</a>); with <code>&quot;hashes&quot;: true</code> also <code>hash</code> (16 hex digits of the region's geometry and sketch frame: the same while the profile's face would be the same); with <code>&quot;measures&quot;: true</code> also <code>area</code> (mm², the outer loop less the holes, from sampled loops) and <code>center</code> (its centre of area, <code>[u, v]</code>)</td>
+</tr>
+<tr>
+<td><code>faces</code></td>
+<td><code>body</code>; <code>geometry</code>, filters <code>surface</code>, <code>min_area</code>, <code>max_area</code>, <code>normal</code>, <code>normal_tolerance</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>)</td>
+<td>per face: <code>names</code>, <code>surface</code> (<code>plane</code>, <code>cylinder</code>, …), <code>area</code>; with <code>&quot;geometry&quot;: true</code> also its surface's geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>faces</code> (each also with <code>index</code>)</td>
+</tr>
+<tr>
+<td><code>edges</code></td>
+<td><code>body</code>; <code>geometry</code>, filters <code>curve</code>, <code>min_length</code>, <code>max_length</code>, <code>radius</code>, <code>between</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>)</td>
+<td>per edge: <code>name</code>, <code>curve</code> (<code>line</code>, <code>circle</code>, …), <code>length</code>; with <code>&quot;geometry&quot;: true</code> also its curve's geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>edges</code> (each also with <code>index</code>)</td>
+</tr>
+<tr>
+<td><code>dependents</code></td>
+<td><code>uid</code></td>
+<td><code>dependents</code>: <code>uid</code>, <code>name</code> of the features that refer to it, directly or through others, in timeline order (what <code>delete_feature</code> with <code>dependents</code> deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature's component or body is not listed (mitcad#1236)</td>
+</tr>
+<tr>
+<td><code>can_reorder</code></td>
+<td><code>uid</code>, <code>index</code></td>
+<td><code>ok</code>, and <code>error</code> (the reason <code>reorder_feature</code> would give) when not</td>
+</tr>
+<tr>
+<td><code>sketch</code></td>
+<td><code>uid</code></td>
+<td>see <a href="#sketch-commands">Sketch commands</a></td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td><code>cosmetic</code> (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and measuring its face cost a design with modelled threads 0.3-0.6 s each time the window showed it, mitcad#878)</td>
+<td>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread's <code>starts</code> and <code>lead</code> (mitcad#893), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread's end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class's diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest (mitcad#433, mitcad#628). A tapped hole's modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread's faces made from it are on the body (mitcad#436, mitcad#628); a result stored before mitcad#628 keeps only the walls left without any piece, and a part's wall in it is measured at the marker</td>
+</tr>
+<tr>
+<td><code>thread_sizes</code></td>
+<td><code>standard</code> (<code>iso_metric</code>, <code>unified</code>, <code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code> or <code>custom</code>; all when left out)</td>
+<td><code>standards</code>, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes <code>G 1/4</code>), NPT, tyre valve, forming screw and trapezoidal threads (<code>Tr8x1.5</code>, the preferred pitch first), ISO 7-1, and last <code>custom</code> (mitcad#893: <code>&quot;custom&quot;: true</code>, no sizes and no classes; its size is given): <code>standard</code>, <code>title</code> (the thread type's name), <code>default</code> (true for ISO metric), <code>sizes</code> (smallest first: <code>size</code> as the table names it, <code>10</code>, <code>1/4</code>, <code>#10</code>; <code>major_diameter</code> mm; <code>designations</code>, the coarse pitch or UNC first, each one <code>thread</code> and <code>hole</code> accept), <code>classes_external</code>, <code>classes_internal</code>, <code>default_class_external</code> (6g, 2A, Medium, Standard, 7e), <code>default_class_internal</code> (6H, 2B, Medium, Standard, 7H); a taper pipe thread's size also <code>tap_drill</code> (mm: the minor diameter of the internal thread its effective length into it, NPT's L2 and ISO 7-1's gauge length, mitcad#733)</td>
+</tr>
+<tr>
+<td><code>thread_chamfer</code></td>
+<td><code>designation</code>, <code>standard</code> (<code>iso_metric</code> when left out), <code>internal</code> (false when left out); for <code>custom</code> (mitcad#893) <code>major</code> and <code>pitch</code> instead of <code>designation</code></td>
+<td>the size's default end chamfer (<a href="#thread">thread</a>, mitcad#304): <code>diameter</code> (mm, from the size table), <code>angle</code> (45, degrees to the axis)</td>
+</tr>
+<tr>
+<td><code>named_views</code></td>
+<td></td>
+<td>in the order added: <code>name</code>, <code>eye</code>, <code>target</code>, <code>up</code>, <code>perspective</code> (when true), <code>height</code></td>
+</tr>
+<tr>
+<td><code>recompute_times</code></td>
+<td></td>
+<td>the features the last recompute evaluated (cache hits left out), in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>ms</code> (wall time of its evaluation); and <code>ms</code>, their sum</td>
+</tr>
+<tr>
+<td><code>changes_since_saved</code></td>
+<td></td>
+<td><code>known</code> (the state last marked saved is on the undo or redo stack, or is this one), <code>steps</code>: oldest first, the labels of the undo steps made since (<code>Change d3</code>), or <code>Undo &lt;label&gt;</code> for those undone since, leaving out those that changed only the display state; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo)</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td></td>
+<td><code>timeline</code> and <code>bodies</code> with properties; with components also <code>components</code> and <code>instances</code> (with properties)</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+</main>
 
-## Queries
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
 
-| Query | Fields | Result |
-|---|---|---|
-| `document` | | `features`, `marker`, `bodies` (count), `undo`, `redo` (labels or null), `undo_depth`, `units` {`length`, `angle`}, `warnings` (what loading the file changed, such as renamed parameters), `revision`, `modified` (not the state last marked saved), `display` {`origin`, `isolated`}; with components `components`, `occurrences` (counts), `active_component` |
-| `timeline` | | `marker`, `groups` (when any: `name`, `features` in timeline order) and `features`: `uid`, `name`, `type`, `suppressed`, `status` (`ok`, `warning`, `error`, `suppressed`, `rolled_back`, `pending` before the first recompute), `error` (only the error of a failed feature, mitcad#1040; null otherwise), `level` (`error`, `warning`, `info` for an import note alone, or null), `acknowledged` (true for a warning the user acknowledged, left out otherwise; see [Acknowledged warnings](#acknowledged-warnings-mitcad1935)) and `notices` (when any: the error, the warnings and the import note with their levels; see [Notices](#notices)), `import` (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see [The import&#x27;s outcomes on the timeline](#the-imports-outcomes-on-the-timeline)), `component` (when not the root), `made_component` (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see [Features that follow an operation change](#features-that-follow-an-operation-change-mitcad2185)), for a sketch before the marker `dof` (0 when fully constrained) and `project_again` (how many of its linked projections [Project Again](#project-again) repairs; left out when none), for a sketch or construction feature `visible` and `visible_set` (its light bulb was set), for a feature that uses sketches `sketches` (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each, mitcad#177) |
-| `feature` | `uid` | `uid`, `name`, `type`, `suppressed`, `status`, `error` (only a failure), `level`, `notices` (when any), `visible`, `visible_set`, `warnings` (when any; also as notices), `import` (the import note, when any), `missing_profiles` (when any: the `profiles` references of its definition that no region of their sketch shares a curve with any more, `{&quot;sketch&quot;, &quot;region&quot;}`; an edit panel leaves them out, mitcad#1264), `def` (parameters by name) |
-| `parameters` | | `name`, `expression`, `unit` (`&quot;&quot;` for unitless), `value` (mm or rad), `text` (the value in its unit, `&quot;12.5 mm&quot;`), `comment`, `kind` (`user`, `model`, `reference`: a driven dimension&#x27;s, read-only), `owner` (the feature of a model or reference parameter), `dependencies` (names its expression and its limits use), `favorite`, `group` (a user parameter&#x27;s group, only when it is in one; [Parameter groups](#parameter-groups-mitcad2180)); for a user parameter something uses `used_by` (what keeps `delete_parameter` from deleting it, in words: features, bindings, CAM setups and operations, `the rule &lt;name&gt;`, `the configurations`, and the parameters whose expressions use it, a feature&#x27;s as `d1 of the feature Extrude1`; mitcad#2202); with limits also `limits`, `unclamped`, `unclamped_text`, `limited`, `limit_message`, `limit_references`, and `intrinsic` for a feature&#x27;s own limits ([Parameter limits](#parameter-limits)) |
-| `parameter_groups` | | `groups`: every group of user parameters, a parent before its subgroups, in the order they were made: `path`, `name` (its own), `parent` (`&quot;&quot;` at the top), `parameters` (the names in it, not in its subgroups) ([Parameter groups](#parameter-groups-mitcad2180)) |
-| `evaluate` | `expression`, `kind`: `length` (default), `angle` or `unitless`; `parameter` (optional, [Parameter limits](#parameter-limits)) | `value` (mm or rad), `text` (in the document&#x27;s unit, `&quot;40 mm&quot;`), `references` (parameter names used), `expression` (with decimal points: `&quot;d1 * 1,5&quot;` gives `&quot;d1 * 1.5&quot;`); with `parameter` also `limited`, `limited_value`, `limited_text` |
-| `appearances` | | the library&#x27;s and the document&#x27;s appearances with their parameters ([Appearances](#appearances)) |
-| `appearance_image` | `id`, `map` (`base_color` default, `normal`, `roughness`, `metalness`, `occlusion`) | an embedded image of an appearance&#x27;s texture set: `data` (base64), `format`, `sha256` ([Textures](#textures), [Texture map sets](#texture-map-sets)) |
-| `render_settings` | | the document&#x27;s render settings, every section and field ([Render settings](#render-settings)) |
-| `bodies` | `properties`, `volumes`, `versions`, `bbox`, `bbox_known` | `uid`, `name`, `component` (when not the root&#x27;s), `visible`, `material`, `appearance`, `face_appearances` ([Appearances of faces](#appearances-of-faces)) (when set), `mesh`: true for a mesh body ([Mesh bodies in surface operations](#mesh-bodies-in-surface-operations)); with `&quot;properties&quot;: true` also `kind` (`solid`, `sheet`: faces or open shells, `mesh`, `empty`), `volume`, `area`, `center`, `bbox` {`min`, `max`} (in the component&#x27;s coordinates), `faces`, `edges` (counts); with `&quot;volumes&quot;: true` only `volume` (cheaper); with `&quot;versions&quot;: true` also `version`, the shape&#x27;s version as 32 hexadecimal digits, which changes whenever the body&#x27;s shape does (mitcad#689: MCP&#x27;s command results list the bodies a command changed); with `&quot;bbox&quot;: true` also `bbox` without the other properties (mitcad#714: the boxes in MCP&#x27;s `changes`), measured beside each other, except for the bodies `bbox_known` names ({uid: version}) at their current versions (mitcad#2021: MCP&#x27;s snapshot after a command measures only the bodies it added or changed) |
-| `profiles` | `hashes`, `sketch` (optional, mitcad#1269: a sketch&#x27;s uid or name, as [Feature names are not unique](#feature-names-are-not-unique-mitcad1107) reads it; only that sketch&#x27;s regions; a name or uid no sketch has is refused), `measures` (optional, mitcad#1587: each region&#x27;s `area` and `center`; MCP asks for them), `point` (optional, `[u, v]` in sketch coordinates, mitcad#1587: only the region that holds it) | `sketch`, `sketch_name`, `region`, `consumed` (an extrude uses it), `face_bounded`: true when an implicit supporting-face boundary participates; `outline` (mitcad#2194: whether the region is in its sketch&#x27;s outline set, false for a hole&#x27;s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and `curves_cross` (true on every region of a sketch whose closed curves cross, see [The outline set](#the-outline-set-mitcad2194)); with `&quot;hashes&quot;: true` also `hash` (16 hex digits of the region&#x27;s geometry and sketch frame: the same while the profile&#x27;s face would be the same); with `&quot;measures&quot;: true` also `area` (mm², the outer loop less the holes, from sampled loops) and `center` (its centre of area, `[u, v]`) |
-| `faces` | `body`; `geometry`, filters `surface`, `min_area`, `max_area`, `normal`, `normal_tolerance`, and `offset`, `limit` ([Faces and edges with geometry](#faces-and-edges-with-geometry)) | per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `&quot;geometry&quot;: true` also its surface&#x27;s geometry and `bbox`; with a filter, `offset` or `limit` an object: `total`, `offset`, `faces` (each also with `index`) |
-| `edges` | `body`; `geometry`, filters `curve`, `min_length`, `max_length`, `radius`, `between`, and `offset`, `limit` ([Faces and edges with geometry](#faces-and-edges-with-geometry)) | per edge: `name`, `curve` (`line`, `circle`, …), `length`; with `&quot;geometry&quot;: true` also its curve&#x27;s geometry and `bbox`; with a filter, `offset` or `limit` an object: `total`, `offset`, `edges` (each also with `index`) |
-| `dependents` | `uid` | `dependents`: `uid`, `name` of the features that refer to it, directly or through others, in timeline order (what `delete_feature` with `dependents` deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature&#x27;s component or body is not listed (mitcad#1236) |
-| `can_reorder` | `uid`, `index` | `ok`, and `error` (the reason `reorder_feature` would give) when not |
-| `sketch` | `uid` | see [Sketch commands](#sketch-commands) |
-| `threads` | `cosmetic` (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and measuring its face cost a design with modelled threads 0.3-0.6 s each time the window showed it, mitcad#878) | threads on the bodies (thread features and tapped holes): `feature`, `name`, `body`, `face`, `standard`, `designation`, `class`, `right_handed`, `modeled`, `major_diameter`, `minor_diameter`, `pitch`, a multi-start thread&#x27;s `starts` and `lead` (mitcad#893), and from the face `internal`, `radius`, `start`, `end` (points on the axis where the thread begins and ends; a cosmetic thread&#x27;s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class&#x27;s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move `start` and `end` to where their cones meet the crest (mitcad#433, mitcad#628). A tapped hole&#x27;s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread&#x27;s faces made from it are on the body (mitcad#436, mitcad#628); a result stored before mitcad#628 keeps only the walls left without any piece, and a part&#x27;s wall in it is measured at the marker |
-| `thread_sizes` | `standard` (`iso_metric`, `unified`, `whitworth`, `npt`, `tyre_valve`, `forming_screw`, `trapezoidal`, `iso_taper` or `custom`; all when left out) | `standards`, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes `G 1/4`), NPT, tyre valve, forming screw and trapezoidal threads (`Tr8x1.5`, the preferred pitch first), ISO 7-1, and last `custom` (mitcad#893: `&quot;custom&quot;: true`, no sizes and no classes; its size is given): `standard`, `title` (the thread type&#x27;s name), `default` (true for ISO metric), `sizes` (smallest first: `size` as the table names it, `10`, `1/4`, `#10`; `major_diameter` mm; `designations`, the coarse pitch or UNC first, each one `thread` and `hole` accept), `classes_external`, `classes_internal`, `default_class_external` (6g, 2A, Medium, Standard, 7e), `default_class_internal` (6H, 2B, Medium, Standard, 7H); a taper pipe thread&#x27;s size also `tap_drill` (mm: the minor diameter of the internal thread its effective length into it, NPT&#x27;s L2 and ISO 7-1&#x27;s gauge length, mitcad#733) |
-| `thread_chamfer` | `designation`, `standard` (`iso_metric` when left out), `internal` (false when left out); for `custom` (mitcad#893) `major` and `pitch` instead of `designation` | the size&#x27;s default end chamfer ([thread](#thread), mitcad#304): `diameter` (mm, from the size table), `angle` (45, degrees to the axis) |
-| `named_views` | | in the order added: `name`, `eye`, `target`, `up`, `perspective` (when true), `height` |
-| `recompute_times` | | the features the last recompute evaluated (cache hits left out), in timeline order: `uid`, `name`, `type`, `ms` (wall time of its evaluation); and `ms`, their sum |
-| `changes_since_saved` | | `known` (the state last marked saved is on the undo or redo stack, or is this one), `steps`: oldest first, the labels of the undo steps made since (`Change d3`), or `Undo &lt;label&gt;` for those undone since, leaving out those that changed only the display state; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo) |
-| `report` | | `timeline` and `bodies` with properties; with components also `components` and `instances` (with properties) |
-</pre></details></body></html>
+  </body>
+</html>

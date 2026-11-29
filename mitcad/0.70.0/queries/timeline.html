@@ -1,235 +1,375 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad timeline</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="timeline.json">Native JSON</a></nav><h1>timeline</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad timeline – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/timeline.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `timeline` | | `marker`, `groups` (when any: `name`, `features` in timeline order) and `features`: `uid`, `name`, `type`, `suppressed`, `status` (`ok`, `warning`, `error`, `suppressed`, `rolled_back`, `pending` before the first recompute), `error` (only the error of a failed feature, mitcad#1040; null otherwise), `level` (`error`, `warning`, `info` for an import note alone, or null), `acknowledged` (true for a warning the user acknowledged, left out otherwise; see [Acknowledged warnings](#acknowledged-warnings-mitcad1935)) and `notices` (when any: the error, the warnings and the import note with their levels; see [Notices](#notices)), `import` (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see [The import&#x27;s outcomes on the timeline](#the-imports-outcomes-on-the-timeline)), `component` (when not the root), `made_component` (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see [Features that follow an operation change](#features-that-follow-an-operation-change-mitcad2185)), for a sketch before the marker `dof` (0 when fully constrained) and `project_again` (how many of its linked projections [Project Again](#project-again) repairs; left out when none), for a sketch or construction feature `visible` and `visible_set` (its light bulb was set), for a feature that uses sketches `sketches` (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each, mitcad#177) |
+<meta property="og:title" content="Mitcad timeline">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/timeline.html"><meta property="article:section" content="mitcad">
 
-### Identities and names &gt; Faces, edges and vertices a sketch change renamed
 
-The feature keeps the name it was given (undo and the comparison of
-versions see no change) and succeeds with a warning (`timeline` status
-`warning`, the feature&#x27;s `warnings`), shown in the timeline and the
-browser as other warnings: `edge E{…c72…} found as E{…c103…} after a
-change in Sketch10` (the sketch of the profiles of the feature that made
+
+
+	<meta itemprop="name" content="Mitcad timeline">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad timeline">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="timeline.json">Native JSON</a></nav><h1>timeline</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timeline</code></td>
+<td></td>
+<td><code>marker</code>, <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature, mitcad#1040; null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="#acknowledged-warnings-mitcad1935">Acknowledged warnings</a>) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see <a href="#notices">Notices</a>), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="#the-imports-outcomes-on-the-timeline">The import's outcomes on the timeline</a>), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see <a href="#features-that-follow-an-operation-change-mitcad2185">Features that follow an operation change</a>), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="#project-again">Project Again</a> repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each, mitcad#177)</td>
+</tr>
+</tbody>
+</table>
+<h3>Identities and names &gt; Faces, edges and vertices a sketch change renamed</h3>
+<p>The feature keeps the name it was given (undo and the comparison of
+versions see no change) and succeeds with a warning (<code>timeline</code> status
+<code>warning</code>, the feature's <code>warnings</code>), shown in the timeline and the
+browser as other warnings: <code>edge E{…c72…} found as E{…c103…} after a change in Sketch10</code> (the sketch of the profiles of the feature that made
 the face). Its notice says it in plain words, &quot;an edge found again after
 a change in Sketch10&quot; (one notice for several edges: &quot;2 edges found
-again …&quot;), the names its places ([Notices](#notices), mitcad#1334).
+again …&quot;), the names its places (<a href="#notices">Notices</a>, mitcad#1334).
 Profile regions and face appearances follow the same rule
-([Profile references after a sketch change](#profile-references-after-a-sketch-change),
-[Appearances of faces](#appearances-of-faces)).
-
-## Feature definitions
-
-Shared rules:
-
-- A feature that succeeds with a caveat has warnings (`timeline` status
-  `warning`): a fillet or chamfer whose made faces reach out of the body
-  (a folded or spiked corner, [fillet](#fillet)), a fillet built as rings
-  about its circles that leaves an edge on a face it runs onto, a sketch
-  text whose font is not installed. A warning reports a fault in the
-  result, never the method that built it (mitcad#1327): a dressup built
-  as rings, over cut-outs or with the kernel&#x27;s own tangent chains warns
-  only where its result is faulty.
-  Evaluators call `EvalContext::warn` (`warn_at` with the warning&#x27;s
-  places); `Kernel::notes` gives what is wrong with a shape the geometry
-  kept (`geometry::Shape::notes`), `Kernel::note_places` their places
-  ([Notices](#notices)).
-
-- What a feature&#x27;s panel points out while it is open, but the user
-  accepts with the result, is a remark (mitcad#1914): a fillet&#x27;s or a
-  chamfer&#x27;s tangent chain that stops where other sharp edges meet, the
-  edges that continue it left sharp ([fillet](#fillet), `tangent_chain`).
-  A remark is no warning and does not count in the feature&#x27;s `level` or
-  `status`: once the feature is accepted nothing in the application marks
-  it. Agents keep the fact: each remark is an `info` notice with its
-  places, after the feature&#x27;s other notices, in the `timeline` and
-  `feature` queries, a preview&#x27;s `notices` (without `target`) and the
-  results of `add_feature` and `edit_feature`, and its message is listed
-  in their `remarks` (the plain words). `design_review` does not count
-  it. The command panel shows a preview&#x27;s `remarks` in its message line
-  as information, after its infos; the pointer over the message paints
-  their places. Evaluators call `EvalContext::remark` (`warn_notes`
-  takes the geometry&#x27;s); `Kernel::remarks` gives the geometry&#x27;s with their
-  places (`geometry::Shape::remarks`, kept with the feature&#x27;s result in
-  the result store, not in a stored shape).
-
-### Feature definitions &gt; Profile references after a sketch change
-
-The main region (the piece with the most curves in common, by rule 2&#x27;s
+(<a href="#profile-references-after-a-sketch-change">Profile references after a sketch change</a>,
+<a href="#appearances-of-faces">Appearances of faces</a>).</p>
+<h2>Feature definitions</h2>
+<p>Shared rules:</p>
+<ul>
+<li>
+<p>A feature that succeeds with a caveat has warnings (<code>timeline</code> status
+<code>warning</code>): a fillet or chamfer whose made faces reach out of the body
+(a folded or spiked corner, <a href="#fillet">fillet</a>), a fillet built as rings
+about its circles that leaves an edge on a face it runs onto, a sketch
+text whose font is not installed. A warning reports a fault in the
+result, never the method that built it (mitcad#1327): a dressup built
+as rings, over cut-outs or with the kernel's own tangent chains warns
+only where its result is faulty.
+Evaluators call <code>EvalContext::warn</code> (<code>warn_at</code> with the warning's
+places); <code>Kernel::notes</code> gives what is wrong with a shape the geometry
+kept (<code>geometry::Shape::notes</code>), <code>Kernel::note_places</code> their places
+(<a href="#notices">Notices</a>).</p>
+</li>
+<li>
+<p>What a feature's panel points out while it is open, but the user
+accepts with the result, is a remark (mitcad#1914): a fillet's or a
+chamfer's tangent chain that stops where other sharp edges meet, the
+edges that continue it left sharp (<a href="#fillet">fillet</a>, <code>tangent_chain</code>).
+A remark is no warning and does not count in the feature's <code>level</code> or
+<code>status</code>: once the feature is accepted nothing in the application marks
+it. Agents keep the fact: each remark is an <code>info</code> notice with its
+places, after the feature's other notices, in the <code>timeline</code> and
+<code>feature</code> queries, a preview's <code>notices</code> (without <code>target</code>) and the
+results of <code>add_feature</code> and <code>edit_feature</code>, and its message is listed
+in their <code>remarks</code> (the plain words). <code>design_review</code> does not count
+it. The command panel shows a preview's <code>remarks</code> in its message line
+as information, after its infos; the pointer over the message paints
+their places. Evaluators call <code>EvalContext::remark</code> (<code>warn_notes</code>
+takes the geometry's); <code>Kernel::remarks</code> gives the geometry's with their
+places (<code>geometry::Shape::remarks</code>, kept with the feature's result in
+the result store, not in a stored shape).</p>
+</li>
+</ul>
+<h3>Feature definitions &gt; Profile references after a sketch change</h3>
+<p>The main region (the piece with the most curves in common, by rule 2's
 order) carries the referenced key, so that the faces made from it keep
-their names (`F2:end(r{…})`); the other pieces carry their own keys. The
+their names (<code>F2:end(r{…})</code>); the other pieces carry their own keys. The
 feature keeps its definition and succeeds with a warning, shown in the
-`timeline` (status `warning`) and the `feature` query&#x27;s `warnings`, as
-renamed faces do ([Faces, edges and vertices a sketch change
-renamed](#faces-edges-and-vertices-a-sketch-change-renamed)): `region
-r{c5[c11,c13],c11[c5,c12],…} found as r{c3[c11,c13],…} + r{c3[c11,c13],…}
-after a change in Sketch1` (the current keys, the main one first); its
+<code>timeline</code> (status <code>warning</code>) and the <code>feature</code> query's <code>warnings</code>, as
+renamed faces do (<a href="#faces-edges-and-vertices-a-sketch-change-renamed">Faces, edges and vertices a sketch change
+renamed</a>): <code>region r{c5[c11,c13],c11[c5,c12],…} found as r{c3[c11,c13],…} + r{c3[c11,c13],…} after a change in Sketch1</code> (the current keys, the main one first); its
 notice reads &quot;a region found again after a change in Sketch1&quot; (&quot;a region
 found as 2 regions …&quot; for a split one), the keys its places of kind
-`region` with the sketch&#x27;s uid ([Notices](#notices), mitcad#1334). A loft
+<code>region</code> with the sketch's uid (<a href="#notices">Notices</a>, mitcad#1334). A loft
 section, one region, lofts the main piece and warns that the section was
-split. Reverting the edit restores the keys and removes the warning.
-
-## Commands
-
-Every result has `&quot;recomputed&quot;`: the number of features the command
-evaluated (results from the cache, including a preview&#x27;s, are not
-counted), and `&quot;error&quot;`: the first failed feature (`&quot;Fillet1: …&quot;`) or
-null. A command that took results from the [result store](#result-store)
-has `&quot;restored&quot;`, their number. A failed feature does not reject the
-command: it is skipped, and the `timeline` query shows its error. When
-any feature fails, the result also has `&quot;failed_features&quot;`: each one and
-whether this command added or edited it ([Failed features in command
-results](#failed-features-in-command-results)).
-
-#### Commands &gt; Visibility and display &gt; Acknowledged warnings
-
-- A feature&#x27;s warning the user has seen (GitHub mitcad/Mitcad#380): the
-  design keeps the warning&#x27;s text as it was acknowledged (its warnings
-  joined with `; `). While the feature builds with that very text, the
-  `timeline` query gives it `&quot;acknowledged&quot;: true` (left out otherwise);
-  its `status`, `level` and `notices` stay those of a warning, so agents
-  still read it. The application does not paint it yellow nor count it in
-  the warnings badge ([app/COMMANDS.md](../../../app/COMMANDS.md),
-  &quot;Acknowledged warnings&quot;).
-
-## Sketch commands
-
-The `sketch` query (`{&quot;query&quot;: &quot;sketch&quot;, &quot;uid&quot;: &quot;F1&quot;}`) returns:
-
-- `warning_entities` (mitcad#264): one list of entity ids per warning, in
-  the order of `warnings`, of what the warning is about, so that a client
-  need not read the text: a linked projection&#x27;s warning lists all of its
-  entities when it is `kept` or `lost`, else its `stale` curves when it has
-  any, else its `unfollowed` entities; the warning about collapsed curves
-  (mitcad#365: a line of no length, a circle or arc of no radius, which make
-  no region) lists those curves, also as `degenerate` beside `dof` and
-  `redundant`; a warning about redundant constraints lists the entities
-  they name (an offset&#x27;s or a pattern&#x27;s own bindings: its results or
-  entities; a fixed entity itself); a warning about anything else (a
-  font replaced) has an empty list. The `warnings` entries stay strings
-  (the `timeline` and `feature` queries&#x27; are the same strings), so their
-  readers are unchanged;
-
-### Sketch commands &gt; Project Again
-
-The `timeline` query&#x27;s `project_again` counts the projections it repairs;
-the application offers it in the sketch&#x27;s context menu, under the warning
-in the Sketch Palette and in the timeline&#x27;s tooltip.
-
-### Import and export &gt; The import&#x27;s outcomes on the timeline
-
-A feature with a note has the status `warning` while it builds (the
-note first in `error`, before its evaluation&#x27;s warnings); a placeholder
-stays `suppressed` with the note as its `error`; a failed feature shows
-its error. The `timeline` and `feature` queries give the note as
-`import`. A command that changes the feature&#x27;s definition or one of its
+split. Reverting the edit restores the keys and removes the warning.</p>
+<h2>Commands</h2>
+<p>Every result has <code>&quot;recomputed&quot;</code>: the number of features the command
+evaluated (results from the cache, including a preview's, are not
+counted), and <code>&quot;error&quot;</code>: the first failed feature (<code>&quot;Fillet1: …&quot;</code>) or
+null. A command that took results from the <a href="#result-store">result store</a>
+has <code>&quot;restored&quot;</code>, their number. A failed feature does not reject the
+command: it is skipped, and the <code>timeline</code> query shows its error. When
+any feature fails, the result also has <code>&quot;failed_features&quot;</code>: each one and
+whether this command added or edited it (<a href="#failed-features-in-command-results">Failed features in command
+results</a>).</p>
+<h4>Commands &gt; Visibility and display &gt; Acknowledged warnings</h4>
+<ul>
+<li>A feature's warning the user has seen (GitHub mitcad/Mitcad#380): the
+design keeps the warning's text as it was acknowledged (its warnings
+joined with <code>; </code>). While the feature builds with that very text, the
+<code>timeline</code> query gives it <code>&quot;acknowledged&quot;: true</code> (left out otherwise);
+its <code>status</code>, <code>level</code> and <code>notices</code> stay those of a warning, so agents
+still read it. The application does not paint it yellow nor count it in
+the warnings badge (<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>,
+&quot;Acknowledged warnings&quot;).</li>
+</ul>
+<h2>Sketch commands</h2>
+<p>The <code>sketch</code> query (<code>{&quot;query&quot;: &quot;sketch&quot;, &quot;uid&quot;: &quot;F1&quot;}</code>) returns:</p>
+<ul>
+<li><code>warning_entities</code> (mitcad#264): one list of entity ids per warning, in
+the order of <code>warnings</code>, of what the warning is about, so that a client
+need not read the text: a linked projection's warning lists all of its
+entities when it is <code>kept</code> or <code>lost</code>, else its <code>stale</code> curves when it has
+any, else its <code>unfollowed</code> entities; the warning about collapsed curves
+(mitcad#365: a line of no length, a circle or arc of no radius, which make
+no region) lists those curves, also as <code>degenerate</code> beside <code>dof</code> and
+<code>redundant</code>; a warning about redundant constraints lists the entities
+they name (an offset's or a pattern's own bindings: its results or
+entities; a fixed entity itself); a warning about anything else (a
+font replaced) has an empty list. The <code>warnings</code> entries stay strings
+(the <code>timeline</code> and <code>feature</code> queries' are the same strings), so their
+readers are unchanged;</li>
+</ul>
+<h3>Sketch commands &gt; Project Again</h3>
+<p>The <code>timeline</code> query's <code>project_again</code> counts the projections it repairs;
+the application offers it in the sketch's context menu, under the warning
+in the Sketch Palette and in the timeline's tooltip.</p>
+<h3>Import and export &gt; The import's outcomes on the timeline</h3>
+<p>A feature with a note has the status <code>warning</code> while it builds (the
+note first in <code>error</code>, before its evaluation's warnings); a placeholder
+stays <code>suppressed</code> with the note as its <code>error</code>; a failed feature shows
+its error. The <code>timeline</code> and <code>feature</code> queries give the note as
+<code>import</code>. A command that changes the feature's definition or one of its
 dimensions (the parameters it owns) clears the note when the feature then
 does not fail; renaming, suppressing and moving it do not, and undo
-brings the note back. The report&#x27;s texts are the source: the timeline&#x27;s
-notes are made from the report at the end of the import.
-
-## Errors: message, places and detail
-
-Where a result gives text, that text is the agents&#x27;: a command&#x27;s `error`,
-`failed_features[].error`, the `timeline` and `feature` queries&#x27; `error`,
-MCP&#x27;s results. The person&#x27;s side is beside it: `error_notice` of a
-command&#x27;s result and `message` and `places` of each failed feature, an
-error notice in the feature&#x27;s `notices`, and a preview&#x27;s error notice.
-A refusal of a command (the `Err` of `command`, `query` or `preview`
-through the application&#x27;s bridge) is its message, then a last line
-`[placed: {&quot;message&quot;: …, &quot;detail&quot;: …, &quot;places&quot;: […]}]`; the application
-shows only the text before that line, and a sketch refusal&#x27;s
-`[conflicts: …]` line stays last. The geometry kernel throws the same
-form (`placed_error`, `geometry/include/mitcad/geometry/user_error.hpp`),
-which the bridge reads into the feature&#x27;s error.
-
-## Errors
-
-An error with nothing to place has `error` only. A result&#x27;s keys are in
-alphabetical order, so its text shows `error` before `error_detail`.
-Where they are:
-
-- **The `timeline` and `feature` queries:** a failed feature&#x27;s `error` is
-  the exact text; its short cause and its places are its error notice in
-  `notices` (`level` `error`, `message`, `places`).
-
-## Bindings: values from expressions
-
-- **Queries.**
-  - `bodies`: `appearance_expr`, `material_expr`, `visible_when` and
-    `face_appearance_exprs` (`{face name: expression}`) when bound, with
-    `dependencies` (the parameters the body&#x27;s bindings use) and
-    `warnings` (one line each, `appearance: there is no appearance Gloss
-    Purple; the body has the default look`).
-  - `timeline` and `feature`: `suppressed_when`, `dependencies` and,
-    when the condition cannot be evaluated, `binding_warning`.
-  - `components`: each occurrence of the tree has `visible_when`,
-    `dependencies` and `warnings`.
-
-## Notices
-
-- **Features.** The `timeline` and `feature` queries, and the `joints`
-  query&#x27;s joints, links, constraint sets and rigid groups, give a
-  feature&#x27;s `level` (null when it has nothing to say) and its `notices`
-  (when any), from one function (`feature_level`, `feature_notices`):
-  failed an error (its error), built with warnings a warning (one notice
-  per warning; one for the references of a kind a change in one sketch
-  renamed, mitcad#1334), built with infos information (one notice per info,
-  mitcad#1106), an import note information, then its remarks information
-  (mitcad#1914; listed in its `remarks` too, and not counted in its
-  `level`, so a feature with remarks alone has a null level). An import
-  note or infos alone no longer make the status `warning`: the feature is
-  `ok` with the `info` level. `error` carries only a failure; until mitcad#1040 it
-  also carried the warnings and the import note, joined with `; `.
-
-## Auto Fix
-
-A feature whose stored reference is no longer found exactly is computed
+brings the note back. The report's texts are the source: the timeline's
+notes are made from the report at the end of the import.</p>
+<h2>Errors: message, places and detail</h2>
+<p>Where a result gives text, that text is the agents': a command's <code>error</code>,
+<code>failed_features[].error</code>, the <code>timeline</code> and <code>feature</code> queries' <code>error</code>,
+MCP's results. The person's side is beside it: <code>error_notice</code> of a
+command's result and <code>message</code> and <code>places</code> of each failed feature, an
+error notice in the feature's <code>notices</code>, and a preview's error notice.
+A refusal of a command (the <code>Err</code> of <code>command</code>, <code>query</code> or <code>preview</code>
+through the application's bridge) is its message, then a last line
+<code>[placed: {&quot;message&quot;: …, &quot;detail&quot;: …, &quot;places&quot;: […]}]</code>; the application
+shows only the text before that line, and a sketch refusal's
+<code>[conflicts: …]</code> line stays last. The geometry kernel throws the same
+form (<code>placed_error</code>, <code>geometry/include/mitcad/geometry/user_error.hpp</code>),
+which the bridge reads into the feature's error.</p>
+<h2>Errors</h2>
+<p>An error with nothing to place has <code>error</code> only. A result's keys are in
+alphabetical order, so its text shows <code>error</code> before <code>error_detail</code>.
+Where they are:</p>
+<ul>
+<li><strong>The <code>timeline</code> and <code>feature</code> queries:</strong> a failed feature's <code>error</code> is
+the exact text; its short cause and its places are its error notice in
+<code>notices</code> (<code>level</code> <code>error</code>, <code>message</code>, <code>places</code>).</li>
+</ul>
+<h2>Bindings: values from expressions</h2>
+<ul>
+<li><strong>Queries.</strong>
+<ul>
+<li><code>bodies</code>: <code>appearance_expr</code>, <code>material_expr</code>, <code>visible_when</code> and
+<code>face_appearance_exprs</code> (<code>{face name: expression}</code>) when bound, with
+<code>dependencies</code> (the parameters the body's bindings use) and
+<code>warnings</code> (one line each, <code>appearance: there is no appearance Gloss Purple; the body has the default look</code>).</li>
+<li><code>timeline</code> and <code>feature</code>: <code>suppressed_when</code>, <code>dependencies</code> and,
+when the condition cannot be evaluated, <code>binding_warning</code>.</li>
+<li><code>components</code>: each occurrence of the tree has <code>visible_when</code>,
+<code>dependencies</code> and <code>warnings</code>.</li>
+</ul>
+</li>
+</ul>
+<h2>Notices</h2>
+<ul>
+<li><strong>Features.</strong> The <code>timeline</code> and <code>feature</code> queries, and the <code>joints</code>
+query's joints, links, constraint sets and rigid groups, give a
+feature's <code>level</code> (null when it has nothing to say) and its <code>notices</code>
+(when any), from one function (<code>feature_level</code>, <code>feature_notices</code>):
+failed an error (its error), built with warnings a warning (one notice
+per warning; one for the references of a kind a change in one sketch
+renamed, mitcad#1334), built with infos information (one notice per info,
+mitcad#1106), an import note information, then its remarks information
+(mitcad#1914; listed in its <code>remarks</code> too, and not counted in its
+<code>level</code>, so a feature with remarks alone has a null level). An import
+note or infos alone no longer make the status <code>warning</code>: the feature is
+<code>ok</code> with the <code>info</code> level. <code>error</code> carries only a failure; until mitcad#1040 it
+also carried the warnings and the import note, joined with <code>; </code>.</li>
+</ul>
+<h2>Auto Fix</h2>
+<p>A feature whose stored reference is no longer found exactly is computed
 with what the model found instead and keeps a warning naming both: a
-region `found as` another region or the sum of several ([Profile
-references after a sketch change](#profile-references-after-a-sketch-change)),
-a face, edge or vertex a sketch change renamed ([Faces, edges and
-vertices a sketch change renamed](#faces-edges-and-vertices-a-sketch-change-renamed)).
+region <code>found as</code> another region or the sum of several (<a href="#profile-references-after-a-sketch-change">Profile
+references after a sketch change</a>),
+a face, edge or vertex a sketch change renamed (<a href="#faces-edges-and-vertices-a-sketch-change-renamed">Faces, edges and
+vertices a sketch change renamed</a>).
 The definition keeps the old reference, so the warning stays. Auto Fix
-(mitcad#1223; `core/model/src/document/auto_fix.rs`, `api/auto_fix.rs`)
+(mitcad#1223; <code>core/model/src/document/auto_fix.rs</code>, <code>api/auto_fix.rs</code>)
 writes into the definitions what the model found and used, so that the
-bodies stay as they are and the warnings go:
-
-- The `timeline` query gives a feature whose warnings Auto Fix can write
-  `auto_fix`: how many (left out when none); the application offers Auto
-  Fix then. A thread whose fit would change a named parameter other
-  places use also has `auto_fix_choices` (`parameter`, `others`): the
-  application asks which way first.
-
-## 3D sketches: `spatial_sketch` and `sketch3d`
-
-**In the timeline and the browser** (mitcad#1524) a 3D sketch is a sketch:
-the `timeline` query gives its `dof` (when it solved) and its light bulb
-(`visible`, `visible_set`), which `set_feature_visible` sets as a planar
-sketch&#x27;s (`Hide 3DSketch1`, one undo step); it is shown unless hidden.
-
-### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Pipe and Sweep along 3D sketch curves
-
-**The browser and the timeline.** The `timeline` query&#x27;s `sketches` of a
+bodies stay as they are and the warnings go:</p>
+<ul>
+<li>The <code>timeline</code> query gives a feature whose warnings Auto Fix can write
+<code>auto_fix</code>: how many (left out when none); the application offers Auto
+Fix then. A thread whose fit would change a named parameter other
+places use also has <code>auto_fix_choices</code> (<code>parameter</code>, <code>others</code>): the
+application asks which way first.</li>
+</ul>
+<h2>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></h2>
+<p><strong>In the timeline and the browser</strong> (mitcad#1524) a 3D sketch is a sketch:
+the <code>timeline</code> query gives its <code>dof</code> (when it solved) and its light bulb
+(<code>visible</code>, <code>visible_set</code>), which <code>set_feature_visible</code> sets as a planar
+sketch's (<code>Hide 3DSketch1</code>, one undo step); it is shown unless hidden.</p>
+<h3>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Pipe and Sweep along 3D sketch curves</h3>
+<p><strong>The browser and the timeline.</strong> The <code>timeline</code> query's <code>sketches</code> of a
 feature (mitcad#177) lists the 3D sketches it uses beside the planar ones:
-the browser lists a Pipe under its route&#x27;s sketch, and editing the Pipe
+the browser lists a Pipe under its route's sketch, and editing the Pipe
 shows that sketch for the edit. A 3D sketch is not hidden when a feature
-uses it (planar sketches are, mitcad#7): its route stays in view.
-
-## Features that follow an operation change
-
-The body each feature follows to is found by evaluating the edited feature
+uses it (planar sketches are, mitcad#7): its route stays in view.</p>
+<h2>Features that follow an operation change</h2>
+<p>The body each feature follows to is found by evaluating the edited feature
 with the features before it (from the cache; the features after it are not
-evaluated for that). The `timeline` query gives a feature that makes a
-component its `made_component`, and the timeline marks it in that
-component&#x27;s colour (the features that followed are in the component,
-`component`), at once after the edit.
-</pre></details></body></html>
+evaluated for that). The <code>timeline</code> query gives a feature that makes a
+component its <code>made_component</code>, and the timeline marks it in that
+component's colour (the features that followed are in the component,
+<code>component</code>), at once after the edit.</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

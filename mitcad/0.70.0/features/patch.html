@@ -1,11 +1,150 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad patch</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="patch.json">Native JSON</a></nav><h1>patch</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Patch, Stitch and Thicken</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;patch&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad patch – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/patch.html" itemprop="url" />
+
+<meta property="og:title" content="Mitcad patch">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/features/patch.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="Mitcad patch">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad patch">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="patch.json">Native JSON</a></nav><h1>patch</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Patch, Stitch and Thicken</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;patch&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}
 {&quot;type&quot;: &quot;patch&quot;, &quot;boundary&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;edges&quot;: [&quot;E{F5:end(r{c1})|F5:side(c1)}&quot;, &quot;...&quot;],
  &quot;continuity&quot;: &quot;g1&quot;, &quot;edge_continuity&quot;: [{&quot;edge&quot;: &quot;E{…}&quot;, &quot;continuity&quot;: &quot;g0&quot;}],
  &quot;points&quot;: [[10, 10, 24]]}}
@@ -16,25 +155,21 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
               {&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;, &quot;F2:side(c2)&quot;, &quot;F2:side(c3)&quot;, &quot;F2:side(c4)&quot;], &quot;index&quot;: 1}, &quot;at&quot;: [[10, 0, 0]]}]}}
 {&quot;type&quot;: &quot;patch&quot;, &quot;boundary&quot;: {&quot;body&quot;: &quot;F2.b0&quot;,
  &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;, &quot;F2:side(c2)&quot;, &quot;F2:side(c3)&quot;, &quot;F2:side(c4)&quot;]}, &quot;at&quot;: [[10, 0, 5], [20, 5, 5]]}],
- &quot;sketch_curves&quot;: [{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c1&quot;]}]}}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Patch, Stitch and Thicken
-
-Three features of surface (sheet) bodies (mitcad#456), with `add_feature`
-and `edit_feature`, ordinary parameters, preview, Undo and persistence:
-a patch fills sketch regions or a closed loop of a body&#x27;s edges with new
-surface bodies, a stitch sews bodies&#x27; faces into one body, a thicken makes
+ &quot;sketch_curves&quot;: [{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c1&quot;]}]}}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Patch, Stitch and Thicken</h2>
+<p>Three features of surface (sheet) bodies (mitcad#456), with <code>add_feature</code>
+and <code>edit_feature</code>, ordinary parameters, preview, Undo and persistence:
+a patch fills sketch regions or a closed loop of a body's edges with new
+surface bodies, a stitch sews bodies' faces into one body, a thicken makes
 surface bodies solid. Their inputs are any surface bodies: patches, a
-loft&#x27;s `surface`, a `delete_face` that leaves the gap open, imported
-surfaces; mesh bodies are refused ([Mesh bodies in surface
-operations](#mesh-bodies-in-surface-operations)). None changes the bodies
+loft's <code>surface</code>, a <code>delete_face</code> that leaves the gap open, imported
+surfaces; mesh bodies are refused (<a href="#mesh-bodies-in-surface-operations">Mesh bodies in surface
+operations</a>). None changes the bodies
 it reads but those a stitch sews or a thicken joins, cuts or intersects.
-The definitions are `features/patch.rs`, `stitch.rs` and `thicken.rs`,
-the kernel&#x27;s inputs `crate::surfaces`, the OCCT side
-`geometry/src/surfaces.cpp`.
-
-### patch
-
-```json
-{&quot;type&quot;: &quot;patch&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}
+The definitions are <code>features/patch.rs</code>, <code>stitch.rs</code> and <code>thicken.rs</code>,
+the kernel's inputs <code>crate::surfaces</code>, the OCCT side
+<code>geometry/src/surfaces.cpp</code>.</p>
+<h3>patch</h3>
+<pre><code class="language-json">{&quot;type&quot;: &quot;patch&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}
 {&quot;type&quot;: &quot;patch&quot;, &quot;boundary&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;edges&quot;: [&quot;E{F5:end(r{c1})|F5:side(c1)}&quot;, &quot;...&quot;],
  &quot;continuity&quot;: &quot;g1&quot;, &quot;edge_continuity&quot;: [{&quot;edge&quot;: &quot;E{…}&quot;, &quot;continuity&quot;: &quot;g0&quot;}],
  &quot;points&quot;: [[10, 10, 24]]}}
@@ -46,99 +181,88 @@ the kernel&#x27;s inputs `crate::surfaces`, the OCCT side
 {&quot;type&quot;: &quot;patch&quot;, &quot;boundary&quot;: {&quot;body&quot;: &quot;F2.b0&quot;,
  &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;, &quot;F2:side(c2)&quot;, &quot;F2:side(c3)&quot;, &quot;F2:side(c4)&quot;]}, &quot;at&quot;: [[10, 0, 5], [20, 5, 5]]}],
  &quot;sketch_curves&quot;: [{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c1&quot;]}]}}
-```
-
-- `profiles`: regions of one sketch, as an extrusion&#x27;s (a set); each is a
-  new surface body of one planar face `&lt;feature&gt;:patch(&lt;region&gt;)`, its
-  normal the sketch&#x27;s.
-- `boundary`: a closed loop of a body&#x27;s edges, one new surface body of one
-  face `&lt;feature&gt;:patch`. The loop is `edges` (named edges; every edge a
-  name without `#k` resolves to) or `opening`: a loop of the body&#x27;s free
-  edges (edges of one face only, the open boundary of a surface body,
-  which have no names of their own), the `index`-th (default 0) in the
-  kernel&#x27;s geometric order of those whose edges bound exactly the faces
-  named in `faces`. The `open_boundaries` of a body are the kernel&#x27;s
-  (`Kernel::open_boundaries`: each loop&#x27;s faces and points along it).
-  Beside `edges` (or alone), `openings` (mitcad#1955) adds free edges as
-  the surface features take them ([Free edges](#free-edges): an opening
-  and the edge nearest each point of `at`, or the edges of `faces`):
-  named and single free edges in one loop, so that a patch can close part
-  of an opening (the second example: a wall of an open tube, its top and
-  bottom free edges and its two corners). The kernel gets them as
-  `PatchLoopSpec::openings` beside `PatchBoundary::Edges`.
-- `sketch_curves` (mitcad#1972): sketch curves in the loop beside `edges`
-  and `openings`, each entry `{&quot;sketch&quot;, &quot;curves&quot;}` (curves of a planar or
-  a 3D sketch, projected ones too, as a boundary surface takes them; not
-  `chain` or `reversed`), so that a line across an opening closes part of
-  it with free edges (the third example: two top free edges of an open
-  tube 20 x 10 and a sketch line from corner to corner across its top,
-  a triangle). Their order does not matter; each curve&#x27;s ends must meet
-  the ends of the loop&#x27;s edges or of another curve within 0.01 mm (the
-  kernel joins them there). The patch only passes through them (G0, as
-  `edge_continuity` cannot name them); `continuity` is for the edges. The
-  kernel gets them in model space as `PatchLoopSpec::curves`; the patch
-  depends on their sketches.
-- How the patch meets the face beside each edge: `continuity` `g0` (the
-  default: through the edge), `g1` (tangent to the face) or `g2` (tangent
-  and of the same curvature); `edge_continuity` sets single named edges
-  of the loop otherwise. `g1` and `g2` need the one face beside the edge:
-  an edge between two faces is refused with them (`unsupported: …`).
-  `points` (mm, the component&#x27;s coordinates) are points the patch passes
-  through.
-- A loop in a plane that the patch only passes through (`g0` everywhere,
-  no points) is filled by the plane; otherwise by a surface fitted to the
-  edges (OCCT&#x27;s `BRepFill_Filling`).
-- Both may be given: the regions&#x27; bodies first (`&lt;feature&gt;.b0`, …), then
-  the loop&#x27;s. The body of the loop is not changed.
-- `stitch` (default false, mitcad#1927): the loop&#x27;s patch is sewn onto
-  the body of the loop, as a `stitch` of the two within 0.01 mm, instead
-  of a new body: the body keeps its uid and becomes a solid where the patch
-  closes it (a solid&#x27;s face taken out by `unstitch` and its body removed,
-  then patched with `stitch`, is a solid again), else a surface body. The
-  patch&#x27;s face keeps its name `&lt;feature&gt;:patch`.
-- Refused: neither regions nor a loop; `opening` with `edges` or
-  `openings`; points `at` without an `opening`; a
-  continuity of an edge not in `edges`; an opening that is not there
-  (`body F5.b0 (from Stitch1) has no opening along the faces …`, or fewer
-  of them than `index`); edges that do not close up into one loop;
-  `sketch_curves` without `edges` or `openings` (`no edges or opening to
-  fill selected`) or with `opening` (`a whole opening is a loop by
-  itself; …`), `reversed` curves, curves their sketch does not have; when
-  it is computed, a closed curve (a loop by itself), a curve that meets
-  the loop at one point only, and edges and curves that do not close up
-  into one loop (`the edges and sketch curves of the patch do not close up
-  into one loop`).
-
-### stitch
-
-```json
-{&quot;type&quot;: &quot;stitch&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;, &quot;F6.b0&quot;], &quot;tolerance&quot;: 0.01}
-```
-
-The bodies&#x27; faces sewn together where their edges meet within
-`tolerance` (mm; 0 for the kernel&#x27;s own precision, 1e-6 mm). The first
+</code></pre>
+<ul>
+<li><code>profiles</code>: regions of one sketch, as an extrusion's (a set); each is a
+new surface body of one planar face <code>&lt;feature&gt;:patch(&lt;region&gt;)</code>, its
+normal the sketch's.</li>
+<li><code>boundary</code>: a closed loop of a body's edges, one new surface body of one
+face <code>&lt;feature&gt;:patch</code>. The loop is <code>edges</code> (named edges; every edge a
+name without <code>#k</code> resolves to) or <code>opening</code>: a loop of the body's free
+edges (edges of one face only, the open boundary of a surface body,
+which have no names of their own), the <code>index</code>-th (default 0) in the
+kernel's geometric order of those whose edges bound exactly the faces
+named in <code>faces</code>. The <code>open_boundaries</code> of a body are the kernel's
+(<code>Kernel::open_boundaries</code>: each loop's faces and points along it).
+Beside <code>edges</code> (or alone), <code>openings</code> (mitcad#1955) adds free edges as
+the surface features take them (<a href="#free-edges">Free edges</a>: an opening
+and the edge nearest each point of <code>at</code>, or the edges of <code>faces</code>):
+named and single free edges in one loop, so that a patch can close part
+of an opening (the second example: a wall of an open tube, its top and
+bottom free edges and its two corners). The kernel gets them as
+<code>PatchLoopSpec::openings</code> beside <code>PatchBoundary::Edges</code>.</li>
+<li><code>sketch_curves</code> (mitcad#1972): sketch curves in the loop beside <code>edges</code>
+and <code>openings</code>, each entry <code>{&quot;sketch&quot;, &quot;curves&quot;}</code> (curves of a planar or
+a 3D sketch, projected ones too, as a boundary surface takes them; not
+<code>chain</code> or <code>reversed</code>), so that a line across an opening closes part of
+it with free edges (the third example: two top free edges of an open
+tube 20 x 10 and a sketch line from corner to corner across its top,
+a triangle). Their order does not matter; each curve's ends must meet
+the ends of the loop's edges or of another curve within 0.01 mm (the
+kernel joins them there). The patch only passes through them (G0, as
+<code>edge_continuity</code> cannot name them); <code>continuity</code> is for the edges. The
+kernel gets them in model space as <code>PatchLoopSpec::curves</code>; the patch
+depends on their sketches.</li>
+<li>How the patch meets the face beside each edge: <code>continuity</code> <code>g0</code> (the
+default: through the edge), <code>g1</code> (tangent to the face) or <code>g2</code> (tangent
+and of the same curvature); <code>edge_continuity</code> sets single named edges
+of the loop otherwise. <code>g1</code> and <code>g2</code> need the one face beside the edge:
+an edge between two faces is refused with them (<code>unsupported: …</code>).
+<code>points</code> (mm, the component's coordinates) are points the patch passes
+through.</li>
+<li>A loop in a plane that the patch only passes through (<code>g0</code> everywhere,
+no points) is filled by the plane; otherwise by a surface fitted to the
+edges (OCCT's <code>BRepFill_Filling</code>).</li>
+<li>Both may be given: the regions' bodies first (<code>&lt;feature&gt;.b0</code>, …), then
+the loop's. The body of the loop is not changed.</li>
+<li><code>stitch</code> (default false, mitcad#1927): the loop's patch is sewn onto
+the body of the loop, as a <code>stitch</code> of the two within 0.01 mm, instead
+of a new body: the body keeps its uid and becomes a solid where the patch
+closes it (a solid's face taken out by <code>unstitch</code> and its body removed,
+then patched with <code>stitch</code>, is a solid again), else a surface body. The
+patch's face keeps its name <code>&lt;feature&gt;:patch</code>.</li>
+<li>Refused: neither regions nor a loop; <code>opening</code> with <code>edges</code> or
+<code>openings</code>; points <code>at</code> without an <code>opening</code>; a
+continuity of an edge not in <code>edges</code>; an opening that is not there
+(<code>body F5.b0 (from Stitch1) has no opening along the faces …</code>, or fewer
+of them than <code>index</code>); edges that do not close up into one loop;
+<code>sketch_curves</code> without <code>edges</code> or <code>openings</code> (<code>no edges or opening to fill selected</code>) or with <code>opening</code> (<code>a whole opening is a loop by itself; …</code>), <code>reversed</code> curves, curves their sketch does not have; when
+it is computed, a closed curve (a loop by itself), a curve that meets
+the loop at one point only, and edges and curves that do not close up
+into one loop (<code>the edges and sketch curves of the patch do not close up into one loop</code>).</li>
+</ul>
+<h3>stitch</h3>
+<pre><code class="language-json">{&quot;type&quot;: &quot;stitch&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;, &quot;F6.b0&quot;], &quot;tolerance&quot;: 0.01}
+</code></pre>
+<p>The bodies' faces sewn together where their edges meet within
+<code>tolerance</code> (mm; 0 for the kernel's own precision, 1e-6 mm). The first
 body keeps its uid and becomes the sewn body: a solid where the faces
 close up (a closed shell), else a surface body; the others are consumed.
 The faces keep their names. Faces that meet nothing stay as they are, in
-the same body. Refused: no bodies, a body twice, a negative tolerance.
-
-### thicken
-
-```json
-{&quot;type&quot;: &quot;thicken&quot;, &quot;bodies&quot;: [&quot;F3.b0&quot;], &quot;thickness&quot;: 2, &quot;symmetric&quot;: false,
+the same body. Refused: no bodies, a body twice, a negative tolerance.</p>
+<h3>thicken</h3>
+<pre><code class="language-json">{&quot;type&quot;: &quot;thicken&quot;, &quot;bodies&quot;: [&quot;F3.b0&quot;], &quot;thickness&quot;: 2, &quot;symmetric&quot;: false,
  &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}
-```
-
-Each surface body (a solid is refused: `body F2.b0 (from Extrude1) is a
-solid; Thicken makes surface bodies solid`) becomes solids by a wall
-`thickness` thick along its faces&#x27; normals (their orientations applied),
-against them when negative, or half of it to each side with `symmetric`.
-The surface bodies stay. `operation` and `participants` are an
-extrusion&#x27;s; a join, cut or intersection without `participants` works on
+</code></pre>
+<p>Each surface body (a solid is refused: <code>body F2.b0 (from Extrude1) is a solid; Thicken makes surface bodies solid</code>) becomes solids by a wall
+<code>thickness</code> thick along its faces' normals (their orientations applied),
+against them when negative, or half of it to each side with <code>symmetric</code>.
+The surface bodies stay. <code>operation</code> and <code>participants</code> are an
+extrusion's; a join, cut or intersection without <code>participants</code> works on
 every body but the thickened ones (and mesh bodies). New faces:
-`&lt;feature&gt;:front(&lt;face&gt;)` on the side the face&#x27;s normal points to,
-`&lt;feature&gt;:back(&lt;face&gt;)` on the other, `&lt;feature&gt;:wall(&lt;face&gt;)` along
-the face&#x27;s free edges (`#k` several). Refused: a thickness of 0, a body
+<code>&lt;feature&gt;:front(&lt;face&gt;)</code> on the side the face's normal points to,
+<code>&lt;feature&gt;:back(&lt;face&gt;)</code> on the other, <code>&lt;feature&gt;:wall(&lt;face&gt;)</code> along
+the face's free edges (<code>#k</code> several). Refused: a thickness of 0, a body
 twice, a thickened body among the participants; the kernel fails where the
 wall does not close up into a solid (a face curved more tightly than the
 thickness, faces meeting at an inside corner the wall crosses).
@@ -147,18 +271,26 @@ that; a face of the half-way offset whose surface is only C0 as a whole
 (the offset of a surface continuous in its first derivative only where
 faces meet, as a loft through two smooth sections makes it, mitcad#2143)
 is thickened on the part of its surface over the face itself, which the
-kernel&#x27;s offset takes.
-
-Tests: `core/model/src/surface_tests.rs` (mock kernel: bodies, names,
+kernel's offset takes.</p>
+<p>Tests: <code>core/model/src/surface_tests.rs</code> (mock kernel: bodies, names,
 refusals; a loop of named and single free edges of an open tube,
-mitcad#1955), `geometry/tests/test_surface_modelling.cpp`
-(`test_a_patch_closes_a_loop_of_free_and_named_edges`),
-`geometry/tests/test_surfaces.cpp` (`geometry.surfaces`: an
+mitcad#1955), <code>geometry/tests/test_surface_modelling.cpp</code>
+(<code>test_a_patch_closes_a_loop_of_free_and_named_edges</code>),
+<code>geometry/tests/test_surfaces.cpp</code> (<code>geometry.surfaces</code>: an
 open box of five patches stitched, its opening patched and closed into a
 solid, a fill through a point, the stitch tolerance, thickening to either
-side and both, the input check on), the `.solidcraft` test design
-`patch-stitch-thicken` (`cli.import_solidcraft`) and
-`core/import-solidcraft/src/tests.rs`. The `.solidcraft` import maps
-SolidCraft&#x27;s patches, stitches and thickens onto these
-([.solidcraft import](#solidcraft-import), `core/import-solidcraft/docs/solidcraft.md`).
-</pre></details></body></html>
+side and both, the input check on), the <code>.solidcraft</code> test design
+<code>patch-stitch-thicken</code> (<code>cli.import_solidcraft</code>) and
+<code>core/import-solidcraft/src/tests.rs</code>. The <code>.solidcraft</code> import maps
+SolidCraft's patches, stitches and thickens onto these
+(<a href="#solidcraft-import">.solidcraft import</a>, <code>core/import-solidcraft/docs/solidcraft.md</code>).</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

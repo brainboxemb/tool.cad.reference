@@ -1,168 +1,350 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad joints</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="joints.json">Native JSON</a></nav><h1>joints</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; Commands and queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad joints – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/joints.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `joints` | | `joints`: every joint and as-built joint in timeline order: `uid`, `name`, `type`, `kind`, `slide_axis` (sliders), `component`, `a` and `b` {`occurrence` (path name), `path` (uids)}, `motions`, `limits` (per motion `min`, `max`, `rest` as values), `position` (per driven motion its value), `status` and `error` (the feature&#x27;s), `state` (`placed`, `satisfied`, or the status: `failed`, `suppressed`, `rolled_back`), `solved` (it holds at the marker), `message` (why not), `moved` (occurrences placed), `values` (per free motion, at the marker; null when the joint does not hold there), `within_limits`, `beyond_limits`, `frames` {`a`, `b`: `origin`, `x_axis`, `y_axis`, `z_axis` in the joint&#x27;s component, at the marker; an as-built joint&#x27;s motion frame as each side carries it}; `rigid_groups`: `uid`, `name`, `component`, `occurrences`, `names`, `active`, `status`, `error`; `dof`: per component with joint features, `component`, `total`, `overconstrained`, `redundant` and `conflicting` (joint uids), `units` (`occurrences` moving as one, `names`, `grounded`, `dof`, `mobile`, `joints`, `under` inside a flexible occurrence); `flexible` ([Flexible subassemblies](#flexible-subassemblies-mitcad1793)) |
+<meta property="og:title" content="Mitcad joints">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/joints.html"><meta property="article:section" content="mitcad">
 
-Assembly constraints
 
-| Query | Fields | Result |
-|---|---|---|
-| `joints` | | also `constraints`: every constraint set in timeline order: `uid`, `name`, `type`, `component`, `rows` (`row` from 1, `type`, `a` and `b` {`occurrence`, `path`}, `holds` at the marker, `value` of a row with limits), `status`, `error`, `state` (`placed`, `satisfied`, or the status), `moved`, `solved` (every row holds) |
 
-Motion links
 
-| Query | Fields | Result |
-|---|---|---|
-| `joints` | | also `links`: per link `uid`, `name`, `component`, `coupling`, `a` and `b` (`joint`, `name`, `motion`), `reverse`, `status`, `error`, `state` (`placed`, `satisfied`, `failed`, `suppressed`), `solved` (b follows a at the marker), `ratio` (a linear coupling&#x27;s b per a), `offset`, `values` (`a`, `b` at the marker), `moved` |
+	<meta itemprop="name" content="Mitcad joints">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad joints">
 
-### Joints &gt; Flexible subassemblies
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-- **Units inside it.** In the parent&#x27;s solve, an occurrence placed in a
-  flexible occurrence&#x27;s component (with those the component&#x27;s rigid
-  groups join to it) is a unit of its own when a joint of the component
-  in effect has a side on it, and it is not grounded there; the rest
-  stays with the flexible occurrence. So a joint of the parent whose path
-  goes through the flexible occurrence to such an occurrence
-  (`Hinge:1/Arm:1`) moves that occurrence inside it, not the whole
-  subassembly, while the component&#x27;s joints hold; parent joints, constraint
-  sets and motion links reach into it alike. The parent&#x27;s degrees of
-  freedom (`joints` query, `dof`) list these units with `under`, the
-  flexible occurrence (nested, also `within`: the chain of uids, outermost
-  first); the flexible occurrence&#x27;s own unit does not count its
-  component&#x27;s joints as its own.
+  
 
-- The `joints` query also has `flexible`: per flexible occurrence its
-  `occurrence`, `name`, `component`, `parent` and `values` (per joint
-  uid of its component, at the marker), and `dof` lists the parents of
-  flexible occurrences.
 
-### Joints &gt; What each side is on
 
-The `joints` query says what each side of a joint is built on
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="joints.json">Native JSON</a></nav><h1>joints</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Joints &gt; Commands and queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>joints</code></td>
+<td></td>
+<td><code>joints</code>: every joint and as-built joint in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>kind</code>, <code>slide_axis</code> (sliders), <code>component</code>, <code>a</code> and <code>b</code> {<code>occurrence</code> (path name), <code>path</code> (uids)}, <code>motions</code>, <code>limits</code> (per motion <code>min</code>, <code>max</code>, <code>rest</code> as values), <code>position</code> (per driven motion its value), <code>status</code> and <code>error</code> (the feature's), <code>state</code> (<code>placed</code>, <code>satisfied</code>, or the status: <code>failed</code>, <code>suppressed</code>, <code>rolled_back</code>), <code>solved</code> (it holds at the marker), <code>message</code> (why not), <code>moved</code> (occurrences placed), <code>values</code> (per free motion, at the marker; null when the joint does not hold there), <code>within_limits</code>, <code>beyond_limits</code>, <code>frames</code> {<code>a</code>, <code>b</code>: <code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>z_axis</code> in the joint's component, at the marker; an as-built joint's motion frame as each side carries it}; <code>rigid_groups</code>: <code>uid</code>, <code>name</code>, <code>component</code>, <code>occurrences</code>, <code>names</code>, <code>active</code>, <code>status</code>, <code>error</code>; <code>dof</code>: per component with joint features, <code>component</code>, <code>total</code>, <code>overconstrained</code>, <code>redundant</code> and <code>conflicting</code> (joint uids), <code>units</code> (<code>occurrences</code> moving as one, <code>names</code>, <code>grounded</code>, <code>dof</code>, <code>mobile</code>, <code>joints</code>, <code>under</code> inside a flexible occurrence); <code>flexible</code> (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Assembly constraints</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>joints</code></td>
+<td></td>
+<td>also <code>constraints</code>: every constraint set in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>component</code>, <code>rows</code> (<code>row</code> from 1, <code>type</code>, <code>a</code> and <code>b</code> {<code>occurrence</code>, <code>path</code>}, <code>holds</code> at the marker, <code>value</code> of a row with limits), <code>status</code>, <code>error</code>, <code>state</code> (<code>placed</code>, <code>satisfied</code>, or the status), <code>moved</code>, <code>solved</code> (every row holds)</td>
+</tr>
+</tbody>
+</table>
+<p>Motion links</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>joints</code></td>
+<td></td>
+<td>also <code>links</code>: per link <code>uid</code>, <code>name</code>, <code>component</code>, <code>coupling</code>, <code>a</code> and <code>b</code> (<code>joint</code>, <code>name</code>, <code>motion</code>), <code>reverse</code>, <code>status</code>, <code>error</code>, <code>state</code> (<code>placed</code>, <code>satisfied</code>, <code>failed</code>, <code>suppressed</code>), <code>solved</code> (b follows a at the marker), <code>ratio</code> (a linear coupling's b per a), <code>offset</code>, <code>values</code> (<code>a</code>, <code>b</code> at the marker), <code>moved</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Joints &gt; Flexible subassemblies</h3>
+<ul>
+<li>
+<p><strong>Units inside it.</strong> In the parent's solve, an occurrence placed in a
+flexible occurrence's component (with those the component's rigid
+groups join to it) is a unit of its own when a joint of the component
+in effect has a side on it, and it is not grounded there; the rest
+stays with the flexible occurrence. So a joint of the parent whose path
+goes through the flexible occurrence to such an occurrence
+(<code>Hinge:1/Arm:1</code>) moves that occurrence inside it, not the whole
+subassembly, while the component's joints hold; parent joints, constraint
+sets and motion links reach into it alike. The parent's degrees of
+freedom (<code>joints</code> query, <code>dof</code>) list these units with <code>under</code>, the
+flexible occurrence (nested, also <code>within</code>: the chain of uids, outermost
+first); the flexible occurrence's own unit does not count its
+component's joints as its own.</p>
+</li>
+<li>
+<p>The <code>joints</code> query also has <code>flexible</code>: per flexible occurrence its
+<code>occurrence</code>, <code>name</code>, <code>component</code>, <code>parent</code> and <code>values</code> (per joint
+uid of its component, at the marker), and <code>dof</code> lists the parents of
+flexible occurrences.</p>
+</li>
+</ul>
+<h3>Joints &gt; What each side is on</h3>
+<p>The <code>joints</code> query says what each side of a joint is built on
 (mitcad#523), so that the application can highlight it (app/COMMANDS.md,
-&quot;Joints&quot;, *Joint highlight*) without reading the definitions:
-
-- A `joint`&#x27;s `a` and `b`, and each constraint row&#x27;s `a`, `b` (and `a2`,
-  `b2` when given), have besides `occurrence` and `path`: `geometry`, the
-  reference as the definition stores it (`{&quot;body&quot;, &quot;face&quot;}`, `&quot;F9&quot;`,
-  `&quot;xy&quot;`, `{&quot;point&quot;: [x, y, z]}`, `{&quot;mount&quot;: &quot;F7:mount(end_a)&quot;}`, …);
-  `on`, what it is: `face`, `edge`, `vertex`, `body`, `sketch_curve`,
-  `sketch_point`, `origin` (an origin plane, axis or the origin),
-  `construction` (a construction plane, axis or point), `joint_origin`,
-  `fixed` (a fixed plane, axis or point: in no geometry) or `mount` (a
-  derived part&#x27;s mount frame, BUILD); `frame_override` when the side has
-  one, as the definition has it; and `component`, the component the path
-  ends in (the feature&#x27;s own for an empty path; left out when the path
-  leads nowhere).
-
-- An `as_built_joint`&#x27;s `a` and `b` have `on` `occurrence` and their
-  `component`; its motion origin, when it has one, is `origin`, a side as
-  above.
-
-```json
-{&quot;name&quot;: &quot;Joint1&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;component&quot;: &quot;C0&quot;,
+&quot;Joints&quot;, <em>Joint highlight</em>) without reading the definitions:</p>
+<ul>
+<li>
+<p>A <code>joint</code>'s <code>a</code> and <code>b</code>, and each constraint row's <code>a</code>, <code>b</code> (and <code>a2</code>,
+<code>b2</code> when given), have besides <code>occurrence</code> and <code>path</code>: <code>geometry</code>, the
+reference as the definition stores it (<code>{&quot;body&quot;, &quot;face&quot;}</code>, <code>&quot;F9&quot;</code>,
+<code>&quot;xy&quot;</code>, <code>{&quot;point&quot;: [x, y, z]}</code>, <code>{&quot;mount&quot;: &quot;F7:mount(end_a)&quot;}</code>, …);
+<code>on</code>, what it is: <code>face</code>, <code>edge</code>, <code>vertex</code>, <code>body</code>, <code>sketch_curve</code>,
+<code>sketch_point</code>, <code>origin</code> (an origin plane, axis or the origin),
+<code>construction</code> (a construction plane, axis or point), <code>joint_origin</code>,
+<code>fixed</code> (a fixed plane, axis or point: in no geometry) or <code>mount</code> (a
+derived part's mount frame, BUILD); <code>frame_override</code> when the side has
+one, as the definition has it; and <code>component</code>, the component the path
+ends in (the feature's own for an empty path; left out when the path
+leads nowhere).</p>
+</li>
+<li>
+<p>An <code>as_built_joint</code>'s <code>a</code> and <code>b</code> have <code>on</code> <code>occurrence</code> and their
+<code>component</code>; its motion origin, when it has one, is <code>origin</code>, a side as
+above.</p>
+</li>
+</ul>
+<pre><code class="language-json">{&quot;name&quot;: &quot;Joint1&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;component&quot;: &quot;C0&quot;,
  &quot;a&quot;: {&quot;occurrence&quot;: &quot;Pin:1&quot;, &quot;path&quot;: [&quot;O2&quot;], &quot;component&quot;: &quot;C2&quot;, &quot;on&quot;: &quot;face&quot;,
        &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:start(r{…})&quot;}},
  &quot;b&quot;: {&quot;occurrence&quot;: &quot;Plate:1&quot;, &quot;path&quot;: [&quot;O1&quot;], &quot;component&quot;: &quot;C1&quot;, &quot;on&quot;: &quot;face&quot;,
        &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
        &quot;frame_override&quot;: {&quot;origin&quot;: [5, 5, 10]}},
  &quot;frames&quot;: {&quot;a&quot;: {&quot;origin&quot;: [20, 20, 10], …}, &quot;b&quot;: {…}}}
-```
-
-### Import and export &gt; .f3d import with the timeline
-
-The result: `file`, `design`, `items` (timeline items), `counts` (items
-per outcome: `parametric`, `partial`, `fallback`, `skipped`) and
-`report`: per design `parameters` (imported, as values, renamed,
-skipped, mismatched), `items` (`index`, `name`, `type`, `outcome`,
-`features`, `verified`, `note` (the agents&#x27; text, with the sketch&#x27;s ids)
-and `note_message` (the same in plain words, which the import report
-shows; mitcad#1741), `component` when not the root,
-`geometric_deviation`: the largest distance in mm beyond 0.001 mm at
-which a lookup of its decoded inputs took the replay&#x27;s geometry for the
-file&#x27;s, when one did; `exact_retry` when it was tried again on the
-file&#x27;s stored state before it: `state`, `bodies` (`keep` or `replace`),
-the replayed bodies `kept` and `replaced` and whether it `matched`
-there, mitcad#283), `retry_question` (`item`, `answer`: where the
-import asked about those bodies, and the answer), `geometric_tolerance`
+</code></pre>
+<h3>Import and export &gt; .f3d import with the timeline</h3>
+<p>The result: <code>file</code>, <code>design</code>, <code>items</code> (timeline items), <code>counts</code> (items
+per outcome: <code>parametric</code>, <code>partial</code>, <code>fallback</code>, <code>skipped</code>) and
+<code>report</code>: per design <code>parameters</code> (imported, as values, renamed,
+skipped, mismatched), <code>items</code> (<code>index</code>, <code>name</code>, <code>type</code>, <code>outcome</code>,
+<code>features</code>, <code>verified</code>, <code>note</code> (the agents' text, with the sketch's ids)
+and <code>note_message</code> (the same in plain words, which the import report
+shows; mitcad#1741), <code>component</code> when not the root,
+<code>geometric_deviation</code>: the largest distance in mm beyond 0.001 mm at
+which a lookup of its decoded inputs took the replay's geometry for the
+file's, when one did; <code>exact_retry</code> when it was tried again on the
+file's stored state before it: <code>state</code>, <code>bodies</code> (<code>keep</code> or <code>replace</code>),
+the replayed bodies <code>kept</code> and <code>replaced</code> and whether it <code>matched</code>
+there, mitcad#283), <code>retry_question</code> (<code>item</code>, <code>answer</code>: where the
+import asked about those bodies, and the answer), <code>geometric_tolerance</code>
 (the option used),
-`history` (`states`, `built`, `matched`, `reached_end`), `bodies` (each
-of the file&#x27;s stored solids with `file_volume`, the replayed body it
-matched, `volume_difference`, `max_deviation`, `relative_difference`;
+<code>history</code> (<code>states</code>, <code>built</code>, <code>matched</code>, <code>reached_end</code>), <code>bodies</code> (each
+of the file's stored solids with <code>file_volume</code>, the replayed body it
+matched, <code>volume_difference</code>, <code>max_deviation</code>, <code>relative_difference</code>;
 the last is missing when the boolean differences did not finish in
 time, were left out because every sample lay within 0.01 mm, or gave
-more than the deviations allow; `file_faces` and `mitcad_faces`, the
+more than the deviations allow; <code>file_faces</code> and <code>mitcad_faces</code>, the
 faces of both, mitcad#1175),
-`extra_bodies`, `warnings` (among them one that names the final bodies
+<code>extra_bodies</code>, <code>warnings</code> (among them one that names the final bodies
 that are not those stored in the file: a stored body the replay has none
 for, a volume more than 1e-6 relative or a number of faces other than
-the file&#x27;s, a replayed body the file does not store, mitcad#1175),
-`components` (`components` made,
-`occurrences` placed, `external` occurrences of other documents placed
-as occurrences of empty components, `linked` those of them filled from their
-documents&#x27; files, `placed_inside` the captured positions inside them
-that placed copied occurrences, `items` per component), `joints`
-(`joints` that came in as joints, their `fixed_sides` and
-`inserted_sides` (on components of other documents), joints
-`kept_as_built`, `as_built` joints, joint `origins`, `grounded`
-occurrences, captured `positions`, `skipped` items), `references` (the
-documents the design refers to, below), `appearances` (below), `stopped`
-when the import was stopped, `low_memory` when it ran low on memory, and
-`upright` for a design modelled with another up direction (below).
-
-### BUILD: profile assemblies &gt; Along sketch lines
-
-- `build_preview` with `lines` answers the first member&#x27;s preview with
-  `lines`: `{&quot;count&quot;, &quot;frames&quot;, &quot;lengths&quot;, &quot;joints&quot;}` (each member&#x27;s end A
-  frame and length, the corners square; `joints` each joint as `corners`
-  treats it: `at`, `kind` (`L`, `T` or `three`), `condition`, `members`
-  and `through`, the member that runs through, each an index in the
-  lines&#x27; order, or null); its shape (`analysis_shape`) is every member&#x27;s.
-
-## Notices
-
-- **Features.** The `timeline` and `feature` queries, and the `joints`
-  query&#x27;s joints, links, constraint sets and rigid groups, give a
-  feature&#x27;s `level` (null when it has nothing to say) and its `notices`
-  (when any), from one function (`feature_level`, `feature_notices`):
-  failed an error (its error), built with warnings a warning (one notice
-  per warning; one for the references of a kind a change in one sketch
-  renamed, mitcad#1334), built with infos information (one notice per info,
-  mitcad#1106), an import note information, then its remarks information
-  (mitcad#1914; listed in its `remarks` too, and not counted in its
-  `level`, so a feature with remarks alone has a null level). An import
-  note or infos alone no longer make the status `warning`: the feature is
-  `ok` with the `info` level. `error` carries only a failure; until mitcad#1040 it
-  also carried the warnings and the import note, joined with `; `.
-
-## Import reports: row statuses and the verdict
-
-Every import command&#x27;s result (`import_f3d`, `import_fcstd`, `import_ipt`,
-`import_iam`, `import_ifc`, `import_rvt`, `import_solidcraft`,
-`import_dwg`, `import_3dm`) says of each row of its report whether it is
+the file's, a replayed body the file does not store, mitcad#1175),
+<code>components</code> (<code>components</code> made,
+<code>occurrences</code> placed, <code>external</code> occurrences of other documents placed
+as occurrences of empty components, <code>linked</code> those of them filled from their
+documents' files, <code>placed_inside</code> the captured positions inside them
+that placed copied occurrences, <code>items</code> per component), <code>joints</code>
+(<code>joints</code> that came in as joints, their <code>fixed_sides</code> and
+<code>inserted_sides</code> (on components of other documents), joints
+<code>kept_as_built</code>, <code>as_built</code> joints, joint <code>origins</code>, <code>grounded</code>
+occurrences, captured <code>positions</code>, <code>skipped</code> items), <code>references</code> (the
+documents the design refers to, below), <code>appearances</code> (below), <code>stopped</code>
+when the import was stopped, <code>low_memory</code> when it ran low on memory, and
+<code>upright</code> for a design modelled with another up direction (below).</p>
+<h3>BUILD: profile assemblies &gt; Along sketch lines</h3>
+<ul>
+<li><code>build_preview</code> with <code>lines</code> answers the first member's preview with
+<code>lines</code>: <code>{&quot;count&quot;, &quot;frames&quot;, &quot;lengths&quot;, &quot;joints&quot;}</code> (each member's end A
+frame and length, the corners square; <code>joints</code> each joint as <code>corners</code>
+treats it: <code>at</code>, <code>kind</code> (<code>L</code>, <code>T</code> or <code>three</code>), <code>condition</code>, <code>members</code>
+and <code>through</code>, the member that runs through, each an index in the
+lines' order, or null); its shape (<code>analysis_shape</code>) is every member's.</li>
+</ul>
+<h2>Notices</h2>
+<ul>
+<li><strong>Features.</strong> The <code>timeline</code> and <code>feature</code> queries, and the <code>joints</code>
+query's joints, links, constraint sets and rigid groups, give a
+feature's <code>level</code> (null when it has nothing to say) and its <code>notices</code>
+(when any), from one function (<code>feature_level</code>, <code>feature_notices</code>):
+failed an error (its error), built with warnings a warning (one notice
+per warning; one for the references of a kind a change in one sketch
+renamed, mitcad#1334), built with infos information (one notice per info,
+mitcad#1106), an import note information, then its remarks information
+(mitcad#1914; listed in its <code>remarks</code> too, and not counted in its
+<code>level</code>, so a feature with remarks alone has a null level). An import
+note or infos alone no longer make the status <code>warning</code>: the feature is
+<code>ok</code> with the <code>info</code> level. <code>error</code> carries only a failure; until mitcad#1040 it
+also carried the warnings and the import note, joined with <code>; </code>.</li>
+</ul>
+<h2>Import reports: row statuses and the verdict</h2>
+<p>Every import command's result (<code>import_f3d</code>, <code>import_fcstd</code>, <code>import_ipt</code>,
+<code>import_iam</code>, <code>import_ifc</code>, <code>import_rvt</code>, <code>import_solidcraft</code>,
+<code>import_dwg</code>, <code>import_3dm</code>) says of each row of its report whether it is
 fine, and of the whole import in one line
-(`mitcad_import::report_status::annotate`, `core/import-base`):
+(<code>mitcad_import::report_status::annotate</code>, <code>core/import-base</code>):</p>
+<ul>
+<li>each row (an item of <code>items</code>, the replay's <code>bodies</code> against the file's,
+an <code>.ipt</code> part's <code>imported</code> and <code>skipped</code> bodies, an assembly's <code>files</code>,
+an IFC file's <code>products</code>, a SolidCraft design's <code>features</code> and <code>joints</code>,
+a building project's <code>import.levels</code>, a drawing's or a <code>.3dm</code> model's
+<code>components</code>) gets <code>row_status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>) and
+<code>row_status_message</code>, what it means in plain words (&quot;came in fully
+parametric&quot;, &quot;came in as a fixed body: its history could not be
+replayed&quot;, &quot;matches the file's body (volume +0.0002 %)&quot;);</li>
+</ul>
+<h2>BUILD: drags and travel limits</h2>
+<ul>
+<li>The <code>joints</code> query's degrees-of-freedom units and <code>joint_dof</code> carry the
+refusal as <code>held</code> (the application's drag hint shows it before a drag
+starts).</li>
+</ul>
+</div></details>
+</main>
 
-- each row (an item of `items`, the replay&#x27;s `bodies` against the file&#x27;s,
-  an `.ipt` part&#x27;s `imported` and `skipped` bodies, an assembly&#x27;s `files`,
-  an IFC file&#x27;s `products`, a SolidCraft design&#x27;s `features` and `joints`,
-  a building project&#x27;s `import.levels`, a drawing&#x27;s or a `.3dm` model&#x27;s
-  `components`) gets `row_status` (`ok`, `warning`, `error`) and
-  `row_status_message`, what it means in plain words (&quot;came in fully
-  parametric&quot;, &quot;came in as a fixed body: its history could not be
-  replayed&quot;, &quot;matches the file&#x27;s body (volume +0.0002 %)&quot;);
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
 
-## BUILD: drags and travel limits
-
-- The `joints` query&#x27;s degrees-of-freedom units and `joint_dof` carry the
-  refusal as `held` (the application&#x27;s drag hint shows it before a drag
-  starts).
-</pre></details></body></html>
+  </body>
+</html>

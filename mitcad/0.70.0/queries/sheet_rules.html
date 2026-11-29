@@ -1,140 +1,317 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad sheet_rules</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_rules.json">Native JSON</a></nav><h1>sheet_rules</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Import and export &gt; .ipt import</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### .ipt import
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad sheet_rules – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/sheet_rules.html" itemprop="url" />
 
-`{&quot;cmd&quot;: &quot;import_ipt&quot;, &quot;path&quot;: &quot;part.ipt&quot;, …}` (C++ `Document::command`,
-or `Document::import_ipt(path, json)` for the report alone) imports an
-`.ipt` part file (mitcad#60; `core/ffi/src/ipt_import.rs`, the reader is
-[core/ipt](../../ipt/README.md)):
+<meta property="og:title" content="Mitcad sheet_rules">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/sheet_rules.html"><meta property="article:section" content="mitcad">
 
-- **With its history** (the default when the file&#x27;s definitions segment
-  has features or parameters; stages 2 and 3): the part&#x27;s parameters with
-  their expressions, its sketches, work planes and features, decoded into
-  the import&#x27;s dump IR (`mitcad_ipt::design`) and replayed by the same
-  importer as the `.f3d` import ([.f3d import with the
-  timeline](#f3d-import-with-the-timeline)): each feature is checked
-  against the state of the ASM history stored in the B-rep record that its
-  operation made, and comes in as the bodies of that state where it
-  cannot be replayed (`fallback`); the final bodies are compared with the
-  stored ones. The report adds `history` (true), `parameters` (the
-  definitions segment&#x27;s parameter records: `records`, `model`, `user`,
-  `outside` (not the part&#x27;s: annotations, reference dimensions, features&#x27;
-  own tables), `internal` (`RDxVar&lt;n&gt;`), `unread`), `expressions`
-  (`translated`, `agree`: evaluated to the stored value, `differ`,
-  `not_translated`, `computed` (parameters whose value the model computes,
-  not their expression: the stored value comes in), each `name: why`),
-  `features` (items with a history
-  state), `features_with_states` (of them, those whose state the history
-  has), `counts` (items per outcome), `design` (the importer&#x27;s report:
-  `items`, `parameters`, `history`, `bodies`, `warnings`, as for
-  `import_f3d`), `design_text` (its text), `replayed` (false when the
-  hang watchdog gave up on the replay outside its items, so that the stored
-  bodies came in without the timeline; mitcad#507) and `seconds` {`read`,
-  `import`}; `imported` lists the document&#x27;s bodies after the replay
-  (`feature` is the feature that made the body, `feature_name` its name
-  for a person, mitcad#1741). Sheet-metal faces,
-  flanges on one edge and cuts through the sheet replay as `sheet_rules`
-  (named `Sheet rules &lt;style&gt;`, before the first face), `sheet_face`,
-  `sheet_flange` and `sheet_cut` (mitcad#211; the `.f3d` import&#x27;s base and
-  edge flanges likewise, its open and flat hems as `sheet_flange`s of 180
-  degrees, mitcad#1364, its rolled hems as flanges past 180 degrees with no
-  wall and its teardrop, rope and double hems as flanges with that `hem`
-  form, mitcad#1378; `core/import/docs/f3d-sheet-metal.md`, *Sheet metal*).
-- **Bodies only** (`bodies_only`, and files without definitions; stage
-  1): one base feature per body (solids and sheet bodies), built from the
-  file&#x27;s B-rep record with OCCT.
 
-Either way the triangles of the part&#x27;s mesh features come in as mesh
-bodies (`source` `PmGraphicsSegment#&lt;record&gt;`, `mesh` true, `closed`,
-`triangles`; after the replay with the history), and a part without
+
+
+	<meta itemprop="name" content="Mitcad sheet_rules">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad sheet_rules">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_rules.json">Native JSON</a></nav><h1>sheet_rules</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Import and export &gt; .ipt import</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h3>.ipt import</h3>
+<p><code>{&quot;cmd&quot;: &quot;import_ipt&quot;, &quot;path&quot;: &quot;part.ipt&quot;, …}</code> (C++ <code>Document::command</code>,
+or <code>Document::import_ipt(path, json)</code> for the report alone) imports an
+<code>.ipt</code> part file (mitcad#60; <code>core/ffi/src/ipt_import.rs</code>, the reader is
+<a href="../../ipt/README.md">core/ipt</a>):</p>
+<ul>
+<li><strong>With its history</strong> (the default when the file's definitions segment
+has features or parameters; stages 2 and 3): the part's parameters with
+their expressions, its sketches, work planes and features, decoded into
+the import's dump IR (<code>mitcad_ipt::design</code>) and replayed by the same
+importer as the <code>.f3d</code> import (<a href="#f3d-import-with-the-timeline">.f3d import with the
+timeline</a>): each feature is checked
+against the state of the ASM history stored in the B-rep record that its
+operation made, and comes in as the bodies of that state where it
+cannot be replayed (<code>fallback</code>); the final bodies are compared with the
+stored ones. The report adds <code>history</code> (true), <code>parameters</code> (the
+definitions segment's parameter records: <code>records</code>, <code>model</code>, <code>user</code>,
+<code>outside</code> (not the part's: annotations, reference dimensions, features'
+own tables), <code>internal</code> (<code>RDxVar&lt;n&gt;</code>), <code>unread</code>), <code>expressions</code>
+(<code>translated</code>, <code>agree</code>: evaluated to the stored value, <code>differ</code>,
+<code>not_translated</code>, <code>computed</code> (parameters whose value the model computes,
+not their expression: the stored value comes in), each <code>name: why</code>),
+<code>features</code> (items with a history
+state), <code>features_with_states</code> (of them, those whose state the history
+has), <code>counts</code> (items per outcome), <code>design</code> (the importer's report:
+<code>items</code>, <code>parameters</code>, <code>history</code>, <code>bodies</code>, <code>warnings</code>, as for
+<code>import_f3d</code>), <code>design_text</code> (its text), <code>replayed</code> (false when the
+hang watchdog gave up on the replay outside its items, so that the stored
+bodies came in without the timeline; mitcad#507) and <code>seconds</code> {<code>read</code>,
+<code>import</code>}; <code>imported</code> lists the document's bodies after the replay
+(<code>feature</code> is the feature that made the body, <code>feature_name</code> its name
+for a person, mitcad#1741). Sheet-metal faces,
+flanges on one edge and cuts through the sheet replay as <code>sheet_rules</code>
+(named <code>Sheet rules &lt;style&gt;</code>, before the first face), <code>sheet_face</code>,
+<code>sheet_flange</code> and <code>sheet_cut</code> (mitcad#211; the <code>.f3d</code> import's base and
+edge flanges likewise, its open and flat hems as <code>sheet_flange</code>s of 180
+degrees, mitcad#1364, its rolled hems as flanges past 180 degrees with no
+wall and its teardrop, rope and double hems as flanges with that <code>hem</code>
+form, mitcad#1378; <code>core/import/docs/f3d-sheet-metal.md</code>, <em>Sheet metal</em>).</li>
+<li><strong>Bodies only</strong> (<code>bodies_only</code>, and files without definitions; stage
+1): one base feature per body (solids and sheet bodies), built from the
+file's B-rep record with OCCT.</li>
+</ul>
+<p>Either way the triangles of the part's mesh features come in as mesh
+bodies (<code>source</code> <code>PmGraphicsSegment#&lt;record&gt;</code>, <code>mesh</code> true, <code>closed</code>,
+<code>triangles</code>; after the replay with the history), and a part without
 bodies and meshes opens empty with a warning that says why: its file holds
 none, or its result lists bodies that neither its B-rep records nor its
 mesh features hold (mitcad#1913; bodies that cannot be built
-are still an error).
-
-Either way the document&#x27;s length unit becomes the part&#x27;s when the
+are still an error).</p>
+<p>Either way the document's length unit becomes the part's when the
 document has no features yet (else a warning says so), and the bodies get
-the part&#x27;s material when MitCad&#x27;s library has one of that name or id (case
-does not matter). One undo step (`Import part.ipt`). A job does not cancel
-it.
-
-| Field | Meaning |
-|---|---|
-| `text` | `import_ipt` returns a readable report |
-| `report_path` | also write the JSON report to this file |
-| `reference` | a STEP file of the same part: each of its solids is matched with the imported solid of the closest volume and their volumes and areas compared |
-| `max_relative` | the largest relative difference of a volume or area that passes (default 1e-6) |
-| `deviation` | with `reference`, also the sampled surface deviation (as `compare_step`) |
-| `bodies_only` | the bodies only, as base features (stage 1) |
-| `no_verify`, `no_fallback`, `no_compare` | as for `import_f3d`: do not check the replay against the history; leave out features that cannot be replayed; compare the final bodies by volume only |
-| `time_limit` | seconds after which the remaining features take the file&#x27;s bodies |
-| `hang_limit` | seconds without progress after which a geometry kernel call counts as hung (an empty document only): as for `import_f3d`, the replay runs again on its own thread with the item it hung on taking the file&#x27;s bodies, a warning saying so |
-| `dump_path` | also write the decoded design (the dump IR, `core/import/SCHEMA.md`) to this file |
-| `design_path` | replay this dump (as `dump_path` writes it) instead of the decoded design |
-
-The command&#x27;s result: `file`, `design` (the part number), `bodies` (the
-number imported) and `report`: `format` (`ipt`), `part_number`,
-`material`, `mitcad_material` (the material set, or null), `release` (the
-release that saved the file, as it says), `units` (the document&#x27;s new
-length unit, or null) and `unit_code`; `records` (each B-rep record:
-`source`, `asm_version`, `bodies`, `history_states` (the states of the
-ASM history the record carries), `truncated`); `imported`
-(each body: `source` `&lt;segment&gt;#&lt;record&gt;/&lt;body&gt;`, `solid`, `valid`
-(OCCT&#x27;s checker), `volume`, `raw_volume` (before the solids were
-oriented), `area`, `faces`, `issues`, `messages` (the builder&#x27;s, with what
-the checker finds wrong), `feature` (its uid), `feature_name` (its name,
+the part's material when MitCad's library has one of that name or id (case
+does not matter). One undo step (<code>Import part.ipt</code>). A job does not cancel
+it.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>import_ipt</code> returns a readable report</td>
+</tr>
+<tr>
+<td><code>report_path</code></td>
+<td>also write the JSON report to this file</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>a STEP file of the same part: each of its solids is matched with the imported solid of the closest volume and their volumes and areas compared</td>
+</tr>
+<tr>
+<td><code>max_relative</code></td>
+<td>the largest relative difference of a volume or area that passes (default 1e-6)</td>
+</tr>
+<tr>
+<td><code>deviation</code></td>
+<td>with <code>reference</code>, also the sampled surface deviation (as <code>compare_step</code>)</td>
+</tr>
+<tr>
+<td><code>bodies_only</code></td>
+<td>the bodies only, as base features (stage 1)</td>
+</tr>
+<tr>
+<td><code>no_verify</code>, <code>no_fallback</code>, <code>no_compare</code></td>
+<td>as for <code>import_f3d</code>: do not check the replay against the history; leave out features that cannot be replayed; compare the final bodies by volume only</td>
+</tr>
+<tr>
+<td><code>time_limit</code></td>
+<td>seconds after which the remaining features take the file's bodies</td>
+</tr>
+<tr>
+<td><code>hang_limit</code></td>
+<td>seconds without progress after which a geometry kernel call counts as hung (an empty document only): as for <code>import_f3d</code>, the replay runs again on its own thread with the item it hung on taking the file's bodies, a warning saying so</td>
+</tr>
+<tr>
+<td><code>dump_path</code></td>
+<td>also write the decoded design (the dump IR, <code>core/import/SCHEMA.md</code>) to this file</td>
+</tr>
+<tr>
+<td><code>design_path</code></td>
+<td>replay this dump (as <code>dump_path</code> writes it) instead of the decoded design</td>
+</tr>
+</tbody>
+</table>
+<p>The command's result: <code>file</code>, <code>design</code> (the part number), <code>bodies</code> (the
+number imported) and <code>report</code>: <code>format</code> (<code>ipt</code>), <code>part_number</code>,
+<code>material</code>, <code>mitcad_material</code> (the material set, or null), <code>release</code> (the
+release that saved the file, as it says), <code>units</code> (the document's new
+length unit, or null) and <code>unit_code</code>; <code>records</code> (each B-rep record:
+<code>source</code>, <code>asm_version</code>, <code>bodies</code>, <code>history_states</code> (the states of the
+ASM history the record carries), <code>truncated</code>); <code>imported</code>
+(each body: <code>source</code> <code>&lt;segment&gt;#&lt;record&gt;/&lt;body&gt;</code>, <code>solid</code>, <code>valid</code>
+(OCCT's checker), <code>volume</code>, <code>raw_volume</code> (before the solids were
+oriented), <code>area</code>, <code>faces</code>, <code>issues</code>, <code>messages</code> (the builder's, with what
+the checker finds wrong), <code>feature</code> (its uid), <code>feature_name</code> (its name,
 the one the import report dialog shows, mitcad#1741),
-`bodies` with `uid`, `name`, `kind`); `skipped` (bodies not built:
-`source`, `error`); `geometry` (the import of the stored bodies only:
-`bodies`, or why there are none: `none` in the file, or listed bodies
-`not found`, mitcad#1913);
-`warnings`; `seconds` {`read`, `build`}; and with
-`reference`, `reference`: `file`, `step_solids`, `solids` (pairs:
-`step_body`, `step_volume`, `step_area`, `body`, `name`, `volume`,
-`area`, `volume_difference`, `area_difference`), `unmatched_step`,
-`unmatched_bodies`, `max_difference`, `max_relative`, `valid`, with
-`deviation` `max_deviation`, and `pass` (every STEP solid and every
-imported solid matched, all within `max_relative`, every imported solid
-valid).
-
-Tests: `core/ipt` (`core.ipt`, no OCCT), the design replayed on the
-mock kernel (`core.model.imports`, `core/model-tests/imports/src/ipt_design_tests.rs`), `core.exchange`
-(`core/tests/test_exchange.cpp`), `cli.import_ipt*`, `cli.ipt_design_file`,
-`ipt.corpus`
-(`MITCAD_IPT_CORPUS`, [core/import/docs/ipt.md](../../import/docs/ipt.md#ipt-import))
-and `tools/ui-import-test.sh`.
-
-
-## Sheet rules and base Face
-
-`sheet_rules` owns fabrication parameters. A `sheet_face` refers to an earlier
+<code>bodies</code> with <code>uid</code>, <code>name</code>, <code>kind</code>); <code>skipped</code> (bodies not built:
+<code>source</code>, <code>error</code>); <code>geometry</code> (the import of the stored bodies only:
+<code>bodies</code>, or why there are none: <code>none</code> in the file, or listed bodies
+<code>not found</code>, mitcad#1913);
+<code>warnings</code>; <code>seconds</code> {<code>read</code>, <code>build</code>}; and with
+<code>reference</code>, <code>reference</code>: <code>file</code>, <code>step_solids</code>, <code>solids</code> (pairs:
+<code>step_body</code>, <code>step_volume</code>, <code>step_area</code>, <code>body</code>, <code>name</code>, <code>volume</code>,
+<code>area</code>, <code>volume_difference</code>, <code>area_difference</code>), <code>unmatched_step</code>,
+<code>unmatched_bodies</code>, <code>max_difference</code>, <code>max_relative</code>, <code>valid</code>, with
+<code>deviation</code> <code>max_deviation</code>, and <code>pass</code> (every STEP solid and every
+imported solid matched, all within <code>max_relative</code>, every imported solid
+valid).</p>
+<p>Tests: <code>core/ipt</code> (<code>core.ipt</code>, no OCCT), the design replayed on the
+mock kernel (<code>core.model.imports</code>, <code>core/model-tests/imports/src/ipt_design_tests.rs</code>), <code>core.exchange</code>
+(<code>core/tests/test_exchange.cpp</code>), <code>cli.import_ipt*</code>, <code>cli.ipt_design_file</code>,
+<code>ipt.corpus</code>
+(<code>MITCAD_IPT_CORPUS</code>, <a href="../../import/docs/ipt.md#ipt-import">core/import/docs/ipt.md</a>)
+and <code>tools/ui-import-test.sh</code>.</p>
+<h2>Sheet rules and base Face</h2>
+<p><code>sheet_rules</code> owns fabrication parameters. A <code>sheet_face</code> refers to an earlier
 rules feature and closed regions of one sketch in its owning component. Rule
 features may be shared across components. Rules use ordinary numeric or named
-parameter inputs; `allowance.k` is dimensionless, all other rule values below
-are lengths. Editing a shared rule changes all of its consumers.
-
-### Sheet-metal command UI and Flat Pattern DXF &gt; A Face with rules of its own
-
-In `add_feature` and its `preview`, a `sheet_face` whose `rules` is a rules
-definition (`type` `sheet_rules` may be left out) adds a `sheet_rules`
+parameter inputs; <code>allowance.k</code> is dimensionless, all other rule values below
+are lengths. Editing a shared rule changes all of its consumers.</p>
+<h3>Sheet-metal command UI and Flat Pattern DXF &gt; A Face with rules of its own</h3>
+<p>In <code>add_feature</code> and its <code>preview</code>, a <code>sheet_face</code> whose <code>rules</code> is a rules
+definition (<code>type</code> <code>sheet_rules</code> may be left out) adds a <code>sheet_rules</code>
 feature just before the Face and the Face using it: one undo step named after
-the Face (`Add SheetFace1`), one recompute, the Face&#x27;s `uid` and `name` and
-the new `rules` uid in the answer. The preview evaluates both on a copy and
-reports the Face. A saved Face always refers to its rules by uid; `edit_feature`
+the Face (<code>Add SheetFace1</code>), one recompute, the Face's <code>uid</code> and <code>name</code> and
+the new <code>rules</code> uid in the answer. The preview evaluates both on a copy and
+reports the Face. A saved Face always refers to its rules by uid; <code>edit_feature</code>
 takes no inline rules (editing the rules is editing their feature, which every
-Face using them follows).
-
-## Contour Flange, Convert to Sheet Metal and Perforate
-
-Three sheet features of mitcad#461, with `add_feature` and `edit_feature`,
+Face using them follows).</p>
+<h2>Contour Flange, Convert to Sheet Metal and Perforate</h2>
+<p>Three sheet features of mitcad#461, with <code>add_feature</code> and <code>edit_feature</code>,
 ordinary parameters, preview, Undo and persistence. Contour Flange and
-Convert to Sheet Metal take their rules as a Face does: a `sheet_rules`
-uid, or the rules&#x27; definition inline (a `sheet_rules` feature is added just
+Convert to Sheet Metal take their rules as a Face does: a <code>sheet_rules</code>
+uid, or the rules' definition inline (a <code>sheet_rules</code> feature is added just
 before them in the same undo step). The geometry and its conventions are in
-[docs/sheet-metal.md](../../../docs/sheet-metal.md#implementation-notes-mitcad461).
-</pre></details></body></html>
+<a href="../../../docs/sheet-metal.md#implementation-notes-mitcad461">docs/sheet-metal.md</a>.</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,140 +1,361 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad parts_list</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="parts_list.json">Native JSON</a></nav><h1>parts_list</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Component libraries &gt; Library parts</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Component libraries &gt; Library parts
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad parts_list – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/parts_list.html" itemprop="url" />
 
-| Query | Result |
-|---|---|
-| `parts_list` | `rows`, one per component other than the root in the order they were made: `component`, `name`, `designation` (a library part&#x27;s, else the name), `quantity` (how many times the design places it, through every occurrence of the components it is in), `linked`, `library`, `version`, `config`, `license`, `authors`, `url` (with `properties`, a list of keys `Key` or `Set/Key`: each row&#x27;s `properties`, the text of each key&#x27;s value or null; [Properties](#properties)) |
+<meta property="og:title" content="Mitcad parts_list">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/parts_list.html"><meta property="article:section" content="mitcad">
 
-Options of inserted components
 
-| Query | Fields | Result |
-|---|---|---|
-| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part&#x27;s own expression, or the name of the design&#x27;s parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query&#x27;s) |
 
-### Component libraries &gt; Standards and suppliers of library rows
 
-- **`parts_list`**: each row adds `supplier_parts` and
-  `supplier_parts_text` (`Würth 0084 6 8 (8.8 zinc-plated); …`, the
-  parts lists&#x27; &quot;Supplier part numbers&quot; column).
+	<meta itemprop="name" content="Mitcad parts_list">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad parts_list">
 
-### BUILD: profile assemblies &gt; Sources
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-The parts list (`parts_list`) has `supplier`, `part_number` and
-`supplier_url` in every row: a BUILD part&#x27;s from its source (the row&#x27;s
-own `part_number` first) and its designation with its values; an
-inserted library part&#x27;s as the library gave them when it was inserted
-(a component&#x27;s `library` record keeps them). A configuration row may
-have its own `part_number` and `supplier_url`.
+  
 
-## Printable bearings
 
-- **Parts list:** an airsoft bearing&#x27;s balls are a purchased row of
-  `parts_list` after the components&#x27; rows: `name` and `designation`
-  `Airsoft ball 6 mm` (the bought diameter rounded), `quantity` the balls
-  per bearing times the placements of the component they are in (its
-  row&#x27;s quantity; the root&#x27;s once), `component` that component,
-  `purchased` true, `features` the bearings; rows of the same designation
-  in one component add up.
 
-## Tables on drawing views
 
-| `type` | Picks | What it is |
-|---|---|---|
-| `hole_table` | none, or one point: its origin | the round holes of the bodies the view shows that the view sees end on (`Kernel::round_holes`, with the threads of the `threads` query, as File › Export Drawing finds them), where it shows them (in a detail&#x27;s circle, beside breaks, behind a section&#x27;s plane), tagged in the view beside each hole and listed |
-| `parts_list` | none | the components the view shows, each once with how many of its occurrences the view shows; numbered |
-| `balloon` | one: an edge or a face of a component&#x27;s body | that component&#x27;s number in a parts list, in a circle on a leader to the pick |
 
-`add_drawing_annotation` takes a table&#x27;s place, `at` (its upper left
-corner on the sheet, mm; needed), and `table`, its settings:
 
-- `columns`: the columns shown, in order. A hole table&#x27;s: `tag`, `x`,
-  `y`, `size` (`Ø6.6`, with a counterbore or countersink), `depth`
-  (`THRU` or the depth), `thread` (the designation, `-` without). A
-  parts list&#x27;s own: `item`, `quantity`, `name` (a library part&#x27;s
-  designation, else the component&#x27;s name), `part_number` (the parts
-  list&#x27;s: the component&#x27;s own `Part number`, else its library or BUILD
-  entry&#x27;s, mitcad#2138), `description`
-  (the property `Description`), `material` (the computed `Material`);
-  any other column is a property of the components, `Key` or
-  `Set/Key`, as the `parts_list` query&#x27;s `properties` give them (its
-  header the key in capitals). Left out: all of a hole table&#x27;s; `item`,
-  `quantity`, `name`, `description`, `material` of a parts list&#x27;s.
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
 
-### Flex &gt; Queries
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
 
-| Query | Fields | Result |
-|---|---|---|
-| `flex` | `uid`; `preview` (default false: true reads the previewed definition&#x27;s evaluation instead, the uid left out for a previewed `add_feature`); `frames` (default false) | below |
-| `flex_items` | | every Flex item before the timeline marker, in timeline order: `{&quot;uid&quot;, &quot;name&quot;, &quot;item&quot; (its name), &quot;type&quot; (its origin&#x27;s id, when it has one), &quot;body&quot;, &quot;length&quot;, &quot;length_parameter&quot; (the name of the parameter that holds it), &quot;mass&quot; (grams, when the item has a mass per length), &quot;warnings&quot; (how many)}`; the rows of a cut list. The `parts_list` query&#x27;s row of an item&#x27;s body has the item&#x27;s name as its `designation`, and `flex` (the item&#x27;s uid), `length` and `flex_type` (its origin&#x27;s id) beside it; the body&#x27;s computed properties have its `Length` |
-| `end_ports` | `feature` (optional: only that Pipe&#x27;s or Flex item&#x27;s), `body` (optional: only the ports of that body, the one under the pointer; only its faces are looked at), `occurrence` and `context` (optional: where the ports&#x27; component was picked, as a node&#x27;s `on`), `component` (optional, with `occurrence`: the component of the item that will use the ports; the active one when left out) | [End ports](#end-ports) |
-| `flex_types` | `text` (optional: only the types whose name or id holds every word), `project` (optional: the project&#x27;s folder, for the project&#x27;s types) | [Flex types](#flex-types) |
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
 
-## Bill of Materials kinds and the Sheet Metal list
-
-Kind is usable wherever properties are: a `parts_list` query&#x27;s
-`properties` column (`Kind`), a drawing parts list&#x27;s column (`Kind`,
-sortable as any column), `property_search` (`Kind = Sheet metal`).
-
-**The `parts_list` query** gives each row its `kind` (a row of one body
-of a component of several says that body&#x27;s kind) and takes a filter:
-
-| Field | |
-|---|---|
-| `kind` | kinds (`[&quot;Sheet metal&quot;, &quot;Imported&quot;]`, any case): only rows of these; every kind when empty or left out. A kind that is none is refused (`there is no kind Gadget; the kinds are Sheet metal, ...`) |
-
-```json
-[{&quot;query&quot;: &quot;parts_list&quot;, &quot;properties&quot;: [&quot;Kind&quot;], &quot;kind&quot;: [&quot;Sheet metal&quot;]},
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="parts_list.json">Native JSON</a></nav><h1>parts_list</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Component libraries &gt; Library parts</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Component libraries &gt; Library parts</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parts_list</code></td>
+<td><code>rows</code>, one per component other than the root in the order they were made: <code>component</code>, <code>name</code>, <code>designation</code> (a library part's, else the name), <code>quantity</code> (how many times the design places it, through every occurrence of the components it is in), <code>linked</code>, <code>library</code>, <code>version</code>, <code>config</code>, <code>license</code>, <code>authors</code>, <code>url</code> (with <code>properties</code>, a list of keys <code>Key</code> or <code>Set/Key</code>: each row's <code>properties</code>, the text of each key's value or null; <a href="#properties">Properties</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Options of inserted components</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>library_parts</code>, <code>parts_list</code></td>
+<td></td>
+<td>a component with options has <code>options</code>: <code>part</code>, <code>source</code>, <code>config</code>, <code>parameters</code> (its values as written: the part's own expression, or the name of the design's parameter), <code>row</code>, <code>designation</code>, <code>error</code> (the rule a bound value breaks, or why the source cannot be made; null) and <code>options</code> (as the <code>configure</code> query's)</td>
+</tr>
+</tbody>
+</table>
+<h3>Component libraries &gt; Standards and suppliers of library rows</h3>
+<ul>
+<li><strong><code>parts_list</code></strong>: each row adds <code>supplier_parts</code> and
+<code>supplier_parts_text</code> (<code>Würth 0084 6 8 (8.8 zinc-plated); …</code>, the
+parts lists' &quot;Supplier part numbers&quot; column).</li>
+</ul>
+<h3>BUILD: profile assemblies &gt; Sources</h3>
+<p>The parts list (<code>parts_list</code>) has <code>supplier</code>, <code>part_number</code> and
+<code>supplier_url</code> in every row: a BUILD part's from its source (the row's
+own <code>part_number</code> first) and its designation with its values; an
+inserted library part's as the library gave them when it was inserted
+(a component's <code>library</code> record keeps them). A configuration row may
+have its own <code>part_number</code> and <code>supplier_url</code>.</p>
+<h2>Printable bearings</h2>
+<ul>
+<li><strong>Parts list:</strong> an airsoft bearing's balls are a purchased row of
+<code>parts_list</code> after the components' rows: <code>name</code> and <code>designation</code>
+<code>Airsoft ball 6 mm</code> (the bought diameter rounded), <code>quantity</code> the balls
+per bearing times the placements of the component they are in (its
+row's quantity; the root's once), <code>component</code> that component,
+<code>purchased</code> true, <code>features</code> the bearings; rows of the same designation
+in one component add up.</li>
+</ul>
+<h2>Tables on drawing views</h2>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Picks</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hole_table</code></td>
+<td>none, or one point: its origin</td>
+<td>the round holes of the bodies the view shows that the view sees end on (<code>Kernel::round_holes</code>, with the threads of the <code>threads</code> query, as File › Export Drawing finds them), where it shows them (in a detail's circle, beside breaks, behind a section's plane), tagged in the view beside each hole and listed</td>
+</tr>
+<tr>
+<td><code>parts_list</code></td>
+<td>none</td>
+<td>the components the view shows, each once with how many of its occurrences the view shows; numbered</td>
+</tr>
+<tr>
+<td><code>balloon</code></td>
+<td>one: an edge or a face of a component's body</td>
+<td>that component's number in a parts list, in a circle on a leader to the pick</td>
+</tr>
+</tbody>
+</table>
+<p><code>add_drawing_annotation</code> takes a table's place, <code>at</code> (its upper left
+corner on the sheet, mm; needed), and <code>table</code>, its settings:</p>
+<ul>
+<li><code>columns</code>: the columns shown, in order. A hole table's: <code>tag</code>, <code>x</code>,
+<code>y</code>, <code>size</code> (<code>Ø6.6</code>, with a counterbore or countersink), <code>depth</code>
+(<code>THRU</code> or the depth), <code>thread</code> (the designation, <code>-</code> without). A
+parts list's own: <code>item</code>, <code>quantity</code>, <code>name</code> (a library part's
+designation, else the component's name), <code>part_number</code> (the parts
+list's: the component's own <code>Part number</code>, else its library or BUILD
+entry's, mitcad#2138), <code>description</code>
+(the property <code>Description</code>), <code>material</code> (the computed <code>Material</code>);
+any other column is a property of the components, <code>Key</code> or
+<code>Set/Key</code>, as the <code>parts_list</code> query's <code>properties</code> give them (its
+header the key in capitals). Left out: all of a hole table's; <code>item</code>,
+<code>quantity</code>, <code>name</code>, <code>description</code>, <code>material</code> of a parts list's.</li>
+</ul>
+<h3>Flex &gt; Queries</h3>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flex</code></td>
+<td><code>uid</code>; <code>preview</code> (default false: true reads the previewed definition's evaluation instead, the uid left out for a previewed <code>add_feature</code>); <code>frames</code> (default false)</td>
+<td>below</td>
+</tr>
+<tr>
+<td><code>flex_items</code></td>
+<td></td>
+<td>every Flex item before the timeline marker, in timeline order: <code>{&quot;uid&quot;, &quot;name&quot;, &quot;item&quot; (its name), &quot;type&quot; (its origin's id, when it has one), &quot;body&quot;, &quot;length&quot;, &quot;length_parameter&quot; (the name of the parameter that holds it), &quot;mass&quot; (grams, when the item has a mass per length), &quot;warnings&quot; (how many)}</code>; the rows of a cut list. The <code>parts_list</code> query's row of an item's body has the item's name as its <code>designation</code>, and <code>flex</code> (the item's uid), <code>length</code> and <code>flex_type</code> (its origin's id) beside it; the body's computed properties have its <code>Length</code></td>
+</tr>
+<tr>
+<td><code>end_ports</code></td>
+<td><code>feature</code> (optional: only that Pipe's or Flex item's), <code>body</code> (optional: only the ports of that body, the one under the pointer; only its faces are looked at), <code>occurrence</code> and <code>context</code> (optional: where the ports' component was picked, as a node's <code>on</code>), <code>component</code> (optional, with <code>occurrence</code>: the component of the item that will use the ports; the active one when left out)</td>
+<td><a href="#end-ports">End ports</a></td>
+</tr>
+<tr>
+<td><code>flex_types</code></td>
+<td><code>text</code> (optional: only the types whose name or id holds every word), <code>project</code> (optional: the project's folder, for the project's types)</td>
+<td><a href="#flex-types">Flex types</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Bill of Materials kinds and the Sheet Metal list</h2>
+<p>Kind is usable wherever properties are: a <code>parts_list</code> query's
+<code>properties</code> column (<code>Kind</code>), a drawing parts list's column (<code>Kind</code>,
+sortable as any column), <code>property_search</code> (<code>Kind = Sheet metal</code>).</p>
+<p><strong>The <code>parts_list</code> query</strong> gives each row its <code>kind</code> (a row of one body
+of a component of several says that body's kind) and takes a filter:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td>kinds (<code>[&quot;Sheet metal&quot;, &quot;Imported&quot;]</code>, any case): only rows of these; every kind when empty or left out. A kind that is none is refused (<code>there is no kind Gadget; the kinds are Sheet metal, ...</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">[{&quot;query&quot;: &quot;parts_list&quot;, &quot;properties&quot;: [&quot;Kind&quot;], &quot;kind&quot;: [&quot;Sheet metal&quot;]},
  {&quot;query&quot;: &quot;sheet_metal_list&quot;},
  {&quot;cmd&quot;: &quot;add_cut_sheet&quot;, &quot;flat&quot;: true,
   &quot;bodies&quot;: [{&quot;body&quot;: &quot;F3.b0&quot;, &quot;count&quot;: 1}, {&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}]}]
-```
-
-The application&#x27;s Bill of Materials window has the filter and a Sheet
-Metal tab ([app/COMMANDS.md](../../../app/COMMANDS.md), *Cut List and Bill
-of Materials kinds*). Tests: `core/model-tests/sheet/src/bom_kind_tests.rs`
+</code></pre>
+<p>The application's Bill of Materials window has the filter and a Sheet
+Metal tab (<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>, <em>Cut List and Bill
+of Materials kinds</em>). Tests: <code>core/model-tests/sheet/src/bom_kind_tests.rs</code>
 (the kinds of sheet-metal, imported, solid, mixed and subassembly
-components, as the property, the rows and a search; the BOM Structure&#x27;s
+components, as the property, the rows and a search; the BOM Structure's
 default, an override, a value refused, the filters; the Sheet Metal list of a
 two-part assembly, one part placed twice; a cut sheet with two flat
 patterns, one seen from its back, writing their developed outlines to DXF
 and SVG, a solid refused and parts whose body is gone warned of),
-`core/model-tests/build-frames/src/bom_kind_tests.rs` (a BUILD profile
-Normal and a library cap Purchased, the user&#x27;s choice over the library&#x27;s),
-`tools/ui-bom-kinds-test.sh` and `app.ui-windows-bom-kinds` (the shared
-`tools/ui-scripts/bom-kinds.mitcad-ui`).
-
-## BOM Structure and the Bill of Materials&#x27; views
-
-**The `parts_list` query** gives each row its `bom_structure` and takes:
-
-| Field | |
-|---|---|
-| `bom_structure` | structures (`[&quot;Purchased&quot;]`, any case): only rows of these; every one when empty or left out. A structure that is none is refused (`there is no BOM Structure Ghost; the structures are Normal, ...`) |
-| `view` | `list` (default: every component, as before), `structured` (as the assembly nests them) or `parts` (the parts the design is made of). Another is refused (`there is no view tree; ...`) |
-
-```json
-[{&quot;cmd&quot;: &quot;set_property&quot;, &quot;owner&quot;: &quot;C2&quot;, &quot;set&quot;: &quot;Bill of Materials&quot;, &quot;key&quot;: &quot;BOM Structure&quot;, &quot;value&quot;: &quot;Phantom&quot;},
+<code>core/model-tests/build-frames/src/bom_kind_tests.rs</code> (a BUILD profile
+Normal and a library cap Purchased, the user's choice over the library's),
+<code>tools/ui-bom-kinds-test.sh</code> and <code>app.ui-windows-bom-kinds</code> (the shared
+<code>tools/ui-scripts/bom-kinds.mitcad-ui</code>).</p>
+<h2>BOM Structure and the Bill of Materials' views</h2>
+<p><strong>The <code>parts_list</code> query</strong> gives each row its <code>bom_structure</code> and takes:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bom_structure</code></td>
+<td>structures (<code>[&quot;Purchased&quot;]</code>, any case): only rows of these; every one when empty or left out. A structure that is none is refused (<code>there is no BOM Structure Ghost; the structures are Normal, ...</code>)</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td><code>list</code> (default: every component, as before), <code>structured</code> (as the assembly nests them) or <code>parts</code> (the parts the design is made of). Another is refused (<code>there is no view tree; ...</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">[{&quot;cmd&quot;: &quot;set_property&quot;, &quot;owner&quot;: &quot;C2&quot;, &quot;set&quot;: &quot;Bill of Materials&quot;, &quot;key&quot;: &quot;BOM Structure&quot;, &quot;value&quot;: &quot;Phantom&quot;},
  {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;structured&quot;, &quot;properties&quot;: [&quot;BOM Structure&quot;]},
  {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;parts&quot;, &quot;bom_structure&quot;: [&quot;Purchased&quot;]}]
-```
-
-The application&#x27;s Bill of Materials window has the view and the filter
-([app/COMMANDS.md](../../../app/COMMANDS.md), *BOM Structure and the Bill
-of Materials&#x27; views*). Tests: `core/model-tests/drawing/src/bom_structure_tests.rs`
+</code></pre>
+<p>The application's Bill of Materials window has the view and the filter
+(<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>, <em>BOM Structure and the Bill
+of Materials' views</em>). Tests: <code>core/model-tests/drawing/src/bom_structure_tests.rs</code>
 (a small assembly with one component of each structure: the structured
-and parts-only views&#x27; rows, quantities, numbers, masses and totals, a
-structure changed; a drawing&#x27;s parts list at both levels and its
-balloons), `core/model-tests/sheet/src/bom_kind_tests.rs` (the default, an
+and parts-only views' rows, quantities, numbers, masses and totals, a
+structure changed; a drawing's parts list at both levels and its
+balloons), <code>core/model-tests/sheet/src/bom_kind_tests.rs</code> (the default, an
 override, a value refused, the filter),
-`core/model-tests/build-frames/src/bom_kind_tests.rs` (a BUILD profile
-Normal, a library cap Purchased), `tools/ui-bom-structure-test.sh` and
-`app.ui-windows-bom-structure` (the shared
-`tools/ui-scripts/bom-structure.mitcad-ui`: a subassembly set to
-Inseparable, Phantom and Reference and both views changing).
-</pre></details></body></html>
+<code>core/model-tests/build-frames/src/bom_kind_tests.rs</code> (a BUILD profile
+Normal, a library cap Purchased), <code>tools/ui-bom-structure-test.sh</code> and
+<code>app.ui-windows-bom-structure</code> (the shared
+<code>tools/ui-scripts/bom-structure.mitcad-ui</code>: a subassembly set to
+Inseparable, Phantom and Reference and both views changing).</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,398 +1,843 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad profile</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="profile.json">Native JSON</a></nav><h1>profile</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Folded sheet features &gt; A flange&#x27;s profile sketch</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### A flange&#x27;s profile sketch
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad profile – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/profile.html" itemprop="url" />
 
-A `sheet_flange` may take `profile`, a sketch before it whose closed
-region on the bend line is the wall&#x27;s outline instead of the rectangle of
-`length`, `offsets` and `width` (GitHub mitcad/Mitcad#237). The sketch is
-read in the wall&#x27;s own sketch frame: its origin on the wall&#x27;s root line
-(the bend&#x27;s moving tangent line) at the middle of the selected boundary,
-`x` along that line (against the boundary&#x27;s canonical axial direction
-`e`) and `y` along the wall away from the bend, on the wall&#x27;s front
-surface. Its `x` axis is the bend line:
+<meta property="og:title" content="Mitcad profile">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/profile.html"><meta property="article:section" content="mitcad">
 
-- the wall is the one region of the sketch with a straight side on the
-  bend line and its material above it (holes in it stay holes; regions
-  away from the line are not used). That side, drawn by one line or by
-  several in a row, is the bend&#x27;s span: it lies within the boundary
-  (from `-L/2` to `L/2` for a boundary `L` long), and the flange&#x27;s
-  `offsets` are where it leaves the boundary free, with the reliefs a
-  flange with offsets gets;
-- the rest of the outline may slant, taper, curve (lines, arcs, circles,
-  ellipses and splines) or pass the boundary&#x27;s ends beside the bend (an
-  overhang, as a width from the middle makes one; it starts at the bend&#x27;s
-  moving tangent line);
-- the outline&#x27;s curves name the wall&#x27;s edges (`{&quot;type&quot;:&quot;sketch&quot;,
-  &quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:…}`), its side on the bend line is the flange&#x27;s
-  generated curve 53, as the rectangular wall&#x27;s root.
 
-The flange keeps one bend: a `profile` takes no `offsets`, `width`, `hem`
-or `corner` (refused in words), and its `length` is not used. A region
+
+
+	<meta itemprop="name" content="Mitcad profile">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad profile">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="profile.json">Native JSON</a></nav><h1>profile</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Folded sheet features &gt; A flange&#x27;s profile sketch</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h3>A flange's profile sketch</h3>
+<p>A <code>sheet_flange</code> may take <code>profile</code>, a sketch before it whose closed
+region on the bend line is the wall's outline instead of the rectangle of
+<code>length</code>, <code>offsets</code> and <code>width</code> (GitHub mitcad/Mitcad#237). The sketch is
+read in the wall's own sketch frame: its origin on the wall's root line
+(the bend's moving tangent line) at the middle of the selected boundary,
+<code>x</code> along that line (against the boundary's canonical axial direction
+<code>e</code>) and <code>y</code> along the wall away from the bend, on the wall's front
+surface. Its <code>x</code> axis is the bend line:</p>
+<ul>
+<li>the wall is the one region of the sketch with a straight side on the
+bend line and its material above it (holes in it stay holes; regions
+away from the line are not used). That side, drawn by one line or by
+several in a row, is the bend's span: it lies within the boundary
+(from <code>-L/2</code> to <code>L/2</code> for a boundary <code>L</code> long), and the flange's
+<code>offsets</code> are where it leaves the boundary free, with the reliefs a
+flange with offsets gets;</li>
+<li>the rest of the outline may slant, taper, curve (lines, arcs, circles,
+ellipses and splines) or pass the boundary's ends beside the bend (an
+overhang, as a width from the middle makes one; it starts at the bend's
+moving tangent line);</li>
+<li>the outline's curves name the wall's edges (<code>{&quot;type&quot;:&quot;sketch&quot;, &quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:…}</code>), its side on the bend line is the flange's
+generated curve 53, as the rectangular wall's root.</li>
+</ul>
+<p>The flange keeps one bend: a <code>profile</code> takes no <code>offsets</code>, <code>width</code>, <code>hem</code>
+or <code>corner</code> (refused in words), and its <code>length</code> is not used. A region
 across the bend line, none or more than one with a side on it, a side on
-the line in more than one place, or one past the boundary&#x27;s ends is
-refused in words without ids, as `The flange&#x27;s profile crosses the bend
-line; the wall&#x27;s outline must stay on the wall&#x27;s side of it.` Editing the
-sketch updates the flange, Unfold and the Flat Pattern; the profile&#x27;s 2D
-outline is used wherever the sketch lies.
-
-The profile sketch&#x27;s plane follows the wall (mitcad#1776, GitHub
-mitcad/Mitcad#310): `sheet_flange_profile` puts it on a construction
-plane of the type `flange_wall`, which is the wall&#x27;s sketch frame above,
+the line in more than one place, or one past the boundary's ends is
+refused in words without ids, as <code>The flange's profile crosses the bend line; the wall's outline must stay on the wall's side of it.</code> Editing the
+sketch updates the flange, Unfold and the Flat Pattern; the profile's 2D
+outline is used wherever the sketch lies.</p>
+<p>The profile sketch's plane follows the wall (mitcad#1776, GitHub
+mitcad/Mitcad#310): <code>sheet_flange_profile</code> puts it on a construction
+plane of the type <code>flange_wall</code>, which is the wall's sketch frame above,
 worked out again at every recompute from the sheet before the plane and
-the boundary, angle, radius and position of the flange whose `profile`
+the boundary, angle, radius and position of the flange whose <code>profile</code>
 is a sketch on it (the first such flange in the timeline). After the
-sheet&#x27;s edge moves (a base sketch&#x27;s dimension changed) or the flange&#x27;s
+sheet's edge moves (a base sketch's dimension changed) or the flange's
 angle, radius or position changes, the sketch lies on the wall when it is
-opened and shown; its curves stay where they are in the wall&#x27;s frame.
-Until a flange names the sketch (while a new flange&#x27;s profile is drawn)
+opened and shown; its curves stay where they are in the wall's frame.
+Until a flange names the sketch (while a new flange's profile is drawn)
 the plane is the frame stored with it. A design from an earlier version
 whose profile sketch lies on a fixed construction plane of its own (one
-no other feature refers to) gets the `flange_wall` plane when it is
-opened, with the same frame, so nothing moves in the wall&#x27;s frame. A
+no other feature refers to) gets the <code>flange_wall</code> plane when it is
+opened, with the same frame, so nothing moves in the wall's frame. A
 flange whose sketch the user put on another plane, and that no longer
-lies on its wall, warns `The flange&#x27;s profile sketch no longer lies on
-its wall; Edit Profile in the Flange panel puts it back there.`
-
-```json
-{&quot;cmd&quot;:&quot;sheet_flange_profile&quot;,
+lies on its wall, warns <code>The flange's profile sketch no longer lies on its wall; Edit Profile in the Flange panel puts it back there.</code></p>
+<pre><code class="language-json">{&quot;cmd&quot;:&quot;sheet_flange_profile&quot;,
  &quot;def&quot;:{&quot;type&quot;:&quot;sheet_flange&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
         &quot;boundary&quot;:{&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
                     &quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c2[c1,c3]&quot;}},
         &quot;angle&quot;:1.5707963267948966,&quot;length&quot;:{&quot;mode&quot;:&quot;tangent&quot;,&quot;value&quot;:15},
         &quot;position&quot;:&quot;inside&quot;}}
-```
-
-`sheet_flange_profile` makes a flange&#x27;s profile sketch from its
-definition `def` (as `add_feature` takes it; its values may be
+</code></pre>
+<p><code>sheet_flange_profile</code> makes a flange's profile sketch from its
+definition <code>def</code> (as <code>add_feature</code> takes it; its values may be
 expressions), read against the sheet at the timeline marker (while a
 Flange is edited the marker stands just before it): a hidden
-`flange_wall` construction plane on the wall and a sketch on it
-(`Plane1`, `Sketch2`),
-both at the marker, before the flange, in one undo step `Add Sketch2 as a
-flange&#x27;s profile`. The sketch holds the wall the flange&#x27;s length and width
+<code>flange_wall</code> construction plane on the wall and a sketch on it
+(<code>Plane1</code>, <code>Sketch2</code>),
+both at the marker, before the flange, in one undo step <code>Add Sketch2 as a flange's profile</code>. The sketch holds the wall the flange's length and width
 give now: a rectangle over the part of the boundary the bend covers (an
-overhang past the boundary&#x27;s ends is left to the sketch), its two corners
+overhang past the boundary's ends is left to the sketch), its two corners
 on the bend line fixed there, its sides vertical, its far side horizontal
 and its length along the wall a dimension (a flange without a wall starts
-with 10 mm). For a `def` that has a `profile` already, the command makes
-that profile&#x27;s plane a `flange_wall` plane (a fixed plane of an earlier
-design) with its stored frame where the definition&#x27;s angle, radius and
-position put the wall (`Move Plane1 onto the flange&#x27;s wall`; nothing
+with 10 mm). For a <code>def</code> that has a <code>profile</code> already, the command makes
+that profile's plane a <code>flange_wall</code> plane (a fixed plane of an earlier
+design) with its stored frame where the definition's angle, radius and
+position put the wall (<code>Move Plane1 onto the flange's wall</code>; nothing
 when it is such a plane there already; a sketch that is not on a fixed or
-`flange_wall` plane of its own is refused). Once the flange is in the
-timeline, the plane follows the flange as it is there. It answers `{&quot;sketch&quot;:&quot;F5&quot;,&quot;plane&quot;:&quot;F4&quot;,&quot;added&quot;:2}` (`added`:
+<code>flange_wall</code> plane of its own is refused). Once the flange is in the
+timeline, the plane follows the flange as it is there. It answers <code>{&quot;sketch&quot;:&quot;F5&quot;,&quot;plane&quot;:&quot;F4&quot;,&quot;added&quot;:2}</code> (<code>added</code>:
 the features it put before the flange, 0 when it moved the plane). The
-flange then names the sketch: `&quot;profile&quot;:&quot;F5&quot;`.
-
-
-### Feature definitions &gt; Profile selections
-
-The `profiles` of extrude, revolve, sweep and helix select an area of
-their sketch (mitcad#199), the same in a preview and in the feature:
-
-- The `profile` query (`sketch`, `region`) gives the region a reference
-  means now: `sketch`, `region` (its current key: the same key, or the main
-  region found when the sketch changed), `regions` (the current keys of
-  every region it means, the main one first: more than one when a change
-  split it), `exact` (the key is the region&#x27;s own); null when no region
-  shares a curve with it. `profile_shape` (the bridge) draws all of them.
-
-#### Import and export &gt; .f3d import with the timeline &gt; From the dump IR
-
-| IR `objectType` | MitCad | Fields |
-|---|---|---|
-| `FilletFeature` | `fillet` | each `edgeSets[]` item a set: `ConstantRadiusFilletEdgeSet` → `constant` (`radius`), `ChordLengthFilletEdgeSet` → `chord_length`, `VariableRadiusFilletEdgeSet` → `variable` (`startRadius`, `endRadius`; `midRadii` with `midPositions` → `mid`), an asymmetric set (`offsetOne`, `offsetTwo`, `isFlipped`) → `asymmetric` (`distance1`, `distance2`, `flip`; which face takes which offset is unknown, so the other way round is a guess the history may pick); `continuity` Curvature (or legacy `isG2`) → `curvature` with `tangencyWeight` → `tangency_weight`; `isTangentChain` → `tangent_chain`; `isRollingBallCorner` → `rolling_ball_corners`; entities that are faces → `faces`, a feature → its faces. G2, asymmetric and mid radius sets and setback corners follow MitCad&#x27;s own conventions, so they are matched against the history within 0.5 %; what the kernel cannot build falls back |
-| `ChamferFeature` | `chamfer` | `EqualDistanceChamferEdgeSet` → `equal_distance`; `TwoDistancesChamferEdgeSet` → `two_distances` with `reference_face` = the face left of each edge (sets split by face), `isFlipped` → `flip`; `DistanceAndAngleChamferEdgeSet` → `distance_angle` with `reference_face` = the face right of the edge, `isFlipped` → `flip`; `cornerType` `ChamferCornerType`, `MiterCornerType`, `BlendCornerType` → `corner` `chamfer`, `miter`, `blend` (miter and blend matched within 0.5 %) |
-| `ShellFeature` | `shell` | `inputEntities` faces → `faces`, a body → none; `insideThickness`, `outsideThickness`, `isTangentChain`, `shellType` RoundedOffset → `rounded` |
-| `DraftFeature` | | not translated (fallback) |
-| `OffsetFacesFeature` (Press Pull) | `offset_face` | `faces` (one feature per body), `distance` |
-| `DeleteFaceFeature` | `delete_face` | `deletedFaces` by their names (one feature per body); the faces are found among the replay&#x27;s by a point on them |
-| `ReplaceFaceFeature` | `replace_face` | `targetFaces`: a construction plane → `plane`, one face → `face` (a planar face of a body the replay lacks → a fixed plane), all faces of one body or a body → `body`. Dumps do not record the faces replaced (`sourceFaces` or `inputFaces` are read when a dump has them): the history gives them, the faces of the body the next state changed whose points it no longer has on its faces; listed in full with `tangent_chain` false. Matched against the history within 0.5 %; without a history, or with a target the replay lacks (a curved face of a surface body), fallback |
-| `SplitBodyFeature` | `split_body` | `splitBodies` → `bodies`, `splittingTool` → plane / face / body / sketch (a plane the file no longer has comes with the geometry it kept), further tools of the file&#x27;s selection (`splittingTools`) → `more_tools`, `isSplittingToolExtended` → `extend`; IR body names after the step name the pieces |
-| `RemoveFeature` | `remove_body` | `itemToRemove` (a body) → `bodies`; the body leaves the history&#x27;s states from the replay&#x27;s on |
-| `SplitFaceFeature` | | not translated (fallback) |
-| `CombineFeature` | `combine` | `targetBody` → `target`, `toolBodies` → `tools`, `operation` (Join/Cut/IntersectFeatureOperation), `isKeepToolBodies` → `keep_tools` (tools consumed: the history&#x27;s copies of them are left out from the combine&#x27;s state on, mitcad#96); `isNewComponent`: the combine goes into the component the import puts the item in |
-| `MirrorFeature` | `mirror` | `patternEntityType` + `inputEntities` → `objects` (Faces → faces of one body, Features, Bodies; not Occurrences), `mirrorPlane` (origin `XY`/`XZ`/`YZ` → origin plane; other construction planes → a fixed plane from `geometry`; face fingerprint → face), `isCombine` → `combine` (the stream decoder&#x27;s, then the other way as a guess; not given: separate copies, then joined), `patternComputeOption` → `compute` |
-| `RectangularPatternFeature` | `rectangular_pattern` | `directionOne/TwoEntity` → axes (origin X/Y/Z, edge, fixed from `directionOne/Two` when the entity is null or a sketch line), `quantityOne/Two`, `distanceOne/Two`, `isSymmetricInDirectionOne/Two`, `patternDistanceType` (Extent/Spacing), `patternComputeOption`, `suppressedElementsIds` → `suppressed_elements` matched by `outputs.patternElements[].transform`; without directions (the oldest item version, mitcad#74) the history checks guesses: direction one along an origin axis, two across it at 90°, 60° or 120°, both symmetric or not (`core/import/docs/f3d-history.md`). For this and the circular and path patterns, tapped holes among the features come with their threads, then (inferred) without them: a pattern whose copies the file keeps as plain bores (mitcad#733) |
-| `CircularPatternFeature` | `circular_pattern` | `axis` (a sketch circle or arc: the axis through its centre, the line the stream decoder&#x27;s `_f3d_axis` gives where the sketch faces the other way; an axis entity not found: that line), `quantity`, `totalAngle` → `angle`, `isSymmetric`, `patternComputeOption`, `suppressedElementsIds` |
-| `PathPatternFeature` | `path_pattern` | `inputEntities` → `objects`, `path` (one sketch curve → `{&quot;sketch&quot;, &quot;curve&quot;}`, lines and arcs of one sketch → `{&quot;sketch&quot;, &quot;curves&quot;}`; edges are not translated), `quantity`, `distance`, `patternDistanceType`, `startPoint` → `start`, `isFlipDirection` → `flip`, `isOrientationAlongPath` → `along_path`, `isSymmetric`, `patternComputeOption`, `suppressedElementsIds` (mitcad#468). The stream decoder gives the flip, orientation and symmetry, and instead of `startPoint` the patterned objects&#x27; centre → `start_point`; a pattern of features that made no body → `combine` (mitcad#673). Where a flag is not given: the default, then the other way as a guess the history checks ([core/import/docs/f3d-history.md](../../import/docs/f3d-history.md#path-patterns-mitcad468)) |
-| `MoveFeature` | `move` | bodies of `inputEntities`; `transform` (rigid, cm) → `free` matrix, or `moveFeatureDefinition` (`TranslateXYZ`, `TranslateAlongEntity`, `Rotate`, `PointToPoint`, `PointToPosition`) to keep it editable; moves of faces are unsupported |
-| `CopyPasteBody` | `move` with `copy: true` | `sourceBody` (decoded from the file&#x27;s item inputs), an identity `free` move; a cut and paste into another component is not translated, and one whose body the file lost keeps the cached result |
-| Align (not in the API) | `move` (`free`) or `align` | |
-| `ScaleFeature` | `scale` | `inputEntities` (bodies), `point` (origin point → origin, vertex, else fixed), `isUniform`, `scaleFactor`, `xScale`, `yScale`, `zScale` |
-| `Box/Cylinder/Sphere/TorusFeature` | `box`, `cylinder`, `sphere`, `torus` | sizes from `parameters.model` by `createdBy` (`DistanceX` the width and `DistanceY` the length of a box); the placement (not in the API) from the stream decoder: `plane` (the plane or face), `frame` and `placement` (4x4 matrices in cm: the point `p` of the primitive&#x27;s own frame is at `frame * placement * p`; the box&#x27;s width along its x, its length along y, its height along z; the cylinder&#x27;s, sphere&#x27;s and torus&#x27; base or centre at the origin, the axis z), `operation`, `participantBodies`, a torus&#x27; `torusPosition`; the matrices are expressed in the frame MitCad gives the plane (a box whose edges run along it and whose base lies in it, an axis along its normal), a face the replay has not (the history state lacks it) by the replay&#x27;s planar face in the same plane |
-| `SweepFeature` | `sweep` | `profile` → `profiles` (as for extrude), `path` → `path`, `guideRail` → `guide_rail` with `rail_point` `plane` (mitcad#469), `orientation` (Perpendicular/ParallelOrientationType), `twistAngle` → `twist_angle`, `taperAngle` → `taper_angle`, `profileScaling` (SweepProfileScale/Stretch/NoScalingOption) → `profile_scaling`, `distanceOne`/`distanceTwo` → `extent` `partial` unless both 1, `isDirectionFlipped` → `flip` (with a guide rail the other way first; then the other direction where a partial extent or a rail makes it differ), `operation`, `participantBodies`; `guideSurfaces` → `guide_surfaces` (mitcad#157: each face found by its fingerprint, as other face inputs, with every piece of it the replay splits; a `guideRail` given with them is not used; perpendicular only; faces without geometry → fallback); a path or guide surface on another component&#x27;s body → `body_links` (mitcad#161), the sweep in its profile&#x27;s component; a path edge the replay splits → its pieces in order; `extent` FullExtents and `isSolid` false → fallback. From the stream decoder, which gives a profile&#x27;s sketch only and neither `orientation`, `profileScaling` nor `isDirectionFlipped`, the history picks among the sketch&#x27;s regions, `distanceTwo` 0 as none or as given, both directions, perpendicular then parallel (scale, then stretch and none with a rail) |
-| `LoftFeature` | `loft` | `loftSections[]` by `index`: `entity` a profile → `profile`, a face → `face`, a path of a body&#x27;s edges (`PathEntity` items of `BRepEdge`s, or one edge; the section of tangent and smooth conditions) → `face`, the face of that body the edges go round (each of them borders it and it has no others), a sketch point, a construction point or a vertex → `point`; first and last `endCondition`: `LoftFreeEndCondition` → none, `LoftPointSharpEndCondition` → `point_sharp`, `LoftDirectionEndCondition` → `direction` (`angle`, `weight`), `LoftTangentEndCondition` → `tangent`, `LoftSmoothEndCondition` → `smooth`, `LoftPointTangentEndCondition` → `point_tangent` (`weight`); `centerLineOrRails` with `isCenterLine` → `centerline`, else `rails`; `isClosed` → `closed`, `isSolid` false → `surface`; `operation`, `participantBodies` (the IR has no ruled loft). A loft with end conditions or rails is kept when it matches the history within 0.5 % (see [loft](#loft)). A profile without its area (the stream decoder gives its sketch only) is each of the sketch&#x27;s regions in turn, the history picking, at most twelve choices of all sections |
-| `PipeFeature` | `pipe` | `path`, `sectionType` (Circular/Square/TriangularPipeSectionType) → `section`, `sectionSize` → `size`, `isHollow` with `sectionThickness` → `thickness`, `distanceOne`/`distanceTwo` → `extent`, `operation`, `participantBodies`. Without `sectionType` and `isHollow` (the stream decoder): a solid circle first, then hollow with `sectionThickness`, square and triangular, the history picking |
-| `CoilFeature` | `coil` | the sizes (`parameters.model` by `role`), `coilType` (`PitchAndRevolution`, `RevolutionAndHeight`, `PitchAndHeight`, `SpiralCoilType`) → `helix`, `sectionType` → `section`, `sectionPosition` → `section_position`, `isClockwise` (the default is true: a right-handed helix) → `clockwise` (inverted), `angle` → `angle`, `plane`, `frame` and `placement` as for the primitives (the coil must rise along the plane&#x27;s normal and start on its x axis), `operation`, `participantBodies` |
-| `RibFeature`, `WebFeature` | | not translated (fallback): no inputs are recorded besides thickness and depth |
-| `ThreadFeature` | `thread` | `inputCylindricalFaces` (resolved through `point_on_face`) → `faces`; `threadInfo`: `threadType` ISO Metric profile and other metric `M` sizes → `iso_metric`, ANSI Unified → `unified`, BSP Pipe Threads → `whitworth` with `G &lt;size&gt;-&lt;tpi&gt;` → `G &lt;size&gt;`, NPT and ANSI Taper Pipe Threads → `npt`, ISO Taper → `iso_taper` (mitcad#733), others fallback; `threadDesignation` → `designation`, `threadClass` → `class` when MitCad lists it for the face&#x27;s side (else left out), `isRightHanded` → `right_handed`; `isModeled` true → `modeled` with `diameters` from `majorDiameter`, `minorDiameter` and `pitchDiameter` and the `angle` the next history state shows on each face (one `thread` per face; Whitworth and ISO 7-1 fall back); a taper pipe thread (`isTapered`, the stream decoder&#x27;s `_f3d_taper`) takes `diameters` where it starts: the pitch diameter at its small end grown by the taper over its length, the height above and below it, tried first without sizing the faces; `isFullLength` false → `length` (`threadLength`), `offset` (`threadOffset`) and `location` (`threadLocation`, swapped where MitCad&#x27;s cylinder axis runs against the face&#x27;s `geometry.axis`). First with an `offset_face` of each face to the thread&#x27;s major (external) or minor (internal) diameter, as the file sizes threaded faces, and one of each chamfer at the face&#x27;s ends (a cone about its axis from an end circle, narrowing away from a shaft, widening away from a bore) by the radial step times the cosine of its angle to the axis, so that it moves along the radius with the face as in the file (mitcad#335), then with a tube between the two radii (`cylinder`s and `combine`s) cut from or joined to the body, then without |
-| `HoleFeature` tapped (`holeTapType` Tapped) | `hole` + `thread` | the hole with its diameter (then `tappedHoleInfo.minorDiameter`), and a `thread` on `hole&lt;i&gt;.wall` with the size of `tappedHoleInfo` (as for `ThreadFeature`; for `thread.isModeled` modelled with its diameters and the angle the thread&#x27;s state shows on each wall, measured on the hole made alone first, one `thread` per angle, mitcad#733), and for `thread.isFullLength` false `length` and `offset` from the hole&#x27;s start (`low_end`); a taper pipe thread (cosmetic too) with its `diameters` at the start and `low_end` (the hole&#x27;s start, mitcad#733); then the hole without the thread. The stream decoder takes a hole&#x27;s thread from its sub-items, else the thread that names the hole; a modelled or taper pipe thread&#x27;s operations end the hole&#x27;s state |
-| `HoleFeature` | `hole` | `position` (the stream decoder: every point of `_f3d_positions`) on the planar face named by `holePositionDefinition` or through the point, `holeType` Simple/Counterbore/Countersink with `counterboreDiameter`/`Depth` or `countersinkDiameter`/`Angle`, `holeDiameter`, `tipAngle` (180° → `flat`), `extentDefinition` `DistanceExtentDefinition` → `distance`, `ThroughAllExtentDefinition` or `AllExtentDefinition` → `through_all` (others fall back; with the stream decoder&#x27;s `_f3d_through_all` through all first, checked by the history), `isDefaultDirection` false → `flip`; one hole whose `holePositionDefinition` (`PlaneAndOffsetsHolePositionDefinition`) gives two edges and their distances → `face_offsets` first, on a cylindrical face one face and a distance from it → `cylinder_offset` first (mitcad#719), unless the hole they give does not lie where the item&#x27;s state has its hole (points round the inside of its wall in the state&#x27;s material) while the point&#x27;s does: then after the point (mitcad#733); a tapped hole&#x27;s modelled thread is checked against the thread&#x27;s own state (the hole&#x27;s last); without a position, the holes the history shows (tried after the decoded definitions) |
-| `Joint` | `joint` | in the component its occurrence paths start in (`_f3d.context_component`); `occurrenceOne` → `a`, `occurrenceTwo` → `b` (`_f3d.path` of occurrence objects → occurrence uids, occurrences of components of other documents included: they are occurrences of empty components; a level inside one leaves the joint out); each side&#x27;s stored frame (`_f3d.frames`, else `geometryOrOrigin*`) on geometry of the side&#x27;s component that gives it (a joint origin, construction geometry, a circular edge, a planar face or a face of revolution, with a `frame_override` for the rest; on a component of another document its `&quot;origin&quot;`), else a fixed plane; `jointMotion` → `kind` (`slide_axis` by the motion&#x27;s slot), the values the motions have where the file places the occurrences (from the frames, mitcad#87: a joint that cannot hold there is not added), `rotationLimits` → `rz`&#x27;s and `slideLimits` → the slide&#x27;s `limits` where they hold those values (else left out), the values → `position` where the rest value is another; `_f3d.opposed` → `flip`, `angle` → `angle`, `offset` → `offset` (an offset the file stores rounded takes the placements&#x27; value, mitcad#81), `offsetX`/`offsetY` move `b`&#x27;s origin. Kept only where every occurrence stays where it was or goes where the file places it after the item or at the end of its timeline (the occurrences&#x27; `_f3d.placements`, else its last captured position, else its stored transform); else an `as_built_joint` of the placements with a warning ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#joints)) |
-| `AsBuiltJoint` | `as_built_joint` | `occurrenceOne`/`Two` → `a`/`b`, `relative` from the placements at its point of the timeline (`_f3d.placements` checked against them, a warning where they differ), `jointMotion` → `kind`, its motion frame `origin` the recorded frame (on geometry of `b`&#x27;s component, else of `a`&#x27;s, else fixed on `b`), its limits where the recorded placement is the file&#x27;s and they hold 0 (a rest value other than 0 → `position` 0) |
-| `RigidGroup` (an as-built joint of motion type 11) | `rigid_group` | `occurrences` → the occurrences of its component they are or are in (members below the top level and inside components of other documents move with them); with the component&#x27;s own geometry among them, rigid `as_built_joint`s of each to it |
-| `JointOrigin` | `joint_origin` | in the owning component: `geometry` → geometry that gives the frame before `angle` and `offsetZ` (`&quot;origin&quot;` for the component&#x27;s origin point, a face or edge, else a fixed plane), `angle` → `angle`, `offsetZ` → `offset`; checked against the file&#x27;s frame, else that frame fixed |
-| `GroundOccurrence` | | `occurrence` → the occurrence is grounded |
-| `Snapshot` (captured position) | `capture_position` | one per component whose occurrences it places: `positions[]` (`occurrence` paths from the item&#x27;s component, `transform` there; for a captured position of joints&#x27; values, the occurrences whose `_f3d.placements` name it) → each occurrence at its placement in its parent; positions inside components of other documents and of grounded occurrences are left out (`partial`) |
-| `GeometricRelationship` | `constraint_set` | in the component its rows&#x27; paths start in, a row per decoded constraint (`rows[]`): side two → `a`, side one → `b` (a point or an axis on a plane: it → `a`, the plane → `b`); each frame (`_f3d.frames`) on geometry of the component the path ends in that gives its plane, axis, circle or point (nearest the picked point first), else fixed geometry with the frame; on a component of another document fixed geometry there; two planes, a plane and a circle, a point or an axis on a plane, two axes → `align`, two circles → `insert`, a centring → `center` (`a`, `a2`, `b`, `b2`), an angle → `angle`; `flip` and the sign of `offset` (the parameter, negated where MitCad&#x27;s normal is the other way) from the references where the file places the occurrences; rows that do not hold there, sides inside components of other documents and circles on components of other documents are left out with the reason ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#assembly-relationships)) |
-| `TangentRelationship` | `constraint_set` | one `tangent` row between the planar, cylindrical or spherical faces the file&#x27;s points lie on (`flip` where they touch inside); else left out with the reason |
-| Items the stream decoder names by their class only (`ComponentInsert`, `Group`, `FlangeFeature`, ...) | | those without geometry are skipped with what they are, the others are not translated (fallback) with the reason ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#items-without-a-translation)) |
-
-### Folded sheet features &gt; A flange along a straight run
-
-`&quot;run&quot;: true` on a `sheet_flange` of one edge makes its edge the straight
-run of its `boundary`: the boundary and the boundaries before and after it
+flange then names the sketch: <code>&quot;profile&quot;:&quot;F5&quot;</code>.</p>
+<h3>Feature definitions &gt; Profile selections</h3>
+<p>The <code>profiles</code> of extrude, revolve, sweep and helix select an area of
+their sketch (mitcad#199), the same in a preview and in the feature:</p>
+<ul>
+<li>The <code>profile</code> query (<code>sketch</code>, <code>region</code>) gives the region a reference
+means now: <code>sketch</code>, <code>region</code> (its current key: the same key, or the main
+region found when the sketch changed), <code>regions</code> (the current keys of
+every region it means, the main one first: more than one when a change
+split it), <code>exact</code> (the key is the region's own); null when no region
+shares a curve with it. <code>profile_shape</code> (the bridge) draws all of them.</li>
+</ul>
+<h4>Import and export &gt; .f3d import with the timeline &gt; From the dump IR</h4>
+<table>
+<thead>
+<tr>
+<th>IR <code>objectType</code></th>
+<th>MitCad</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FilletFeature</code></td>
+<td><code>fillet</code></td>
+<td>each <code>edgeSets[]</code> item a set: <code>ConstantRadiusFilletEdgeSet</code> → <code>constant</code> (<code>radius</code>), <code>ChordLengthFilletEdgeSet</code> → <code>chord_length</code>, <code>VariableRadiusFilletEdgeSet</code> → <code>variable</code> (<code>startRadius</code>, <code>endRadius</code>; <code>midRadii</code> with <code>midPositions</code> → <code>mid</code>), an asymmetric set (<code>offsetOne</code>, <code>offsetTwo</code>, <code>isFlipped</code>) → <code>asymmetric</code> (<code>distance1</code>, <code>distance2</code>, <code>flip</code>; which face takes which offset is unknown, so the other way round is a guess the history may pick); <code>continuity</code> Curvature (or legacy <code>isG2</code>) → <code>curvature</code> with <code>tangencyWeight</code> → <code>tangency_weight</code>; <code>isTangentChain</code> → <code>tangent_chain</code>; <code>isRollingBallCorner</code> → <code>rolling_ball_corners</code>; entities that are faces → <code>faces</code>, a feature → its faces. G2, asymmetric and mid radius sets and setback corners follow MitCad's own conventions, so they are matched against the history within 0.5 %; what the kernel cannot build falls back</td>
+</tr>
+<tr>
+<td><code>ChamferFeature</code></td>
+<td><code>chamfer</code></td>
+<td><code>EqualDistanceChamferEdgeSet</code> → <code>equal_distance</code>; <code>TwoDistancesChamferEdgeSet</code> → <code>two_distances</code> with <code>reference_face</code> = the face left of each edge (sets split by face), <code>isFlipped</code> → <code>flip</code>; <code>DistanceAndAngleChamferEdgeSet</code> → <code>distance_angle</code> with <code>reference_face</code> = the face right of the edge, <code>isFlipped</code> → <code>flip</code>; <code>cornerType</code> <code>ChamferCornerType</code>, <code>MiterCornerType</code>, <code>BlendCornerType</code> → <code>corner</code> <code>chamfer</code>, <code>miter</code>, <code>blend</code> (miter and blend matched within 0.5 %)</td>
+</tr>
+<tr>
+<td><code>ShellFeature</code></td>
+<td><code>shell</code></td>
+<td><code>inputEntities</code> faces → <code>faces</code>, a body → none; <code>insideThickness</code>, <code>outsideThickness</code>, <code>isTangentChain</code>, <code>shellType</code> RoundedOffset → <code>rounded</code></td>
+</tr>
+<tr>
+<td><code>DraftFeature</code></td>
+<td></td>
+<td>not translated (fallback)</td>
+</tr>
+<tr>
+<td><code>OffsetFacesFeature</code> (Press Pull)</td>
+<td><code>offset_face</code></td>
+<td><code>faces</code> (one feature per body), <code>distance</code></td>
+</tr>
+<tr>
+<td><code>DeleteFaceFeature</code></td>
+<td><code>delete_face</code></td>
+<td><code>deletedFaces</code> by their names (one feature per body); the faces are found among the replay's by a point on them</td>
+</tr>
+<tr>
+<td><code>ReplaceFaceFeature</code></td>
+<td><code>replace_face</code></td>
+<td><code>targetFaces</code>: a construction plane → <code>plane</code>, one face → <code>face</code> (a planar face of a body the replay lacks → a fixed plane), all faces of one body or a body → <code>body</code>. Dumps do not record the faces replaced (<code>sourceFaces</code> or <code>inputFaces</code> are read when a dump has them): the history gives them, the faces of the body the next state changed whose points it no longer has on its faces; listed in full with <code>tangent_chain</code> false. Matched against the history within 0.5 %; without a history, or with a target the replay lacks (a curved face of a surface body), fallback</td>
+</tr>
+<tr>
+<td><code>SplitBodyFeature</code></td>
+<td><code>split_body</code></td>
+<td><code>splitBodies</code> → <code>bodies</code>, <code>splittingTool</code> → plane / face / body / sketch (a plane the file no longer has comes with the geometry it kept), further tools of the file's selection (<code>splittingTools</code>) → <code>more_tools</code>, <code>isSplittingToolExtended</code> → <code>extend</code>; IR body names after the step name the pieces</td>
+</tr>
+<tr>
+<td><code>RemoveFeature</code></td>
+<td><code>remove_body</code></td>
+<td><code>itemToRemove</code> (a body) → <code>bodies</code>; the body leaves the history's states from the replay's on</td>
+</tr>
+<tr>
+<td><code>SplitFaceFeature</code></td>
+<td></td>
+<td>not translated (fallback)</td>
+</tr>
+<tr>
+<td><code>CombineFeature</code></td>
+<td><code>combine</code></td>
+<td><code>targetBody</code> → <code>target</code>, <code>toolBodies</code> → <code>tools</code>, <code>operation</code> (Join/Cut/IntersectFeatureOperation), <code>isKeepToolBodies</code> → <code>keep_tools</code> (tools consumed: the history's copies of them are left out from the combine's state on, mitcad#96); <code>isNewComponent</code>: the combine goes into the component the import puts the item in</td>
+</tr>
+<tr>
+<td><code>MirrorFeature</code></td>
+<td><code>mirror</code></td>
+<td><code>patternEntityType</code> + <code>inputEntities</code> → <code>objects</code> (Faces → faces of one body, Features, Bodies; not Occurrences), <code>mirrorPlane</code> (origin <code>XY</code>/<code>XZ</code>/<code>YZ</code> → origin plane; other construction planes → a fixed plane from <code>geometry</code>; face fingerprint → face), <code>isCombine</code> → <code>combine</code> (the stream decoder's, then the other way as a guess; not given: separate copies, then joined), <code>patternComputeOption</code> → <code>compute</code></td>
+</tr>
+<tr>
+<td><code>RectangularPatternFeature</code></td>
+<td><code>rectangular_pattern</code></td>
+<td><code>directionOne/TwoEntity</code> → axes (origin X/Y/Z, edge, fixed from <code>directionOne/Two</code> when the entity is null or a sketch line), <code>quantityOne/Two</code>, <code>distanceOne/Two</code>, <code>isSymmetricInDirectionOne/Two</code>, <code>patternDistanceType</code> (Extent/Spacing), <code>patternComputeOption</code>, <code>suppressedElementsIds</code> → <code>suppressed_elements</code> matched by <code>outputs.patternElements[].transform</code>; without directions (the oldest item version, mitcad#74) the history checks guesses: direction one along an origin axis, two across it at 90°, 60° or 120°, both symmetric or not (<code>core/import/docs/f3d-history.md</code>). For this and the circular and path patterns, tapped holes among the features come with their threads, then (inferred) without them: a pattern whose copies the file keeps as plain bores (mitcad#733)</td>
+</tr>
+<tr>
+<td><code>CircularPatternFeature</code></td>
+<td><code>circular_pattern</code></td>
+<td><code>axis</code> (a sketch circle or arc: the axis through its centre, the line the stream decoder's <code>_f3d_axis</code> gives where the sketch faces the other way; an axis entity not found: that line), <code>quantity</code>, <code>totalAngle</code> → <code>angle</code>, <code>isSymmetric</code>, <code>patternComputeOption</code>, <code>suppressedElementsIds</code></td>
+</tr>
+<tr>
+<td><code>PathPatternFeature</code></td>
+<td><code>path_pattern</code></td>
+<td><code>inputEntities</code> → <code>objects</code>, <code>path</code> (one sketch curve → <code>{&quot;sketch&quot;, &quot;curve&quot;}</code>, lines and arcs of one sketch → <code>{&quot;sketch&quot;, &quot;curves&quot;}</code>; edges are not translated), <code>quantity</code>, <code>distance</code>, <code>patternDistanceType</code>, <code>startPoint</code> → <code>start</code>, <code>isFlipDirection</code> → <code>flip</code>, <code>isOrientationAlongPath</code> → <code>along_path</code>, <code>isSymmetric</code>, <code>patternComputeOption</code>, <code>suppressedElementsIds</code> (mitcad#468). The stream decoder gives the flip, orientation and symmetry, and instead of <code>startPoint</code> the patterned objects' centre → <code>start_point</code>; a pattern of features that made no body → <code>combine</code> (mitcad#673). Where a flag is not given: the default, then the other way as a guess the history checks (<a href="../../import/docs/f3d-history.md#path-patterns-mitcad468">core/import/docs/f3d-history.md</a>)</td>
+</tr>
+<tr>
+<td><code>MoveFeature</code></td>
+<td><code>move</code></td>
+<td>bodies of <code>inputEntities</code>; <code>transform</code> (rigid, cm) → <code>free</code> matrix, or <code>moveFeatureDefinition</code> (<code>TranslateXYZ</code>, <code>TranslateAlongEntity</code>, <code>Rotate</code>, <code>PointToPoint</code>, <code>PointToPosition</code>) to keep it editable; moves of faces are unsupported</td>
+</tr>
+<tr>
+<td><code>CopyPasteBody</code></td>
+<td><code>move</code> with <code>copy: true</code></td>
+<td><code>sourceBody</code> (decoded from the file's item inputs), an identity <code>free</code> move; a cut and paste into another component is not translated, and one whose body the file lost keeps the cached result</td>
+</tr>
+<tr>
+<td>Align (not in the API)</td>
+<td><code>move</code> (<code>free</code>) or <code>align</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ScaleFeature</code></td>
+<td><code>scale</code></td>
+<td><code>inputEntities</code> (bodies), <code>point</code> (origin point → origin, vertex, else fixed), <code>isUniform</code>, <code>scaleFactor</code>, <code>xScale</code>, <code>yScale</code>, <code>zScale</code></td>
+</tr>
+<tr>
+<td><code>Box/Cylinder/Sphere/TorusFeature</code></td>
+<td><code>box</code>, <code>cylinder</code>, <code>sphere</code>, <code>torus</code></td>
+<td>sizes from <code>parameters.model</code> by <code>createdBy</code> (<code>DistanceX</code> the width and <code>DistanceY</code> the length of a box); the placement (not in the API) from the stream decoder: <code>plane</code> (the plane or face), <code>frame</code> and <code>placement</code> (4x4 matrices in cm: the point <code>p</code> of the primitive's own frame is at <code>frame * placement * p</code>; the box's width along its x, its length along y, its height along z; the cylinder's, sphere's and torus' base or centre at the origin, the axis z), <code>operation</code>, <code>participantBodies</code>, a torus' <code>torusPosition</code>; the matrices are expressed in the frame MitCad gives the plane (a box whose edges run along it and whose base lies in it, an axis along its normal), a face the replay has not (the history state lacks it) by the replay's planar face in the same plane</td>
+</tr>
+<tr>
+<td><code>SweepFeature</code></td>
+<td><code>sweep</code></td>
+<td><code>profile</code> → <code>profiles</code> (as for extrude), <code>path</code> → <code>path</code>, <code>guideRail</code> → <code>guide_rail</code> with <code>rail_point</code> <code>plane</code> (mitcad#469), <code>orientation</code> (Perpendicular/ParallelOrientationType), <code>twistAngle</code> → <code>twist_angle</code>, <code>taperAngle</code> → <code>taper_angle</code>, <code>profileScaling</code> (SweepProfileScale/Stretch/NoScalingOption) → <code>profile_scaling</code>, <code>distanceOne</code>/<code>distanceTwo</code> → <code>extent</code> <code>partial</code> unless both 1, <code>isDirectionFlipped</code> → <code>flip</code> (with a guide rail the other way first; then the other direction where a partial extent or a rail makes it differ), <code>operation</code>, <code>participantBodies</code>; <code>guideSurfaces</code> → <code>guide_surfaces</code> (mitcad#157: each face found by its fingerprint, as other face inputs, with every piece of it the replay splits; a <code>guideRail</code> given with them is not used; perpendicular only; faces without geometry → fallback); a path or guide surface on another component's body → <code>body_links</code> (mitcad#161), the sweep in its profile's component; a path edge the replay splits → its pieces in order; <code>extent</code> FullExtents and <code>isSolid</code> false → fallback. From the stream decoder, which gives a profile's sketch only and neither <code>orientation</code>, <code>profileScaling</code> nor <code>isDirectionFlipped</code>, the history picks among the sketch's regions, <code>distanceTwo</code> 0 as none or as given, both directions, perpendicular then parallel (scale, then stretch and none with a rail)</td>
+</tr>
+<tr>
+<td><code>LoftFeature</code></td>
+<td><code>loft</code></td>
+<td><code>loftSections[]</code> by <code>index</code>: <code>entity</code> a profile → <code>profile</code>, a face → <code>face</code>, a path of a body's edges (<code>PathEntity</code> items of <code>BRepEdge</code>s, or one edge; the section of tangent and smooth conditions) → <code>face</code>, the face of that body the edges go round (each of them borders it and it has no others), a sketch point, a construction point or a vertex → <code>point</code>; first and last <code>endCondition</code>: <code>LoftFreeEndCondition</code> → none, <code>LoftPointSharpEndCondition</code> → <code>point_sharp</code>, <code>LoftDirectionEndCondition</code> → <code>direction</code> (<code>angle</code>, <code>weight</code>), <code>LoftTangentEndCondition</code> → <code>tangent</code>, <code>LoftSmoothEndCondition</code> → <code>smooth</code>, <code>LoftPointTangentEndCondition</code> → <code>point_tangent</code> (<code>weight</code>); <code>centerLineOrRails</code> with <code>isCenterLine</code> → <code>centerline</code>, else <code>rails</code>; <code>isClosed</code> → <code>closed</code>, <code>isSolid</code> false → <code>surface</code>; <code>operation</code>, <code>participantBodies</code> (the IR has no ruled loft). A loft with end conditions or rails is kept when it matches the history within 0.5 % (see <a href="#loft">loft</a>). A profile without its area (the stream decoder gives its sketch only) is each of the sketch's regions in turn, the history picking, at most twelve choices of all sections</td>
+</tr>
+<tr>
+<td><code>PipeFeature</code></td>
+<td><code>pipe</code></td>
+<td><code>path</code>, <code>sectionType</code> (Circular/Square/TriangularPipeSectionType) → <code>section</code>, <code>sectionSize</code> → <code>size</code>, <code>isHollow</code> with <code>sectionThickness</code> → <code>thickness</code>, <code>distanceOne</code>/<code>distanceTwo</code> → <code>extent</code>, <code>operation</code>, <code>participantBodies</code>. Without <code>sectionType</code> and <code>isHollow</code> (the stream decoder): a solid circle first, then hollow with <code>sectionThickness</code>, square and triangular, the history picking</td>
+</tr>
+<tr>
+<td><code>CoilFeature</code></td>
+<td><code>coil</code></td>
+<td>the sizes (<code>parameters.model</code> by <code>role</code>), <code>coilType</code> (<code>PitchAndRevolution</code>, <code>RevolutionAndHeight</code>, <code>PitchAndHeight</code>, <code>SpiralCoilType</code>) → <code>helix</code>, <code>sectionType</code> → <code>section</code>, <code>sectionPosition</code> → <code>section_position</code>, <code>isClockwise</code> (the default is true: a right-handed helix) → <code>clockwise</code> (inverted), <code>angle</code> → <code>angle</code>, <code>plane</code>, <code>frame</code> and <code>placement</code> as for the primitives (the coil must rise along the plane's normal and start on its x axis), <code>operation</code>, <code>participantBodies</code></td>
+</tr>
+<tr>
+<td><code>RibFeature</code>, <code>WebFeature</code></td>
+<td></td>
+<td>not translated (fallback): no inputs are recorded besides thickness and depth</td>
+</tr>
+<tr>
+<td><code>ThreadFeature</code></td>
+<td><code>thread</code></td>
+<td><code>inputCylindricalFaces</code> (resolved through <code>point_on_face</code>) → <code>faces</code>; <code>threadInfo</code>: <code>threadType</code> ISO Metric profile and other metric <code>M</code> sizes → <code>iso_metric</code>, ANSI Unified → <code>unified</code>, BSP Pipe Threads → <code>whitworth</code> with <code>G &lt;size&gt;-&lt;tpi&gt;</code> → <code>G &lt;size&gt;</code>, NPT and ANSI Taper Pipe Threads → <code>npt</code>, ISO Taper → <code>iso_taper</code> (mitcad#733), others fallback; <code>threadDesignation</code> → <code>designation</code>, <code>threadClass</code> → <code>class</code> when MitCad lists it for the face's side (else left out), <code>isRightHanded</code> → <code>right_handed</code>; <code>isModeled</code> true → <code>modeled</code> with <code>diameters</code> from <code>majorDiameter</code>, <code>minorDiameter</code> and <code>pitchDiameter</code> and the <code>angle</code> the next history state shows on each face (one <code>thread</code> per face; Whitworth and ISO 7-1 fall back); a taper pipe thread (<code>isTapered</code>, the stream decoder's <code>_f3d_taper</code>) takes <code>diameters</code> where it starts: the pitch diameter at its small end grown by the taper over its length, the height above and below it, tried first without sizing the faces; <code>isFullLength</code> false → <code>length</code> (<code>threadLength</code>), <code>offset</code> (<code>threadOffset</code>) and <code>location</code> (<code>threadLocation</code>, swapped where MitCad's cylinder axis runs against the face's <code>geometry.axis</code>). First with an <code>offset_face</code> of each face to the thread's major (external) or minor (internal) diameter, as the file sizes threaded faces, and one of each chamfer at the face's ends (a cone about its axis from an end circle, narrowing away from a shaft, widening away from a bore) by the radial step times the cosine of its angle to the axis, so that it moves along the radius with the face as in the file (mitcad#335), then with a tube between the two radii (<code>cylinder</code>s and <code>combine</code>s) cut from or joined to the body, then without</td>
+</tr>
+<tr>
+<td><code>HoleFeature</code> tapped (<code>holeTapType</code> Tapped)</td>
+<td><code>hole</code> + <code>thread</code></td>
+<td>the hole with its diameter (then <code>tappedHoleInfo.minorDiameter</code>), and a <code>thread</code> on <code>hole&lt;i&gt;.wall</code> with the size of <code>tappedHoleInfo</code> (as for <code>ThreadFeature</code>; for <code>thread.isModeled</code> modelled with its diameters and the angle the thread's state shows on each wall, measured on the hole made alone first, one <code>thread</code> per angle, mitcad#733), and for <code>thread.isFullLength</code> false <code>length</code> and <code>offset</code> from the hole's start (<code>low_end</code>); a taper pipe thread (cosmetic too) with its <code>diameters</code> at the start and <code>low_end</code> (the hole's start, mitcad#733); then the hole without the thread. The stream decoder takes a hole's thread from its sub-items, else the thread that names the hole; a modelled or taper pipe thread's operations end the hole's state</td>
+</tr>
+<tr>
+<td><code>HoleFeature</code></td>
+<td><code>hole</code></td>
+<td><code>position</code> (the stream decoder: every point of <code>_f3d_positions</code>) on the planar face named by <code>holePositionDefinition</code> or through the point, <code>holeType</code> Simple/Counterbore/Countersink with <code>counterboreDiameter</code>/<code>Depth</code> or <code>countersinkDiameter</code>/<code>Angle</code>, <code>holeDiameter</code>, <code>tipAngle</code> (180° → <code>flat</code>), <code>extentDefinition</code> <code>DistanceExtentDefinition</code> → <code>distance</code>, <code>ThroughAllExtentDefinition</code> or <code>AllExtentDefinition</code> → <code>through_all</code> (others fall back; with the stream decoder's <code>_f3d_through_all</code> through all first, checked by the history), <code>isDefaultDirection</code> false → <code>flip</code>; one hole whose <code>holePositionDefinition</code> (<code>PlaneAndOffsetsHolePositionDefinition</code>) gives two edges and their distances → <code>face_offsets</code> first, on a cylindrical face one face and a distance from it → <code>cylinder_offset</code> first (mitcad#719), unless the hole they give does not lie where the item's state has its hole (points round the inside of its wall in the state's material) while the point's does: then after the point (mitcad#733); a tapped hole's modelled thread is checked against the thread's own state (the hole's last); without a position, the holes the history shows (tried after the decoded definitions)</td>
+</tr>
+<tr>
+<td><code>Joint</code></td>
+<td><code>joint</code></td>
+<td>in the component its occurrence paths start in (<code>_f3d.context_component</code>); <code>occurrenceOne</code> → <code>a</code>, <code>occurrenceTwo</code> → <code>b</code> (<code>_f3d.path</code> of occurrence objects → occurrence uids, occurrences of components of other documents included: they are occurrences of empty components; a level inside one leaves the joint out); each side's stored frame (<code>_f3d.frames</code>, else <code>geometryOrOrigin*</code>) on geometry of the side's component that gives it (a joint origin, construction geometry, a circular edge, a planar face or a face of revolution, with a <code>frame_override</code> for the rest; on a component of another document its <code>&quot;origin&quot;</code>), else a fixed plane; <code>jointMotion</code> → <code>kind</code> (<code>slide_axis</code> by the motion's slot), the values the motions have where the file places the occurrences (from the frames, mitcad#87: a joint that cannot hold there is not added), <code>rotationLimits</code> → <code>rz</code>'s and <code>slideLimits</code> → the slide's <code>limits</code> where they hold those values (else left out), the values → <code>position</code> where the rest value is another; <code>_f3d.opposed</code> → <code>flip</code>, <code>angle</code> → <code>angle</code>, <code>offset</code> → <code>offset</code> (an offset the file stores rounded takes the placements' value, mitcad#81), <code>offsetX</code>/<code>offsetY</code> move <code>b</code>'s origin. Kept only where every occurrence stays where it was or goes where the file places it after the item or at the end of its timeline (the occurrences' <code>_f3d.placements</code>, else its last captured position, else its stored transform); else an <code>as_built_joint</code> of the placements with a warning (<a href="../../import/docs/f3d-components.md#joints">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+<tr>
+<td><code>AsBuiltJoint</code></td>
+<td><code>as_built_joint</code></td>
+<td><code>occurrenceOne</code>/<code>Two</code> → <code>a</code>/<code>b</code>, <code>relative</code> from the placements at its point of the timeline (<code>_f3d.placements</code> checked against them, a warning where they differ), <code>jointMotion</code> → <code>kind</code>, its motion frame <code>origin</code> the recorded frame (on geometry of <code>b</code>'s component, else of <code>a</code>'s, else fixed on <code>b</code>), its limits where the recorded placement is the file's and they hold 0 (a rest value other than 0 → <code>position</code> 0)</td>
+</tr>
+<tr>
+<td><code>RigidGroup</code> (an as-built joint of motion type 11)</td>
+<td><code>rigid_group</code></td>
+<td><code>occurrences</code> → the occurrences of its component they are or are in (members below the top level and inside components of other documents move with them); with the component's own geometry among them, rigid <code>as_built_joint</code>s of each to it</td>
+</tr>
+<tr>
+<td><code>JointOrigin</code></td>
+<td><code>joint_origin</code></td>
+<td>in the owning component: <code>geometry</code> → geometry that gives the frame before <code>angle</code> and <code>offsetZ</code> (<code>&quot;origin&quot;</code> for the component's origin point, a face or edge, else a fixed plane), <code>angle</code> → <code>angle</code>, <code>offsetZ</code> → <code>offset</code>; checked against the file's frame, else that frame fixed</td>
+</tr>
+<tr>
+<td><code>GroundOccurrence</code></td>
+<td></td>
+<td><code>occurrence</code> → the occurrence is grounded</td>
+</tr>
+<tr>
+<td><code>Snapshot</code> (captured position)</td>
+<td><code>capture_position</code></td>
+<td>one per component whose occurrences it places: <code>positions[]</code> (<code>occurrence</code> paths from the item's component, <code>transform</code> there; for a captured position of joints' values, the occurrences whose <code>_f3d.placements</code> name it) → each occurrence at its placement in its parent; positions inside components of other documents and of grounded occurrences are left out (<code>partial</code>)</td>
+</tr>
+<tr>
+<td><code>GeometricRelationship</code></td>
+<td><code>constraint_set</code></td>
+<td>in the component its rows' paths start in, a row per decoded constraint (<code>rows[]</code>): side two → <code>a</code>, side one → <code>b</code> (a point or an axis on a plane: it → <code>a</code>, the plane → <code>b</code>); each frame (<code>_f3d.frames</code>) on geometry of the component the path ends in that gives its plane, axis, circle or point (nearest the picked point first), else fixed geometry with the frame; on a component of another document fixed geometry there; two planes, a plane and a circle, a point or an axis on a plane, two axes → <code>align</code>, two circles → <code>insert</code>, a centring → <code>center</code> (<code>a</code>, <code>a2</code>, <code>b</code>, <code>b2</code>), an angle → <code>angle</code>; <code>flip</code> and the sign of <code>offset</code> (the parameter, negated where MitCad's normal is the other way) from the references where the file places the occurrences; rows that do not hold there, sides inside components of other documents and circles on components of other documents are left out with the reason (<a href="../../import/docs/f3d-components.md#assembly-relationships">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+<tr>
+<td><code>TangentRelationship</code></td>
+<td><code>constraint_set</code></td>
+<td>one <code>tangent</code> row between the planar, cylindrical or spherical faces the file's points lie on (<code>flip</code> where they touch inside); else left out with the reason</td>
+</tr>
+<tr>
+<td>Items the stream decoder names by their class only (<code>ComponentInsert</code>, <code>Group</code>, <code>FlangeFeature</code>, ...)</td>
+<td></td>
+<td>those without geometry are skipped with what they are, the others are not translated (fallback) with the reason (<a href="../../import/docs/f3d-components.md#items-without-a-translation">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Folded sheet features &gt; A flange along a straight run</h3>
+<p><code>&quot;run&quot;: true</code> on a <code>sheet_flange</code> of one edge makes its edge the straight
+run of its <code>boundary</code>: the boundary and the boundaries before and after it
 in its loop that continue it in a line and are joined to no other domain (a
 face over collinear sketch lines has a wall per line). The flange is then
 one bend and one wall along the whole run, its offsets and width measured
-along the run (a width from the run&#x27;s middle), the face cut back along all
-of it, as on a body whose edge there is one (the `.f3d` import&#x27;s flange on
+along the run (a width from the run's middle), the face cut back along all
+of it, as on a body whose edge there is one (the <code>.f3d</code> import's flange on
 such an edge). A run that is the boundary alone is the plain flange. It is
-refused with `boundaries`, a corner gap or miters, a `profile`, and at
-position `edge` (the bend needs a setback line to cut back to). Left out it
-is false and not written.
-
-`&quot;relieve_ends&quot;: true` (mitcad#2117) gives a flange over its whole boundary
-(no `offsets`, `width` or `profile`) the bend relief at each end where the
+refused with <code>boundaries</code>, a corner gap or miters, a <code>profile</code>, and at
+position <code>edge</code> (the bend needs a setback line to cut back to). Left out it
+is false and not written.</p>
+<p><code>&quot;relieve_ends&quot;: true</code> (mitcad#2117) gives a flange over its whole boundary
+(no <code>offsets</code>, <code>width</code> or <code>profile</code>) the bend relief at each end where the
 panel goes on along the bend line (the outline turns away from the material
 there, a concave corner, or goes on straight past the end): that end is
-an offset end of the relief&#x27;s width, the relief cut there as at any offset
+an offset end of the relief's width, the relief cut there as at any offset
 end, so the bend never meets unbent material. Ends at convex corners stay
-whole. The `.f3d` import sets it on its edge flanges (their bend relief).
-Left out it is false and not written.
-
-### Folded sheet features &gt; A flange on several edges
-
-`corner_gap` (a length, expression allowed) is the gap at the corners;
-left out it is the sheet&#x27;s thickness. Where a corner shortens a bend, the
-face beside it is cut back to the bend&#x27;s tangent line up to the edge&#x27;s
-end (generated curves `70` to `73` at the edge&#x27;s start and `80` to `83`
-at its end, plus `100 k`), across a bend there as a flange&#x27;s trim goes on
-through it (mitcad#211); the wall runs on past its bend&#x27;s end (its root
-there free: curves `55` before, `56` after the bend) to the miter, also
-beyond the edge&#x27;s end where the corner lets it (a hopper&#x27;s walls leaning
-outward), the miter&#x27;s edge the curve `58` at the edge&#x27;s start and `59` at
+whole. The <code>.f3d</code> import sets it on its edge flanges (their bend relief).
+Left out it is false and not written.</p>
+<h3>Folded sheet features &gt; A flange on several edges</h3>
+<p><code>corner_gap</code> (a length, expression allowed) is the gap at the corners;
+left out it is the sheet's thickness. Where a corner shortens a bend, the
+face beside it is cut back to the bend's tangent line up to the edge's
+end (generated curves <code>70</code> to <code>73</code> at the edge's start and <code>80</code> to <code>83</code>
+at its end, plus <code>100 k</code>), across a bend there as a flange's trim goes on
+through it (mitcad#211); the wall runs on past its bend's end (its root
+there free: curves <code>55</code> before, <code>56</code> after the bend) to the miter, also
+beyond the edge's end where the corner lets it (a hopper's walls leaning
+outward), the miter's edge the curve <code>58</code> at the edge's start and <code>59</code> at
 its end. A free end of the flange that meets an existing flange of the
-sheet across a bend ends `corner_gap` short of that flange&#x27;s wall, which
-is never cut (mitcad#1877); a single-edge flange with `corner_gap` does
-the same. The end lies at an end of a bend&#x27;s tangent line (on either
+sheet across a bend ends <code>corner_gap</code> short of that flange's wall, which
+is never cut (mitcad#1877); a single-edge flange with <code>corner_gap</code> does
+the same. The end lies at an end of a bend's tangent line (on either
 side of the bend), and across the bend lies either a wall of another
-flange (the end lies where that flange&#x27;s bend starts, or on the far side
-of a bend from a flange&#x27;s wall): that wall runs past, and this flange&#x27;s
-wall and bend keep `corner_gap` short of its surface; or a panel with
+flange (the end lies where that flange's bend starts, or on the far side
+of a bend from a flange's wall): that wall runs past, and this flange's
+wall and bend keep <code>corner_gap</code> short of its surface; or a panel with
 another flange on the edge that meets this end across the bend (its bend
-ends across from the end, at most that flange&#x27;s setback away, where its
-trim cut the bend across back): this flange keeps `corner_gap` short of
-that flange&#x27;s wall, and where the two walls lie in one plane (or touch
-face to face) short of the plane square to that flange&#x27;s edge through
+ends across from the end, at most that flange's setback away, where its
+trim cut the bend across back): this flange keeps <code>corner_gap</code> short of
+that flange's wall, and where the two walls lie in one plane (or touch
+face to face) short of the plane square to that flange's edge through
 the farthest its wall and bend reach towards this end; walls in one plane
 need a gap above 0, else the flange is refused in words. A flange on
-several edges, or with a `corner_gap`, covers each edge whole with a plain wall: `profile`, `hem`,
-`corner`, `offsets` and `width` are refused, as are Position `edge` and a
+several edges, or with a <code>corner_gap</code>, covers each edge whole with a plain wall: <code>profile</code>, <code>hem</code>,
+<code>corner</code>, <code>offsets</code> and <code>width</code> are refused, as are Position <code>edge</code> and a
 length that leaves no wall. Every edit of the edges, the faces they lie
 on, the length, angle, radius or position recomputes the miters; Unfold
 and the Flat Pattern develop the walls with their gaps. At a corner
 across a recorded gap the walls are mitred exactly as at a touching
-corner: Miter, `corner_miters`, `corner_gap`, a negative `angle` (Flip)
+corner: Miter, <code>corner_miters</code>, <code>corner_gap</code>, a negative <code>angle</code> (Flip)
 and every Position work unchanged, and each new wall and bend stays on its
-side of the corner&#x27;s bisecting plane, clear of the gap&#x27;s other panel. Walls that still
-meet are refused naming the flanges (`sheet walls SheetFlange3 and
-SheetFlange3 (wall 2) pass through each other. Make the Corner Gap
-larger, or change the flange&#x27;s angle, length or position so that its
-walls clear each other at the corners.`).
-
-### BUILD: profile assemblies &gt; Commands
-
-- A click on a side (`at.geometry` a face, `at.point`) of a profile
-  placed standing on its end (a part with `build.length`, role
-  `profile`) takes the side&#x27;s middle where the click is nearer its
-  centre line than any slot&#x27;s, else the nearest slot as before; with no
-  `at.point`, or as near a slot as the middle, the slot. Other parts (a
-  slider, a nut, a bracket) take the nearest slot.
-
-### BUILD: timber construction &gt; Lists
-
-`build_cut_list` (a design without timber answers exactly as before):
-
-- With profiled boards (*Profiled boards* below) the answer adds
-  `profiled: true` and `totals.area`, and every row `profile`, `cover`
-  and `area` (null for other rows).
-
-### BUILD: timber construction &gt; Profiled boards
-
-Tongue and groove boards, shiplap and feather-edge cladding and deck boards
-(mitcad#477; `build/profiled.rs`, tests `build/profiled_tests.rs`) are
-timber members with a `board` block (docs/libraries.md, *Timber parts*):
-
-- `profile`: `tongue_and_groove`, `shiplap`, `feather_edge` or `deck`;
-  `cover` the width a board covers in a row (a deck board&#x27;s: its width,
-  when left out); `area` the section&#x27;s area in mm²; `tongue`, `overlap`,
-  `edge_radius` and `grooves` the sizes of its joint or edges (a row&#x27;s own
-  through `build.rows`). The section&#x27;s box lies as any member&#x27;s (centred,
-  `section.width` its full width along X, the thickness along Y), its
-  visible face towards +Y.
-
-- **Against another board.** `build_place` with `at.geometry` a board&#x27;s
-  `tongue` frame mates the new board&#x27;s `groove` there (its `tongue` in a
-  `groove` frame): a `rigid` joint, flipped, so the new board lies beside
-  it the cover width on, tongue into groove, its ends level (its length as
-  `length` gives). The profiles must match: both boards of one `profile`
-  and thickness, with the same tongue (length and thickness) or overlap
-  within 0.01 mm; otherwise refused (`the profiles do not match: the
-  tongues of &lt;new&gt; and &lt;target&gt; differ`). The answer&#x27;s `place` is `frame`.
-
-- **Lists.** A profiled board&#x27;s `mass` and `volume` come from its
-  `board.area`. With profiled boards the cut list adds `profiled: true`,
-  each row `profile`, `cover` (mm) and `area` (m², the area covered: the
-  cover width × length × quantity; a ripped board covers what is left of
-  it up to its cover width), and `totals.area`. `build_parts` gives each
-  part&#x27;s `board`.
-
-## Motion links
-
-| `coupling` | Fields | `b` follows `a` |
-|---|---|---|
-| `ratio` | `ratio` (unitless, not zero) | `b = ratio · a + offset` (mm or radians each) |
-| `gear` | `ra`, `rb` (sizes), `internal` | two turns: `b = −(ra / rb) · a + offset` (`+` for an internal, ring gear) |
-| `rack_pinion` | `radius` (a size) | a turn and a slide, either way round: the slide travels `radius` per radian |
-| `screw` | `lead` (a size) | a turn and a slide (a cylindrical joint&#x27;s own two, or a revolute joint and a slider): `lead` per turn |
-| `cam` | `profile`, `follower`, `tip` | the follower rides the cam&#x27;s profile (below) |
-
-- **Cam:** `a` is a revolute joint (the cam), `b` a slider (a translating
-  follower) or a revolute joint (an oscillating one). `profile` is a joint
-  origin on the side of `a` that turns: a planar face (its outer boundary)
-  or curves of a sketch (`{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [...]}`: the profile
-  they bound, the one sharing most of them, the largest with none). In the
-  cam&#x27;s fixed frame (the other side&#x27;s frame) the profile lies square to
-  the axis and turns by a&#x27;s value. The follower&#x27;s guide is the side of
-  `b` on the part the cam turns against (else `b`&#x27;s own side `b`); a
-  translating follower comes along its slide axis through its tip, from
-  the side of the cam&#x27;s axis its tip is on now; an oscillating one swings
-  about its axis (along the cam&#x27;s) from its arm pointing away from the
-  cam&#x27;s axis, toward the cam the way its arm is turned now. `follower`:
-  `{&quot;type&quot;: &quot;knife&quot;}` (default), `{&quot;type&quot;: &quot;roller&quot;, &quot;radius&quot;: &lt;size&gt;}`
-  or `{&quot;type&quot;: &quot;flat&quot;}` (a sliding follower only). `tip`: the knife&#x27;s
-  point or the roller&#x27;s centre on the follower (a joint origin; a roller
-  picked by its round face is its own tip); without it a sliding follower&#x27;s
-  tip is its joint frame&#x27;s origin; a swinging one needs it. Over one turn
-  of the cam the follower stands where it first touches the profile (360
-  samples, followed sample by sample for a swinging one; a jump off the
-  profile is refused), its value there with its tip where it is now along
-  its line (or arm): it touches the cam, `offset` added. Between samples a
-  monotone cubic.
-
-## Pulleys
-
-| Field | Value |
-|---|---|
-| `kind` | `toothed` (a pulley), `idler` (smooth, for the belt&#x27;s back or as a tensioner), `toothed_idler` (teeth on a bearing bore) |
-| `profile` | `gt2_2mm`, `gt2_3mm`, `htd_3m`, `htd_5m`, `t5`, `xl`: needed with teeth; optional for an `idler` (the belt&#x27;s pitch, and the check that two pulleys share a belt) |
-| `plane`, `center` | where the axis meets its plane (the plane&#x27;s normal), in the plane&#x27;s coordinates. Not with `belt_with` |
-| `angle` | turns the pulley about its axis: tooth 1 is centred on the plane&#x27;s x axis without it; the keyway and the first set screw lie in this direction. Not with `belt_with` (refused: `belt_with.angle` places the pulley, its teeth then start on that plane&#x27;s x axis) |
-| `teeth` | the toothed kinds&#x27; number of teeth: whole, from the profile&#x27;s minimum (12 for HTD 5M, 10 for the others) to 1000 |
-| `diameter` | an `idler`&#x27;s running diameter (instead of `teeth`) |
-| `belt_width`, `clearance` | mm; the toothed (running) width is `belt_width + clearance`, the clearance 1 mm without it |
-| `pitch_correction` | mm added to the outside diameter (a pitch-diameter correction, e.g. for backlash), at most a quarter of the pitch either way; 0 without it. The belt&#x27;s values keep the nominal pitch diameter |
-| `flanges` | `sides` (`none`, `one`, `both`; `both` without it), `diameter` (more than the outside diameter; optional, mitcad#656: without it the outside diameter plus, all round, the profile&#x27;s groove depth and 1 mm, MitCad&#x27;s default; the outside diameter plus 2 mm without a profile), `thickness`. One flange lies on the plane&#x27;s side, away from the hub |
-| `hub` | `diameter` (optional, mitcad#656: without it the bore (a seated pulley&#x27;s too) plus a wall all round of 2 mm, or of a set screw&#x27;s tap drill when that is more; half the root diameter without a bore, at least two walls), `length`: after the toothed part and the second flange, away from the plane |
-| `bore` | `{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}` or `{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}` (the size&#x27;s minor diameter, its tap drill), through the whole pulley; it stays 0.5 mm inside the groove bottoms (an idler&#x27;s running face) with its keyway |
-| `keyway` | a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm, at the pulley&#x27;s `angle` |
-| `set_screws` | `count` (1 to 4, 90 degrees apart from `angle`), `thread` (a tap drill of that size, radial from the axis through the hub; listed as cosmetic threads by `threads`), `position` (mm from the hub&#x27;s outer end along the axis; the hub&#x27;s middle without it). Needs a hub |
-| `belt_with` | `{&quot;pulley&quot;: &quot;F3&quot;, &quot;center_distance&quot;: 80, &quot;angle&quot;: &lt;angle&gt;}`: in the plane of an earlier pulley feature of the same component, at `center_distance` from its centre in the direction `angle` (from its plane&#x27;s x axis; 0 without it), for one belt round both. The two share the belt profile (an idler without one takes the other&#x27;s); their pitch circles must not overlap |
-| `seat` | on a shaft instead of `plane` and `center` ([Seats on shafts](#seats-on-shafts), mitcad#578): the pulley&#x27;s plane (where its first flange starts) at the seat&#x27;s offset along the shaft, running along the shaft from it; not with `belt_with` (a pulley running with a seated one lies in its plane). Without `bore` the bore is plain, the shaft&#x27;s diameter plus `bore_clearance`, and follows the shaft (a `keyway` in it too); a `thread` bore stays the thread&#x27;s; a plain `bore` of its own is refused |
-| `bore_clearance` | mm added to the shaft&#x27;s diameter for a seated pulley&#x27;s plain bore (0 without it; a printed fit 0.2, say); only with `seat` and without `bore` |
-| `operation`, `participants` | as an extrusion&#x27;s |
-
-| Query | Fields | Result |
-|---|---|---|
-| `pulley_values` | `uid` (a pulley feature) or `def` (a definition as `add_feature` takes it, without `type`); `belt_lengths` (optional: catalogue belt lengths in mm) | `kind`, `tooth_width` (the toothed width), `length` (along the axis); `bore_diameter` (given, or a seated pulley&#x27;s from its shaft at the timeline marker, with `shaft_diameter` and the `seat` as `seat_frame` gives it); `flange_diameter` and `hub_diameter` (given or worked out, with flanges and a hub) and `computed` (those worked out, so that a panel shows them as computed until one is typed); with a profile `profile`, `pitch`, `pitch_line_offset`, `min_teeth`; the toothed kinds&#x27; `teeth`, `pitch_diameter`, `outside_diameter`, `root_diameter`; an idler&#x27;s `diameter` (and `outside_diameter`); `section_area` (the toothed or running section&#x27;s, without bore and flanges); with `belt_with` `center_distance`, `mate` (the other pulley&#x27;s uid), `belt_length` (the belt&#x27;s pitch length), `wrap_angles` (on the smaller and the larger pulley), `belt_teeth` (belt_length / pitch, with a profile), `teeth_in_mesh` (whole teeth on the smaller toothed pulley), `catalogue_length` (the nearest of `belt_lengths`, only when given); `error` when the values make no pulley or no belt |
-
-## Print profiles
-
-**The `Print` property sets.** On a component (`C0` the root: the
-design&#x27;s), an occurrence or a body ([Properties](#properties)):
-
-- `Print Printer` and `Print Process` hold the profile chosen there
-  (`profile`, of the own type `Print printer profile` or `Print process
-  profile`, whose values are the design&#x27;s profiles of the kind) and
-  values set there under MitCad&#x27;s keys, typed by the key: yes/no,
-  integers, lengths in mm (`length`, shown in the design&#x27;s units), areas
-  and volumes, other numbers with their unit as a label (`°C`, `mm/s`,
-  percentages `%`), a number or a percentage, text, colours and outlines
-  as text, choices as an own type `Print &lt;key&gt;` with the choices as its
-  values. `set_property` takes the key and a value of it (its `type` and
-  `unit` are the key&#x27;s); a key of another set, a value not of the key, a
-  profile the design has not and a key kept per slicer are refused.
-  The queries give each such property its plain `name` too. The profile
-  choice is the undo step `Use Printer Bench printer` (`Use Process
-  ...`); with `library` (`base`, `user`, `project`) and `project` the
-  `profile` value is that library&#x27;s item, copied in first (or the
-  design&#x27;s copy of it reused) in the same undo step (mitcad#655).
-
-| Query | Fields | Result |
-|---|---|---|
-| `print_profiles` | | the design&#x27;s profiles: their fields (without `raw`), `raw_slicers`, `chosen_by` (the owners that chose each) |
-| `print_settings` | `body` (uid or name) with `occurrence` (the path that places it), or `occurrence` (a path), or `component`; the root&#x27;s when none is given | `levels` (`owner`, `level`, `name`: nearest first), `printer` and `process`: `profile` (`id`, `name`, `owner`, `level`, `owner_name`: the nearest chosen) and `values`, `filament`: `material` (`id`, `name`) and `values`; each value `key`, `name`, `value`, `text`, `unit`, `from` (`property`: `owner`, `level`, `owner_name`; `profile`: `profile`, `profile_name`, `owner`, `level`, `owner_name`; `material`: `material`, `material_name`); `slicer`: each slicer key&#x27;s `slicer`, `key`, `value` and where it comes from |
-| `build_volume` | | the root&#x27;s printer: `printer` (`id`, `name`) or null, `bed` (its outline moved so that its middle is on the origin; null without one), `excluded`, `height`, `shift` (what the bed was moved by), `outside`: the shown bodies whose box is beyond the bed&#x27;s outline or height, below the bed or over an excluded area: `body`, `occurrence` (uids `O1/O4`), `name`, `path_name`, `min`, `max`, `reasons` |
-
-- **Chosen in one step.** `set_body_material`, `set_component_material`
-  and `set_property` (the `profile` of `Print Printer` or `Print
-  Process`) take `library` (`base`, `user`, `project`) beside the id, and
-  `project`: the design&#x27;s copy of that item is used, else the item is
-  copied in, in the same undo step as the choice (named as the choice).
-
-### Placement by picked geometry &gt; Belt Drive
-
-| Query | Fields | Result |
-|---|---|---|
-| `belt_drive` | `first`, `second` (`at` placements, or seats with their link as `gear_pair`&#x27;s), `ratio` (z2 / z1), `profile` (`gt2_2mm`, `gt2_3mm`, `htd_3m`, `htd_5m`, `t5`, `xl`); optional `belt_lengths` (catalogue pitch lengths, mm), `whole_teeth` (false), `min_teeth` (the table above), `max_teeth` (150; at most 1000, mitcad#748: a larger one, meant as &quot;no limit&quot;, is refused with `max_teeth must be at most 1000 teeth, got …`; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), `min_teeth_in_mesh` (6), `ratio_tolerance` (0.02), `belts` (the nearest belts per candidate, 3), `limit` (20) | `center_distance` (`C`), `axial_offset`, `warning` (as `gear_pair`&#x27;s: the axes pointing opposite ways, else `… put the pulleys in one plane so that they run in one belt&#x27;s plane`), `catalogue` (`given`, `library` or `whole_teeth`), `candidates`: `teeth` (`[z1, z2]`), `ratio`, `ratio_deviation`, `pitch_diameters`, `belt_length` (the pitch length at `C`), `teeth_in_mesh` (on the smaller pulley), `belts` (`length`, `teeth`, `center_distance`, `travel`, `fit`, and for a library belt `library`, `name`, `width`; the smallest travel first), `travel` and `fit` (the first belt&#x27;s), `first` and `second` (`kind`: `toothed`, `profile`, `teeth`); an error when the axes are not parallel |
-| `belt_check` | `pulleys` (two pulley features of one component, as built), optional `belt_lengths`, `whole_teeth` (false), `belts` (3) | the same check for a pair of pulleys already made, from their axes as built (their mount frames `bore`): `center_distance`, `axial_offset`, `warning` (as `belt_drive`&#x27;s, the opposite axes included), `belt_length`, `belt_teeth`, `wrap_angles`, `teeth_in_mesh`, `catalogue`, `belts` with their `travel` and `fit`, `fit` (the first belt&#x27;s); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel |
-| `place_frame` | `at` (as a feature takes it) | where the placement puts a part at the timeline marker: `origin`, `x_axis`, `y_axis`, `axis` (the normal); with an `axis` form also `seat` (as `seat_frame` gives it; `diameter` null on an axis on its own); an error with the reason when a reference does not resolve |
-
-### Flex &gt; The `flex` feature
-
-- `profile`: `{&quot;sketch&quot;: &quot;F4&quot;, &quot;region&quot;: &quot;r{…}&quot;}`, a closed region of a
-  sketch before the feature as the section instead of the item&#x27;s
-  `section`, followed when the sketch changes. The sketch&#x27;s own
-  coordinates are the section coordinates above (its origin on the route,
-  its y axis away from the surface); where the sketch lies in the model
-  does not matter. Saved as a type, its loops become an `outline`.
-
-### Flex &gt; Commands
-
-| Command | Fields | Result |
-|---|---|---|
-| `flex.add_node` | `flex` (the feature&#x27;s uid), `at` [x, y, z], `on` or `port` (optional, as a node&#x27;s); with `occurrence` and `context` for geometry of another component, `twist` (optional), `place`: `&quot;end&quot;` (default: after the last node, the item grows), `&quot;start&quot;` (before the first) or `{&quot;after&quot;: &quot;n2&quot;}` (between that node and the next) | `node` the new id |
-| `flex.move_node` | `flex`, `node`, `at` [x, y, z] | the node put there: a free node at the point, an attached one at the point of its face, edge or point nearest to it (its attachment stays) |
-| `flex.attach_node` | `flex`, `node`, one of `on` (a reference), `port` (a cap face) or `&quot;free&quot;: true`; `at` (optional: where on the new face or edge; left out, where the node is now) | the node attached to that instead, or free in space where it is |
-| `flex.delete_node` | `flex`, `node` | the route goes straight from the node before to the node after; refused when two nodes would not be left |
-| `flex.set_twist` | `flex`, `node`, `twist` (radians) | |
-| `flex.set_item` | `flex`, and what changes: `item` (the whole item, as in the definition) or `type` (the id of a [Flex type](#flex-types), copied into the item: a built-in one, or with `library` (`user`, `project`; `project` then the project&#x27;s folder) one of that library), `profile` (`null`: the item&#x27;s own section again), `bend_radius`, `bend_radius_edge`, `fixed_length` (values; `null` takes one away) | |
-
-### Sheet process profiles &gt; Standard boxes
-
-`add_glue_flap` makes the flange&#x27;s profile sketch on its wall
-(`sheet_flange_profile`), turns its rectangle into a trapezoid (its root
-along the edge `inset`, default 0, in from each end, its sides slanting in
-by `taper` degrees, default 15, 0 to 60) and adds the flange with that
-`profile`, one undo step &quot;Glue Flap&quot;; the answer has the flange&#x27;s `uid` and
-its `profile`. A taper and inset that leave no flap are refused in words.
-OCCT: `cli.sheet_glue_flap`; a **reverse crease** is a fold whose inside is on the
-sheet&#x27;s back: its crease row is matched as `inner`/`outer` by its side, and
-the die line writes it on `CREASE_REVERSE`.
-
-## CAM: turning on a lathe
-
-Code: `core/cam/src/turning/` (`lathe`, `tool`, `profile`, `ops`,
-`post`, `check`, `stock`), `core/model/src/document/cam/turning.rs`.
-Tests: `core/cam/src/turning/` (the exact Fanuc program of a pin; a
+side of the corner's bisecting plane, clear of the gap's other panel. Walls that still
+meet are refused naming the flanges (<code>sheet walls SheetFlange3 and SheetFlange3 (wall 2) pass through each other. Make the Corner Gap larger, or change the flange's angle, length or position so that its walls clear each other at the corners.</code>).</p>
+<h3>BUILD: profile assemblies &gt; Commands</h3>
+<ul>
+<li>A click on a side (<code>at.geometry</code> a face, <code>at.point</code>) of a profile
+placed standing on its end (a part with <code>build.length</code>, role
+<code>profile</code>) takes the side's middle where the click is nearer its
+centre line than any slot's, else the nearest slot as before; with no
+<code>at.point</code>, or as near a slot as the middle, the slot. Other parts (a
+slider, a nut, a bracket) take the nearest slot.</li>
+</ul>
+<h3>BUILD: timber construction &gt; Lists</h3>
+<p><code>build_cut_list</code> (a design without timber answers exactly as before):</p>
+<ul>
+<li>With profiled boards (<em>Profiled boards</em> below) the answer adds
+<code>profiled: true</code> and <code>totals.area</code>, and every row <code>profile</code>, <code>cover</code>
+and <code>area</code> (null for other rows).</li>
+</ul>
+<h3>BUILD: timber construction &gt; Profiled boards</h3>
+<p>Tongue and groove boards, shiplap and feather-edge cladding and deck boards
+(mitcad#477; <code>build/profiled.rs</code>, tests <code>build/profiled_tests.rs</code>) are
+timber members with a <code>board</code> block (docs/libraries.md, <em>Timber parts</em>):</p>
+<ul>
+<li>
+<p><code>profile</code>: <code>tongue_and_groove</code>, <code>shiplap</code>, <code>feather_edge</code> or <code>deck</code>;
+<code>cover</code> the width a board covers in a row (a deck board's: its width,
+when left out); <code>area</code> the section's area in mm²; <code>tongue</code>, <code>overlap</code>,
+<code>edge_radius</code> and <code>grooves</code> the sizes of its joint or edges (a row's own
+through <code>build.rows</code>). The section's box lies as any member's (centred,
+<code>section.width</code> its full width along X, the thickness along Y), its
+visible face towards +Y.</p>
+</li>
+<li>
+<p><strong>Against another board.</strong> <code>build_place</code> with <code>at.geometry</code> a board's
+<code>tongue</code> frame mates the new board's <code>groove</code> there (its <code>tongue</code> in a
+<code>groove</code> frame): a <code>rigid</code> joint, flipped, so the new board lies beside
+it the cover width on, tongue into groove, its ends level (its length as
+<code>length</code> gives). The profiles must match: both boards of one <code>profile</code>
+and thickness, with the same tongue (length and thickness) or overlap
+within 0.01 mm; otherwise refused (<code>the profiles do not match: the tongues of &lt;new&gt; and &lt;target&gt; differ</code>). The answer's <code>place</code> is <code>frame</code>.</p>
+</li>
+<li>
+<p><strong>Lists.</strong> A profiled board's <code>mass</code> and <code>volume</code> come from its
+<code>board.area</code>. With profiled boards the cut list adds <code>profiled: true</code>,
+each row <code>profile</code>, <code>cover</code> (mm) and <code>area</code> (m², the area covered: the
+cover width × length × quantity; a ripped board covers what is left of
+it up to its cover width), and <code>totals.area</code>. <code>build_parts</code> gives each
+part's <code>board</code>.</p>
+</li>
+</ul>
+<h2>Motion links</h2>
+<table>
+<thead>
+<tr>
+<th><code>coupling</code></th>
+<th>Fields</th>
+<th><code>b</code> follows <code>a</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ratio</code></td>
+<td><code>ratio</code> (unitless, not zero)</td>
+<td><code>b = ratio · a + offset</code> (mm or radians each)</td>
+</tr>
+<tr>
+<td><code>gear</code></td>
+<td><code>ra</code>, <code>rb</code> (sizes), <code>internal</code></td>
+<td>two turns: <code>b = −(ra / rb) · a + offset</code> (<code>+</code> for an internal, ring gear)</td>
+</tr>
+<tr>
+<td><code>rack_pinion</code></td>
+<td><code>radius</code> (a size)</td>
+<td>a turn and a slide, either way round: the slide travels <code>radius</code> per radian</td>
+</tr>
+<tr>
+<td><code>screw</code></td>
+<td><code>lead</code> (a size)</td>
+<td>a turn and a slide (a cylindrical joint's own two, or a revolute joint and a slider): <code>lead</code> per turn</td>
+</tr>
+<tr>
+<td><code>cam</code></td>
+<td><code>profile</code>, <code>follower</code>, <code>tip</code></td>
+<td>the follower rides the cam's profile (below)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Cam:</strong> <code>a</code> is a revolute joint (the cam), <code>b</code> a slider (a translating
+follower) or a revolute joint (an oscillating one). <code>profile</code> is a joint
+origin on the side of <code>a</code> that turns: a planar face (its outer boundary)
+or curves of a sketch (<code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [...]}</code>: the profile
+they bound, the one sharing most of them, the largest with none). In the
+cam's fixed frame (the other side's frame) the profile lies square to
+the axis and turns by a's value. The follower's guide is the side of
+<code>b</code> on the part the cam turns against (else <code>b</code>'s own side <code>b</code>); a
+translating follower comes along its slide axis through its tip, from
+the side of the cam's axis its tip is on now; an oscillating one swings
+about its axis (along the cam's) from its arm pointing away from the
+cam's axis, toward the cam the way its arm is turned now. <code>follower</code>:
+<code>{&quot;type&quot;: &quot;knife&quot;}</code> (default), <code>{&quot;type&quot;: &quot;roller&quot;, &quot;radius&quot;: &lt;size&gt;}</code>
+or <code>{&quot;type&quot;: &quot;flat&quot;}</code> (a sliding follower only). <code>tip</code>: the knife's
+point or the roller's centre on the follower (a joint origin; a roller
+picked by its round face is its own tip); without it a sliding follower's
+tip is its joint frame's origin; a swinging one needs it. Over one turn
+of the cam the follower stands where it first touches the profile (360
+samples, followed sample by sample for a swinging one; a jump off the
+profile is refused), its value there with its tip where it is now along
+its line (or arm): it touches the cam, <code>offset</code> added. Between samples a
+monotone cubic.</li>
+</ul>
+<h2>Pulleys</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>toothed</code> (a pulley), <code>idler</code> (smooth, for the belt's back or as a tensioner), <code>toothed_idler</code> (teeth on a bearing bore)</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td><code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>: needed with teeth; optional for an <code>idler</code> (the belt's pitch, and the check that two pulleys share a belt)</td>
+</tr>
+<tr>
+<td><code>plane</code>, <code>center</code></td>
+<td>where the axis meets its plane (the plane's normal), in the plane's coordinates. Not with <code>belt_with</code></td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>turns the pulley about its axis: tooth 1 is centred on the plane's x axis without it; the keyway and the first set screw lie in this direction. Not with <code>belt_with</code> (refused: <code>belt_with.angle</code> places the pulley, its teeth then start on that plane's x axis)</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td>the toothed kinds' number of teeth: whole, from the profile's minimum (12 for HTD 5M, 10 for the others) to 1000</td>
+</tr>
+<tr>
+<td><code>diameter</code></td>
+<td>an <code>idler</code>'s running diameter (instead of <code>teeth</code>)</td>
+</tr>
+<tr>
+<td><code>belt_width</code>, <code>clearance</code></td>
+<td>mm; the toothed (running) width is <code>belt_width + clearance</code>, the clearance 1 mm without it</td>
+</tr>
+<tr>
+<td><code>pitch_correction</code></td>
+<td>mm added to the outside diameter (a pitch-diameter correction, e.g. for backlash), at most a quarter of the pitch either way; 0 without it. The belt's values keep the nominal pitch diameter</td>
+</tr>
+<tr>
+<td><code>flanges</code></td>
+<td><code>sides</code> (<code>none</code>, <code>one</code>, <code>both</code>; <code>both</code> without it), <code>diameter</code> (more than the outside diameter; optional, mitcad#656: without it the outside diameter plus, all round, the profile's groove depth and 1 mm, MitCad's default; the outside diameter plus 2 mm without a profile), <code>thickness</code>. One flange lies on the plane's side, away from the hub</td>
+</tr>
+<tr>
+<td><code>hub</code></td>
+<td><code>diameter</code> (optional, mitcad#656: without it the bore (a seated pulley's too) plus a wall all round of 2 mm, or of a set screw's tap drill when that is more; half the root diameter without a bore, at least two walls), <code>length</code>: after the toothed part and the second flange, away from the plane</td>
+</tr>
+<tr>
+<td><code>bore</code></td>
+<td><code>{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}</code> or <code>{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}</code> (the size's minor diameter, its tap drill), through the whole pulley; it stays 0.5 mm inside the groove bottoms (an idler's running face) with its keyway</td>
+</tr>
+<tr>
+<td><code>keyway</code></td>
+<td>a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm, at the pulley's <code>angle</code></td>
+</tr>
+<tr>
+<td><code>set_screws</code></td>
+<td><code>count</code> (1 to 4, 90 degrees apart from <code>angle</code>), <code>thread</code> (a tap drill of that size, radial from the axis through the hub; listed as cosmetic threads by <code>threads</code>), <code>position</code> (mm from the hub's outer end along the axis; the hub's middle without it). Needs a hub</td>
+</tr>
+<tr>
+<td><code>belt_with</code></td>
+<td><code>{&quot;pulley&quot;: &quot;F3&quot;, &quot;center_distance&quot;: 80, &quot;angle&quot;: &lt;angle&gt;}</code>: in the plane of an earlier pulley feature of the same component, at <code>center_distance</code> from its centre in the direction <code>angle</code> (from its plane's x axis; 0 without it), for one belt round both. The two share the belt profile (an idler without one takes the other's); their pitch circles must not overlap</td>
+</tr>
+<tr>
+<td><code>seat</code></td>
+<td>on a shaft instead of <code>plane</code> and <code>center</code> (<a href="#seats-on-shafts">Seats on shafts</a>, mitcad#578): the pulley's plane (where its first flange starts) at the seat's offset along the shaft, running along the shaft from it; not with <code>belt_with</code> (a pulley running with a seated one lies in its plane). Without <code>bore</code> the bore is plain, the shaft's diameter plus <code>bore_clearance</code>, and follows the shaft (a <code>keyway</code> in it too); a <code>thread</code> bore stays the thread's; a plain <code>bore</code> of its own is refused</td>
+</tr>
+<tr>
+<td><code>bore_clearance</code></td>
+<td>mm added to the shaft's diameter for a seated pulley's plain bore (0 without it; a printed fit 0.2, say); only with <code>seat</code> and without <code>bore</code></td>
+</tr>
+<tr>
+<td><code>operation</code>, <code>participants</code></td>
+<td>as an extrusion's</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pulley_values</code></td>
+<td><code>uid</code> (a pulley feature) or <code>def</code> (a definition as <code>add_feature</code> takes it, without <code>type</code>); <code>belt_lengths</code> (optional: catalogue belt lengths in mm)</td>
+<td><code>kind</code>, <code>tooth_width</code> (the toothed width), <code>length</code> (along the axis); <code>bore_diameter</code> (given, or a seated pulley's from its shaft at the timeline marker, with <code>shaft_diameter</code> and the <code>seat</code> as <code>seat_frame</code> gives it); <code>flange_diameter</code> and <code>hub_diameter</code> (given or worked out, with flanges and a hub) and <code>computed</code> (those worked out, so that a panel shows them as computed until one is typed); with a profile <code>profile</code>, <code>pitch</code>, <code>pitch_line_offset</code>, <code>min_teeth</code>; the toothed kinds' <code>teeth</code>, <code>pitch_diameter</code>, <code>outside_diameter</code>, <code>root_diameter</code>; an idler's <code>diameter</code> (and <code>outside_diameter</code>); <code>section_area</code> (the toothed or running section's, without bore and flanges); with <code>belt_with</code> <code>center_distance</code>, <code>mate</code> (the other pulley's uid), <code>belt_length</code> (the belt's pitch length), <code>wrap_angles</code> (on the smaller and the larger pulley), <code>belt_teeth</code> (belt_length / pitch, with a profile), <code>teeth_in_mesh</code> (whole teeth on the smaller toothed pulley), <code>catalogue_length</code> (the nearest of <code>belt_lengths</code>, only when given); <code>error</code> when the values make no pulley or no belt</td>
+</tr>
+</tbody>
+</table>
+<h2>Print profiles</h2>
+<p><strong>The <code>Print</code> property sets.</strong> On a component (<code>C0</code> the root: the
+design's), an occurrence or a body (<a href="#properties">Properties</a>):</p>
+<ul>
+<li><code>Print Printer</code> and <code>Print Process</code> hold the profile chosen there
+(<code>profile</code>, of the own type <code>Print printer profile</code> or <code>Print process profile</code>, whose values are the design's profiles of the kind) and
+values set there under MitCad's keys, typed by the key: yes/no,
+integers, lengths in mm (<code>length</code>, shown in the design's units), areas
+and volumes, other numbers with their unit as a label (<code>°C</code>, <code>mm/s</code>,
+percentages <code>%</code>), a number or a percentage, text, colours and outlines
+as text, choices as an own type <code>Print &lt;key&gt;</code> with the choices as its
+values. <code>set_property</code> takes the key and a value of it (its <code>type</code> and
+<code>unit</code> are the key's); a key of another set, a value not of the key, a
+profile the design has not and a key kept per slicer are refused.
+The queries give each such property its plain <code>name</code> too. The profile
+choice is the undo step <code>Use Printer Bench printer</code> (<code>Use Process ...</code>); with <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>) and <code>project</code> the
+<code>profile</code> value is that library's item, copied in first (or the
+design's copy of it reused) in the same undo step (mitcad#655).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print_profiles</code></td>
+<td></td>
+<td>the design's profiles: their fields (without <code>raw</code>), <code>raw_slicers</code>, <code>chosen_by</code> (the owners that chose each)</td>
+</tr>
+<tr>
+<td><code>print_settings</code></td>
+<td><code>body</code> (uid or name) with <code>occurrence</code> (the path that places it), or <code>occurrence</code> (a path), or <code>component</code>; the root's when none is given</td>
+<td><code>levels</code> (<code>owner</code>, <code>level</code>, <code>name</code>: nearest first), <code>printer</code> and <code>process</code>: <code>profile</code> (<code>id</code>, <code>name</code>, <code>owner</code>, <code>level</code>, <code>owner_name</code>: the nearest chosen) and <code>values</code>, <code>filament</code>: <code>material</code> (<code>id</code>, <code>name</code>) and <code>values</code>; each value <code>key</code>, <code>name</code>, <code>value</code>, <code>text</code>, <code>unit</code>, <code>from</code> (<code>property</code>: <code>owner</code>, <code>level</code>, <code>owner_name</code>; <code>profile</code>: <code>profile</code>, <code>profile_name</code>, <code>owner</code>, <code>level</code>, <code>owner_name</code>; <code>material</code>: <code>material</code>, <code>material_name</code>); <code>slicer</code>: each slicer key's <code>slicer</code>, <code>key</code>, <code>value</code> and where it comes from</td>
+</tr>
+<tr>
+<td><code>build_volume</code></td>
+<td></td>
+<td>the root's printer: <code>printer</code> (<code>id</code>, <code>name</code>) or null, <code>bed</code> (its outline moved so that its middle is on the origin; null without one), <code>excluded</code>, <code>height</code>, <code>shift</code> (what the bed was moved by), <code>outside</code>: the shown bodies whose box is beyond the bed's outline or height, below the bed or over an excluded area: <code>body</code>, <code>occurrence</code> (uids <code>O1/O4</code>), <code>name</code>, <code>path_name</code>, <code>min</code>, <code>max</code>, <code>reasons</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Chosen in one step.</strong> <code>set_body_material</code>, <code>set_component_material</code>
+and <code>set_property</code> (the <code>profile</code> of <code>Print Printer</code> or <code>Print Process</code>) take <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>) beside the id, and
+<code>project</code>: the design's copy of that item is used, else the item is
+copied in, in the same undo step as the choice (named as the choice).</li>
+</ul>
+<h3>Placement by picked geometry &gt; Belt Drive</h3>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>belt_drive</code></td>
+<td><code>first</code>, <code>second</code> (<code>at</code> placements, or seats with their link as <code>gear_pair</code>'s), <code>ratio</code> (z2 / z1), <code>profile</code> (<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>); optional <code>belt_lengths</code> (catalogue pitch lengths, mm), <code>whole_teeth</code> (false), <code>min_teeth</code> (the table above), <code>max_teeth</code> (150; at most 1000, mitcad#748: a larger one, meant as &quot;no limit&quot;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), <code>min_teeth_in_mesh</code> (6), <code>ratio_tolerance</code> (0.02), <code>belts</code> (the nearest belts per candidate, 3), <code>limit</code> (20)</td>
+<td><code>center_distance</code> (<code>C</code>), <code>axial_offset</code>, <code>warning</code> (as <code>gear_pair</code>'s: the axes pointing opposite ways, else <code>… put the pulleys in one plane so that they run in one belt's plane</code>), <code>catalogue</code> (<code>given</code>, <code>library</code> or <code>whole_teeth</code>), <code>candidates</code>: <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code>, <code>ratio_deviation</code>, <code>pitch_diameters</code>, <code>belt_length</code> (the pitch length at <code>C</code>), <code>teeth_in_mesh</code> (on the smaller pulley), <code>belts</code> (<code>length</code>, <code>teeth</code>, <code>center_distance</code>, <code>travel</code>, <code>fit</code>, and for a library belt <code>library</code>, <code>name</code>, <code>width</code>; the smallest travel first), <code>travel</code> and <code>fit</code> (the first belt's), <code>first</code> and <code>second</code> (<code>kind</code>: <code>toothed</code>, <code>profile</code>, <code>teeth</code>); an error when the axes are not parallel</td>
+</tr>
+<tr>
+<td><code>belt_check</code></td>
+<td><code>pulleys</code> (two pulley features of one component, as built), optional <code>belt_lengths</code>, <code>whole_teeth</code> (false), <code>belts</code> (3)</td>
+<td>the same check for a pair of pulleys already made, from their axes as built (their mount frames <code>bore</code>): <code>center_distance</code>, <code>axial_offset</code>, <code>warning</code> (as <code>belt_drive</code>'s, the opposite axes included), <code>belt_length</code>, <code>belt_teeth</code>, <code>wrap_angles</code>, <code>teeth_in_mesh</code>, <code>catalogue</code>, <code>belts</code> with their <code>travel</code> and <code>fit</code>, <code>fit</code> (the first belt's); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel</td>
+</tr>
+<tr>
+<td><code>place_frame</code></td>
+<td><code>at</code> (as a feature takes it)</td>
+<td>where the placement puts a part at the timeline marker: <code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>axis</code> (the normal); with an <code>axis</code> form also <code>seat</code> (as <code>seat_frame</code> gives it; <code>diameter</code> null on an axis on its own); an error with the reason when a reference does not resolve</td>
+</tr>
+</tbody>
+</table>
+<h3>Flex &gt; The <code>flex</code> feature</h3>
+<ul>
+<li><code>profile</code>: <code>{&quot;sketch&quot;: &quot;F4&quot;, &quot;region&quot;: &quot;r{…}&quot;}</code>, a closed region of a
+sketch before the feature as the section instead of the item's
+<code>section</code>, followed when the sketch changes. The sketch's own
+coordinates are the section coordinates above (its origin on the route,
+its y axis away from the surface); where the sketch lies in the model
+does not matter. Saved as a type, its loops become an <code>outline</code>.</li>
+</ul>
+<h3>Flex &gt; Commands</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flex.add_node</code></td>
+<td><code>flex</code> (the feature's uid), <code>at</code> [x, y, z], <code>on</code> or <code>port</code> (optional, as a node's); with <code>occurrence</code> and <code>context</code> for geometry of another component, <code>twist</code> (optional), <code>place</code>: <code>&quot;end&quot;</code> (default: after the last node, the item grows), <code>&quot;start&quot;</code> (before the first) or <code>{&quot;after&quot;: &quot;n2&quot;}</code> (between that node and the next)</td>
+<td><code>node</code> the new id</td>
+</tr>
+<tr>
+<td><code>flex.move_node</code></td>
+<td><code>flex</code>, <code>node</code>, <code>at</code> [x, y, z]</td>
+<td>the node put there: a free node at the point, an attached one at the point of its face, edge or point nearest to it (its attachment stays)</td>
+</tr>
+<tr>
+<td><code>flex.attach_node</code></td>
+<td><code>flex</code>, <code>node</code>, one of <code>on</code> (a reference), <code>port</code> (a cap face) or <code>&quot;free&quot;: true</code>; <code>at</code> (optional: where on the new face or edge; left out, where the node is now)</td>
+<td>the node attached to that instead, or free in space where it is</td>
+</tr>
+<tr>
+<td><code>flex.delete_node</code></td>
+<td><code>flex</code>, <code>node</code></td>
+<td>the route goes straight from the node before to the node after; refused when two nodes would not be left</td>
+</tr>
+<tr>
+<td><code>flex.set_twist</code></td>
+<td><code>flex</code>, <code>node</code>, <code>twist</code> (radians)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>flex.set_item</code></td>
+<td><code>flex</code>, and what changes: <code>item</code> (the whole item, as in the definition) or <code>type</code> (the id of a <a href="#flex-types">Flex type</a>, copied into the item: a built-in one, or with <code>library</code> (<code>user</code>, <code>project</code>; <code>project</code> then the project's folder) one of that library), <code>profile</code> (<code>null</code>: the item's own section again), <code>bend_radius</code>, <code>bend_radius_edge</code>, <code>fixed_length</code> (values; <code>null</code> takes one away)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Sheet process profiles &gt; Standard boxes</h3>
+<p><code>add_glue_flap</code> makes the flange's profile sketch on its wall
+(<code>sheet_flange_profile</code>), turns its rectangle into a trapezoid (its root
+along the edge <code>inset</code>, default 0, in from each end, its sides slanting in
+by <code>taper</code> degrees, default 15, 0 to 60) and adds the flange with that
+<code>profile</code>, one undo step &quot;Glue Flap&quot;; the answer has the flange's <code>uid</code> and
+its <code>profile</code>. A taper and inset that leave no flap are refused in words.
+OCCT: <code>cli.sheet_glue_flap</code>; a <strong>reverse crease</strong> is a fold whose inside is on the
+sheet's back: its crease row is matched as <code>inner</code>/<code>outer</code> by its side, and
+the die line writes it on <code>CREASE_REVERSE</code>.</p>
+<h2>CAM: turning on a lathe</h2>
+<p>Code: <code>core/cam/src/turning/</code> (<code>lathe</code>, <code>tool</code>, <code>profile</code>, <code>ops</code>,
+<code>post</code>, <code>check</code>, <code>stock</code>), <code>core/model/src/document/cam/turning.rs</code>.
+Tests: <code>core/cam/src/turning/</code> (the exact Fanuc program of a pin; a
 shaft with a groove, a thread and a bore through every operation, both
 posts, the program and lathe checks and the simulation),
-`core/model-tests/cam/src/turning_tests.rs`.
-</pre></details></body></html>
+<code>core/model-tests/cam/src/turning_tests.rs</code>.</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

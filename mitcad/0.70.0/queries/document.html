@@ -1,124 +1,311 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad document</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="document.json">Native JSON</a></nav><h1>document</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad document – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/document.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `document` | | `features`, `marker`, `bodies` (count), `undo`, `redo` (labels or null), `undo_depth`, `units` {`length`, `angle`}, `warnings` (what loading the file changed, such as renamed parameters), `revision`, `modified` (not the state last marked saved), `display` {`origin`, `isolated`}; with components `components`, `occurrences` (counts), `active_component` |
+<meta property="og:title" content="Mitcad document">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/queries/document.html"><meta property="article:section" content="mitcad">
 
-### Commands &gt; Undo, revisions and the saved state
 
-- One user action is often several commands (a rectangle snapped to the
-  origin is `sketch.add_point`, `sketch.rectangle` and a `coincident`
-  constraint; a drag a `sketch.drag` per mouse move). The caller reads
-  `undo_depth` (`document` query) before the action, runs its commands
-  and merges them, or undoes back to that depth to take the action back.
 
-#### Import and export &gt; .f3d import with the timeline &gt; Components of other documents
 
-`report.designs[0].references`: per document `document` (its URN),
-`name` (the package description&#x27;s or the reference folder&#x27;s, else
-the file&#x27;s name without ` vN`), `version`, `file`, `found` (`chosen`,
-`reference folder`, `package`, `by its GUID`), `status` (`linked`, `missing`, `skipped`, `failed`),
-`note`, `components` (MitCad&#x27;s), `occurrences`, `items` (its own
-import&#x27;s items by outcome) and `references` (its own). A warning names
+	<meta itemprop="name" content="Mitcad document">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad document">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="document.json">Native JSON</a></nav><h1>document</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document</code></td>
+<td></td>
+<td><code>features</code>, <code>marker</code>, <code>bodies</code> (count), <code>undo</code>, <code>redo</code> (labels or null), <code>undo_depth</code>, <code>units</code> {<code>length</code>, <code>angle</code>}, <code>warnings</code> (what loading the file changed, such as renamed parameters), <code>revision</code>, <code>modified</code> (not the state last marked saved), <code>display</code> {<code>origin</code>, <code>isolated</code>}; with components <code>components</code>, <code>occurrences</code> (counts), <code>active_component</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Commands &gt; Undo, revisions and the saved state</h3>
+<ul>
+<li>One user action is often several commands (a rectangle snapped to the
+origin is <code>sketch.add_point</code>, <code>sketch.rectangle</code> and a <code>coincident</code>
+constraint; a drag a <code>sketch.drag</code> per mouse move). The caller reads
+<code>undo_depth</code> (<code>document</code> query) before the action, runs its commands
+and merges them, or undoes back to that depth to take the action back.</li>
+</ul>
+<h4>Import and export &gt; .f3d import with the timeline &gt; Components of other documents</h4>
+<p><code>report.designs[0].references</code>: per document <code>document</code> (its URN),
+<code>name</code> (the package description's or the reference folder's, else
+the file's name without <code> vN</code>), <code>version</code>, <code>file</code>, <code>found</code> (<code>chosen</code>,
+<code>reference folder</code>, <code>package</code>, <code>by its GUID</code>), <code>status</code> (<code>linked</code>, <code>missing</code>, <code>skipped</code>, <code>failed</code>),
+<code>note</code>, <code>components</code> (MitCad's), <code>occurrences</code>, <code>items</code> (its own
+import's items by outcome) and <code>references</code> (its own). A warning names
 the documents not imported; their components stay empty, as before.
-`references.json`:
-
-```json
-{&quot;format&quot;: &quot;…&quot;, &quot;format_version&quot;: 1,
+<code>references.json</code>:</p>
+<pre><code class="language-json">{&quot;format&quot;: &quot;…&quot;, &quot;format_version&quot;: 1,
  &quot;design&quot;: {&quot;name&quot;: &quot;Assembly&quot;, &quot;versionId&quot;: &quot;urn:…?version=1&quot;, &quot;version&quot;: 1,
             &quot;children&quot;: [{&quot;name&quot;: &quot;Part&quot;, &quot;versionId&quot;: &quot;urn:…?version=2&quot;, &quot;version&quot;: 2,
                           &quot;file&quot;: &quot;Part v2.f3d&quot;, &quot;children&quot;: []}]},
  &quot;files&quot;: [&quot;Part v2.f3d&quot;]}
-```
-
-### Files and version history &gt; Design files
-
-A design is one `.mitcad` file. The file format (version 2, a
+</code></pre>
+<h3>Files and version history &gt; Design files</h3>
+<p>A design is one <code>.mitcad</code> file. The file format (version 2, a
 single-file design; version 3, a design in a project; the B-rep store,
 the per-user display state) is in
-[docs/architecture.md](../../../docs/architecture.md#design-file).
-What callers see:
-
-- A reference whose data is missing or damaged stays a reference: its
-  base feature fails (`body 0: its B-rep data … is missing from the
-  project store (.mitcad/brep)`) and the `document` query&#x27;s `warnings`
-  say so. Saving a document with an unresolved reference keeps it, so
-  even a single-file design is then version 3.
-
-### Files and version history &gt; Comparison of versions
-
-| Field | Content |
-|---|---|
-| `identical`, `summary` | nothing differs; one line, `d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified` |
-| `document` | field changes: `field`, `from`, `to` (null: not there), `text` |
-| `parameters` | `kind` (`added`, `deleted`, `modified`), `name`, `renamed_from`, `owner`, `owner_name`, `from` and `to` (`expression`, `unit`, `value`, `text`, `comment`, `kind`, `owner`, `favorite`, `group` when the parameter is in one), `fields` (what differs), `text` |
-| `features` | in `to`&#x27;s order, deleted ones where they were: `kind` (also `moved`), `uid`, `name`, `type`, `from_index`, `to_index`, `moved`, `fields` (field changes), `values` (`slot`, `label`, `from_parameter`, `to_parameter`, `from`, `to` in mm or rad, `from_text`, `to_text`, `text`), `sketch` (`entities`, `constraints`, `dimensions`: `from`, `to` counts and `added`, `deleted`, `modified` ids; `moved`), `text` |
-| `components`, `occurrences`, `bodies`, `groups`, `views`, `analyses`, `appearances`, `flat_patterns` | `kind`, `uid` (not for groups, views and analyses; the body&#x27;s for Flat Patterns), `name`, `fields`, `text` |
-| `geometry` | with the geometry: `bodies` (those that differ: `kind`, `uid`, `name`, `volume` and `area` as `from`, `to`, `change`, `relative`, `text`), `volume`, `area` (sums), `errors` |
-
-### Caches &gt; Memory cache and diagnostics
-
-| Command / query | Fields | Result |
-|---|---|---|
-| `clear_cache` | | drops the cached results the document&#x27;s results and preview do not hold: `results`, `bytes`. No undo step, the revision stays |
-| `cache` query | `disk` (default false: also read what the store&#x27;s files hold) | `memory`: `bytes`, `budget` (null for none), `used` (bytes / budget), `results`, `features`, `lookups`, `hits`, `misses`, `restored` (from the store), `evicted`, `evicted_bytes`, `by_feature` (`uid`, `name`, `type`, `results`, `bytes`; the largest first), `by_type` (`type`, `features`, `results`, `bytes`); `store` (null without one): `dir`, `build_id` and what the stores of this process did: `lookups`, `hits`, `misses`, `damaged`, `other_build`, `read_bytes`, `read_ms`, `writes`, `write_bytes`, `write_ms`, `write_errors`, and with `disk` its `disk`: `files`, `bytes`, `other_builds` {`files`, `bytes`}, `damaged`, `by_document` (`document`, `features`, `results`, `bytes`), `by_feature` (`document`, `uid`, `name`, `type`, `results`, `bytes`), `by_type`, the largest first; `last_recompute`: `evaluated`, `restored`, `cached`, `evaluate_ms`, `restore_ms`, `features` in timeline order (`uid`, `name`, `type`, `source`: `evaluated`, `store`, `cache`, `suppressed` or `rolled_back`; `ms`: how long it took now; `evaluated_ms`: how long its evaluation took) |
-
-## Moving features into components
-
-The application asks before it makes a component in a root with
-modelled bodies (`app/framework/HybridAssembly.cpp`): Move into a New
-Component, Continue as Is or Cancel. &quot;Don&#x27;t ask again for this design&quot;
-runs `set_hybrid_assembly` (undo step `Allow Hybrid Assembly`); the
-`document` query has `&quot;hybrid_assembly&quot;: true` then, and the design file keeps
-`&quot;hybrid_assembly&quot;: true`. Tests: `core/model-tests/assembly/src/move_features_tests.rs`,
-`tools/ui-hybrid-test.sh`.
-
-## Parameter limits
-
-**Elsewhere.** The `document` query lists the parameters a limit changed in
-`limited_parameters` (`name`, `limited`, `text`, `unclamped_text`,
-`message`; left out when there are none). The `sketch` query&#x27;s dimensions
-have `limited` and `limit_message` when their parameter&#x27;s value is
-limited. The `evaluate` query with `&quot;parameter&quot;: &quot;Width&quot;` evaluates the
-expression as that parameter&#x27;s new expression, in its unit, and adds
-`limited`, `limited_value` (mm or rad) and `limited_text`; for a strict
+<a href="../../../docs/architecture.md#design-file">docs/architecture.md</a>.
+What callers see:</p>
+<ul>
+<li>A reference whose data is missing or damaged stays a reference: its
+base feature fails (<code>body 0: its B-rep data … is missing from the project store (.mitcad/brep)</code>) and the <code>document</code> query's <code>warnings</code>
+say so. Saving a document with an unresolved reference keeps it, so
+even a single-file design is then version 3.</li>
+</ul>
+<h3>Files and version history &gt; Comparison of versions</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identical</code>, <code>summary</code></td>
+<td>nothing differs; one line, <code>d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified</code></td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>field changes: <code>field</code>, <code>from</code>, <code>to</code> (null: not there), <code>text</code></td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td><code>kind</code> (<code>added</code>, <code>deleted</code>, <code>modified</code>), <code>name</code>, <code>renamed_from</code>, <code>owner</code>, <code>owner_name</code>, <code>from</code> and <code>to</code> (<code>expression</code>, <code>unit</code>, <code>value</code>, <code>text</code>, <code>comment</code>, <code>kind</code>, <code>owner</code>, <code>favorite</code>, <code>group</code> when the parameter is in one), <code>fields</code> (what differs), <code>text</code></td>
+</tr>
+<tr>
+<td><code>features</code></td>
+<td>in <code>to</code>'s order, deleted ones where they were: <code>kind</code> (also <code>moved</code>), <code>uid</code>, <code>name</code>, <code>type</code>, <code>from_index</code>, <code>to_index</code>, <code>moved</code>, <code>fields</code> (field changes), <code>values</code> (<code>slot</code>, <code>label</code>, <code>from_parameter</code>, <code>to_parameter</code>, <code>from</code>, <code>to</code> in mm or rad, <code>from_text</code>, <code>to_text</code>, <code>text</code>), <code>sketch</code> (<code>entities</code>, <code>constraints</code>, <code>dimensions</code>: <code>from</code>, <code>to</code> counts and <code>added</code>, <code>deleted</code>, <code>modified</code> ids; <code>moved</code>), <code>text</code></td>
+</tr>
+<tr>
+<td><code>components</code>, <code>occurrences</code>, <code>bodies</code>, <code>groups</code>, <code>views</code>, <code>analyses</code>, <code>appearances</code>, <code>flat_patterns</code></td>
+<td><code>kind</code>, <code>uid</code> (not for groups, views and analyses; the body's for Flat Patterns), <code>name</code>, <code>fields</code>, <code>text</code></td>
+</tr>
+<tr>
+<td><code>geometry</code></td>
+<td>with the geometry: <code>bodies</code> (those that differ: <code>kind</code>, <code>uid</code>, <code>name</code>, <code>volume</code> and <code>area</code> as <code>from</code>, <code>to</code>, <code>change</code>, <code>relative</code>, <code>text</code>), <code>volume</code>, <code>area</code> (sums), <code>errors</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Caches &gt; Memory cache and diagnostics</h3>
+<table>
+<thead>
+<tr>
+<th>Command / query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clear_cache</code></td>
+<td></td>
+<td>drops the cached results the document's results and preview do not hold: <code>results</code>, <code>bytes</code>. No undo step, the revision stays</td>
+</tr>
+<tr>
+<td><code>cache</code> query</td>
+<td><code>disk</code> (default false: also read what the store's files hold)</td>
+<td><code>memory</code>: <code>bytes</code>, <code>budget</code> (null for none), <code>used</code> (bytes / budget), <code>results</code>, <code>features</code>, <code>lookups</code>, <code>hits</code>, <code>misses</code>, <code>restored</code> (from the store), <code>evicted</code>, <code>evicted_bytes</code>, <code>by_feature</code> (<code>uid</code>, <code>name</code>, <code>type</code>, <code>results</code>, <code>bytes</code>; the largest first), <code>by_type</code> (<code>type</code>, <code>features</code>, <code>results</code>, <code>bytes</code>); <code>store</code> (null without one): <code>dir</code>, <code>build_id</code> and what the stores of this process did: <code>lookups</code>, <code>hits</code>, <code>misses</code>, <code>damaged</code>, <code>other_build</code>, <code>read_bytes</code>, <code>read_ms</code>, <code>writes</code>, <code>write_bytes</code>, <code>write_ms</code>, <code>write_errors</code>, and with <code>disk</code> its <code>disk</code>: <code>files</code>, <code>bytes</code>, <code>other_builds</code> {<code>files</code>, <code>bytes</code>}, <code>damaged</code>, <code>by_document</code> (<code>document</code>, <code>features</code>, <code>results</code>, <code>bytes</code>), <code>by_feature</code> (<code>document</code>, <code>uid</code>, <code>name</code>, <code>type</code>, <code>results</code>, <code>bytes</code>), <code>by_type</code>, the largest first; <code>last_recompute</code>: <code>evaluated</code>, <code>restored</code>, <code>cached</code>, <code>evaluate_ms</code>, <code>restore_ms</code>, <code>features</code> in timeline order (<code>uid</code>, <code>name</code>, <code>type</code>, <code>source</code>: <code>evaluated</code>, <code>store</code>, <code>cache</code>, <code>suppressed</code> or <code>rolled_back</code>; <code>ms</code>: how long it took now; <code>evaluated_ms</code>: how long its evaluation took)</td>
+</tr>
+</tbody>
+</table>
+<h2>Moving features into components</h2>
+<p>The application asks before it makes a component in a root with
+modelled bodies (<code>app/framework/HybridAssembly.cpp</code>): Move into a New
+Component, Continue as Is or Cancel. &quot;Don't ask again for this design&quot;
+runs <code>set_hybrid_assembly</code> (undo step <code>Allow Hybrid Assembly</code>); the
+<code>document</code> query has <code>&quot;hybrid_assembly&quot;: true</code> then, and the design file keeps
+<code>&quot;hybrid_assembly&quot;: true</code>. Tests: <code>core/model-tests/assembly/src/move_features_tests.rs</code>,
+<code>tools/ui-hybrid-test.sh</code>.</p>
+<h2>Parameter limits</h2>
+<p><strong>Elsewhere.</strong> The <code>document</code> query lists the parameters a limit changed in
+<code>limited_parameters</code> (<code>name</code>, <code>limited</code>, <code>text</code>, <code>unclamped_text</code>,
+<code>message</code>; left out when there are none). The <code>sketch</code> query's dimensions
+have <code>limited</code> and <code>limit_message</code> when their parameter's value is
+limited. The <code>evaluate</code> query with <code>&quot;parameter&quot;: &quot;Width&quot;</code> evaluates the
+expression as that parameter's new expression, in its unit, and adds
+<code>limited</code>, <code>limited_value</code> (mm or rad) and <code>limited_text</code>; for a strict
 parameter a result outside its limits rejects the query with the reason,
 so a client can say at once that a typed value will be clamped or
-refused.
+refused.</p>
+<h2>Center of Mass</h2>
+<ul>
+<li><strong>Display state</strong>, as the Origin folder is (<a href="#visibility-and-display">Visibility and
+display</a>): the commands recompute nothing, a
+project does not version them, and the design file keeps the marker in
+its display state, <code>&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}</code>
+(left out without a marker). The <code>document</code> query's <code>display</code> has
+<code>center_of_mass</code> (<code>{&quot;visible&quot;: bool}</code>) while there is a marker.</li>
+</ul>
+<h2>View › Show of the whole design</h2>
+<ul>
+<li>The <code>document</code> query's <code>display</code> has <code>&quot;show&quot;: {&quot;origins&quot;: bool, &quot;construction&quot;: bool, &quot;sketches&quot;: bool}</code> while a kind is hidden (left
+out while everything is shown).</li>
+</ul>
+<h2>The eyes of a component's folders</h2>
+<ul>
+<li>The <code>document</code> query's <code>display</code> has <code>&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}</code>
+(true: shown; <code>annotations</code> only in the root's) for each component with
+a hidden folder (left out while every folder is shown).</li>
+</ul>
+<h2>Show Dimensions of a sketch</h2>
+<ul>
+<li>The <code>document</code> query's <code>display</code> has <code>&quot;sketch_dimensions&quot;: [&quot;F1&quot;]</code>,
+the planar sketches in the design that have it on, in uid order (left
+out while there are none; a deleted sketch is left out, and back with
+its undo).</li>
+</ul>
+</div></details>
+</main>
 
-## Center of Mass
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
 
-- **Display state**, as the Origin folder is ([Visibility and
-  display](#visibility-and-display)): the commands recompute nothing, a
-  project does not version them, and the design file keeps the marker in
-  its display state, `&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}`
-  (left out without a marker). The `document` query&#x27;s `display` has
-  `center_of_mass` (`{&quot;visible&quot;: bool}`) while there is a marker.
-
-## View › Show of the whole design
-
-- The `document` query&#x27;s `display` has `&quot;show&quot;: {&quot;origins&quot;: bool,
-  &quot;construction&quot;: bool, &quot;sketches&quot;: bool}` while a kind is hidden (left
-  out while everything is shown).
-
-## The eyes of a component&#x27;s folders
-
-- The `document` query&#x27;s `display` has `&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;:
-  bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}`
-  (true: shown; `annotations` only in the root&#x27;s) for each component with
-  a hidden folder (left out while every folder is shown).
-
-## Show Dimensions of a sketch
-
-- The `document` query&#x27;s `display` has `&quot;sketch_dimensions&quot;: [&quot;F1&quot;]`,
-  the planar sketches in the design that have it on, in uid order (left
-  out while there are none; a deleted sketch is left out, and back with
-  its undo).
-</pre></details></body></html>
+  </body>
+</html>

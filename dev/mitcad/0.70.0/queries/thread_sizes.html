@@ -1,76 +1,247 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad thread_sizes</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="thread_sizes.json">Native JSON</a></nav><h1>thread_sizes</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad thread_sizes – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/thread_sizes.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `thread_sizes` | `standard` (`iso_metric`, `unified`, `whitworth`, `npt`, `tyre_valve`, `forming_screw`, `trapezoidal`, `iso_taper` or `custom`; all when left out) | `standards`, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes `G 1/4`), NPT, tyre valve, forming screw and trapezoidal threads (`Tr8x1.5`, the preferred pitch first), ISO 7-1, and last `custom` (mitcad#893: `&quot;custom&quot;: true`, no sizes and no classes; its size is given): `standard`, `title` (the thread type&#x27;s name), `default` (true for ISO metric), `sizes` (smallest first: `size` as the table names it, `10`, `1/4`, `#10`; `major_diameter` mm; `designations`, the coarse pitch or UNC first, each one `thread` and `hole` accept), `classes_external`, `classes_internal`, `default_class_external` (6g, 2A, Medium, Standard, 7e), `default_class_internal` (6H, 2B, Medium, Standard, 7H); a taper pipe thread&#x27;s size also `tap_drill` (mm: the minor diameter of the internal thread its effective length into it, NPT&#x27;s L2 and ISO 7-1&#x27;s gauge length, mitcad#733) |
+<meta property="og:title" content="Mitcad thread_sizes">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/thread_sizes.html"><meta property="article:section" content="mitcad">
 
-### Feature definitions &gt; hole
 
-- `thread` (a tapped hole): `standard` (`iso_metric` default, `unified`,
-  `whitworth`, `npt`, `tyre_valve`, `forming_screw`, `trapezoidal`, `iso_taper`, `custom`), `designation`, `class`, `right_handed` (default
-  true), `modeled` (ISO metric, Unified, tyre valve, forming screw, trapezoidal, custom and NPT only), and `length`, `offset`
-  from the hole&#x27;s start (the whole wall when left out), and for a
-  modelled thread `radial_clearance` and `flank_clearance`; a custom
-  thread&#x27;s `custom` size and a modelled thread&#x27;s `starts` ([Custom and
-  multi-start threads](#custom-and-multi-start-threads-modelled-trapezoidal-threads));
-  as for the [thread](#thread) feature.
-  A modelled thread&#x27;s `ends` (mitcad#1307) as the thread feature&#x27;s:
-  `run_out` runs the grooves out into a countersink&#x27;s or counterdrill&#x27;s
-  cone that opens away from the thread, `flat` stops them flat with a
-  lip at the cone&#x27;s root. An `add_feature` or `edit_feature` without it
-  gives `run_out`, and the design file stores it with every modelled
-  thread; a hole&#x27;s modelled thread in a design file written before it
-  existed is read as `flat`, so that the hole keeps its shape and the
-  names at its thread&#x27;s ends (saving writes `flat`). Ignored on a
-  cosmetic thread.
-  The bore is the size&#x27;s basic minor diameter (a custom thread&#x27;s D − 5H/4,
-  a trapezoidal thread&#x27;s D1 = d − P); `diameter` is then ignored.
-  A taper pipe thread (`npt`, `iso_taper` `Rc …`; mitcad#733) with
-  `&quot;taper&quot;: true` keeps `diameter`, the tap drill (the `thread_sizes`
-  query&#x27;s `tap_drill`, the Hole panel&#x27;s default), and tapers the bore from
-  the hole&#x27;s start: 1:16 on the diameter from its minor diameter at the
-  opening, down to where it meets the drilled bore, cosmetic or modelled
-  (see [thread](#thread)); `diameter` must then be greater than zero.
-  Without `taper` (holes saved before) its bore is the size&#x27;s minor
-  diameter and nothing tapers, as it was, and NPT cannot be modelled.
-  Patterns and mirrors of a tapering hole (or of one with a modelled
-  thread) copy the hole feature, not only its tool.
 
-### Feature definitions &gt; thread
 
-- `thread`: `standard` (`iso_metric` default, `unified`, `whitworth`,
-  `npt`, `tyre_valve`, `forming_screw`, `trapezoidal`, `iso_taper`,
-  `custom`: a size of one&#x27;s own, see [Custom and multi-start
-  threads](#custom-and-multi-start-threads-modelled-trapezoidal-threads)), `designation` (`M10x1.5`, `M10` for the coarse
-  pitch, `1/4-20 UNC`; Whitworth `1/4-20 BSW`, `1/4-26 BSF`, the parallel
-  pipe threads `G 1/4`; NPT `1/4-18 NPT` (also `1/2 - 14 NPT`); the taper
-  pipe threads of ISO 7-1 `R 1/2` on a shaft and `Rc 1/2` in a hole (the
-  other side&#x27;s fails: &quot;Rc 1/2 is an internal thread; use R 1/2 for a
-  shaft&quot;), mitcad#733; the tyre valve threads of ISO
-  4570 `5V1`, `8V1`, … on the 60-degree profile, mitcad#59; the forming
-  screw threads of ISO 1478 `ST3.5x1.3`, the `ST` may be left out; the
-  trapezoidal threads of ISO 2904 `Tr8x1.5`, a multi-start one by its lead
-  and pitch `Tr10x4(P2)`, mitcad#449), `class` (`6g`
-  external, `6H` internal; trapezoidal `7e`, `8e`, `8c`, `9c` external, `7H`,
-  `8H`, `9H` internal; Whitworth `Close`, `Medium`, `Free`, `A`, `B`
-  external, `Medium`, `Normal`, `A` internal (a pipe thread&#x27;s `A` is on
-  the internal threads of the stored designs); NPT, ISO 7-1 and tyre valve `Standard`;
-  checked against the face: a class of the other side fails with the class
-  to use, &quot;class 6g is for external threads; use 6H for a hole&quot;),
-  `right_handed`. Sizes: `core/model/data/threads.json` (the
-  `thread_sizes` query). An NPT size is listed at its pipe&#x27;s outside
-  diameter, an ISO 7-1 size at its gauge diameter.
+	<meta itemprop="name" content="Mitcad thread_sizes">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad thread_sizes">
 
-## Clearance holes and recesses by screw size
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `hole_sizes` | `size` (`M6`, case and spaces ignored; every size when left out), `major` (a thread&#x27;s major diameter, mm), `thread` (a tapped hole&#x27;s thread as `thread_sizes` names it, mitcad#980: `standard`, `iso_metric` when left out, `size` (`6`) and `designation` (`M6x1`, optional)) | `sizes` (smallest first): `size`, `diameter` (the thread&#x27;s nominal d), `clearance` (`fine`, `normal`, `coarse`), `counterbore` (`diameter`, `depth`), `counterdrill` (`diameter`, `depth`, `angle` 90), `countersink` (`diameter`, `angle` 90; left out for M24), `iso_10642_head` and `iso_15065` (the two diameters the countersink is the larger of, where the standard has the size); `fits` (`fit`, `title`: `fine` Fine, `normal` Normal, `coarse` Coarse), `default_fit` (`normal`), `default_size` (`M6`), `standards` (the sections&#x27; titles: `clearance`, `counterbore`, `countersink_head`, `countersink`); with `major` also `tapped_countersink` (`diameter`, `angle` 90); with `thread` also `tapped_countersink` (from the size&#x27;s major diameter unless `major` is given), `thread_size` (the screw size of an ISO metric size&#x27;s nominal diameter, `6` is `M6`, as an entry of `sizes`: a tapped hole&#x27;s counterbore and counterdrill; left out for a size the table lacks, `5.5`, and for the other standards) and `thread_bore` (the designation&#x27;s basic minor diameter D1, the tapped hole&#x27;s bore; left out without a designation the standard has). For printed parts (mitcad#1518) each size also has `nut` (`across_flats`, `height`: ISO 4032&#x27;s), `nut_pocket` (`across_flats`, `depth`: the nut with the clearance) and, in the insert series, `insert` (`diameter`, `depth`, `length`: the hole and the insert); the answer has `nut_clearance` (the clearance used: the field `nut_clearance`, mm, 0 or more, else 0.3) and `standards` also `nut` and `insert` (naming the insert&#x27;s source). A size the table lacks is refused (`no clearance hole for the screw size M7: the sizes are M1.6, …`), and so are a `major` not greater than zero and a negative `nut_clearance` |
-</pre></details></body></html>
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="thread_sizes.json">Native JSON</a></nav><h1>thread_sizes</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thread_sizes</code></td>
+<td><code>standard</code> (<code>iso_metric</code>, <code>unified</code>, <code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code> or <code>custom</code>; all when left out)</td>
+<td><code>standards</code>, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes <code>G 1/4</code>), NPT, tyre valve, forming screw and trapezoidal threads (<code>Tr8x1.5</code>, the preferred pitch first), ISO 7-1, and last <code>custom</code> (mitcad#893: <code>&quot;custom&quot;: true</code>, no sizes and no classes; its size is given): <code>standard</code>, <code>title</code> (the thread type's name), <code>default</code> (true for ISO metric), <code>sizes</code> (smallest first: <code>size</code> as the table names it, <code>10</code>, <code>1/4</code>, <code>#10</code>; <code>major_diameter</code> mm; <code>designations</code>, the coarse pitch or UNC first, each one <code>thread</code> and <code>hole</code> accept), <code>classes_external</code>, <code>classes_internal</code>, <code>default_class_external</code> (6g, 2A, Medium, Standard, 7e), <code>default_class_internal</code> (6H, 2B, Medium, Standard, 7H); a taper pipe thread's size also <code>tap_drill</code> (mm: the minor diameter of the internal thread its effective length into it, NPT's L2 and ISO 7-1's gauge length, mitcad#733)</td>
+</tr>
+</tbody>
+</table>
+<h3>Feature definitions &gt; hole</h3>
+<ul>
+<li><code>thread</code> (a tapped hole): <code>standard</code> (<code>iso_metric</code> default, <code>unified</code>,
+<code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code>, <code>custom</code>), <code>designation</code>, <code>class</code>, <code>right_handed</code> (default
+true), <code>modeled</code> (ISO metric, Unified, tyre valve, forming screw, trapezoidal, custom and NPT only), and <code>length</code>, <code>offset</code>
+from the hole's start (the whole wall when left out), and for a
+modelled thread <code>radial_clearance</code> and <code>flank_clearance</code>; a custom
+thread's <code>custom</code> size and a modelled thread's <code>starts</code> (<a href="#custom-and-multi-start-threads-modelled-trapezoidal-threads">Custom and
+multi-start threads</a>);
+as for the <a href="#thread">thread</a> feature.
+A modelled thread's <code>ends</code> (mitcad#1307) as the thread feature's:
+<code>run_out</code> runs the grooves out into a countersink's or counterdrill's
+cone that opens away from the thread, <code>flat</code> stops them flat with a
+lip at the cone's root. An <code>add_feature</code> or <code>edit_feature</code> without it
+gives <code>run_out</code>, and the design file stores it with every modelled
+thread; a hole's modelled thread in a design file written before it
+existed is read as <code>flat</code>, so that the hole keeps its shape and the
+names at its thread's ends (saving writes <code>flat</code>). Ignored on a
+cosmetic thread.
+The bore is the size's basic minor diameter (a custom thread's D − 5H/4,
+a trapezoidal thread's D1 = d − P); <code>diameter</code> is then ignored.
+A taper pipe thread (<code>npt</code>, <code>iso_taper</code> <code>Rc …</code>; mitcad#733) with
+<code>&quot;taper&quot;: true</code> keeps <code>diameter</code>, the tap drill (the <code>thread_sizes</code>
+query's <code>tap_drill</code>, the Hole panel's default), and tapers the bore from
+the hole's start: 1:16 on the diameter from its minor diameter at the
+opening, down to where it meets the drilled bore, cosmetic or modelled
+(see <a href="#thread">thread</a>); <code>diameter</code> must then be greater than zero.
+Without <code>taper</code> (holes saved before) its bore is the size's minor
+diameter and nothing tapers, as it was, and NPT cannot be modelled.
+Patterns and mirrors of a tapering hole (or of one with a modelled
+thread) copy the hole feature, not only its tool.</li>
+</ul>
+<h3>Feature definitions &gt; thread</h3>
+<ul>
+<li><code>thread</code>: <code>standard</code> (<code>iso_metric</code> default, <code>unified</code>, <code>whitworth</code>,
+<code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code>,
+<code>custom</code>: a size of one's own, see <a href="#custom-and-multi-start-threads-modelled-trapezoidal-threads">Custom and multi-start
+threads</a>), <code>designation</code> (<code>M10x1.5</code>, <code>M10</code> for the coarse
+pitch, <code>1/4-20 UNC</code>; Whitworth <code>1/4-20 BSW</code>, <code>1/4-26 BSF</code>, the parallel
+pipe threads <code>G 1/4</code>; NPT <code>1/4-18 NPT</code> (also <code>1/2 - 14 NPT</code>); the taper
+pipe threads of ISO 7-1 <code>R 1/2</code> on a shaft and <code>Rc 1/2</code> in a hole (the
+other side's fails: &quot;Rc 1/2 is an internal thread; use R 1/2 for a
+shaft&quot;), mitcad#733; the tyre valve threads of ISO
+4570 <code>5V1</code>, <code>8V1</code>, … on the 60-degree profile, mitcad#59; the forming
+screw threads of ISO 1478 <code>ST3.5x1.3</code>, the <code>ST</code> may be left out; the
+trapezoidal threads of ISO 2904 <code>Tr8x1.5</code>, a multi-start one by its lead
+and pitch <code>Tr10x4(P2)</code>, mitcad#449), <code>class</code> (<code>6g</code>
+external, <code>6H</code> internal; trapezoidal <code>7e</code>, <code>8e</code>, <code>8c</code>, <code>9c</code> external, <code>7H</code>,
+<code>8H</code>, <code>9H</code> internal; Whitworth <code>Close</code>, <code>Medium</code>, <code>Free</code>, <code>A</code>, <code>B</code>
+external, <code>Medium</code>, <code>Normal</code>, <code>A</code> internal (a pipe thread's <code>A</code> is on
+the internal threads of the stored designs); NPT, ISO 7-1 and tyre valve <code>Standard</code>;
+checked against the face: a class of the other side fails with the class
+to use, &quot;class 6g is for external threads; use 6H for a hole&quot;),
+<code>right_handed</code>. Sizes: <code>core/model/data/threads.json</code> (the
+<code>thread_sizes</code> query). An NPT size is listed at its pipe's outside
+diameter, an ISO 7-1 size at its gauge diameter.</li>
+</ul>
+<h2>Clearance holes and recesses by screw size</h2>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hole_sizes</code></td>
+<td><code>size</code> (<code>M6</code>, case and spaces ignored; every size when left out), <code>major</code> (a thread's major diameter, mm), <code>thread</code> (a tapped hole's thread as <code>thread_sizes</code> names it, mitcad#980: <code>standard</code>, <code>iso_metric</code> when left out, <code>size</code> (<code>6</code>) and <code>designation</code> (<code>M6x1</code>, optional))</td>
+<td><code>sizes</code> (smallest first): <code>size</code>, <code>diameter</code> (the thread's nominal d), <code>clearance</code> (<code>fine</code>, <code>normal</code>, <code>coarse</code>), <code>counterbore</code> (<code>diameter</code>, <code>depth</code>), <code>counterdrill</code> (<code>diameter</code>, <code>depth</code>, <code>angle</code> 90), <code>countersink</code> (<code>diameter</code>, <code>angle</code> 90; left out for M24), <code>iso_10642_head</code> and <code>iso_15065</code> (the two diameters the countersink is the larger of, where the standard has the size); <code>fits</code> (<code>fit</code>, <code>title</code>: <code>fine</code> Fine, <code>normal</code> Normal, <code>coarse</code> Coarse), <code>default_fit</code> (<code>normal</code>), <code>default_size</code> (<code>M6</code>), <code>standards</code> (the sections' titles: <code>clearance</code>, <code>counterbore</code>, <code>countersink_head</code>, <code>countersink</code>); with <code>major</code> also <code>tapped_countersink</code> (<code>diameter</code>, <code>angle</code> 90); with <code>thread</code> also <code>tapped_countersink</code> (from the size's major diameter unless <code>major</code> is given), <code>thread_size</code> (the screw size of an ISO metric size's nominal diameter, <code>6</code> is <code>M6</code>, as an entry of <code>sizes</code>: a tapped hole's counterbore and counterdrill; left out for a size the table lacks, <code>5.5</code>, and for the other standards) and <code>thread_bore</code> (the designation's basic minor diameter D1, the tapped hole's bore; left out without a designation the standard has). For printed parts (mitcad#1518) each size also has <code>nut</code> (<code>across_flats</code>, <code>height</code>: ISO 4032's), <code>nut_pocket</code> (<code>across_flats</code>, <code>depth</code>: the nut with the clearance) and, in the insert series, <code>insert</code> (<code>diameter</code>, <code>depth</code>, <code>length</code>: the hole and the insert); the answer has <code>nut_clearance</code> (the clearance used: the field <code>nut_clearance</code>, mm, 0 or more, else 0.3) and <code>standards</code> also <code>nut</code> and <code>insert</code> (naming the insert's source). A size the table lacks is refused (<code>no clearance hole for the screw size M7: the sizes are M1.6, …</code>), and so are a <code>major</code> not greater than zero and a negative <code>nut_clearance</code></td>
+</tr>
+</tbody>
+</table>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

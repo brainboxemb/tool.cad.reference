@@ -1,320 +1,496 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad report</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="report.json">Native JSON</a></nav><h1>report</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad report – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/report.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `report` | | `timeline` and `bodies` with properties; with components also `components` and `instances` (with properties) |
+<meta property="og:title" content="Mitcad report">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/report.html"><meta property="article:section" content="mitcad">
 
-# MitCad document API
 
-The application and `mitcad-cli` drive a document only through JSON:
-`Document::command`, `query`, `preview`, `run_script` and `report`
-(`core/model-api/src/lib.rs`, exposed to C++ by `core/ffi/src/lib.rs`).
-Geometry comes back as `Shape` handles (`body_shape`, `profile_shape`,
-`preview_body_shape`, `preview_tool_shape`), so a new command needs no
+
+
+	<meta itemprop="name" content="Mitcad report">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad report">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="report.json">Native JSON</a></nav><h1>report</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report</code></td>
+<td></td>
+<td><code>timeline</code> and <code>bodies</code> with properties; with components also <code>components</code> and <code>instances</code> (with properties)</td>
+</tr>
+</tbody>
+</table>
+<h1>MitCad document API</h1>
+<p>The application and <code>mitcad-cli</code> drive a document only through JSON:
+<code>Document::command</code>, <code>query</code>, <code>preview</code>, <code>run_script</code> and <code>report</code>
+(<code>core/model-api/src/lib.rs</code>, exposed to C++ by <code>core/ffi/src/lib.rs</code>).
+Geometry comes back as <code>Shape</code> handles (<code>body_shape</code>, <code>profile_shape</code>,
+<code>preview_body_shape</code>, <code>preview_tool_shape</code>), so a new command needs no
 change to the C++ bridge. A rejected command or query raises an error
-(`rust::Error` in C++) with a message for the user and leaves the document
-unchanged. The model&#x27;s design (recompute, caches, file format, threads) is
-in [docs/architecture.md](../../../docs/architecture.md).
-
-## Queries
-
-- `report` as text is `Document::report(false)` (what `mitcad-cli`
-  prints).
-
-### Import and export &gt; .f3d import with the timeline
-
-The result: `file`, `design`, `items` (timeline items), `counts` (items
-per outcome: `parametric`, `partial`, `fallback`, `skipped`) and
-`report`: per design `parameters` (imported, as values, renamed,
-skipped, mismatched), `items` (`index`, `name`, `type`, `outcome`,
-`features`, `verified`, `note` (the agents&#x27; text, with the sketch&#x27;s ids)
-and `note_message` (the same in plain words, which the import report
-shows; mitcad#1741), `component` when not the root,
-`geometric_deviation`: the largest distance in mm beyond 0.001 mm at
-which a lookup of its decoded inputs took the replay&#x27;s geometry for the
-file&#x27;s, when one did; `exact_retry` when it was tried again on the
-file&#x27;s stored state before it: `state`, `bodies` (`keep` or `replace`),
-the replayed bodies `kept` and `replaced` and whether it `matched`
-there, mitcad#283), `retry_question` (`item`, `answer`: where the
-import asked about those bodies, and the answer), `geometric_tolerance`
+(<code>rust::Error</code> in C++) with a message for the user and leaves the document
+unchanged. The model's design (recompute, caches, file format, threads) is
+in <a href="../../../docs/architecture.md">docs/architecture.md</a>.</p>
+<h2>Queries</h2>
+<ul>
+<li><code>report</code> as text is <code>Document::report(false)</code> (what <code>mitcad-cli</code>
+prints).</li>
+</ul>
+<h3>Import and export &gt; .f3d import with the timeline</h3>
+<p>The result: <code>file</code>, <code>design</code>, <code>items</code> (timeline items), <code>counts</code> (items
+per outcome: <code>parametric</code>, <code>partial</code>, <code>fallback</code>, <code>skipped</code>) and
+<code>report</code>: per design <code>parameters</code> (imported, as values, renamed,
+skipped, mismatched), <code>items</code> (<code>index</code>, <code>name</code>, <code>type</code>, <code>outcome</code>,
+<code>features</code>, <code>verified</code>, <code>note</code> (the agents' text, with the sketch's ids)
+and <code>note_message</code> (the same in plain words, which the import report
+shows; mitcad#1741), <code>component</code> when not the root,
+<code>geometric_deviation</code>: the largest distance in mm beyond 0.001 mm at
+which a lookup of its decoded inputs took the replay's geometry for the
+file's, when one did; <code>exact_retry</code> when it was tried again on the
+file's stored state before it: <code>state</code>, <code>bodies</code> (<code>keep</code> or <code>replace</code>),
+the replayed bodies <code>kept</code> and <code>replaced</code> and whether it <code>matched</code>
+there, mitcad#283), <code>retry_question</code> (<code>item</code>, <code>answer</code>: where the
+import asked about those bodies, and the answer), <code>geometric_tolerance</code>
 (the option used),
-`history` (`states`, `built`, `matched`, `reached_end`), `bodies` (each
-of the file&#x27;s stored solids with `file_volume`, the replayed body it
-matched, `volume_difference`, `max_deviation`, `relative_difference`;
+<code>history</code> (<code>states</code>, <code>built</code>, <code>matched</code>, <code>reached_end</code>), <code>bodies</code> (each
+of the file's stored solids with <code>file_volume</code>, the replayed body it
+matched, <code>volume_difference</code>, <code>max_deviation</code>, <code>relative_difference</code>;
 the last is missing when the boolean differences did not finish in
 time, were left out because every sample lay within 0.01 mm, or gave
-more than the deviations allow; `file_faces` and `mitcad_faces`, the
+more than the deviations allow; <code>file_faces</code> and <code>mitcad_faces</code>, the
 faces of both, mitcad#1175),
-`extra_bodies`, `warnings` (among them one that names the final bodies
+<code>extra_bodies</code>, <code>warnings</code> (among them one that names the final bodies
 that are not those stored in the file: a stored body the replay has none
 for, a volume more than 1e-6 relative or a number of faces other than
-the file&#x27;s, a replayed body the file does not store, mitcad#1175),
-`components` (`components` made,
-`occurrences` placed, `external` occurrences of other documents placed
-as occurrences of empty components, `linked` those of them filled from their
-documents&#x27; files, `placed_inside` the captured positions inside them
-that placed copied occurrences, `items` per component), `joints`
-(`joints` that came in as joints, their `fixed_sides` and
-`inserted_sides` (on components of other documents), joints
-`kept_as_built`, `as_built` joints, joint `origins`, `grounded`
-occurrences, captured `positions`, `skipped` items), `references` (the
-documents the design refers to, below), `appearances` (below), `stopped`
-when the import was stopped, `low_memory` when it ran low on memory, and
-`upright` for a design modelled with another up direction (below).
-
-### Import and export &gt; FreeCAD import (.FCStd)
-
-The result: `file`, `design` (the document&#x27;s label), `items` (objects),
-`bodies`, `counts` (objects per outcome: `body`, `component`,
-`occurrence`, `parametric`, `partial`, `fallback`, `included`,
-`skipped`) and `report`:
-
-- `program_version`, `schema_version`, `units`, `objects_by_type`;
-
-- `items`: per object `index`, `name`, `label`, `type`, `outcome`,
-  `note`, `bodies`, `component`, `stale` when its stored shape may be out
-  of date;
-
-- `bodies`: each with its `object`, `file` when from another document,
-  `uid`, `name`, `component`, `kind`, `volume`, `area`, `center` in its
-  component, `color`, `visible`;
-
-- `placed`: where each body, part, link and array element of the
-  document shows its geometry: `path`, `bodies`, world `volume`, `area`
-  and `center`;
-
-- `components`, `occurrences`, `files` and `missing_files` (linked
-  documents), `stale`, `warnings`;
-
-- `sketches`: per sketch `object`, `label`, `outcome`, `feature`,
-  `component`, `plane`, FreeCAD&#x27;s `geometry` and `constraints` counts,
-  MitCad&#x27;s `entities`, `mitcad_constraints`, `dimensions`, `error` of the
-  solved points, `dropped`, `notes`, `dimension_sources`, `expressions`,
-  `shape` against the stored shape, and the profile curves&#x27; `edges`,
-  `length` and world `center`;
-
-- `features`: the history in timeline order, per object `object`,
-  `label`, `type`, `body` (its PartDesign Body), `outcome`, `features`
-  (the MitCad features made), `mitcad` (their type), `check` against the
-  stored shape (`volume`, `area`, `center`, `solids` and FreeCAD&#x27;s,
-  `distance`, `pass`), `notes` (which reading was kept, or why it fell
-  back) and a fallback&#x27;s `fallback_group` (mitcad#539): `missing` (a
-  translation MitCad does not have yet: the reason says &quot;not
-  translated&quot;), `no_counterpart` (a scripted object, a plain shape, or
-  one FreeCAD failed itself), `other` (translated, but it did not build or
-  give FreeCAD&#x27;s shape); the readable report counts them (`fallbacks by
-  group: …`);
-
-- `parameters`: per parameter `name`, `source`, `object` and its `cell`,
-  `property` or `constraint`, `describe`, FreeCAD&#x27;s expression
-  `freecad`, MitCad&#x27;s `expression`, `value`, `freecad_value`, `outcome`
-  (`parameter`, `value`, `mismatched`, `skipped`) and `note`;
-
-- `expressions`: every expression FreeCAD binds to a property: `object`,
-  `path`, `expression`, `mitcad`, `outcome` (`parameter`, `expression`,
-  `value`, `mismatched`, `unused`) and `note`;
-
-- with `reference`, `reference`: `checked`, `differences`, `pass`
-  (volumes of solids and areas within 1e-9 relative, world centres of
-  mass within 1e-6 mm, places with bodies of the history
-  (`placed[].replayed`) within the replay&#x27;s 1e-6; sketches&#x27; edge counts,
-  lengths and centres within 1e-6 relative; parameters&#x27; values against
-  FreeCAD&#x27;s values of the cells, properties and constraints within 1e-9
-  relative). A place of stored shapes also has `placed[].fixed`: their
-  `volume`, `area` and `center` with the kernel&#x27;s plain fixed-point
-  integration, as FreeCAD measures; where FreeCAD&#x27;s measures are those,
-  a difference is listed as not compared (MitCad integrates faces bounded
-  by B-splines of many spans more exactly, mitcad#139).
-
-### Import and export &gt; .ipt import
-
-The command&#x27;s result: `file`, `design` (the part number), `bodies` (the
-number imported) and `report`: `format` (`ipt`), `part_number`,
-`material`, `mitcad_material` (the material set, or null), `release` (the
-release that saved the file, as it says), `units` (the document&#x27;s new
-length unit, or null) and `unit_code`; `records` (each B-rep record:
-`source`, `asm_version`, `bodies`, `history_states` (the states of the
-ASM history the record carries), `truncated`); `imported`
-(each body: `source` `&lt;segment&gt;#&lt;record&gt;/&lt;body&gt;`, `solid`, `valid`
-(OCCT&#x27;s checker), `volume`, `raw_volume` (before the solids were
-oriented), `area`, `faces`, `issues`, `messages` (the builder&#x27;s, with what
-the checker finds wrong), `feature` (its uid), `feature_name` (its name,
+the file's, a replayed body the file does not store, mitcad#1175),
+<code>components</code> (<code>components</code> made,
+<code>occurrences</code> placed, <code>external</code> occurrences of other documents placed
+as occurrences of empty components, <code>linked</code> those of them filled from their
+documents' files, <code>placed_inside</code> the captured positions inside them
+that placed copied occurrences, <code>items</code> per component), <code>joints</code>
+(<code>joints</code> that came in as joints, their <code>fixed_sides</code> and
+<code>inserted_sides</code> (on components of other documents), joints
+<code>kept_as_built</code>, <code>as_built</code> joints, joint <code>origins</code>, <code>grounded</code>
+occurrences, captured <code>positions</code>, <code>skipped</code> items), <code>references</code> (the
+documents the design refers to, below), <code>appearances</code> (below), <code>stopped</code>
+when the import was stopped, <code>low_memory</code> when it ran low on memory, and
+<code>upright</code> for a design modelled with another up direction (below).</p>
+<h3>Import and export &gt; FreeCAD import (.FCStd)</h3>
+<p>The result: <code>file</code>, <code>design</code> (the document's label), <code>items</code> (objects),
+<code>bodies</code>, <code>counts</code> (objects per outcome: <code>body</code>, <code>component</code>,
+<code>occurrence</code>, <code>parametric</code>, <code>partial</code>, <code>fallback</code>, <code>included</code>,
+<code>skipped</code>) and <code>report</code>:</p>
+<ul>
+<li>
+<p><code>program_version</code>, <code>schema_version</code>, <code>units</code>, <code>objects_by_type</code>;</p>
+</li>
+<li>
+<p><code>items</code>: per object <code>index</code>, <code>name</code>, <code>label</code>, <code>type</code>, <code>outcome</code>,
+<code>note</code>, <code>bodies</code>, <code>component</code>, <code>stale</code> when its stored shape may be out
+of date;</p>
+</li>
+<li>
+<p><code>bodies</code>: each with its <code>object</code>, <code>file</code> when from another document,
+<code>uid</code>, <code>name</code>, <code>component</code>, <code>kind</code>, <code>volume</code>, <code>area</code>, <code>center</code> in its
+component, <code>color</code>, <code>visible</code>;</p>
+</li>
+<li>
+<p><code>placed</code>: where each body, part, link and array element of the
+document shows its geometry: <code>path</code>, <code>bodies</code>, world <code>volume</code>, <code>area</code>
+and <code>center</code>;</p>
+</li>
+<li>
+<p><code>components</code>, <code>occurrences</code>, <code>files</code> and <code>missing_files</code> (linked
+documents), <code>stale</code>, <code>warnings</code>;</p>
+</li>
+<li>
+<p><code>sketches</code>: per sketch <code>object</code>, <code>label</code>, <code>outcome</code>, <code>feature</code>,
+<code>component</code>, <code>plane</code>, FreeCAD's <code>geometry</code> and <code>constraints</code> counts,
+MitCad's <code>entities</code>, <code>mitcad_constraints</code>, <code>dimensions</code>, <code>error</code> of the
+solved points, <code>dropped</code>, <code>notes</code>, <code>dimension_sources</code>, <code>expressions</code>,
+<code>shape</code> against the stored shape, and the profile curves' <code>edges</code>,
+<code>length</code> and world <code>center</code>;</p>
+</li>
+<li>
+<p><code>features</code>: the history in timeline order, per object <code>object</code>,
+<code>label</code>, <code>type</code>, <code>body</code> (its PartDesign Body), <code>outcome</code>, <code>features</code>
+(the MitCad features made), <code>mitcad</code> (their type), <code>check</code> against the
+stored shape (<code>volume</code>, <code>area</code>, <code>center</code>, <code>solids</code> and FreeCAD's,
+<code>distance</code>, <code>pass</code>), <code>notes</code> (which reading was kept, or why it fell
+back) and a fallback's <code>fallback_group</code> (mitcad#539): <code>missing</code> (a
+translation MitCad does not have yet: the reason says &quot;not
+translated&quot;), <code>no_counterpart</code> (a scripted object, a plain shape, or
+one FreeCAD failed itself), <code>other</code> (translated, but it did not build or
+give FreeCAD's shape); the readable report counts them (<code>fallbacks by group: …</code>);</p>
+</li>
+<li>
+<p><code>parameters</code>: per parameter <code>name</code>, <code>source</code>, <code>object</code> and its <code>cell</code>,
+<code>property</code> or <code>constraint</code>, <code>describe</code>, FreeCAD's expression
+<code>freecad</code>, MitCad's <code>expression</code>, <code>value</code>, <code>freecad_value</code>, <code>outcome</code>
+(<code>parameter</code>, <code>value</code>, <code>mismatched</code>, <code>skipped</code>) and <code>note</code>;</p>
+</li>
+<li>
+<p><code>expressions</code>: every expression FreeCAD binds to a property: <code>object</code>,
+<code>path</code>, <code>expression</code>, <code>mitcad</code>, <code>outcome</code> (<code>parameter</code>, <code>expression</code>,
+<code>value</code>, <code>mismatched</code>, <code>unused</code>) and <code>note</code>;</p>
+</li>
+<li>
+<p>with <code>reference</code>, <code>reference</code>: <code>checked</code>, <code>differences</code>, <code>pass</code>
+(volumes of solids and areas within 1e-9 relative, world centres of
+mass within 1e-6 mm, places with bodies of the history
+(<code>placed[].replayed</code>) within the replay's 1e-6; sketches' edge counts,
+lengths and centres within 1e-6 relative; parameters' values against
+FreeCAD's values of the cells, properties and constraints within 1e-9
+relative). A place of stored shapes also has <code>placed[].fixed</code>: their
+<code>volume</code>, <code>area</code> and <code>center</code> with the kernel's plain fixed-point
+integration, as FreeCAD measures; where FreeCAD's measures are those,
+a difference is listed as not compared (MitCad integrates faces bounded
+by B-splines of many spans more exactly, mitcad#139).</p>
+</li>
+</ul>
+<h3>Import and export &gt; .ipt import</h3>
+<p>The command's result: <code>file</code>, <code>design</code> (the part number), <code>bodies</code> (the
+number imported) and <code>report</code>: <code>format</code> (<code>ipt</code>), <code>part_number</code>,
+<code>material</code>, <code>mitcad_material</code> (the material set, or null), <code>release</code> (the
+release that saved the file, as it says), <code>units</code> (the document's new
+length unit, or null) and <code>unit_code</code>; <code>records</code> (each B-rep record:
+<code>source</code>, <code>asm_version</code>, <code>bodies</code>, <code>history_states</code> (the states of the
+ASM history the record carries), <code>truncated</code>); <code>imported</code>
+(each body: <code>source</code> <code>&lt;segment&gt;#&lt;record&gt;/&lt;body&gt;</code>, <code>solid</code>, <code>valid</code>
+(OCCT's checker), <code>volume</code>, <code>raw_volume</code> (before the solids were
+oriented), <code>area</code>, <code>faces</code>, <code>issues</code>, <code>messages</code> (the builder's, with what
+the checker finds wrong), <code>feature</code> (its uid), <code>feature_name</code> (its name,
 the one the import report dialog shows, mitcad#1741),
-`bodies` with `uid`, `name`, `kind`); `skipped` (bodies not built:
-`source`, `error`); `geometry` (the import of the stored bodies only:
-`bodies`, or why there are none: `none` in the file, or listed bodies
-`not found`, mitcad#1913);
-`warnings`; `seconds` {`read`, `build`}; and with
-`reference`, `reference`: `file`, `step_solids`, `solids` (pairs:
-`step_body`, `step_volume`, `step_area`, `body`, `name`, `volume`,
-`area`, `volume_difference`, `area_difference`), `unmatched_step`,
-`unmatched_bodies`, `max_difference`, `max_relative`, `valid`, with
-`deviation` `max_deviation`, and `pass` (every STEP solid and every
-imported solid matched, all within `max_relative`, every imported solid
-valid).
-
-### Import and export &gt; .iam import
-
-The command&#x27;s result: `file`, `occurrences` (placed) and `report`:
-`format` (`iam`), `release`, `units`, `unit_code`; `occurrences` (counts:
-`placed`, `suppressed`, `hidden`, `of_missing_files`, `not_placed`,
-`without_file`, `without_placement`, `copied`, `not_rigid`: a placement
-that is not finite or flattens space, placed at the origin); `parts` (part files:
-`files`, `imported`, `missing`, `failed`, `identity_confirmed`,
-`identity_differs`, `replayed`, `as_bodies`; `without_geometry`: parts whose files
-hold no bodies, `without_geometry_reported`: of them those an assembly&#x27;s
-translation report says something of, `bodies_not_found`: parts whose
-result lists bodies not found, mitcad#1913); `history` (the option);
-`assemblies` (sub-assembly files); `resolution`
-(files per way they were found); `files` (each: `saved`, `path`, `found`,
-`kind`, `status`, `identity`, `occurrences`, `component`, `translation` (what
+<code>bodies</code> with <code>uid</code>, <code>name</code>, <code>kind</code>); <code>skipped</code> (bodies not built:
+<code>source</code>, <code>error</code>); <code>geometry</code> (the import of the stored bodies only:
+<code>bodies</code>, or why there are none: <code>none</code> in the file, or listed bodies
+<code>not found</code>, mitcad#1913);
+<code>warnings</code>; <code>seconds</code> {<code>read</code>, <code>build</code>}; and with
+<code>reference</code>, <code>reference</code>: <code>file</code>, <code>step_solids</code>, <code>solids</code> (pairs:
+<code>step_body</code>, <code>step_volume</code>, <code>step_area</code>, <code>body</code>, <code>name</code>, <code>volume</code>,
+<code>area</code>, <code>volume_difference</code>, <code>area_difference</code>), <code>unmatched_step</code>,
+<code>unmatched_bodies</code>, <code>max_difference</code>, <code>max_relative</code>, <code>valid</code>, with
+<code>deviation</code> <code>max_deviation</code>, and <code>pass</code> (every STEP solid and every
+imported solid matched, all within <code>max_relative</code>, every imported solid
+valid).</p>
+<h3>Import and export &gt; .iam import</h3>
+<p>The command's result: <code>file</code>, <code>occurrences</code> (placed) and <code>report</code>:
+<code>format</code> (<code>iam</code>), <code>release</code>, <code>units</code>, <code>unit_code</code>; <code>occurrences</code> (counts:
+<code>placed</code>, <code>suppressed</code>, <code>hidden</code>, <code>of_missing_files</code>, <code>not_placed</code>,
+<code>without_file</code>, <code>without_placement</code>, <code>copied</code>, <code>not_rigid</code>: a placement
+that is not finite or flattens space, placed at the origin); <code>parts</code> (part files:
+<code>files</code>, <code>imported</code>, <code>missing</code>, <code>failed</code>, <code>identity_confirmed</code>,
+<code>identity_differs</code>, <code>replayed</code>, <code>as_bodies</code>; <code>without_geometry</code>: parts whose files
+hold no bodies, <code>without_geometry_reported</code>: of them those an assembly's
+translation report says something of, <code>bodies_not_found</code>: parts whose
+result lists bodies not found, mitcad#1913); <code>history</code> (the option);
+<code>assemblies</code> (sub-assembly files); <code>resolution</code>
+(files per way they were found); <code>files</code> (each: <code>saved</code>, <code>path</code>, <code>found</code>,
+<code>kind</code>, <code>status</code>, <code>identity</code>, <code>occurrences</code>, <code>component</code>, <code>translation</code> (what
 the translation report of an assembly converted from another format says
 of a part without geometry, mitcad#1913), and for parts
-`part`: the part import&#x27;s `bodies`, `solids`, `valid`, `not_built`,
-`history` (the part&#x27;s design was read), `outcome` (`replayed`: its
-design replayed and copied into the component; `bodies`: its stored
-bodies), `reason` (why `bodies`: `the stored bodies chosen` without
-`history`, `the part has no design history`, `the replay failed: &lt;error&gt;`,
-`the replay hung: &lt;notes&gt;`; null when replayed), `items` (the replay&#x27;s
-timeline items), `verified` (of them, those checked against the part&#x27;s
-history), `parameters` (made), `counts` (items per outcome), `features`,
-`hangs` (the watchdog&#x27;s notes), `warnings` (how many), `units`,
-`material`, `geometry` (as `import_ipt`&#x27;s), `seconds`);
-`display`, `boxes`, `centers` (each `compared`, `agree`, `worst` in mm,
-`failures`); `pass` (every display and range box check agrees);
-`occurrence_list` (each placed or suppressed occurrence with its path
-name, `file` index, `occurrence` uid, `grounded`, `hidden`, `copied`,
-`checks`);
-`warnings`; `seconds`.
-
-### Import and export &gt; IFC import
-
-The command&#x27;s result: `file`, `products`, `bodies` and `report`:
-`format` (`ifc`), `file`, `schema` (`IFC2X3`, `IFC4`, `IFC4X3`),
-`schema_name`, `view_definition`, `originating_system`, `project`,
-`length_unit`, `angle_unit`, `units` (the document&#x27;s units when set),
-`products` (each: `id`, `global_id`, `kind`, `class`, `name`,
-`outcome`, `component`, `bodies`, `occurrences`, `features`,
-`parametric` and `stored` (item kinds), `volume`, `quantity`,
-`quantity_difference`, `notes`), `outcomes` (products per outcome),
-`maps` (each: `map`, `name`, `component`, `occurrences`, `bodies`,
-`volume`, `notes`), `components`, `storey_planes`, `grid_axes`,
-`appearances`, `features`, `bodies`, `quantities` (`compared`, `agree`,
-`worst`, `differ`), `total_volume` (mm³, each map&#x27;s bodies counted once
-per occurrence), `warnings`, `low_memory`, `seconds`, `read_seconds`,
-`instances`, `left_out_instances`, `text_report`.
-
-### Import and export &gt; .rvt import
-
-The command&#x27;s result: `file`, `design` (the family&#x27;s name, else the
-file&#x27;s), `bodies` and `report`: `format` (`rvt` or `rfa`), `kind`
-(`project`, `family`), `release` and `build` (from `BasicFileInfo`),
-`family` and `family_categories` (a family&#x27;s `PartAtom`),
-`external_files` (linked models and other files by name: `name`, `kind`,
-`element`), `preview` (`bytes`, `size`), `schema` (`classes`,
-`id_width`, `unknown_encodings`), `elements` (`declared`,
-`with_records`, `walked`, `read_in_part`, `not_read`), `levels` (`id`,
-`name`, `elevation` mm), `materials` (count), `import` (projects:
-`levels` with `id`, `name`, `elevation`, `component`, `feature`, `link`,
-`features`, `bodies`, `meshes`, `boxes`; `features` and `built` (elements
-built as features, by kind), `fallbacks` (elements of those kinds that
-came in as meshes or boxes), `reference`, `reference_agree` (the
-reference&#x27;s solids agreed with, by IFC class) and `reference_unmatched`
+<code>part</code>: the part import's <code>bodies</code>, <code>solids</code>, <code>valid</code>, <code>not_built</code>,
+<code>history</code> (the part's design was read), <code>outcome</code> (<code>replayed</code>: its
+design replayed and copied into the component; <code>bodies</code>: its stored
+bodies), <code>reason</code> (why <code>bodies</code>: <code>the stored bodies chosen</code> without
+<code>history</code>, <code>the part has no design history</code>, <code>the replay failed: &lt;error&gt;</code>,
+<code>the replay hung: &lt;notes&gt;</code>; null when replayed), <code>items</code> (the replay's
+timeline items), <code>verified</code> (of them, those checked against the part's
+history), <code>parameters</code> (made), <code>counts</code> (items per outcome), <code>features</code>,
+<code>hangs</code> (the watchdog's notes), <code>warnings</code> (how many), <code>units</code>,
+<code>material</code>, <code>geometry</code> (as <code>import_ipt</code>'s), <code>seconds</code>);
+<code>display</code>, <code>boxes</code>, <code>centers</code> (each <code>compared</code>, <code>agree</code>, <code>worst</code> in mm,
+<code>failures</code>); <code>pass</code> (every display and range box check agrees);
+<code>occurrence_list</code> (each placed or suppressed occurrence with its path
+name, <code>file</code> index, <code>occurrence</code> uid, <code>grounded</code>, <code>hidden</code>, <code>copied</code>,
+<code>checks</code>);
+<code>warnings</code>; <code>seconds</code>.</p>
+<h3>Import and export &gt; IFC import</h3>
+<p>The command's result: <code>file</code>, <code>products</code>, <code>bodies</code> and <code>report</code>:
+<code>format</code> (<code>ifc</code>), <code>file</code>, <code>schema</code> (<code>IFC2X3</code>, <code>IFC4</code>, <code>IFC4X3</code>),
+<code>schema_name</code>, <code>view_definition</code>, <code>originating_system</code>, <code>project</code>,
+<code>length_unit</code>, <code>angle_unit</code>, <code>units</code> (the document's units when set),
+<code>products</code> (each: <code>id</code>, <code>global_id</code>, <code>kind</code>, <code>class</code>, <code>name</code>,
+<code>outcome</code>, <code>component</code>, <code>bodies</code>, <code>occurrences</code>, <code>features</code>,
+<code>parametric</code> and <code>stored</code> (item kinds), <code>volume</code>, <code>quantity</code>,
+<code>quantity_difference</code>, <code>notes</code>), <code>outcomes</code> (products per outcome),
+<code>maps</code> (each: <code>map</code>, <code>name</code>, <code>component</code>, <code>occurrences</code>, <code>bodies</code>,
+<code>volume</code>, <code>notes</code>), <code>components</code>, <code>storey_planes</code>, <code>grid_axes</code>,
+<code>appearances</code>, <code>features</code>, <code>bodies</code>, <code>quantities</code> (<code>compared</code>, <code>agree</code>,
+<code>worst</code>, <code>differ</code>), <code>total_volume</code> (mm³, each map's bodies counted once
+per occurrence), <code>warnings</code>, <code>low_memory</code>, <code>seconds</code>, <code>read_seconds</code>,
+<code>instances</code>, <code>left_out_instances</code>, <code>text_report</code>.</p>
+<h3>Import and export &gt; .rvt import</h3>
+<p>The command's result: <code>file</code>, <code>design</code> (the family's name, else the
+file's), <code>bodies</code> and <code>report</code>: <code>format</code> (<code>rvt</code> or <code>rfa</code>), <code>kind</code>
+(<code>project</code>, <code>family</code>), <code>release</code> and <code>build</code> (from <code>BasicFileInfo</code>),
+<code>family</code> and <code>family_categories</code> (a family's <code>PartAtom</code>),
+<code>external_files</code> (linked models and other files by name: <code>name</code>, <code>kind</code>,
+<code>element</code>), <code>preview</code> (<code>bytes</code>, <code>size</code>), <code>schema</code> (<code>classes</code>,
+<code>id_width</code>, <code>unknown_encodings</code>), <code>elements</code> (<code>declared</code>,
+<code>with_records</code>, <code>walked</code>, <code>read_in_part</code>, <code>not_read</code>), <code>levels</code> (<code>id</code>,
+<code>name</code>, <code>elevation</code> mm), <code>materials</code> (count), <code>import</code> (projects:
+<code>levels</code> with <code>id</code>, <code>name</code>, <code>elevation</code>, <code>component</code>, <code>feature</code>, <code>link</code>,
+<code>features</code>, <code>bodies</code>, <code>meshes</code>, <code>boxes</code>; <code>features</code> and <code>built</code> (elements
+built as features, by kind), <code>fallbacks</code> (elements of those kinds that
+came in as meshes or boxes), <code>reference</code>, <code>reference_agree</code> (the
+reference's solids agreed with, by IFC class) and <code>reference_unmatched</code>
 (its walls, slabs, roofs, columns, beams and members no feature agrees
-with, and why), `bodies`, `meshes`, `oriented_boxes`, `boxes`,
-`level_planes`, `grid_axes`, `grid_arcs`, `appearances`, `links` (`id`,
-`file`, `found`, `component`, `elements`, `note`), `categories`,
-`left_out`, `by_elevation`, `not_built`, `memory_low`, `warnings`, and
-`geometry_meshes` and `geometry_triangles` (meshes of the geometry the
-file keeps), `reference_bodies`, `hidden_boxes`, `curtain_walls`,
-`railings`, `group_copies`, `openings_cut`, `openings_missing`,
-`openings_missing_lines`, and `elements`: a line
-per element (`id`, `link`, `global_id`, `kind`, `category`, `name`,
-`level`, `outcome` (`features`, `mesh`, `reference body`, `box`,
-`parts`, `not built`), `features`, `bodies`, `volume`, `checked_against`,
-`reference_volume`, `volume_difference`, `box_difference`, `hidden`,
-`notes`)), `warnings` and
-`seconds`.
-
-### Import and export &gt; .solidcraft import
-
-The result has `file`, `design`, `format` (`solidcraft`), `items`,
-`bodies`, `counts` (features `parametric`, `partial`, `unmapped`,
-`failed`, `skipped`) and `report`: per feature its id, name, kind,
+with, and why), <code>bodies</code>, <code>meshes</code>, <code>oriented_boxes</code>, <code>boxes</code>,
+<code>level_planes</code>, <code>grid_axes</code>, <code>grid_arcs</code>, <code>appearances</code>, <code>links</code> (<code>id</code>,
+<code>file</code>, <code>found</code>, <code>component</code>, <code>elements</code>, <code>note</code>), <code>categories</code>,
+<code>left_out</code>, <code>by_elevation</code>, <code>not_built</code>, <code>memory_low</code>, <code>warnings</code>, and
+<code>geometry_meshes</code> and <code>geometry_triangles</code> (meshes of the geometry the
+file keeps), <code>reference_bodies</code>, <code>hidden_boxes</code>, <code>curtain_walls</code>,
+<code>railings</code>, <code>group_copies</code>, <code>openings_cut</code>, <code>openings_missing</code>,
+<code>openings_missing_lines</code>, and <code>elements</code>: a line
+per element (<code>id</code>, <code>link</code>, <code>global_id</code>, <code>kind</code>, <code>category</code>, <code>name</code>,
+<code>level</code>, <code>outcome</code> (<code>features</code>, <code>mesh</code>, <code>reference body</code>, <code>box</code>,
+<code>parts</code>, <code>not built</code>), <code>features</code>, <code>bodies</code>, <code>volume</code>, <code>checked_against</code>,
+<code>reference_volume</code>, <code>volume_difference</code>, <code>box_difference</code>, <code>hidden</code>,
+<code>notes</code>)), <code>warnings</code> and
+<code>seconds</code>.</p>
+<h3>Import and export &gt; .solidcraft import</h3>
+<p>The result has <code>file</code>, <code>design</code>, <code>format</code> (<code>solidcraft</code>), <code>items</code>,
+<code>bodies</code>, <code>counts</code> (features <code>parametric</code>, <code>partial</code>, <code>unmapped</code>,
+<code>failed</code>, <code>skipped</code>) and <code>report</code>: per feature its id, name, kind,
 outcome, the MitCad features it became and notes; the parameters (the
-design&#x27;s expression and MitCad&#x27;s, a renamed one&#x27;s MitCad name); the
+design's expression and MitCad's, a renamed one's MitCad name); the
 sketches with their points, curves and constraint and dimension counts
-(the file&#x27;s and those that came in) and what was left out; the joints;
-the motion links (`links`: per link its number, name, coupling, outcome,
-feature and notes); the bodies measured (volume, area, world box per placed body; `valid` when `expected` asks for it); the kinds
-without a MitCad counterpart with their counts; notes; and `check` with
-`expected`.
-
-### Import and export &gt; .dwg import
-
-- **Report** (`report`): `version`, `units`, `drawing_units`, `unit_mm`,
-  `units_assumed`, `extents` (`$EXTMIN`/`$EXTMAX`, mm), `bounds` (every
-  placed body&#x27;s box), `entities` and `taken` (by type), `left_out` (`type`,
-  `count`, `why`: 2D entities, wires, entities without B-rep data, ...),
-  `paper_space`, `objects`, `objects_failed`, `components` (`name`,
-  `bodies`, `occurrences`, `placed` in all), `copied_inserts`, `bodies`,
-  `solids`, `meshes`, `valid`, `solid_volume` (mm³, every placement),
-  `cylinder_diameters`, `not_built`, `records` (each B-rep record&#x27;s form:
-  text, binary or binary from the data storage, and ASM version),
-  `checks` (every body built and valid, the bounds within the extents,
-  the `expect` values) and `pass`, `warnings`. The command&#x27;s result:
-  `file`, `bodies`, `components`, `report`.
-
-### Import and export &gt; .3dm import
-
-- **Report** (`report`): `format` (`3dm`), `version` (the archive&#x27;s: 50,
-  60, 70, 80), `application`, `units` (the document&#x27;s, when set),
-  `file_units`, `unit_mm`, `units_assumed`, `tolerance` (the model&#x27;s
-  absolute tolerance, its units), `layers`, `objects` and `taken` (by
-  kind), `left_out` (`type`, `count`, `why`, `design`), `components`
-  (`name`, `bodies`, `occurrences`, `placed`, `component`),
-  `copied_instances`, `bodies`, `solids`, `meshes`, `valid`,
-  `solid_volume` (mm³, each body once), `render_mesh_fallbacks`,
-  `not_built` (`source`, `error`, and for agents `object`: the object&#x27;s
-  index in the file; a SubD whose net makes no cage, or whose Form fails,
-  is one), `forms` (each SubD&#x27;s Form: `name`, `uid`, `source`, `object`,
-  `component`, the cage&#x27;s `vertices`, `faces`, `creases`, `corners`,
-  `closed`, `built`), `checks` (every body built and valid, every solid,
-  surface and mesh taken) and `pass`, `warnings`, `warning_details`,
-  `notices`. The command&#x27;s result: `file`, `bodies`, `components`,
-  `notices`, `report`.
-
-## Print profiles
-
-| Command | Fields | Result |
-|---|---|---|
-| `import_print_profile` | `path`, `dialect`, `into` (`design` the default, `user`, `project`), `project`, `choose` (into the design: the root chooses the printer and process read; true by default) | into the design (one undo step `Import Print Settings plate.3mf`): `printers`, `processes` (`id`, `name`), `materials` (`id`, `name`: a name the design already holds is numbered, `PLA (2)`, `PLA (3)`, ...; `colour`: its appearance&#x27;s `#RRGGBB`; `source`: the file it came from, mitcad#1728), `chosen`; into a library: `items` (`kind`, `id`, `name`, `version`, `path`); both `dialect` and `report`: `mapped`, `mapped_keys`, `kept`, `kept_keys`, `left_out`, `problems`, `log` |
-
-| Command | Fields | Result |
-|---|---|---|
-| `import_slicer_presets` | `dialect` (`bambu_studio`, `orcaslicer`, `qidi_studio`), `folder` (the slicer&#x27;s data folder, `slicer_presets`&#x27; `folder`), `presets` (`[{path, same_name}]`, `same_name` `copy` or `override`), `into` (`design` the default, `user`, `project`), `project` | as `import_print_profile`&#x27;s (into the design `printers`, `processes`, `materials`, each `id` and `name`; into a library `items`), the overridden items among them, with `overridden` (`kind`, `id`, `name`; in a library `version`, `path`), `copied` (`kind`, `name`, `from`: the preset&#x27;s name), `dialect`, `into`, `report` |
-
-## Import reports: row statuses and the verdict
-
-Every import command&#x27;s result (`import_f3d`, `import_fcstd`, `import_ipt`,
-`import_iam`, `import_ifc`, `import_rvt`, `import_solidcraft`,
-`import_dwg`, `import_3dm`) says of each row of its report whether it is
+(the file's and those that came in) and what was left out; the joints;
+the motion links (<code>links</code>: per link its number, name, coupling, outcome,
+feature and notes); the bodies measured (volume, area, world box per placed body; <code>valid</code> when <code>expected</code> asks for it); the kinds
+without a MitCad counterpart with their counts; notes; and <code>check</code> with
+<code>expected</code>.</p>
+<h3>Import and export &gt; .dwg import</h3>
+<ul>
+<li><strong>Report</strong> (<code>report</code>): <code>version</code>, <code>units</code>, <code>drawing_units</code>, <code>unit_mm</code>,
+<code>units_assumed</code>, <code>extents</code> (<code>$EXTMIN</code>/<code>$EXTMAX</code>, mm), <code>bounds</code> (every
+placed body's box), <code>entities</code> and <code>taken</code> (by type), <code>left_out</code> (<code>type</code>,
+<code>count</code>, <code>why</code>: 2D entities, wires, entities without B-rep data, ...),
+<code>paper_space</code>, <code>objects</code>, <code>objects_failed</code>, <code>components</code> (<code>name</code>,
+<code>bodies</code>, <code>occurrences</code>, <code>placed</code> in all), <code>copied_inserts</code>, <code>bodies</code>,
+<code>solids</code>, <code>meshes</code>, <code>valid</code>, <code>solid_volume</code> (mm³, every placement),
+<code>cylinder_diameters</code>, <code>not_built</code>, <code>records</code> (each B-rep record's form:
+text, binary or binary from the data storage, and ASM version),
+<code>checks</code> (every body built and valid, the bounds within the extents,
+the <code>expect</code> values) and <code>pass</code>, <code>warnings</code>. The command's result:
+<code>file</code>, <code>bodies</code>, <code>components</code>, <code>report</code>.</li>
+</ul>
+<h3>Import and export &gt; .3dm import</h3>
+<ul>
+<li><strong>Report</strong> (<code>report</code>): <code>format</code> (<code>3dm</code>), <code>version</code> (the archive's: 50,
+60, 70, 80), <code>application</code>, <code>units</code> (the document's, when set),
+<code>file_units</code>, <code>unit_mm</code>, <code>units_assumed</code>, <code>tolerance</code> (the model's
+absolute tolerance, its units), <code>layers</code>, <code>objects</code> and <code>taken</code> (by
+kind), <code>left_out</code> (<code>type</code>, <code>count</code>, <code>why</code>, <code>design</code>), <code>components</code>
+(<code>name</code>, <code>bodies</code>, <code>occurrences</code>, <code>placed</code>, <code>component</code>),
+<code>copied_instances</code>, <code>bodies</code>, <code>solids</code>, <code>meshes</code>, <code>valid</code>,
+<code>solid_volume</code> (mm³, each body once), <code>render_mesh_fallbacks</code>,
+<code>not_built</code> (<code>source</code>, <code>error</code>, and for agents <code>object</code>: the object's
+index in the file; a SubD whose net makes no cage, or whose Form fails,
+is one), <code>forms</code> (each SubD's Form: <code>name</code>, <code>uid</code>, <code>source</code>, <code>object</code>,
+<code>component</code>, the cage's <code>vertices</code>, <code>faces</code>, <code>creases</code>, <code>corners</code>,
+<code>closed</code>, <code>built</code>), <code>checks</code> (every body built and valid, every solid,
+surface and mesh taken) and <code>pass</code>, <code>warnings</code>, <code>warning_details</code>,
+<code>notices</code>. The command's result: <code>file</code>, <code>bodies</code>, <code>components</code>,
+<code>notices</code>, <code>report</code>.</li>
+</ul>
+<h2>Print profiles</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import_print_profile</code></td>
+<td><code>path</code>, <code>dialect</code>, <code>into</code> (<code>design</code> the default, <code>user</code>, <code>project</code>), <code>project</code>, <code>choose</code> (into the design: the root chooses the printer and process read; true by default)</td>
+<td>into the design (one undo step <code>Import Print Settings plate.3mf</code>): <code>printers</code>, <code>processes</code> (<code>id</code>, <code>name</code>), <code>materials</code> (<code>id</code>, <code>name</code>: a name the design already holds is numbered, <code>PLA (2)</code>, <code>PLA (3)</code>, ...; <code>colour</code>: its appearance's <code>#RRGGBB</code>; <code>source</code>: the file it came from, mitcad#1728), <code>chosen</code>; into a library: <code>items</code> (<code>kind</code>, <code>id</code>, <code>name</code>, <code>version</code>, <code>path</code>); both <code>dialect</code> and <code>report</code>: <code>mapped</code>, <code>mapped_keys</code>, <code>kept</code>, <code>kept_keys</code>, <code>left_out</code>, <code>problems</code>, <code>log</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import_slicer_presets</code></td>
+<td><code>dialect</code> (<code>bambu_studio</code>, <code>orcaslicer</code>, <code>qidi_studio</code>), <code>folder</code> (the slicer's data folder, <code>slicer_presets</code>' <code>folder</code>), <code>presets</code> (<code>[{path, same_name}]</code>, <code>same_name</code> <code>copy</code> or <code>override</code>), <code>into</code> (<code>design</code> the default, <code>user</code>, <code>project</code>), <code>project</code></td>
+<td>as <code>import_print_profile</code>'s (into the design <code>printers</code>, <code>processes</code>, <code>materials</code>, each <code>id</code> and <code>name</code>; into a library <code>items</code>), the overridden items among them, with <code>overridden</code> (<code>kind</code>, <code>id</code>, <code>name</code>; in a library <code>version</code>, <code>path</code>), <code>copied</code> (<code>kind</code>, <code>name</code>, <code>from</code>: the preset's name), <code>dialect</code>, <code>into</code>, <code>report</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Import reports: row statuses and the verdict</h2>
+<p>Every import command's result (<code>import_f3d</code>, <code>import_fcstd</code>, <code>import_ipt</code>,
+<code>import_iam</code>, <code>import_ifc</code>, <code>import_rvt</code>, <code>import_solidcraft</code>,
+<code>import_dwg</code>, <code>import_3dm</code>) says of each row of its report whether it is
 fine, and of the whole import in one line
-(`mitcad_import::report_status::annotate`, `core/import-base`):
+(<code>mitcad_import::report_status::annotate</code>, <code>core/import-base</code>):</p>
+<ul>
+<li>each design (an <code>.f3d</code> file's <code>report.designs[]</code>, every other import's
+<code>report</code>) gets <code>verdict</code>, and the result gets the <code>verdict</code> of all its
+designs: <code>{&quot;status&quot;: &quot;ok&quot;|&quot;warning&quot;|&quot;error&quot;, &quot;message&quot;, &quot;rows&quot;: {&quot;ok&quot;, &quot;warning&quot;, &quot;error&quot;}, &quot;warnings&quot;}</code>, <code>warnings</code> the count of the report's
+warnings. The status is <code>error</code> when a row is, else <code>warning</code> when a
+row is or the report has a warning, else <code>ok</code>. The message: &quot;Everything
+came in: all 11 features parametric, the body matches the file.&quot;, &quot;Came
+in with 2 warnings.&quot;, &quot;1 feature could not be imported; 1 warning.&quot;</li>
+</ul>
+</div></details>
+</main>
 
-- each design (an `.f3d` file&#x27;s `report.designs[]`, every other import&#x27;s
-  `report`) gets `verdict`, and the result gets the `verdict` of all its
-  designs: `{&quot;status&quot;: &quot;ok&quot;|&quot;warning&quot;|&quot;error&quot;, &quot;message&quot;, &quot;rows&quot;: {&quot;ok&quot;,
-  &quot;warning&quot;, &quot;error&quot;}, &quot;warnings&quot;}`, `warnings` the count of the report&#x27;s
-  warnings. The status is `error` when a row is, else `warning` when a
-  row is or the report has a warning, else `ok`. The message: &quot;Everything
-  came in: all 11 features parametric, the body matches the file.&quot;, &quot;Came
-  in with 2 warnings.&quot;, &quot;1 feature could not be imported; 1 warning.&quot;
-</pre></details></body></html>
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

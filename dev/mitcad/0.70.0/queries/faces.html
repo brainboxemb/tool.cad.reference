@@ -1,636 +1,1171 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad faces</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="faces.json">Native JSON</a></nav><h1>faces</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad faces – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/faces.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `faces` | `body`; `geometry`, filters `surface`, `min_area`, `max_area`, `normal`, `normal_tolerance`, and `offset`, `limit` ([Faces and edges with geometry](#faces-and-edges-with-geometry)) | per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `&quot;geometry&quot;: true` also its surface&#x27;s geometry and `bbox`; with a filter, `offset` or `limit` an object: `total`, `offset`, `faces` (each also with `index`) |
+<meta property="og:title" content="Mitcad faces">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/faces.html"><meta property="article:section" content="mitcad">
 
-### Feature definitions &gt; thread
 
-- `faces`: cylindrical faces, all internal (hole walls) or all external.
 
-### Feature definitions &gt; fillet
 
-The short form is one set of edges with a constant radius. The general
-form lists edge sets:
+	<meta itemprop="name" content="Mitcad faces">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad faces">
 
-- A set rounds its `edges` and every edge of its `faces`; an edge may be
-  in one set only. Any number of fillets per body.
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-- `all_edges` (default false, mitcad#793): the set rounds every edge of
-  the body as it is when the fillet is computed (the FreeCAD import&#x27;s
-  &quot;use all edges&quot;), so that the edges an edit upstream adds are rounded
-  too and those it takes away are no error. Such a set lists no `edges`
-  or `faces`, has no `start_vertex` and is the fillet&#x27;s only set:
-  `{&quot;type&quot;: &quot;fillet&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;sets&quot;: [{&quot;all_edges&quot;: true,
-  &quot;size&quot;: {&quot;type&quot;: &quot;constant&quot;, &quot;radius&quot;: 1}}]}`. Patterns that copy
-  fillets onto their copies leave such a set out.
+  
 
-### Feature definitions &gt; chamfer
 
-`size` is `{&quot;type&quot;: &quot;equal_distance&quot;, &quot;distance&quot;: d}`, `{&quot;type&quot;:
-&quot;two_distances&quot;, &quot;distance1&quot;: d1, &quot;distance2&quot;: d2}` or `{&quot;type&quot;:
-&quot;distance_angle&quot;, &quot;distance&quot;: d, &quot;angle&quot;: a}` (0 &lt; a &lt; π/2). The first
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="faces.json">Native JSON</a></nav><h1>faces</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>faces</code></td>
+<td><code>body</code>; <code>geometry</code>, filters <code>surface</code>, <code>min_area</code>, <code>max_area</code>, <code>normal</code>, <code>normal_tolerance</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>)</td>
+<td>per face: <code>names</code>, <code>surface</code> (<code>plane</code>, <code>cylinder</code>, …), <code>area</code>; with <code>&quot;geometry&quot;: true</code> also its surface's geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>faces</code> (each also with <code>index</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Feature definitions &gt; thread</h3>
+<ul>
+<li><code>faces</code>: cylindrical faces, all internal (hole walls) or all external.</li>
+</ul>
+<h3>Feature definitions &gt; fillet</h3>
+<p>The short form is one set of edges with a constant radius. The general
+form lists edge sets:</p>
+<ul>
+<li>
+<p>A set rounds its <code>edges</code> and every edge of its <code>faces</code>; an edge may be
+in one set only. Any number of fillets per body.</p>
+</li>
+<li>
+<p><code>all_edges</code> (default false, mitcad#793): the set rounds every edge of
+the body as it is when the fillet is computed (the FreeCAD import's
+&quot;use all edges&quot;), so that the edges an edit upstream adds are rounded
+too and those it takes away are no error. Such a set lists no <code>edges</code>
+or <code>faces</code>, has no <code>start_vertex</code> and is the fillet's only set:
+<code>{&quot;type&quot;: &quot;fillet&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;sets&quot;: [{&quot;all_edges&quot;: true, &quot;size&quot;: {&quot;type&quot;: &quot;constant&quot;, &quot;radius&quot;: 1}}]}</code>. Patterns that copy
+fillets onto their copies leave such a set out.</p>
+</li>
+</ul>
+<h3>Feature definitions &gt; chamfer</h3>
+<p><code>size</code> is <code>{&quot;type&quot;: &quot;equal_distance&quot;, &quot;distance&quot;: d}</code>, <code>{&quot;type&quot;: &quot;two_distances&quot;, &quot;distance1&quot;: d1, &quot;distance2&quot;: d2}</code> or <code>{&quot;type&quot;: &quot;distance_angle&quot;, &quot;distance&quot;: d, &quot;angle&quot;: a}</code> (0 &lt; a &lt; π/2). The first
 distance and the angle (from that face) are measured on the first face of
-the name (`E{&lt;first&gt;|&lt;second&gt;}`) of the first edge the set lists in a
-tangent chain, or on its second face with `flip`; the chain&#x27;s other edges
+the name (<code>E{&lt;first&gt;|&lt;second&gt;}</code>) of the first edge the set lists in a
+tangent chain, or on its second face with <code>flip</code>; the chain's other edges
 measure on the same side (the geometry kernel carries it along the chain),
 whatever order their own names list their faces in.
-The general form has edge sets with a reference face:
-
-- `all_edges` (default false, mitcad#793): every edge of the body as it is
-  when the chamfer is computed, as for fillets (no `edges` or `faces`,
-  the only set).
-
-### Feature definitions &gt; Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face
-
-These work on named faces of one body (`body`, `faces`). The plane, face,
-body or sketch curves a feature works against (`plane`, `target`, `tool`)
-is a [reference](#references-to-geometry): a plane (`&quot;yz&quot;`, `&quot;F5&quot;`, a
-fixed plane), a face `{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(…)&quot;}`, a body
-`{&quot;body&quot;: &quot;F4.b0&quot;}` or sketch curves `{&quot;sketch&quot;: &quot;F6&quot;, &quot;curves&quot;: [&quot;c1&quot;,
-&quot;c3&quot;]}`. Two fields go with it: `offset` (optional, a slot) moves a plane,
-not a face, along its normal; `direction` (split body and split face,
+The general form has edge sets with a reference face:</p>
+<ul>
+<li><code>all_edges</code> (default false, mitcad#793): every edge of the body as it is
+when the chamfer is computed, as for fillets (no <code>edges</code> or <code>faces</code>,
+the only set).</li>
+</ul>
+<h3>Feature definitions &gt; Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face</h3>
+<p>These work on named faces of one body (<code>body</code>, <code>faces</code>). The plane, face,
+body or sketch curves a feature works against (<code>plane</code>, <code>target</code>, <code>tool</code>)
+is a <a href="#references-to-geometry">reference</a>: a plane (<code>&quot;yz&quot;</code>, <code>&quot;F5&quot;</code>, a
+fixed plane), a face <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(…)&quot;}</code>, a body
+<code>{&quot;body&quot;: &quot;F4.b0&quot;}</code> or sketch curves <code>{&quot;sketch&quot;: &quot;F6&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c3&quot;]}</code>. Two fields go with it: <code>offset</code> (optional, a slot) moves a plane,
+not a face, along its normal; <code>direction</code> (split body and split face,
 optional) is the direction sketch curves are swept along, the sketch
-normal by default.
-
-Shell: the `faces` are removed (none: a closed void); the wall runs
-`inside` into and `outside` out of the surface (at least one, not
-negative). `tangent_chain` (default true) also removes faces tangent to a
-removed one; `rounded` rounds the outer corners. The outside of the wall
-keeps the face names; the inside is `&lt;shell&gt;:offset(&lt;face&gt;)` and the end
-of the wall where a removed face was `&lt;shell&gt;:offset_cap(&lt;face&gt;)`. A face
+normal by default.</p>
+<p>Shell: the <code>faces</code> are removed (none: a closed void); the wall runs
+<code>inside</code> into and <code>outside</code> out of the surface (at least one, not
+negative). <code>tangent_chain</code> (default true) also removes faces tangent to a
+removed one; <code>rounded</code> rounds the outer corners. The outside of the wall
+keeps the face names; the inside is <code>&lt;shell&gt;:offset(&lt;face&gt;)</code> and the end
+of the wall where a removed face was <code>&lt;shell&gt;:offset_cap(&lt;face&gt;)</code>. A face
 whose surface is only C0 continuous (a B-spline with a crease in its
 parametrisation, as imported bodies have them) is split at the creases
-first, so its wall comes in pieces (`#k`) under the face&#x27;s name. A face
-that vanishes at the wall&#x27;s thickness (a strip narrower, or a convex
+first, so its wall comes in pieces (<code>#k</code>) under the face's name. A face
+that vanishes at the wall's thickness (a strip narrower, or a convex
 rounding tighter, than the wall) has no inside face: the insides of the
-faces beside it meet (mitcad#172, the OCCT port&#x27;s patch 0100). A wall
+faces beside it meet (mitcad#172, the OCCT port's patch 0100). A wall
 the kernel cannot close (an open face ending smoothly in a kept one,
 without the tangent chain), which before came back as the body itself,
-makes the shell fail.
-
-### Feature definitions &gt; Patterns
-
-- `objects`: `bodies` (each copy a new body), `features` (their tool
-  bodies combined with the bodies again by the feature&#x27;s operation; only
-  features that leave a tool, see [Adding to the API](#adding-to-the-api),
-  and fillets and chamfers, below)
-  or `faces` of one body (with planar caps where they meet the body they
-  bound a boss, joined, or a pocket, cut). A pattern or mirror of
-  features among the `features` (a pattern of patterns) stands for its
-  originals at each of its elements (the original&#x27;s too, not the
-  suppressed ones): the copies go to every product of the inner and the
-  outer elements, the inner one applied first. A feature that the
-  `features` reach at the same place more than once (a mirror of a
-  feature and of a mirror or pattern whose original it is) is copied once
-  there. A pattern or mirror of bodies among the `features` (mitcad#547)
-  stands for its bodies as they were before it, at each of its elements:
-  the copies of those bodies go to every product of the elements, new
-  bodies `&lt;pattern&gt;.b&lt;k&gt;` (k counting them in order) or, with `combine`,
-  joined to the body (as the patterns before left it) where they touch —
-  FreeCAD&#x27;s MultiTransform of the whole body, each copy of the body
-  scaled and skipped on its own. Such patterns cannot be mixed with
-  features. Patterns of faces cannot be patterned again.
-
-#### Feature definitions &gt; Patterns &gt; Fillets and chamfers among the features
-
-A `fillet` or `chamfer` may be among the `features` of a pattern or mirror,
-usually with the features whose edges it rounds (mitcad#105):
-
-- An edge whose copy no body has by that name (none of its faces copied,
-  as for a fillet patterned alone over holes an earlier pattern made, or
-  its other face is another face at the copy&#x27;s place) is found by its
-  place: the edge whose middle (within 1e-4 mm), direction and length are
-  those of the original edge, on the body before the fillet, moved by the
-  element&#x27;s transform. An edge found neither way (a copy that reaches no
-  body) is left out with the warning `&lt;fillet&gt; is not repeated where the
-  copies lack its edges (elements …)`; faces (`faces` sets) are found by
-  name only.
-
-- A two-distance or distance-angle chamfer or an asymmetric fillet without
-  a reference face measures its first distance on the first face of each
-  edge&#x27;s name; where the copy&#x27;s name puts the other face first, the copy
-  takes it with `flip` swapped, so that the distances stay on the faces the
-  original measured them on (also with a mirror). Sets by `faces`, and
-  edges found by their place, keep the sorted order of the copies&#x27; names.
-
-### Feature definitions &gt; construction_plane, construction_axis, construction_point
-
-A face is round where it is round, whatever surface the kernel stores it
+makes the shell fail.</p>
+<h3>Feature definitions &gt; Patterns</h3>
+<ul>
+<li><code>objects</code>: <code>bodies</code> (each copy a new body), <code>features</code> (their tool
+bodies combined with the bodies again by the feature's operation; only
+features that leave a tool, see <a href="#adding-to-the-api">Adding to the API</a>,
+and fillets and chamfers, below)
+or <code>faces</code> of one body (with planar caps where they meet the body they
+bound a boss, joined, or a pocket, cut). A pattern or mirror of
+features among the <code>features</code> (a pattern of patterns) stands for its
+originals at each of its elements (the original's too, not the
+suppressed ones): the copies go to every product of the inner and the
+outer elements, the inner one applied first. A feature that the
+<code>features</code> reach at the same place more than once (a mirror of a
+feature and of a mirror or pattern whose original it is) is copied once
+there. A pattern or mirror of bodies among the <code>features</code> (mitcad#547)
+stands for its bodies as they were before it, at each of its elements:
+the copies of those bodies go to every product of the elements, new
+bodies <code>&lt;pattern&gt;.b&lt;k&gt;</code> (k counting them in order) or, with <code>combine</code>,
+joined to the body (as the patterns before left it) where they touch —
+FreeCAD's MultiTransform of the whole body, each copy of the body
+scaled and skipped on its own. Such patterns cannot be mixed with
+features. Patterns of faces cannot be patterned again.</li>
+</ul>
+<h4>Feature definitions &gt; Patterns &gt; Fillets and chamfers among the features</h4>
+<p>A <code>fillet</code> or <code>chamfer</code> may be among the <code>features</code> of a pattern or mirror,
+usually with the features whose edges it rounds (mitcad#105):</p>
+<ul>
+<li>
+<p>An edge whose copy no body has by that name (none of its faces copied,
+as for a fillet patterned alone over holes an earlier pattern made, or
+its other face is another face at the copy's place) is found by its
+place: the edge whose middle (within 1e-4 mm), direction and length are
+those of the original edge, on the body before the fillet, moved by the
+element's transform. An edge found neither way (a copy that reaches no
+body) is left out with the warning <code>&lt;fillet&gt; is not repeated where the copies lack its edges (elements …)</code>; faces (<code>faces</code> sets) are found by
+name only.</p>
+</li>
+<li>
+<p>A two-distance or distance-angle chamfer or an asymmetric fillet without
+a reference face measures its first distance on the first face of each
+edge's name; where the copy's name puts the other face first, the copy
+takes it with <code>flip</code> swapped, so that the distances stay on the faces the
+original measured them on (also with a mirror). Sets by <code>faces</code>, and
+edges found by their place, keep the sorted order of the copies' names.</p>
+</li>
+</ul>
+<h3>Feature definitions &gt; construction_plane, construction_axis, construction_point</h3>
+<p>A face is round where it is round, whatever surface the kernel stores it
 as (mitcad#1855): a face whose stored surface (an extrusion of a circle, a
 revolution, a B-spline or Bezier surface) lies within 1e-6 mm of a
 cylinder, cone, sphere or torus all over the face is that one to every
-reference that reads a face&#x27;s surface through `Kernel::face_geometry`
-(Axis Through Cylinder/Cone/Torus&#x27; `face`, a point&#x27;s `center` on a sphere
+reference that reads a face's surface through <code>Kernel::face_geometry</code>
+(Axis Through Cylinder/Cone/Torus' <code>face</code>, a point's <code>center</code> on a sphere
 or torus, joint and mount frames, section picks, helix and coordinate
-system references) and to `Kernel::face_cylinder` (Bearing, thread fits,
+system references) and to <code>Kernel::face_cylinder</code> (Bearing, thread fits,
 hole callouts); an edge within 1e-6 mm of a circle is that circle to
-`Kernel::edge_geometry` (a point&#x27;s `center`, joint frames on a circular
+<code>Kernel::edge_geometry</code> (a point's <code>center</code>, joint frames on a circular
 edge). The walls of holes in a sheet body with a bend are such B-spline
 cylinders and their rims B-spline circles once a sheet feature (a Hole, a
 Flange) has rebuilt the body, also where the hole was cut by Sketch +
-Extrude Cut. The recognition is OCCT&#x27;s (`GeomConvert_SurfToAnaSurf`,
-`GeomConvert_CurveToAnaCurve`), checked again over the face or edge
-(`geometry::analytic_surface` and `geometry::is_circular` in
-`geometry/src/datum.cpp`). The `faces` and `edges` queries read such
-items the same way since mitcad#1863 ([Faces and edges with
-geometry](#faces-and-edges-with-geometry)); `Kernel::face_geometries` and
-`Kernel::edge_geometries`, which the imports and sheet features read large
+Extrude Cut. The recognition is OCCT's (<code>GeomConvert_SurfToAnaSurf</code>,
+<code>GeomConvert_CurveToAnaCurve</code>), checked again over the face or edge
+(<code>geometry::analytic_surface</code> and <code>geometry::is_circular</code> in
+<code>geometry/src/datum.cpp</code>). The <code>faces</code> and <code>edges</code> queries read such
+items the same way since mitcad#1863 (<a href="#faces-and-edges-with-geometry">Faces and edges with
+geometry</a>); <code>Kernel::face_geometries</code> and
+<code>Kernel::edge_geometries</code>, which the imports and sheet features read large
 bodies with in one pass, still give them their stored type.
-`tools/cli/tests/round_faces_recognised.json` takes the walls of a cut
-and a Hole in a plate and in a sheet&#x27;s flange as axes, the flange wall&#x27;s
-rim as a centre point, and a cut wall in each as a Cylindrical joint&#x27;s
-origin.
-
-### Commands &gt; Appearances
-
-| Command | Fields | Result |
-|---|---|---|
-| `create_appearance` | `id` (letters, digits, `_`, `-`; the next free `custom&lt;n&gt;` when left out), `name` (`Appearance&lt;n&gt;` when left out), `based_on` (a library or document appearance whose parameters it starts from; the defaults above without it), any parameters | `id`; undo step `Create Appearance Red` |
-| `edit_appearance` | `id`, `name` and any parameters (`&quot;texture&quot;: null` removes the texture) | undo step `Edit Appearance Red` unless nothing changes; the library&#x27;s are refused (copy one with `based_on`) |
-| `delete_appearance` | `id` | `bodies`: those that used it, which get the default look, and `faces` (`{&quot;body&quot;, &quot;face&quot;}`) that used it, which get their body&#x27;s, in the same undo step `Delete Appearance Red` |
-
-- The `appearances` query lists the library&#x27;s appearances in the
-  application&#x27;s order, then the document&#x27;s: `id`, `name`, the
-  parameters, `library` (true for the built-in ones), `display_color`
-  (sRGB: the colour of the shaded view and exports; the base colour),
-  `class` (its own, a library appearance&#x27;s by its id, else `other`;
-  mitcad#1102),
-  `bodies` (the uids of bodies that use it, also those not at the marker)
-  and `faces` (`{&quot;body&quot;, &quot;face&quot;}` of faces that use it).
-
-### Commands &gt; Appearances of faces
-
-| Command | Fields | Result |
-|---|---|---|
-| `set_face_appearance` | `uid` (body), `faces` (topological names of faces of the body at the marker, `F2:side(c1[c4,c2])`), `appearance` (an id, or null: the faces show the body&#x27;s again), or `expression` ([Bindings](#bindings-values-from-expressions)) | undo step `Set Appearance of Face of Body1` / `Set Appearance of 2 Faces of Body1` / `Clear Appearance of Face of Body1` unless nothing changes; faces that are not there and names that are no face names are refused |
-| `clear_face_appearances` | `uid` | undo step `Clear Face Appearances of Body1` unless the body has none |
-
-### Queries &gt; Faces and edges with geometry
-
-The `faces` and `edges` queries tell where each face and edge is
-(mitcad#714), in the body&#x27;s component&#x27;s coordinates, mm and radians:
-
-```json
-{&quot;query&quot;: &quot;faces&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;geometry&quot;: true, &quot;surface&quot;: &quot;cylinder&quot;,
+<code>tools/cli/tests/round_faces_recognised.json</code> takes the walls of a cut
+and a Hole in a plate and in a sheet's flange as axes, the flange wall's
+rim as a centre point, and a cut wall in each as a Cylindrical joint's
+origin.</p>
+<h3>Commands &gt; Appearances</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_appearance</code></td>
+<td><code>id</code> (letters, digits, <code>_</code>, <code>-</code>; the next free <code>custom&lt;n&gt;</code> when left out), <code>name</code> (<code>Appearance&lt;n&gt;</code> when left out), <code>based_on</code> (a library or document appearance whose parameters it starts from; the defaults above without it), any parameters</td>
+<td><code>id</code>; undo step <code>Create Appearance Red</code></td>
+</tr>
+<tr>
+<td><code>edit_appearance</code></td>
+<td><code>id</code>, <code>name</code> and any parameters (<code>&quot;texture&quot;: null</code> removes the texture)</td>
+<td>undo step <code>Edit Appearance Red</code> unless nothing changes; the library's are refused (copy one with <code>based_on</code>)</td>
+</tr>
+<tr>
+<td><code>delete_appearance</code></td>
+<td><code>id</code></td>
+<td><code>bodies</code>: those that used it, which get the default look, and <code>faces</code> (<code>{&quot;body&quot;, &quot;face&quot;}</code>) that used it, which get their body's, in the same undo step <code>Delete Appearance Red</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The <code>appearances</code> query lists the library's appearances in the
+application's order, then the document's: <code>id</code>, <code>name</code>, the
+parameters, <code>library</code> (true for the built-in ones), <code>display_color</code>
+(sRGB: the colour of the shaded view and exports; the base colour),
+<code>class</code> (its own, a library appearance's by its id, else <code>other</code>;
+mitcad#1102),
+<code>bodies</code> (the uids of bodies that use it, also those not at the marker)
+and <code>faces</code> (<code>{&quot;body&quot;, &quot;face&quot;}</code> of faces that use it).</li>
+</ul>
+<h3>Commands &gt; Appearances of faces</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_face_appearance</code></td>
+<td><code>uid</code> (body), <code>faces</code> (topological names of faces of the body at the marker, <code>F2:side(c1[c4,c2])</code>), <code>appearance</code> (an id, or null: the faces show the body's again), or <code>expression</code> (<a href="#bindings-values-from-expressions">Bindings</a>)</td>
+<td>undo step <code>Set Appearance of Face of Body1</code> / <code>Set Appearance of 2 Faces of Body1</code> / <code>Clear Appearance of Face of Body1</code> unless nothing changes; faces that are not there and names that are no face names are refused</td>
+</tr>
+<tr>
+<td><code>clear_face_appearances</code></td>
+<td><code>uid</code></td>
+<td>undo step <code>Clear Face Appearances of Body1</code> unless the body has none</td>
+</tr>
+</tbody>
+</table>
+<h3>Queries &gt; Faces and edges with geometry</h3>
+<p>The <code>faces</code> and <code>edges</code> queries tell where each face and edge is
+(mitcad#714), in the body's component's coordinates, mm and radians:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;faces&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;geometry&quot;: true, &quot;surface&quot;: &quot;cylinder&quot;,
  &quot;max_area&quot;: 500, &quot;offset&quot;: 0, &quot;limit&quot;: 50}
 {&quot;query&quot;: &quot;faces&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;normal&quot;: [0, 0, 1], &quot;normal_tolerance&quot;: 0.001}
 {&quot;query&quot;: &quot;edges&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;geometry&quot;: true, &quot;curve&quot;: &quot;circle&quot;, &quot;min_length&quot;: 30}
-```
-
-- `&quot;geometry&quot;: true` adds each item&#x27;s geometry and its `bbox` {`min`,
-  `max`} (the tight axis-aligned box; null for a face without geometry
-  or a degenerate edge). A face on a plane has `origin` (the plane&#x27;s
-  point nearest to the model origin) and `normal` (out of the material);
-  on a cylinder or a cone `origin` (the axis point nearest to the face&#x27;s
-  centre), `axis` (pointing along its largest component) and `radius` (a
-  cone&#x27;s at `origin`, with `half_angle`); on a sphere `center` and
-  `radius`; on a torus `center`, `axis`, `major_radius` and
-  `minor_radius`; on other surfaces (B-splines that lie on none of
-  these) only the box. An edge has `start` and `end`; a circle or an arc also `center`,
-  `radius` and `normal` (it runs counter-clockwise about the normal from
-  `start` to `end`, the same point for a full circle).
-
-- Filters: faces by `surface` (the type `surface` names), `min_area` and
-  `max_area` (mm²), `normal` (planar faces whose outward normal is that
-  direction, of any length, within `normal_tolerance` radians, default
-  1e-6); edges by `curve`, `min_length` and `max_length` (mm). Edges
-  also by `radius` (circles and arcs of that radius within 1e-4 mm) and
-  `between` (mitcad#1587: one or two surface types, `[&quot;cylinder&quot;,
-  &quot;sphere&quot;]`, the types of the two faces the edge lies between, in either
-  order; one type: at least one of its faces of it). All given
-  filters apply together.
-
-- With a filter, `offset` or `limit` the answer is an object: `total`
-  (the number of items that match), `offset`, and `faces` or `edges`, the
-  matching items from `offset` on, at most `limit` of them, each with its
-  `index` in the body&#x27;s face or edge order. Without them it is the array
-  of every item, as before. A large body (hundreds of faces of holes)
-  is read in pages this way.
-
-- A face stored as a B-spline, Bezier, revolution or extrusion surface
-  that lies within 1e-6 mm of a plane, cylinder, cone, sphere or torus is
-  that one, its `surface` type and geometry both, and an edge stored as a
-  B-spline or Bezier curve within 1e-6 mm of a line or circle that one
-  (mitcad#1863), as `Kernel::face_geometry` and `Kernel::edge_geometry`
-  read a single face or edge
-  ([mitcad#1855](#construction_plane-construction_axis-construction_point)): the
-  wall of a hole in a sheet body is a `cylinder`, its rims `circle`s, its
-  flat walls `plane`s. So an MCP pick (`ui_select`, `ui_command`&#x27;s
-  selection inputs) of such a face or edge without a `geometry` field,
-  whose type the application reads from these queries, is taken as round.
-  Only faces and edges stored as those types are tested
-  (`Kernel::recognised_face_geometries` and
-  `Kernel::recognised_edge_geometries`): all of them where a filter asks
-  for the type (`surface`, `normal`, `curve`, `radius`, `between`&#x27;s
-  faces), otherwise only the answer&#x27;s page. A face found on none of the
-  surfaces is known by its shape afterwards, so asking again about a body
-  of many free-form faces is quick. A kernel that cannot read them
-  leaves the stored types.
-
-- `Kernel::face_geometries` and `Kernel::edge_geometries` describe the
-  items in one pass; `Kernel::face_bounding_boxes` and
-  `Kernel::edge_bounding_boxes` measure the boxes of the page&#x27;s items
-  only. Tests: `api::face_lists_tests`, `cli.face_geometry`
-  (`tools/cli/tests/face_geometry.json`, a block with two holes on the
-  OCCT kernel).
-
-### Queries &gt; Analysis queries
-
-| Query | Fields | Result |
-|---|---|---|
-| `datums` | `origin` (also the origin datums) | per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; a construction plane&#x27;s or axis&#x27;s `drawn` (where the application draws it: `rect` or `segment`, `source`, `size`; [Display size of construction planes and axes](#display-size-of-construction-planes-and-axes-mitcad1748)) |
-| `datum` | `uid` (`F3` or `xy`) | `type` `plane`: `origin`, `normal`, `x_axis`, `y_axis`; `axis`: `origin`, `direction`; `point`: `point`; `display_size` and `drawn` as `datums` gives them |
-| `properties` | `bodies` (default all), `components` ([Physical Properties&#x27; extent](#physical-properties-extent-mitcad1095)), `density`, `densities` {uid: g/cm³} | `bodies`, one entry per placement of a body ([placed bodies](#physical-properties-extent-mitcad1095)): `uid`, `name`, `occurrence` (a body of a component), `material`, `density`, `no_material`: true when no material is set for it anywhere (the built-in default gives `material`, `density` and `mass`; mitcad#1816), `component`, `component_name` and `component_bodies` (the body&#x27;s component, its name and its own body count; not for the root&#x27;s bodies), `path` (the occurrence path by uids, `O1/O4`; not for the root&#x27;s bodies), `part` (a placed part&#x27;s body: its definition with the values and the body&#x27;s index as text, the same for equal parts), `volume`, `area`, `mass`, `center_of_mass` (design coordinates), `inertia` (3 × 3, at the centre of mass, along the design&#x27;s axes), `principal_moments`, `principal_axes`, `bbox` {`min`, `max`, `size`} along the design&#x27;s axes, `faces`, `edges`, `vertices`; `total`: `volume`, `area`, `mass`, `center_of_mass`, `inertia`, `bbox`, `faces`, `edges`, `vertices`; with `components` also `components`: `uid`, `name`, `occurrence` |
-| `measure` | `a`, `b` (optional) selections | `a`, `b`: `kind` and `volume`, `area`, `length`, `point`, `circle` {`center`, `axis`, `radius`, `sweep`}, `axis` {`origin`, `direction`} (*Measure with axes*), `plane` {`origin`, `normal`} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with `b` also `between`: `main` (`&quot;offset&quot;` or `&quot;distance&quot;`), `main_points` (the main dimension&#x27;s two endpoints), `distance` (the finite shapes&#x27; minimum), `on_a`, `on_b`, `inside`, `angle` (null unless both have a normal, a direction or an axis), `offset` (only for two parallel planes, *Measure in the design*), `axis_distance`, `axis_points`, `center_distance` (*Measure with axes*) |
-| `interference` | `bodies` (default all), `min_volume` (mm³, default 1e-6) | `bodies` (count), `pairs`: `a`, `b`, `names`, `volume` |
-| `section` | `plane`, `bodies` (default all), `world` (default false) | `plane`, per body `edges`, `faces`, `length`, `area`, `clip`, and the totals with `cut`, `kept` and `removed` ([Section Analysis past every body](#section-analysis-past-every-body-mitcad824)) |
-| `compare_step` | `file`, `bodies`, `step_body` (name or index), `samples`, `fuzzy`, `max_deviation`, `max_relative` | `step_bodies`, `volume`, `step_volume`, `volume_only_mitcad`, `volume_only_step`, `relative_difference`, `max_deviation`, `mitcad_to_step` and `step_to_mitcad` {`max`, `rms`, `at`, `samples`}, `bounds_difference`; with limits `pass` and `exceeded` |
-
-### Queries &gt; Physical Properties&#x27; extent
-
-The `properties` query places the bodies as the design places them and
-also gives each body&#x27;s overall size and its topology, and their totals
-(`physical_extent.rs`):
-
-- `faces`, `edges`, `vertices`: how many distinct faces, edges and
-  vertices the body has (`Kernel::topology_counts`: an edge two faces
-  share counts once, a seam edge once); the total&#x27;s are the sums over the
-  entries, a body counted once per placement (as its mass is). A **mesh body** (STL,
-  OBJ, an imported model&#x27;s mesh) has its box but no counts: its faces are
-  groups of triangles, not faces on surfaces, so the three fields are
-  left out, and the total sums the other bodies (it has no counts when no
-  body has them).
-
-#### Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file
-
-The report&#x27;s `appearances`: `bodies`, `bodies_set` (the stored design&#x27;s
-solids, and those whose replayed body got the file&#x27;s appearance),
-`faces`, `faces_set`, `materials`, `materials_set`, `overrides`,
-`overrides_set`, `not_in_design` (body records of bodies the stored
-design does not hold: a snapshot blob&#x27;s copies of bodies the history
-holds, bodies taken by later operations), `hidden` and `hidden_set` (the
-file&#x27;s bodies whose light bulb is off, and those hidden, mitcad#1175;
+</code></pre>
+<ul>
+<li>
+<p><code>&quot;geometry&quot;: true</code> adds each item's geometry and its <code>bbox</code> {<code>min</code>,
+<code>max</code>} (the tight axis-aligned box; null for a face without geometry
+or a degenerate edge). A face on a plane has <code>origin</code> (the plane's
+point nearest to the model origin) and <code>normal</code> (out of the material);
+on a cylinder or a cone <code>origin</code> (the axis point nearest to the face's
+centre), <code>axis</code> (pointing along its largest component) and <code>radius</code> (a
+cone's at <code>origin</code>, with <code>half_angle</code>); on a sphere <code>center</code> and
+<code>radius</code>; on a torus <code>center</code>, <code>axis</code>, <code>major_radius</code> and
+<code>minor_radius</code>; on other surfaces (B-splines that lie on none of
+these) only the box. An edge has <code>start</code> and <code>end</code>; a circle or an arc also <code>center</code>,
+<code>radius</code> and <code>normal</code> (it runs counter-clockwise about the normal from
+<code>start</code> to <code>end</code>, the same point for a full circle).</p>
+</li>
+<li>
+<p>Filters: faces by <code>surface</code> (the type <code>surface</code> names), <code>min_area</code> and
+<code>max_area</code> (mm²), <code>normal</code> (planar faces whose outward normal is that
+direction, of any length, within <code>normal_tolerance</code> radians, default
+1e-6); edges by <code>curve</code>, <code>min_length</code> and <code>max_length</code> (mm). Edges
+also by <code>radius</code> (circles and arcs of that radius within 1e-4 mm) and
+<code>between</code> (mitcad#1587: one or two surface types, <code>[&quot;cylinder&quot;, &quot;sphere&quot;]</code>, the types of the two faces the edge lies between, in either
+order; one type: at least one of its faces of it). All given
+filters apply together.</p>
+</li>
+<li>
+<p>With a filter, <code>offset</code> or <code>limit</code> the answer is an object: <code>total</code>
+(the number of items that match), <code>offset</code>, and <code>faces</code> or <code>edges</code>, the
+matching items from <code>offset</code> on, at most <code>limit</code> of them, each with its
+<code>index</code> in the body's face or edge order. Without them it is the array
+of every item, as before. A large body (hundreds of faces of holes)
+is read in pages this way.</p>
+</li>
+<li>
+<p>A face stored as a B-spline, Bezier, revolution or extrusion surface
+that lies within 1e-6 mm of a plane, cylinder, cone, sphere or torus is
+that one, its <code>surface</code> type and geometry both, and an edge stored as a
+B-spline or Bezier curve within 1e-6 mm of a line or circle that one
+(mitcad#1863), as <code>Kernel::face_geometry</code> and <code>Kernel::edge_geometry</code>
+read a single face or edge
+(<a href="#construction_plane-construction_axis-construction_point">mitcad#1855</a>): the
+wall of a hole in a sheet body is a <code>cylinder</code>, its rims <code>circle</code>s, its
+flat walls <code>plane</code>s. So an MCP pick (<code>ui_select</code>, <code>ui_command</code>'s
+selection inputs) of such a face or edge without a <code>geometry</code> field,
+whose type the application reads from these queries, is taken as round.
+Only faces and edges stored as those types are tested
+(<code>Kernel::recognised_face_geometries</code> and
+<code>Kernel::recognised_edge_geometries</code>): all of them where a filter asks
+for the type (<code>surface</code>, <code>normal</code>, <code>curve</code>, <code>radius</code>, <code>between</code>'s
+faces), otherwise only the answer's page. A face found on none of the
+surfaces is known by its shape afterwards, so asking again about a body
+of many free-form faces is quick. A kernel that cannot read them
+leaves the stored types.</p>
+</li>
+<li>
+<p><code>Kernel::face_geometries</code> and <code>Kernel::edge_geometries</code> describe the
+items in one pass; <code>Kernel::face_bounding_boxes</code> and
+<code>Kernel::edge_bounding_boxes</code> measure the boxes of the page's items
+only. Tests: <code>api::face_lists_tests</code>, <code>cli.face_geometry</code>
+(<code>tools/cli/tests/face_geometry.json</code>, a block with two holes on the
+OCCT kernel).</p>
+</li>
+</ul>
+<h3>Queries &gt; Analysis queries</h3>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>datums</code></td>
+<td><code>origin</code> (also the origin datums)</td>
+<td>per datum: <code>uid</code>, <code>name</code>, <code>type</code> and its geometry; <code>display_size</code> where set; a construction plane's or axis's <code>drawn</code> (where the application draws it: <code>rect</code> or <code>segment</code>, <code>source</code>, <code>size</code>; <a href="#display-size-of-construction-planes-and-axes-mitcad1748">Display size of construction planes and axes</a>)</td>
+</tr>
+<tr>
+<td><code>datum</code></td>
+<td><code>uid</code> (<code>F3</code> or <code>xy</code>)</td>
+<td><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code> and <code>drawn</code> as <code>datums</code> gives them</td>
+</tr>
+<tr>
+<td><code>properties</code></td>
+<td><code>bodies</code> (default all), <code>components</code> (<a href="#physical-properties-extent-mitcad1095">Physical Properties' extent</a>), <code>density</code>, <code>densities</code> {uid: g/cm³}</td>
+<td><code>bodies</code>, one entry per placement of a body (<a href="#physical-properties-extent-mitcad1095">placed bodies</a>): <code>uid</code>, <code>name</code>, <code>occurrence</code> (a body of a component), <code>material</code>, <code>density</code>, <code>no_material</code>: true when no material is set for it anywhere (the built-in default gives <code>material</code>, <code>density</code> and <code>mass</code>; mitcad#1816), <code>component</code>, <code>component_name</code> and <code>component_bodies</code> (the body's component, its name and its own body count; not for the root's bodies), <code>path</code> (the occurrence path by uids, <code>O1/O4</code>; not for the root's bodies), <code>part</code> (a placed part's body: its definition with the values and the body's index as text, the same for equal parts), <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code> (design coordinates), <code>inertia</code> (3 × 3, at the centre of mass, along the design's axes), <code>principal_moments</code>, <code>principal_axes</code>, <code>bbox</code> {<code>min</code>, <code>max</code>, <code>size</code>} along the design's axes, <code>faces</code>, <code>edges</code>, <code>vertices</code>; <code>total</code>: <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code>, <code>inertia</code>, <code>bbox</code>, <code>faces</code>, <code>edges</code>, <code>vertices</code>; with <code>components</code> also <code>components</code>: <code>uid</code>, <code>name</code>, <code>occurrence</code></td>
+</tr>
+<tr>
+<td><code>measure</code></td>
+<td><code>a</code>, <code>b</code> (optional) selections</td>
+<td><code>a</code>, <code>b</code>: <code>kind</code> and <code>volume</code>, <code>area</code>, <code>length</code>, <code>point</code>, <code>circle</code> {<code>center</code>, <code>axis</code>, <code>radius</code>, <code>sweep</code>}, <code>axis</code> {<code>origin</code>, <code>direction</code>} (<em>Measure with axes</em>), <code>plane</code> {<code>origin</code>, <code>normal</code>} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with <code>b</code> also <code>between</code>: <code>main</code> (<code>&quot;offset&quot;</code> or <code>&quot;distance&quot;</code>), <code>main_points</code> (the main dimension's two endpoints), <code>distance</code> (the finite shapes' minimum), <code>on_a</code>, <code>on_b</code>, <code>inside</code>, <code>angle</code> (null unless both have a normal, a direction or an axis), <code>offset</code> (only for two parallel planes, <em>Measure in the design</em>), <code>axis_distance</code>, <code>axis_points</code>, <code>center_distance</code> (<em>Measure with axes</em>)</td>
+</tr>
+<tr>
+<td><code>interference</code></td>
+<td><code>bodies</code> (default all), <code>min_volume</code> (mm³, default 1e-6)</td>
+<td><code>bodies</code> (count), <code>pairs</code>: <code>a</code>, <code>b</code>, <code>names</code>, <code>volume</code></td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td><code>plane</code>, <code>bodies</code> (default all), <code>world</code> (default false)</td>
+<td><code>plane</code>, per body <code>edges</code>, <code>faces</code>, <code>length</code>, <code>area</code>, <code>clip</code>, and the totals with <code>cut</code>, <code>kept</code> and <code>removed</code> (<a href="#section-analysis-past-every-body-mitcad824">Section Analysis past every body</a>)</td>
+</tr>
+<tr>
+<td><code>compare_step</code></td>
+<td><code>file</code>, <code>bodies</code>, <code>step_body</code> (name or index), <code>samples</code>, <code>fuzzy</code>, <code>max_deviation</code>, <code>max_relative</code></td>
+<td><code>step_bodies</code>, <code>volume</code>, <code>step_volume</code>, <code>volume_only_mitcad</code>, <code>volume_only_step</code>, <code>relative_difference</code>, <code>max_deviation</code>, <code>mitcad_to_step</code> and <code>step_to_mitcad</code> {<code>max</code>, <code>rms</code>, <code>at</code>, <code>samples</code>}, <code>bounds_difference</code>; with limits <code>pass</code> and <code>exceeded</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Queries &gt; Physical Properties' extent</h3>
+<p>The <code>properties</code> query places the bodies as the design places them and
+also gives each body's overall size and its topology, and their totals
+(<code>physical_extent.rs</code>):</p>
+<ul>
+<li><code>faces</code>, <code>edges</code>, <code>vertices</code>: how many distinct faces, edges and
+vertices the body has (<code>Kernel::topology_counts</code>: an edge two faces
+share counts once, a seam edge once); the total's are the sums over the
+entries, a body counted once per placement (as its mass is). A <strong>mesh body</strong> (STL,
+OBJ, an imported model's mesh) has its box but no counts: its faces are
+groups of triangles, not faces on surfaces, so the three fields are
+left out, and the total sums the other bodies (it has no counts when no
+body has them).</li>
+</ul>
+<h4>Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file</h4>
+<p>The report's <code>appearances</code>: <code>bodies</code>, <code>bodies_set</code> (the stored design's
+solids, and those whose replayed body got the file's appearance),
+<code>faces</code>, <code>faces_set</code>, <code>materials</code>, <code>materials_set</code>, <code>overrides</code>,
+<code>overrides_set</code>, <code>not_in_design</code> (body records of bodies the stored
+design does not hold: a snapshot blob's copies of bodies the history
+holds, bodies taken by later operations), <code>hidden</code> and <code>hidden_set</code> (the
+file's bodies whose light bulb is off, and those hidden, mitcad#1175;
 left out when none),
-`appearances` (each made: `id`, `name`, `asset`, `schema`, `preset`,
-`base_color`, `notes` on what MitCad&#x27;s parameters do not hold —
-translucency, emission, bump maps — and `texture`: the image the colour
-comes from with its `size` and `offset` in mm and `rotation`, which the
-file does not hold, and `maps`: the images of its other maps by
-MitCad&#x27;s map name, `roughness`, `normal`, `bump`, `cutout`, mitcad#313,
-which it does not hold either, so no texture set is made from them), `physical_materials` (`asset`, `preset`, `name`,
-`category`, `classification`, `density` kg/m³, `mitcad`, `bodies`) and
-`gaps` (what did not come in, and why). The readable report gives a line
-`appearances: bodies x/y, faces x/y, …`. Left out when the file has none.
-
-#### Import and export &gt; .f3d import with the timeline &gt; Deviating results kept at import
-
-An item whose decoded definition builds a result that is not the file&#x27;s
+<code>appearances</code> (each made: <code>id</code>, <code>name</code>, <code>asset</code>, <code>schema</code>, <code>preset</code>,
+<code>base_color</code>, <code>notes</code> on what MitCad's parameters do not hold —
+translucency, emission, bump maps — and <code>texture</code>: the image the colour
+comes from with its <code>size</code> and <code>offset</code> in mm and <code>rotation</code>, which the
+file does not hold, and <code>maps</code>: the images of its other maps by
+MitCad's map name, <code>roughness</code>, <code>normal</code>, <code>bump</code>, <code>cutout</code>, mitcad#313,
+which it does not hold either, so no texture set is made from them), <code>physical_materials</code> (<code>asset</code>, <code>preset</code>, <code>name</code>,
+<code>category</code>, <code>classification</code>, <code>density</code> kg/m³, <code>mitcad</code>, <code>bodies</code>) and
+<code>gaps</code> (what did not come in, and why). The readable report gives a line
+<code>appearances: bodies x/y, faces x/y, …</code>. Left out when the file has none.</p>
+<h4>Import and export &gt; .f3d import with the timeline &gt; Deviating results kept at import</h4>
+<p>An item whose decoded definition builds a result that is not the file's
 (its result does not measure as its history state, or the volume it adds
-or removes or its new faces are off the file&#x27;s, `core/import/docs/f3d-history.md`,
-*Matching rules*) takes the file&#x27;s bodies as before; its report entry
-has `deviation`, how far off the result was there:
-
-| Field | Meaning |
-|---|---|
-| `volume_change` | mm³ the item adds (negative: removes) |
-| `file_volume_change` | mm³ the file&#x27;s operation adds or removes |
-| `volume_difference` | the first minus the second |
-| `relative_difference` | that against the file&#x27;s change (missing when it changes nothing) |
-| `largest_distance`, `area_beyond` | the largest distance (mm) of the result&#x27;s new faces from the file&#x27;s state after the item, and the share (0–1) of their area farther than the tolerance |
-| `file_largest_distance`, `file_area_beyond` | the same of the file&#x27;s new faces against the result |
-| `body_volume`, `stored_body_volume` | mm³ of the bodies the item changed, after it, and of the file&#x27;s bodies its operation changed |
-| `tolerance` | the geometric tolerance (mm) the faces were measured with |
-| `reason` | why the result is not the file&#x27;s |
-| `accepted` | whether it was kept |
-| `missing_edges` | a rounding or chamfer the geometry kernel fails with all its decoded edges, built with some of them: the edges it leaves out (left out when none) |
-| `faces` | `[{&quot;body&quot;, &quot;face&quot;}]`: faces of the imported design where it deviates (of the stored geometry standing in for it; of the result where kept), for the application to select |
-
-#### Import and export &gt; .f3d import with the timeline &gt; From the dump IR
-
-| IR `objectType` | MitCad | Fields |
-|---|---|---|
-| `FilletFeature` | `fillet` | each `edgeSets[]` item a set: `ConstantRadiusFilletEdgeSet` → `constant` (`radius`), `ChordLengthFilletEdgeSet` → `chord_length`, `VariableRadiusFilletEdgeSet` → `variable` (`startRadius`, `endRadius`; `midRadii` with `midPositions` → `mid`), an asymmetric set (`offsetOne`, `offsetTwo`, `isFlipped`) → `asymmetric` (`distance1`, `distance2`, `flip`; which face takes which offset is unknown, so the other way round is a guess the history may pick); `continuity` Curvature (or legacy `isG2`) → `curvature` with `tangencyWeight` → `tangency_weight`; `isTangentChain` → `tangent_chain`; `isRollingBallCorner` → `rolling_ball_corners`; entities that are faces → `faces`, a feature → its faces. G2, asymmetric and mid radius sets and setback corners follow MitCad&#x27;s own conventions, so they are matched against the history within 0.5 %; what the kernel cannot build falls back |
-| `ChamferFeature` | `chamfer` | `EqualDistanceChamferEdgeSet` → `equal_distance`; `TwoDistancesChamferEdgeSet` → `two_distances` with `reference_face` = the face left of each edge (sets split by face), `isFlipped` → `flip`; `DistanceAndAngleChamferEdgeSet` → `distance_angle` with `reference_face` = the face right of the edge, `isFlipped` → `flip`; `cornerType` `ChamferCornerType`, `MiterCornerType`, `BlendCornerType` → `corner` `chamfer`, `miter`, `blend` (miter and blend matched within 0.5 %) |
-| `ShellFeature` | `shell` | `inputEntities` faces → `faces`, a body → none; `insideThickness`, `outsideThickness`, `isTangentChain`, `shellType` RoundedOffset → `rounded` |
-| `DraftFeature` | | not translated (fallback) |
-| `OffsetFacesFeature` (Press Pull) | `offset_face` | `faces` (one feature per body), `distance` |
-| `DeleteFaceFeature` | `delete_face` | `deletedFaces` by their names (one feature per body); the faces are found among the replay&#x27;s by a point on them |
-| `ReplaceFaceFeature` | `replace_face` | `targetFaces`: a construction plane → `plane`, one face → `face` (a planar face of a body the replay lacks → a fixed plane), all faces of one body or a body → `body`. Dumps do not record the faces replaced (`sourceFaces` or `inputFaces` are read when a dump has them): the history gives them, the faces of the body the next state changed whose points it no longer has on its faces; listed in full with `tangent_chain` false. Matched against the history within 0.5 %; without a history, or with a target the replay lacks (a curved face of a surface body), fallback |
-| `SplitBodyFeature` | `split_body` | `splitBodies` → `bodies`, `splittingTool` → plane / face / body / sketch (a plane the file no longer has comes with the geometry it kept), further tools of the file&#x27;s selection (`splittingTools`) → `more_tools`, `isSplittingToolExtended` → `extend`; IR body names after the step name the pieces |
-| `RemoveFeature` | `remove_body` | `itemToRemove` (a body) → `bodies`; the body leaves the history&#x27;s states from the replay&#x27;s on |
-| `SplitFaceFeature` | | not translated (fallback) |
-| `CombineFeature` | `combine` | `targetBody` → `target`, `toolBodies` → `tools`, `operation` (Join/Cut/IntersectFeatureOperation), `isKeepToolBodies` → `keep_tools` (tools consumed: the history&#x27;s copies of them are left out from the combine&#x27;s state on, mitcad#96); `isNewComponent`: the combine goes into the component the import puts the item in |
-| `MirrorFeature` | `mirror` | `patternEntityType` + `inputEntities` → `objects` (Faces → faces of one body, Features, Bodies; not Occurrences), `mirrorPlane` (origin `XY`/`XZ`/`YZ` → origin plane; other construction planes → a fixed plane from `geometry`; face fingerprint → face), `isCombine` → `combine` (the stream decoder&#x27;s, then the other way as a guess; not given: separate copies, then joined), `patternComputeOption` → `compute` |
-| `RectangularPatternFeature` | `rectangular_pattern` | `directionOne/TwoEntity` → axes (origin X/Y/Z, edge, fixed from `directionOne/Two` when the entity is null or a sketch line), `quantityOne/Two`, `distanceOne/Two`, `isSymmetricInDirectionOne/Two`, `patternDistanceType` (Extent/Spacing), `patternComputeOption`, `suppressedElementsIds` → `suppressed_elements` matched by `outputs.patternElements[].transform`; without directions (the oldest item version, mitcad#74) the history checks guesses: direction one along an origin axis, two across it at 90°, 60° or 120°, both symmetric or not (`core/import/docs/f3d-history.md`). For this and the circular and path patterns, tapped holes among the features come with their threads, then (inferred) without them: a pattern whose copies the file keeps as plain bores (mitcad#733) |
-| `CircularPatternFeature` | `circular_pattern` | `axis` (a sketch circle or arc: the axis through its centre, the line the stream decoder&#x27;s `_f3d_axis` gives where the sketch faces the other way; an axis entity not found: that line), `quantity`, `totalAngle` → `angle`, `isSymmetric`, `patternComputeOption`, `suppressedElementsIds` |
-| `PathPatternFeature` | `path_pattern` | `inputEntities` → `objects`, `path` (one sketch curve → `{&quot;sketch&quot;, &quot;curve&quot;}`, lines and arcs of one sketch → `{&quot;sketch&quot;, &quot;curves&quot;}`; edges are not translated), `quantity`, `distance`, `patternDistanceType`, `startPoint` → `start`, `isFlipDirection` → `flip`, `isOrientationAlongPath` → `along_path`, `isSymmetric`, `patternComputeOption`, `suppressedElementsIds` (mitcad#468). The stream decoder gives the flip, orientation and symmetry, and instead of `startPoint` the patterned objects&#x27; centre → `start_point`; a pattern of features that made no body → `combine` (mitcad#673). Where a flag is not given: the default, then the other way as a guess the history checks ([core/import/docs/f3d-history.md](../../import/docs/f3d-history.md#path-patterns-mitcad468)) |
-| `MoveFeature` | `move` | bodies of `inputEntities`; `transform` (rigid, cm) → `free` matrix, or `moveFeatureDefinition` (`TranslateXYZ`, `TranslateAlongEntity`, `Rotate`, `PointToPoint`, `PointToPosition`) to keep it editable; moves of faces are unsupported |
-| `CopyPasteBody` | `move` with `copy: true` | `sourceBody` (decoded from the file&#x27;s item inputs), an identity `free` move; a cut and paste into another component is not translated, and one whose body the file lost keeps the cached result |
-| Align (not in the API) | `move` (`free`) or `align` | |
-| `ScaleFeature` | `scale` | `inputEntities` (bodies), `point` (origin point → origin, vertex, else fixed), `isUniform`, `scaleFactor`, `xScale`, `yScale`, `zScale` |
-| `Box/Cylinder/Sphere/TorusFeature` | `box`, `cylinder`, `sphere`, `torus` | sizes from `parameters.model` by `createdBy` (`DistanceX` the width and `DistanceY` the length of a box); the placement (not in the API) from the stream decoder: `plane` (the plane or face), `frame` and `placement` (4x4 matrices in cm: the point `p` of the primitive&#x27;s own frame is at `frame * placement * p`; the box&#x27;s width along its x, its length along y, its height along z; the cylinder&#x27;s, sphere&#x27;s and torus&#x27; base or centre at the origin, the axis z), `operation`, `participantBodies`, a torus&#x27; `torusPosition`; the matrices are expressed in the frame MitCad gives the plane (a box whose edges run along it and whose base lies in it, an axis along its normal), a face the replay has not (the history state lacks it) by the replay&#x27;s planar face in the same plane |
-| `SweepFeature` | `sweep` | `profile` → `profiles` (as for extrude), `path` → `path`, `guideRail` → `guide_rail` with `rail_point` `plane` (mitcad#469), `orientation` (Perpendicular/ParallelOrientationType), `twistAngle` → `twist_angle`, `taperAngle` → `taper_angle`, `profileScaling` (SweepProfileScale/Stretch/NoScalingOption) → `profile_scaling`, `distanceOne`/`distanceTwo` → `extent` `partial` unless both 1, `isDirectionFlipped` → `flip` (with a guide rail the other way first; then the other direction where a partial extent or a rail makes it differ), `operation`, `participantBodies`; `guideSurfaces` → `guide_surfaces` (mitcad#157: each face found by its fingerprint, as other face inputs, with every piece of it the replay splits; a `guideRail` given with them is not used; perpendicular only; faces without geometry → fallback); a path or guide surface on another component&#x27;s body → `body_links` (mitcad#161), the sweep in its profile&#x27;s component; a path edge the replay splits → its pieces in order; `extent` FullExtents and `isSolid` false → fallback. From the stream decoder, which gives a profile&#x27;s sketch only and neither `orientation`, `profileScaling` nor `isDirectionFlipped`, the history picks among the sketch&#x27;s regions, `distanceTwo` 0 as none or as given, both directions, perpendicular then parallel (scale, then stretch and none with a rail) |
-| `LoftFeature` | `loft` | `loftSections[]` by `index`: `entity` a profile → `profile`, a face → `face`, a path of a body&#x27;s edges (`PathEntity` items of `BRepEdge`s, or one edge; the section of tangent and smooth conditions) → `face`, the face of that body the edges go round (each of them borders it and it has no others), a sketch point, a construction point or a vertex → `point`; first and last `endCondition`: `LoftFreeEndCondition` → none, `LoftPointSharpEndCondition` → `point_sharp`, `LoftDirectionEndCondition` → `direction` (`angle`, `weight`), `LoftTangentEndCondition` → `tangent`, `LoftSmoothEndCondition` → `smooth`, `LoftPointTangentEndCondition` → `point_tangent` (`weight`); `centerLineOrRails` with `isCenterLine` → `centerline`, else `rails`; `isClosed` → `closed`, `isSolid` false → `surface`; `operation`, `participantBodies` (the IR has no ruled loft). A loft with end conditions or rails is kept when it matches the history within 0.5 % (see [loft](#loft)). A profile without its area (the stream decoder gives its sketch only) is each of the sketch&#x27;s regions in turn, the history picking, at most twelve choices of all sections |
-| `PipeFeature` | `pipe` | `path`, `sectionType` (Circular/Square/TriangularPipeSectionType) → `section`, `sectionSize` → `size`, `isHollow` with `sectionThickness` → `thickness`, `distanceOne`/`distanceTwo` → `extent`, `operation`, `participantBodies`. Without `sectionType` and `isHollow` (the stream decoder): a solid circle first, then hollow with `sectionThickness`, square and triangular, the history picking |
-| `CoilFeature` | `coil` | the sizes (`parameters.model` by `role`), `coilType` (`PitchAndRevolution`, `RevolutionAndHeight`, `PitchAndHeight`, `SpiralCoilType`) → `helix`, `sectionType` → `section`, `sectionPosition` → `section_position`, `isClockwise` (the default is true: a right-handed helix) → `clockwise` (inverted), `angle` → `angle`, `plane`, `frame` and `placement` as for the primitives (the coil must rise along the plane&#x27;s normal and start on its x axis), `operation`, `participantBodies` |
-| `RibFeature`, `WebFeature` | | not translated (fallback): no inputs are recorded besides thickness and depth |
-| `ThreadFeature` | `thread` | `inputCylindricalFaces` (resolved through `point_on_face`) → `faces`; `threadInfo`: `threadType` ISO Metric profile and other metric `M` sizes → `iso_metric`, ANSI Unified → `unified`, BSP Pipe Threads → `whitworth` with `G &lt;size&gt;-&lt;tpi&gt;` → `G &lt;size&gt;`, NPT and ANSI Taper Pipe Threads → `npt`, ISO Taper → `iso_taper` (mitcad#733), others fallback; `threadDesignation` → `designation`, `threadClass` → `class` when MitCad lists it for the face&#x27;s side (else left out), `isRightHanded` → `right_handed`; `isModeled` true → `modeled` with `diameters` from `majorDiameter`, `minorDiameter` and `pitchDiameter` and the `angle` the next history state shows on each face (one `thread` per face; Whitworth and ISO 7-1 fall back); a taper pipe thread (`isTapered`, the stream decoder&#x27;s `_f3d_taper`) takes `diameters` where it starts: the pitch diameter at its small end grown by the taper over its length, the height above and below it, tried first without sizing the faces; `isFullLength` false → `length` (`threadLength`), `offset` (`threadOffset`) and `location` (`threadLocation`, swapped where MitCad&#x27;s cylinder axis runs against the face&#x27;s `geometry.axis`). First with an `offset_face` of each face to the thread&#x27;s major (external) or minor (internal) diameter, as the file sizes threaded faces, and one of each chamfer at the face&#x27;s ends (a cone about its axis from an end circle, narrowing away from a shaft, widening away from a bore) by the radial step times the cosine of its angle to the axis, so that it moves along the radius with the face as in the file (mitcad#335), then with a tube between the two radii (`cylinder`s and `combine`s) cut from or joined to the body, then without |
-| `HoleFeature` tapped (`holeTapType` Tapped) | `hole` + `thread` | the hole with its diameter (then `tappedHoleInfo.minorDiameter`), and a `thread` on `hole&lt;i&gt;.wall` with the size of `tappedHoleInfo` (as for `ThreadFeature`; for `thread.isModeled` modelled with its diameters and the angle the thread&#x27;s state shows on each wall, measured on the hole made alone first, one `thread` per angle, mitcad#733), and for `thread.isFullLength` false `length` and `offset` from the hole&#x27;s start (`low_end`); a taper pipe thread (cosmetic too) with its `diameters` at the start and `low_end` (the hole&#x27;s start, mitcad#733); then the hole without the thread. The stream decoder takes a hole&#x27;s thread from its sub-items, else the thread that names the hole; a modelled or taper pipe thread&#x27;s operations end the hole&#x27;s state |
-| `HoleFeature` | `hole` | `position` (the stream decoder: every point of `_f3d_positions`) on the planar face named by `holePositionDefinition` or through the point, `holeType` Simple/Counterbore/Countersink with `counterboreDiameter`/`Depth` or `countersinkDiameter`/`Angle`, `holeDiameter`, `tipAngle` (180° → `flat`), `extentDefinition` `DistanceExtentDefinition` → `distance`, `ThroughAllExtentDefinition` or `AllExtentDefinition` → `through_all` (others fall back; with the stream decoder&#x27;s `_f3d_through_all` through all first, checked by the history), `isDefaultDirection` false → `flip`; one hole whose `holePositionDefinition` (`PlaneAndOffsetsHolePositionDefinition`) gives two edges and their distances → `face_offsets` first, on a cylindrical face one face and a distance from it → `cylinder_offset` first (mitcad#719), unless the hole they give does not lie where the item&#x27;s state has its hole (points round the inside of its wall in the state&#x27;s material) while the point&#x27;s does: then after the point (mitcad#733); a tapped hole&#x27;s modelled thread is checked against the thread&#x27;s own state (the hole&#x27;s last); without a position, the holes the history shows (tried after the decoded definitions) |
-| `Joint` | `joint` | in the component its occurrence paths start in (`_f3d.context_component`); `occurrenceOne` → `a`, `occurrenceTwo` → `b` (`_f3d.path` of occurrence objects → occurrence uids, occurrences of components of other documents included: they are occurrences of empty components; a level inside one leaves the joint out); each side&#x27;s stored frame (`_f3d.frames`, else `geometryOrOrigin*`) on geometry of the side&#x27;s component that gives it (a joint origin, construction geometry, a circular edge, a planar face or a face of revolution, with a `frame_override` for the rest; on a component of another document its `&quot;origin&quot;`), else a fixed plane; `jointMotion` → `kind` (`slide_axis` by the motion&#x27;s slot), the values the motions have where the file places the occurrences (from the frames, mitcad#87: a joint that cannot hold there is not added), `rotationLimits` → `rz`&#x27;s and `slideLimits` → the slide&#x27;s `limits` where they hold those values (else left out), the values → `position` where the rest value is another; `_f3d.opposed` → `flip`, `angle` → `angle`, `offset` → `offset` (an offset the file stores rounded takes the placements&#x27; value, mitcad#81), `offsetX`/`offsetY` move `b`&#x27;s origin. Kept only where every occurrence stays where it was or goes where the file places it after the item or at the end of its timeline (the occurrences&#x27; `_f3d.placements`, else its last captured position, else its stored transform); else an `as_built_joint` of the placements with a warning ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#joints)) |
-| `AsBuiltJoint` | `as_built_joint` | `occurrenceOne`/`Two` → `a`/`b`, `relative` from the placements at its point of the timeline (`_f3d.placements` checked against them, a warning where they differ), `jointMotion` → `kind`, its motion frame `origin` the recorded frame (on geometry of `b`&#x27;s component, else of `a`&#x27;s, else fixed on `b`), its limits where the recorded placement is the file&#x27;s and they hold 0 (a rest value other than 0 → `position` 0) |
-| `RigidGroup` (an as-built joint of motion type 11) | `rigid_group` | `occurrences` → the occurrences of its component they are or are in (members below the top level and inside components of other documents move with them); with the component&#x27;s own geometry among them, rigid `as_built_joint`s of each to it |
-| `JointOrigin` | `joint_origin` | in the owning component: `geometry` → geometry that gives the frame before `angle` and `offsetZ` (`&quot;origin&quot;` for the component&#x27;s origin point, a face or edge, else a fixed plane), `angle` → `angle`, `offsetZ` → `offset`; checked against the file&#x27;s frame, else that frame fixed |
-| `GroundOccurrence` | | `occurrence` → the occurrence is grounded |
-| `Snapshot` (captured position) | `capture_position` | one per component whose occurrences it places: `positions[]` (`occurrence` paths from the item&#x27;s component, `transform` there; for a captured position of joints&#x27; values, the occurrences whose `_f3d.placements` name it) → each occurrence at its placement in its parent; positions inside components of other documents and of grounded occurrences are left out (`partial`) |
-| `GeometricRelationship` | `constraint_set` | in the component its rows&#x27; paths start in, a row per decoded constraint (`rows[]`): side two → `a`, side one → `b` (a point or an axis on a plane: it → `a`, the plane → `b`); each frame (`_f3d.frames`) on geometry of the component the path ends in that gives its plane, axis, circle or point (nearest the picked point first), else fixed geometry with the frame; on a component of another document fixed geometry there; two planes, a plane and a circle, a point or an axis on a plane, two axes → `align`, two circles → `insert`, a centring → `center` (`a`, `a2`, `b`, `b2`), an angle → `angle`; `flip` and the sign of `offset` (the parameter, negated where MitCad&#x27;s normal is the other way) from the references where the file places the occurrences; rows that do not hold there, sides inside components of other documents and circles on components of other documents are left out with the reason ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#assembly-relationships)) |
-| `TangentRelationship` | `constraint_set` | one `tangent` row between the planar, cylindrical or spherical faces the file&#x27;s points lie on (`flip` where they touch inside); else left out with the reason |
-| Items the stream decoder names by their class only (`ComponentInsert`, `Group`, `FlangeFeature`, ...) | | those without geometry are skipped with what they are, the others are not translated (fallback) with the reason ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#items-without-a-translation)) |
-
-### Import and export &gt; .ipt import
-
-The command&#x27;s result: `file`, `design` (the part number), `bodies` (the
-number imported) and `report`: `format` (`ipt`), `part_number`,
-`material`, `mitcad_material` (the material set, or null), `release` (the
-release that saved the file, as it says), `units` (the document&#x27;s new
-length unit, or null) and `unit_code`; `records` (each B-rep record:
-`source`, `asm_version`, `bodies`, `history_states` (the states of the
-ASM history the record carries), `truncated`); `imported`
-(each body: `source` `&lt;segment&gt;#&lt;record&gt;/&lt;body&gt;`, `solid`, `valid`
-(OCCT&#x27;s checker), `volume`, `raw_volume` (before the solids were
-oriented), `area`, `faces`, `issues`, `messages` (the builder&#x27;s, with what
-the checker finds wrong), `feature` (its uid), `feature_name` (its name,
+or removes or its new faces are off the file's, <code>core/import/docs/f3d-history.md</code>,
+<em>Matching rules</em>) takes the file's bodies as before; its report entry
+has <code>deviation</code>, how far off the result was there:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>volume_change</code></td>
+<td>mm³ the item adds (negative: removes)</td>
+</tr>
+<tr>
+<td><code>file_volume_change</code></td>
+<td>mm³ the file's operation adds or removes</td>
+</tr>
+<tr>
+<td><code>volume_difference</code></td>
+<td>the first minus the second</td>
+</tr>
+<tr>
+<td><code>relative_difference</code></td>
+<td>that against the file's change (missing when it changes nothing)</td>
+</tr>
+<tr>
+<td><code>largest_distance</code>, <code>area_beyond</code></td>
+<td>the largest distance (mm) of the result's new faces from the file's state after the item, and the share (0–1) of their area farther than the tolerance</td>
+</tr>
+<tr>
+<td><code>file_largest_distance</code>, <code>file_area_beyond</code></td>
+<td>the same of the file's new faces against the result</td>
+</tr>
+<tr>
+<td><code>body_volume</code>, <code>stored_body_volume</code></td>
+<td>mm³ of the bodies the item changed, after it, and of the file's bodies its operation changed</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>the geometric tolerance (mm) the faces were measured with</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>why the result is not the file's</td>
+</tr>
+<tr>
+<td><code>accepted</code></td>
+<td>whether it was kept</td>
+</tr>
+<tr>
+<td><code>missing_edges</code></td>
+<td>a rounding or chamfer the geometry kernel fails with all its decoded edges, built with some of them: the edges it leaves out (left out when none)</td>
+</tr>
+<tr>
+<td><code>faces</code></td>
+<td><code>[{&quot;body&quot;, &quot;face&quot;}]</code>: faces of the imported design where it deviates (of the stored geometry standing in for it; of the result where kept), for the application to select</td>
+</tr>
+</tbody>
+</table>
+<h4>Import and export &gt; .f3d import with the timeline &gt; From the dump IR</h4>
+<table>
+<thead>
+<tr>
+<th>IR <code>objectType</code></th>
+<th>MitCad</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FilletFeature</code></td>
+<td><code>fillet</code></td>
+<td>each <code>edgeSets[]</code> item a set: <code>ConstantRadiusFilletEdgeSet</code> → <code>constant</code> (<code>radius</code>), <code>ChordLengthFilletEdgeSet</code> → <code>chord_length</code>, <code>VariableRadiusFilletEdgeSet</code> → <code>variable</code> (<code>startRadius</code>, <code>endRadius</code>; <code>midRadii</code> with <code>midPositions</code> → <code>mid</code>), an asymmetric set (<code>offsetOne</code>, <code>offsetTwo</code>, <code>isFlipped</code>) → <code>asymmetric</code> (<code>distance1</code>, <code>distance2</code>, <code>flip</code>; which face takes which offset is unknown, so the other way round is a guess the history may pick); <code>continuity</code> Curvature (or legacy <code>isG2</code>) → <code>curvature</code> with <code>tangencyWeight</code> → <code>tangency_weight</code>; <code>isTangentChain</code> → <code>tangent_chain</code>; <code>isRollingBallCorner</code> → <code>rolling_ball_corners</code>; entities that are faces → <code>faces</code>, a feature → its faces. G2, asymmetric and mid radius sets and setback corners follow MitCad's own conventions, so they are matched against the history within 0.5 %; what the kernel cannot build falls back</td>
+</tr>
+<tr>
+<td><code>ChamferFeature</code></td>
+<td><code>chamfer</code></td>
+<td><code>EqualDistanceChamferEdgeSet</code> → <code>equal_distance</code>; <code>TwoDistancesChamferEdgeSet</code> → <code>two_distances</code> with <code>reference_face</code> = the face left of each edge (sets split by face), <code>isFlipped</code> → <code>flip</code>; <code>DistanceAndAngleChamferEdgeSet</code> → <code>distance_angle</code> with <code>reference_face</code> = the face right of the edge, <code>isFlipped</code> → <code>flip</code>; <code>cornerType</code> <code>ChamferCornerType</code>, <code>MiterCornerType</code>, <code>BlendCornerType</code> → <code>corner</code> <code>chamfer</code>, <code>miter</code>, <code>blend</code> (miter and blend matched within 0.5 %)</td>
+</tr>
+<tr>
+<td><code>ShellFeature</code></td>
+<td><code>shell</code></td>
+<td><code>inputEntities</code> faces → <code>faces</code>, a body → none; <code>insideThickness</code>, <code>outsideThickness</code>, <code>isTangentChain</code>, <code>shellType</code> RoundedOffset → <code>rounded</code></td>
+</tr>
+<tr>
+<td><code>DraftFeature</code></td>
+<td></td>
+<td>not translated (fallback)</td>
+</tr>
+<tr>
+<td><code>OffsetFacesFeature</code> (Press Pull)</td>
+<td><code>offset_face</code></td>
+<td><code>faces</code> (one feature per body), <code>distance</code></td>
+</tr>
+<tr>
+<td><code>DeleteFaceFeature</code></td>
+<td><code>delete_face</code></td>
+<td><code>deletedFaces</code> by their names (one feature per body); the faces are found among the replay's by a point on them</td>
+</tr>
+<tr>
+<td><code>ReplaceFaceFeature</code></td>
+<td><code>replace_face</code></td>
+<td><code>targetFaces</code>: a construction plane → <code>plane</code>, one face → <code>face</code> (a planar face of a body the replay lacks → a fixed plane), all faces of one body or a body → <code>body</code>. Dumps do not record the faces replaced (<code>sourceFaces</code> or <code>inputFaces</code> are read when a dump has them): the history gives them, the faces of the body the next state changed whose points it no longer has on its faces; listed in full with <code>tangent_chain</code> false. Matched against the history within 0.5 %; without a history, or with a target the replay lacks (a curved face of a surface body), fallback</td>
+</tr>
+<tr>
+<td><code>SplitBodyFeature</code></td>
+<td><code>split_body</code></td>
+<td><code>splitBodies</code> → <code>bodies</code>, <code>splittingTool</code> → plane / face / body / sketch (a plane the file no longer has comes with the geometry it kept), further tools of the file's selection (<code>splittingTools</code>) → <code>more_tools</code>, <code>isSplittingToolExtended</code> → <code>extend</code>; IR body names after the step name the pieces</td>
+</tr>
+<tr>
+<td><code>RemoveFeature</code></td>
+<td><code>remove_body</code></td>
+<td><code>itemToRemove</code> (a body) → <code>bodies</code>; the body leaves the history's states from the replay's on</td>
+</tr>
+<tr>
+<td><code>SplitFaceFeature</code></td>
+<td></td>
+<td>not translated (fallback)</td>
+</tr>
+<tr>
+<td><code>CombineFeature</code></td>
+<td><code>combine</code></td>
+<td><code>targetBody</code> → <code>target</code>, <code>toolBodies</code> → <code>tools</code>, <code>operation</code> (Join/Cut/IntersectFeatureOperation), <code>isKeepToolBodies</code> → <code>keep_tools</code> (tools consumed: the history's copies of them are left out from the combine's state on, mitcad#96); <code>isNewComponent</code>: the combine goes into the component the import puts the item in</td>
+</tr>
+<tr>
+<td><code>MirrorFeature</code></td>
+<td><code>mirror</code></td>
+<td><code>patternEntityType</code> + <code>inputEntities</code> → <code>objects</code> (Faces → faces of one body, Features, Bodies; not Occurrences), <code>mirrorPlane</code> (origin <code>XY</code>/<code>XZ</code>/<code>YZ</code> → origin plane; other construction planes → a fixed plane from <code>geometry</code>; face fingerprint → face), <code>isCombine</code> → <code>combine</code> (the stream decoder's, then the other way as a guess; not given: separate copies, then joined), <code>patternComputeOption</code> → <code>compute</code></td>
+</tr>
+<tr>
+<td><code>RectangularPatternFeature</code></td>
+<td><code>rectangular_pattern</code></td>
+<td><code>directionOne/TwoEntity</code> → axes (origin X/Y/Z, edge, fixed from <code>directionOne/Two</code> when the entity is null or a sketch line), <code>quantityOne/Two</code>, <code>distanceOne/Two</code>, <code>isSymmetricInDirectionOne/Two</code>, <code>patternDistanceType</code> (Extent/Spacing), <code>patternComputeOption</code>, <code>suppressedElementsIds</code> → <code>suppressed_elements</code> matched by <code>outputs.patternElements[].transform</code>; without directions (the oldest item version, mitcad#74) the history checks guesses: direction one along an origin axis, two across it at 90°, 60° or 120°, both symmetric or not (<code>core/import/docs/f3d-history.md</code>). For this and the circular and path patterns, tapped holes among the features come with their threads, then (inferred) without them: a pattern whose copies the file keeps as plain bores (mitcad#733)</td>
+</tr>
+<tr>
+<td><code>CircularPatternFeature</code></td>
+<td><code>circular_pattern</code></td>
+<td><code>axis</code> (a sketch circle or arc: the axis through its centre, the line the stream decoder's <code>_f3d_axis</code> gives where the sketch faces the other way; an axis entity not found: that line), <code>quantity</code>, <code>totalAngle</code> → <code>angle</code>, <code>isSymmetric</code>, <code>patternComputeOption</code>, <code>suppressedElementsIds</code></td>
+</tr>
+<tr>
+<td><code>PathPatternFeature</code></td>
+<td><code>path_pattern</code></td>
+<td><code>inputEntities</code> → <code>objects</code>, <code>path</code> (one sketch curve → <code>{&quot;sketch&quot;, &quot;curve&quot;}</code>, lines and arcs of one sketch → <code>{&quot;sketch&quot;, &quot;curves&quot;}</code>; edges are not translated), <code>quantity</code>, <code>distance</code>, <code>patternDistanceType</code>, <code>startPoint</code> → <code>start</code>, <code>isFlipDirection</code> → <code>flip</code>, <code>isOrientationAlongPath</code> → <code>along_path</code>, <code>isSymmetric</code>, <code>patternComputeOption</code>, <code>suppressedElementsIds</code> (mitcad#468). The stream decoder gives the flip, orientation and symmetry, and instead of <code>startPoint</code> the patterned objects' centre → <code>start_point</code>; a pattern of features that made no body → <code>combine</code> (mitcad#673). Where a flag is not given: the default, then the other way as a guess the history checks (<a href="../../import/docs/f3d-history.md#path-patterns-mitcad468">core/import/docs/f3d-history.md</a>)</td>
+</tr>
+<tr>
+<td><code>MoveFeature</code></td>
+<td><code>move</code></td>
+<td>bodies of <code>inputEntities</code>; <code>transform</code> (rigid, cm) → <code>free</code> matrix, or <code>moveFeatureDefinition</code> (<code>TranslateXYZ</code>, <code>TranslateAlongEntity</code>, <code>Rotate</code>, <code>PointToPoint</code>, <code>PointToPosition</code>) to keep it editable; moves of faces are unsupported</td>
+</tr>
+<tr>
+<td><code>CopyPasteBody</code></td>
+<td><code>move</code> with <code>copy: true</code></td>
+<td><code>sourceBody</code> (decoded from the file's item inputs), an identity <code>free</code> move; a cut and paste into another component is not translated, and one whose body the file lost keeps the cached result</td>
+</tr>
+<tr>
+<td>Align (not in the API)</td>
+<td><code>move</code> (<code>free</code>) or <code>align</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ScaleFeature</code></td>
+<td><code>scale</code></td>
+<td><code>inputEntities</code> (bodies), <code>point</code> (origin point → origin, vertex, else fixed), <code>isUniform</code>, <code>scaleFactor</code>, <code>xScale</code>, <code>yScale</code>, <code>zScale</code></td>
+</tr>
+<tr>
+<td><code>Box/Cylinder/Sphere/TorusFeature</code></td>
+<td><code>box</code>, <code>cylinder</code>, <code>sphere</code>, <code>torus</code></td>
+<td>sizes from <code>parameters.model</code> by <code>createdBy</code> (<code>DistanceX</code> the width and <code>DistanceY</code> the length of a box); the placement (not in the API) from the stream decoder: <code>plane</code> (the plane or face), <code>frame</code> and <code>placement</code> (4x4 matrices in cm: the point <code>p</code> of the primitive's own frame is at <code>frame * placement * p</code>; the box's width along its x, its length along y, its height along z; the cylinder's, sphere's and torus' base or centre at the origin, the axis z), <code>operation</code>, <code>participantBodies</code>, a torus' <code>torusPosition</code>; the matrices are expressed in the frame MitCad gives the plane (a box whose edges run along it and whose base lies in it, an axis along its normal), a face the replay has not (the history state lacks it) by the replay's planar face in the same plane</td>
+</tr>
+<tr>
+<td><code>SweepFeature</code></td>
+<td><code>sweep</code></td>
+<td><code>profile</code> → <code>profiles</code> (as for extrude), <code>path</code> → <code>path</code>, <code>guideRail</code> → <code>guide_rail</code> with <code>rail_point</code> <code>plane</code> (mitcad#469), <code>orientation</code> (Perpendicular/ParallelOrientationType), <code>twistAngle</code> → <code>twist_angle</code>, <code>taperAngle</code> → <code>taper_angle</code>, <code>profileScaling</code> (SweepProfileScale/Stretch/NoScalingOption) → <code>profile_scaling</code>, <code>distanceOne</code>/<code>distanceTwo</code> → <code>extent</code> <code>partial</code> unless both 1, <code>isDirectionFlipped</code> → <code>flip</code> (with a guide rail the other way first; then the other direction where a partial extent or a rail makes it differ), <code>operation</code>, <code>participantBodies</code>; <code>guideSurfaces</code> → <code>guide_surfaces</code> (mitcad#157: each face found by its fingerprint, as other face inputs, with every piece of it the replay splits; a <code>guideRail</code> given with them is not used; perpendicular only; faces without geometry → fallback); a path or guide surface on another component's body → <code>body_links</code> (mitcad#161), the sweep in its profile's component; a path edge the replay splits → its pieces in order; <code>extent</code> FullExtents and <code>isSolid</code> false → fallback. From the stream decoder, which gives a profile's sketch only and neither <code>orientation</code>, <code>profileScaling</code> nor <code>isDirectionFlipped</code>, the history picks among the sketch's regions, <code>distanceTwo</code> 0 as none or as given, both directions, perpendicular then parallel (scale, then stretch and none with a rail)</td>
+</tr>
+<tr>
+<td><code>LoftFeature</code></td>
+<td><code>loft</code></td>
+<td><code>loftSections[]</code> by <code>index</code>: <code>entity</code> a profile → <code>profile</code>, a face → <code>face</code>, a path of a body's edges (<code>PathEntity</code> items of <code>BRepEdge</code>s, or one edge; the section of tangent and smooth conditions) → <code>face</code>, the face of that body the edges go round (each of them borders it and it has no others), a sketch point, a construction point or a vertex → <code>point</code>; first and last <code>endCondition</code>: <code>LoftFreeEndCondition</code> → none, <code>LoftPointSharpEndCondition</code> → <code>point_sharp</code>, <code>LoftDirectionEndCondition</code> → <code>direction</code> (<code>angle</code>, <code>weight</code>), <code>LoftTangentEndCondition</code> → <code>tangent</code>, <code>LoftSmoothEndCondition</code> → <code>smooth</code>, <code>LoftPointTangentEndCondition</code> → <code>point_tangent</code> (<code>weight</code>); <code>centerLineOrRails</code> with <code>isCenterLine</code> → <code>centerline</code>, else <code>rails</code>; <code>isClosed</code> → <code>closed</code>, <code>isSolid</code> false → <code>surface</code>; <code>operation</code>, <code>participantBodies</code> (the IR has no ruled loft). A loft with end conditions or rails is kept when it matches the history within 0.5 % (see <a href="#loft">loft</a>). A profile without its area (the stream decoder gives its sketch only) is each of the sketch's regions in turn, the history picking, at most twelve choices of all sections</td>
+</tr>
+<tr>
+<td><code>PipeFeature</code></td>
+<td><code>pipe</code></td>
+<td><code>path</code>, <code>sectionType</code> (Circular/Square/TriangularPipeSectionType) → <code>section</code>, <code>sectionSize</code> → <code>size</code>, <code>isHollow</code> with <code>sectionThickness</code> → <code>thickness</code>, <code>distanceOne</code>/<code>distanceTwo</code> → <code>extent</code>, <code>operation</code>, <code>participantBodies</code>. Without <code>sectionType</code> and <code>isHollow</code> (the stream decoder): a solid circle first, then hollow with <code>sectionThickness</code>, square and triangular, the history picking</td>
+</tr>
+<tr>
+<td><code>CoilFeature</code></td>
+<td><code>coil</code></td>
+<td>the sizes (<code>parameters.model</code> by <code>role</code>), <code>coilType</code> (<code>PitchAndRevolution</code>, <code>RevolutionAndHeight</code>, <code>PitchAndHeight</code>, <code>SpiralCoilType</code>) → <code>helix</code>, <code>sectionType</code> → <code>section</code>, <code>sectionPosition</code> → <code>section_position</code>, <code>isClockwise</code> (the default is true: a right-handed helix) → <code>clockwise</code> (inverted), <code>angle</code> → <code>angle</code>, <code>plane</code>, <code>frame</code> and <code>placement</code> as for the primitives (the coil must rise along the plane's normal and start on its x axis), <code>operation</code>, <code>participantBodies</code></td>
+</tr>
+<tr>
+<td><code>RibFeature</code>, <code>WebFeature</code></td>
+<td></td>
+<td>not translated (fallback): no inputs are recorded besides thickness and depth</td>
+</tr>
+<tr>
+<td><code>ThreadFeature</code></td>
+<td><code>thread</code></td>
+<td><code>inputCylindricalFaces</code> (resolved through <code>point_on_face</code>) → <code>faces</code>; <code>threadInfo</code>: <code>threadType</code> ISO Metric profile and other metric <code>M</code> sizes → <code>iso_metric</code>, ANSI Unified → <code>unified</code>, BSP Pipe Threads → <code>whitworth</code> with <code>G &lt;size&gt;-&lt;tpi&gt;</code> → <code>G &lt;size&gt;</code>, NPT and ANSI Taper Pipe Threads → <code>npt</code>, ISO Taper → <code>iso_taper</code> (mitcad#733), others fallback; <code>threadDesignation</code> → <code>designation</code>, <code>threadClass</code> → <code>class</code> when MitCad lists it for the face's side (else left out), <code>isRightHanded</code> → <code>right_handed</code>; <code>isModeled</code> true → <code>modeled</code> with <code>diameters</code> from <code>majorDiameter</code>, <code>minorDiameter</code> and <code>pitchDiameter</code> and the <code>angle</code> the next history state shows on each face (one <code>thread</code> per face; Whitworth and ISO 7-1 fall back); a taper pipe thread (<code>isTapered</code>, the stream decoder's <code>_f3d_taper</code>) takes <code>diameters</code> where it starts: the pitch diameter at its small end grown by the taper over its length, the height above and below it, tried first without sizing the faces; <code>isFullLength</code> false → <code>length</code> (<code>threadLength</code>), <code>offset</code> (<code>threadOffset</code>) and <code>location</code> (<code>threadLocation</code>, swapped where MitCad's cylinder axis runs against the face's <code>geometry.axis</code>). First with an <code>offset_face</code> of each face to the thread's major (external) or minor (internal) diameter, as the file sizes threaded faces, and one of each chamfer at the face's ends (a cone about its axis from an end circle, narrowing away from a shaft, widening away from a bore) by the radial step times the cosine of its angle to the axis, so that it moves along the radius with the face as in the file (mitcad#335), then with a tube between the two radii (<code>cylinder</code>s and <code>combine</code>s) cut from or joined to the body, then without</td>
+</tr>
+<tr>
+<td><code>HoleFeature</code> tapped (<code>holeTapType</code> Tapped)</td>
+<td><code>hole</code> + <code>thread</code></td>
+<td>the hole with its diameter (then <code>tappedHoleInfo.minorDiameter</code>), and a <code>thread</code> on <code>hole&lt;i&gt;.wall</code> with the size of <code>tappedHoleInfo</code> (as for <code>ThreadFeature</code>; for <code>thread.isModeled</code> modelled with its diameters and the angle the thread's state shows on each wall, measured on the hole made alone first, one <code>thread</code> per angle, mitcad#733), and for <code>thread.isFullLength</code> false <code>length</code> and <code>offset</code> from the hole's start (<code>low_end</code>); a taper pipe thread (cosmetic too) with its <code>diameters</code> at the start and <code>low_end</code> (the hole's start, mitcad#733); then the hole without the thread. The stream decoder takes a hole's thread from its sub-items, else the thread that names the hole; a modelled or taper pipe thread's operations end the hole's state</td>
+</tr>
+<tr>
+<td><code>HoleFeature</code></td>
+<td><code>hole</code></td>
+<td><code>position</code> (the stream decoder: every point of <code>_f3d_positions</code>) on the planar face named by <code>holePositionDefinition</code> or through the point, <code>holeType</code> Simple/Counterbore/Countersink with <code>counterboreDiameter</code>/<code>Depth</code> or <code>countersinkDiameter</code>/<code>Angle</code>, <code>holeDiameter</code>, <code>tipAngle</code> (180° → <code>flat</code>), <code>extentDefinition</code> <code>DistanceExtentDefinition</code> → <code>distance</code>, <code>ThroughAllExtentDefinition</code> or <code>AllExtentDefinition</code> → <code>through_all</code> (others fall back; with the stream decoder's <code>_f3d_through_all</code> through all first, checked by the history), <code>isDefaultDirection</code> false → <code>flip</code>; one hole whose <code>holePositionDefinition</code> (<code>PlaneAndOffsetsHolePositionDefinition</code>) gives two edges and their distances → <code>face_offsets</code> first, on a cylindrical face one face and a distance from it → <code>cylinder_offset</code> first (mitcad#719), unless the hole they give does not lie where the item's state has its hole (points round the inside of its wall in the state's material) while the point's does: then after the point (mitcad#733); a tapped hole's modelled thread is checked against the thread's own state (the hole's last); without a position, the holes the history shows (tried after the decoded definitions)</td>
+</tr>
+<tr>
+<td><code>Joint</code></td>
+<td><code>joint</code></td>
+<td>in the component its occurrence paths start in (<code>_f3d.context_component</code>); <code>occurrenceOne</code> → <code>a</code>, <code>occurrenceTwo</code> → <code>b</code> (<code>_f3d.path</code> of occurrence objects → occurrence uids, occurrences of components of other documents included: they are occurrences of empty components; a level inside one leaves the joint out); each side's stored frame (<code>_f3d.frames</code>, else <code>geometryOrOrigin*</code>) on geometry of the side's component that gives it (a joint origin, construction geometry, a circular edge, a planar face or a face of revolution, with a <code>frame_override</code> for the rest; on a component of another document its <code>&quot;origin&quot;</code>), else a fixed plane; <code>jointMotion</code> → <code>kind</code> (<code>slide_axis</code> by the motion's slot), the values the motions have where the file places the occurrences (from the frames, mitcad#87: a joint that cannot hold there is not added), <code>rotationLimits</code> → <code>rz</code>'s and <code>slideLimits</code> → the slide's <code>limits</code> where they hold those values (else left out), the values → <code>position</code> where the rest value is another; <code>_f3d.opposed</code> → <code>flip</code>, <code>angle</code> → <code>angle</code>, <code>offset</code> → <code>offset</code> (an offset the file stores rounded takes the placements' value, mitcad#81), <code>offsetX</code>/<code>offsetY</code> move <code>b</code>'s origin. Kept only where every occurrence stays where it was or goes where the file places it after the item or at the end of its timeline (the occurrences' <code>_f3d.placements</code>, else its last captured position, else its stored transform); else an <code>as_built_joint</code> of the placements with a warning (<a href="../../import/docs/f3d-components.md#joints">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+<tr>
+<td><code>AsBuiltJoint</code></td>
+<td><code>as_built_joint</code></td>
+<td><code>occurrenceOne</code>/<code>Two</code> → <code>a</code>/<code>b</code>, <code>relative</code> from the placements at its point of the timeline (<code>_f3d.placements</code> checked against them, a warning where they differ), <code>jointMotion</code> → <code>kind</code>, its motion frame <code>origin</code> the recorded frame (on geometry of <code>b</code>'s component, else of <code>a</code>'s, else fixed on <code>b</code>), its limits where the recorded placement is the file's and they hold 0 (a rest value other than 0 → <code>position</code> 0)</td>
+</tr>
+<tr>
+<td><code>RigidGroup</code> (an as-built joint of motion type 11)</td>
+<td><code>rigid_group</code></td>
+<td><code>occurrences</code> → the occurrences of its component they are or are in (members below the top level and inside components of other documents move with them); with the component's own geometry among them, rigid <code>as_built_joint</code>s of each to it</td>
+</tr>
+<tr>
+<td><code>JointOrigin</code></td>
+<td><code>joint_origin</code></td>
+<td>in the owning component: <code>geometry</code> → geometry that gives the frame before <code>angle</code> and <code>offsetZ</code> (<code>&quot;origin&quot;</code> for the component's origin point, a face or edge, else a fixed plane), <code>angle</code> → <code>angle</code>, <code>offsetZ</code> → <code>offset</code>; checked against the file's frame, else that frame fixed</td>
+</tr>
+<tr>
+<td><code>GroundOccurrence</code></td>
+<td></td>
+<td><code>occurrence</code> → the occurrence is grounded</td>
+</tr>
+<tr>
+<td><code>Snapshot</code> (captured position)</td>
+<td><code>capture_position</code></td>
+<td>one per component whose occurrences it places: <code>positions[]</code> (<code>occurrence</code> paths from the item's component, <code>transform</code> there; for a captured position of joints' values, the occurrences whose <code>_f3d.placements</code> name it) → each occurrence at its placement in its parent; positions inside components of other documents and of grounded occurrences are left out (<code>partial</code>)</td>
+</tr>
+<tr>
+<td><code>GeometricRelationship</code></td>
+<td><code>constraint_set</code></td>
+<td>in the component its rows' paths start in, a row per decoded constraint (<code>rows[]</code>): side two → <code>a</code>, side one → <code>b</code> (a point or an axis on a plane: it → <code>a</code>, the plane → <code>b</code>); each frame (<code>_f3d.frames</code>) on geometry of the component the path ends in that gives its plane, axis, circle or point (nearest the picked point first), else fixed geometry with the frame; on a component of another document fixed geometry there; two planes, a plane and a circle, a point or an axis on a plane, two axes → <code>align</code>, two circles → <code>insert</code>, a centring → <code>center</code> (<code>a</code>, <code>a2</code>, <code>b</code>, <code>b2</code>), an angle → <code>angle</code>; <code>flip</code> and the sign of <code>offset</code> (the parameter, negated where MitCad's normal is the other way) from the references where the file places the occurrences; rows that do not hold there, sides inside components of other documents and circles on components of other documents are left out with the reason (<a href="../../import/docs/f3d-components.md#assembly-relationships">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+<tr>
+<td><code>TangentRelationship</code></td>
+<td><code>constraint_set</code></td>
+<td>one <code>tangent</code> row between the planar, cylindrical or spherical faces the file's points lie on (<code>flip</code> where they touch inside); else left out with the reason</td>
+</tr>
+<tr>
+<td>Items the stream decoder names by their class only (<code>ComponentInsert</code>, <code>Group</code>, <code>FlangeFeature</code>, ...)</td>
+<td></td>
+<td>those without geometry are skipped with what they are, the others are not translated (fallback) with the reason (<a href="../../import/docs/f3d-components.md#items-without-a-translation">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Import and export &gt; .ipt import</h3>
+<p>The command's result: <code>file</code>, <code>design</code> (the part number), <code>bodies</code> (the
+number imported) and <code>report</code>: <code>format</code> (<code>ipt</code>), <code>part_number</code>,
+<code>material</code>, <code>mitcad_material</code> (the material set, or null), <code>release</code> (the
+release that saved the file, as it says), <code>units</code> (the document's new
+length unit, or null) and <code>unit_code</code>; <code>records</code> (each B-rep record:
+<code>source</code>, <code>asm_version</code>, <code>bodies</code>, <code>history_states</code> (the states of the
+ASM history the record carries), <code>truncated</code>); <code>imported</code>
+(each body: <code>source</code> <code>&lt;segment&gt;#&lt;record&gt;/&lt;body&gt;</code>, <code>solid</code>, <code>valid</code>
+(OCCT's checker), <code>volume</code>, <code>raw_volume</code> (before the solids were
+oriented), <code>area</code>, <code>faces</code>, <code>issues</code>, <code>messages</code> (the builder's, with what
+the checker finds wrong), <code>feature</code> (its uid), <code>feature_name</code> (its name,
 the one the import report dialog shows, mitcad#1741),
-`bodies` with `uid`, `name`, `kind`); `skipped` (bodies not built:
-`source`, `error`); `geometry` (the import of the stored bodies only:
-`bodies`, or why there are none: `none` in the file, or listed bodies
-`not found`, mitcad#1913);
-`warnings`; `seconds` {`read`, `build`}; and with
-`reference`, `reference`: `file`, `step_solids`, `solids` (pairs:
-`step_body`, `step_volume`, `step_area`, `body`, `name`, `volume`,
-`area`, `volume_difference`, `area_difference`), `unmatched_step`,
-`unmatched_bodies`, `max_difference`, `max_relative`, `valid`, with
-`deviation` `max_deviation`, and `pass` (every STEP solid and every
-imported solid matched, all within `max_relative`, every imported solid
-valid).
-
-### Import and export &gt; .3dm import
-
-- **Report** (`report`): `format` (`3dm`), `version` (the archive&#x27;s: 50,
-  60, 70, 80), `application`, `units` (the document&#x27;s, when set),
-  `file_units`, `unit_mm`, `units_assumed`, `tolerance` (the model&#x27;s
-  absolute tolerance, its units), `layers`, `objects` and `taken` (by
-  kind), `left_out` (`type`, `count`, `why`, `design`), `components`
-  (`name`, `bodies`, `occurrences`, `placed`, `component`),
-  `copied_instances`, `bodies`, `solids`, `meshes`, `valid`,
-  `solid_volume` (mm³, each body once), `render_mesh_fallbacks`,
-  `not_built` (`source`, `error`, and for agents `object`: the object&#x27;s
-  index in the file; a SubD whose net makes no cage, or whose Form fails,
-  is one), `forms` (each SubD&#x27;s Form: `name`, `uid`, `source`, `object`,
-  `component`, the cage&#x27;s `vertices`, `faces`, `creases`, `corners`,
-  `closed`, `built`), `checks` (every body built and valid, every solid,
-  surface and mesh taken) and `pass`, `warnings`, `warning_details`,
-  `notices`. The command&#x27;s result: `file`, `bodies`, `components`,
-  `notices`, `report`.
-
-## Tangent chains
-
-| Fields | Result |
-|---|---|
-| `body` | `kind` `edges`, `chains`: the groups of two or more edges (names) that a fillet or chamfer with a tangent chain rounds together when one of them is selected |
-| `body`, `faces: true` | `kind` `faces`, `chains`: the groups of two or more faces (each by its first name) that a shell, draft or replace face with a tangent chain takes together |
-| `body`, `edge` (or `face`) | `chain`: the chain that holds the edge (face), or the edge (face) alone; `count`: its length. An edge or face the body lacks is an error; a missing edge&#x27;s error lists existing edges that share a face with it ([Suggestions for an edge that is not found](#suggestions-for-an-edge-that-is-not-found)) |
-
-### BUILD: timber construction &gt; Sheets on a face
-
-`build_panel` with a sheet (`panel.mount: &quot;face&quot;`) picks a member&#x27;s face
-(a face frame, or a side face with `at.point`) and lays the sheet on it:
-
-- `faces` (optional): more picks (`[{&quot;occurrence&quot;, &quot;geometry&quot;}]`). The
-  sheet covers the rectangle of the picked faces in the picked face&#x27;s
-  plane (x along the first member, y across); without `faces`, of every
-  member face on that plane facing the same way.
-
-### Patch, Stitch and Thicken &gt; patch
-
-- `boundary`: a closed loop of a body&#x27;s edges, one new surface body of one
-  face `&lt;feature&gt;:patch`. The loop is `edges` (named edges; every edge a
-  name without `#k` resolves to) or `opening`: a loop of the body&#x27;s free
-  edges (edges of one face only, the open boundary of a surface body,
-  which have no names of their own), the `index`-th (default 0) in the
-  kernel&#x27;s geometric order of those whose edges bound exactly the faces
-  named in `faces`. The `open_boundaries` of a body are the kernel&#x27;s
-  (`Kernel::open_boundaries`: each loop&#x27;s faces and points along it).
-  Beside `edges` (or alone), `openings` (mitcad#1955) adds free edges as
-  the surface features take them ([Free edges](#free-edges): an opening
-  and the edge nearest each point of `at`, or the edges of `faces`):
-  named and single free edges in one loop, so that a patch can close part
-  of an opening (the second example: a wall of an open tube, its top and
-  bottom free edges and its two corners). The kernel gets them as
-  `PatchLoopSpec::openings` beside `PatchBoundary::Edges`.
-
-### Surface modelling &gt; Free edges
-
-A surface body&#x27;s open boundary is made of free edges (edges of one face
-only), which have no names of their own (`E{a|b}` needs two faces). The
-features that take free edges take them as `openings`
-(`features/sheet_edges.rs`):
-
-- `opening`: a loop of free edges as [patch](#patch)&#x27;s `opening` names
-  it: the `index`-th, in the kernel&#x27;s geometric order
-  (`Kernel::open_boundaries`), of those whose edges bound exactly
-  `faces`. Left out: every opening of the body.
-
-- `faces`: only the free edges that bound these faces; left out: all of
-  the opening&#x27;s.
-
-### Surface modelling &gt; offset_surface
-
-A new surface body of the faces (every face of the body when `faces` is
-left out; with `chain` also the faces joined to them through smooth
-edges) moved `distance` along their normals (the faces&#x27; orientations
+<code>bodies</code> with <code>uid</code>, <code>name</code>, <code>kind</code>); <code>skipped</code> (bodies not built:
+<code>source</code>, <code>error</code>); <code>geometry</code> (the import of the stored bodies only:
+<code>bodies</code>, or why there are none: <code>none</code> in the file, or listed bodies
+<code>not found</code>, mitcad#1913);
+<code>warnings</code>; <code>seconds</code> {<code>read</code>, <code>build</code>}; and with
+<code>reference</code>, <code>reference</code>: <code>file</code>, <code>step_solids</code>, <code>solids</code> (pairs:
+<code>step_body</code>, <code>step_volume</code>, <code>step_area</code>, <code>body</code>, <code>name</code>, <code>volume</code>,
+<code>area</code>, <code>volume_difference</code>, <code>area_difference</code>), <code>unmatched_step</code>,
+<code>unmatched_bodies</code>, <code>max_difference</code>, <code>max_relative</code>, <code>valid</code>, with
+<code>deviation</code> <code>max_deviation</code>, and <code>pass</code> (every STEP solid and every
+imported solid matched, all within <code>max_relative</code>, every imported solid
+valid).</p>
+<h3>Import and export &gt; .3dm import</h3>
+<ul>
+<li><strong>Report</strong> (<code>report</code>): <code>format</code> (<code>3dm</code>), <code>version</code> (the archive's: 50,
+60, 70, 80), <code>application</code>, <code>units</code> (the document's, when set),
+<code>file_units</code>, <code>unit_mm</code>, <code>units_assumed</code>, <code>tolerance</code> (the model's
+absolute tolerance, its units), <code>layers</code>, <code>objects</code> and <code>taken</code> (by
+kind), <code>left_out</code> (<code>type</code>, <code>count</code>, <code>why</code>, <code>design</code>), <code>components</code>
+(<code>name</code>, <code>bodies</code>, <code>occurrences</code>, <code>placed</code>, <code>component</code>),
+<code>copied_instances</code>, <code>bodies</code>, <code>solids</code>, <code>meshes</code>, <code>valid</code>,
+<code>solid_volume</code> (mm³, each body once), <code>render_mesh_fallbacks</code>,
+<code>not_built</code> (<code>source</code>, <code>error</code>, and for agents <code>object</code>: the object's
+index in the file; a SubD whose net makes no cage, or whose Form fails,
+is one), <code>forms</code> (each SubD's Form: <code>name</code>, <code>uid</code>, <code>source</code>, <code>object</code>,
+<code>component</code>, the cage's <code>vertices</code>, <code>faces</code>, <code>creases</code>, <code>corners</code>,
+<code>closed</code>, <code>built</code>), <code>checks</code> (every body built and valid, every solid,
+surface and mesh taken) and <code>pass</code>, <code>warnings</code>, <code>warning_details</code>,
+<code>notices</code>. The command's result: <code>file</code>, <code>bodies</code>, <code>components</code>,
+<code>notices</code>, <code>report</code>.</li>
+</ul>
+<h2>Tangent chains</h2>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td><code>kind</code> <code>edges</code>, <code>chains</code>: the groups of two or more edges (names) that a fillet or chamfer with a tangent chain rounds together when one of them is selected</td>
+</tr>
+<tr>
+<td><code>body</code>, <code>faces: true</code></td>
+<td><code>kind</code> <code>faces</code>, <code>chains</code>: the groups of two or more faces (each by its first name) that a shell, draft or replace face with a tangent chain takes together</td>
+</tr>
+<tr>
+<td><code>body</code>, <code>edge</code> (or <code>face</code>)</td>
+<td><code>chain</code>: the chain that holds the edge (face), or the edge (face) alone; <code>count</code>: its length. An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it (<a href="#suggestions-for-an-edge-that-is-not-found">Suggestions for an edge that is not found</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3>BUILD: timber construction &gt; Sheets on a face</h3>
+<p><code>build_panel</code> with a sheet (<code>panel.mount: &quot;face&quot;</code>) picks a member's face
+(a face frame, or a side face with <code>at.point</code>) and lays the sheet on it:</p>
+<ul>
+<li><code>faces</code> (optional): more picks (<code>[{&quot;occurrence&quot;, &quot;geometry&quot;}]</code>). The
+sheet covers the rectangle of the picked faces in the picked face's
+plane (x along the first member, y across); without <code>faces</code>, of every
+member face on that plane facing the same way.</li>
+</ul>
+<h3>Patch, Stitch and Thicken &gt; patch</h3>
+<ul>
+<li><code>boundary</code>: a closed loop of a body's edges, one new surface body of one
+face <code>&lt;feature&gt;:patch</code>. The loop is <code>edges</code> (named edges; every edge a
+name without <code>#k</code> resolves to) or <code>opening</code>: a loop of the body's free
+edges (edges of one face only, the open boundary of a surface body,
+which have no names of their own), the <code>index</code>-th (default 0) in the
+kernel's geometric order of those whose edges bound exactly the faces
+named in <code>faces</code>. The <code>open_boundaries</code> of a body are the kernel's
+(<code>Kernel::open_boundaries</code>: each loop's faces and points along it).
+Beside <code>edges</code> (or alone), <code>openings</code> (mitcad#1955) adds free edges as
+the surface features take them (<a href="#free-edges">Free edges</a>: an opening
+and the edge nearest each point of <code>at</code>, or the edges of <code>faces</code>):
+named and single free edges in one loop, so that a patch can close part
+of an opening (the second example: a wall of an open tube, its top and
+bottom free edges and its two corners). The kernel gets them as
+<code>PatchLoopSpec::openings</code> beside <code>PatchBoundary::Edges</code>.</li>
+</ul>
+<h3>Surface modelling &gt; Free edges</h3>
+<p>A surface body's open boundary is made of free edges (edges of one face
+only), which have no names of their own (<code>E{a|b}</code> needs two faces). The
+features that take free edges take them as <code>openings</code>
+(<code>features/sheet_edges.rs</code>):</p>
+<ul>
+<li>
+<p><code>opening</code>: a loop of free edges as <a href="#patch">patch</a>'s <code>opening</code> names
+it: the <code>index</code>-th, in the kernel's geometric order
+(<code>Kernel::open_boundaries</code>), of those whose edges bound exactly
+<code>faces</code>. Left out: every opening of the body.</p>
+</li>
+<li>
+<p><code>faces</code>: only the free edges that bound these faces; left out: all of
+the opening's.</p>
+</li>
+</ul>
+<h3>Surface modelling &gt; offset_surface</h3>
+<p>A new surface body of the faces (every face of the body when <code>faces</code> is
+left out; with <code>chain</code> also the faces joined to them through smooth
+edges) moved <code>distance</code> along their normals (the faces' orientations
 applied; against them when negative; 0 copies them). Faces
-`&lt;feature&gt;:offset(&lt;face&gt;)`. The body is not changed. OCCT offsets the
-faces as one sheet (`BRepOffset_MakeOffset`, intersecting where
-neighbours meet); a face curved more tightly than the distance fails.
-
-### Surface modelling &gt; unstitch
-
-A body taken apart into surface bodies: each face in `faces` its own new
-body (`&lt;feature&gt;.b0`, `.b1`, … in the order named) and the faces left one
-surface body that keeps the body&#x27;s id. Without `faces` every face comes
+<code>&lt;feature&gt;:offset(&lt;face&gt;)</code>. The body is not changed. OCCT offsets the
+faces as one sheet (<code>BRepOffset_MakeOffset</code>, intersecting where
+neighbours meet); a face curved more tightly than the distance fails.</p>
+<h3>Surface modelling &gt; unstitch</h3>
+<p>A body taken apart into surface bodies: each face in <code>faces</code> its own new
+body (<code>&lt;feature&gt;.b0</code>, <code>.b1</code>, … in the order named) and the faces left one
+surface body that keeps the body's id. Without <code>faces</code> every face comes
 apart: the first stays the body, each other one a new body. A solid comes
-apart into surfaces; the faces keep their names.
-
-### Surface modelling &gt; reverse_normal
-
-The surface body&#x27;s faces in `faces` (every face when left out) turned
+apart into surfaces; the faces keep their names.</p>
+<h3>Surface modelling &gt; reverse_normal</h3>
+<p>The surface body's faces in <code>faces</code> (every face when left out) turned
 over: their normals point the other way, which decides the side
-[thicken](#thicken), [offset_surface](#offset_surface) and the ruled
-surface&#x27;s normal mode go to. The body and the faces keep their names. A
-solid is refused (its normals point out of its material).
-
-### Surface modelling &gt; fair_surface
-
-The B-spline faces among `faces` (every face when left out) smoothed:
-each step moves the inner control points `strength` (more than 0, at
+<a href="#thicken">thicken</a>, <a href="#offset_surface">offset_surface</a> and the ruled
+surface's normal mode go to. The body and the faces keep their names. A
+solid is refused (its normals point out of its material).</p>
+<h3>Surface modelling &gt; fair_surface</h3>
+<p>The B-spline faces among <code>faces</code> (every face when left out) smoothed:
+each step moves the inner control points <code>strength</code> (more than 0, at
 most 1) of a damped bi-Laplacian step towards a net of less bending, for
-`iterations` steps (1 to 1000), none farther than `tolerance` (a
+<code>iterations</code> steps (1 to 1000), none farther than <code>tolerance</code> (a
 parameter, mm, more than 0) from where it was. The boundary row of
 control points stays, so the faces keep meeting their neighbours; with
-`keep_edges` (the default) the row next to it stays too, so they keep
+<code>keep_edges</code> (the default) the row next to it stays too, so they keep
 their tangents there. Faces of other surface types are fair already and
-stay as they are; a faired face must be bounded by its surface&#x27;s
+stay as they are; a faired face must be bounded by its surface's
 parameter range alone. The body keeps its id and the faces their names.
-A solid is refused.
-
-## Cut sheets
-
-The `cut_sheet` query (`drawing`, `geometry` (true)) gives `drawing`,
-`name`, `component`, `component_name`, `kind`, `width`, `height`,
-`warnings`, `counts` (each body, occurrence and face once: `body`, `name`,
-`face`, `occurrence`, `count`, `parts`) and `parts`: `id`, `body`,
-`body_name`, `occurrence`, `face` (the face it is seen along), `own_face`
-(chosen rather than the largest), `faces` (the body&#x27;s planar faces with
-their `area`, mm²), `place`, `rotation`, `size` (its outline&#x27;s box
-before it is turned), `box` (on the sheet; a 30 mm box about its place
-when it is not worked out), `outer` and `inner` (its loops), `missing`,
-`error`, `off_sheet`, `overlaps` (the parts it overlaps), and with
-`geometry` its `loops` on the sheet: `{&quot;outer&quot;, &quot;pieces&quot;}`, the pieces
+A solid is refused.</p>
+<h2>Cut sheets</h2>
+<p>The <code>cut_sheet</code> query (<code>drawing</code>, <code>geometry</code> (true)) gives <code>drawing</code>,
+<code>name</code>, <code>component</code>, <code>component_name</code>, <code>kind</code>, <code>width</code>, <code>height</code>,
+<code>warnings</code>, <code>counts</code> (each body, occurrence and face once: <code>body</code>, <code>name</code>,
+<code>face</code>, <code>occurrence</code>, <code>count</code>, <code>parts</code>) and <code>parts</code>: <code>id</code>, <code>body</code>,
+<code>body_name</code>, <code>occurrence</code>, <code>face</code> (the face it is seen along), <code>own_face</code>
+(chosen rather than the largest), <code>faces</code> (the body's planar faces with
+their <code>area</code>, mm²), <code>place</code>, <code>rotation</code>, <code>size</code> (its outline's box
+before it is turned), <code>box</code> (on the sheet; a 30 mm box about its place
+when it is not worked out), <code>outer</code> and <code>inner</code> (its loops), <code>missing</code>,
+<code>error</code>, <code>off_sheet</code>, <code>overlaps</code> (the parts it overlaps), and with
+<code>geometry</code> its <code>loops</code> on the sheet: <code>{&quot;outer&quot;, &quot;pieces&quot;}</code>, the pieces
 end to end with the material on their left (outer boundaries
-counter-clockwise, inner loops clockwise): `{&quot;line&quot;: [a, b]}`, `{&quot;arc&quot;:
-{&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;sweep&quot;}}` (radians; a positive sweep
-counter-clockwise, a whole circle ±2 pi), `{&quot;polyline&quot;: points}`,
-`{&quot;spline&quot;: {&quot;degree&quot;, &quot;knots&quot;, &quot;poles&quot;, &quot;weights&quot;}}` (from the piece&#x27;s
-start to its end; `weights` empty when not rational). A part also
-gives `splines`: the B-splines of its outline on the sheet, as the
-pieces&#x27; `spline`.
-
-## Dogbone
-
-- `faces`: of each face, its edges that are straight inside corners
-  parallel to the tool axis (a pocket&#x27;s wall: its two corners); of a
-  planar face across the axis (a pocket&#x27;s floor, a top face), every such
-  edge of the body that ends on the face.
-
-- Neither `edges` nor `faces`: every straight inside corner edge of the
-  body parallel to the tool axis. Picks that give no corner fail (`the
-  body has no inside corner along the tool axis`).
-
-- `dogbone_type`: `diagonal` (the default) puts the cylinder&#x27;s centre on
-  the corner&#x27;s bisector, `diameter / 2 - extra` from the corner;
-  `along_side` (a T-bone) keeps it `diameter / 2` off one face of the
-  corner and moves it `extra` beyond the corner along that face, so that
-  it notches only the other face: the picked face (in `faces`) the edge
-  came from, otherwise the longer of the corner&#x27;s two faces (the one that
-  reaches farther from the edge).
-
-- `axis`: the router bit&#x27;s axis in the component&#x27;s coordinates (any
-  length, not zero), `[0, 0, 1]` by default; it chooses the corners of
-  `faces` and of the body.
-
-## Control cages of imported Form bodies
-
-Lengths are mm in the body&#x27;s component. `vertices` are the control
-vertices with their own control points (`weight` when not 1; `tag`
-`dart`, `crease` or `corner` by the creased edges at them, absent when
-smooth); `faces` their rings (indices into `vertices`); `edges` with the
-knot interval (when not 1), `crease` and `boundary`; `grips` the secondary
-control points of vertices; `settings`, the tolerances and `native` (the
-source&#x27;s other records, as written) what the source declares. The cage
-is saved and read with the design and does not take part in the body&#x27;s
+counter-clockwise, inner loops clockwise): <code>{&quot;line&quot;: [a, b]}</code>, <code>{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;sweep&quot;}}</code> (radians; a positive sweep
+counter-clockwise, a whole circle ±2 pi), <code>{&quot;polyline&quot;: points}</code>,
+<code>{&quot;spline&quot;: {&quot;degree&quot;, &quot;knots&quot;, &quot;poles&quot;, &quot;weights&quot;}}</code> (from the piece's
+start to its end; <code>weights</code> empty when not rational). A part also
+gives <code>splines</code>: the B-splines of its outline on the sheet, as the
+pieces' <code>spline</code>.</p>
+<h2>Dogbone</h2>
+<ul>
+<li>
+<p><code>faces</code>: of each face, its edges that are straight inside corners
+parallel to the tool axis (a pocket's wall: its two corners); of a
+planar face across the axis (a pocket's floor, a top face), every such
+edge of the body that ends on the face.</p>
+</li>
+<li>
+<p>Neither <code>edges</code> nor <code>faces</code>: every straight inside corner edge of the
+body parallel to the tool axis. Picks that give no corner fail (<code>the body has no inside corner along the tool axis</code>).</p>
+</li>
+<li>
+<p><code>dogbone_type</code>: <code>diagonal</code> (the default) puts the cylinder's centre on
+the corner's bisector, <code>diameter / 2 - extra</code> from the corner;
+<code>along_side</code> (a T-bone) keeps it <code>diameter / 2</code> off one face of the
+corner and moves it <code>extra</code> beyond the corner along that face, so that
+it notches only the other face: the picked face (in <code>faces</code>) the edge
+came from, otherwise the longer of the corner's two faces (the one that
+reaches farther from the edge).</p>
+</li>
+<li>
+<p><code>axis</code>: the router bit's axis in the component's coordinates (any
+length, not zero), <code>[0, 0, 1]</code> by default; it chooses the corners of
+<code>faces</code> and of the body.</p>
+</li>
+</ul>
+<h2>Control cages of imported Form bodies</h2>
+<p>Lengths are mm in the body's component. <code>vertices</code> are the control
+vertices with their own control points (<code>weight</code> when not 1; <code>tag</code>
+<code>dart</code>, <code>crease</code> or <code>corner</code> by the creased edges at them, absent when
+smooth); <code>faces</code> their rings (indices into <code>vertices</code>); <code>edges</code> with the
+knot interval (when not 1), <code>crease</code> and <code>boundary</code>; <code>grips</code> the secondary
+control points of vertices; <code>settings</code>, the tolerances and <code>native</code> (the
+source's other records, as written) what the source declares. The cage
+is saved and read with the design and does not take part in the body's
 evaluation (the body is its B-rep data; the cage is not in the
-definition&#x27;s fingerprint); where it maps onto a Form&#x27;s cage it opens as an
-editable Form ([Forms from imported cages](#forms-from-imported-cages-mitcad1757)). A cage whose
+definition's fingerprint); where it maps onto a Form's cage it opens as an
+editable Form (<a href="#forms-from-imported-cages-mitcad1757">Forms from imported cages</a>). A cage whose
 indices name no vertex, whose numbers are not finite or whose knot
-intervals are not positive fails the feature&#x27;s check.
-
-## Form: subdivision surfaces from a control cage: `form` and `form.*`
-
-**The definition** (`add_feature`, `edit_feature`, the design file):
-
-- `faces`: each with an `id` and its `vertices` in order,
-  counter-clockwise seen from outside; three or more, each once. Every
-  edge (two vertices that follow each other in a face) is in one face or
-  two, which run along it opposite ways; every vertex is in a face.
-
-| Command | Fields | Result |
-|---|---|---|
-| `form.create` | `primitive` (one of: `{&quot;type&quot;: &quot;box&quot;, &quot;size&quot;: [x, y, z], &quot;segments&quot;: [nx, ny, nz]}` (default 1 each), `{&quot;type&quot;: &quot;cylinder&quot;, &quot;diameter&quot;, &quot;height&quot;, &quot;segments&quot;` (round, default 8), `&quot;rows&quot;` (default 1)`}` about z with a cap at each end, `{&quot;type&quot;: &quot;sphere&quot;, &quot;diameter&quot;, &quot;segments&quot;}` (a box cage of that many a side on the sphere, default 2), `{&quot;type&quot;: &quot;plane&quot;, &quot;size&quot;: [x, y], &quot;segments&quot;: [nx, ny]}` (facing +z: a surface body), `{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;, &quot;thickness&quot;}` (a planar face&#x27;s outline: one face, a surface body; with `thickness`, a slab standing on the face), `{&quot;type&quot;: &quot;cage&quot;, &quot;cage&quot;}` (a cage as the definition has it)); `center` [x, y, z] (default the origin; a face&#x27;s outline stays where it is); `symmetry` (optional: `&quot;x&quot;`, `&quot;y&quot;` or `&quot;z&quot;`, the plane through `center` square to that axis, the primitive&#x27;s segments along it made even (a cylinder&#x27;s round ones a multiple of four) so that vertices lie on it; or `{&quot;origin&quot;, &quot;normal&quot;}`); `operation` (default `new_body`), `participants`, `name` | `uid`, `name` (`Form1`), `vertices`, `faces` (the stored half&#x27;s counts), `closed`, `error` when the Form failed |
-| `form.move` | `form`, `vertices`, `edges` ([a, b]), `faces` (ids in the whole cage), `by` [x, y, z], `preview` | `moved`: the stored vertices that moved; undo step `Move in Form1` |
-| `form.rotate` | `form`, `vertices`, `edges`, `faces`, `axis` [x, y, z] (its direction), `origin` (default: the selection&#x27;s centre), `angle` (radians, right-handed), `preview` | `moved` |
-| `form.scale` | `form`, `vertices`, `edges`, `faces`, `factor` (every axis) or `factors` [x, y, z] (not zero), `center` (default: the selection&#x27;s centre), `preview` | `moved` |
-| `form.set_positions` | `form`, `positions` [{`vertex`, `at` [x, y, z]}] (a drag: where each vertex goes, in the whole cage), `preview` | undo step `Drag in Form1` |
-| `form.extrude` | `form`, `faces`, `distance` (along the faces&#x27; normals, each vertex along the mean of its faces&#x27;; negative: inwards), `preview` | `vertices`, `faces` (the side faces on the edges round the selection); the faces moved keep their ids |
-| `form.insert_loop` | `form`, `edge` [a, b], `at` (0 to 1 from a, default 0.5), `preview` | `vertices`, `faces` (the halves of the quads it split that got new ids), `edges` (the new edges across them); the loop runs across the quads on either side of the edge, from each to the one beyond its opposite edge, until it closes, meets the cage&#x27;s boundary or a face that is not a quad (which takes the new vertex) |
-| `form.delete_loop` | `form`, `edge` [a, b], `preview` | `removed_vertices`, `removed_faces`: the edge loop through the edge (on along the edge across at each vertex of four quads) goes, the faces either side of it become one and its vertices between two edges go |
-| `form.delete_faces` | `form`, `faces`, `preview` | `removed_faces`, `removed_vertices` (those no face uses any more); the cage opens there |
-| `form.fill_hole` (mitcad#1941) | `form`, `edge` [a, b] (an edge of the opening: `boundary` in `form_cage`), `quads` (default false), `preview` | `faces`, `vertices` (the new ones), `closed` (whether the whole cage is closed now); undo step `Fill Hole in Form1`. The opening the edge lies on (the loop of boundary edges through it) is filled with one face, or with `quads` and an even number `n` of edges round it with a grid of `a` x `b` quads (`a + b = n / 2`, `a` = `n / 4` rounded down; the corners where the opening turns most; the inner vertices on the Coons patch of its sides), as edge loops across one face would leave; an odd number of edges takes one face. The new faces run as the faces round the opening do. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane (a face beside the plane taken out) is refused (`the opening crosses the symmetry plane: take the symmetry away to fill it`), as is an edge with a face on both sides (`a picked edge is not on an opening of the cage: ...`) and an opening that meets another at a vertex |
-| `form.bridge` (mitcad#1941) | `form`, `edges` ([a, b]: boundary edges of both sides), `loops` (default false: each edge stands for the whole opening it lies on, one edge a side is enough), `segments` (rows of quads across, 1 to 100, default 1), `preview` | `faces`, `vertices` (the new ones), `closed`; undo step `Bridge in Form1`. The picked edges make two runs along the boundary (two openings, or two runs of open edges, of as many edges each), joined with a strip of quads: the second side runs the other way along the strip, so that its faces run as the faces beside both sides; two openings are turned to where the joins are shortest; the rows between are straight between the joined vertices. On a symmetric cage the mirror image is bridged too, unless the bridge joins a side with its own mirror image. Refused in words: an edge not on an opening, more or fewer than two runs (`a bridge joins two openings or two runs of open edges: the picked edges make 3 apart`), sides of different lengths or an opening with a run |
-| `form.crease` | `form`, `edges`, `vertices` (made corners), `sharpness` (left out or null: sharp for good; a number: that many steps; 0: smooth again, and the vertices no longer corners), `preview` | undo step `Crease in Form1` |
-| `form.symmetry` | `form`, `plane` (null: none, the mirrored half becomes the cage&#x27;s own; `&quot;x&quot;`, `&quot;y&quot;`, `&quot;z&quot;` through `center`, default the middle of the cage&#x27;s box; or `{&quot;origin&quot;, &quot;normal&quot;}`: the half on the side the normal points to is kept, the other becomes its mirror image), `center`, `preview` | refused when a face crosses the plane (`a face of the cage crosses the symmetry plane: insert an edge loop on the plane first`) |
-| `form.set_cage` | `form`, `cage` (as the definition has it), `preview` | the cage replaced whole (an editor&#x27;s own edit, an import), undo step `Edit Cage in Form1` |
-
-| Query | Fields | Result |
-|---|---|---|
-| `form_cage` | `uid` | `uid`, `name`, `vertices` [{`id`, `at`, `mirror`, `corner`}], `edges` [{`vertices` [a, b], `boundary`, `creased`, `sharpness` (a semi-sharp crease&#x27;s)}], `faces` [{`id`, `vertices`, `center`, `normal`, `mirror`, `name`: the reference that finds its faces on the body, `F3:cage(2)`}], `closed`, `symmetry`, `stored`: the cage as the definition has it. The whole cage, mirrored half and all: what an editor draws and picks |
-| `form_limit` | `uid` (a Form) or `cage` (a cage as the definition has it), `levels` (1 to 5, default 3) | a triangle mesh of the limit surface without the kernel: `positions` and `normals` (flat x, y, z), `triangles` (flat, three indices each, counter-clockwise seen from outside), `faces` (each triangle&#x27;s cage face id), `closed` |
-
-## Press Pull continued: `press_pull` and the `face_run` query
-
-Press Pull on a face has three ways to continue: **Offset**
-([`offset_face`](#face-features-shell-draft-offset_face-delete_face-replace_face-split_body-split_face):
+intervals are not positive fails the feature's check.</p>
+<h2>Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></h2>
+<p><strong>The definition</strong> (<code>add_feature</code>, <code>edit_feature</code>, the design file):</p>
+<ul>
+<li><code>faces</code>: each with an <code>id</code> and its <code>vertices</code> in order,
+counter-clockwise seen from outside; three or more, each once. Every
+edge (two vertices that follow each other in a face) is in one face or
+two, which run along it opposite ways; every vertex is in a face.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form.create</code></td>
+<td><code>primitive</code> (one of: <code>{&quot;type&quot;: &quot;box&quot;, &quot;size&quot;: [x, y, z], &quot;segments&quot;: [nx, ny, nz]}</code> (default 1 each), <code>{&quot;type&quot;: &quot;cylinder&quot;, &quot;diameter&quot;, &quot;height&quot;, &quot;segments&quot;</code> (round, default 8), <code>&quot;rows&quot;</code> (default 1)<code>}</code> about z with a cap at each end, <code>{&quot;type&quot;: &quot;sphere&quot;, &quot;diameter&quot;, &quot;segments&quot;}</code> (a box cage of that many a side on the sphere, default 2), <code>{&quot;type&quot;: &quot;plane&quot;, &quot;size&quot;: [x, y], &quot;segments&quot;: [nx, ny]}</code> (facing +z: a surface body), <code>{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;, &quot;thickness&quot;}</code> (a planar face's outline: one face, a surface body; with <code>thickness</code>, a slab standing on the face), <code>{&quot;type&quot;: &quot;cage&quot;, &quot;cage&quot;}</code> (a cage as the definition has it)); <code>center</code> [x, y, z] (default the origin; a face's outline stays where it is); <code>symmetry</code> (optional: <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code> or <code>&quot;z&quot;</code>, the plane through <code>center</code> square to that axis, the primitive's segments along it made even (a cylinder's round ones a multiple of four) so that vertices lie on it; or <code>{&quot;origin&quot;, &quot;normal&quot;}</code>); <code>operation</code> (default <code>new_body</code>), <code>participants</code>, <code>name</code></td>
+<td><code>uid</code>, <code>name</code> (<code>Form1</code>), <code>vertices</code>, <code>faces</code> (the stored half's counts), <code>closed</code>, <code>error</code> when the Form failed</td>
+</tr>
+<tr>
+<td><code>form.move</code></td>
+<td><code>form</code>, <code>vertices</code>, <code>edges</code> ([a, b]), <code>faces</code> (ids in the whole cage), <code>by</code> [x, y, z], <code>preview</code></td>
+<td><code>moved</code>: the stored vertices that moved; undo step <code>Move in Form1</code></td>
+</tr>
+<tr>
+<td><code>form.rotate</code></td>
+<td><code>form</code>, <code>vertices</code>, <code>edges</code>, <code>faces</code>, <code>axis</code> [x, y, z] (its direction), <code>origin</code> (default: the selection's centre), <code>angle</code> (radians, right-handed), <code>preview</code></td>
+<td><code>moved</code></td>
+</tr>
+<tr>
+<td><code>form.scale</code></td>
+<td><code>form</code>, <code>vertices</code>, <code>edges</code>, <code>faces</code>, <code>factor</code> (every axis) or <code>factors</code> [x, y, z] (not zero), <code>center</code> (default: the selection's centre), <code>preview</code></td>
+<td><code>moved</code></td>
+</tr>
+<tr>
+<td><code>form.set_positions</code></td>
+<td><code>form</code>, <code>positions</code> [{<code>vertex</code>, <code>at</code> [x, y, z]}] (a drag: where each vertex goes, in the whole cage), <code>preview</code></td>
+<td>undo step <code>Drag in Form1</code></td>
+</tr>
+<tr>
+<td><code>form.extrude</code></td>
+<td><code>form</code>, <code>faces</code>, <code>distance</code> (along the faces' normals, each vertex along the mean of its faces'; negative: inwards), <code>preview</code></td>
+<td><code>vertices</code>, <code>faces</code> (the side faces on the edges round the selection); the faces moved keep their ids</td>
+</tr>
+<tr>
+<td><code>form.insert_loop</code></td>
+<td><code>form</code>, <code>edge</code> [a, b], <code>at</code> (0 to 1 from a, default 0.5), <code>preview</code></td>
+<td><code>vertices</code>, <code>faces</code> (the halves of the quads it split that got new ids), <code>edges</code> (the new edges across them); the loop runs across the quads on either side of the edge, from each to the one beyond its opposite edge, until it closes, meets the cage's boundary or a face that is not a quad (which takes the new vertex)</td>
+</tr>
+<tr>
+<td><code>form.delete_loop</code></td>
+<td><code>form</code>, <code>edge</code> [a, b], <code>preview</code></td>
+<td><code>removed_vertices</code>, <code>removed_faces</code>: the edge loop through the edge (on along the edge across at each vertex of four quads) goes, the faces either side of it become one and its vertices between two edges go</td>
+</tr>
+<tr>
+<td><code>form.delete_faces</code></td>
+<td><code>form</code>, <code>faces</code>, <code>preview</code></td>
+<td><code>removed_faces</code>, <code>removed_vertices</code> (those no face uses any more); the cage opens there</td>
+</tr>
+<tr>
+<td><code>form.fill_hole</code> (mitcad#1941)</td>
+<td><code>form</code>, <code>edge</code> [a, b] (an edge of the opening: <code>boundary</code> in <code>form_cage</code>), <code>quads</code> (default false), <code>preview</code></td>
+<td><code>faces</code>, <code>vertices</code> (the new ones), <code>closed</code> (whether the whole cage is closed now); undo step <code>Fill Hole in Form1</code>. The opening the edge lies on (the loop of boundary edges through it) is filled with one face, or with <code>quads</code> and an even number <code>n</code> of edges round it with a grid of <code>a</code> x <code>b</code> quads (<code>a + b = n / 2</code>, <code>a</code> = <code>n / 4</code> rounded down; the corners where the opening turns most; the inner vertices on the Coons patch of its sides), as edge loops across one face would leave; an odd number of edges takes one face. The new faces run as the faces round the opening do. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane (a face beside the plane taken out) is refused (<code>the opening crosses the symmetry plane: take the symmetry away to fill it</code>), as is an edge with a face on both sides (<code>a picked edge is not on an opening of the cage: ...</code>) and an opening that meets another at a vertex</td>
+</tr>
+<tr>
+<td><code>form.bridge</code> (mitcad#1941)</td>
+<td><code>form</code>, <code>edges</code> ([a, b]: boundary edges of both sides), <code>loops</code> (default false: each edge stands for the whole opening it lies on, one edge a side is enough), <code>segments</code> (rows of quads across, 1 to 100, default 1), <code>preview</code></td>
+<td><code>faces</code>, <code>vertices</code> (the new ones), <code>closed</code>; undo step <code>Bridge in Form1</code>. The picked edges make two runs along the boundary (two openings, or two runs of open edges, of as many edges each), joined with a strip of quads: the second side runs the other way along the strip, so that its faces run as the faces beside both sides; two openings are turned to where the joins are shortest; the rows between are straight between the joined vertices. On a symmetric cage the mirror image is bridged too, unless the bridge joins a side with its own mirror image. Refused in words: an edge not on an opening, more or fewer than two runs (<code>a bridge joins two openings or two runs of open edges: the picked edges make 3 apart</code>), sides of different lengths or an opening with a run</td>
+</tr>
+<tr>
+<td><code>form.crease</code></td>
+<td><code>form</code>, <code>edges</code>, <code>vertices</code> (made corners), <code>sharpness</code> (left out or null: sharp for good; a number: that many steps; 0: smooth again, and the vertices no longer corners), <code>preview</code></td>
+<td>undo step <code>Crease in Form1</code></td>
+</tr>
+<tr>
+<td><code>form.symmetry</code></td>
+<td><code>form</code>, <code>plane</code> (null: none, the mirrored half becomes the cage's own; <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, <code>&quot;z&quot;</code> through <code>center</code>, default the middle of the cage's box; or <code>{&quot;origin&quot;, &quot;normal&quot;}</code>: the half on the side the normal points to is kept, the other becomes its mirror image), <code>center</code>, <code>preview</code></td>
+<td>refused when a face crosses the plane (<code>a face of the cage crosses the symmetry plane: insert an edge loop on the plane first</code>)</td>
+</tr>
+<tr>
+<td><code>form.set_cage</code></td>
+<td><code>form</code>, <code>cage</code> (as the definition has it), <code>preview</code></td>
+<td>the cage replaced whole (an editor's own edit, an import), undo step <code>Edit Cage in Form1</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form_cage</code></td>
+<td><code>uid</code></td>
+<td><code>uid</code>, <code>name</code>, <code>vertices</code> [{<code>id</code>, <code>at</code>, <code>mirror</code>, <code>corner</code>}], <code>edges</code> [{<code>vertices</code> [a, b], <code>boundary</code>, <code>creased</code>, <code>sharpness</code> (a semi-sharp crease's)}], <code>faces</code> [{<code>id</code>, <code>vertices</code>, <code>center</code>, <code>normal</code>, <code>mirror</code>, <code>name</code>: the reference that finds its faces on the body, <code>F3:cage(2)</code>}], <code>closed</code>, <code>symmetry</code>, <code>stored</code>: the cage as the definition has it. The whole cage, mirrored half and all: what an editor draws and picks</td>
+</tr>
+<tr>
+<td><code>form_limit</code></td>
+<td><code>uid</code> (a Form) or <code>cage</code> (a cage as the definition has it), <code>levels</code> (1 to 5, default 3)</td>
+<td>a triangle mesh of the limit surface without the kernel: <code>positions</code> and <code>normals</code> (flat x, y, z), <code>triangles</code> (flat, three indices each, counter-clockwise seen from outside), <code>faces</code> (each triangle's cage face id), <code>closed</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Press Pull continued: <code>press_pull</code> and the <code>face_run</code> query</h2>
+<p>Press Pull on a face has three ways to continue: <strong>Offset</strong>
+(<a href="#face-features-shell-draft-offset_face-delete_face-replace_face-split_body-split_face"><code>offset_face</code></a>:
 the face moves along its normal, its neighbours follow on their own
-surfaces), **Straight** and **Along the walls**, the last two a feature
-of their own:
-
-| Field | Value |
-|---|---|
-| `body`, `faces` | planar faces of one body (each name every face it finds); each continues on its own |
-| `continue` | `straight` (default): the face carried along its own normal, unturned, the new walls running straight from its outline (the face extruded as a profile and joined); `along`: the end follows the walls&#x27; course and the face turns with them, so that it stays square to the run (below) |
-| `distance` | a value, mm, not zero: the length of the path of the face&#x27;s area centre, an arc&#x27;s along a turn. Positive out of the material (the new piece joined), negative into it (cut) |
-| `taper_type` | `none` (default), `draft` or `scale` |
-| `taper_angle` | `draft`: a value, between -85 and 85 degrees; each wall of the new piece leans by it from its edge on the face, outward positive, as Extrude&#x27;s Taper Angle leans it (the outline grows, holes shrink; corners as Extrude&#x27;s taper makes them), by `t tan(angle)` at run length `t` |
-| `end_scale` | `scale`: a value, more than 0 (1.1 is 110 %): the face&#x27;s whole outline grows or shrinks about its area centre, every point in proportion, linearly with the run&#x27;s length to this at the end |
-
-## Assembly paths
-
-| Query | Fields | Result |
-|---|---|---|
-| `assembly_path` | `body` (the body that moves, as `measure` takes a body: a uid or name, or `{&quot;body&quot;, &quot;occurrence&quot;}` for an occurrence&#x27;s body as that occurrence places it, by ids or names), `against` (the bodies it moves past, the same way; at least one), and either `slide` {`direction` (a vector in the design&#x27;s coordinates, or an axis reference whose direction is taken: `&quot;z&quot;`, a construction axis, a straight edge, a cylindrical face), `distance` (mm; negative: against the direction)} or `turn` {`axis` (an axis reference, or `{&quot;origin&quot;, &quot;direction&quot;}` in the design&#x27;s coordinates), `angle` (radians, right-hand rule about the axis; negative: the other way)}; optional `steps` (1 to 1000 equal steps the path is measured at, default 20), `tolerance` (mm of motion of the body&#x27;s farthest point, 0.000 001 to 1, default 0.001), `min_volume` (mm³, the smallest overlap that counts, as `interference`&#x27;s; default 1e-6) | `body` and `against` ({`body`, `name`, `occurrence`}), `motion` (`slide` or `turn`), `unit` (`mm` or `rad`: the unit of every position), `length`, `steps`, `tolerance`, `resolution` (the tolerance in the path&#x27;s unit), `hit` (null: the body goes all the way; else {`step` (the first step at or past the contact deeper than the tolerance; 0 when the body overlaps another before it moves), `at` (the furthest position found clear: how far the body goes, within `resolution` of the contact; `at_deg` too for a turn), `contact` (the first position found overlapping), `at_start`, `bodies` ({`body`, `name`, `occurrence`, `volume_at_step`: mm³ of overlap at that step} the bodies it runs into), `faces` ({`moving_face`, `face` (topological names), `body`, `occurrence`, `distance`, `on_moving`, `on_other`} the pairs of faces that meet, measured at `at`), `point` (where they meet, design coordinates), `faces_error` when the kernel could not measure the faces}), `min_clearance` ({`clearance` (mm), `at`, `closest` (the body nearest there)}: the smallest clearance before the hit, 0 with a hit; null when the body overlaps at the start), `path` ({`at`, `clearance`} at each step from the start up to the hit), `touches_at_end` (the body meets another within the tolerance of the path&#x27;s end: its seat, no hit), `certified`, `probes` (positions measured) |
-
-## References between the entries of a command array
-
-**When one array is enough, and when a query is needed.** One array
+surfaces), <strong>Straight</strong> and <strong>Along the walls</strong>, the last two a feature
+of their own:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code>, <code>faces</code></td>
+<td>planar faces of one body (each name every face it finds); each continues on its own</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td><code>straight</code> (default): the face carried along its own normal, unturned, the new walls running straight from its outline (the face extruded as a profile and joined); <code>along</code>: the end follows the walls' course and the face turns with them, so that it stays square to the run (below)</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>a value, mm, not zero: the length of the path of the face's area centre, an arc's along a turn. Positive out of the material (the new piece joined), negative into it (cut)</td>
+</tr>
+<tr>
+<td><code>taper_type</code></td>
+<td><code>none</code> (default), <code>draft</code> or <code>scale</code></td>
+</tr>
+<tr>
+<td><code>taper_angle</code></td>
+<td><code>draft</code>: a value, between -85 and 85 degrees; each wall of the new piece leans by it from its edge on the face, outward positive, as Extrude's Taper Angle leans it (the outline grows, holes shrink; corners as Extrude's taper makes them), by <code>t tan(angle)</code> at run length <code>t</code></td>
+</tr>
+<tr>
+<td><code>end_scale</code></td>
+<td><code>scale</code>: a value, more than 0 (1.1 is 110 %): the face's whole outline grows or shrinks about its area centre, every point in proportion, linearly with the run's length to this at the end</td>
+</tr>
+</tbody>
+</table>
+<h2>Assembly paths</h2>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assembly_path</code></td>
+<td><code>body</code> (the body that moves, as <code>measure</code> takes a body: a uid or name, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> for an occurrence's body as that occurrence places it, by ids or names), <code>against</code> (the bodies it moves past, the same way; at least one), and either <code>slide</code> {<code>direction</code> (a vector in the design's coordinates, or an axis reference whose direction is taken: <code>&quot;z&quot;</code>, a construction axis, a straight edge, a cylindrical face), <code>distance</code> (mm; negative: against the direction)} or <code>turn</code> {<code>axis</code> (an axis reference, or <code>{&quot;origin&quot;, &quot;direction&quot;}</code> in the design's coordinates), <code>angle</code> (radians, right-hand rule about the axis; negative: the other way)}; optional <code>steps</code> (1 to 1000 equal steps the path is measured at, default 20), <code>tolerance</code> (mm of motion of the body's farthest point, 0.000 001 to 1, default 0.001), <code>min_volume</code> (mm³, the smallest overlap that counts, as <code>interference</code>'s; default 1e-6)</td>
+<td><code>body</code> and <code>against</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>}), <code>motion</code> (<code>slide</code> or <code>turn</code>), <code>unit</code> (<code>mm</code> or <code>rad</code>: the unit of every position), <code>length</code>, <code>steps</code>, <code>tolerance</code>, <code>resolution</code> (the tolerance in the path's unit), <code>hit</code> (null: the body goes all the way; else {<code>step</code> (the first step at or past the contact deeper than the tolerance; 0 when the body overlaps another before it moves), <code>at</code> (the furthest position found clear: how far the body goes, within <code>resolution</code> of the contact; <code>at_deg</code> too for a turn), <code>contact</code> (the first position found overlapping), <code>at_start</code>, <code>bodies</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>, <code>volume_at_step</code>: mm³ of overlap at that step} the bodies it runs into), <code>faces</code> ({<code>moving_face</code>, <code>face</code> (topological names), <code>body</code>, <code>occurrence</code>, <code>distance</code>, <code>on_moving</code>, <code>on_other</code>} the pairs of faces that meet, measured at <code>at</code>), <code>point</code> (where they meet, design coordinates), <code>faces_error</code> when the kernel could not measure the faces}), <code>min_clearance</code> ({<code>clearance</code> (mm), <code>at</code>, <code>closest</code> (the body nearest there)}: the smallest clearance before the hit, 0 with a hit; null when the body overlaps at the start), <code>path</code> ({<code>at</code>, <code>clearance</code>} at each step from the start up to the hit), <code>touches_at_end</code> (the body meets another within the tolerance of the path's end: its seat, no hit), <code>certified</code>, <code>probes</code> (positions measured)</td>
+</tr>
+</tbody>
+</table>
+<h2>References between the entries of a command array</h2>
+<p><strong>When one array is enough, and when a query is needed.</strong> One array
 holds a sketch, its curves joined by references, the constraints and
-dimensions on them (by `made`, `entities` and `inputs`) and features whose
+dimensions on them (by <code>made</code>, <code>entities</code> and <code>inputs</code>) and features whose
 references are made in the array or picked by geometry: a profile by a
-point inside it (`{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [u, v]}`), a
-fillet&#x27;s edges by a filter. A query is still needed for topology the
+point inside it (<code>{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [u, v]}</code>), a
+fillet's edges by a filter. A query is still needed for topology the
 array cannot name ahead: the faces and edges of a body built in it
-(their names come from the modelling history; query `faces` or `edges`,
+(their names come from the modelling history; query <code>faces</code> or <code>edges</code>,
 or pick them by a filter), a profile no point picks alone, and to check
 the result. Region keys and edge names from an earlier run are no plan
 for a design made the first time: they hold only where the same steps
-made the same geometry.
+made the same geometry.</p>
+<h2>Panelize</h2>
+<ul>
+<li>
+<p><code>body</code>, <code>faces</code>: planar faces of the body (a face that is not planar
+fails: <code>a face to panelize is not planar: panels are made of planar faces</code>, the face in its places), each listed once, at least one.</p>
+</li>
+<li>
+<p>Names: after the recompute, a panel without a name is named by its
+face's outward normal in the component's axes, <code>Left</code> (−X), <code>Right</code>
+(+X), <code>Front</code> (−Y), <code>Back</code> (+Y), <code>Bottom</code> (−Z), <code>Top</code> (+Z), else <code>Panel &lt;n&gt;</code> (the face's place in <code>faces</code>), unique among the bodies of its
+component (<code>Left (2)</code>); the component made for it takes the same name.</p>
+</li>
+</ul>
+</div></details>
+</main>
 
-## Panelize
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
 
-- `body`, `faces`: planar faces of the body (a face that is not planar
-  fails: `a face to panelize is not planar: panels are made of planar
-  faces`, the face in its places), each listed once, at least one.
-
-- Names: after the recompute, a panel without a name is named by its
-  face&#x27;s outward normal in the component&#x27;s axes, `Left` (−X), `Right`
-  (+X), `Front` (−Y), `Back` (+Y), `Bottom` (−Z), `Top` (+Z), else `Panel
-  &lt;n&gt;` (the face&#x27;s place in `faces`), unique among the bodies of its
-  component (`Left (2)`); the component made for it takes the same name.
-</pre></details></body></html>
+  </body>
+</html>

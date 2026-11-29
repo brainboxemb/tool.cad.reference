@@ -1,11 +1,150 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>drawing.check — 0.45.0</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.check.json">Raw command JSON</a></nav><h1>Check Drawing</h1><p><code>drawing.check</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sheet?: id or name (default: every sheet) → {sheet?, findings: [{kind, sheet, object: {kind: view|sketch|fill|dimension|balloon|note|table|image|title_block|view_label|revision_tag, id}, cell?, field?, item?, why}], counts: [{kind, count}], coverage: [{feature, name, state, by?: [{kind: dimension|note, id}], why?}], coverage_counts: [{state, count}]}: what makes the drawing wrong or incomplete, in sheet order, then by the record each names. kind is one of a closed list: lost, ambiguous, unmeasurable, suppressed, failed (a dimension, balloon or note whose reference isn&#x27;t found as one thing, can&#x27;t be measured, or depends on a suppressed or failed feature; failed is also a view that can&#x27;t be drawn), overridden (a dimension whose text is typed over its value, or a title block cell whose typed text hides a value), out_of_date (a view, a dimension, balloon or note on a view, or a sketch or fill on the sheet, that a deferred drawing shows as it last was), nothing_shown (a view with nothing to measure), empty_field (a title block field with no value, as source.key; a revision field only once the drawing has a revision row; a cell whose typed text fills it is none), not_ballooned (a row of a parts list on the sheet that no balloon points at, by item), outside_sheet (a view outside its sheet&#x27;s drawing space or over its title block; a dimension, balloon, image or table off the paper). coverage lists each feature of the design in timeline order, apart from the findings: covered (a dimension or note points at a face it made: an edge covers the latest feature among the faces it separates, a corner the latest among its edges&#x27; faces, a pattern&#x27;s copy the pattern; by lists them), not_covered (a view draws a face it made, named from exact history, and nothing points at it), unknown (the faces a view draws of it aren&#x27;t named from exact history), not_applicable (it is suppressed or rolled back, only reference parts draw it, or no view draws a face it made: a sketch, a plane). Coverage says a dimension or a note points at a feature, not that it is fully dimensioned. With sheet, the findings and the coverage are of that sheet only, and sheet echoes its id. The sheet is read as an export reads it: a deferred drawing is checked as it shows the model, with what it shows as it last was listed. Read-only: nothing is drawn or saved, and the same drawing always gives the same answer.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.check.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>drawing.check — 0.45.0 – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.45.0/commands/drawing.check.html" itemprop="url" />
+
+<meta property="og:title" content="drawing.check — 0.45.0">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.45.0/commands/drawing.check.html"><meta property="article:section" content="solidcraft">
+
+
+
+
+	<meta itemprop="name" content="drawing.check — 0.45.0">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="drawing.check — 0.45.0">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.45.0</a> / drawing</nav><h1><code>drawing.check</code></h1><p class="api-subtitle">Check the open drawing, or one of its sheets. Read-only.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/drawing.check.json">Exact engine.describe JSON</a> · <a href="drawing.check.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>sheet</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td>The sheet, by id or name (default: every sheet).</td></tr></tbody></table></div><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
   &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
   &quot;additionalProperties&quot;: false,
   &quot;description&quot;: &quot;Check the open drawing, or one of its sheets. Read-only.&quot;,
@@ -17,7 +156,9 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
   },
   &quot;title&quot;: &quot;CheckParams&quot;,
   &quot;type&quot;: &quot;object&quot;
-}</pre><h3>Output JSON Schema</h3><pre>{
+}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>What `drawing.check` returns.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>counts</code><br><span class="required-badge">Required</span></td><td><code>array&lt;KindCount&gt;</code></td><td>Each kind found, with how many, in the schema&#x27;s order.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>KindCount</code></span> </li></ul></details></td></tr><tr><td><code>coverage</code><br><span class="required-badge">Required</span></td><td><code>array&lt;Coverage&gt;</code></td><td>Each feature of the design, in timeline order. Not findings: a script reads the two apart.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>Coverage</code></span> </li></ul></details></td></tr><tr><td><code>coverage_counts</code><br><span class="required-badge">Required</span></td><td><code>array&lt;StateCount&gt;</code></td><td>Each state found, with how many, in the schema&#x27;s order.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>StateCount</code></span> </li></ul></details></td></tr><tr><td><code>findings</code><br><span class="required-badge">Required</span></td><td><code>array&lt;Finding&gt;</code></td><td>In sheet order, then by the record each names.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>Finding</code></span> </li></ul></details></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>sheet</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>The sheet checked, by id, when the request named one.</td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (8)</summary><h3><code>CheckedKind</code></h3><p><code>string | &quot;title_block&quot; | &quot;view_label&quot;</code></p><p>What kind of record a finding names.</p><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>string</code></span> <div class="field-notes">Values: <code>&quot;view&quot;</code>, <code>&quot;sketch&quot;</code>, <code>&quot;fill&quot;</code>, <code>&quot;dimension&quot;</code>, <code>&quot;balloon&quot;</code>, <code>&quot;note&quot;</code>, <code>&quot;table&quot;</code>, <code>&quot;image&quot;</code>, <code>&quot;revision_tag&quot;</code></div></li><li><code>oneOf 2</code> <span class="nested-type"><code>&quot;title_block&quot;</code></span> <div class="nested-description">A sheet&#x27;s title block: its id is the sheet&#x27;s.</div></li><li><code>oneOf 3</code> <span class="nested-type"><code>&quot;view_label&quot;</code></span> <div class="nested-description">A view&#x27;s label: its id is the view&#x27;s.</div></li></ul><h3><code>CheckedObject</code></h3><p><code>object</code></p><p>The record a finding names.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>kind</code><br><span class="required-badge">Required</span></td><td><code>CheckedKind</code></td><td></td></tr></tbody></table></div><h3><code>Coverage</code></h3><p><code>object</code></p><p>One feature of the design, and whether the drawing dimensions or notes it. This is coverage:
+a dimension or a note points at it, not that it is fully dimensioned.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>feature</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Its name in the timeline.</td></tr><tr><td><code>state</code><br><span class="required-badge">Required</span></td><td><code>CoverageState</code></td><td></td></tr><tr><td><code>by</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;CheckedObject&gt;</code></td><td>The dimensions and notes that point at a face it made.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>CheckedObject</code></span> </li></ul></details></td></tr><tr><td><code>why</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>Why it is unknown or not applicable, in words.</td></tr></tbody></table></div><h3><code>CoverageState</code></h3><p><code>&quot;covered&quot; | &quot;not_covered&quot; | &quot;unknown&quot; | &quot;not_applicable&quot;</code></p><p>Whether the drawing dimensions or notes a feature. A closed list, as [`FindingKind`] is.</p><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>&quot;covered&quot;</code></span> <div class="nested-description">A dimension or note points at a face it made.</div></li><li><code>oneOf 2</code> <span class="nested-type"><code>&quot;not_covered&quot;</code></span> <div class="nested-description">It made a face a view draws, named from exact history, and nothing points at one.</div></li><li><code>oneOf 3</code> <span class="nested-type"><code>&quot;unknown&quot;</code></span> <div class="nested-description">The faces it made that a view draws aren&#x27;t named from exact history.</div></li><li><code>oneOf 4</code> <span class="nested-type"><code>&quot;not_applicable&quot;</code></span> <div class="nested-description">It makes no face a view draws, or it is suppressed or rolled back.</div></li></ul><h3><code>Finding</code></h3><p><code>object</code></p><p>One thing that makes the drawing wrong or incomplete.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>kind</code><br><span class="required-badge">Required</span></td><td><code>FindingKind</code></td><td></td></tr><tr><td><code>object</code><br><span class="required-badge">Required</span></td><td><code>CheckedObject</code></td><td></td></tr><tr><td><code>sheet</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The sheet it is on, by id.</td></tr><tr><td><code>why</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Why, in words.</td></tr><tr><td><code>cell</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A title block finding&#x27;s cell, by name.</td></tr><tr><td><code>field</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>An empty field, as `source.key` (`component.part_number`).</td></tr><tr><td><code>item</code><br><span class="optional-badge">Not required here</span></td><td><code>string | null</code></td><td>A parts list row, by item (`1.2`).</td></tr></tbody></table></div><h3><code>FindingKind</code></h3><p><code>&quot;lost&quot; | &quot;ambiguous&quot; | &quot;unmeasurable&quot; | &quot;suppressed&quot; | &quot;failed&quot; | &quot;overridden&quot; | &quot;out_of_date&quot; | &quot;nothing_shown&quot; | &quot;empty_field&quot; | &quot;not_ballooned&quot; | &quot;outside_sheet&quot;</code></p><p>What a finding is. A closed list: a new kind is a change of this schema, so a script can rely
+on the set.</p><ul class="schema-tree"><li><code>oneOf 1</code> <span class="nested-type"><code>&quot;lost&quot;</code></span> <div class="nested-description">A dimension, balloon or note whose reference isn&#x27;t found.</div></li><li><code>oneOf 2</code> <span class="nested-type"><code>&quot;ambiguous&quot;</code></span> <div class="nested-description">One whose reference is found more than once.</div></li><li><code>oneOf 3</code> <span class="nested-type"><code>&quot;unmeasurable&quot;</code></span> <div class="nested-description">A dimension whose references are found but can&#x27;t be measured.</div></li><li><code>oneOf 4</code> <span class="nested-type"><code>&quot;suppressed&quot;</code></span> <div class="nested-description">One whose reference is on a suppressed feature.</div></li><li><code>oneOf 5</code> <span class="nested-type"><code>&quot;failed&quot;</code></span> <div class="nested-description">A dimension or a view that can&#x27;t be worked out.</div></li><li><code>oneOf 6</code> <span class="nested-type"><code>&quot;overridden&quot;</code></span> <div class="nested-description">A dimension whose text hides its value, or a title block cell whose typed text hides one.</div></li><li><code>oneOf 7</code> <span class="nested-type"><code>&quot;out_of_date&quot;</code></span> <div class="nested-description">A view or dimension the sheet shows as it last was.</div></li><li><code>oneOf 8</code> <span class="nested-type"><code>&quot;nothing_shown&quot;</code></span> <div class="nested-description">A view with nothing to measure.</div></li><li><code>oneOf 9</code> <span class="nested-type"><code>&quot;empty_field&quot;</code></span> <div class="nested-description">A title block field with no value.</div></li><li><code>oneOf 10</code> <span class="nested-type"><code>&quot;not_ballooned&quot;</code></span> <div class="nested-description">A parts list row no balloon points at.</div></li><li><code>oneOf 11</code> <span class="nested-type"><code>&quot;outside_sheet&quot;</code></span> <div class="nested-description">A view outside its sheet&#x27;s drawing space or over its title block, or another object off the<br>paper.</div></li></ul><h3><code>KindCount</code></h3><p><code>object</code></p><p>How many findings there are of one kind.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>count</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>kind</code><br><span class="required-badge">Required</span></td><td><code>FindingKind</code></td><td></td></tr></tbody></table></div><h3><code>StateCount</code></h3><p><code>object</code></p><p>How many features are in one state.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>count</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint</code></div></td></tr><tr><td><code>state</code><br><span class="required-badge">Required</span></td><td><code>CoverageState</code></td><td></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
   &quot;$defs&quot;: {
     &quot;CheckedKind&quot;: {
       &quot;description&quot;: &quot;What kind of record a finding names.&quot;,
@@ -323,4 +464,13 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
   ],
   &quot;title&quot;: &quot;CheckResult&quot;,
   &quot;type&quot;: &quot;object&quot;
-}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.check.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.check.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.check.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>sheet?: id or name (default: every sheet) → {sheet?, findings: [{kind, sheet, object: {kind: view|sketch|fill|dimension|balloon|note|table|image|title_block|view_label|revision_tag, id}, cell?, field?, item?, why}], counts: [{kind, count}], coverage: [{feature, name, state, by?: [{kind: dimension|note, id}], why?}], coverage_counts: [{state, count}]}: what makes the drawing wrong or incomplete, in sheet order, then by the record each names. kind is one of a closed list: lost, ambiguous, unmeasurable, suppressed, failed (a dimension, balloon or note whose reference isn&#x27;t found as one thing, can&#x27;t be measured, or depends on a suppressed or failed feature; failed is also a view that can&#x27;t be drawn), overridden (a dimension whose text is typed over its value, or a title block cell whose typed text hides a value), out_of_date (a view, a dimension, balloon or note on a view, or a sketch or fill on the sheet, that a deferred drawing shows as it last was), nothing_shown (a view with nothing to measure), empty_field (a title block field with no value, as source.key; a revision field only once the drawing has a revision row; a cell whose typed text fills it is none), not_ballooned (a row of a parts list on the sheet that no balloon points at, by item), outside_sheet (a view outside its sheet&#x27;s drawing space or over its title block; a dimension, balloon, image or table off the paper). coverage lists each feature of the design in timeline order, apart from the findings: covered (a dimension or note points at a face it made: an edge covers the latest feature among the faces it separates, a corner the latest among its edges&#x27; faces, a pattern&#x27;s copy the pattern; by lists them), not_covered (a view draws a face it made, named from exact history, and nothing points at it), unknown (the faces a view draws of it aren&#x27;t named from exact history), not_applicable (it is suppressed or rolled back, only reference parts draw it, or no view draws a face it made: a sketch, a plane). Coverage says a dimension or a note points at a feature, not that it is fully dimensioned. With sheet, the findings and the coverage are of that sheet only, and sheet echoes its id. The sheet is read as an export reads it: a deferred drawing is checked as it shows the model, with what it shows as it last was listed. Read-only: nothing is drawn or saved, and the same drawing always gives the same answer.</pre><p><a href="drawing.check.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/drawing.check.html">0.50.0</a></td><td>metadata changed</td><td>output: modified</td></tr><tr><td><a href="../../0.49.0/commands/drawing.check.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/drawing.check.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td>0.45.0 (current)</td><td>added</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.48.1/commands/drawing.check.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.check.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.check.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

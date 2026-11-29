@@ -1,471 +1,733 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad annotations</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="annotations.json">Native JSON</a></nav><h1>annotations</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Annotations</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Annotations
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad annotations – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/annotations.html" itemprop="url" />
 
-Dimensions and leader notes kept in the design (mitcad#702,
-`core/model/src/document/annotations.rs`, `api/annotations.rs`,
-`iso286.rs`), grown from the [measurement objects](#measurement-objects):
+<meta property="og:title" content="Mitcad annotations">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/annotations.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="Mitcad annotations">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad annotations">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="annotations.json">Native JSON</a></nav><h1>annotations</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Annotations</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h2>Annotations</h2>
+<p>Dimensions and leader notes kept in the design (mitcad#702,
+<code>core/model/src/document/annotations.rs</code>, <code>api/annotations.rs</code>,
+<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>:
 every measurement object is an annotation and the measurement commands are
 short forms of these. ISO 129 style and millimetres. An annotation is a
-dimension (`kind` one of the measurement kinds) or a leader note (`kind`
-`note`); it has the measurement&#x27;s `name`, `color`, `visible` and picks, and:
-
-| Field | Meaning |
-|---|---|
-| `group` | a group&#x27;s name (`Manufacturing`), trimmed; left out for none. The application shows and hides a group at once and snapshots one. |
-| `plane` | the plane it lies in: `{&quot;normal&quot;: [x, y, z]}` (a direction in the first pick&#x27;s own coordinates, so that it turns with the pick&#x27;s occurrence; a length&#x27;s plane is turned square to its ends), with `&quot;x&quot;` for a note or a diameter (the direction its text runs along, likewise), or `{&quot;pick&quot;: &lt;pick&gt;}`, a planar face or a datum plane it lies parallel to and follows. Left out: chosen from the picks — a length&#x27;s plane is square to the coordinate axis least along it (Z, then Y, then X), or, where a planar face at a pick holds the length and is not parallel to that, the face&#x27;s nearest it (mitcad#894); a note&#x27;s is its face&#x27;s plane (else XY). A radius and an angle lie in the plane of their circle or rays and take no `plane`; a diameter does too unless it has one, which is its leader&#x27;s (one added in a view takes the view&#x27;s, mitcad#902: a leader from outside with its text level in that plane). |
-| `line_offset` | a length&#x27;s dimension line from its ends, mm, signed across the ends in the plane; left out, outside its bodies&#x27; extent in the plane (mitcad#894, [Annotations&#x27; look](#annotations-look-text-height-auto-colour-and-placement): 6 text heights past the bodies, stacked outside parallel lines; without a body, a quarter of the length, at least 1 mm); an angle&#x27;s arc radius, more than 0 (half the distance from the corner to the nearer pick&#x27;s point, else five text heights, mitcad#902). None for a radius, a diameter or a note. |
-| `text_offset` | `[along, across]`, mm in the plane: a dimension&#x27;s text from its default place (the dimension line&#x27;s middle; a circle&#x27;s one and a half radii out along `across` of its axis, at least three text heights past its rim; outside an angle&#x27;s arc&#x27;s middle, its near edge 1 mm clear of the arc); a note&#x27;s (a datum&#x27;s, a frame&#x27;s, a hole callout&#x27;s) text from its arrow&#x27;s point (four and three text heights when left out, mitcad#902). |
-| `format` | a dimension&#x27;s `{&quot;decimals&quot;` (0 to 6; up to three without trailing zeros when left out), `&quot;prefix&quot;` (in place of the kind&#x27;s: `Ø` for a diameter, `R` for a radius; `&quot;&quot;` for none), `&quot;before&quot;`, `&quot;after&quot;` (own text, e.g. `4 x`, `THRU`), `&quot;replace&quot;` (a text in place of the value and its tolerance)`}`; left out when all are defaults. |
-| `tolerance` | a dimension&#x27;s `{&quot;type&quot;: &quot;symmetric&quot;, &quot;value&quot;}` (±), `{&quot;type&quot;: &quot;deviations&quot;, &quot;upper&quot;, &quot;lower&quot;}` (signed, upper more than lower), `{&quot;type&quot;: &quot;limits&quot;, &quot;upper&quot;, &quot;lower&quot;}` (the same deviations written as the largest and smallest size), or `{&quot;type&quot;: &quot;fit&quot;, &quot;code&quot;, &quot;deviations&quot;}` (an ISO 286 code on a length, `H7` a hole&#x27;s, `g6` a shaft&#x27;s, of the size as written (its range by the value rounded as shown) — a radius&#x27; of its diameter&#x27;s size, with half its deviations; `deviations: true` writes them in brackets); millimetres for lengths, degrees for angles. |
-| `text` | a note&#x27;s text, lines split at `\n`. |
-| `at` | a note&#x27;s, a datum&#x27;s or a frame&#x27;s point as picked, in the pick&#x27;s own (its component&#x27;s) coordinates: the arrow follows the pick&#x27;s occurrence. |
-| `letter` | a datum label&#x27;s letter (*Datums and feature control frames* below). |
-| `frame`, `on` | a feature control frame&#x27;s tolerance, and the dimension (its name) it stands under instead of a leader (below). |
-
-| Command | Fields | Result |
-|---|---|---|
-| `add_annotation` | `a`, `b`, `kind` (as `add_measurement` chooses it when left out; `note` when a `text` is given), `name`, `color`, `group`, `visible`, the fields above, `view`, and `preview` | `name`, `kind`; undo step `Add Distance1`; with `preview`, the annotation it would add (below), nothing stored |
-| `edit_annotation` | `name`, or `names` of several; any of `new_name`, `kind`, `color`, `group`, `visible`, `a`, `b`, `plane`, `line_offset`, `text_offset`, `format` (only the format&#x27;s fields given change), `tolerance`, `text`, `at`; `null` sets a field back to its default | `changed`; one undo step `Edit Distance1` / `Edit 3 annotations`, none when nothing changes |
-| `delete_annotation` | `name`, or `names` of several | one undo step `Delete Distance1` / `Delete 3 annotations` |
-
-- **A view&#x27;s suggestion.** `add_annotation`&#x27;s `view` is `{&quot;direction&quot;`
-  (the way the view looks, from the eye), `&quot;up&quot;`, `&quot;pixel&quot;` (mm a pixel
-  near the picks; still taken, no longer used since mitcad#902)`}`: what
-  it leaves out is placed as it was seen — a
-  note&#x27;s plane square to the view (its text along the view&#x27;s right); a
-  length&#x27;s plane a plane of its part (mitcad#894): of the planar faces at
-  its picks that hold it (a face picked and the faces it meets, the faces
-  of an edge or a vertex) and the coordinate planes turned to hold it, the
-  one most facing the view (seen along the length, closer than 1e-6, the
-  one most square to the view&#x27;s up), its normal towards the eye; both kept
-  in the first pick&#x27;s own coordinates; a length&#x27;s dimension line outside
-  its bodies&#x27; extent as when left out (the view&#x27;s upper side when both
-  sides are as clear; without a body 2.5 text heights off on the view&#x27;s
-  upper side), stacked outside the parallel lines there — and kept as
-  `plane` and `line_offset`. The other places are left to the defaults,
-  in text heights, which follow the design&#x27;s text height (mitcad#902: none
-  in the view&#x27;s pixels frozen when an annotation is added).
-- **A preview** (mitcad#1097). `add_annotation` with `&quot;preview&quot;: true`
-  checks and places the annotation as it would be added (the same
-  checks, the same refusals, the same view&#x27;s suggestion) and returns it
-  as the `annotations` query will list it once added — its `name` (the
-  next free one), `kind`, `label`, `drawing` laid out after the
-  annotations there, its texts&#x27; height with it among them — with
-  `&quot;preview&quot;: true`, without storing anything: the document and the
-  undo stack stay as they were (one that would be broken at once is
-  refused with why). The Make tab&#x27;s Annotate panels draw it,
-  dimmed, before Add, so the preview and the annotation added come from
-  the same code (`core/model-tests/analysis/src/annotation_tests.rs`,
-  `a_preview_is_what_add_annotation_adds_and_changes_nothing`).
-- **Checked.** A note points at one pick, which gives it a point (a body
-  picked without `at` gives none), and needs a text; it has no format or
-  tolerance, a dimension no `text`; a note stays a note and a dimension a
-  dimension. A fit code is a length&#x27;s (`a fit code is a length&#x27;s
-  tolerance`); codes not covered are refused with the reason. Several are
-  edited without a new name or picks. Other picks or another kind draw
-  the dimension afresh (its places back to the defaults; between an angle
-  and a length its tolerance dropped too, here and in
-  `set_measurement_kind`); picks whose kind is gone take their first (as
-  `add_measurement`&#x27;s default). Another first pick drops a `plane` direction
-  and a note&#x27;s `at` (kept in the old pick&#x27;s coordinates) unless given anew;
-  a note edited so must still give a point, as when added.
-- **ISO 286 fit codes** (`iso286.rs`): nominal sizes over 0 up to 500 mm
-  (a range&#x27;s bound taken up to 1e-6 mm over, the baseline tolerance),
-  grades IT5 to IT11, the holes C, D, E, F, G, H, JS, K, M, N, P, R, S and
-  the shafts c, d, e, f, g, h, js, k, m, n, p, r, s (ISO 286-1&#x27;s
-  fundamental deviations with the Δ of K, M, N up to IT8 and P, R, S up to
-  IT7, M6&#x27;s −9 µm of 250 to 315 mm; JS and js of grades 7 to 11 rounded
-  down to even micrometres when the tolerance is odd, of the finer grades
-  exactly half, to half a micrometre). A size over 500 mm keeps the code
-  and says why in the label&#x27;s `warning`.
-- **The file.** While every annotation has only the fields of the
-  measurement objects of mitcad#649 (a dimension&#x27;s `name`, `kind`,
-  `color`, `visible`, `a`, `b`: plain measurements made through the API)
-  they are written as `measurements`, which older versions read; once one
-  has another field, all are written as `annotations`. Both are read. The
-  application&#x27;s Keep stores a `plane` and the places from the view, so a
-  design with dimensions kept from the view needs this version.
-
-The `annotations` query lists them as the `measurements` query does (the
-file form; `values`, `value`, `points` … of a dimension, or `error`), and,
-where the annotation is not broken:
-
-- `label`: a dimension&#x27;s value in words — `main` (the own text before, the
-  prefix, the value in the document&#x27;s length unit — written after the
-  value unless millimetres — or degrees, a symmetric tolerance `±0.1` or a
-  fit code), `upper` and `lower` stacked after it (deviations `+0.2`
-  `-0.1`, a zero as `0`; limits; a fit&#x27;s deviations with `brackets`; a
-  tolerance with the decimals it needs, up to four, both of a stack with
-  the same, not the value&#x27;s),
-  `after`, `tolerance` (the tolerance alone in words), `warning`, and
-  `text`, all on one line (`Ø20 H7 (+0.021/0) THRU`, `10.1/9.9`); a
-  note&#x27;s `lines` and `text` (`Deburr / all edges`, also when broken);
-- `deviations`: `{&quot;upper&quot;, &quot;lower&quot;}` of its tolerance (mm or degrees);
-- `drawing`, in the design&#x27;s coordinates: `plane` (`origin`; `x` and `y`,
-  the unit axes `text_offset` is along — a length&#x27;s dimension line and
-  across it, the tangent at an angle&#x27;s arc&#x27;s middle and its radius there,
-  a circle&#x27;s `across` of its axis and square to it, a note&#x27;s text and up —
-  and `normal`; a right-handed frame), `line_offset` and `text_offset` (the
-  ones in use: dragging adds to them), `extension_lines` (from a measured point
-  to the dimension line: the application leaves a gap at the point and
-  runs past the line), `dimension_lines` (a length&#x27;s line, run on under
-  text moved past an end; a radius from the centre or a diameter across,
-  run on to text outside the circle; a note&#x27;s leader from its text to its
-  point), `arcs` (`center`, `radius`, `from`, `to` unit rays, `normal`),
-  `arrows` (`tip` and the unit `direction` it points along: outwards at a
-  length&#x27;s ends and on a rim, along an angle&#x27;s arc, at a note&#x27;s point),
-  `center` (a circle&#x27;s, for its centre mark), `text` (`at`: its middle
-  on the line, or a note&#x27;s start; `direction` and `up`, unit vectors in
-  the plane) and `text_height` (mm, the design&#x27;s, mitcad#894). A length&#x27;s
-  extension line starts at its measured point, or at its bodies&#x27; outline
-  on the line&#x27;s side where its pick is a plane. The application keeps the
-  text readable within its plane (ISO 129-1), sets it `text_height` high
-  in the plane (at least 9 pixels on screen) and sizes arrowheads by it.
-
-### Datums and feature control frames
-
-Phase 2 of mitcad#702: two more kinds of annotation on one pick, drawn
-on a leader in their plane as a note is (the same `plane`, `text_offset`,
-`at` and view suggestions; no value, format or tolerance of a
-dimension&#x27;s).
-
-- **`datum`**, a datum label (ISO 5459) on a planar face, an edge, a
-  round face (its axis) or a datum plane or axis: its `letter`, one or two
-  capitals but I, O and Q, each letter once in the design; left out, the
-  first free one (A, B, C, … Z, then AA, AB, …). Its default name is `Datum&lt;letter&gt;`
-  (`DatumA`). Its leader ends on the feature in a filled triangle: the
-  drawing&#x27;s `terminator` is `datum`. The label is `{&quot;text&quot;: &quot;A&quot;, &quot;datum&quot;:
-  &quot;A&quot;}`.
-- **`frame`**, a feature control frame (ISO 1101), default name
-  `Frame&lt;n&gt;`: `frame` is `{&quot;characteristic&quot;, &quot;value&quot;, &quot;diameter&quot;,
-  &quot;modifier&quot;, &quot;datums&quot;}` — the characteristic (`straightness`,
-  `flatness`, `circularity`, `cylindricity`, `line_profile`,
-  `surface_profile`, `parallelism`, `perpendicularity`, `angularity`,
-  `position`, `concentricity`, `symmetry`, `circular_runout`,
-  `total_runout`), the zone&#x27;s width in mm (more than 0), `diameter: true`
-  for a cylindrical zone (Ø; straightness, the orientations, position and
-  concentricity only), a material condition `&quot;M&quot;` or `&quot;L&quot;` (Ⓜ, Ⓛ;
-  straightness, the orientations, position, concentricity and symmetry
-  only) and up to three datum letters in order of precedence, each once:
-  none for a form tolerance (straightness, flatness, circularity,
-  cylindricity), at least one for an orientation, concentricity,
-  symmetry and runout, either way for the profiles and position. Its
-  leader ends in an arrow on its pick; with `on` (a dimension&#x27;s name) it
-  has no leader and stands under that dimension&#x27;s text: its drawing is
-  that text&#x27;s place and frame with `&quot;attached&quot;: &quot;&lt;name&gt;&quot;` (the
-  application sets the frame just under the dimension line), it is not
-  drawn (no `drawing`) while that dimension is hidden, it follows the
-  dimension&#x27;s new name when the dimension is renamed (the same undo step),
-  it becomes a leader to its own pick again (no `on`) when the dimension
-  is deleted (the same step), as it does when a file or the document
-  names no dimension of that name in `on`. Under a dimension its drawing
-  and errors are that dimension&#x27;s alone; its own pick (the dimension&#x27;s
-  first when it was put there) is only an anchor and is not checked, so
-  it may be a vertex, a datum point or a whole body. A datum label or a
-  frame on its leader whose pick is a point (one left so by a deleted
-  dimension) is broken with the reason. `on` naming a note, a
-  datum, a frame (itself too) or nothing is refused (`DatumA is no
-  dimension`, `there is no dimension Width to stand under`). The label is
-  `{&quot;text&quot;: &quot;⟂ | Ø0.05 Ⓜ | A | B&quot;, &quot;frame&quot;: [&quot;⟂&quot;, &quot;Ø0.05 Ⓜ&quot;, &quot;A&quot;, &quot;B&quot;],
-  &quot;tolerance&quot;: &quot;Ø0.05 Ⓜ&quot;}` — the cells of the
-  frame: the ISO 1101 symbol (⏤ ⏥ ○ ⌭ ⌒ ⌓ ∥ ⟂ ∠ ⌖ ◎ ⌯ ↗ ⌰), the tolerance
-  in the document&#x27;s unit (none written), each datum — with a `warning`
-  (`no datum label C`) for a letter no datum label has.
-
-`add_annotation` makes a datum of a `letter` (or `kind: &quot;datum&quot;`), a
-frame of a `frame`; `edit_annotation` changes `letter`, `frame` (whole)
-and `on` (`null` for a leader again). A datum still named by its letter
-(`DatumA`) is renamed with a new letter (`DatumD`); frames referring to a
+dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code>
+<code>note</code>); it has the measurement's <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>group</code></td>
+<td>a group's name (<code>Manufacturing</code>), trimmed; left out for none. The application shows and hides a group at once and snapshots one.</td>
+</tr>
+<tr>
+<td><code>plane</code></td>
+<td>the plane it lies in: <code>{&quot;normal&quot;: [x, y, z]}</code> (a direction in the first pick's own coordinates, so that it turns with the pick's occurrence; a length's plane is turned square to its ends), with <code>&quot;x&quot;</code> for a note or a diameter (the direction its text runs along, likewise), or <code>{&quot;pick&quot;: &lt;pick&gt;}</code>, a planar face or a datum plane it lies parallel to and follows. Left out: chosen from the picks — a length's plane is square to the coordinate axis least along it (Z, then Y, then X), or, where a planar face at a pick holds the length and is not parallel to that, the face's nearest it (mitcad#894); a note's is its face's plane (else XY). A radius and an angle lie in the plane of their circle or rays and take no <code>plane</code>; a diameter does too unless it has one, which is its leader's (one added in a view takes the view's, mitcad#902: a leader from outside with its text level in that plane).</td>
+</tr>
+<tr>
+<td><code>line_offset</code></td>
+<td>a length's dimension line from its ends, mm, signed across the ends in the plane; left out, outside its bodies' extent in the plane (mitcad#894, <a href="#annotations-look-text-height-auto-colour-and-placement">Annotations' look</a>: 6 text heights past the bodies, stacked outside parallel lines; without a body, a quarter of the length, at least 1 mm); an angle's arc radius, more than 0 (half the distance from the corner to the nearer pick's point, else five text heights, mitcad#902). None for a radius, a diameter or a note.</td>
+</tr>
+<tr>
+<td><code>text_offset</code></td>
+<td><code>[along, across]</code>, mm in the plane: a dimension's text from its default place (the dimension line's middle; a circle's one and a half radii out along <code>across</code> of its axis, at least three text heights past its rim; outside an angle's arc's middle, its near edge 1 mm clear of the arc); a note's (a datum's, a frame's, a hole callout's) text from its arrow's point (four and three text heights when left out, mitcad#902).</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>a dimension's <code>{&quot;decimals&quot;</code> (0 to 6; up to three without trailing zeros when left out), <code>&quot;prefix&quot;</code> (in place of the kind's: <code>Ø</code> for a diameter, <code>R</code> for a radius; <code>&quot;&quot;</code> for none), <code>&quot;before&quot;</code>, <code>&quot;after&quot;</code> (own text, e.g. <code>4 x</code>, <code>THRU</code>), <code>&quot;replace&quot;</code> (a text in place of the value and its tolerance)<code>}</code>; left out when all are defaults.</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>a dimension's <code>{&quot;type&quot;: &quot;symmetric&quot;, &quot;value&quot;}</code> (±), <code>{&quot;type&quot;: &quot;deviations&quot;, &quot;upper&quot;, &quot;lower&quot;}</code> (signed, upper more than lower), <code>{&quot;type&quot;: &quot;limits&quot;, &quot;upper&quot;, &quot;lower&quot;}</code> (the same deviations written as the largest and smallest size), or <code>{&quot;type&quot;: &quot;fit&quot;, &quot;code&quot;, &quot;deviations&quot;}</code> (an ISO 286 code on a length, <code>H7</code> a hole's, <code>g6</code> a shaft's, of the size as written (its range by the value rounded as shown) — a radius' of its diameter's size, with half its deviations; <code>deviations: true</code> writes them in brackets); millimetres for lengths, degrees for angles.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>a note's text, lines split at <code>\n</code>.</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>a note's, a datum's or a frame's point as picked, in the pick's own (its component's) coordinates: the arrow follows the pick's occurrence.</td>
+</tr>
+<tr>
+<td><code>letter</code></td>
+<td>a datum label's letter (<em>Datums and feature control frames</em> below).</td>
+</tr>
+<tr>
+<td><code>frame</code>, <code>on</code></td>
+<td>a feature control frame's tolerance, and the dimension (its name) it stands under instead of a leader (below).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_annotation</code></td>
+<td><code>a</code>, <code>b</code>, <code>kind</code> (as <code>add_measurement</code> chooses it when left out; <code>note</code> when a <code>text</code> is given), <code>name</code>, <code>color</code>, <code>group</code>, <code>visible</code>, the fields above, <code>view</code>, and <code>preview</code></td>
+<td><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</td>
+</tr>
+<tr>
+<td><code>edit_annotation</code></td>
+<td><code>name</code>, or <code>names</code> of several; any of <code>new_name</code>, <code>kind</code>, <code>color</code>, <code>group</code>, <code>visible</code>, <code>a</code>, <code>b</code>, <code>plane</code>, <code>line_offset</code>, <code>text_offset</code>, <code>format</code> (only the format's fields given change), <code>tolerance</code>, <code>text</code>, <code>at</code>; <code>null</code> sets a field back to its default</td>
+<td><code>changed</code>; one undo step <code>Edit Distance1</code> / <code>Edit 3 annotations</code>, none when nothing changes</td>
+</tr>
+<tr>
+<td><code>delete_annotation</code></td>
+<td><code>name</code>, or <code>names</code> of several</td>
+<td>one undo step <code>Delete Distance1</code> / <code>Delete 3 annotations</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A view's suggestion.</strong> <code>add_annotation</code>'s <code>view</code> is <code>{&quot;direction&quot;</code>
+(the way the view looks, from the eye), <code>&quot;up&quot;</code>, <code>&quot;pixel&quot;</code> (mm a pixel
+near the picks; still taken, no longer used since mitcad#902)<code>}</code>: what
+it leaves out is placed as it was seen — a
+note's plane square to the view (its text along the view's right); a
+length's plane a plane of its part (mitcad#894): of the planar faces at
+its picks that hold it (a face picked and the faces it meets, the faces
+of an edge or a vertex) and the coordinate planes turned to hold it, the
+one most facing the view (seen along the length, closer than 1e-6, the
+one most square to the view's up), its normal towards the eye; both kept
+in the first pick's own coordinates; a length's dimension line outside
+its bodies' extent as when left out (the view's upper side when both
+sides are as clear; without a body 2.5 text heights off on the view's
+upper side), stacked outside the parallel lines there — and kept as
+<code>plane</code> and <code>line_offset</code>. The other places are left to the defaults,
+in text heights, which follow the design's text height (mitcad#902: none
+in the view's pixels frozen when an annotation is added).</li>
+<li><strong>A preview</strong> (mitcad#1097). <code>add_annotation</code> with <code>&quot;preview&quot;: true</code>
+checks and places the annotation as it would be added (the same
+checks, the same refusals, the same view's suggestion) and returns it
+as the <code>annotations</code> query will list it once added — its <code>name</code> (the
+next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the
+annotations there, its texts' height with it among them — with
+<code>&quot;preview&quot;: true</code>, without storing anything: the document and the
+undo stack stay as they were (one that would be broken at once is
+refused with why). The Make tab's Annotate panels draw it,
+dimmed, before Add, so the preview and the annotation added come from
+the same code (<code>core/model-tests/analysis/src/annotation_tests.rs</code>,
+<code>a_preview_is_what_add_annotation_adds_and_changes_nothing</code>).</li>
+<li><strong>Checked.</strong> A note points at one pick, which gives it a point (a body
+picked without <code>at</code> gives none), and needs a text; it has no format or
+tolerance, a dimension no <code>text</code>; a note stays a note and a dimension a
+dimension. A fit code is a length's (<code>a fit code is a length's tolerance</code>); codes not covered are refused with the reason. Several are
+edited without a new name or picks. Other picks or another kind draw
+the dimension afresh (its places back to the defaults; between an angle
+and a length its tolerance dropped too, here and in
+<code>set_measurement_kind</code>); picks whose kind is gone take their first (as
+<code>add_measurement</code>'s default). Another first pick drops a <code>plane</code> direction
+and a note's <code>at</code> (kept in the old pick's coordinates) unless given anew;
+a note edited so must still give a point, as when added.</li>
+<li><strong>ISO 286 fit codes</strong> (<code>iso286.rs</code>): nominal sizes over 0 up to 500 mm
+(a range's bound taken up to 1e-6 mm over, the baseline tolerance),
+grades IT5 to IT11, the holes C, D, E, F, G, H, JS, K, M, N, P, R, S and
+the shafts c, d, e, f, g, h, js, k, m, n, p, r, s (ISO 286-1's
+fundamental deviations with the Δ of K, M, N up to IT8 and P, R, S up to
+IT7, M6's −9 µm of 250 to 315 mm; JS and js of grades 7 to 11 rounded
+down to even micrometres when the tolerance is odd, of the finer grades
+exactly half, to half a micrometre). A size over 500 mm keeps the code
+and says why in the label's <code>warning</code>.</li>
+<li><strong>The file.</strong> While every annotation has only the fields of the
+measurement objects of mitcad#649 (a dimension's <code>name</code>, <code>kind</code>,
+<code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>: plain measurements made through the API)
+they are written as <code>measurements</code>, which older versions read; once one
+has another field, all are written as <code>annotations</code>. Both are read. The
+application's Keep stores a <code>plane</code> and the places from the view, so a
+design with dimensions kept from the view needs this version.</li>
+</ul>
+<p>The <code>annotations</code> query lists them as the <code>measurements</code> query does (the
+file form; <code>values</code>, <code>value</code>, <code>points</code> … of a dimension, or <code>error</code>), and,
+where the annotation is not broken:</p>
+<ul>
+<li><code>label</code>: a dimension's value in words — <code>main</code> (the own text before, the
+prefix, the value in the document's length unit — written after the
+value unless millimetres — or degrees, a symmetric tolerance <code>±0.1</code> or a
+fit code), <code>upper</code> and <code>lower</code> stacked after it (deviations <code>+0.2</code>
+<code>-0.1</code>, a zero as <code>0</code>; limits; a fit's deviations with <code>brackets</code>; a
+tolerance with the decimals it needs, up to four, both of a stack with
+the same, not the value's),
+<code>after</code>, <code>tolerance</code> (the tolerance alone in words), <code>warning</code>, and
+<code>text</code>, all on one line (<code>Ø20 H7 (+0.021/0) THRU</code>, <code>10.1/9.9</code>); a
+note's <code>lines</code> and <code>text</code> (<code>Deburr / all edges</code>, also when broken);</li>
+<li><code>deviations</code>: <code>{&quot;upper&quot;, &quot;lower&quot;}</code> of its tolerance (mm or degrees);</li>
+<li><code>drawing</code>, in the design's coordinates: <code>plane</code> (<code>origin</code>; <code>x</code> and <code>y</code>,
+the unit axes <code>text_offset</code> is along — a length's dimension line and
+across it, the tangent at an angle's arc's middle and its radius there,
+a circle's <code>across</code> of its axis and square to it, a note's text and up —
+and <code>normal</code>; a right-handed frame), <code>line_offset</code> and <code>text_offset</code> (the
+ones in use: dragging adds to them), <code>extension_lines</code> (from a measured point
+to the dimension line: the application leaves a gap at the point and
+runs past the line), <code>dimension_lines</code> (a length's line, run on under
+text moved past an end; a radius from the centre or a diameter across,
+run on to text outside the circle; a note's leader from its text to its
+point), <code>arcs</code> (<code>center</code>, <code>radius</code>, <code>from</code>, <code>to</code> unit rays, <code>normal</code>),
+<code>arrows</code> (<code>tip</code> and the unit <code>direction</code> it points along: outwards at a
+length's ends and on a rim, along an angle's arc, at a note's point),
+<code>center</code> (a circle's, for its centre mark), <code>text</code> (<code>at</code>: its middle
+on the line, or a note's start; <code>direction</code> and <code>up</code>, unit vectors in
+the plane) and <code>text_height</code> (mm, the design's, mitcad#894). A length's
+extension line starts at its measured point, or at its bodies' outline
+on the line's side where its pick is a plane. The application keeps the
+text readable within its plane (ISO 129-1), sets it <code>text_height</code> high
+in the plane (at least 9 pixels on screen) and sizes arrowheads by it.</li>
+</ul>
+<h3>Datums and feature control frames</h3>
+<p>Phase 2 of mitcad#702: two more kinds of annotation on one pick, drawn
+on a leader in their plane as a note is (the same <code>plane</code>, <code>text_offset</code>,
+<code>at</code> and view suggestions; no value, format or tolerance of a
+dimension's).</p>
+<ul>
+<li><strong><code>datum</code></strong>, a datum label (ISO 5459) on a planar face, an edge, a
+round face (its axis) or a datum plane or axis: its <code>letter</code>, one or two
+capitals but I, O and Q, each letter once in the design; left out, the
+first free one (A, B, C, … Z, then AA, AB, …). Its default name is <code>Datum&lt;letter&gt;</code>
+(<code>DatumA</code>). Its leader ends on the feature in a filled triangle: the
+drawing's <code>terminator</code> is <code>datum</code>. The label is <code>{&quot;text&quot;: &quot;A&quot;, &quot;datum&quot;: &quot;A&quot;}</code>.</li>
+<li><strong><code>frame</code></strong>, a feature control frame (ISO 1101), default name
+<code>Frame&lt;n&gt;</code>: <code>frame</code> is <code>{&quot;characteristic&quot;, &quot;value&quot;, &quot;diameter&quot;, &quot;modifier&quot;, &quot;datums&quot;}</code> — the characteristic (<code>straightness</code>,
+<code>flatness</code>, <code>circularity</code>, <code>cylindricity</code>, <code>line_profile</code>,
+<code>surface_profile</code>, <code>parallelism</code>, <code>perpendicularity</code>, <code>angularity</code>,
+<code>position</code>, <code>concentricity</code>, <code>symmetry</code>, <code>circular_runout</code>,
+<code>total_runout</code>), the zone's width in mm (more than 0), <code>diameter: true</code>
+for a cylindrical zone (Ø; straightness, the orientations, position and
+concentricity only), a material condition <code>&quot;M&quot;</code> or <code>&quot;L&quot;</code> (Ⓜ, Ⓛ;
+straightness, the orientations, position, concentricity and symmetry
+only) and up to three datum letters in order of precedence, each once:
+none for a form tolerance (straightness, flatness, circularity,
+cylindricity), at least one for an orientation, concentricity,
+symmetry and runout, either way for the profiles and position. Its
+leader ends in an arrow on its pick; with <code>on</code> (a dimension's name) it
+has no leader and stands under that dimension's text: its drawing is
+that text's place and frame with <code>&quot;attached&quot;: &quot;&lt;name&gt;&quot;</code> (the
+application sets the frame just under the dimension line), it is not
+drawn (no <code>drawing</code>) while that dimension is hidden, it follows the
+dimension's new name when the dimension is renamed (the same undo step),
+it becomes a leader to its own pick again (no <code>on</code>) when the dimension
+is deleted (the same step), as it does when a file or the document
+names no dimension of that name in <code>on</code>. Under a dimension its drawing
+and errors are that dimension's alone; its own pick (the dimension's
+first when it was put there) is only an anchor and is not checked, so
+it may be a vertex, a datum point or a whole body. A datum label or a
+frame on its leader whose pick is a point (one left so by a deleted
+dimension) is broken with the reason. <code>on</code> naming a note, a
+datum, a frame (itself too) or nothing is refused (<code>DatumA is no dimension</code>, <code>there is no dimension Width to stand under</code>). The label is
+<code>{&quot;text&quot;: &quot;⟂ | Ø0.05 Ⓜ | A | B&quot;, &quot;frame&quot;: [&quot;⟂&quot;, &quot;Ø0.05 Ⓜ&quot;, &quot;A&quot;, &quot;B&quot;], &quot;tolerance&quot;: &quot;Ø0.05 Ⓜ&quot;}</code> — the cells of the
+frame: the ISO 1101 symbol (⏤ ⏥ ○ ⌭ ⌒ ⌓ ∥ ⟂ ∠ ⌖ ◎ ⌯ ↗ ⌰), the tolerance
+in the document's unit (none written), each datum — with a <code>warning</code>
+(<code>no datum label C</code>) for a letter no datum label has.</li>
+</ul>
+<p><code>add_annotation</code> makes a datum of a <code>letter</code> (or <code>kind: &quot;datum&quot;</code>), a
+frame of a <code>frame</code>; <code>edit_annotation</code> changes <code>letter</code>, <code>frame</code> (whole)
+and <code>on</code> (<code>null</code> for a leader again). A datum still named by its letter
+(<code>DatumA</code>) is renamed with a new letter (<code>DatumD</code>); frames referring to a
 datum whose letter changes refer to the new letter (the same step; refused
-when a frame would then refer to a letter twice: `Frame1: datum C is
-referred to twice`); the letters a frame refers to and its `on` are
+when a frame would then refer to a letter twice: <code>Frame1: datum C is referred to twice</code>); the letters a frame refers to and its <code>on</code> are
 stored trimmed. A datum or a frame on a leader stands on a face, an
-edge, an axis or a plane: a vertex or a datum point is refused (`a
-datum label stands on a face, an edge, an axis or a plane, not on a
-point`). Common datums (`A-B`, one datum from two features) are not
-supported yet: a frame&#x27;s datum is one label&#x27;s letter. A datum, a frame
-and a note keep their kind (`a frame stays a frame, a dimension a
-dimension`); a letter in use is refused (`datum A exists`). Files keep
-them as `annotations`; a file with one letter on two labels is refused
-on load as an edit would refuse it (`annotations[1]: datum A is
-lettered on DatumA and on DatumB`, mitcad#713). A frame under a
+edge, an axis or a plane: a vertex or a datum point is refused (<code>a datum label stands on a face, an edge, an axis or a plane, not on a point</code>). Common datums (<code>A-B</code>, one datum from two features) are not
+supported yet: a frame's datum is one label's letter. A datum, a frame
+and a note keep their kind (<code>a frame stays a frame, a dimension a dimension</code>); a letter in use is refused (<code>datum A exists</code>). Files keep
+them as <code>annotations</code>; a file with one letter on two labels is refused
+on load as an edit would refuse it (<code>annotations[1]: datum A is lettered on DatumA and on DatumB</code>, mitcad#713). A frame under a
 dimension whose pick is a vertex, a datum point or a whole body goes
-onto a leader with another pick in the same edit (`&quot;on&quot;: null, &quot;a&quot;: …,
-&quot;at&quot;: …`): the check takes the new pick.
-
-`{&quot;query&quot;: &quot;next_datum_letter&quot;}` gives the letter a new datum label
-takes when none is given (`{&quot;letter&quot;: &quot;C&quot;}`), for an application to
-offer: neither a label&#x27;s nor one a frame refers to; `every datum letter
-is in use` when none is left (and so for `add_annotation` without a
-letter).
-
-`{&quot;query&quot;: &quot;geometric_characteristics&quot;}` lists the characteristics in
+onto a leader with another pick in the same edit (<code>&quot;on&quot;: null, &quot;a&quot;: …, &quot;at&quot;: …</code>): the check takes the new pick.</p>
+<p><code>{&quot;query&quot;: &quot;next_datum_letter&quot;}</code> gives the letter a new datum label
+takes when none is given (<code>{&quot;letter&quot;: &quot;C&quot;}</code>), for an application to
+offer: neither a label's nor one a frame refers to; <code>every datum letter is in use</code> when none is left (and so for <code>add_annotation</code> without a
+letter).</p>
+<p><code>{&quot;query&quot;: &quot;geometric_characteristics&quot;}</code> lists the characteristics in
 that order, each with its rules, for an editor of frames:
-`{&quot;key&quot;: &quot;position&quot;, &quot;symbol&quot;: &quot;⌖&quot;, &quot;datums&quot;: &quot;optional&quot;, &quot;diameter&quot;:
-true, &quot;modifier&quot;: true}` (`datums`: `none`, `optional` or `required`;
-`diameter`: whether it may have a cylindrical zone; `modifier`: whether
-it takes Ⓜ or Ⓛ).
-
-Errors besides the measurement&#x27;s: `the plane: its pick is not there: …`,
-`the plane: its pick is not a planar face or a datum plane`, `the note&#x27;s
-pick has no point to point at: …` (a body picked without a point).
-
-Tests: `annotation_tests` (added with a group, format, tolerance and
+<code>{&quot;key&quot;: &quot;position&quot;, &quot;symbol&quot;: &quot;⌖&quot;, &quot;datums&quot;: &quot;optional&quot;, &quot;diameter&quot;: true, &quot;modifier&quot;: true}</code> (<code>datums</code>: <code>none</code>, <code>optional</code> or <code>required</code>;
+<code>diameter</code>: whether it may have a cylindrical zone; <code>modifier</code>: whether
+it takes Ⓜ or Ⓛ).</p>
+<p>Errors besides the measurement's: <code>the plane: its pick is not there: …</code>,
+<code>the plane: its pick is not a planar face or a datum plane</code>, <code>the note's pick has no point to point at: …</code> (a body picked without a point).</p>
+<p>Tests: <code>annotation_tests</code> (added with a group, format, tolerance and
 places, the stored form and reading back, refused fields; datums and
-feature control frames: letters, ISO 1101&#x27;s rules, a frame under a
-dimension, edited, saved and read back, the characteristics&#x27; list, a
+feature control frames: letters, ISO 1101's rules, a frame under a
+dimension, edited, saved and read back, the characteristics' list, a
 frame following its renamed dimension and not drawn under a hidden one,
-`on` refused for a leader, itself and nothing and `null` for a leader,
-datum names and frames&#x27; datums following their letters, letters past Z,
+<code>on</code> refused for a leader, itself and nothing and <code>null</code> for a leader,
+datum names and frames' datums following their letters, letters past Z,
 points refused, a frame under a dimension from a point, frames of a
 deleted dimension on leaders again, the next datum letter (not one a
 frame refers to), a new letter refused when a frame would refer to it
 twice, a saved state opened again, a frame under a dimension from a
-body, a frame&#x27;s zone in inches; older files&#x27; `measurements` opened unchanged
+body, a frame's zone in inches; older files' <code>measurements</code> opened unchanged
 in value, written so while they need nothing more, both lists read; a
-note on a component&#x27;s face following its occurrence, a body without a
-point refused; a view seen along a length; a length&#x27;s drawing in its
+note on a component's face following its occurrence, a body without a
+point refused; a view seen along a length; a length's drawing in its
 plane, its text and line moved,
 following a parameter, back to the defaults, a picked plane and a broken
-one; a view&#x27;s plane and places; notes pointing at a face&#x27;s point,
-following it, refused fields, broken; fit codes&#x27; deviations and the size
+one; a view's plane and places; notes pointing at a face's point,
+following it, refused fields, broken; fit codes' deviations and the size
 range; several edited,
 undone, renamed, given other picks and deleted as one step; rolled back
 with the features after the marker without a warning, broken with the
 marker at the end, mitcad#1756),
-`api::annotations::tests` (values, prefixes, decimals, own text and every
-tolerance in words, with their own decimals, a radius&#x27; fit; the layouts
+<code>api::annotations::tests</code> (values, prefixes, decimals, own text and every
+tolerance in words, with their own decimals, a radius' fit; the layouts
 of a length, a circle, an angle and a
-note), `iso286::tests` (ISO 286-2&#x27;s classes at 20 mm, range bounds,
+note), <code>iso286::tests</code> (ISO 286-2's classes at 20 mm, range bounds,
 intermediate ranges, Δ, K8, JS rounding and half micrometres, a size a
 hair over a bound, codes refused),
-`document::annotations::tests` (checks of fields, older measurements read
-and written the same).
-
-
-## Queries
-
-Other queries: [analysis](#analysis-queries), [components](#component-commands-and-queries),
-`dxf_info` ([DXF](#dxf-into-sketches)), `cache` ([Caches](#caches)),
-`tangent_chains` ([Tangent chains](#tangent-chains)), `measurements` and
-`annotations`
-([Measurement objects](#measurement-objects), [Annotations](#annotations)).
-
-## Measurement objects
-
-The `measurements` query (the same as `annotations`) lists them in the
-order added: the file form (`name`, `kind`, `color`, `visible`, `a`, `b`,
-and the annotations&#x27; fields) and, measured at the marker:
-
-- `values`: every value the picks have now, by kind (`{&quot;distance&quot;: 40,
-  &quot;angle&quot;: 0, &quot;offset&quot;: 40}`);
-
-- `value`: the one of its own `kind`;
-
-- where its dimension is drawn, in the design&#x27;s coordinates: `points`
-  (`[p, q]`: a length&#x27;s two ends — the closest points, for `offset` the
-  closest point on `a` and its foot on `b`&#x27;s plane along the normal, for
-  `axis_distance` the `axis_points`, for `center_distance` the two
-  centres; a `radius` from the centre to a point of the circle, a
-  `diameter` across it) with, for a circle, `center`, `axis` (its unit
-  normal) and `radius`; for an `angle` `arc`: `{&quot;center&quot;, &quot;from&quot;, &quot;to&quot;}`,
-  the corner and the unit rays that bound the sector measured (the angle
-  between them is the value): where two lines come closest, where two
-  planes meet nearest the closest points (the rays in the planes, square
-  to where they meet), where a line meets a plane (the line and its shadow
-  in the plane); parallel picks have the middle of the closest points and
-  no sector;
-
-- or `error` instead of `value` and the geometry: `a pick is not there:
-  &lt;why&gt;` (a body or a face that is gone, rolled back or no longer named so)
-  or `the picks have no &lt;kind&gt; now`. Such a measurement is broken: it stays
-  in the design and is measured again when its picks come back (an undo,
-  the marker rolled forward). A broken one is a warning about it (`level`
-  `warning` and its `notices`, mitcad#1040), unless its picks (its plane&#x27;s
-  pick, a frame&#x27;s dimension&#x27;s picks) name a feature after the timeline
-  marker (mitcad#1756: a sketch edited rolls the timeline back to it): then
-  it is `&quot;rolled_back&quot;: true`, with its `error` and without `level` or
-  `notices`, rolled back as those features are
-  (`Document::annotation_rolled_back`, `MeasurePick::features`: a body&#x27;s
-  maker, the features of a face&#x27;s, an edge&#x27;s or a vertex&#x27;s name, a datum
-  feature). With the marker at the end a pick that is gone is broken.
-
-## Drawings in the design
-
-| Command | Fields | Result |
-|---|---|---|
-| `add_drawing` | `component` (uid or name; the root when left out), `name` (the next free `Drawing&lt;n&gt;`), the first sheet&#x27;s `size`, `orientation`, `projection`, `title_block`, `units`, `annotations` (below), `layout` (instead of an empty sheet: `export_drawing`&#x27;s fields without `path` and `format`, laid out as the export lays them out; the root&#x27;s only) | `drawing`, `name`, `component`, `sheets`, `warnings`; undo step `Add Drawing1` |
-| `edit_drawing` | `drawing`, `name` | undo step `Rename Drawing1` |
-| `delete_drawing` | `drawing` | undo step `Delete Drawing1` |
-| `add_drawing_sheet` | `drawing`, `sheet` (where it goes; the end), `name` (`Sheet&lt;n&gt;`), and the sheet&#x27;s fields; the others are the last sheet&#x27;s (not its views and text notes, mitcad#742) | `sheet`; undo step `Add Sheet2 to Drawing1` |
-| `edit_drawing_sheet` | `drawing`, `sheet` (0), and the fields to change | undo step `Edit Sheet1 of Drawing1` |
-| `delete_drawing_sheet` | `drawing`, `sheet`; refused for the last one | undo step `Delete Sheet2 of Drawing1` |
-| `add_drawing_view` | `drawing`, `sheet` (0), `type`, and the fields of its type (below) | `view`; undo step `Add view 3 to Drawing1` |
-| `edit_drawing_view` | `drawing`, `view`, and what changes (below) | undo step `Move view 3 of Drawing1` (a move alone) or `Edit view 3 of Drawing1` |
-| `delete_drawing_view` | `drawing`, `view` | `deleted`: the view and the views that come from it; undo step `Delete view 3 of Drawing1` |
-
-**Sheets.** `size`: `A4` (default) … `A0`, `ANSI_A` … `ANSI_E`;
-`orientation`: `landscape` (default) or `portrait`; `projection`:
-`third_angle` (default) or `first_angle`; `title_block`: `title` (the
-component&#x27;s name, or the design&#x27;s: the query&#x27;s `title`, else the root&#x27;s
-name unless it is `Root`), `number` (the drawing number; without one the
-block names the bodies drawn), `author` (`DRAWN BY`; without one `MADE
-WITH Mitcad`), `date` (today&#x27;s when drawn); `&quot;&quot;` clears a field;
-`units`: a length unit symbol (the design&#x27;s when left out, `&quot;&quot;`);
-`annotations`: `{&quot;dimensions&quot;, &quot;hole_table&quot;, &quot;sketch_dimensions&quot;}`,
-File › Export Drawing&#x27;s automatic annotations (all off for a new drawing;
+<code>document::annotations::tests</code> (checks of fields, older measurements read
+and written the same).</p>
+<h2>Queries</h2>
+<p>Other queries: <a href="#analysis-queries">analysis</a>, <a href="#component-commands-and-queries">components</a>,
+<code>dxf_info</code> (<a href="#dxf-into-sketches">DXF</a>), <code>cache</code> (<a href="#caches">Caches</a>),
+<code>tangent_chains</code> (<a href="#tangent-chains">Tangent chains</a>), <code>measurements</code> and
+<code>annotations</code>
+(<a href="#measurement-objects">Measurement objects</a>, <a href="#annotations">Annotations</a>).</p>
+<h2>Measurement objects</h2>
+<p>The <code>measurements</code> query (the same as <code>annotations</code>) lists them in the
+order added: the file form (<code>name</code>, <code>kind</code>, <code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>,
+and the annotations' fields) and, measured at the marker:</p>
+<ul>
+<li>
+<p><code>values</code>: every value the picks have now, by kind (<code>{&quot;distance&quot;: 40, &quot;angle&quot;: 0, &quot;offset&quot;: 40}</code>);</p>
+</li>
+<li>
+<p><code>value</code>: the one of its own <code>kind</code>;</p>
+</li>
+<li>
+<p>where its dimension is drawn, in the design's coordinates: <code>points</code>
+(<code>[p, q]</code>: a length's two ends — the closest points, for <code>offset</code> the
+closest point on <code>a</code> and its foot on <code>b</code>'s plane along the normal, for
+<code>axis_distance</code> the <code>axis_points</code>, for <code>center_distance</code> the two
+centres; a <code>radius</code> from the centre to a point of the circle, a
+<code>diameter</code> across it) with, for a circle, <code>center</code>, <code>axis</code> (its unit
+normal) and <code>radius</code>; for an <code>angle</code> <code>arc</code>: <code>{&quot;center&quot;, &quot;from&quot;, &quot;to&quot;}</code>,
+the corner and the unit rays that bound the sector measured (the angle
+between them is the value): where two lines come closest, where two
+planes meet nearest the closest points (the rays in the planes, square
+to where they meet), where a line meets a plane (the line and its shadow
+in the plane); parallel picks have the middle of the closest points and
+no sector;</p>
+</li>
+<li>
+<p>or <code>error</code> instead of <code>value</code> and the geometry: <code>a pick is not there: &lt;why&gt;</code> (a body or a face that is gone, rolled back or no longer named so)
+or <code>the picks have no &lt;kind&gt; now</code>. Such a measurement is broken: it stays
+in the design and is measured again when its picks come back (an undo,
+the marker rolled forward). A broken one is a warning about it (<code>level</code>
+<code>warning</code> and its <code>notices</code>, mitcad#1040), unless its picks (its plane's
+pick, a frame's dimension's picks) name a feature after the timeline
+marker (mitcad#1756: a sketch edited rolls the timeline back to it): then
+it is <code>&quot;rolled_back&quot;: true</code>, with its <code>error</code> and without <code>level</code> or
+<code>notices</code>, rolled back as those features are
+(<code>Document::annotation_rolled_back</code>, <code>MeasurePick::features</code>: a body's
+maker, the features of a face's, an edge's or a vertex's name, a datum
+feature). With the marker at the end a pick that is gone is broken.</p>
+</li>
+</ul>
+<h2>Drawings in the design</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_drawing</code></td>
+<td><code>component</code> (uid or name; the root when left out), <code>name</code> (the next free <code>Drawing&lt;n&gt;</code>), the first sheet's <code>size</code>, <code>orientation</code>, <code>projection</code>, <code>title_block</code>, <code>units</code>, <code>annotations</code> (below), <code>layout</code> (instead of an empty sheet: <code>export_drawing</code>'s fields without <code>path</code> and <code>format</code>, laid out as the export lays them out; the root's only)</td>
+<td><code>drawing</code>, <code>name</code>, <code>component</code>, <code>sheets</code>, <code>warnings</code>; undo step <code>Add Drawing1</code></td>
+</tr>
+<tr>
+<td><code>edit_drawing</code></td>
+<td><code>drawing</code>, <code>name</code></td>
+<td>undo step <code>Rename Drawing1</code></td>
+</tr>
+<tr>
+<td><code>delete_drawing</code></td>
+<td><code>drawing</code></td>
+<td>undo step <code>Delete Drawing1</code></td>
+</tr>
+<tr>
+<td><code>add_drawing_sheet</code></td>
+<td><code>drawing</code>, <code>sheet</code> (where it goes; the end), <code>name</code> (<code>Sheet&lt;n&gt;</code>), and the sheet's fields; the others are the last sheet's (not its views and text notes, mitcad#742)</td>
+<td><code>sheet</code>; undo step <code>Add Sheet2 to Drawing1</code></td>
+</tr>
+<tr>
+<td><code>edit_drawing_sheet</code></td>
+<td><code>drawing</code>, <code>sheet</code> (0), and the fields to change</td>
+<td>undo step <code>Edit Sheet1 of Drawing1</code></td>
+</tr>
+<tr>
+<td><code>delete_drawing_sheet</code></td>
+<td><code>drawing</code>, <code>sheet</code>; refused for the last one</td>
+<td>undo step <code>Delete Sheet2 of Drawing1</code></td>
+</tr>
+<tr>
+<td><code>add_drawing_view</code></td>
+<td><code>drawing</code>, <code>sheet</code> (0), <code>type</code>, and the fields of its type (below)</td>
+<td><code>view</code>; undo step <code>Add view 3 to Drawing1</code></td>
+</tr>
+<tr>
+<td><code>edit_drawing_view</code></td>
+<td><code>drawing</code>, <code>view</code>, and what changes (below)</td>
+<td>undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code></td>
+</tr>
+<tr>
+<td><code>delete_drawing_view</code></td>
+<td><code>drawing</code>, <code>view</code></td>
+<td><code>deleted</code>: the view and the views that come from it; undo step <code>Delete view 3 of Drawing1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sheets.</strong> <code>size</code>: <code>A4</code> (default) … <code>A0</code>, <code>ANSI_A</code> … <code>ANSI_E</code>;
+<code>orientation</code>: <code>landscape</code> (default) or <code>portrait</code>; <code>projection</code>:
+<code>third_angle</code> (default) or <code>first_angle</code>; <code>title_block</code>: <code>title</code> (the
+component's name, or the design's: the query's <code>title</code>, else the root's
+name unless it is <code>Root</code>), <code>number</code> (the drawing number; without one the
+block names the bodies drawn), <code>author</code> (<code>DRAWN BY</code>; without one <code>MADE WITH Mitcad</code>), <code>date</code> (today's when drawn); <code>&quot;&quot;</code> clears a field;
+<code>units</code>: a length unit symbol (the design's when left out, <code>&quot;&quot;</code>);
+<code>annotations</code>: <code>{&quot;dimensions&quot;, &quot;hole_table&quot;, &quot;sketch_dimensions&quot;}</code>,
+File › Export Drawing's automatic annotations (all off for a new drawing;
 those of its options for one laid out). A drawing of several sheets
-numbers them in the title block (`A3 1/2`).
-
-The `drawing` query (`drawing`, `sheet` (0), `geometry` (true), `title`,
-`cached` (false)) gives the drawing&#x27;s `sheets`, each with `name`, `size`, `orientation`,
-`projection`, `width`, `height`, `title_block`, `units`, `annotations` and
-`views`: `id`, `type`, `parent`, `place`, `scale` and `scale_text`,
-`own_scale`, `automatic_scale` (what it would be without its own: its
-parent&#x27;s, twice that for a detail, 1:1 for a base view), `style`,
-`own_style`, `label`, `aligned` (`&quot;x&quot;`, `&quot;y&quot;` or null), `breaks`, and a
-base view&#x27;s `direction` and `subject`, a projected view&#x27;s `side`, a
-section&#x27;s `letter`, `hatch` and `span`, a detail&#x27;s `letter` and `circle`
-(`center` and `radius` on the sheet). The sheet asked for is drawn: each
-view&#x27;s `box` on the sheet (null when it shows nothing), a base view&#x27;s
-`warnings` (the recorded bodies and occurrences that are gone, the rest
-drawn, mitcad#1293), or `error` (why
-it is not drawn: `the body F9.b0 is gone` when nothing of its subject is
-left, `the occurrence O3 is gone`,
-`its parent, view 2, is not drawn`, a kernel failure) with `broken` and
-a 30 mm `box` about its place, so that it can be picked and deleted; the
-sheet&#x27;s `scale` (the first base view&#x27;s) and `warnings`, and
-with `geometry` its `groups` as the export writes them (`class`, `id`,
-`items`: `{&quot;line&quot;: [a, b], &quot;pen&quot;}`, `{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;,
-&quot;start&quot;, &quot;end&quot;}, &quot;pen&quot;}`, `{&quot;polyline&quot;: points, &quot;closed&quot;, &quot;pen&quot;}`,
-`{&quot;fill&quot;: points}`, `{&quot;shade&quot;: points, &quot;grey&quot;}`, `{&quot;text&quot;, &quot;at&quot;,
-&quot;height&quot;, &quot;angle&quot;, &quot;anchor&quot;}`; pens `thick`, `extra_thick`, `thin`,
-`hidden`, `hatch`, `chain`, `frame`, and for lines and arcs drawn by
-hand `dashed_thick`, `dashed_extra_thick`, `chain_thick`,
-`chain_extra_thick`, mitcad#1447) and `pens`, the writers&#x27; widths and
-dashes of those pens in sheet millimetres (`{&quot;thick&quot;: {&quot;width&quot;: 0.35,
-&quot;dashes&quot;: []}, &quot;extra_thick&quot;: {&quot;width&quot;: 0.7, …}, …}`, mitcad#1112 and
-mitcad#1402: the application draws the sheet with them). Groups: `view` (`id` `view-front`, … by its direction,
-`view-section`, `view-detail`, else `view-V&lt;id&gt;`), `view-label`,
-`section-line`, `detail-circle`, the automatic annotations&#x27; groups,
-`frame`, `title-block`. Each view drawn names the `group` of its lines
-(`view-front`, mitcad#1997: the application draws them scaled while a
-new scale is worked out).
-
-## Annotations on drawing views
-
-| Command | Fields | Result |
-|---|---|---|
-| `add_drawing_annotation` | `drawing`, `view`, `type` (below), `picks` (picks or sheet points), `along`, `at` (a sheet point: a dimension&#x27;s line and text there, a leader&#x27;s text, a symbol), `format`, `tolerance`, `text`, `letter`, `frame`, `finish`, `series`, `terminator` (a datum label&#x27;s, mitcad#1296); a text note: `&quot;type&quot;: &quot;text&quot;`, `sheet` (0), `at`, `text`, `height` (3.5 mm) | `annotation` (its id), `annotations` (all of a series); undo step `Add dimension 3 to Drawing1`, `Add note 4 to Drawing1`, `Add 2 dimensions to Drawing1` |
-| `edit_drawing_annotation` | `drawing`, `annotation`, and what changes: `move` (`[dx, dy]`, a drag on the sheet), `slide` (`[dx, dy]`, a drag of a datum label&#x27;s triangle or a frame&#x27;s arrow: its tip slides along its pick, below; mitcad#1295), `at`, `picks` (drawn afresh), `along`, `format` (the fields that change; `null` back to the default), `tolerance` (`null`: none), `text`, `letter`, `frame`, `finish`, `line_offset`, `text_offset` (`null`: the default); a text note&#x27;s `text`, `at`, `move`, `height` | undo step `Move dimension 3 of Drawing1` (a move alone) or `Edit dimension 3 of Drawing1` |
-| `delete_drawing_annotation` | `drawing`, `annotation` or `annotations` | `deleted`; undo step `Delete annotation 3 of Drawing1` |
-
-The `drawing` query&#x27;s sheet asked for has `annotations`: each view
-annotation in its file form with `view`, `broken`, `label` (its words on
-one line: `40 ±0.1`, `Ø10 H7`, a note&#x27;s lines joined by ` / `, a datum&#x27;s
-letter, a frame&#x27;s cells joined by ` | `), `value` (a dimension&#x27;s, mm or
-radians), `measured` (a dimension&#x27;s value as the sheet writes it without
-its own texts: its prefix, value and tolerance, `40 ±0.1`, what a
-`format.replace` stands in place of; mitcad#1292), `warning` (a fit code out of range, a datum referred to that no
-label has), `box` (on the sheet), or `error`; then the text notes
-(`&quot;type&quot;: &quot;text&quot;`, `text`, `at`, `box`). Views list `center_marks`,
-`retrieved_dimensions` and their annotations&#x27; ids. Groups: `dimension`
-(`id` `A3`), `center-mark`, `note`, `datum`, `feature-control-frame`,
-`surface-finish`, `retrieved-dimension`. The export draws them and counts
-the dimensions in its `dimensions`.
-
-Files: a view&#x27;s `annotations` (`id`, `type`, `picks`, `along`,
-`line_offset`, `text_offset`, `at`, `format`, `tolerance`, `text`,
-`letter`, `frame`, `finish`), `center_marks`, `retrieved_dimensions`; a
-sheet&#x27;s `notes` (`id`, `text`, `at`, `height`); left out when empty or
-off. Ids are unique among a drawing&#x27;s annotations and notes; a drawing&#x27;s
-datum letters too. A component&#x27;s copy maps its drawings&#x27; picks (bodies,
-occurrences, the features in edge and face names).
-
-## Tables on drawing views
-
-The `drawing` query&#x27;s entry of a table has `columns` (shown), `available`
-(`column` and `header`: its type&#x27;s own and a parts list&#x27;s property
-columns shown), `sort`, `rows` (how many), a parts list&#x27;s
-`empty_columns` (its shown `part_number` and `description` columns
-that have an empty cell, for the panel&#x27;s hint, mitcad#2138) and `label`: a hole table&#x27;s
-rows&#x27; cells (`A1 20 15 Ø6.6 THRU -; A2 60 5 Ø6.6 THRU -`, `no holes`),
-a parts list&#x27;s numbers, names and quantities (`1 Pin x1; 2 Plate x2`,
-`no components`), a balloon&#x27;s number. Groups: `hole-table` (its title,
-cells, tags at their holes and its origin&#x27;s cross), `parts-list`,
-`balloon`, each `A&lt;id&gt;`; the export writes them (PDF, SVG, DXF). File ›
-Export Drawing keeps its own sheet-wide hole table (`annotations`&#x27;
-`hole_table`: every orthographic view&#x27;s holes, tagged per view), which
-is not one of these.
-
-## Drawing defaults, sketches, patterns and turned views
-
-**Lines, arcs and texts outside the model.** `add_drawing_annotation`
-takes `&quot;type&quot;: &quot;line&quot;` (`points`: its two ends), `&quot;arc&quot;` (`points`: its
+numbers them in the title block (<code>A3 1/2</code>).</p>
+<p>The <code>drawing</code> query (<code>drawing</code>, <code>sheet</code> (0), <code>geometry</code> (true), <code>title</code>,
+<code>cached</code> (false)) gives the drawing's <code>sheets</code>, each with <code>name</code>, <code>size</code>, <code>orientation</code>,
+<code>projection</code>, <code>width</code>, <code>height</code>, <code>title_block</code>, <code>units</code>, <code>annotations</code> and
+<code>views</code>: <code>id</code>, <code>type</code>, <code>parent</code>, <code>place</code>, <code>scale</code> and <code>scale_text</code>,
+<code>own_scale</code>, <code>automatic_scale</code> (what it would be without its own: its
+parent's, twice that for a detail, 1:1 for a base view), <code>style</code>,
+<code>own_style</code>, <code>label</code>, <code>aligned</code> (<code>&quot;x&quot;</code>, <code>&quot;y&quot;</code> or null), <code>breaks</code>, and a
+base view's <code>direction</code> and <code>subject</code>, a projected view's <code>side</code>, a
+section's <code>letter</code>, <code>hatch</code> and <code>span</code>, a detail's <code>letter</code> and <code>circle</code>
+(<code>center</code> and <code>radius</code> on the sheet). The sheet asked for is drawn: each
+view's <code>box</code> on the sheet (null when it shows nothing), a base view's
+<code>warnings</code> (the recorded bodies and occurrences that are gone, the rest
+drawn, mitcad#1293), or <code>error</code> (why
+it is not drawn: <code>the body F9.b0 is gone</code> when nothing of its subject is
+left, <code>the occurrence O3 is gone</code>,
+<code>its parent, view 2, is not drawn</code>, a kernel failure) with <code>broken</code> and
+a 30 mm <code>box</code> about its place, so that it can be picked and deleted; the
+sheet's <code>scale</code> (the first base view's) and <code>warnings</code>, and
+with <code>geometry</code> its <code>groups</code> as the export writes them (<code>class</code>, <code>id</code>,
+<code>items</code>: <code>{&quot;line&quot;: [a, b], &quot;pen&quot;}</code>, <code>{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;end&quot;}, &quot;pen&quot;}</code>, <code>{&quot;polyline&quot;: points, &quot;closed&quot;, &quot;pen&quot;}</code>,
+<code>{&quot;fill&quot;: points}</code>, <code>{&quot;shade&quot;: points, &quot;grey&quot;}</code>, <code>{&quot;text&quot;, &quot;at&quot;, &quot;height&quot;, &quot;angle&quot;, &quot;anchor&quot;}</code>; pens <code>thick</code>, <code>extra_thick</code>, <code>thin</code>,
+<code>hidden</code>, <code>hatch</code>, <code>chain</code>, <code>frame</code>, and for lines and arcs drawn by
+hand <code>dashed_thick</code>, <code>dashed_extra_thick</code>, <code>chain_thick</code>,
+<code>chain_extra_thick</code>, mitcad#1447) and <code>pens</code>, the writers' widths and
+dashes of those pens in sheet millimetres (<code>{&quot;thick&quot;: {&quot;width&quot;: 0.35, &quot;dashes&quot;: []}, &quot;extra_thick&quot;: {&quot;width&quot;: 0.7, …}, …}</code>, mitcad#1112 and
+mitcad#1402: the application draws the sheet with them). Groups: <code>view</code> (<code>id</code> <code>view-front</code>, … by its direction,
+<code>view-section</code>, <code>view-detail</code>, else <code>view-V&lt;id&gt;</code>), <code>view-label</code>,
+<code>section-line</code>, <code>detail-circle</code>, the automatic annotations' groups,
+<code>frame</code>, <code>title-block</code>. Each view drawn names the <code>group</code> of its lines
+(<code>view-front</code>, mitcad#1997: the application draws them scaled while a
+new scale is worked out).</p>
+<h2>Annotations on drawing views</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_drawing_annotation</code></td>
+<td><code>drawing</code>, <code>view</code>, <code>type</code> (below), <code>picks</code> (picks or sheet points), <code>along</code>, <code>at</code> (a sheet point: a dimension's line and text there, a leader's text, a symbol), <code>format</code>, <code>tolerance</code>, <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>series</code>, <code>terminator</code> (a datum label's, mitcad#1296); a text note: <code>&quot;type&quot;: &quot;text&quot;</code>, <code>sheet</code> (0), <code>at</code>, <code>text</code>, <code>height</code> (3.5 mm)</td>
+<td><code>annotation</code> (its id), <code>annotations</code> (all of a series); undo step <code>Add dimension 3 to Drawing1</code>, <code>Add note 4 to Drawing1</code>, <code>Add 2 dimensions to Drawing1</code></td>
+</tr>
+<tr>
+<td><code>edit_drawing_annotation</code></td>
+<td><code>drawing</code>, <code>annotation</code>, and what changes: <code>move</code> (<code>[dx, dy]</code>, a drag on the sheet), <code>slide</code> (<code>[dx, dy]</code>, a drag of a datum label's triangle or a frame's arrow: its tip slides along its pick, below; mitcad#1295), <code>at</code>, <code>picks</code> (drawn afresh), <code>along</code>, <code>format</code> (the fields that change; <code>null</code> back to the default), <code>tolerance</code> (<code>null</code>: none), <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>line_offset</code>, <code>text_offset</code> (<code>null</code>: the default); a text note's <code>text</code>, <code>at</code>, <code>move</code>, <code>height</code></td>
+<td>undo step <code>Move dimension 3 of Drawing1</code> (a move alone) or <code>Edit dimension 3 of Drawing1</code></td>
+</tr>
+<tr>
+<td><code>delete_drawing_annotation</code></td>
+<td><code>drawing</code>, <code>annotation</code> or <code>annotations</code></td>
+<td><code>deleted</code>; undo step <code>Delete annotation 3 of Drawing1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>drawing</code> query's sheet asked for has <code>annotations</code>: each view
+annotation in its file form with <code>view</code>, <code>broken</code>, <code>label</code> (its words on
+one line: <code>40 ±0.1</code>, <code>Ø10 H7</code>, a note's lines joined by <code>/</code>, a datum's
+letter, a frame's cells joined by <code>|</code>), <code>value</code> (a dimension's, mm or
+radians), <code>measured</code> (a dimension's value as the sheet writes it without
+its own texts: its prefix, value and tolerance, <code>40 ±0.1</code>, what a
+<code>format.replace</code> stands in place of; mitcad#1292), <code>warning</code> (a fit code out of range, a datum referred to that no
+label has), <code>box</code> (on the sheet), or <code>error</code>; then the text notes
+(<code>&quot;type&quot;: &quot;text&quot;</code>, <code>text</code>, <code>at</code>, <code>box</code>). Views list <code>center_marks</code>,
+<code>retrieved_dimensions</code> and their annotations' ids. Groups: <code>dimension</code>
+(<code>id</code> <code>A3</code>), <code>center-mark</code>, <code>note</code>, <code>datum</code>, <code>feature-control-frame</code>,
+<code>surface-finish</code>, <code>retrieved-dimension</code>. The export draws them and counts
+the dimensions in its <code>dimensions</code>.</p>
+<p>Files: a view's <code>annotations</code> (<code>id</code>, <code>type</code>, <code>picks</code>, <code>along</code>,
+<code>line_offset</code>, <code>text_offset</code>, <code>at</code>, <code>format</code>, <code>tolerance</code>, <code>text</code>,
+<code>letter</code>, <code>frame</code>, <code>finish</code>), <code>center_marks</code>, <code>retrieved_dimensions</code>; a
+sheet's <code>notes</code> (<code>id</code>, <code>text</code>, <code>at</code>, <code>height</code>); left out when empty or
+off. Ids are unique among a drawing's annotations and notes; a drawing's
+datum letters too. A component's copy maps its drawings' picks (bodies,
+occurrences, the features in edge and face names).</p>
+<h2>Tables on drawing views</h2>
+<p>The <code>drawing</code> query's entry of a table has <code>columns</code> (shown), <code>available</code>
+(<code>column</code> and <code>header</code>: its type's own and a parts list's property
+columns shown), <code>sort</code>, <code>rows</code> (how many), a parts list's
+<code>empty_columns</code> (its shown <code>part_number</code> and <code>description</code> columns
+that have an empty cell, for the panel's hint, mitcad#2138) and <code>label</code>: a hole table's
+rows' cells (<code>A1 20 15 Ø6.6 THRU -; A2 60 5 Ø6.6 THRU -</code>, <code>no holes</code>),
+a parts list's numbers, names and quantities (<code>1 Pin x1; 2 Plate x2</code>,
+<code>no components</code>), a balloon's number. Groups: <code>hole-table</code> (its title,
+cells, tags at their holes and its origin's cross), <code>parts-list</code>,
+<code>balloon</code>, each <code>A&lt;id&gt;</code>; the export writes them (PDF, SVG, DXF). File ›
+Export Drawing keeps its own sheet-wide hole table (<code>annotations</code>'
+<code>hole_table</code>: every orthographic view's holes, tagged per view), which
+is not one of these.</p>
+<h2>Drawing defaults, sketches, patterns and turned views</h2>
+<p><strong>Lines, arcs and texts outside the model.</strong> <code>add_drawing_annotation</code>
+takes <code>&quot;type&quot;: &quot;line&quot;</code> (<code>points</code>: its two ends), <code>&quot;arc&quot;</code> (<code>points</code>: its
 centre, its start and its end, counter-clockwise from the start; an end
-the way the start lies makes a whole circle) and `&quot;text&quot;` with a `view`
-(`at`, `text`, `height`), each with `pen` (`thin` (default), `thick`,
-`extra_thick` (0.7 mm, ISO 128&#x27;s extra wide line, mitcad#1402), `hidden`,
-`chain`; not a text&#x27;s) and, instead of a view, a `sheet` (0):
+the way the start lies makes a whole circle) and <code>&quot;text&quot;</code> with a <code>view</code>
+(<code>at</code>, <code>text</code>, <code>height</code>), each with <code>pen</code> (<code>thin</code> (default), <code>thick</code>,
+<code>extra_thick</code> (0.7 mm, ISO 128's extra wide line, mitcad#1402), <code>hidden</code>,
+<code>chain</code>; not a text's) and, instead of a view, a <code>sheet</code> (0):
 points are sheet millimetres. On the sheet they are kept in sheet
 millimetres (a text on the sheet is a text note); in a view in its
-coordinates (model millimetres in the view&#x27;s plane), so that they move,
+coordinates (model millimetres in the view's plane), so that they move,
 scale and turn with the view; they pick nothing of the model and follow
-nothing else. Their ids are the drawing&#x27;s annotation ids:
-`edit_drawing_annotation` takes `points` (as when added), `pen`, `text`,
-`height`, `at` (a text&#x27;s place) and `move` (a drag on the sheet), undo
-steps `Add line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6
-of Drawing1`; `delete_drawing_annotation` deletes them, and a view&#x27;s
-deletion takes its own along. The `drawing` query lists them among the
-sheet&#x27;s `annotations` in their file form (`type`, `id`, `from` and `to`;
-`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;
-`pen`) with `view` (null on the sheet), `label` (a text&#x27;s lines joined by
-` / `, else `line` or `arc`) and `box`; a view lists their ids under
-`sketch`. Group: `sketch` (`A&lt;id&gt;`). Files: a sheet&#x27;s and a view&#x27;s
-`sketch`, left out when empty. Refused: other annotations&#x27; fields on
+nothing else. Their ids are the drawing's annotation ids:
+<code>edit_drawing_annotation</code> takes <code>points</code> (as when added), <code>pen</code>, <code>text</code>,
+<code>height</code>, <code>at</code> (a text's place) and <code>move</code> (a drag on the sheet), undo
+steps <code>Add line 4 to Drawing1</code>, <code>Move arc 5 of Drawing1</code>, <code>Edit text 6 of Drawing1</code>; <code>delete_drawing_annotation</code> deletes them, and a view's
+deletion takes its own along. The <code>drawing</code> query lists them among the
+sheet's <code>annotations</code> in their file form (<code>type</code>, <code>id</code>, <code>from</code> and <code>to</code>;
+<code>center</code>, <code>radius</code>, <code>start</code>, <code>end</code> in radians; <code>text</code>, <code>at</code>, <code>height</code>;
+<code>pen</code>) with <code>view</code> (null on the sheet), <code>label</code> (a text's lines joined by
+<code>/</code>, else <code>line</code> or <code>arc</code>) and <code>box</code>; a view lists their ids under
+<code>sketch</code>. Group: <code>sketch</code> (<code>A&lt;id&gt;</code>). Files: a sheet's and a view's
+<code>sketch</code>, left out when empty. Refused: other annotations' fields on
 them, a line of no length, an arc of no size or turning backwards, a
-text without its text or place, a pen for a text, `points` or `pen` for
-other annotations, a text in a sheet&#x27;s `sketch` in a file.
+text without its text or place, a pen for a text, <code>points</code> or <code>pen</code> for
+other annotations, a text in a sheet's <code>sketch</code> in a file.</p>
+<h2>Notices</h2>
+<ul>
+<li><strong>Annotations.</strong> A broken annotation is a warning: its entry in the
+<code>annotations</code> and <code>drawing</code> queries has <code>level</code> <code>warning</code> and a
+<code>notices</code> entry about it, its <code>error</code> the reason as before; one laid out
+with a caveat (<code>warning</code>) likewise.</li>
+</ul>
+<h2>The model's items in drawing views</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drawing_model_items</code></td>
+<td><code>drawing</code>, <code>sheet</code> (0), <code>views</code> (ids; all the sheet's when left out or empty), <code>sketch_dimensions</code>, <code>model_annotations</code> (each <code>true</code> when left out: switched on; <code>false</code> leaves it as it is)</td>
+<td><code>views</code> (those acted on), <code>switched</code> (those that changed); one undo step <code>Model Items on Sheet1 of Drawing1</code>, none when nothing changes; refused for a cut sheet, a view the sheet has not, and both <code>false</code></td>
+</tr>
+<tr>
+<td><code>keep_drawing_model_items</code></td>
+<td><code>drawing</code>, <code>view</code>, <code>names</code> (the model annotations the view draws; all of them when left out)</td>
+<td><code>annotations</code> (the new ids), <code>kept</code>; one undo step <code>Keep Offset1 in Drawing1</code>, <code>Keep 3 model annotations in Drawing1</code></td>
+</tr>
+</tbody>
+</table>
+<h2>The eyes of a component's folders</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_folder_visible</code></td>
+<td><code>component</code> (an id such as <code>C1</code> or a component's name; left out: the root, <code>C0</code>), <code>folder</code> (<code>bodies</code>, <code>sketches</code>, <code>construction</code>, or the root's <code>annotations</code>, mitcad#2041), <code>visible</code></td>
+<td>undo step <code>Hide Sketches</code> / <code>Show Bodies</code> / <code>Hide Construction</code> / <code>Hide Annotations</code> unless nothing changes; nothing recomputed; a component that is not there is refused, and <code>annotations</code> of another component than the root (<code>only the root has an Annotations folder</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><code>annotations</code> (mitcad#2041): the root's Annotations folder in the
+Browser, which holds all the design's annotations (the <code>annotations</code>
+query's). Hidden, the application draws none of them in the view and
+none can be picked there; each one's own light bulb
+(<code>set_measurement_visible</code>, <code>edit_annotation</code>'s <code>visible</code>) stays as it
+is and can still be changed, and the <code>annotations</code> query lists them
+with their own <code>visible</code> as before. A drawing brings in the annotations
+by their own light bulbs (<code>drawing_model_items</code>), as a hidden Bodies
+folder leaves a drawing's bodies as they are. Kept in the file as
+<code>&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}</code>.</p>
+</li>
+<li>
+<p>The <code>document</code> query's <code>display</code> has <code>&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}</code>
+(true: shown; <code>annotations</code> only in the root's) for each component with
+a hidden folder (left out while every folder is shown).</p>
+</li>
+</ul>
+</div></details>
+</main>
 
-## Notices
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
 
-- **Annotations.** A broken annotation is a warning: its entry in the
-  `annotations` and `drawing` queries has `level` `warning` and a
-  `notices` entry about it, its `error` the reason as before; one laid out
-  with a caveat (`warning`) likewise.
-
-## The model&#x27;s items in drawing views
-
-| Command | Fields | Result |
-|---|---|---|
-| `drawing_model_items` | `drawing`, `sheet` (0), `views` (ids; all the sheet&#x27;s when left out or empty), `sketch_dimensions`, `model_annotations` (each `true` when left out: switched on; `false` leaves it as it is) | `views` (those acted on), `switched` (those that changed); one undo step `Model Items on Sheet1 of Drawing1`, none when nothing changes; refused for a cut sheet, a view the sheet has not, and both `false` |
-| `keep_drawing_model_items` | `drawing`, `view`, `names` (the model annotations the view draws; all of them when left out) | `annotations` (the new ids), `kept`; one undo step `Keep Offset1 in Drawing1`, `Keep 3 model annotations in Drawing1` |
-
-## The eyes of a component&#x27;s folders
-
-| Command | Fields | Result |
-|---|---|---|
-| `set_folder_visible` | `component` (an id such as `C1` or a component&#x27;s name; left out: the root, `C0`), `folder` (`bodies`, `sketches`, `construction`, or the root&#x27;s `annotations`, mitcad#2041), `visible` | undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` unless nothing changes; nothing recomputed; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`) |
-
-- `annotations` (mitcad#2041): the root&#x27;s Annotations folder in the
-  Browser, which holds all the design&#x27;s annotations (the `annotations`
-  query&#x27;s). Hidden, the application draws none of them in the view and
-  none can be picked there; each one&#x27;s own light bulb
-  (`set_measurement_visible`, `edit_annotation`&#x27;s `visible`) stays as it
-  is and can still be changed, and the `annotations` query lists them
-  with their own `visible` as before. A drawing brings in the annotations
-  by their own light bulbs (`drawing_model_items`), as a hidden Bodies
-  folder leaves a drawing&#x27;s bodies as they are. Kept in the file as
-  `&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}`.
-
-- The `document` query&#x27;s `display` has `&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;:
-  bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}`
-  (true: shown; `annotations` only in the root&#x27;s) for each component with
-  a hidden folder (left out while every folder is shown).
-</pre></details></body></html>
+  </body>
+</html>

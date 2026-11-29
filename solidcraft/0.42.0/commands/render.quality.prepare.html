@@ -1,11 +1,152 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>render.quality.prepare — 0.42.0</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.quality.prepare.json">Raw command JSON</a></nav><h1>Review Fixed Sampling Budget</h1><p><code>render.quality.prepare</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>id: Q-*; variant:fixed_samples_png for the existing GPU projection, or cpu_progressive_png for Q-001/002/003 CPU cost budgets; acknowledge_omissions:true. Optional cpu:{minimum_budget:compact|studio|workstation,adaptive?:captured AdaptiveSampling} selects the smallest existing profile admitting pilots plus production without lowering minimum_budget. CPU budgets use authored sizes, 16/32/64 production samples and seed21026; preserve transport depth, denoise, optics and effects. Read-only numerical projections, not convergence/time guarantees or complete quality acceptance. Never switches executor, adopts fixed CPU sampling or mutates a shot.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.quality.prepare.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>render.quality.prepare — 0.42.0 – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/render.quality.prepare.html" itemprop="url" />
+
+<meta property="og:title" content="render.quality.prepare — 0.42.0">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/render.quality.prepare.html"><meta property="article:section" content="solidcraft">
+
+
+
+
+	<meta itemprop="name" content="render.quality.prepare — 0.42.0">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="render.quality.prepare — 0.42.0">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <article class="api-detail"><nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">Solidcraft</a> / <a href="../">0.42.0</a> / render</nav><h1><code>render.quality.prepare</code></h1><p class="api-subtitle">Work out the GPU path tracer&#x27;s fixed sampling budget for a quality profile: the image size,
+samples, depth and seed it asks for. Nothing is saved, and the design doesn&#x27;t change. A
+profile the GPU path tracer can&#x27;t meet whole is refused, never silently reduced.</p><div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div><p class="source-links"><a href="../describe/render.quality.prepare.json">Exact engine.describe JSON</a> · <a href="render.quality.prepare.json">Registry JSON</a></p><section class="api-section" id="input"><h2>Input JSON Schema</h2><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>acknowledge_omissions</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Agree that the budget leaves out what the profile asks for beyond a fixed budget (see<br>`omitted` in the reply). Required as true.</td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The quality profile: `Q-` and its number, as `render.library.list` with `kind: quality`<br>gives it.</td></tr><tr><td><code>variant</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>`fixed_samples_png` for GPU or `cpu_progressive_png` for CPU cost budgets.<div class="field-notes">Values: <code>&quot;fixed_samples_png&quot;</code>, <code>&quot;cpu_progressive_png&quot;</code></div></td></tr><tr><td><code>cpu</code><br><span class="optional-badge">Not required here</span></td><td><code>CpuQuality | null</code></td><td>Optional CPU budget/adaptive context; refused for the GPU variant.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>CpuQuality</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>null</code></span> </li></ul></details></td></tr></tbody></table></div><details class="api-disclosure"><summary>Referenced types (1)</summary><h3><code>CpuQuality</code></h3><p><code>object</code></p><p>CPU quality context, deserialized with the renderer&#x27;s original field types.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>adaptive</code><br><span class="optional-badge">Not required here</span></td><td><code>null | object</code></td><td><div class="field-notes">Default: <code>null</code></div><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>null</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>absolute_error</code> <span class="nested-type"><code>number</code></span> </li><li><code>coverage_error</code> <span class="nested-type"><code>number</code></span> </li><li><code>min_samples</code> <span class="nested-type"><code>integer</code></span> </li><li><code>pilot_samples</code> <span class="nested-type"><code>integer</code></span> </li><li><code>relative_error</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>minimum_budget</code><br><span class="optional-badge">Not required here</span></td><td><code>string</code></td><td><div class="field-notes">Default: <code>&quot;compact&quot;</code><br>Values: <code>&quot;compact&quot;</code>, <code>&quot;studio&quot;</code>, <code>&quot;workstation&quot;</code></div></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Input JSON Schema (JSON)</summary><pre>{
   &quot;$defs&quot;: {
     &quot;CpuQuality&quot;: {
       &quot;additionalProperties&quot;: false,
@@ -96,7 +237,7 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
   ],
   &quot;title&quot;: &quot;QualityParams&quot;,
   &quot;type&quot;: &quot;object&quot;
-}</pre><h3>Output JSON Schema</h3><pre>{
+}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><section class="api-section" id="output"><h2>Output JSON Schema</h2><p>Both quality command projections; each serialized branch retains its existing fields.</p><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>QualityPlan</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>CpuQualityPlan</code></span> </li></ul><details class="api-disclosure"><summary>Referenced types (7)</summary><h3><code>CpuProgressive</code></h3><p><code>object</code></p><p></p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>samples_per_pixel</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr><tr><td><code>seed</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr></tbody></table></div><h3><code>CpuQualityContext</code></h3><p><code>object</code></p><p></p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>adaptive</code><br><span class="required-badge">Required</span></td><td><code>null | object</code></td><td><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>anyOf 1</code> <span class="nested-type"><code>null</code></span> </li><li><code>anyOf 2</code> <span class="nested-type"><code>object</code></span> <ul class="schema-tree"><li><code>absolute_error</code> <span class="nested-type"><code>number</code></span> </li><li><code>coverage_error</code> <span class="nested-type"><code>number</code></span> </li><li><code>min_samples</code> <span class="nested-type"><code>integer</code></span> </li><li><code>pilot_samples</code> <span class="nested-type"><code>integer</code></span> </li><li><code>relative_error</code> <span class="nested-type"><code>number</code></span> </li></ul></li></ul></details></td></tr><tr><td><code>minimum_budget</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td><div class="field-notes">Values: <code>&quot;compact&quot;</code>, <code>&quot;studio&quot;</code>, <code>&quot;workstation&quot;</code></div></td></tr></tbody></table></div><h3><code>CpuQualityOptions</code></h3><p><code>object</code></p><p></p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>budget</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td><div class="field-notes">Values: <code>&quot;compact&quot;</code>, <code>&quot;studio&quot;</code>, <code>&quot;workstation&quot;</code></div></td></tr><tr><td><code>progressive</code><br><span class="required-badge">Required</span></td><td><code>CpuProgressive</code></td><td></td></tr></tbody></table></div><h3><code>CpuQualityPlan</code></h3><p><code>object</code></p><p></p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>changed_fields</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>cpu_context</code><br><span class="required-badge">Required</span></td><td><code>CpuQualityContext</code></td><td></td></tr><tr><td><code>cpu_options</code><br><span class="required-badge">Required</span></td><td><code>CpuQualityOptions</code></td><td></td></tr><tr><td><code>document_changed</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td></td></tr><tr><td><code>omitted</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>preserves</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>requires_progressive</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>revision</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>settings</code><br><span class="required-badge">Required</span></td><td><code>QualitySize</code></td><td></td></tr><tr><td><code>source</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td></td></tr><tr><td><code>source_unchanged</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td></td></tr><tr><td><code>status</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>variant</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td></td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td><details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><h3><code>QualityOptions</code></h3><p><code>object</code></p><p>The GPU path tracer&#x27;s options of a quality budget.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>denoise</code><br><span class="required-badge">Required</span></td><td><code>boolean | null</code></td><td>Whether the profile asks for denoising; `null` when it doesn&#x27;t say.</td></tr><tr><td><code>max_depth</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The most bounces a path takes: 1 to 16.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr><tr><td><code>samples</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>Samples per pixel: 1 to 4096.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr><tr><td><code>seed</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr></tbody></table></div><h3><code>QualityPlan</code></h3><p><code>object</code></p><p>What `render.quality.prepare` returns: the fixed budget, to give to the render commands.</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>document_changed</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Always false.</td></tr><tr><td><code>gpu_options</code><br><span class="required-badge">Required</span></td><td><code>QualityOptions</code></td><td>The GPU path tracer&#x27;s options the budget sets.</td></tr><tr><td><code>id</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>The quality profile.</td></tr><tr><td><code>name</code><br><span class="required-badge">Required</span></td><td><code>string | null</code></td><td>Its name.</td></tr><tr><td><code>omitted</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>What the profile asks for that a fixed budget leaves out.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>preserves</code><br><span class="required-badge">Required</span></td><td><code>array&lt;string&gt;</code></td><td>What the budget keeps as the setup has it.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr><tr><td><code>revision</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td>The design&#x27;s revision when the budget was prepared.<div class="field-notes">minimum: <code>0</code><br>format: <code>uint64</code></div></td></tr><tr><td><code>settings</code><br><span class="required-badge">Required</span></td><td><code>QualitySize</code></td><td>The render setup fields the budget sets.</td></tr><tr><td><code>source</code><br><span class="required-badge">Required</span></td><td><code>object</code></td><td>The quality profile as its catalog holds it, unchanged.</td></tr><tr><td><code>source_unchanged</code><br><span class="required-badge">Required</span></td><td><code>boolean</code></td><td>Always true: the profile itself isn&#x27;t changed.</td></tr><tr><td><code>status</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Always `fixed_budget_projection_not_full_quality_profile`.</td></tr><tr><td><code>variant</code><br><span class="required-badge">Required</span></td><td><code>string</code></td><td>Always `fixed_samples_png`.</td></tr><tr><td><code>param_warnings</code><br><span class="optional-badge">Not required here</span></td><td><code>array&lt;string&gt;</code></td><td>In the warn parameter-check mode: what the call&#x27;s parameters got wrong.<details class="nested-schema"><summary>Structure</summary><ul class="schema-tree"><li><code>Array item</code> <span class="nested-type"><code>string</code></span> </li></ul></details></td></tr></tbody></table></div><h3><code>QualitySize</code></h3><p><code>object</code></p><p>The image size of a quality budget (pixels).</p><div class="table-scroll"><table class="field-table"><thead><tr><th>Field</th><th>Type</th><th>Description / constraints</th></tr></thead><tbody><tr><td><code>height</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr><tr><td><code>width</code><br><span class="required-badge">Required</span></td><td><code>integer</code></td><td><div class="field-notes">minimum: <code>0</code><br>format: <code>uint32</code></div></td></tr></tbody></table></div></details><details class="api-disclosure raw-schema"><summary>Exact Output JSON Schema (JSON)</summary><pre>{
   &quot;$defs&quot;: {
     &quot;CpuProgressive&quot;: {
       &quot;properties&quot;: {
@@ -429,4 +570,13 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
   ],
   &quot;description&quot;: &quot;Both quality command projections; each serialized branch retains its existing fields.&quot;,
   &quot;title&quot;: &quot;QualityResult&quot;
-}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/render.quality.prepare.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.quality.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.quality.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.quality.prepare.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.quality.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+}</pre></details><p class="schema-note"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section><details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary><pre>id: Q-*; variant:fixed_samples_png for the existing GPU projection, or cpu_progressive_png for Q-001/002/003 CPU cost budgets; acknowledge_omissions:true. Optional cpu:{minimum_budget:compact|studio|workstation,adaptive?:captured AdaptiveSampling} selects the smallest existing profile admitting pilots plus production without lowering minimum_budget. CPU budgets use authored sizes, 16/32/64 production samples and seed21026; preserve transport depth, denoise, optics and effects. Read-only numerical projections, not convergence/time guarantees or complete quality acceptance. Never switches executor, adopts fixed CPU sampling or mutates a shot.</pre><p><a href="render.quality.prepare.json">Raw command JSON</a></p><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table></details><div id="history"><h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p><table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody><tr><td><a href="../../0.50.0/commands/render.quality.prepare.html">0.50.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.49.0/commands/render.quality.prepare.html">0.49.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.48.1/commands/render.quality.prepare.html">0.48.1</a></td><td>unchanged</td><td>output: modified</td></tr><tr><td><a href="../../0.45.0/commands/render.quality.prepare.html">0.45.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td><a href="../../0.43.0/commands/render.quality.prepare.html">0.43.0</a></td><td>unchanged</td><td>unchanged</td></tr><tr><td>0.42.0 (current)</td><td>baseline</td><td>not compared</td></tr></tbody></table><details class="api-disclosure"><summary>Other available versions</summary><ul><li><a href="../../0.43.0/commands/render.quality.prepare.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.quality.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.quality.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.quality.prepare.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.quality.prepare.html">0.50.0</a></li></ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

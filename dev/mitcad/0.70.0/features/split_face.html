@@ -1,48 +1,181 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad split_face</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="split_face.json">Native JSON</a></nav><h1>split_face</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;split_body&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;tool&quot;: &quot;yz&quot;, &quot;offset&quot;: 20, &quot;extend&quot;: true}
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad split_face – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/features/split_face.html" itemprop="url" />
+
+<meta property="og:title" content="Mitcad split_face">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/features/split_face.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="Mitcad split_face">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad split_face">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="split_face.json">Native JSON</a></nav><h1>split_face</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;split_body&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;tool&quot;: &quot;yz&quot;, &quot;offset&quot;: 20, &quot;extend&quot;: true}
 {&quot;type&quot;: &quot;split_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;tool&quot;: {&quot;sketch&quot;: &quot;F6&quot;},
- &quot;direction&quot;: [0, 0, 1], &quot;extend&quot;: true}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face
-
-These work on named faces of one body (`body`, `faces`). The plane, face,
-body or sketch curves a feature works against (`plane`, `target`, `tool`)
-is a [reference](#references-to-geometry): a plane (`&quot;yz&quot;`, `&quot;F5&quot;`, a
-fixed plane), a face `{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(…)&quot;}`, a body
-`{&quot;body&quot;: &quot;F4.b0&quot;}` or sketch curves `{&quot;sketch&quot;: &quot;F6&quot;, &quot;curves&quot;: [&quot;c1&quot;,
-&quot;c3&quot;]}`. Two fields go with it: `offset` (optional, a slot) moves a plane,
-not a face, along its normal; `direction` (split body and split face,
+ &quot;direction&quot;: [0, 0, 1], &quot;extend&quot;: true}</pre><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><h3>Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face</h3>
+<p>These work on named faces of one body (<code>body</code>, <code>faces</code>). The plane, face,
+body or sketch curves a feature works against (<code>plane</code>, <code>target</code>, <code>tool</code>)
+is a <a href="#references-to-geometry">reference</a>: a plane (<code>&quot;yz&quot;</code>, <code>&quot;F5&quot;</code>, a
+fixed plane), a face <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(…)&quot;}</code>, a body
+<code>{&quot;body&quot;: &quot;F4.b0&quot;}</code> or sketch curves <code>{&quot;sketch&quot;: &quot;F6&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c3&quot;]}</code>. Two fields go with it: <code>offset</code> (optional, a slot) moves a plane,
+not a face, along its normal; <code>direction</code> (split body and split face,
 optional) is the direction sketch curves are swept along, the sketch
-normal by default.
-
-```json
-{&quot;type&quot;: &quot;shell&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;inside&quot;: 2, &quot;outside&quot;: 0,
+normal by default.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;shell&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;inside&quot;: 2, &quot;outside&quot;: 0,
  &quot;tangent_chain&quot;: true, &quot;rounded&quot;: false}
-```
-
-Shell: the `faces` are removed (none: a closed void); the wall runs
-`inside` into and `outside` out of the surface (at least one, not
-negative). `tangent_chain` (default true) also removes faces tangent to a
-removed one; `rounded` rounds the outer corners. The outside of the wall
-keeps the face names; the inside is `&lt;shell&gt;:offset(&lt;face&gt;)` and the end
-of the wall where a removed face was `&lt;shell&gt;:offset_cap(&lt;face&gt;)`. A face
+</code></pre>
+<p>Shell: the <code>faces</code> are removed (none: a closed void); the wall runs
+<code>inside</code> into and <code>outside</code> out of the surface (at least one, not
+negative). <code>tangent_chain</code> (default true) also removes faces tangent to a
+removed one; <code>rounded</code> rounds the outer corners. The outside of the wall
+keeps the face names; the inside is <code>&lt;shell&gt;:offset(&lt;face&gt;)</code> and the end
+of the wall where a removed face was <code>&lt;shell&gt;:offset_cap(&lt;face&gt;)</code>. A face
 whose surface is only C0 continuous (a B-spline with a crease in its
 parametrisation, as imported bodies have them) is split at the creases
-first, so its wall comes in pieces (`#k`) under the face&#x27;s name. A face
-that vanishes at the wall&#x27;s thickness (a strip narrower, or a convex
+first, so its wall comes in pieces (<code>#k</code>) under the face's name. A face
+that vanishes at the wall's thickness (a strip narrower, or a convex
 rounding tighter, than the wall) has no inside face: the insides of the
-faces beside it meet (mitcad#172, the OCCT port&#x27;s patch 0100). A wall
+faces beside it meet (mitcad#172, the OCCT port's patch 0100). A wall
 the kernel cannot close (an open face ending smoothly in a kept one,
 without the tangent chain), which before came back as the body itself,
-makes the shell fail.
-
-Parts no thicker than the wall stay solid (mitcad#1233). Where the
-kernel&#x27;s thick solid (or closed offset) fails, the inside of the wall is
-the body less a cavity: the body&#x27;s inward offset with the removed faces
+makes the shell fail.</p>
+<p>Parts no thicker than the wall stay solid (mitcad#1233). Where the
+kernel's thick solid (or closed offset) fails, the inside of the wall is
+the body less a cavity: the body's inward offset with the removed faces
 moved out past the body, so that it opens through them. Left out of the
 cavity, and solid with their own faces: the part under a face no further
 from a removed face than the wall (a 2 mm flange shelled 2 or 3 mm from
@@ -55,7 +188,7 @@ the body under at least half of it, together with the faces it turns
 away from convexly (up to the concave edges where the part stands on the
 rest of the body), taken away before the offset with the faces round it
 extended over its root. Where no face round such a part can be extended
-over its root (a fin whose ends continue the body&#x27;s sides, mitcad#1240)
+over its root (a fin whose ends continue the body's sides, mitcad#1240)
 and the offset fails, the part is cut off at its root instead: the body
 is split by the surfaces the faces its thin faces stand on concavely lie
 on (each reaching past the body; several where it stands in a corner, a
@@ -63,15 +196,15 @@ whole cylinder where its root is curved, mitcad#1241), and the pieces the thin f
 unless they hold more volume than the wall times their area, are the
 whole body or hold all of a removed face. Where the offset still fails, convex roundings
 tighter than the wall (and the curved faces round them, such as a
-chamfer&#x27;s cone round a rounded corner) are taken away before it: the
+chamfer's cone round a rounded corner) are taken away before it: the
 inside of the wall runs past them. Where the cavity then comes nearer
 than the wall to a face it runs past or leaves out, the faces the
 nearest part of it is offset from go deeper by the difference, so that
 the wall keeps its thickness; where that does not help, the feature
 warns &quot;the wall is thinner than &lt;t&gt; mm beside face(s) …: down to &lt;d&gt; mm
-(&lt;t - d&gt; mm less)&quot;. A cavity that would cut into a kept face is refused. The outside keeps every face&#x27;s name; the inside is
-`&lt;shell&gt;:offset(&lt;face&gt;)` and what is left of a removed face
-`&lt;shell&gt;:offset_cap(&lt;face&gt;)`, as above. The feature warns, naming the
+(&lt;t - d&gt; mm less)&quot;. A cavity that would cut into a kept face is refused. The outside keeps every face's name; the inside is
+<code>&lt;shell&gt;:offset(&lt;face&gt;)</code> and what is left of a removed face
+<code>&lt;shell&gt;:offset_cap(&lt;face&gt;)</code>, as above. The feature warns, naming the
 named faces without an inside of the wall (the first four, then &quot;and N
 more&quot;), whichever way the shell was built: &quot;the wall does not fit under
 face(s) …; it is (the body is) left solid there&quot; where some of the face
@@ -79,171 +212,163 @@ is further than twice the wall from the inside of the wall, else &quot;the
 inside of the wall runs past face(s) …, which is (are) too small or too
 tightly curved for it to follow&quot;. Where the wall fits under no face, the
 shell fails: &quot;shell failed; the wall does not fit under faces …: nothing
-can be hollowed&quot;. A loft from a polygon to a circle, whose corners&#x27;
+can be hollowed&quot;. A loft from a polygon to a circle, whose corners'
 creases flatten to tangency at the circle, shells and offsets where the
-walls lean out towards the circle (the OCCT port&#x27;s patch 1130,
+walls lean out towards the circle (the OCCT port's patch 1130,
 mitcad#1184) and where they lean in (patch 1190, mitcad#1193). Leaning
-in, a removed end&#x27;s walls are extended to it along the corners&#x27; creases;
+in, a removed end's walls are extended to it along the corners' creases;
 the slivers, hundredths of a millimetre wide, by which the exact extended
-walls cross beside a corner are left out. With the circle&#x27;s seam on a
+walls cross beside a corner are left out. With the circle's seam on a
 side of the polygon (the loft splits that side into two faces tangent
 along the edge between them), its closed inward offsets are valid too
 (patch 1160, mitcad#1199). For a crease that flattens to tangency where
-its faces go on smoothly into a further face (a Y tube&#x27;s crotch, where the
+its faces go on smoothly into a further face (a Y tube's crotch, where the
 arms leave the common straight part), the offset keeps the branch along
-the crease alone, cut where the crease fades, each of the crease&#x27;s edges
-with its own piece, and a mirrored body&#x27;s reversed faces meet their seams
+the crease alone, cut where the crease fades, each of the crease's edges
+with its own piece, and a mirrored body's reversed faces meet their seams
 on the right side of the period (patch 2140, mitcad#2140): such a tube
 shells inside with its ends open, Sharp. After the crease is rounded, the
-rounding&#x27;s pointed ends (degenerated edges where its section vanishes) are
+rounding's pointed ends (degenerated edges where its section vanishes) are
 no apex for the offset (patch 2143), and the shell is built too. Where the
-kernel&#x27;s offset fails without saying why and the cavity cannot be built
-either, the shell fails in words instead of &quot;the geometry kernel&#x27;s offset
-raised an error&quot; (which stays in the error&#x27;s detail): &quot;shell failed; the
+kernel's offset fails without saying why and the cavity cannot be built
+either, the shell fails in words instead of &quot;the geometry kernel's offset
+raised an error&quot; (which stays in the error's detail): &quot;shell failed; the
 geometry kernel cannot offset the faces along an edge (edges) where their
 angle fades out to a smooth join at an end of it&quot;, the edges as the
-error&#x27;s places, where the body has such creases between kept faces, else
+error's places, where the body has such creases between kept faces, else
 &quot;shell failed; the geometry kernel cannot join the offsets of the faces
 into the inside of the wall at this thickness&quot;. Tests make both refuse
-with the environment variable `MITCAD_TEST_OCCT_REFUSES=shell`.
-
-```json
-{&quot;type&quot;: &quot;draft&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:side(c1[c4,c2])&quot;],
+with the environment variable <code>MITCAD_TEST_OCCT_REFUSES=shell</code>.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;draft&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:side(c1[c4,c2])&quot;],
  &quot;plane&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:start(…)&quot;}, &quot;angle&quot;: 0.0873,
  &quot;symmetric&quot;: false, &quot;angle2&quot;: null, &quot;flip&quot;: false, &quot;tangent_chain&quot;: true}
-```
-
-Draft with a fixed plane (a plane or a planar face): the faces turn about
-their intersection with it by `angle` (|a| &lt; π/2, not zero). The pull
-direction is the plane&#x27;s normal, or from a face into its material; `flip`
+</code></pre>
+<p>Draft with a fixed plane (a plane or a planar face): the faces turn about
+their intersection with it by <code>angle</code> (|a| &lt; π/2, not zero). The pull
+direction is the plane's normal, or from a face into its material; <code>flip</code>
 reverses it. A positive angle removes material on the pull side, so a
 side face drafted about the bottom face leans in towards the top.
-`symmetric` drafts both sides of the plane by `angle`, `angle2` sets the
-other side&#x27;s angle: the faces are split at the plane (pieces `#k`) and
-each side narrows away from it. Without `tangent_chain`, a face tangent
-to a drafted one is unsupported. Parting line drafts are not modelled.
-
-```json
-{&quot;type&quot;: &quot;offset_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;distance&quot;: 5}
+<code>symmetric</code> drafts both sides of the plane by <code>angle</code>, <code>angle2</code> sets the
+other side's angle: the faces are split at the plane (pieces <code>#k</code>) and
+each side narrows away from it. Without <code>tangent_chain</code>, a face tangent
+to a drafted one is unsupported. Parting line drafts are not modelled.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;offset_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;distance&quot;: 5}
 {&quot;type&quot;: &quot;delete_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F3:fillet(E{…})&quot;]}
 {&quot;type&quot;: &quot;replace_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;],
  &quot;target&quot;: {&quot;origin&quot;: [0, 0, 25], &quot;normal&quot;: [0, 0, 1]}, &quot;tangent_chain&quot;: true}
 {&quot;type&quot;: &quot;replace_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;target&quot;: {&quot;body&quot;: &quot;F4.b0&quot;}}
-```
-
-Offset face (also Press Pull on a face): the faces move along their
+</code></pre>
+<p>Offset face (also Press Pull on a face): the faces move along their
 normals, positive out of the material; the neighbouring faces extend or
 shorten along their own surfaces; the faces keep their names. A face
 that continues smoothly into a face that stays, such as one piece of a
-face split by `split_face` (mitcad#1928, mitcad#1947), moves alone, flat
+face split by <code>split_face</code> (mitcad#1928, mitcad#1947), moves alone, flat
 or curved: the chosen faces that share edges are thickened together by
 the distance along their normals, and that cell is cut from the body
 (inward) or added to it (outward). So only the chosen pieces move, never
-the rest of the faces they were cut from:
-
-- the seam becomes a step along the moved face&#x27;s normal, named
-  `&lt;feature&gt;:step(&lt;moved face&gt;)` (`#k` for several; steps in one plane
-  are one face), and the other piece stays where it is;
-- where two moved pieces meet, their new positions are extended or
-  trimmed to each other, so convex and concave corners at any angle close
-  (two pieces at a corner by `d` in: the body loses `d·(A1 + A2)` less
-  `d²·L·tan(θ/2)`, `L` the corner&#x27;s length and `θ` the angle between the
-  pieces&#x27; normals);
-- a face that stays and meets a moved piece at a sharp edge, at any
-  angle, flat or curved, extends or trims along its own surface to the
-  piece&#x27;s new position, as for whole faces (mitcad#1973): the cell&#x27;s wall
-  there is removed and the faces around it close the gap. So a pocket,
-  hole or boss inside a moved piece keeps its walls on their surfaces and
-  gets shallower or deeper by the distance. The walls are removed one
-  group (walls that share edges) at a time;
-- where the two faces turn tangent somewhere along their edge (an end of
-  a mitre between roundings, mitcad#1974), the face that stays can be
-  trimmed but not extended: past the tangent point it turns tangent to
-  the faces it blends and has no surface to extend along. Where the face
-  that stays curves towards the piece&#x27;s new position (a convex rounding
-  beside a rounding piece moved in, a concave one beside one moved out),
-  it is trimmed back along its surface to that position, up to the
-  tangent point, where the step along the piece&#x27;s tangent edge closes
-  against it, and no wall remains. Where it would have to extend (a
-  convex rounding beside a piece moved out, a concave one beside one
-  moved in), that side is a step along the piece&#x27;s normal over the whole
-  edge: a ruled face from the edge to the piece&#x27;s new position, named as
-  a step. `test_offset_split_mitre` (geometry tests) and
-  `cli.offset_split_reported` state both results.
-
-Where it cannot be built, the feature fails with the cause in words and
+the rest of the faces they were cut from:</p>
+<ul>
+<li>the seam becomes a step along the moved face's normal, named
+<code>&lt;feature&gt;:step(&lt;moved face&gt;)</code> (<code>#k</code> for several; steps in one plane
+are one face), and the other piece stays where it is;</li>
+<li>where two moved pieces meet, their new positions are extended or
+trimmed to each other, so convex and concave corners at any angle close
+(two pieces at a corner by <code>d</code> in: the body loses <code>d·(A1 + A2)</code> less
+<code>d²·L·tan(θ/2)</code>, <code>L</code> the corner's length and <code>θ</code> the angle between the
+pieces' normals);</li>
+<li>a face that stays and meets a moved piece at a sharp edge, at any
+angle, flat or curved, extends or trims along its own surface to the
+piece's new position, as for whole faces (mitcad#1973): the cell's wall
+there is removed and the faces around it close the gap. So a pocket,
+hole or boss inside a moved piece keeps its walls on their surfaces and
+gets shallower or deeper by the distance. The walls are removed one
+group (walls that share edges) at a time;</li>
+<li>where the two faces turn tangent somewhere along their edge (an end of
+a mitre between roundings, mitcad#1974), the face that stays can be
+trimmed but not extended: past the tangent point it turns tangent to
+the faces it blends and has no surface to extend along. Where the face
+that stays curves towards the piece's new position (a convex rounding
+beside a rounding piece moved in, a concave one beside one moved out),
+it is trimmed back along its surface to that position, up to the
+tangent point, where the step along the piece's tangent edge closes
+against it, and no wall remains. Where it would have to extend (a
+convex rounding beside a piece moved out, a concave one beside one
+moved in), that side is a step along the piece's normal over the whole
+edge: a ruled face from the edge to the piece's new position, named as
+a step. <code>test_offset_split_mitre</code> (geometry tests) and
+<code>cli.offset_split_reported</code> state both results.</li>
+</ul>
+<p>Where it cannot be built, the feature fails with the cause in words and
 the faces as its places: &quot;a curved face would shrink to nothing: the
 distance is as large as its radius or larger&quot;, &quot;the faces cannot be moved
 by this distance: …&quot; (the reason: a face narrower than the distance that
 would vanish, new positions that cannot be extended or trimmed to meet
-each other, …), &quot;the moved faces&#x27; new positions could not be cut into
-the body&quot; (`joined to` outward), or &quot;the faces around the moved faces
+each other, …), &quot;the moved faces' new positions could not be cut into
+the body&quot; (<code>joined to</code> outward), or &quot;the faces around the moved faces
 cannot be extended or trimmed along their surfaces to meet their new
-positions&quot;.
-
-Delete face removes the faces and extends the neighbours until they close
-the gap, failing when they cannot.
-
-Replace face replaces faces of any surface type with a target: a plane, a
+positions&quot;.</p>
+<p>Delete face removes the faces and extends the neighbours until they close
+the gap, failing when they cannot.</p>
+<p>Replace face replaces faces of any surface type with a target: a plane, a
 face of a body (any surface type; a face of the body itself works too) or
-a body (all its faces, such as a surface body; not the body itself).
-
-- The neighbours extend or shorten along their own surfaces to it; the
-  new face is `&lt;feature&gt;:replace(&lt;face&gt;)` (pieces `#k`) and the
-  neighbours keep their names.
-- Planar faces onto a plane or a planar face move there. Otherwise the
-  region between the faces and the target, closed by the neighbours
-  continued along their surfaces and by the target (when it is one face)
-  continued along its own, is added to or removed from the body;
-  B-splines continue by extrapolation, so their results are close, not
-  exact.
-- MitCad&#x27;s own rules: the target need not cover the faces&#x27; neighbourhood
-  (it is continued); a face with the target on both sides goes to the
-  nearer side (the smaller region); a region that would reach past the
-  body&#x27;s other faces does not count (`the target passes beyond the other
-  faces of the body`).
-- The tangent chain also replaces faces tangent to the replaced ones,
-  such as the straight sides of a slot with its round end; replacing only
-  the round end needs `&quot;tangent_chain&quot;: false`.
-- Other failures: `the target does not meet the body where the faces
-  are`, `the target splits the body`, `face … could not be replaced` (the
-  target does not reach all of it) and, for planar faces onto a plane,
-  `the target is perpendicular to face …`.
-
-```json
-{&quot;type&quot;: &quot;split_body&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;tool&quot;: &quot;yz&quot;, &quot;offset&quot;: 20, &quot;extend&quot;: true}
+a body (all its faces, such as a surface body; not the body itself).</p>
+<ul>
+<li>The neighbours extend or shorten along their own surfaces to it; the
+new face is <code>&lt;feature&gt;:replace(&lt;face&gt;)</code> (pieces <code>#k</code>) and the
+neighbours keep their names.</li>
+<li>Planar faces onto a plane or a planar face move there. Otherwise the
+region between the faces and the target, closed by the neighbours
+continued along their surfaces and by the target (when it is one face)
+continued along its own, is added to or removed from the body;
+B-splines continue by extrapolation, so their results are close, not
+exact.</li>
+<li>MitCad's own rules: the target need not cover the faces' neighbourhood
+(it is continued); a face with the target on both sides goes to the
+nearer side (the smaller region); a region that would reach past the
+body's other faces does not count (<code>the target passes beyond the other faces of the body</code>).</li>
+<li>The tangent chain also replaces faces tangent to the replaced ones,
+such as the straight sides of a slot with its round end; replacing only
+the round end needs <code>&quot;tangent_chain&quot;: false</code>.</li>
+<li>Other failures: <code>the target does not meet the body where the faces are</code>, <code>the target splits the body</code>, <code>face … could not be replaced</code> (the
+target does not reach all of it) and, for planar faces onto a plane,
+<code>the target is perpendicular to face …</code>.</li>
+</ul>
+<pre><code class="language-json">{&quot;type&quot;: &quot;split_body&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;tool&quot;: &quot;yz&quot;, &quot;offset&quot;: 20, &quot;extend&quot;: true}
 {&quot;type&quot;: &quot;split_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(…)&quot;], &quot;tool&quot;: {&quot;sketch&quot;: &quot;F6&quot;},
  &quot;direction&quot;: [0, 0, 1], &quot;extend&quot;: true}
-```
-
-Split body cuts each body with a plane, a face (with `extend`, the
+</code></pre>
+<p>Split body cuts each body with a plane, a face (with <code>extend</code>, the
 default, grown along its surface: planes, cylinders, cones and spheres),
 a body or sketch curves; a body the tool does not divide fails it. The
-pieces come in order along a planar tool&#x27;s normal (else in geometric
+pieces come in order along a planar tool's normal (else in geometric
 order): the first keeps the body (uid and name), the others are new
-bodies of the split (`&lt;split&gt;.b0`, …, named `Body&lt;n&gt;`); later evaluations
-keep the pieces&#x27; ids ([Body ids of a split&#x27;s pieces](#body-ids-of-a-splits-pieces)). The cut faces are
-`&lt;split&gt;:split` (`&lt;split&gt;:split(&lt;tool face&gt;)` for a face or body tool)
-and faces cut in two get `#k`. Split Face makes one face of a region that
-crosses a cylinder&#x27;s or a cone&#x27;s seam (mitcad#1853): the pieces the split
-leaves on either side of the seam are joined, every other edge kept.
-
-`more_tools` (a list of tools like `tool`) divides the bodies by further
+bodies of the split (<code>&lt;split&gt;.b0</code>, …, named <code>Body&lt;n&gt;</code>); later evaluations
+keep the pieces' ids (<a href="#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>). The cut faces are
+<code>&lt;split&gt;:split</code> (<code>&lt;split&gt;:split(&lt;tool face&gt;)</code> for a face or body tool)
+and faces cut in two get <code>#k</code>. Split Face makes one face of a region that
+crosses a cylinder's or a cone's seam (mitcad#1853): the pieces the split
+leaves on either side of the seam are joined, every other edge kept.</p>
+<p><code>more_tools</code> (a list of tools like <code>tool</code>) divides the bodies by further
 tools as well, one after another: each divides the pieces it reaches and
 leaves the others, and one that reaches none fails. The cells are those of
-all the tools at once; `offset` and `direction` belong to `tool`.
-
-A body tool, or the body of a face tool, may be a body of another
-component when `tool_links` names where it is seen, as a combine&#x27;s tools
-do ([combine](#combine)); it is read there, moved into the split&#x27;s
-coordinates and left as it is:
-
-```json
-{&quot;type&quot;: &quot;split_body&quot;, &quot;bodies&quot;: [&quot;F7.b0&quot;], &quot;tool&quot;: {&quot;body&quot;: &quot;F2.b0&quot;},
+all the tools at once; <code>offset</code> and <code>direction</code> belong to <code>tool</code>.</p>
+<p>A body tool, or the body of a face tool, may be a body of another
+component when <code>tool_links</code> names where it is seen, as a combine's tools
+do (<a href="#combine">combine</a>); it is read there, moved into the split's
+coordinates and left as it is:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;split_body&quot;, &quot;bodies&quot;: [&quot;F7.b0&quot;], &quot;tool&quot;: {&quot;body&quot;: &quot;F2.b0&quot;},
  &quot;tool_links&quot;: {&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}}
-```
+</code></pre>
+<p>Split face splits the faces along the tool (the same kinds; sketch curves
+swept along <code>direction</code>); the shape does not change and the pieces keep
+the face's name with <code>#k</code>. Every face must be split.</p>
+</div></details>
+</main>
 
-Split face splits the faces along the tool (the same kinds; sketch curves
-swept along `direction`); the shape does not change and the pieces keep
-the face&#x27;s name with `#k`. Every face must be split.
-</pre></details></body></html>
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

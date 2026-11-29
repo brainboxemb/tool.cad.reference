@@ -1,494 +1,1008 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad profiles</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="profiles.json">Native JSON</a></nav><h1>profiles</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad profiles – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/profiles.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `profiles` | `hashes`, `sketch` (optional, mitcad#1269: a sketch&#x27;s uid or name, as [Feature names are not unique](#feature-names-are-not-unique-mitcad1107) reads it; only that sketch&#x27;s regions; a name or uid no sketch has is refused), `measures` (optional, mitcad#1587: each region&#x27;s `area` and `center`; MCP asks for them), `point` (optional, `[u, v]` in sketch coordinates, mitcad#1587: only the region that holds it) | `sketch`, `sketch_name`, `region`, `consumed` (an extrude uses it), `face_bounded`: true when an implicit supporting-face boundary participates; `outline` (mitcad#2194: whether the region is in its sketch&#x27;s outline set, false for a hole&#x27;s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and `curves_cross` (true on every region of a sketch whose closed curves cross, see [The outline set](#the-outline-set-mitcad2194)); with `&quot;hashes&quot;: true` also `hash` (16 hex digits of the region&#x27;s geometry and sketch frame: the same while the profile&#x27;s face would be the same); with `&quot;measures&quot;: true` also `area` (mm², the outer loop less the holes, from sampled loops) and `center` (its centre of area, `[u, v]`) |
+<meta property="og:title" content="Mitcad profiles">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/profiles.html"><meta property="article:section" content="mitcad">
 
-### Feature definitions &gt; extrude
 
-- `profiles`: regions of one sketch, a set (see [Profile
-  selections](#profile-selections)); touching regions fuse into one body
-  (and taper as one region).
 
-- `thin` (optional): `{&quot;location&quot;: &quot;side1&quot; | &quot;center&quot; | &quot;side2&quot; | &quot;both&quot;,
-  &quot;thickness&quot;: t, &quot;thickness2&quot;: t2, &quot;side2&quot;: {&quot;location&quot;: …, &quot;thickness&quot;: …,
-  &quot;thickness2&quot;: …}, &quot;curves&quot;: &lt;curves&gt;}`: walls along the profile curves
-  instead of the regions. Side 1 lies away from the region&#x27;s material
-  (outside the outer boundary, into a hole), side 2 towards it; `both`
-  puts `thickness` on side 1 and `thickness2` (only there, and needed
-  there) on side 2 (mitcad#463). `side2` is the wall of side two of a
-  two-sided or symmetric extent when it differs.
-  - `curves` (mitcad#463): walls along these sketch curves instead,
-    `{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;], &quot;chain&quot;: false}` (a
-    [path](#paths)&#x27;s curves, any order; `chain` adds the curves joined to
-    them end to end); the extrusion then has no `profiles` (refused with
-    them). The curves make chains: runs joined end to end through points
-    where exactly two of them meet, open or closed; walls that meet or
-    cross (a T, a cross) make one solid. A closed chain walls like a
-    region&#x27;s boundary: side 1 outside the area it encloses, side 2 inside.
-    An open chain runs so that it bends to its left (with its chord it
-    encloses an area counter-clockwise about the sketch normal), a
-    straight one the way its first listed curve was drawn; side 1 lies to
-    its right, side 2 to its left (towards where it bends), and its ends
-    are square to it; corners are mitred. A wall thicker than a curve&#x27;s
-    radius on its inside, or one that folds over itself, fails.
 
-- `profile_face` (optional, mitcad#535): `{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;:
-  &quot;F2:end(r{…})&quot;}`, a planar face of a body as the profile instead of
-  `profiles`: its bounded area, holes kept, swept along its outward
-  normal (against it with `flip` or a negative distance) by
-  `Kernel::extrude_face` (`geometry/src/face_extrude.cpp`). The face is a
-  topological name found on its body at the feature&#x27;s point of the
-  timeline on every recompute (a face a sketch change renamed is found
-  again, with the warning of [renamed faces](#faces-edges-and-vertices-a-sketch-change-renamed)),
-  so an upstream edit moves or resizes the extrusion with the face; the
-  body is read in the feature&#x27;s component, and the feature depends on it
-  and on the features the name refers to. It takes every extent of
-  profiles (mitcad#2033): `distance`, `symmetric`, `to_object`,
-  `through_all` (one way or `both_sides`) and `two_sides` of any of
-  their sides, each side with its `taper` as for profiles (mitcad#541:
-  the outside grows away from the face and its holes shrink with a
-  positive taper; up to an object only along the face&#x27;s normal). Up to
-  an object: a plane, a face (its surface continued, or `chained` with
-  the faces next to it), a body (its first face reached, or `through`
-  it), a point or a line (the plane through it parallel to the face), of
-  the face&#x27;s own body or another one, moved by the side&#x27;s `offset`; the
-  face&#x27;s prism past it, trimmed where it reaches it (the caps there
-  named as the side&#x27;s far cap). The stepped block&#x27;s lower top extruded
-  `to_object` the higher top&#x27;s face with `join` fills the step: one
-  level body. Through all: past every participant body (all bodies when
-  none are listed) from the face, as for profiles (`there are no bodies
-  in the extrude direction` when none lies that way). From the face
-  (`profile_plane`) or an `offset` along its outward normal, and a
-  `direction` of its own (mitcad#541, not in the face&#x27;s plane; the
-  distances along it, a taper growing the face in its plane by
-  `d tan(taper)` at distance `d`); no `profiles`, `thin`, `surface`,
-  `curves`, `wrap`, `cut_scope` or start object (refused: `an extrusion
-  of a body face starts at the face or offset from it`, `… takes no
-  sketch profiles`, `… has no thin walls, surface, curves or wrap`, `…
-  works on the bodies of its own component, without cut_scope`). Two
-  sides built apart (a taper or a target) leave no face between them
-  (`mid(&lt;face&gt;)` only where their shapes differ). A face that is gone,
-  not planar without a `direction` (`face F3:side0 is not planar: an
-  extrusion takes a planar face …`; a curved face goes along a
-  `direction` only, as its prism, without a taper or offset), a mesh
-  body&#x27;s, or names several faces fails the feature; no other profile is
-  ever taken instead. Operations and participants as
-  above (automatic operation too). Faces: `side(&lt;edge&gt;)` from each edge of
-  the face, by the edge&#x27;s name in the body (a surface body&#x27;s free edge,
-  which has none, by its index among the face&#x27;s edges:
-  `side(2)`), `start(&lt;face&gt;)` and `end(&lt;face&gt;)` keyed by the stored face
-  reference, the caps as for profiles below:
-  `F5:side(E{F2:end(r{…})|F2:side(c1[c4,c2])})`, `F5:end(F2:end(r{…}))`.
+	<meta itemprop="name" content="Mitcad profiles">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad profiles">
 
-### Feature definitions &gt; Profile selections
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
 
-The `profiles` of extrude, revolve, sweep and helix select an area of
-their sketch (mitcad#199), the same in a preview and in the feature:
+  
 
-- A selectable area is one profile region: a face of the planar
-  arrangement of the sketch&#x27;s curves with its holes, as the application
-  shows and highlights it. Nested and overlapping shapes are separate
-  regions: squares A, B and C, each inside the one before, make the ring
-  between A and B (B its hole), the ring between B and C and the square C;
-  two overlapping shapes make each one&#x27;s own part and their overlap.
 
-- A sketch whose plane is a planar body face also uses that face&#x27;s named
-  boundary edges in the arrangement (mitcad#1138). They are transient
-  profile geometry, not sketch entities or projections. A line across the
-  face splits it; an octagon inside a circular face adds the region between
-  them. Construction curves do not split profiles, face holes stay holes,
-  and closed sketch regions outside the face remain selectable.
-  Such regions carry `&quot;face_bounded&quot;: true` in `profiles` and the `sketch`
-  query&#x27;s `regions`. Their keys use `b{&lt;edge&gt;}` for a boundary curve, for
-  example `r{b{E{F2:end(r{c2})|F2:side(c2)}}}`. A one-sided open edge
-  constructed from a sketch profile instead uses
-  `b{O{&lt;source profile face&gt;|&lt;source segment&gt;}}`, for example
-  `b{O{F2:patch(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})|c1[c4,c2]}}`
-  (mitcad#1142). This names the actual source profile segment in its
-  creating face&#x27;s namespace; a profile Patch accepts regions of one
-  sketch only. It is not an edge index, a coordinate-derived identity or
-  a fictitious pair of adjacent faces. Existing `b{E{...}}` names do not
-  change. Intersection ends use the
-  same curve names; face edges in a hole also participate in the region&#x27;s
-  key. These are ordinary profile references accepted by Extrude, Revolve
-  and the other profile consumers, including previews and joins or cuts.
-  Boundaries follow the supporting body on recompute. Redefining the
-  sketch onto another plane, or offsetting it off its face, removes them;
-  a feature using one then reports `has no profile`, rather than falling
-  back to a remaining region sharing only a sketch curve. Source-profile
-  boundary provenance follows explicit operation history and survives
-  stored results and save/reopen. Ordinary face and edge selections keep
-  their existing names; `O{...}` is a profile-boundary reference only.
-  A boundary without a usable named edge or unambiguous source-profile
-  provenance retains the sketch&#x27;s own regions and reports a warning that
-  face-bounded profiles are unavailable. History that merges distinct
-  provenance references or splits one into ambiguous boundary pieces is
-  diagnosed rather than numbered by geometry.
-  A reference whose key has no boundary curve and is not one of these
-  regions (a region of the sketch&#x27;s own curves that the face&#x27;s edges cut:
-  a design saved before they bounded profiles, or a face that changed
-  under the sketch) means the region the sketch&#x27;s curves bound by
-  themselves: it is found exactly, without a warning, not as the
-  face-bounded piece most like it (mitcad#1182).
 
-- The face&#x27;s edges and the outline a sketch got when it was made
-  (`sketch.create` with `project_face`, a projection with
-  `&quot;automatic&quot;: true`) are **automatic boundaries**: geometry the user
-  neither drew nor chose, which does not split what the user drew
-  (mitcad#2197). The sketch&#x27;s other profile curves (drawn curves, texts,
-  projections the user made) are its **own curves**, and an **own area**
-  is a region of the own curves alone, with its holes. An own area is one
-  profile region whatever automatic boundaries cross it, keyed as without
-  them: a circle across the face&#x27;s edge is one disc (`r{c5}`), a
-  rectangle reaching past the face is one region with its holes, and a
-  hole of the face inside it makes no hole in it. Outside every own area
-  the automatic boundaries bound regions as above: the face&#x27;s leftover
-  around the shapes, a region closed by drawn lines and the face&#x27;s edge,
-  the face alone. A line across the face still splits it (a line closes no
-  area), and so does an edge the user projected: a projection the user
-  made is a choice. A 3D sketch on a face follows the same rule. There is
-  no preference for it: the regions are part of the design. A reference to
-  a piece the rule before made (a key with an automatic boundary inside an
-  own area, as designs saved before mitcad#2197 have) still means that
-  piece, found exactly and without a warning, so that saved designs keep
-  their bodies; new picks take the own area. A face outline projected by
-  hand, and the outline of a design saved before the flag existed (it
-  cannot be told from a Project of the face as the sketch&#x27;s first step),
-  count as the user&#x27;s.
 
-- The selected area is the odd/even (XOR) composition of the selected
-  regions: covered by an odd number of them, it is extruded. Regions of one
-  sketch never overlap, so that is each selected region once: the outer
-  ring alone is A minus B (its hole stays a hole, it is neither filled nor
-  taken away twice), the outer ring and C are A minus B plus C (A xor B
-  xor C), all three regions are A; the two own parts of overlapping shapes
-  leave their overlap out (their xor). The order of the list does not
-  matter for the area.
 
-- The list is a set: a reference listed twice is read once (a definition
-  keeps it once), and references that find the same region (a key that
-  changed with the sketch and the current key) use it once. Neither is an
-  error; an empty list is (`no profiles selected`).
 
-- Toggling is the application&#x27;s: a click on a selected region takes its
-  entry out (every entry that finds that region; a click on one piece of
-  a region a sketch edit split takes out that piece, the reference&#x27;s
-  other pieces staying listed under their own keys, mitcad#410), a click
-  on another one adds it ([app/COMMANDS.md](../../../app/COMMANDS.md), &quot;Selection
-  inputs&quot;).
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
 
-- The `profile` query (`sketch`, `region`) gives the region a reference
-  means now: `sketch`, `region` (its current key: the same key, or the main
-  region found when the sketch changed), `regions` (the current keys of
-  every region it means, the main one first: more than one when a change
-  split it), `exact` (the key is the region&#x27;s own); null when no region
-  shares a curve with it. `profile_shape` (the bridge) draws all of them.
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
 
-### Feature definitions &gt; revolve
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
 
-- `profile_face` (optional, mitcad#539): `{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;:
-  &quot;F2:side(c1[c4,c2])&quot;}`, a planar face of a body as the profile instead
-  of `profiles`, as an extrusion&#x27;s `profile_face`: its bounded area, holes
-  kept, turned about the axis by `Kernel::revolve_face`
-  (`geometry/src/face_revolve.cpp`). The face is found by its topological
-  name on every recompute; the feature depends on its body and on the
-  features the name refers to. Extents `angle`, `full`, `symmetric` and
-  `two_sides` (as for profiles: a negative single angle turns the other
-  way, a side of nothing leaves one side); no `profiles`, `surface`,
-  `curves`, `project_axis` or `to_object` (refused: `a revolution of a
-  body face …`). A face that is gone, not planar, a mesh body&#x27;s, names
-  several faces, crosses the axis or has the axis through it fails the
-  feature; no other profile is taken instead. Faces: `side(&lt;edge&gt;)` from
-  each edge of the face off the axis (by the edge&#x27;s name in the body, an
-  edge without one by its index among the face&#x27;s edges), `start(&lt;face&gt;)`
-  and `end(&lt;face&gt;)` keyed by the stored face reference, as for profiles
-  below; a full turn has no caps.
-
-### Feature definitions &gt; sweep
-
-- `profiles`: regions of one sketch (touching regions sweep together,
-  holes stay holes). The sweep starts where the path crosses the
-  profile&#x27;s plane (the crossing nearest to the profile), or at the path&#x27;s
-  point nearest to the profile; a profile beside the path is swept as it
-  is placed against it.
-
-#### Feature definitions &gt; sweep &gt; A body face as the profile
-
-`&quot;profile_face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}` instead of
-`profiles` sweeps a planar face of a body (as an extrusion&#x27;s and a
-revolution&#x27;s `profile_face`): its bounded area with its holes, found by
-its topological name on every recompute, its plane the profile&#x27;s
-(`Kernel::face_sweep`); the body is left as it is. Faces: `side(&lt;edge&gt;)` by
-the edges&#x27; names in the body (an edge without a name by its index among
-the face&#x27;s edges), the caps `start(&lt;face&gt;)` and `end(&lt;face&gt;)` keyed by
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="profiles.json">Native JSON</a></nav><h1>profiles</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Queries</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profiles</code></td>
+<td><code>hashes</code>, <code>sketch</code> (optional, mitcad#1269: a sketch's uid or name, as <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not unique</a> reads it; only that sketch's regions; a name or uid no sketch has is refused), <code>measures</code> (optional, mitcad#1587: each region's <code>area</code> and <code>center</code>; MCP asks for them), <code>point</code> (optional, <code>[u, v]</code> in sketch coordinates, mitcad#1587: only the region that holds it)</td>
+<td><code>sketch</code>, <code>sketch_name</code>, <code>region</code>, <code>consumed</code> (an extrude uses it), <code>face_bounded</code>: true when an implicit supporting-face boundary participates; <code>outline</code> (mitcad#2194: whether the region is in its sketch's outline set, false for a hole's disc; left out for a face-bounded region and for a sketch whose closed curves cross) and <code>curves_cross</code> (true on every region of a sketch whose closed curves cross, see <a href="#the-outline-set-mitcad2194">The outline set</a>); with <code>&quot;hashes&quot;: true</code> also <code>hash</code> (16 hex digits of the region's geometry and sketch frame: the same while the profile's face would be the same); with <code>&quot;measures&quot;: true</code> also <code>area</code> (mm², the outer loop less the holes, from sampled loops) and <code>center</code> (its centre of area, <code>[u, v]</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Feature definitions &gt; extrude</h3>
+<ul>
+<li>
+<p><code>profiles</code>: regions of one sketch, a set (see <a href="#profile-selections">Profile
+selections</a>); touching regions fuse into one body
+(and taper as one region).</p>
+</li>
+<li>
+<p><code>thin</code> (optional): <code>{&quot;location&quot;: &quot;side1&quot; | &quot;center&quot; | &quot;side2&quot; | &quot;both&quot;, &quot;thickness&quot;: t, &quot;thickness2&quot;: t2, &quot;side2&quot;: {&quot;location&quot;: …, &quot;thickness&quot;: …, &quot;thickness2&quot;: …}, &quot;curves&quot;: &lt;curves&gt;}</code>: walls along the profile curves
+instead of the regions. Side 1 lies away from the region's material
+(outside the outer boundary, into a hole), side 2 towards it; <code>both</code>
+puts <code>thickness</code> on side 1 and <code>thickness2</code> (only there, and needed
+there) on side 2 (mitcad#463). <code>side2</code> is the wall of side two of a
+two-sided or symmetric extent when it differs.</p>
+<ul>
+<li><code>curves</code> (mitcad#463): walls along these sketch curves instead,
+<code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;], &quot;chain&quot;: false}</code> (a
+<a href="#paths">path</a>'s curves, any order; <code>chain</code> adds the curves joined to
+them end to end); the extrusion then has no <code>profiles</code> (refused with
+them). The curves make chains: runs joined end to end through points
+where exactly two of them meet, open or closed; walls that meet or
+cross (a T, a cross) make one solid. A closed chain walls like a
+region's boundary: side 1 outside the area it encloses, side 2 inside.
+An open chain runs so that it bends to its left (with its chord it
+encloses an area counter-clockwise about the sketch normal), a
+straight one the way its first listed curve was drawn; side 1 lies to
+its right, side 2 to its left (towards where it bends), and its ends
+are square to it; corners are mitred. A wall thicker than a curve's
+radius on its inside, or one that folds over itself, fails.</li>
+</ul>
+</li>
+<li>
+<p><code>profile_face</code> (optional, mitcad#535): <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}</code>, a planar face of a body as the profile instead of
+<code>profiles</code>: its bounded area, holes kept, swept along its outward
+normal (against it with <code>flip</code> or a negative distance) by
+<code>Kernel::extrude_face</code> (<code>geometry/src/face_extrude.cpp</code>). The face is a
+topological name found on its body at the feature's point of the
+timeline on every recompute (a face a sketch change renamed is found
+again, with the warning of <a href="#faces-edges-and-vertices-a-sketch-change-renamed">renamed faces</a>),
+so an upstream edit moves or resizes the extrusion with the face; the
+body is read in the feature's component, and the feature depends on it
+and on the features the name refers to. It takes every extent of
+profiles (mitcad#2033): <code>distance</code>, <code>symmetric</code>, <code>to_object</code>,
+<code>through_all</code> (one way or <code>both_sides</code>) and <code>two_sides</code> of any of
+their sides, each side with its <code>taper</code> as for profiles (mitcad#541:
+the outside grows away from the face and its holes shrink with a
+positive taper; up to an object only along the face's normal). Up to
+an object: a plane, a face (its surface continued, or <code>chained</code> with
+the faces next to it), a body (its first face reached, or <code>through</code>
+it), a point or a line (the plane through it parallel to the face), of
+the face's own body or another one, moved by the side's <code>offset</code>; the
+face's prism past it, trimmed where it reaches it (the caps there
+named as the side's far cap). The stepped block's lower top extruded
+<code>to_object</code> the higher top's face with <code>join</code> fills the step: one
+level body. Through all: past every participant body (all bodies when
+none are listed) from the face, as for profiles (<code>there are no bodies in the extrude direction</code> when none lies that way). From the face
+(<code>profile_plane</code>) or an <code>offset</code> along its outward normal, and a
+<code>direction</code> of its own (mitcad#541, not in the face's plane; the
+distances along it, a taper growing the face in its plane by
+<code>d tan(taper)</code> at distance <code>d</code>); no <code>profiles</code>, <code>thin</code>, <code>surface</code>,
+<code>curves</code>, <code>wrap</code>, <code>cut_scope</code> or start object (refused: <code>an extrusion of a body face starts at the face or offset from it</code>, <code>… takes no sketch profiles</code>, <code>… has no thin walls, surface, curves or wrap</code>, <code>… works on the bodies of its own component, without cut_scope</code>). Two
+sides built apart (a taper or a target) leave no face between them
+(<code>mid(&lt;face&gt;)</code> only where their shapes differ). A face that is gone,
+not planar without a <code>direction</code> (<code>face F3:side0 is not planar: an extrusion takes a planar face …</code>; a curved face goes along a
+<code>direction</code> only, as its prism, without a taper or offset), a mesh
+body's, or names several faces fails the feature; no other profile is
+ever taken instead. Operations and participants as
+above (automatic operation too). Faces: <code>side(&lt;edge&gt;)</code> from each edge of
+the face, by the edge's name in the body (a surface body's free edge,
+which has none, by its index among the face's edges:
+<code>side(2)</code>), <code>start(&lt;face&gt;)</code> and <code>end(&lt;face&gt;)</code> keyed by the stored face
+reference, the caps as for profiles below:
+<code>F5:side(E{F2:end(r{…})|F2:side(c1[c4,c2])})</code>, <code>F5:end(F2:end(r{…}))</code>.</p>
+</li>
+</ul>
+<h3>Feature definitions &gt; Profile selections</h3>
+<p>The <code>profiles</code> of extrude, revolve, sweep and helix select an area of
+their sketch (mitcad#199), the same in a preview and in the feature:</p>
+<ul>
+<li>
+<p>A selectable area is one profile region: a face of the planar
+arrangement of the sketch's curves with its holes, as the application
+shows and highlights it. Nested and overlapping shapes are separate
+regions: squares A, B and C, each inside the one before, make the ring
+between A and B (B its hole), the ring between B and C and the square C;
+two overlapping shapes make each one's own part and their overlap.</p>
+</li>
+<li>
+<p>A sketch whose plane is a planar body face also uses that face's named
+boundary edges in the arrangement (mitcad#1138). They are transient
+profile geometry, not sketch entities or projections. A line across the
+face splits it; an octagon inside a circular face adds the region between
+them. Construction curves do not split profiles, face holes stay holes,
+and closed sketch regions outside the face remain selectable.
+Such regions carry <code>&quot;face_bounded&quot;: true</code> in <code>profiles</code> and the <code>sketch</code>
+query's <code>regions</code>. Their keys use <code>b{&lt;edge&gt;}</code> for a boundary curve, for
+example <code>r{b{E{F2:end(r{c2})|F2:side(c2)}}}</code>. A one-sided open edge
+constructed from a sketch profile instead uses
+<code>b{O{&lt;source profile face&gt;|&lt;source segment&gt;}}</code>, for example
+<code>b{O{F2:patch(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})|c1[c4,c2]}}</code>
+(mitcad#1142). This names the actual source profile segment in its
+creating face's namespace; a profile Patch accepts regions of one
+sketch only. It is not an edge index, a coordinate-derived identity or
+a fictitious pair of adjacent faces. Existing <code>b{E{...}}</code> names do not
+change. Intersection ends use the
+same curve names; face edges in a hole also participate in the region's
+key. These are ordinary profile references accepted by Extrude, Revolve
+and the other profile consumers, including previews and joins or cuts.
+Boundaries follow the supporting body on recompute. Redefining the
+sketch onto another plane, or offsetting it off its face, removes them;
+a feature using one then reports <code>has no profile</code>, rather than falling
+back to a remaining region sharing only a sketch curve. Source-profile
+boundary provenance follows explicit operation history and survives
+stored results and save/reopen. Ordinary face and edge selections keep
+their existing names; <code>O{...}</code> is a profile-boundary reference only.
+A boundary without a usable named edge or unambiguous source-profile
+provenance retains the sketch's own regions and reports a warning that
+face-bounded profiles are unavailable. History that merges distinct
+provenance references or splits one into ambiguous boundary pieces is
+diagnosed rather than numbered by geometry.
+A reference whose key has no boundary curve and is not one of these
+regions (a region of the sketch's own curves that the face's edges cut:
+a design saved before they bounded profiles, or a face that changed
+under the sketch) means the region the sketch's curves bound by
+themselves: it is found exactly, without a warning, not as the
+face-bounded piece most like it (mitcad#1182).</p>
+</li>
+<li>
+<p>The face's edges and the outline a sketch got when it was made
+(<code>sketch.create</code> with <code>project_face</code>, a projection with
+<code>&quot;automatic&quot;: true</code>) are <strong>automatic boundaries</strong>: geometry the user
+neither drew nor chose, which does not split what the user drew
+(mitcad#2197). The sketch's other profile curves (drawn curves, texts,
+projections the user made) are its <strong>own curves</strong>, and an <strong>own area</strong>
+is a region of the own curves alone, with its holes. An own area is one
+profile region whatever automatic boundaries cross it, keyed as without
+them: a circle across the face's edge is one disc (<code>r{c5}</code>), a
+rectangle reaching past the face is one region with its holes, and a
+hole of the face inside it makes no hole in it. Outside every own area
+the automatic boundaries bound regions as above: the face's leftover
+around the shapes, a region closed by drawn lines and the face's edge,
+the face alone. A line across the face still splits it (a line closes no
+area), and so does an edge the user projected: a projection the user
+made is a choice. A 3D sketch on a face follows the same rule. There is
+no preference for it: the regions are part of the design. A reference to
+a piece the rule before made (a key with an automatic boundary inside an
+own area, as designs saved before mitcad#2197 have) still means that
+piece, found exactly and without a warning, so that saved designs keep
+their bodies; new picks take the own area. A face outline projected by
+hand, and the outline of a design saved before the flag existed (it
+cannot be told from a Project of the face as the sketch's first step),
+count as the user's.</p>
+</li>
+<li>
+<p>The selected area is the odd/even (XOR) composition of the selected
+regions: covered by an odd number of them, it is extruded. Regions of one
+sketch never overlap, so that is each selected region once: the outer
+ring alone is A minus B (its hole stays a hole, it is neither filled nor
+taken away twice), the outer ring and C are A minus B plus C (A xor B
+xor C), all three regions are A; the two own parts of overlapping shapes
+leave their overlap out (their xor). The order of the list does not
+matter for the area.</p>
+</li>
+<li>
+<p>The list is a set: a reference listed twice is read once (a definition
+keeps it once), and references that find the same region (a key that
+changed with the sketch and the current key) use it once. Neither is an
+error; an empty list is (<code>no profiles selected</code>).</p>
+</li>
+<li>
+<p>Toggling is the application's: a click on a selected region takes its
+entry out (every entry that finds that region; a click on one piece of
+a region a sketch edit split takes out that piece, the reference's
+other pieces staying listed under their own keys, mitcad#410), a click
+on another one adds it (<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>, &quot;Selection
+inputs&quot;).</p>
+</li>
+<li>
+<p>The <code>profile</code> query (<code>sketch</code>, <code>region</code>) gives the region a reference
+means now: <code>sketch</code>, <code>region</code> (its current key: the same key, or the main
+region found when the sketch changed), <code>regions</code> (the current keys of
+every region it means, the main one first: more than one when a change
+split it), <code>exact</code> (the key is the region's own); null when no region
+shares a curve with it. <code>profile_shape</code> (the bridge) draws all of them.</p>
+</li>
+</ul>
+<h3>Feature definitions &gt; revolve</h3>
+<ul>
+<li><code>profile_face</code> (optional, mitcad#539): <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1[c4,c2])&quot;}</code>, a planar face of a body as the profile instead
+of <code>profiles</code>, as an extrusion's <code>profile_face</code>: its bounded area, holes
+kept, turned about the axis by <code>Kernel::revolve_face</code>
+(<code>geometry/src/face_revolve.cpp</code>). The face is found by its topological
+name on every recompute; the feature depends on its body and on the
+features the name refers to. Extents <code>angle</code>, <code>full</code>, <code>symmetric</code> and
+<code>two_sides</code> (as for profiles: a negative single angle turns the other
+way, a side of nothing leaves one side); no <code>profiles</code>, <code>surface</code>,
+<code>curves</code>, <code>project_axis</code> or <code>to_object</code> (refused: <code>a revolution of a body face …</code>). A face that is gone, not planar, a mesh body's, names
+several faces, crosses the axis or has the axis through it fails the
+feature; no other profile is taken instead. Faces: <code>side(&lt;edge&gt;)</code> from
+each edge of the face off the axis (by the edge's name in the body, an
+edge without one by its index among the face's edges), <code>start(&lt;face&gt;)</code>
+and <code>end(&lt;face&gt;)</code> keyed by the stored face reference, as for profiles
+below; a full turn has no caps.</li>
+</ul>
+<h3>Feature definitions &gt; sweep</h3>
+<ul>
+<li><code>profiles</code>: regions of one sketch (touching regions sweep together,
+holes stay holes). The sweep starts where the path crosses the
+profile's plane (the crossing nearest to the profile), or at the path's
+point nearest to the profile; a profile beside the path is swept as it
+is placed against it.</li>
+</ul>
+<h4>Feature definitions &gt; sweep &gt; A body face as the profile</h4>
+<p><code>&quot;profile_face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}</code> instead of
+<code>profiles</code> sweeps a planar face of a body (as an extrusion's and a
+revolution's <code>profile_face</code>): its bounded area with its holes, found by
+its topological name on every recompute, its plane the profile's
+(<code>Kernel::face_sweep</code>); the body is left as it is. Faces: <code>side(&lt;edge&gt;)</code> by
+the edges' names in the body (an edge without a name by its index among
+the face's edges), the caps <code>start(&lt;face&gt;)</code> and <code>end(&lt;face&gt;)</code> keyed by
 the stored reference. Perpendicular or parallel, with a frame or a fixed
-binormal; refused with `profiles`, `curves`, `surface`, a twist, a taper,
+binormal; refused with <code>profiles</code>, <code>curves</code>, <code>surface</code>, a twist, a taper,
 an end scale, guide rails or guide surfaces. A face that is gone, not
-planar or of a mesh body fails the sweep (`geometry/tests/test_sweeps.cpp`,
-`test_face_sweep`). The Sweep command does not open such a sweep (its
-profiles are a sketch&#x27;s); the FreeCAD import&#x27;s pipes of a face are these.
-
-#### Feature definitions &gt; sweep &gt; Fixed curves of a surface sweep
-
-`&quot;fixed_curves&quot;: [...]` (the curves of a path&#x27;s
-[`fixed_curves`](#paths)) with `&quot;surface&quot;: true` sweeps curves that no
+planar or of a mesh body fails the sweep (<code>geometry/tests/test_sweeps.cpp</code>,
+<code>test_face_sweep</code>). The Sweep command does not open such a sweep (its
+profiles are a sketch's); the FreeCAD import's pipes of a face are these.</p>
+<h4>Feature definitions &gt; sweep &gt; Fixed curves of a surface sweep</h4>
+<p><code>&quot;fixed_curves&quot;: [...]</code> (the curves of a path's
+<a href="#paths"><code>fixed_curves</code></a>) with <code>&quot;surface&quot;: true</code> sweeps curves that no
 sketch can hold, lying in no plane, into walls without caps, as a surface
-sweep&#x27;s `curves`: their chains (open or closed) along the path, faces
-`side(fixed&lt;n&gt;)` by the curves&#x27; places in the list. The sweep starts where
-the path meets the plane through the first curve&#x27;s start square to the
-path at its start. Refused with `profiles`, `curves`, `profile_face`, a
+sweep's <code>curves</code>: their chains (open or closed) along the path, faces
+<code>side(fixed&lt;n&gt;)</code> by the curves' places in the list. The sweep starts where
+the path meets the plane through the first curve's start square to the
+path at its start. Refused with <code>profiles</code>, <code>curves</code>, <code>profile_face</code>, a
 solid sweep, a join or cut, a twist, a taper, guide rails, guide surfaces
-or a frame. The FreeCAD import&#x27;s Part sweeps of a section in no plane are
-these.
-
-#### Commands &gt; Timeline and parameters &gt; Feature names are not unique
-
-A field that takes a feature by uid or name (a script&#x27;s `feature` and
-`sketch` expectations, `export_sketch`&#x27;s `sketch`, the `joint` of
-`drive_joint` (also previewed), `add_motion_link`, `add_motion_study`,
-`edit_motion_study`, `set_study_key` and `remove_study_key`, the
-`profiles` query&#x27;s `sketch`) reads it so:
-
-- the uid of an existing feature is that feature;
-
-- a name one feature has is that feature (a field of one kind then says
-  when it is not of that kind: `Holder is not a joint`);
-
-- a name several features have is refused with their uids and kinds,
-  `Holder names several features: F1 (sketch), F2 (extrude); give the
-  uid`, unless the field takes only one kind and exactly one of them is
-  of that kind: a `sketch` field and one sketch named Holder find that
-  sketch.
-
-## Sketch commands
-
-| Command | Fields | Notes |
-|---|---|---|
-| `sketch.create` | `plane` (default `xy`; `xz`, `yz`, a construction plane `&quot;F5&quot;`, `{&quot;face&quot;: …, &quot;body&quot;: …}` or a curved face `{&quot;face&quot;: …, &quot;body&quot;: …, &quot;developed&quot;: {&quot;angle&quot;: …}}`, see [Sketches on cylindrical and conical faces](#sketches-on-cylindrical-and-conical-faces)), `frame`, `name` (optional), `occurrence` and `context` (optional: a plane of another component, see [Geometry of other components](#geometry-of-other-components)), `upright` (default false; see [An upright sketch frame](#an-upright-sketch-frame)), `project_face` (default false: on a planar face, its outline projected into the sketch, linked, in the same undo step; see [The face&#x27;s outline in a sketch on a face](#the-faces-outline-in-a-sketch-on-a-face)) | result `uid`, `name`; with `project_face`, `projected` (the outline&#x27;s entities) or `warnings` (why it was not projected) |
-| `sketch.add_rectangle` | `corner` [x, y] (a position only: the corner is a new fixed point; `sketch.rectangle` takes point ids), `width`, `height` (values) | a dimensioned rectangle: fixed first corner, horizontal and vertical constraints, `width` and `height` dimensions; result also `curves`, `region` |
-| `sketch.add_circle` | `center` [x, y] (a position only: the centre is a new fixed point; `sketch.circle` takes a point id), `diameter` (value) | fixed centre and a diameter dimension; result also `curves`, `region` |
-| `sketch.add_point` | `at` [x, y] (a position: the new point; its coordinates may be expressions, mitcad#1897), `fixed` | |
-| `sketch.add_line` | `start`, `end` (point inputs), `construction`, `centerline`; `mode` (optional): `two_point` (the default: `start`, `end`) or `midpoint` (`center`, `end`: the line runs through `center` to `end` and as far on the other side; mitcad#1393) | `midpoint` makes a point at `center` (or takes the existing point given) and holds it at the line&#x27;s middle with a `midpoint` constraint; `made`: the line |
-| `sketch.rectangle` | `mode`: `two_point` (`a`, `b` corners), `three_point` (side `a`–`b`, `c` on the opposite side: a position [x, y] only), `center` (`center`, `corner`); `a`, `b`, `center` and `corner` are point inputs (an existing point is that corner, or the centre point held at the diagonal&#x27;s middle, mitcad#1269); `construction`; `radius` (value, optional: rounded corners, [Rounded rectangles and fillets of several corners](#rounded-rectangles-and-fillets-of-several-corners)) | four joined lines (counter-clockwise), horizontal and vertical (perpendicular for `three_point`), a construction diagonal with the centre at its midpoint for `center`; with `radius` also four arcs (`made`: the lines, then the arcs) |
-| `sketch.circle` | `mode`: `center` (`center` point input, `radius`), `two_point` (`a`, `b`: a diameter), `three_point` (`a`, `b`, `c`), `two_tangent` (`lines` [2], `radius`, `near`: a position [x, y] only), `three_tangent` (`lines` [3]); `construction`; `a`, `b` and `c` are point inputs: an existing point is held on the circle with a `coincident` (mitcad#1269) | tangent constraints for the tangent modes |
-| `sketch.arc` | `mode`: `three_point` (`start`, `through`, `end`), `center` (`center`, `start`, `end`: the direction of the end, a position [x, y] only, `clockwise`), `tangent` (`from`: an end point of a curve, `end`), `normal` (`from`: an end point of a line or a circular arc, `end`: the arc leaves `from` square to that curve, toward the side `toward` is on, a position [x, y], else the side `end` is on; mitcad#1393, mitcad#1608); `construction`; the other points are point inputs: `start` and `end` are the arc&#x27;s ends, `center` its centre point, and an existing point as `through` is held on the arc with a `coincident` (mitcad#1269) | `tangent` adds a tangent constraint; `normal` holds the arc&#x27;s centre on the line with a `coincident`, or adds a construction line from the circular arc&#x27;s centre to `from` that the new arc is tangent to |
-| `sketch.polygon` | `center`, `vertex` (point inputs, mitcad#1269: an existing point as `center` is the polygon&#x27;s centre point, no new one is made; as the `vertex` of an inscribed polygon it is the first corner; a circumscribed polygon&#x27;s `vertex` is a position [x, y] only), `sides` (3–256), `inscribed` (default true; false: `vertex` is a side&#x27;s middle), `construction` | joined lines that stay a regular polygon (four degrees of freedom: placement, orientation, size; mitcad#303): inscribed, equal sides with the corners on a construction circle; circumscribed, the sides tangent to a construction circle and the corners on a second construction circle around the same centre point (the first circle is the one through `vertex`). Polygons stored earlier keep their constraints |
-| `sketch.slot` | `mode`: `center_to_center` (`a`, `b`), `center_point` (`center`, `end`: an end&#x27;s centre), `arc` (`center`, `start`, `end`: the direction of the far end, a position [x, y] only); `width`; the other points are point inputs: an existing point is that end arc&#x27;s centre, the slot&#x27;s middle (held at its centre line&#x27;s middle) or the arc slot&#x27;s centre (mitcad#1269) | two end arcs, two tangent sides, a construction centre line or arc with the arc centres at its ends, equal end arcs |
-| `sketch.ellipse` | `center` (point input), `major` (end of the major axis; a point input, mitcad#1269), `minor_radius`, `start` and `end` (point inputs; an elliptical arc), `construction` | |
-| `sketch.spline` | `points` (point inputs), `degree` (optional), `closed` (optional, mitcad#783), `construction` | without `degree` a cubic through the points; with it, a B-spline with these control points; `closed` (fit points only, at least three): the cubic runs on from the last point back to the first and is smooth through it |
-| `sketch.add_text` | `text`, `at` (or `frame`; `at` is a position [x, y] only: a text has no point there), `height`, `angle`, `font`, `bold`, `italic`, `align`, `valign`, `spacing`, `frame` (three point ids, or `{&quot;corner&quot;: [x, y], &quot;diagonal&quot;: [x, y]}`: a new construction rectangle, turned by `angle`), `path`, `flip_x`, `flip_y`, `cap_height`, `wrap`, `line_spacing`, `pen_align`, `ink_top`, `no_kerning`, `glyphs` (stored outlines, see the sketch definition&#x27;s `texts`), `font_file` (a font file&#x27;s path instead of `font`, mitcad#473: the file&#x27;s family becomes `font`, its outlines of the text are stored; a file that cannot be read or is not a font is refused), `value` (a text parameter&#x27;s name or a text expression the text follows, [Text parameters](#text-parameters); `text` may then be left out) | the glyphs bound profiles |
-| `sketch.edit_text` | `id`, and any of `text`, `at`, `height`, `angle`, `font`, `bold`, `italic`, `align`, `valign`, `spacing`, `path`, `flip_x`, `flip_y`, `cap_height`, `wrap`, `line_spacing`, `pen_align`, `ink_top`, `no_kerning`, `font_file` (a font file&#x27;s path; `&quot;&quot;` leaves the file for `font`), `value` (a text parameter&#x27;s name or a text expression the text follows; `&quot;&quot;` stops it following one, [Text parameters](#text-parameters)) | a new `text`, `font`, `bold` or `italic` drops the text&#x27;s stored `glyphs`; for a text in a font file it stores the file&#x27;s outlines again (refused when the file is not there, or when its path came with the design and no `font_file` is given, mitcad#929), and another `font` leaves the file |
-| `sketch.add_constraint` | `constraint`: as in the definition, without `id` | a `coincident` between the end points of two curves merges them into one point (see [Points that become one](#points-that-become-one)): the result has no new constraint, `removed` lists the removed point (and what the merge dropped), and `merged` is `{&quot;kept&quot;: &quot;p3&quot;, &quot;removed&quot;: &quot;p7&quot;}`; a constraint that older geometric constraints imply in part replaces them: `removed` lists them and `implied_removed` is `[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]` (see [A constraint that replaces one it makes redundant](#a-constraint-that-replaces-one-it-makes-redundant)); `auto` (default false): only when safe, nothing else changes (see [Constraints a drawing tool adds automatically](#constraints-a-drawing-tool-adds-automatically)); `check` (default false): nothing changes, the answer `{&quot;check&quot;: true}` says it would be added, else it is refused as it would be (see [A constraint only checked](#a-constraint-only-checked)) |
-| `sketch.add_dimension` | `dimension`: as in the definition, without `id`, `value`, `driven`; `value` (default: what it measures now), `driven`, `text` [x, y] | |
-| `sketch.set_dimension` | `dimension` (`k3`), `value` | a number or an expression changes the dimension&#x27;s own parameter; a parameter name makes the dimension use that parameter; `name = expression` renames its parameter and sets it (see [Values](#values)); a value that uses the dimension&#x27;s own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result `user_parameters`, mitcad#1535; see [Values](#values)); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name) |
-| `sketch.set_driven` | `dimension`, `driven` (default true) | driving again keeps the measured value; driven, its own parameter becomes its reference parameter |
-| `sketch.set_signed` | `dimension` (a `horizontal_distance` or `vertical_distance`), `signed` (default true) | the point stays where it is: a driving value is negated where `b` lies on the negative side (see [Signed point dimensions](#signed-point-dimensions)) |
-| `sketch.set_dimension_text` | `dimension` (`k3`), `text` [x, y] | where the value is shown; undo step `Move Dimension in Sketch1` |
-| `sketch.set_active` | `items` (constraints and dimensions, `k3`), `active` (default true), `reason` (optional, with `active` false) | inactive ones are kept but left out of the solve; activating is refused when the sketch then does not solve or is over-constrained; `made` lists the items whose state changed; undo step `Activate in Sketch1` / `Deactivate in Sketch1` (see [Inactive constraints and dimensions](#inactive-constraints-and-dimensions)) |
-| `sketch.redefine_plane` | `plane` (optional, as `sketch.create`), `occurrence`, `context`, `offset`, `x`, `y`, `angle` (values; left out: kept, a plain zero: none), `flip`, `upright` | the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step `Redefine Plane of Sketch1` (see [Redefine Sketch Plane](#redefine-sketch-plane)) |
-| `sketch.remove` | `items`: `p3`, `c4`, `t5`, `k6` | a point takes the curves that use it, a curve its points no other curve uses; constraints and dimensions on removed entities go too; a curve or point a derived offset computes (a spline or ellipse chain&#x27;s) is refused, its source goes with the offset (mitcad#361); an offset (`k8`) removed leaves its curves as plain sketch geometry, no longer tied to its source (mitcad#1755, see `offsets` in the sketch definition); a pattern (`k5`) removed leaves its originals and copies where they are as plain sketch geometry (Free Pattern), and a pattern&#x27;s copy removed leaves its instance out of the pattern (`skipped`, mitcad#2007, see `patterns` in the sketch definition) |
-| `sketch.set_construction` | `curves`, `construction` (default true) | |
-| `sketch.set_centerline` | `lines`, `centerline` (default true) | |
-| `sketch.set_fixed` | `entities`, `fixed` (default true) | |
-| `sketch.drag` | `entity`: a point with `to` [x, y], or a curve with `by` [dx, dy] or `radius`; or `entities` (points and curves) with `by` | pulls as far as the constraints allow; a derived offset&#x27;s curve or point pulls its source chain by as much; `entities` drags a selection together (see [Dragging a selection](#dragging-a-selection)) |
-| `sketch.move` | `entities` and/or `texts` (texts moved or copied with them, mitcad#1911; see [Moving and copying texts](#moving-and-copying-texts)), and `by` [dx, dy], or `from` and `to` (point inputs: Point to Point, by `to` − `from`, both read before the move; mitcad#1563), or `rotate` {`center` (point input; left out: the entities&#x27; middle, mitcad#1563), `angle`}; `copy`; `hold` (constraints added after the move where it was dropped, a moved entity standing for its copy, mitcad#1645; see [Holding moved geometry where it was dropped](#holding-moved-geometry-where-it-was-dropped)); a move is read once: a coordinate written as an expression in `by`, `from`, `to` or `rotate`&#x27;s `center` is refused in words (mitcad#1912) | a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities; a derived offset&#x27;s curves move their source chain, their copies are ordinary curves; `made` lists the copies; a rotation turns what holds the moved geometry to the axes, see [Rotating sketch geometry](#rotating-sketch-geometry) |
-| `sketch.trim` | `curve`, `at` [x, y] | removes the piece around `at` between the curves crossing it; a curve nothing crosses is deleted; a cut end on an existing point becomes that point, so that both curves of a crossing trimmed there share one end; a projected or computed point holds it with a point-to-point `coincident` instead, and elsewhere (a T) the end is a new point on the crossing curve (mitcad#1191, see [Points that become one](#points-that-become-one)); a joined end that meets a curve there tangentially gets a `tangent` to it, and a `tangent` that held the cut-off end to a curve no longer touching it then goes (mitcad#1220, same section); a curve trimmed in the middle falls into two, a line&#x27;s pieces `collinear` and an arc&#x27;s or an elliptical arc&#x27;s `equal`, so that they stay on one line or curve (mitcad#1314); of a closed spline the rest becomes a spline by control points (mitcad#783); refused for a projected curve (linked or not: `sketch.convert_projected` first, mitcad#357, also for `sketch.extend`, `sketch.fillet` and `sketch.chamfer`); on a curve an offset made (either kind) all of that offset&#x27;s curves first become plain sketch geometry, no longer tied to the source nor made again from it, with the note `the offset is no longer linked to its source` (mitcad#1755, also for `sketch.extend`, `sketch.fillet` and `sketch.chamfer`; see `offsets` in the sketch definition); on a pattern&#x27;s curve (an original or a copy) that pattern is first freed into plain sketch geometry, with the note `the pattern&#x27;s copies are now plain sketch geometry` (mitcad#2007, also for `sketch.extend`, `sketch.fillet` and `sketch.chamfer`; see `patterns` in the sketch definition); a trim or an extension that ends on a derived offset&#x27;s curve ends in a plain point, since its curves take no constraints (mitcad#361) |
-| `sketch.extend` | `curve`, `at` | extends the end nearest `at` (a line or an arc) to the next curve; an arc extended all the way round becomes a circle; reaching an existing point joins it (a shared end; a projected or computed point holds the end with a point-to-point `coincident` instead), elsewhere the end lies on the curve; result `joined`: the point reached, when it joined one (see [Points that become one](#points-that-become-one)) |
-| `sketch.extend_to_meet` | `a`, `at_a` [x, y], `b`, `at_b` [x, y] (lines and arcs, each picked on the part that stays), `result` (which result, nearest the picks first: 0, the default; counted round) | extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result `joined` (the shared point), `results`, `result`; see [Extend to Meet](#extend-to-meet-in-a-sketch-mitcad2178) (mitcad#2178) |
-| `sketch.break` | `curve`, `at` [x, y] (with `mode` `point` also an existing point id), `mode` (`crossings`, the default, or `point`) | splits a curve into pieces that all stay (mitcad#2108): `crossings` (Break) at the crossings that bound the piece around `at`, on one side or both, found as `sketch.trim` finds them (a crossing end on an existing point becomes that point, elsewhere a new point held on the crossing curve); `point` (Split at Point) at the curve point nearest `at`, or at the existing point `at` names, which becomes the pieces&#x27; shared end (a projected or computed point holds a new end with a point-to-point `coincident`); the pieces share one point at each split; a line&#x27;s pieces are `collinear`, each with the one before; an arc&#x27;s or an elliptical arc&#x27;s pieces keep the centre (and an ellipse&#x27;s major point) and so stay on one circle or ellipse without an `equal`; a spline&#x27;s pieces become splines by control points, `tangent` where they meet when the sketch still solves with it; a circle or an ellipse breaks between the two crossings around `at` into two arcs (the curve keeps the rest, a new curve the piece around `at`), a closed spline into two splines; constraints and dimensions of the curve go to the piece they belong to: one on an end point keeps naming it (on the piece that has it), a point-on-curve goes to the piece the point lies on, a `tangent` or `smooth` to the piece at its point or the piece that touches the other curve, the rest stay on the first piece, which the others follow (a radius, a horizontal, a parallel); a `midpoint` on the curve goes (no piece has the old middle), and so do a line&#x27;s `equal`, a `symmetric` of the curve and an arc length, each counted in `notes` in words; a line&#x27;s `length` becomes a driven `distance` between its old ends, with a note; refused in words for a split at an end of the curve, where nothing crosses it (`crossings`), for a closed curve fewer than two curves cross or that `point` would open at one point, and for a projected curve (`sketch.convert_projected` first); an offset&#x27;s or a pattern&#x27;s curve is first freed with `sketch.trim`&#x27;s notes; result: `made` (the pieces in order along the curve, the curve first), `notes`; one undo step `Break` (`Split at Point` for `point`), and a work step `break` (`split`) |
-| `sketch.insert_spline_point` | `curve` (a spline), `at` [x, y] | a point on the spline where it is nearest `at`: a fit point between its neighbours, or a control point by knot insertion that keeps the shape exactly; result `made`: the new point; see [Insert Point on a spline](#insert-point-on-a-spline) (mitcad#836) |
-| `sketch.fillet` | `a`, `b` (lines, or a circular arc and a line or arc that end together, mitcad#1192), or `curves` (lines and arcs) and/or `points` (corners) for several corners; `radius` (value) | a tangent arc with a radius dimension; the corner stays as a point on both curves ([Fillets at corners of arcs](#fillets-at-corners-of-arcs)), and a length dimension of either line becomes a distance to it, so dimensions keep their meaning; several corners: one arc each, one radius dimension and the others Equal to the first ([Rounded rectangles and fillets of several corners](#rounded-rectangles-and-fillets-of-several-corners)) |
-| `sketch.chamfer` | `a`, `b`, `distance`, and `distance2` or `angle` (values) | a line and its distance (and distance or angle) dimensions from the kept corner |
-| `sketch.offset` | `curves` (a chain of joined curves, or one closed curve), `distance` (value), `corners` (`&quot;sharp&quot;`, default, or `&quot;round&quot;`: see [Rounded corners of offsets](#rounded-corners-of-offsets-and-partly-implied-constraints)) | to the right of the chain direction (a closed curve: positive is out); one parameter for the distance; an `offsets` record (derived with ellipses and splines); result `constraints` [the offset&#x27;s id] and `warnings`; a curve the same as another counts once, see [Projected outlines and their offsets](#projected-outlines-and-their-offsets); curves that vanish at the distance are left out and their neighbors trimmed to meet, named in the record&#x27;s `dropped` and the result&#x27;s `notes` (mitcad#1234, see `offsets` in the sketch definition); lines on one line across them are one result (`merged`), and a closed chain may fall into several outlines in one record (`outlines`, mitcad#1244); `sketch.trim`, `sketch.extend`, `sketch.fillet`, `sketch.chamfer` or `sketch.convert_projected` on one of its curves, or `sketch.remove` of the offset, frees its curves from the source as plain sketch geometry (mitcad#1755) |
-| `sketch.edit_offset` | `offset` (`k8`), `distance` (value), `flip`, `corners` (`&quot;sharp&quot;` or `&quot;round&quot;`; left out, as they are) | the distance changes, `flip` moves it to the other side, other `corners` make it again with them (mitcad#1774); the curves keep their ids; when other curves vanish at the new distance the offset is made again, kept curves keeping their ids and a curve that comes back getting a new one (mitcad#1234) |
-| `sketch.mirror` | `entities`, `axis` (a line `c4`, or the sketch&#x27;s own axis `&quot;x&quot;` or `&quot;y&quot;`, made in the same undo step when the sketch has none, see [The sketch&#x27;s axes and origin as entities](#the-sketchs-axes-and-origin-as-entities); mitcad#876) | copies with symmetric constraints (an ellipse copy also keeps an equal minor radius); points on the axis are shared; the axis line among `entities` is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle&#x27;s centre picked with the circle) gets no symmetry of its own, which would be redundant (mitcad#876) |
-| `sketch.circular_pattern` | `entities`, `center` (point input; a new point is fixed, or, with a coordinate written as an expression, held by signed dimensions from the origin in both coordinates so that it follows the parameters, mitcad#1912), `count` (originals included), `angle` (value, default a full turn) | a `patterns` record; result `constraints` [the pattern&#x27;s id] |
-| `sketch.rectangular_pattern` | `entities`, `direction` (default [1, 0]), `direction2` (the second direction, at any angle to the first but parallel, refused then; left out: a quarter turn counter-clockwise from the first, mitcad#1969), `count` [n1, n2], `spacing` [s1, s2] (values, signed: a negative spacing goes against its direction, mitcad#447; not zero), `symmetric` ([bool, bool], default none: per direction the originals are the middle instance, an odd count, and the copies lie on both sides) | as above |
-| `sketch.edit_pattern` | `pattern` (`k5`), and any of `count` (n, or [n1, n2]), `angle`, `spacing`, `direction`, `direction2` (`null`: back to a quarter turn from the first; left out: kept), `center` (as `sketch.circular_pattern`&#x27;s), `entities` (the originals) | the copies follow |
-| `sketch.project` | `source`: an edge, a face (its outline seen along the sketch&#x27;s normal: its boundary edges without the seams off the outline, and its silhouettes; see [Projecting a curved face](#projecting-a-curved-face), mitcad#1265) or a vertex of the bodies before the sketch (left out only for a section of a whole `body`, mitcad#736), or a curve or point of an earlier sketch, `{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}` / `{&quot;point&quot;: &quot;p3&quot;}`, or `{&quot;sketch&quot;: &quot;F1&quot;}` for all its curves (see [Projecting another sketch&#x27;s curves and points](#projecting-another-sketchs-curves-and-points), mitcad#904), `body` (optional; none for a sketch&#x27;s geometry), `linked` (default false), `occurrence` and `context` (optional: geometry of another component, see [Geometry of other components](#geometry-of-other-components)), `section` (default false: a face&#x27;s or a body&#x27;s section curves, or the crossing points of an edge or of another sketch&#x27;s curves, instead; see [Section curves in sketches](#section-curves-in-sketches)) | fixed reference entities, a curve or point the same as another of the source once; a planar B-spline seen edge on is the line between its extreme points (mitcad#389), as a conic is; a linked projection follows its source when the model changes, each entity the fresh curve of its kind most like it (`by_geometry` in its record, since 0.4.1); a projection without it (files of earlier versions, imports) follows only a source whose curves come back of the same kinds, in the same order and joined the same way, or the same curves listed in another order or from another start, only moved or resized (each pairs with one of its kind, none is left over and nothing tears; mitcad#1303), and otherwise keeps its geometry and warns (mitcad#249); one that cannot follow is repaired by [Project Again](#project-again); joined to the projected geometry already in the sketch, see [Projected outlines and their offsets](#projected-outlines-and-their-offsets) |
-| `sketch.import_dxf` | `path` (.dxf), `unit` (of a drawing that names none: `mm` default, `cm`, `m`, `in`, `ft`), `at` (the sketch point the drawing&#x27;s origin goes to, default [0, 0]), `layers` (only the entities on these layers; all when left out; a layer with nothing on it is refused) | as other edits, and `curves`, `points` (shared points made), `text_count`, `warnings`; undo step `Insert DXF into Sketch1`; see [DXF](#dxf-into-sketches) |
-| `sketch.import_svg` | `path` (.svg), `scale`, `at`, `stroke_outline` (mitcad#473) | see [SVG](#svg-into-sketches) |
-| `sketch.add_code` | `text` (the content), `at` (the lower left corner, default [0, 0]), `module` (mm, default 1), `angle`, `kind` (`qr`), `ecc` (`L`, `M` default, `Q`, `H`) (mitcad#473) | a text with `code` (see the sketch definition&#x27;s `texts`), `texts` [its id]; undo step `Add QR Code to Sketch1`; a content no QR code holds (too long for the level) or a module of no size is refused |
-| `sketch.edit_code` | `id` (`t5`), and any of `text`, `at`, `module`, `angle`, `ecc` | undo step `Edit QR Code in Sketch1`; refused as `sketch.add_code` |
-| `sketch.clean_up_projections` | `merge` (default true: also lines on or overlapping a collinear one) | as other edits, and `cleaned` (`[{&quot;curve&quot;, &quot;kept&quot;, &quot;how&quot;, &quot;link&quot;}]`; `how`: `same`, `on` or `joined`; `link`: the source the removed curve followed when the kept one does not) and `warnings` (what it removed, links lost, regions later features use that change their names); undo step `Clean Up Projections in Sketch1`; see [Clean Up Projections](#clean-up-projections) |
-| `sketch.clean_up_stale_projections` | none | as other edits, and `stale` (`{&quot;removed&quot;: [curves], &quot;trimmed&quot;: [lines], &quot;unlinked&quot;: [sources], &quot;kept&quot;: [{&quot;curve&quot;, &quot;why&quot;}], &quot;preview&quot;: {&quot;removed&quot;: [{&quot;curve&quot;, &quot;type&quot;, &quot;geometry&quot;}], &quot;cut&quot;: [{&quot;line&quot;, &quot;start&quot;, &quot;end&quot;}]}}`; `why`: `region`, `user_curve`, `constrained` or `used`; `preview`: the removed curves as they were, geometry as the `sketch` query gives it, and the pieces trimmed off lines, from the old end to the new one, for a preview to draw) and `warnings` (the same in words, and regions later features use that change their names); undo step `Clean Up Stale Projections in Sketch1`; see [Clean Up Stale Projections](#clean-up-stale-projections) |
-| `sketch.project_again` | `projection` (optional: its index in the sketch&#x27;s `projections`, an entity of it such as `&quot;c4&quot;`, or its source&#x27;s name; all the sketch&#x27;s linked projections that do not follow when left out), `successor` (optional, mitcad#1784: for one whose source edge is gone, one of its `candidates`, the edge on its curve that took its place, which becomes its source; the projection with that candidate when `projection` is left out) | as other edits, and `again` (one per projection: `{&quot;source&quot;, &quot;carried&quot;: [{&quot;from&quot;, &quot;to&quot;}], &quot;kept&quot;: [{&quot;entity&quot;, &quot;held_by&quot;}], &quot;left&quot;: [constraints and dimensions]}`: the old entities and the new ones that took their place, the old ones kept as construction references with the constraints, dimensions, patterns, offsets, texts and curves that hold them, and the constraints and dimensions that stay on them) and `warnings` (what was kept and why, curves the same as another projection&#x27;s, regions later features use that change their names); undo step `Project Again in Sketch1`; refused for a projection that follows its source and for one whose source is gone (one with `candidates` asks for a `successor`); see [Project Again](#project-again) (mitcad#1303) |
-| `sketch.convert_projected` | `entities`: curves and points; `profiles` (optional, region keys of the sketch, mitcad#2051: the projected curves of their boundaries, and the face&#x27;s edges that bound them projected first; see [The face&#x27;s outline in a sketch on a face](#the-faces-outline-in-a-sketch-on-a-face)) | the projected ones become ordinary free sketch geometry, and a curve an offset made frees all of that offset&#x27;s curves from its source (mitcad#1755); as other edits, and `converted` (the entities converted, an offset&#x27;s curves too), `kept` (their points that stay projected), `offsets` (the offsets freed, when any; a note says `the offset is no longer linked to its source`) and `warnings`; undo step `Convert to Sketch Geometry in Sketch1`; see [Convert to Sketch Geometry](#convert-to-sketch-geometry) |
-| `sketch.explode_text` | `text` (`t5`: a text or a QR code) | the text becomes plain, unconstrained lines and splines (degree 2 or 3) where it is laid out, the pieces of each contour sharing their end points; later features&#x27; names of its pieces rewritten to them; result `made` (the new curves), `rewritten`, `warnings`; undo step `Explode Text in Sketch1`; see [Explode Text](#texts-in-a-sketchs-dxf-and-explode-text-mitcad2163) |
-
-### Sketch commands &gt; The face&#x27;s outline in a sketch on a face
-
-A sketch on a planar face of a body can start with the face&#x27;s outline,
-and a profile can be converted whole (mitcad#2051):
-
-- `sketch.convert_projected` with `profiles` converts the projected
-  curves on the boundaries (outer and inner loops) of those regions, with
-  their projected points, as `entities` of those curves would; with
-  `entities` too, the union. A face edge that bounds such a region (a
-  face-bounded region of a sketch without the outline, `face_bounded` in
-  `profiles`) is projected first, linked, and converted in the same step.
-  One undo step `Convert to Sketch Geometry in Sketch2`, the result as
-  with `entities`. Refused for a key the sketch has no region for and for
-  a region bounded only by ordinary sketch geometry.
-
-### Sketch commands &gt; Sketches on cylindrical and conical faces
-
-`plane` in `sketch.create` (and `sketch.redefine_plane`) takes
-`{&quot;face&quot;: &quot;F2:side(c1)&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;developed&quot;: {&quot;angle&quot;: 0.5}}`
-(`body` optional, `angle` radians, default 0) for a cylindrical or conical
-face of the bodies before the sketch:
-
-- The `sketch` query has `surface` (null on a plane): `kind`
-  (`cylinder`, `cone`), `axis` (`origin`, `direction`: a cylinder&#x27;s at
-  the sketch&#x27;s y = 0 and along its y axis, a cone&#x27;s at its apex where its
-  radius grows), `radius` (a cone&#x27;s at the sketch&#x27;s origin), `half_angle`
-  and `apex` (a cone), `internal` (the material outside: a bore&#x27;s wall)
-  and `frame`, the *carrier plane*: the sketch&#x27;s frame (the query&#x27;s
-  `frame` too) is a plane parallel to the axis through the sketch&#x27;s
-  origin, the face&#x27;s outward normal its normal; a sketch point is wrapped
-  from it onto the face as Emboss wraps a sketch (the `emboss` section).
-  The `profiles` query&#x27;s regions and the sketch&#x27;s own geometry are in
-  these flat coordinates.
-
-#### Import and export &gt; .f3d import with the timeline &gt; From the dump IR
-
-| IR `objectType` | MitCad | Fields |
-|---|---|---|
-| `FilletFeature` | `fillet` | each `edgeSets[]` item a set: `ConstantRadiusFilletEdgeSet` → `constant` (`radius`), `ChordLengthFilletEdgeSet` → `chord_length`, `VariableRadiusFilletEdgeSet` → `variable` (`startRadius`, `endRadius`; `midRadii` with `midPositions` → `mid`), an asymmetric set (`offsetOne`, `offsetTwo`, `isFlipped`) → `asymmetric` (`distance1`, `distance2`, `flip`; which face takes which offset is unknown, so the other way round is a guess the history may pick); `continuity` Curvature (or legacy `isG2`) → `curvature` with `tangencyWeight` → `tangency_weight`; `isTangentChain` → `tangent_chain`; `isRollingBallCorner` → `rolling_ball_corners`; entities that are faces → `faces`, a feature → its faces. G2, asymmetric and mid radius sets and setback corners follow MitCad&#x27;s own conventions, so they are matched against the history within 0.5 %; what the kernel cannot build falls back |
-| `ChamferFeature` | `chamfer` | `EqualDistanceChamferEdgeSet` → `equal_distance`; `TwoDistancesChamferEdgeSet` → `two_distances` with `reference_face` = the face left of each edge (sets split by face), `isFlipped` → `flip`; `DistanceAndAngleChamferEdgeSet` → `distance_angle` with `reference_face` = the face right of the edge, `isFlipped` → `flip`; `cornerType` `ChamferCornerType`, `MiterCornerType`, `BlendCornerType` → `corner` `chamfer`, `miter`, `blend` (miter and blend matched within 0.5 %) |
-| `ShellFeature` | `shell` | `inputEntities` faces → `faces`, a body → none; `insideThickness`, `outsideThickness`, `isTangentChain`, `shellType` RoundedOffset → `rounded` |
-| `DraftFeature` | | not translated (fallback) |
-| `OffsetFacesFeature` (Press Pull) | `offset_face` | `faces` (one feature per body), `distance` |
-| `DeleteFaceFeature` | `delete_face` | `deletedFaces` by their names (one feature per body); the faces are found among the replay&#x27;s by a point on them |
-| `ReplaceFaceFeature` | `replace_face` | `targetFaces`: a construction plane → `plane`, one face → `face` (a planar face of a body the replay lacks → a fixed plane), all faces of one body or a body → `body`. Dumps do not record the faces replaced (`sourceFaces` or `inputFaces` are read when a dump has them): the history gives them, the faces of the body the next state changed whose points it no longer has on its faces; listed in full with `tangent_chain` false. Matched against the history within 0.5 %; without a history, or with a target the replay lacks (a curved face of a surface body), fallback |
-| `SplitBodyFeature` | `split_body` | `splitBodies` → `bodies`, `splittingTool` → plane / face / body / sketch (a plane the file no longer has comes with the geometry it kept), further tools of the file&#x27;s selection (`splittingTools`) → `more_tools`, `isSplittingToolExtended` → `extend`; IR body names after the step name the pieces |
-| `RemoveFeature` | `remove_body` | `itemToRemove` (a body) → `bodies`; the body leaves the history&#x27;s states from the replay&#x27;s on |
-| `SplitFaceFeature` | | not translated (fallback) |
-| `CombineFeature` | `combine` | `targetBody` → `target`, `toolBodies` → `tools`, `operation` (Join/Cut/IntersectFeatureOperation), `isKeepToolBodies` → `keep_tools` (tools consumed: the history&#x27;s copies of them are left out from the combine&#x27;s state on, mitcad#96); `isNewComponent`: the combine goes into the component the import puts the item in |
-| `MirrorFeature` | `mirror` | `patternEntityType` + `inputEntities` → `objects` (Faces → faces of one body, Features, Bodies; not Occurrences), `mirrorPlane` (origin `XY`/`XZ`/`YZ` → origin plane; other construction planes → a fixed plane from `geometry`; face fingerprint → face), `isCombine` → `combine` (the stream decoder&#x27;s, then the other way as a guess; not given: separate copies, then joined), `patternComputeOption` → `compute` |
-| `RectangularPatternFeature` | `rectangular_pattern` | `directionOne/TwoEntity` → axes (origin X/Y/Z, edge, fixed from `directionOne/Two` when the entity is null or a sketch line), `quantityOne/Two`, `distanceOne/Two`, `isSymmetricInDirectionOne/Two`, `patternDistanceType` (Extent/Spacing), `patternComputeOption`, `suppressedElementsIds` → `suppressed_elements` matched by `outputs.patternElements[].transform`; without directions (the oldest item version, mitcad#74) the history checks guesses: direction one along an origin axis, two across it at 90°, 60° or 120°, both symmetric or not (`core/import/docs/f3d-history.md`). For this and the circular and path patterns, tapped holes among the features come with their threads, then (inferred) without them: a pattern whose copies the file keeps as plain bores (mitcad#733) |
-| `CircularPatternFeature` | `circular_pattern` | `axis` (a sketch circle or arc: the axis through its centre, the line the stream decoder&#x27;s `_f3d_axis` gives where the sketch faces the other way; an axis entity not found: that line), `quantity`, `totalAngle` → `angle`, `isSymmetric`, `patternComputeOption`, `suppressedElementsIds` |
-| `PathPatternFeature` | `path_pattern` | `inputEntities` → `objects`, `path` (one sketch curve → `{&quot;sketch&quot;, &quot;curve&quot;}`, lines and arcs of one sketch → `{&quot;sketch&quot;, &quot;curves&quot;}`; edges are not translated), `quantity`, `distance`, `patternDistanceType`, `startPoint` → `start`, `isFlipDirection` → `flip`, `isOrientationAlongPath` → `along_path`, `isSymmetric`, `patternComputeOption`, `suppressedElementsIds` (mitcad#468). The stream decoder gives the flip, orientation and symmetry, and instead of `startPoint` the patterned objects&#x27; centre → `start_point`; a pattern of features that made no body → `combine` (mitcad#673). Where a flag is not given: the default, then the other way as a guess the history checks ([core/import/docs/f3d-history.md](../../import/docs/f3d-history.md#path-patterns-mitcad468)) |
-| `MoveFeature` | `move` | bodies of `inputEntities`; `transform` (rigid, cm) → `free` matrix, or `moveFeatureDefinition` (`TranslateXYZ`, `TranslateAlongEntity`, `Rotate`, `PointToPoint`, `PointToPosition`) to keep it editable; moves of faces are unsupported |
-| `CopyPasteBody` | `move` with `copy: true` | `sourceBody` (decoded from the file&#x27;s item inputs), an identity `free` move; a cut and paste into another component is not translated, and one whose body the file lost keeps the cached result |
-| Align (not in the API) | `move` (`free`) or `align` | |
-| `ScaleFeature` | `scale` | `inputEntities` (bodies), `point` (origin point → origin, vertex, else fixed), `isUniform`, `scaleFactor`, `xScale`, `yScale`, `zScale` |
-| `Box/Cylinder/Sphere/TorusFeature` | `box`, `cylinder`, `sphere`, `torus` | sizes from `parameters.model` by `createdBy` (`DistanceX` the width and `DistanceY` the length of a box); the placement (not in the API) from the stream decoder: `plane` (the plane or face), `frame` and `placement` (4x4 matrices in cm: the point `p` of the primitive&#x27;s own frame is at `frame * placement * p`; the box&#x27;s width along its x, its length along y, its height along z; the cylinder&#x27;s, sphere&#x27;s and torus&#x27; base or centre at the origin, the axis z), `operation`, `participantBodies`, a torus&#x27; `torusPosition`; the matrices are expressed in the frame MitCad gives the plane (a box whose edges run along it and whose base lies in it, an axis along its normal), a face the replay has not (the history state lacks it) by the replay&#x27;s planar face in the same plane |
-| `SweepFeature` | `sweep` | `profile` → `profiles` (as for extrude), `path` → `path`, `guideRail` → `guide_rail` with `rail_point` `plane` (mitcad#469), `orientation` (Perpendicular/ParallelOrientationType), `twistAngle` → `twist_angle`, `taperAngle` → `taper_angle`, `profileScaling` (SweepProfileScale/Stretch/NoScalingOption) → `profile_scaling`, `distanceOne`/`distanceTwo` → `extent` `partial` unless both 1, `isDirectionFlipped` → `flip` (with a guide rail the other way first; then the other direction where a partial extent or a rail makes it differ), `operation`, `participantBodies`; `guideSurfaces` → `guide_surfaces` (mitcad#157: each face found by its fingerprint, as other face inputs, with every piece of it the replay splits; a `guideRail` given with them is not used; perpendicular only; faces without geometry → fallback); a path or guide surface on another component&#x27;s body → `body_links` (mitcad#161), the sweep in its profile&#x27;s component; a path edge the replay splits → its pieces in order; `extent` FullExtents and `isSolid` false → fallback. From the stream decoder, which gives a profile&#x27;s sketch only and neither `orientation`, `profileScaling` nor `isDirectionFlipped`, the history picks among the sketch&#x27;s regions, `distanceTwo` 0 as none or as given, both directions, perpendicular then parallel (scale, then stretch and none with a rail) |
-| `LoftFeature` | `loft` | `loftSections[]` by `index`: `entity` a profile → `profile`, a face → `face`, a path of a body&#x27;s edges (`PathEntity` items of `BRepEdge`s, or one edge; the section of tangent and smooth conditions) → `face`, the face of that body the edges go round (each of them borders it and it has no others), a sketch point, a construction point or a vertex → `point`; first and last `endCondition`: `LoftFreeEndCondition` → none, `LoftPointSharpEndCondition` → `point_sharp`, `LoftDirectionEndCondition` → `direction` (`angle`, `weight`), `LoftTangentEndCondition` → `tangent`, `LoftSmoothEndCondition` → `smooth`, `LoftPointTangentEndCondition` → `point_tangent` (`weight`); `centerLineOrRails` with `isCenterLine` → `centerline`, else `rails`; `isClosed` → `closed`, `isSolid` false → `surface`; `operation`, `participantBodies` (the IR has no ruled loft). A loft with end conditions or rails is kept when it matches the history within 0.5 % (see [loft](#loft)). A profile without its area (the stream decoder gives its sketch only) is each of the sketch&#x27;s regions in turn, the history picking, at most twelve choices of all sections |
-| `PipeFeature` | `pipe` | `path`, `sectionType` (Circular/Square/TriangularPipeSectionType) → `section`, `sectionSize` → `size`, `isHollow` with `sectionThickness` → `thickness`, `distanceOne`/`distanceTwo` → `extent`, `operation`, `participantBodies`. Without `sectionType` and `isHollow` (the stream decoder): a solid circle first, then hollow with `sectionThickness`, square and triangular, the history picking |
-| `CoilFeature` | `coil` | the sizes (`parameters.model` by `role`), `coilType` (`PitchAndRevolution`, `RevolutionAndHeight`, `PitchAndHeight`, `SpiralCoilType`) → `helix`, `sectionType` → `section`, `sectionPosition` → `section_position`, `isClockwise` (the default is true: a right-handed helix) → `clockwise` (inverted), `angle` → `angle`, `plane`, `frame` and `placement` as for the primitives (the coil must rise along the plane&#x27;s normal and start on its x axis), `operation`, `participantBodies` |
-| `RibFeature`, `WebFeature` | | not translated (fallback): no inputs are recorded besides thickness and depth |
-| `ThreadFeature` | `thread` | `inputCylindricalFaces` (resolved through `point_on_face`) → `faces`; `threadInfo`: `threadType` ISO Metric profile and other metric `M` sizes → `iso_metric`, ANSI Unified → `unified`, BSP Pipe Threads → `whitworth` with `G &lt;size&gt;-&lt;tpi&gt;` → `G &lt;size&gt;`, NPT and ANSI Taper Pipe Threads → `npt`, ISO Taper → `iso_taper` (mitcad#733), others fallback; `threadDesignation` → `designation`, `threadClass` → `class` when MitCad lists it for the face&#x27;s side (else left out), `isRightHanded` → `right_handed`; `isModeled` true → `modeled` with `diameters` from `majorDiameter`, `minorDiameter` and `pitchDiameter` and the `angle` the next history state shows on each face (one `thread` per face; Whitworth and ISO 7-1 fall back); a taper pipe thread (`isTapered`, the stream decoder&#x27;s `_f3d_taper`) takes `diameters` where it starts: the pitch diameter at its small end grown by the taper over its length, the height above and below it, tried first without sizing the faces; `isFullLength` false → `length` (`threadLength`), `offset` (`threadOffset`) and `location` (`threadLocation`, swapped where MitCad&#x27;s cylinder axis runs against the face&#x27;s `geometry.axis`). First with an `offset_face` of each face to the thread&#x27;s major (external) or minor (internal) diameter, as the file sizes threaded faces, and one of each chamfer at the face&#x27;s ends (a cone about its axis from an end circle, narrowing away from a shaft, widening away from a bore) by the radial step times the cosine of its angle to the axis, so that it moves along the radius with the face as in the file (mitcad#335), then with a tube between the two radii (`cylinder`s and `combine`s) cut from or joined to the body, then without |
-| `HoleFeature` tapped (`holeTapType` Tapped) | `hole` + `thread` | the hole with its diameter (then `tappedHoleInfo.minorDiameter`), and a `thread` on `hole&lt;i&gt;.wall` with the size of `tappedHoleInfo` (as for `ThreadFeature`; for `thread.isModeled` modelled with its diameters and the angle the thread&#x27;s state shows on each wall, measured on the hole made alone first, one `thread` per angle, mitcad#733), and for `thread.isFullLength` false `length` and `offset` from the hole&#x27;s start (`low_end`); a taper pipe thread (cosmetic too) with its `diameters` at the start and `low_end` (the hole&#x27;s start, mitcad#733); then the hole without the thread. The stream decoder takes a hole&#x27;s thread from its sub-items, else the thread that names the hole; a modelled or taper pipe thread&#x27;s operations end the hole&#x27;s state |
-| `HoleFeature` | `hole` | `position` (the stream decoder: every point of `_f3d_positions`) on the planar face named by `holePositionDefinition` or through the point, `holeType` Simple/Counterbore/Countersink with `counterboreDiameter`/`Depth` or `countersinkDiameter`/`Angle`, `holeDiameter`, `tipAngle` (180° → `flat`), `extentDefinition` `DistanceExtentDefinition` → `distance`, `ThroughAllExtentDefinition` or `AllExtentDefinition` → `through_all` (others fall back; with the stream decoder&#x27;s `_f3d_through_all` through all first, checked by the history), `isDefaultDirection` false → `flip`; one hole whose `holePositionDefinition` (`PlaneAndOffsetsHolePositionDefinition`) gives two edges and their distances → `face_offsets` first, on a cylindrical face one face and a distance from it → `cylinder_offset` first (mitcad#719), unless the hole they give does not lie where the item&#x27;s state has its hole (points round the inside of its wall in the state&#x27;s material) while the point&#x27;s does: then after the point (mitcad#733); a tapped hole&#x27;s modelled thread is checked against the thread&#x27;s own state (the hole&#x27;s last); without a position, the holes the history shows (tried after the decoded definitions) |
-| `Joint` | `joint` | in the component its occurrence paths start in (`_f3d.context_component`); `occurrenceOne` → `a`, `occurrenceTwo` → `b` (`_f3d.path` of occurrence objects → occurrence uids, occurrences of components of other documents included: they are occurrences of empty components; a level inside one leaves the joint out); each side&#x27;s stored frame (`_f3d.frames`, else `geometryOrOrigin*`) on geometry of the side&#x27;s component that gives it (a joint origin, construction geometry, a circular edge, a planar face or a face of revolution, with a `frame_override` for the rest; on a component of another document its `&quot;origin&quot;`), else a fixed plane; `jointMotion` → `kind` (`slide_axis` by the motion&#x27;s slot), the values the motions have where the file places the occurrences (from the frames, mitcad#87: a joint that cannot hold there is not added), `rotationLimits` → `rz`&#x27;s and `slideLimits` → the slide&#x27;s `limits` where they hold those values (else left out), the values → `position` where the rest value is another; `_f3d.opposed` → `flip`, `angle` → `angle`, `offset` → `offset` (an offset the file stores rounded takes the placements&#x27; value, mitcad#81), `offsetX`/`offsetY` move `b`&#x27;s origin. Kept only where every occurrence stays where it was or goes where the file places it after the item or at the end of its timeline (the occurrences&#x27; `_f3d.placements`, else its last captured position, else its stored transform); else an `as_built_joint` of the placements with a warning ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#joints)) |
-| `AsBuiltJoint` | `as_built_joint` | `occurrenceOne`/`Two` → `a`/`b`, `relative` from the placements at its point of the timeline (`_f3d.placements` checked against them, a warning where they differ), `jointMotion` → `kind`, its motion frame `origin` the recorded frame (on geometry of `b`&#x27;s component, else of `a`&#x27;s, else fixed on `b`), its limits where the recorded placement is the file&#x27;s and they hold 0 (a rest value other than 0 → `position` 0) |
-| `RigidGroup` (an as-built joint of motion type 11) | `rigid_group` | `occurrences` → the occurrences of its component they are or are in (members below the top level and inside components of other documents move with them); with the component&#x27;s own geometry among them, rigid `as_built_joint`s of each to it |
-</pre></details><details ><summary>Reference part 2</summary><pre>| `JointOrigin` | `joint_origin` | in the owning component: `geometry` → geometry that gives the frame before `angle` and `offsetZ` (`&quot;origin&quot;` for the component&#x27;s origin point, a face or edge, else a fixed plane), `angle` → `angle`, `offsetZ` → `offset`; checked against the file&#x27;s frame, else that frame fixed |
-| `GroundOccurrence` | | `occurrence` → the occurrence is grounded |
-| `Snapshot` (captured position) | `capture_position` | one per component whose occurrences it places: `positions[]` (`occurrence` paths from the item&#x27;s component, `transform` there; for a captured position of joints&#x27; values, the occurrences whose `_f3d.placements` name it) → each occurrence at its placement in its parent; positions inside components of other documents and of grounded occurrences are left out (`partial`) |
-| `GeometricRelationship` | `constraint_set` | in the component its rows&#x27; paths start in, a row per decoded constraint (`rows[]`): side two → `a`, side one → `b` (a point or an axis on a plane: it → `a`, the plane → `b`); each frame (`_f3d.frames`) on geometry of the component the path ends in that gives its plane, axis, circle or point (nearest the picked point first), else fixed geometry with the frame; on a component of another document fixed geometry there; two planes, a plane and a circle, a point or an axis on a plane, two axes → `align`, two circles → `insert`, a centring → `center` (`a`, `a2`, `b`, `b2`), an angle → `angle`; `flip` and the sign of `offset` (the parameter, negated where MitCad&#x27;s normal is the other way) from the references where the file places the occurrences; rows that do not hold there, sides inside components of other documents and circles on components of other documents are left out with the reason ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#assembly-relationships)) |
-| `TangentRelationship` | `constraint_set` | one `tangent` row between the planar, cylindrical or spherical faces the file&#x27;s points lie on (`flip` where they touch inside); else left out with the reason |
-| Items the stream decoder names by their class only (`ComponentInsert`, `Group`, `FlangeFeature`, ...) | | those without geometry are skipped with what they are, the others are not translated (fallback) with the reason ([core/import/docs/f3d-components.md](../../import/docs/f3d-components.md#items-without-a-translation)) |
-
-## Autoselect profile groups
-
-This query neither changes selection nor creates features. The
+or a frame. The FreeCAD import's Part sweeps of a section in no plane are
+these.</p>
+<h4>Commands &gt; Timeline and parameters &gt; Feature names are not unique</h4>
+<p>A field that takes a feature by uid or name (a script's <code>feature</code> and
+<code>sketch</code> expectations, <code>export_sketch</code>'s <code>sketch</code>, the <code>joint</code> of
+<code>drive_joint</code> (also previewed), <code>add_motion_link</code>, <code>add_motion_study</code>,
+<code>edit_motion_study</code>, <code>set_study_key</code> and <code>remove_study_key</code>, the
+<code>profiles</code> query's <code>sketch</code>) reads it so:</p>
+<ul>
+<li>
+<p>the uid of an existing feature is that feature;</p>
+</li>
+<li>
+<p>a name one feature has is that feature (a field of one kind then says
+when it is not of that kind: <code>Holder is not a joint</code>);</p>
+</li>
+<li>
+<p>a name several features have is refused with their uids and kinds,
+<code>Holder names several features: F1 (sketch), F2 (extrude); give the uid</code>, unless the field takes only one kind and exactly one of them is
+of that kind: a <code>sketch</code> field and one sketch named Holder find that
+sketch.</p>
+</li>
+</ul>
+<h2>Sketch commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Fields</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sketch.create</code></td>
+<td><code>plane</code> (default <code>xy</code>; <code>xz</code>, <code>yz</code>, a construction plane <code>&quot;F5&quot;</code>, <code>{&quot;face&quot;: …, &quot;body&quot;: …}</code> or a curved face <code>{&quot;face&quot;: …, &quot;body&quot;: …, &quot;developed&quot;: {&quot;angle&quot;: …}}</code>, see <a href="#sketches-on-cylindrical-and-conical-faces">Sketches on cylindrical and conical faces</a>), <code>frame</code>, <code>name</code> (optional), <code>occurrence</code> and <code>context</code> (optional: a plane of another component, see <a href="#geometry-of-other-components">Geometry of other components</a>), <code>upright</code> (default false; see <a href="#an-upright-sketch-frame">An upright sketch frame</a>), <code>project_face</code> (default false: on a planar face, its outline projected into the sketch, linked, in the same undo step; see <a href="#the-faces-outline-in-a-sketch-on-a-face">The face's outline in a sketch on a face</a>)</td>
+<td>result <code>uid</code>, <code>name</code>; with <code>project_face</code>, <code>projected</code> (the outline's entities) or <code>warnings</code> (why it was not projected)</td>
+</tr>
+<tr>
+<td><code>sketch.add_rectangle</code></td>
+<td><code>corner</code> [x, y] (a position only: the corner is a new fixed point; <code>sketch.rectangle</code> takes point ids), <code>width</code>, <code>height</code> (values)</td>
+<td>a dimensioned rectangle: fixed first corner, horizontal and vertical constraints, <code>width</code> and <code>height</code> dimensions; result also <code>curves</code>, <code>region</code></td>
+</tr>
+<tr>
+<td><code>sketch.add_circle</code></td>
+<td><code>center</code> [x, y] (a position only: the centre is a new fixed point; <code>sketch.circle</code> takes a point id), <code>diameter</code> (value)</td>
+<td>fixed centre and a diameter dimension; result also <code>curves</code>, <code>region</code></td>
+</tr>
+<tr>
+<td><code>sketch.add_point</code></td>
+<td><code>at</code> [x, y] (a position: the new point; its coordinates may be expressions, mitcad#1897), <code>fixed</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sketch.add_line</code></td>
+<td><code>start</code>, <code>end</code> (point inputs), <code>construction</code>, <code>centerline</code>; <code>mode</code> (optional): <code>two_point</code> (the default: <code>start</code>, <code>end</code>) or <code>midpoint</code> (<code>center</code>, <code>end</code>: the line runs through <code>center</code> to <code>end</code> and as far on the other side; mitcad#1393)</td>
+<td><code>midpoint</code> makes a point at <code>center</code> (or takes the existing point given) and holds it at the line's middle with a <code>midpoint</code> constraint; <code>made</code>: the line</td>
+</tr>
+<tr>
+<td><code>sketch.rectangle</code></td>
+<td><code>mode</code>: <code>two_point</code> (<code>a</code>, <code>b</code> corners), <code>three_point</code> (side <code>a</code>–<code>b</code>, <code>c</code> on the opposite side: a position [x, y] only), <code>center</code> (<code>center</code>, <code>corner</code>); <code>a</code>, <code>b</code>, <code>center</code> and <code>corner</code> are point inputs (an existing point is that corner, or the centre point held at the diagonal's middle, mitcad#1269); <code>construction</code>; <code>radius</code> (value, optional: rounded corners, <a href="#rounded-rectangles-and-fillets-of-several-corners">Rounded rectangles and fillets of several corners</a>)</td>
+<td>four joined lines (counter-clockwise), horizontal and vertical (perpendicular for <code>three_point</code>), a construction diagonal with the centre at its midpoint for <code>center</code>; with <code>radius</code> also four arcs (<code>made</code>: the lines, then the arcs)</td>
+</tr>
+<tr>
+<td><code>sketch.circle</code></td>
+<td><code>mode</code>: <code>center</code> (<code>center</code> point input, <code>radius</code>), <code>two_point</code> (<code>a</code>, <code>b</code>: a diameter), <code>three_point</code> (<code>a</code>, <code>b</code>, <code>c</code>), <code>two_tangent</code> (<code>lines</code> [2], <code>radius</code>, <code>near</code>: a position [x, y] only), <code>three_tangent</code> (<code>lines</code> [3]); <code>construction</code>; <code>a</code>, <code>b</code> and <code>c</code> are point inputs: an existing point is held on the circle with a <code>coincident</code> (mitcad#1269)</td>
+<td>tangent constraints for the tangent modes</td>
+</tr>
+<tr>
+<td><code>sketch.arc</code></td>
+<td><code>mode</code>: <code>three_point</code> (<code>start</code>, <code>through</code>, <code>end</code>), <code>center</code> (<code>center</code>, <code>start</code>, <code>end</code>: the direction of the end, a position [x, y] only, <code>clockwise</code>), <code>tangent</code> (<code>from</code>: an end point of a curve, <code>end</code>), <code>normal</code> (<code>from</code>: an end point of a line or a circular arc, <code>end</code>: the arc leaves <code>from</code> square to that curve, toward the side <code>toward</code> is on, a position [x, y], else the side <code>end</code> is on; mitcad#1393, mitcad#1608); <code>construction</code>; the other points are point inputs: <code>start</code> and <code>end</code> are the arc's ends, <code>center</code> its centre point, and an existing point as <code>through</code> is held on the arc with a <code>coincident</code> (mitcad#1269)</td>
+<td><code>tangent</code> adds a tangent constraint; <code>normal</code> holds the arc's centre on the line with a <code>coincident</code>, or adds a construction line from the circular arc's centre to <code>from</code> that the new arc is tangent to</td>
+</tr>
+<tr>
+<td><code>sketch.polygon</code></td>
+<td><code>center</code>, <code>vertex</code> (point inputs, mitcad#1269: an existing point as <code>center</code> is the polygon's centre point, no new one is made; as the <code>vertex</code> of an inscribed polygon it is the first corner; a circumscribed polygon's <code>vertex</code> is a position [x, y] only), <code>sides</code> (3–256), <code>inscribed</code> (default true; false: <code>vertex</code> is a side's middle), <code>construction</code></td>
+<td>joined lines that stay a regular polygon (four degrees of freedom: placement, orientation, size; mitcad#303): inscribed, equal sides with the corners on a construction circle; circumscribed, the sides tangent to a construction circle and the corners on a second construction circle around the same centre point (the first circle is the one through <code>vertex</code>). Polygons stored earlier keep their constraints</td>
+</tr>
+<tr>
+<td><code>sketch.slot</code></td>
+<td><code>mode</code>: <code>center_to_center</code> (<code>a</code>, <code>b</code>), <code>center_point</code> (<code>center</code>, <code>end</code>: an end's centre), <code>arc</code> (<code>center</code>, <code>start</code>, <code>end</code>: the direction of the far end, a position [x, y] only); <code>width</code>; the other points are point inputs: an existing point is that end arc's centre, the slot's middle (held at its centre line's middle) or the arc slot's centre (mitcad#1269)</td>
+<td>two end arcs, two tangent sides, a construction centre line or arc with the arc centres at its ends, equal end arcs</td>
+</tr>
+<tr>
+<td><code>sketch.ellipse</code></td>
+<td><code>center</code> (point input), <code>major</code> (end of the major axis; a point input, mitcad#1269), <code>minor_radius</code>, <code>start</code> and <code>end</code> (point inputs; an elliptical arc), <code>construction</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sketch.spline</code></td>
+<td><code>points</code> (point inputs), <code>degree</code> (optional), <code>closed</code> (optional, mitcad#783), <code>construction</code></td>
+<td>without <code>degree</code> a cubic through the points; with it, a B-spline with these control points; <code>closed</code> (fit points only, at least three): the cubic runs on from the last point back to the first and is smooth through it</td>
+</tr>
+<tr>
+<td><code>sketch.add_text</code></td>
+<td><code>text</code>, <code>at</code> (or <code>frame</code>; <code>at</code> is a position [x, y] only: a text has no point there), <code>height</code>, <code>angle</code>, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>align</code>, <code>valign</code>, <code>spacing</code>, <code>frame</code> (three point ids, or <code>{&quot;corner&quot;: [x, y], &quot;diagonal&quot;: [x, y]}</code>: a new construction rectangle, turned by <code>angle</code>), <code>path</code>, <code>flip_x</code>, <code>flip_y</code>, <code>cap_height</code>, <code>wrap</code>, <code>line_spacing</code>, <code>pen_align</code>, <code>ink_top</code>, <code>no_kerning</code>, <code>glyphs</code> (stored outlines, see the sketch definition's <code>texts</code>), <code>font_file</code> (a font file's path instead of <code>font</code>, mitcad#473: the file's family becomes <code>font</code>, its outlines of the text are stored; a file that cannot be read or is not a font is refused), <code>value</code> (a text parameter's name or a text expression the text follows, <a href="#text-parameters">Text parameters</a>; <code>text</code> may then be left out)</td>
+<td>the glyphs bound profiles</td>
+</tr>
+<tr>
+<td><code>sketch.edit_text</code></td>
+<td><code>id</code>, and any of <code>text</code>, <code>at</code>, <code>height</code>, <code>angle</code>, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>align</code>, <code>valign</code>, <code>spacing</code>, <code>path</code>, <code>flip_x</code>, <code>flip_y</code>, <code>cap_height</code>, <code>wrap</code>, <code>line_spacing</code>, <code>pen_align</code>, <code>ink_top</code>, <code>no_kerning</code>, <code>font_file</code> (a font file's path; <code>&quot;&quot;</code> leaves the file for <code>font</code>), <code>value</code> (a text parameter's name or a text expression the text follows; <code>&quot;&quot;</code> stops it following one, <a href="#text-parameters">Text parameters</a>)</td>
+<td>a new <code>text</code>, <code>font</code>, <code>bold</code> or <code>italic</code> drops the text's stored <code>glyphs</code>; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no <code>font_file</code> is given, mitcad#929), and another <code>font</code> leaves the file</td>
+</tr>
+<tr>
+<td><code>sketch.add_constraint</code></td>
+<td><code>constraint</code>: as in the definition, without <code>id</code></td>
+<td>a <code>coincident</code> between the end points of two curves merges them into one point (see <a href="#points-that-become-one">Points that become one</a>): the result has no new constraint, <code>removed</code> lists the removed point (and what the merge dropped), and <code>merged</code> is <code>{&quot;kept&quot;: &quot;p3&quot;, &quot;removed&quot;: &quot;p7&quot;}</code>; a constraint that older geometric constraints imply in part replaces them: <code>removed</code> lists them and <code>implied_removed</code> is <code>[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]</code> (see <a href="#a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes redundant</a>); <code>auto</code> (default false): only when safe, nothing else changes (see <a href="#constraints-a-drawing-tool-adds-automatically">Constraints a drawing tool adds automatically</a>); <code>check</code> (default false): nothing changes, the answer <code>{&quot;check&quot;: true}</code> says it would be added, else it is refused as it would be (see <a href="#a-constraint-only-checked">A constraint only checked</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.add_dimension</code></td>
+<td><code>dimension</code>: as in the definition, without <code>id</code>, <code>value</code>, <code>driven</code>; <code>value</code> (default: what it measures now), <code>driven</code>, <code>text</code> [x, y]</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sketch.set_dimension</code></td>
+<td><code>dimension</code> (<code>k3</code>), <code>value</code></td>
+<td>a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; <code>name = expression</code> renames its parameter and sets it (see <a href="#values">Values</a>); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result <code>user_parameters</code>, mitcad#1535; see <a href="#values">Values</a>); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name)</td>
+</tr>
+<tr>
+<td><code>sketch.set_driven</code></td>
+<td><code>dimension</code>, <code>driven</code> (default true)</td>
+<td>driving again keeps the measured value; driven, its own parameter becomes its reference parameter</td>
+</tr>
+<tr>
+<td><code>sketch.set_signed</code></td>
+<td><code>dimension</code> (a <code>horizontal_distance</code> or <code>vertical_distance</code>), <code>signed</code> (default true)</td>
+<td>the point stays where it is: a driving value is negated where <code>b</code> lies on the negative side (see <a href="#signed-point-dimensions">Signed point dimensions</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.set_dimension_text</code></td>
+<td><code>dimension</code> (<code>k3</code>), <code>text</code> [x, y]</td>
+<td>where the value is shown; undo step <code>Move Dimension in Sketch1</code></td>
+</tr>
+<tr>
+<td><code>sketch.set_active</code></td>
+<td><code>items</code> (constraints and dimensions, <code>k3</code>), <code>active</code> (default true), <code>reason</code> (optional, with <code>active</code> false)</td>
+<td>inactive ones are kept but left out of the solve; activating is refused when the sketch then does not solve or is over-constrained; <code>made</code> lists the items whose state changed; undo step <code>Activate in Sketch1</code> / <code>Deactivate in Sketch1</code> (see <a href="#inactive-constraints-and-dimensions">Inactive constraints and dimensions</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.redefine_plane</code></td>
+<td><code>plane</code> (optional, as <code>sketch.create</code>), <code>occurrence</code>, <code>context</code>, <code>offset</code>, <code>x</code>, <code>y</code>, <code>angle</code> (values; left out: kept, a plain zero: none), <code>flip</code>, <code>upright</code></td>
+<td>the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step <code>Redefine Plane of Sketch1</code> (see <a href="#redefine-sketch-plane">Redefine Sketch Plane</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.remove</code></td>
+<td><code>items</code>: <code>p3</code>, <code>c4</code>, <code>t5</code>, <code>k6</code></td>
+<td>a point takes the curves that use it, a curve its points no other curve uses; constraints and dimensions on removed entities go too; a curve or point a derived offset computes (a spline or ellipse chain's) is refused, its source goes with the offset (mitcad#361); an offset (<code>k8</code>) removed leaves its curves as plain sketch geometry, no longer tied to its source (mitcad#1755, see <code>offsets</code> in the sketch definition); a pattern (<code>k5</code>) removed leaves its originals and copies where they are as plain sketch geometry (Free Pattern), and a pattern's copy removed leaves its instance out of the pattern (<code>skipped</code>, mitcad#2007, see <code>patterns</code> in the sketch definition)</td>
+</tr>
+<tr>
+<td><code>sketch.set_construction</code></td>
+<td><code>curves</code>, <code>construction</code> (default true)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sketch.set_centerline</code></td>
+<td><code>lines</code>, <code>centerline</code> (default true)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sketch.set_fixed</code></td>
+<td><code>entities</code>, <code>fixed</code> (default true)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sketch.drag</code></td>
+<td><code>entity</code>: a point with <code>to</code> [x, y], or a curve with <code>by</code> [dx, dy] or <code>radius</code>; or <code>entities</code> (points and curves) with <code>by</code></td>
+<td>pulls as far as the constraints allow; a derived offset's curve or point pulls its source chain by as much; <code>entities</code> drags a selection together (see <a href="#dragging-a-selection">Dragging a selection</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.move</code></td>
+<td><code>entities</code> and/or <code>texts</code> (texts moved or copied with them, mitcad#1911; see <a href="#moving-and-copying-texts">Moving and copying texts</a>), and <code>by</code> [dx, dy], or <code>from</code> and <code>to</code> (point inputs: Point to Point, by <code>to</code> − <code>from</code>, both read before the move; mitcad#1563), or <code>rotate</code> {<code>center</code> (point input; left out: the entities' middle, mitcad#1563), <code>angle</code>}; <code>copy</code>; <code>hold</code> (constraints added after the move where it was dropped, a moved entity standing for its copy, mitcad#1645; see <a href="#holding-moved-geometry-where-it-was-dropped">Holding moved geometry where it was dropped</a>); a move is read once: a coordinate written as an expression in <code>by</code>, <code>from</code>, <code>to</code> or <code>rotate</code>'s <code>center</code> is refused in words (mitcad#1912)</td>
+<td>a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities; a derived offset's curves move their source chain, their copies are ordinary curves; <code>made</code> lists the copies; a rotation turns what holds the moved geometry to the axes, see <a href="#rotating-sketch-geometry">Rotating sketch geometry</a></td>
+</tr>
+<tr>
+<td><code>sketch.trim</code></td>
+<td><code>curve</code>, <code>at</code> [x, y]</td>
+<td>removes the piece around <code>at</code> between the curves crossing it; a curve nothing crosses is deleted; a cut end on an existing point becomes that point, so that both curves of a crossing trimmed there share one end; a projected or computed point holds it with a point-to-point <code>coincident</code> instead, and elsewhere (a T) the end is a new point on the crossing curve (mitcad#1191, see <a href="#points-that-become-one">Points that become one</a>); a joined end that meets a curve there tangentially gets a <code>tangent</code> to it, and a <code>tangent</code> that held the cut-off end to a curve no longer touching it then goes (mitcad#1220, same section); a curve trimmed in the middle falls into two, a line's pieces <code>collinear</code> and an arc's or an elliptical arc's <code>equal</code>, so that they stay on one line or curve (mitcad#1314); of a closed spline the rest becomes a spline by control points (mitcad#783); refused for a projected curve (linked or not: <code>sketch.convert_projected</code> first, mitcad#357, also for <code>sketch.extend</code>, <code>sketch.fillet</code> and <code>sketch.chamfer</code>); on a curve an offset made (either kind) all of that offset's curves first become plain sketch geometry, no longer tied to the source nor made again from it, with the note <code>the offset is no longer linked to its source</code> (mitcad#1755, also for <code>sketch.extend</code>, <code>sketch.fillet</code> and <code>sketch.chamfer</code>; see <code>offsets</code> in the sketch definition); on a pattern's curve (an original or a copy) that pattern is first freed into plain sketch geometry, with the note <code>the pattern's copies are now plain sketch geometry</code> (mitcad#2007, also for <code>sketch.extend</code>, <code>sketch.fillet</code> and <code>sketch.chamfer</code>; see <code>patterns</code> in the sketch definition); a trim or an extension that ends on a derived offset's curve ends in a plain point, since its curves take no constraints (mitcad#361)</td>
+</tr>
+<tr>
+<td><code>sketch.extend</code></td>
+<td><code>curve</code>, <code>at</code></td>
+<td>extends the end nearest <code>at</code> (a line or an arc) to the next curve; an arc extended all the way round becomes a circle; reaching an existing point joins it (a shared end; a projected or computed point holds the end with a point-to-point <code>coincident</code> instead), elsewhere the end lies on the curve; result <code>joined</code>: the point reached, when it joined one (see <a href="#points-that-become-one">Points that become one</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.extend_to_meet</code></td>
+<td><code>a</code>, <code>at_a</code> [x, y], <code>b</code>, <code>at_b</code> [x, y] (lines and arcs, each picked on the part that stays), <code>result</code> (which result, nearest the picks first: 0, the default; counted round)</td>
+<td>extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result <code>joined</code> (the shared point), <code>results</code>, <code>result</code>; see <a href="#extend-to-meet-in-a-sketch-mitcad2178">Extend to Meet</a> (mitcad#2178)</td>
+</tr>
+<tr>
+<td><code>sketch.break</code></td>
+<td><code>curve</code>, <code>at</code> [x, y] (with <code>mode</code> <code>point</code> also an existing point id), <code>mode</code> (<code>crossings</code>, the default, or <code>point</code>)</td>
+<td>splits a curve into pieces that all stay (mitcad#2108): <code>crossings</code> (Break) at the crossings that bound the piece around <code>at</code>, on one side or both, found as <code>sketch.trim</code> finds them (a crossing end on an existing point becomes that point, elsewhere a new point held on the crossing curve); <code>point</code> (Split at Point) at the curve point nearest <code>at</code>, or at the existing point <code>at</code> names, which becomes the pieces' shared end (a projected or computed point holds a new end with a point-to-point <code>coincident</code>); the pieces share one point at each split; a line's pieces are <code>collinear</code>, each with the one before; an arc's or an elliptical arc's pieces keep the centre (and an ellipse's major point) and so stay on one circle or ellipse without an <code>equal</code>; a spline's pieces become splines by control points, <code>tangent</code> where they meet when the sketch still solves with it; a circle or an ellipse breaks between the two crossings around <code>at</code> into two arcs (the curve keeps the rest, a new curve the piece around <code>at</code>), a closed spline into two splines; constraints and dimensions of the curve go to the piece they belong to: one on an end point keeps naming it (on the piece that has it), a point-on-curve goes to the piece the point lies on, a <code>tangent</code> or <code>smooth</code> to the piece at its point or the piece that touches the other curve, the rest stay on the first piece, which the others follow (a radius, a horizontal, a parallel); a <code>midpoint</code> on the curve goes (no piece has the old middle), and so do a line's <code>equal</code>, a <code>symmetric</code> of the curve and an arc length, each counted in <code>notes</code> in words; a line's <code>length</code> becomes a driven <code>distance</code> between its old ends, with a note; refused in words for a split at an end of the curve, where nothing crosses it (<code>crossings</code>), for a closed curve fewer than two curves cross or that <code>point</code> would open at one point, and for a projected curve (<code>sketch.convert_projected</code> first); an offset's or a pattern's curve is first freed with <code>sketch.trim</code>'s notes; result: <code>made</code> (the pieces in order along the curve, the curve first), <code>notes</code>; one undo step <code>Break</code> (<code>Split at Point</code> for <code>point</code>), and a work step <code>break</code> (<code>split</code>)</td>
+</tr>
+<tr>
+<td><code>sketch.insert_spline_point</code></td>
+<td><code>curve</code> (a spline), <code>at</code> [x, y]</td>
+<td>a point on the spline where it is nearest <code>at</code>: a fit point between its neighbours, or a control point by knot insertion that keeps the shape exactly; result <code>made</code>: the new point; see <a href="#insert-point-on-a-spline">Insert Point on a spline</a> (mitcad#836)</td>
+</tr>
+<tr>
+<td><code>sketch.fillet</code></td>
+<td><code>a</code>, <code>b</code> (lines, or a circular arc and a line or arc that end together, mitcad#1192), or <code>curves</code> (lines and arcs) and/or <code>points</code> (corners) for several corners; <code>radius</code> (value)</td>
+<td>a tangent arc with a radius dimension; the corner stays as a point on both curves (<a href="#fillets-at-corners-of-arcs">Fillets at corners of arcs</a>), and a length dimension of either line becomes a distance to it, so dimensions keep their meaning; several corners: one arc each, one radius dimension and the others Equal to the first (<a href="#rounded-rectangles-and-fillets-of-several-corners">Rounded rectangles and fillets of several corners</a>)</td>
+</tr>
+<tr>
+<td><code>sketch.chamfer</code></td>
+<td><code>a</code>, <code>b</code>, <code>distance</code>, and <code>distance2</code> or <code>angle</code> (values)</td>
+<td>a line and its distance (and distance or angle) dimensions from the kept corner</td>
+</tr>
+<tr>
+<td><code>sketch.offset</code></td>
+<td><code>curves</code> (a chain of joined curves, or one closed curve), <code>distance</code> (value), <code>corners</code> (<code>&quot;sharp&quot;</code>, default, or <code>&quot;round&quot;</code>: see <a href="#rounded-corners-of-offsets-and-partly-implied-constraints">Rounded corners of offsets</a>)</td>
+<td>to the right of the chain direction (a closed curve: positive is out); one parameter for the distance; an <code>offsets</code> record (derived with ellipses and splines); result <code>constraints</code> [the offset's id] and <code>warnings</code>; a curve the same as another counts once, see <a href="#projected-outlines-and-their-offsets">Projected outlines and their offsets</a>; curves that vanish at the distance are left out and their neighbors trimmed to meet, named in the record's <code>dropped</code> and the result's <code>notes</code> (mitcad#1234, see <code>offsets</code> in the sketch definition); lines on one line across them are one result (<code>merged</code>), and a closed chain may fall into several outlines in one record (<code>outlines</code>, mitcad#1244); <code>sketch.trim</code>, <code>sketch.extend</code>, <code>sketch.fillet</code>, <code>sketch.chamfer</code> or <code>sketch.convert_projected</code> on one of its curves, or <code>sketch.remove</code> of the offset, frees its curves from the source as plain sketch geometry (mitcad#1755)</td>
+</tr>
+<tr>
+<td><code>sketch.edit_offset</code></td>
+<td><code>offset</code> (<code>k8</code>), <code>distance</code> (value), <code>flip</code>, <code>corners</code> (<code>&quot;sharp&quot;</code> or <code>&quot;round&quot;</code>; left out, as they are)</td>
+<td>the distance changes, <code>flip</code> moves it to the other side, other <code>corners</code> make it again with them (mitcad#1774); the curves keep their ids; when other curves vanish at the new distance the offset is made again, kept curves keeping their ids and a curve that comes back getting a new one (mitcad#1234)</td>
+</tr>
+<tr>
+<td><code>sketch.mirror</code></td>
+<td><code>entities</code>, <code>axis</code> (a line <code>c4</code>, or the sketch's own axis <code>&quot;x&quot;</code> or <code>&quot;y&quot;</code>, made in the same undo step when the sketch has none, see <a href="#the-sketchs-axes-and-origin-as-entities">The sketch's axes and origin as entities</a>; mitcad#876)</td>
+<td>copies with symmetric constraints (an ellipse copy also keeps an equal minor radius); points on the axis are shared; the axis line among <code>entities</code> is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle's centre picked with the circle) gets no symmetry of its own, which would be redundant (mitcad#876)</td>
+</tr>
+<tr>
+<td><code>sketch.circular_pattern</code></td>
+<td><code>entities</code>, <code>center</code> (point input; a new point is fixed, or, with a coordinate written as an expression, held by signed dimensions from the origin in both coordinates so that it follows the parameters, mitcad#1912), <code>count</code> (originals included), <code>angle</code> (value, default a full turn)</td>
+<td>a <code>patterns</code> record; result <code>constraints</code> [the pattern's id]</td>
+</tr>
+<tr>
+<td><code>sketch.rectangular_pattern</code></td>
+<td><code>entities</code>, <code>direction</code> (default [1, 0]), <code>direction2</code> (the second direction, at any angle to the first but parallel, refused then; left out: a quarter turn counter-clockwise from the first, mitcad#1969), <code>count</code> [n1, n2], <code>spacing</code> [s1, s2] (values, signed: a negative spacing goes against its direction, mitcad#447; not zero), <code>symmetric</code> ([bool, bool], default none: per direction the originals are the middle instance, an odd count, and the copies lie on both sides)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td><code>sketch.edit_pattern</code></td>
+<td><code>pattern</code> (<code>k5</code>), and any of <code>count</code> (n, or [n1, n2]), <code>angle</code>, <code>spacing</code>, <code>direction</code>, <code>direction2</code> (<code>null</code>: back to a quarter turn from the first; left out: kept), <code>center</code> (as <code>sketch.circular_pattern</code>'s), <code>entities</code> (the originals)</td>
+<td>the copies follow</td>
+</tr>
+<tr>
+<td><code>sketch.project</code></td>
+<td><code>source</code>: an edge, a face (its outline seen along the sketch's normal: its boundary edges without the seams off the outline, and its silhouettes; see <a href="#projecting-a-curved-face">Projecting a curved face</a>, mitcad#1265) or a vertex of the bodies before the sketch (left out only for a section of a whole <code>body</code>, mitcad#736), or a curve or point of an earlier sketch, <code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code> / <code>{&quot;point&quot;: &quot;p3&quot;}</code>, or <code>{&quot;sketch&quot;: &quot;F1&quot;}</code> for all its curves (see <a href="#projecting-another-sketchs-curves-and-points">Projecting another sketch's curves and points</a>, mitcad#904), <code>body</code> (optional; none for a sketch's geometry), <code>linked</code> (default false), <code>occurrence</code> and <code>context</code> (optional: geometry of another component, see <a href="#geometry-of-other-components">Geometry of other components</a>), <code>section</code> (default false: a face's or a body's section curves, or the crossing points of an edge or of another sketch's curves, instead; see <a href="#section-curves-in-sketches">Section curves in sketches</a>)</td>
+<td>fixed reference entities, a curve or point the same as another of the source once; a planar B-spline seen edge on is the line between its extreme points (mitcad#389), as a conic is; a linked projection follows its source when the model changes, each entity the fresh curve of its kind most like it (<code>by_geometry</code> in its record, since 0.4.1); a projection without it (files of earlier versions, imports) follows only a source whose curves come back of the same kinds, in the same order and joined the same way, or the same curves listed in another order or from another start, only moved or resized (each pairs with one of its kind, none is left over and nothing tears; mitcad#1303), and otherwise keeps its geometry and warns (mitcad#249); one that cannot follow is repaired by <a href="#project-again">Project Again</a>; joined to the projected geometry already in the sketch, see <a href="#projected-outlines-and-their-offsets">Projected outlines and their offsets</a></td>
+</tr>
+<tr>
+<td><code>sketch.import_dxf</code></td>
+<td><code>path</code> (.dxf), <code>unit</code> (of a drawing that names none: <code>mm</code> default, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code>), <code>at</code> (the sketch point the drawing's origin goes to, default [0, 0]), <code>layers</code> (only the entities on these layers; all when left out; a layer with nothing on it is refused)</td>
+<td>as other edits, and <code>curves</code>, <code>points</code> (shared points made), <code>text_count</code>, <code>warnings</code>; undo step <code>Insert DXF into Sketch1</code>; see <a href="#dxf-into-sketches">DXF</a></td>
+</tr>
+<tr>
+<td><code>sketch.import_svg</code></td>
+<td><code>path</code> (.svg), <code>scale</code>, <code>at</code>, <code>stroke_outline</code> (mitcad#473)</td>
+<td>see <a href="#svg-into-sketches">SVG</a></td>
+</tr>
+<tr>
+<td><code>sketch.add_code</code></td>
+<td><code>text</code> (the content), <code>at</code> (the lower left corner, default [0, 0]), <code>module</code> (mm, default 1), <code>angle</code>, <code>kind</code> (<code>qr</code>), <code>ecc</code> (<code>L</code>, <code>M</code> default, <code>Q</code>, <code>H</code>) (mitcad#473)</td>
+<td>a text with <code>code</code> (see the sketch definition's <code>texts</code>), <code>texts</code> [its id]; undo step <code>Add QR Code to Sketch1</code>; a content no QR code holds (too long for the level) or a module of no size is refused</td>
+</tr>
+<tr>
+<td><code>sketch.edit_code</code></td>
+<td><code>id</code> (<code>t5</code>), and any of <code>text</code>, <code>at</code>, <code>module</code>, <code>angle</code>, <code>ecc</code></td>
+<td>undo step <code>Edit QR Code in Sketch1</code>; refused as <code>sketch.add_code</code></td>
+</tr>
+<tr>
+<td><code>sketch.clean_up_projections</code></td>
+<td><code>merge</code> (default true: also lines on or overlapping a collinear one)</td>
+<td>as other edits, and <code>cleaned</code> (<code>[{&quot;curve&quot;, &quot;kept&quot;, &quot;how&quot;, &quot;link&quot;}]</code>; <code>how</code>: <code>same</code>, <code>on</code> or <code>joined</code>; <code>link</code>: the source the removed curve followed when the kept one does not) and <code>warnings</code> (what it removed, links lost, regions later features use that change their names); undo step <code>Clean Up Projections in Sketch1</code>; see <a href="#clean-up-projections">Clean Up Projections</a></td>
+</tr>
+<tr>
+<td><code>sketch.clean_up_stale_projections</code></td>
+<td>none</td>
+<td>as other edits, and <code>stale</code> (<code>{&quot;removed&quot;: [curves], &quot;trimmed&quot;: [lines], &quot;unlinked&quot;: [sources], &quot;kept&quot;: [{&quot;curve&quot;, &quot;why&quot;}], &quot;preview&quot;: {&quot;removed&quot;: [{&quot;curve&quot;, &quot;type&quot;, &quot;geometry&quot;}], &quot;cut&quot;: [{&quot;line&quot;, &quot;start&quot;, &quot;end&quot;}]}}</code>; <code>why</code>: <code>region</code>, <code>user_curve</code>, <code>constrained</code> or <code>used</code>; <code>preview</code>: the removed curves as they were, geometry as the <code>sketch</code> query gives it, and the pieces trimmed off lines, from the old end to the new one, for a preview to draw) and <code>warnings</code> (the same in words, and regions later features use that change their names); undo step <code>Clean Up Stale Projections in Sketch1</code>; see <a href="#clean-up-stale-projections">Clean Up Stale Projections</a></td>
+</tr>
+<tr>
+<td><code>sketch.project_again</code></td>
+<td><code>projection</code> (optional: its index in the sketch's <code>projections</code>, an entity of it such as <code>&quot;c4&quot;</code>, or its source's name; all the sketch's linked projections that do not follow when left out), <code>successor</code> (optional, mitcad#1784: for one whose source edge is gone, one of its <code>candidates</code>, the edge on its curve that took its place, which becomes its source; the projection with that candidate when <code>projection</code> is left out)</td>
+<td>as other edits, and <code>again</code> (one per projection: <code>{&quot;source&quot;, &quot;carried&quot;: [{&quot;from&quot;, &quot;to&quot;}], &quot;kept&quot;: [{&quot;entity&quot;, &quot;held_by&quot;}], &quot;left&quot;: [constraints and dimensions]}</code>: the old entities and the new ones that took their place, the old ones kept as construction references with the constraints, dimensions, patterns, offsets, texts and curves that hold them, and the constraints and dimensions that stay on them) and <code>warnings</code> (what was kept and why, curves the same as another projection's, regions later features use that change their names); undo step <code>Project Again in Sketch1</code>; refused for a projection that follows its source and for one whose source is gone (one with <code>candidates</code> asks for a <code>successor</code>); see <a href="#project-again">Project Again</a> (mitcad#1303)</td>
+</tr>
+<tr>
+<td><code>sketch.convert_projected</code></td>
+<td><code>entities</code>: curves and points; <code>profiles</code> (optional, region keys of the sketch, mitcad#2051: the projected curves of their boundaries, and the face's edges that bound them projected first; see <a href="#the-faces-outline-in-a-sketch-on-a-face">The face's outline in a sketch on a face</a>)</td>
+<td>the projected ones become ordinary free sketch geometry, and a curve an offset made frees all of that offset's curves from its source (mitcad#1755); as other edits, and <code>converted</code> (the entities converted, an offset's curves too), <code>kept</code> (their points that stay projected), <code>offsets</code> (the offsets freed, when any; a note says <code>the offset is no longer linked to its source</code>) and <code>warnings</code>; undo step <code>Convert to Sketch Geometry in Sketch1</code>; see <a href="#convert-to-sketch-geometry">Convert to Sketch Geometry</a></td>
+</tr>
+<tr>
+<td><code>sketch.explode_text</code></td>
+<td><code>text</code> (<code>t5</code>: a text or a QR code)</td>
+<td>the text becomes plain, unconstrained lines and splines (degree 2 or 3) where it is laid out, the pieces of each contour sharing their end points; later features' names of its pieces rewritten to them; result <code>made</code> (the new curves), <code>rewritten</code>, <code>warnings</code>; undo step <code>Explode Text in Sketch1</code>; see <a href="#texts-in-a-sketchs-dxf-and-explode-text-mitcad2163">Explode Text</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Sketch commands &gt; The face's outline in a sketch on a face</h3>
+<p>A sketch on a planar face of a body can start with the face's outline,
+and a profile can be converted whole (mitcad#2051):</p>
+<ul>
+<li><code>sketch.convert_projected</code> with <code>profiles</code> converts the projected
+curves on the boundaries (outer and inner loops) of those regions, with
+their projected points, as <code>entities</code> of those curves would; with
+<code>entities</code> too, the union. A face edge that bounds such a region (a
+face-bounded region of a sketch without the outline, <code>face_bounded</code> in
+<code>profiles</code>) is projected first, linked, and converted in the same step.
+One undo step <code>Convert to Sketch Geometry in Sketch2</code>, the result as
+with <code>entities</code>. Refused for a key the sketch has no region for and for
+a region bounded only by ordinary sketch geometry.</li>
+</ul>
+<h3>Sketch commands &gt; Sketches on cylindrical and conical faces</h3>
+<p><code>plane</code> in <code>sketch.create</code> (and <code>sketch.redefine_plane</code>) takes
+<code>{&quot;face&quot;: &quot;F2:side(c1)&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;developed&quot;: {&quot;angle&quot;: 0.5}}</code>
+(<code>body</code> optional, <code>angle</code> radians, default 0) for a cylindrical or conical
+face of the bodies before the sketch:</p>
+<ul>
+<li>The <code>sketch</code> query has <code>surface</code> (null on a plane): <code>kind</code>
+(<code>cylinder</code>, <code>cone</code>), <code>axis</code> (<code>origin</code>, <code>direction</code>: a cylinder's at
+the sketch's y = 0 and along its y axis, a cone's at its apex where its
+radius grows), <code>radius</code> (a cone's at the sketch's origin), <code>half_angle</code>
+and <code>apex</code> (a cone), <code>internal</code> (the material outside: a bore's wall)
+and <code>frame</code>, the <em>carrier plane</em>: the sketch's frame (the query's
+<code>frame</code> too) is a plane parallel to the axis through the sketch's
+origin, the face's outward normal its normal; a sketch point is wrapped
+from it onto the face as Emboss wraps a sketch (the <code>emboss</code> section).
+The <code>profiles</code> query's regions and the sketch's own geometry are in
+these flat coordinates.</li>
+</ul>
+<h4>Import and export &gt; .f3d import with the timeline &gt; From the dump IR</h4>
+<table>
+<thead>
+<tr>
+<th>IR <code>objectType</code></th>
+<th>MitCad</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FilletFeature</code></td>
+<td><code>fillet</code></td>
+<td>each <code>edgeSets[]</code> item a set: <code>ConstantRadiusFilletEdgeSet</code> → <code>constant</code> (<code>radius</code>), <code>ChordLengthFilletEdgeSet</code> → <code>chord_length</code>, <code>VariableRadiusFilletEdgeSet</code> → <code>variable</code> (<code>startRadius</code>, <code>endRadius</code>; <code>midRadii</code> with <code>midPositions</code> → <code>mid</code>), an asymmetric set (<code>offsetOne</code>, <code>offsetTwo</code>, <code>isFlipped</code>) → <code>asymmetric</code> (<code>distance1</code>, <code>distance2</code>, <code>flip</code>; which face takes which offset is unknown, so the other way round is a guess the history may pick); <code>continuity</code> Curvature (or legacy <code>isG2</code>) → <code>curvature</code> with <code>tangencyWeight</code> → <code>tangency_weight</code>; <code>isTangentChain</code> → <code>tangent_chain</code>; <code>isRollingBallCorner</code> → <code>rolling_ball_corners</code>; entities that are faces → <code>faces</code>, a feature → its faces. G2, asymmetric and mid radius sets and setback corners follow MitCad's own conventions, so they are matched against the history within 0.5 %; what the kernel cannot build falls back</td>
+</tr>
+<tr>
+<td><code>ChamferFeature</code></td>
+<td><code>chamfer</code></td>
+<td><code>EqualDistanceChamferEdgeSet</code> → <code>equal_distance</code>; <code>TwoDistancesChamferEdgeSet</code> → <code>two_distances</code> with <code>reference_face</code> = the face left of each edge (sets split by face), <code>isFlipped</code> → <code>flip</code>; <code>DistanceAndAngleChamferEdgeSet</code> → <code>distance_angle</code> with <code>reference_face</code> = the face right of the edge, <code>isFlipped</code> → <code>flip</code>; <code>cornerType</code> <code>ChamferCornerType</code>, <code>MiterCornerType</code>, <code>BlendCornerType</code> → <code>corner</code> <code>chamfer</code>, <code>miter</code>, <code>blend</code> (miter and blend matched within 0.5 %)</td>
+</tr>
+<tr>
+<td><code>ShellFeature</code></td>
+<td><code>shell</code></td>
+<td><code>inputEntities</code> faces → <code>faces</code>, a body → none; <code>insideThickness</code>, <code>outsideThickness</code>, <code>isTangentChain</code>, <code>shellType</code> RoundedOffset → <code>rounded</code></td>
+</tr>
+<tr>
+<td><code>DraftFeature</code></td>
+<td></td>
+<td>not translated (fallback)</td>
+</tr>
+<tr>
+<td><code>OffsetFacesFeature</code> (Press Pull)</td>
+<td><code>offset_face</code></td>
+<td><code>faces</code> (one feature per body), <code>distance</code></td>
+</tr>
+<tr>
+<td><code>DeleteFaceFeature</code></td>
+<td><code>delete_face</code></td>
+<td><code>deletedFaces</code> by their names (one feature per body); the faces are found among the replay's by a point on them</td>
+</tr>
+<tr>
+<td><code>ReplaceFaceFeature</code></td>
+<td><code>replace_face</code></td>
+<td><code>targetFaces</code>: a construction plane → <code>plane</code>, one face → <code>face</code> (a planar face of a body the replay lacks → a fixed plane), all faces of one body or a body → <code>body</code>. Dumps do not record the faces replaced (<code>sourceFaces</code> or <code>inputFaces</code> are read when a dump has them): the history gives them, the faces of the body the next state changed whose points it no longer has on its faces; listed in full with <code>tangent_chain</code> false. Matched against the history within 0.5 %; without a history, or with a target the replay lacks (a curved face of a surface body), fallback</td>
+</tr>
+<tr>
+<td><code>SplitBodyFeature</code></td>
+<td><code>split_body</code></td>
+<td><code>splitBodies</code> → <code>bodies</code>, <code>splittingTool</code> → plane / face / body / sketch (a plane the file no longer has comes with the geometry it kept), further tools of the file's selection (<code>splittingTools</code>) → <code>more_tools</code>, <code>isSplittingToolExtended</code> → <code>extend</code>; IR body names after the step name the pieces</td>
+</tr>
+<tr>
+<td><code>RemoveFeature</code></td>
+<td><code>remove_body</code></td>
+<td><code>itemToRemove</code> (a body) → <code>bodies</code>; the body leaves the history's states from the replay's on</td>
+</tr>
+<tr>
+<td><code>SplitFaceFeature</code></td>
+<td></td>
+<td>not translated (fallback)</td>
+</tr>
+<tr>
+<td><code>CombineFeature</code></td>
+<td><code>combine</code></td>
+<td><code>targetBody</code> → <code>target</code>, <code>toolBodies</code> → <code>tools</code>, <code>operation</code> (Join/Cut/IntersectFeatureOperation), <code>isKeepToolBodies</code> → <code>keep_tools</code> (tools consumed: the history's copies of them are left out from the combine's state on, mitcad#96); <code>isNewComponent</code>: the combine goes into the component the import puts the item in</td>
+</tr>
+<tr>
+<td><code>MirrorFeature</code></td>
+<td><code>mirror</code></td>
+<td><code>patternEntityType</code> + <code>inputEntities</code> → <code>objects</code> (Faces → faces of one body, Features, Bodies; not Occurrences), <code>mirrorPlane</code> (origin <code>XY</code>/<code>XZ</code>/<code>YZ</code> → origin plane; other construction planes → a fixed plane from <code>geometry</code>; face fingerprint → face), <code>isCombine</code> → <code>combine</code> (the stream decoder's, then the other way as a guess; not given: separate copies, then joined), <code>patternComputeOption</code> → <code>compute</code></td>
+</tr>
+<tr>
+<td><code>RectangularPatternFeature</code></td>
+<td><code>rectangular_pattern</code></td>
+<td><code>directionOne/TwoEntity</code> → axes (origin X/Y/Z, edge, fixed from <code>directionOne/Two</code> when the entity is null or a sketch line), <code>quantityOne/Two</code>, <code>distanceOne/Two</code>, <code>isSymmetricInDirectionOne/Two</code>, <code>patternDistanceType</code> (Extent/Spacing), <code>patternComputeOption</code>, <code>suppressedElementsIds</code> → <code>suppressed_elements</code> matched by <code>outputs.patternElements[].transform</code>; without directions (the oldest item version, mitcad#74) the history checks guesses: direction one along an origin axis, two across it at 90°, 60° or 120°, both symmetric or not (<code>core/import/docs/f3d-history.md</code>). For this and the circular and path patterns, tapped holes among the features come with their threads, then (inferred) without them: a pattern whose copies the file keeps as plain bores (mitcad#733)</td>
+</tr>
+<tr>
+<td><code>CircularPatternFeature</code></td>
+<td><code>circular_pattern</code></td>
+<td><code>axis</code> (a sketch circle or arc: the axis through its centre, the line the stream decoder's <code>_f3d_axis</code> gives where the sketch faces the other way; an axis entity not found: that line), <code>quantity</code>, <code>totalAngle</code> → <code>angle</code>, <code>isSymmetric</code>, <code>patternComputeOption</code>, <code>suppressedElementsIds</code></td>
+</tr>
+<tr>
+<td><code>PathPatternFeature</code></td>
+<td><code>path_pattern</code></td>
+<td><code>inputEntities</code> → <code>objects</code>, <code>path</code> (one sketch curve → <code>{&quot;sketch&quot;, &quot;curve&quot;}</code>, lines and arcs of one sketch → <code>{&quot;sketch&quot;, &quot;curves&quot;}</code>; edges are not translated), <code>quantity</code>, <code>distance</code>, <code>patternDistanceType</code>, <code>startPoint</code> → <code>start</code>, <code>isFlipDirection</code> → <code>flip</code>, <code>isOrientationAlongPath</code> → <code>along_path</code>, <code>isSymmetric</code>, <code>patternComputeOption</code>, <code>suppressedElementsIds</code> (mitcad#468). The stream decoder gives the flip, orientation and symmetry, and instead of <code>startPoint</code> the patterned objects' centre → <code>start_point</code>; a pattern of features that made no body → <code>combine</code> (mitcad#673). Where a flag is not given: the default, then the other way as a guess the history checks (<a href="../../import/docs/f3d-history.md#path-patterns-mitcad468">core/import/docs/f3d-history.md</a>)</td>
+</tr>
+<tr>
+<td><code>MoveFeature</code></td>
+<td><code>move</code></td>
+<td>bodies of <code>inputEntities</code>; <code>transform</code> (rigid, cm) → <code>free</code> matrix, or <code>moveFeatureDefinition</code> (<code>TranslateXYZ</code>, <code>TranslateAlongEntity</code>, <code>Rotate</code>, <code>PointToPoint</code>, <code>PointToPosition</code>) to keep it editable; moves of faces are unsupported</td>
+</tr>
+<tr>
+<td><code>CopyPasteBody</code></td>
+<td><code>move</code> with <code>copy: true</code></td>
+<td><code>sourceBody</code> (decoded from the file's item inputs), an identity <code>free</code> move; a cut and paste into another component is not translated, and one whose body the file lost keeps the cached result</td>
+</tr>
+<tr>
+<td>Align (not in the API)</td>
+<td><code>move</code> (<code>free</code>) or <code>align</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ScaleFeature</code></td>
+<td><code>scale</code></td>
+<td><code>inputEntities</code> (bodies), <code>point</code> (origin point → origin, vertex, else fixed), <code>isUniform</code>, <code>scaleFactor</code>, <code>xScale</code>, <code>yScale</code>, <code>zScale</code></td>
+</tr>
+<tr>
+<td><code>Box/Cylinder/Sphere/TorusFeature</code></td>
+<td><code>box</code>, <code>cylinder</code>, <code>sphere</code>, <code>torus</code></td>
+<td>sizes from <code>parameters.model</code> by <code>createdBy</code> (<code>DistanceX</code> the width and <code>DistanceY</code> the length of a box); the placement (not in the API) from the stream decoder: <code>plane</code> (the plane or face), <code>frame</code> and <code>placement</code> (4x4 matrices in cm: the point <code>p</code> of the primitive's own frame is at <code>frame * placement * p</code>; the box's width along its x, its length along y, its height along z; the cylinder's, sphere's and torus' base or centre at the origin, the axis z), <code>operation</code>, <code>participantBodies</code>, a torus' <code>torusPosition</code>; the matrices are expressed in the frame MitCad gives the plane (a box whose edges run along it and whose base lies in it, an axis along its normal), a face the replay has not (the history state lacks it) by the replay's planar face in the same plane</td>
+</tr>
+<tr>
+<td><code>SweepFeature</code></td>
+<td><code>sweep</code></td>
+<td><code>profile</code> → <code>profiles</code> (as for extrude), <code>path</code> → <code>path</code>, <code>guideRail</code> → <code>guide_rail</code> with <code>rail_point</code> <code>plane</code> (mitcad#469), <code>orientation</code> (Perpendicular/ParallelOrientationType), <code>twistAngle</code> → <code>twist_angle</code>, <code>taperAngle</code> → <code>taper_angle</code>, <code>profileScaling</code> (SweepProfileScale/Stretch/NoScalingOption) → <code>profile_scaling</code>, <code>distanceOne</code>/<code>distanceTwo</code> → <code>extent</code> <code>partial</code> unless both 1, <code>isDirectionFlipped</code> → <code>flip</code> (with a guide rail the other way first; then the other direction where a partial extent or a rail makes it differ), <code>operation</code>, <code>participantBodies</code>; <code>guideSurfaces</code> → <code>guide_surfaces</code> (mitcad#157: each face found by its fingerprint, as other face inputs, with every piece of it the replay splits; a <code>guideRail</code> given with them is not used; perpendicular only; faces without geometry → fallback); a path or guide surface on another component's body → <code>body_links</code> (mitcad#161), the sweep in its profile's component; a path edge the replay splits → its pieces in order; <code>extent</code> FullExtents and <code>isSolid</code> false → fallback. From the stream decoder, which gives a profile's sketch only and neither <code>orientation</code>, <code>profileScaling</code> nor <code>isDirectionFlipped</code>, the history picks among the sketch's regions, <code>distanceTwo</code> 0 as none or as given, both directions, perpendicular then parallel (scale, then stretch and none with a rail)</td>
+</tr>
+<tr>
+<td><code>LoftFeature</code></td>
+<td><code>loft</code></td>
+<td><code>loftSections[]</code> by <code>index</code>: <code>entity</code> a profile → <code>profile</code>, a face → <code>face</code>, a path of a body's edges (<code>PathEntity</code> items of <code>BRepEdge</code>s, or one edge; the section of tangent and smooth conditions) → <code>face</code>, the face of that body the edges go round (each of them borders it and it has no others), a sketch point, a construction point or a vertex → <code>point</code>; first and last <code>endCondition</code>: <code>LoftFreeEndCondition</code> → none, <code>LoftPointSharpEndCondition</code> → <code>point_sharp</code>, <code>LoftDirectionEndCondition</code> → <code>direction</code> (<code>angle</code>, <code>weight</code>), <code>LoftTangentEndCondition</code> → <code>tangent</code>, <code>LoftSmoothEndCondition</code> → <code>smooth</code>, <code>LoftPointTangentEndCondition</code> → <code>point_tangent</code> (<code>weight</code>); <code>centerLineOrRails</code> with <code>isCenterLine</code> → <code>centerline</code>, else <code>rails</code>; <code>isClosed</code> → <code>closed</code>, <code>isSolid</code> false → <code>surface</code>; <code>operation</code>, <code>participantBodies</code> (the IR has no ruled loft). A loft with end conditions or rails is kept when it matches the history within 0.5 % (see <a href="#loft">loft</a>). A profile without its area (the stream decoder gives its sketch only) is each of the sketch's regions in turn, the history picking, at most twelve choices of all sections</td>
+</tr>
+<tr>
+<td><code>PipeFeature</code></td>
+<td><code>pipe</code></td>
+<td><code>path</code>, <code>sectionType</code> (Circular/Square/TriangularPipeSectionType) → <code>section</code>, <code>sectionSize</code> → <code>size</code>, <code>isHollow</code> with <code>sectionThickness</code> → <code>thickness</code>, <code>distanceOne</code>/<code>distanceTwo</code> → <code>extent</code>, <code>operation</code>, <code>participantBodies</code>. Without <code>sectionType</code> and <code>isHollow</code> (the stream decoder): a solid circle first, then hollow with <code>sectionThickness</code>, square and triangular, the history picking</td>
+</tr>
+<tr>
+<td><code>CoilFeature</code></td>
+<td><code>coil</code></td>
+<td>the sizes (<code>parameters.model</code> by <code>role</code>), <code>coilType</code> (<code>PitchAndRevolution</code>, <code>RevolutionAndHeight</code>, <code>PitchAndHeight</code>, <code>SpiralCoilType</code>) → <code>helix</code>, <code>sectionType</code> → <code>section</code>, <code>sectionPosition</code> → <code>section_position</code>, <code>isClockwise</code> (the default is true: a right-handed helix) → <code>clockwise</code> (inverted), <code>angle</code> → <code>angle</code>, <code>plane</code>, <code>frame</code> and <code>placement</code> as for the primitives (the coil must rise along the plane's normal and start on its x axis), <code>operation</code>, <code>participantBodies</code></td>
+</tr>
+<tr>
+<td><code>RibFeature</code>, <code>WebFeature</code></td>
+<td></td>
+<td>not translated (fallback): no inputs are recorded besides thickness and depth</td>
+</tr>
+<tr>
+<td><code>ThreadFeature</code></td>
+<td><code>thread</code></td>
+<td><code>inputCylindricalFaces</code> (resolved through <code>point_on_face</code>) → <code>faces</code>; <code>threadInfo</code>: <code>threadType</code> ISO Metric profile and other metric <code>M</code> sizes → <code>iso_metric</code>, ANSI Unified → <code>unified</code>, BSP Pipe Threads → <code>whitworth</code> with <code>G &lt;size&gt;-&lt;tpi&gt;</code> → <code>G &lt;size&gt;</code>, NPT and ANSI Taper Pipe Threads → <code>npt</code>, ISO Taper → <code>iso_taper</code> (mitcad#733), others fallback; <code>threadDesignation</code> → <code>designation</code>, <code>threadClass</code> → <code>class</code> when MitCad lists it for the face's side (else left out), <code>isRightHanded</code> → <code>right_handed</code>; <code>isModeled</code> true → <code>modeled</code> with <code>diameters</code> from <code>majorDiameter</code>, <code>minorDiameter</code> and <code>pitchDiameter</code> and the <code>angle</code> the next history state shows on each face (one <code>thread</code> per face; Whitworth and ISO 7-1 fall back); a taper pipe thread (<code>isTapered</code>, the stream decoder's <code>_f3d_taper</code>) takes <code>diameters</code> where it starts: the pitch diameter at its small end grown by the taper over its length, the height above and below it, tried first without sizing the faces; <code>isFullLength</code> false → <code>length</code> (<code>threadLength</code>), <code>offset</code> (<code>threadOffset</code>) and <code>location</code> (<code>threadLocation</code>, swapped where MitCad's cylinder axis runs against the face's <code>geometry.axis</code>). First with an <code>offset_face</code> of each face to the thread's major (external) or minor (internal) diameter, as the file sizes threaded faces, and one of each chamfer at the face's ends (a cone about its axis from an end circle, narrowing away from a shaft, widening away from a bore) by the radial step times the cosine of its angle to the axis, so that it moves along the radius with the face as in the file (mitcad#335), then with a tube between the two radii (<code>cylinder</code>s and <code>combine</code>s) cut from or joined to the body, then without</td>
+</tr>
+<tr>
+<td><code>HoleFeature</code> tapped (<code>holeTapType</code> Tapped)</td>
+<td><code>hole</code> + <code>thread</code></td>
+<td>the hole with its diameter (then <code>tappedHoleInfo.minorDiameter</code>), and a <code>thread</code> on <code>hole&lt;i&gt;.wall</code> with the size of <code>tappedHoleInfo</code> (as for <code>ThreadFeature</code>; for <code>thread.isModeled</code> modelled with its diameters and the angle the thread's state shows on each wall, measured on the hole made alone first, one <code>thread</code> per angle, mitcad#733), and for <code>thread.isFullLength</code> false <code>length</code> and <code>offset</code> from the hole's start (<code>low_end</code>); a taper pipe thread (cosmetic too) with its <code>diameters</code> at the start and <code>low_end</code> (the hole's start, mitcad#733); then the hole without the thread. The stream decoder takes a hole's thread from its sub-items, else the thread that names the hole; a modelled or taper pipe thread's operations end the hole's state</td>
+</tr>
+<tr>
+<td><code>HoleFeature</code></td>
+<td><code>hole</code></td>
+<td><code>position</code> (the stream decoder: every point of <code>_f3d_positions</code>) on the planar face named by <code>holePositionDefinition</code> or through the point, <code>holeType</code> Simple/Counterbore/Countersink with <code>counterboreDiameter</code>/<code>Depth</code> or <code>countersinkDiameter</code>/<code>Angle</code>, <code>holeDiameter</code>, <code>tipAngle</code> (180° → <code>flat</code>), <code>extentDefinition</code> <code>DistanceExtentDefinition</code> → <code>distance</code>, <code>ThroughAllExtentDefinition</code> or <code>AllExtentDefinition</code> → <code>through_all</code> (others fall back; with the stream decoder's <code>_f3d_through_all</code> through all first, checked by the history), <code>isDefaultDirection</code> false → <code>flip</code>; one hole whose <code>holePositionDefinition</code> (<code>PlaneAndOffsetsHolePositionDefinition</code>) gives two edges and their distances → <code>face_offsets</code> first, on a cylindrical face one face and a distance from it → <code>cylinder_offset</code> first (mitcad#719), unless the hole they give does not lie where the item's state has its hole (points round the inside of its wall in the state's material) while the point's does: then after the point (mitcad#733); a tapped hole's modelled thread is checked against the thread's own state (the hole's last); without a position, the holes the history shows (tried after the decoded definitions)</td>
+</tr>
+<tr>
+<td><code>Joint</code></td>
+<td><code>joint</code></td>
+<td>in the component its occurrence paths start in (<code>_f3d.context_component</code>); <code>occurrenceOne</code> → <code>a</code>, <code>occurrenceTwo</code> → <code>b</code> (<code>_f3d.path</code> of occurrence objects → occurrence uids, occurrences of components of other documents included: they are occurrences of empty components; a level inside one leaves the joint out); each side's stored frame (<code>_f3d.frames</code>, else <code>geometryOrOrigin*</code>) on geometry of the side's component that gives it (a joint origin, construction geometry, a circular edge, a planar face or a face of revolution, with a <code>frame_override</code> for the rest; on a component of another document its <code>&quot;origin&quot;</code>), else a fixed plane; <code>jointMotion</code> → <code>kind</code> (<code>slide_axis</code> by the motion's slot), the values the motions have where the file places the occurrences (from the frames, mitcad#87: a joint that cannot hold there is not added), <code>rotationLimits</code> → <code>rz</code>'s and <code>slideLimits</code> → the slide's <code>limits</code> where they hold those values (else left out), the values → <code>position</code> where the rest value is another; <code>_f3d.opposed</code> → <code>flip</code>, <code>angle</code> → <code>angle</code>, <code>offset</code> → <code>offset</code> (an offset the file stores rounded takes the placements' value, mitcad#81), <code>offsetX</code>/<code>offsetY</code> move <code>b</code>'s origin. Kept only where every occurrence stays where it was or goes where the file places it after the item or at the end of its timeline (the occurrences' <code>_f3d.placements</code>, else its last captured position, else its stored transform); else an <code>as_built_joint</code> of the placements with a warning (<a href="../../import/docs/f3d-components.md#joints">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+<tr>
+<td><code>AsBuiltJoint</code></td>
+<td><code>as_built_joint</code></td>
+<td><code>occurrenceOne</code>/<code>Two</code> → <code>a</code>/<code>b</code>, <code>relative</code> from the placements at its point of the timeline (<code>_f3d.placements</code> checked against them, a warning where they differ), <code>jointMotion</code> → <code>kind</code>, its motion frame <code>origin</code> the recorded frame (on geometry of <code>b</code>'s component, else of <code>a</code>'s, else fixed on <code>b</code>), its limits where the recorded placement is the file's and they hold 0 (a rest value other than 0 → <code>position</code> 0)</td>
+</tr>
+<tr>
+<td><code>RigidGroup</code> (an as-built joint of motion type 11)</td>
+<td><code>rigid_group</code></td>
+<td><code>occurrences</code> → the occurrences of its component they are or are in (members below the top level and inside components of other documents move with them); with the component's own geometry among them, rigid <code>as_built_joint</code>s of each to it</td>
+</tr>
+<tr>
+<td><code>JointOrigin</code></td>
+<td><code>joint_origin</code></td>
+<td>in the owning component: <code>geometry</code> → geometry that gives the frame before <code>angle</code> and <code>offsetZ</code> (<code>&quot;origin&quot;</code> for the component's origin point, a face or edge, else a fixed plane), <code>angle</code> → <code>angle</code>, <code>offsetZ</code> → <code>offset</code>; checked against the file's frame, else that frame fixed</td>
+</tr>
+<tr>
+<td><code>GroundOccurrence</code></td>
+<td></td>
+<td><code>occurrence</code> → the occurrence is grounded</td>
+</tr>
+<tr>
+<td><code>Snapshot</code> (captured position)</td>
+<td><code>capture_position</code></td>
+<td>one per component whose occurrences it places: <code>positions[]</code> (<code>occurrence</code> paths from the item's component, <code>transform</code> there; for a captured position of joints' values, the occurrences whose <code>_f3d.placements</code> name it) → each occurrence at its placement in its parent; positions inside components of other documents and of grounded occurrences are left out (<code>partial</code>)</td>
+</tr>
+<tr>
+<td><code>GeometricRelationship</code></td>
+<td><code>constraint_set</code></td>
+<td>in the component its rows' paths start in, a row per decoded constraint (<code>rows[]</code>): side two → <code>a</code>, side one → <code>b</code> (a point or an axis on a plane: it → <code>a</code>, the plane → <code>b</code>); each frame (<code>_f3d.frames</code>) on geometry of the component the path ends in that gives its plane, axis, circle or point (nearest the picked point first), else fixed geometry with the frame; on a component of another document fixed geometry there; two planes, a plane and a circle, a point or an axis on a plane, two axes → <code>align</code>, two circles → <code>insert</code>, a centring → <code>center</code> (<code>a</code>, <code>a2</code>, <code>b</code>, <code>b2</code>), an angle → <code>angle</code>; <code>flip</code> and the sign of <code>offset</code> (the parameter, negated where MitCad's normal is the other way) from the references where the file places the occurrences; rows that do not hold there, sides inside components of other documents and circles on components of other documents are left out with the reason (<a href="../../import/docs/f3d-components.md#assembly-relationships">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+<tr>
+<td><code>TangentRelationship</code></td>
+<td><code>constraint_set</code></td>
+<td>one <code>tangent</code> row between the planar, cylindrical or spherical faces the file's points lie on (<code>flip</code> where they touch inside); else left out with the reason</td>
+</tr>
+<tr>
+<td>Items the stream decoder names by their class only (<code>ComponentInsert</code>, <code>Group</code>, <code>FlangeFeature</code>, ...)</td>
+<td></td>
+<td>those without geometry are skipped with what they are, the others are not translated (fallback) with the reason (<a href="../../import/docs/f3d-components.md#items-without-a-translation">core/import/docs/f3d-components.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Autoselect profile groups</h2>
+<p>This query neither changes selection nor creates features. The
 application toggles each candidate against the actual current selection,
 preserving unrelated items; hover only previews. Query again after edits,
 undo/redo and timeline changes. Keys are current exact identities, not
-cached or best-matched references; `profiles` lists the current identities
-of all evaluated sketches when pruning stale application selection.
-
-### Sheet Unfold, Refold and Flat Pattern &gt; Cut across bends
-
-`sheet_cut` removes material through the thickness inside closed regions
-(mitcad#208, production form mitcad#209). `profiles` may come from several
+cached or best-matched references; <code>profiles</code> lists the current identities
+of all evaluated sketches when pruning stale application selection.</p>
+<h3>Sheet Unfold, Refold and Flat Pattern &gt; Cut across bends</h3>
+<p><code>sheet_cut</code> removes material through the thickness inside closed regions
+(mitcad#208, production form mitcad#209). <code>profiles</code> may come from several
 sketches; each sketch must lie on the front or back surface of the developed
-`stationary` panel, and a region whose key no longer exists after a sketch edit
+<code>stationary</code> panel, and a region whose key no longer exists after a sketch edit
 resolves as for extrusions, all pieces of a region the edit split, with a
-warning ([Profile references after a sketch change](#profile-references-after-a-sketch-change)).
+warning (<a href="#profile-references-after-a-sketch-change">Profile references after a sketch change</a>).
 Regions may have holes, and several contours may overlap. The listed
-`open_bends` are developed while `stationary` stays fixed (bends already open
+<code>open_bends</code> are developed while <code>stationary</code> stays fixed (bends already open
 stay open). Every chart developed into that plane is trimmed in one operation
 whose seams are the registered ports, so a contour crossing a tangent line
 splits both sides of the seam at the same axial position, and a strip can keep
 several material pieces under one bend identity. A contour ending exactly on a
 tangent line removes material on one side only: that interval stops being a
 seam and becomes a free edge of the other side, also at the seam of a bend
-that is not developed, when the panel&#x27;s boundary keeps one stretch of it
+that is not developed, when the panel's boundary keeps one stretch of it
 (mitcad#280). The input configuration is
 then restored: charts keep their coordinates, so the cut is folded with the
 material and survives a later Unfold/Refold, rule edits and sketch edits that
 change which seams it crosses. Fragments of one boundary curve get distinct
-`piece` numbers ordered by their midpoints.
-
-### Patch, Stitch and Thicken &gt; patch
-
-- `profiles`: regions of one sketch, as an extrusion&#x27;s (a set); each is a
-  new surface body of one planar face `&lt;feature&gt;:patch(&lt;region&gt;)`, its
-  normal the sketch&#x27;s.
-
-### Surface modelling &gt; Surface extrude, revolve, sweep and loft
-
-- `profiles`: the walls the regions&#x27; boundaries sweep: the solid
-  feature&#x27;s faces without its caps (`Kernel::open_faces` drops the faces
-  `&lt;feature&gt;:start`, `end` and `mid`), so every option of the solid
-  feature applies (two sides, tapers, up to an object, partial paths,
-  guide rails and surfaces) and the walls keep its names,
-  `&lt;feature&gt;:side(&lt;segment&gt;)`. A full revolution is a closed surface
-  without caps.
-
-## Auto Fix
-
-A feature whose stored reference is no longer found exactly is computed
+<code>piece</code> numbers ordered by their midpoints.</p>
+<h3>Patch, Stitch and Thicken &gt; patch</h3>
+<ul>
+<li><code>profiles</code>: regions of one sketch, as an extrusion's (a set); each is a
+new surface body of one planar face <code>&lt;feature&gt;:patch(&lt;region&gt;)</code>, its
+normal the sketch's.</li>
+</ul>
+<h3>Surface modelling &gt; Surface extrude, revolve, sweep and loft</h3>
+<ul>
+<li><code>profiles</code>: the walls the regions' boundaries sweep: the solid
+feature's faces without its caps (<code>Kernel::open_faces</code> drops the faces
+<code>&lt;feature&gt;:start</code>, <code>end</code> and <code>mid</code>), so every option of the solid
+feature applies (two sides, tapers, up to an object, partial paths,
+guide rails and surfaces) and the walls keep its names,
+<code>&lt;feature&gt;:side(&lt;segment&gt;)</code>. A full revolution is a closed surface
+without caps.</li>
+</ul>
+<h2>Auto Fix</h2>
+<p>A feature whose stored reference is no longer found exactly is computed
 with what the model found instead and keeps a warning naming both: a
-region `found as` another region or the sum of several ([Profile
-references after a sketch change](#profile-references-after-a-sketch-change)),
-a face, edge or vertex a sketch change renamed ([Faces, edges and
-vertices a sketch change renamed](#faces-edges-and-vertices-a-sketch-change-renamed)).
+region <code>found as</code> another region or the sum of several (<a href="#profile-references-after-a-sketch-change">Profile
+references after a sketch change</a>),
+a face, edge or vertex a sketch change renamed (<a href="#faces-edges-and-vertices-a-sketch-change-renamed">Faces, edges and
+vertices a sketch change renamed</a>).
 The definition keeps the old reference, so the warning stays. Auto Fix
-(mitcad#1223; `core/model/src/document/auto_fix.rs`, `api/auto_fix.rs`)
+(mitcad#1223; <code>core/model/src/document/auto_fix.rs</code>, <code>api/auto_fix.rs</code>)
 writes into the definitions what the model found and used, so that the
-bodies stay as they are and the warnings go:
-
-- **What it writes** is read from the warnings themselves, which name the
-  stored reference and exactly what the computation used: `face F2:side(c1[c4,c2])
-  found as F2:side(c1[c4,c9]) after a change in Sketch1` replaces the name
-  wherever the definition holds it (a face, the faces of an edge or a
-  vertex, a plane or a sketch on the face, a projection). `region r{…}
-  found as r{…} + r{…} after a change in Sketch1` gives a reference in a
-  list of `profiles` every region it was found as, at its place and in
-  that order, each once (a region the list has later moves up); a region
-  reference elsewhere (a loft section, a sheet&#x27;s panel slot) takes the
-  main region, the first one named, which is the one the computation used
-  there. Only references of the sketch the warning names are changed.
-
-### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Profile regions of 3D sketches
-
-A solved 3D sketch&#x27;s closed loops in its sketch plane (`|z|` at most 1e-6
+bodies stay as they are and the warnings go:</p>
+<ul>
+<li><strong>What it writes</strong> is read from the warnings themselves, which name the
+stored reference and exactly what the computation used: <code>face F2:side(c1[c4,c2]) found as F2:side(c1[c4,c9]) after a change in Sketch1</code> replaces the name
+wherever the definition holds it (a face, the faces of an edge or a
+vertex, a plane or a sketch on the face, a projection). <code>region r{…} found as r{…} + r{…} after a change in Sketch1</code> gives a reference in a
+list of <code>profiles</code> every region it was found as, at its place and in
+that order, each once (a region the list has later moves up); a region
+reference elsewhere (a loft section, a sheet's panel slot) takes the
+main region, the first one named, which is the one the computation used
+there. Only references of the sketch the warning names are changed.</li>
+</ul>
+<h3>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Profile regions of 3D sketches</h3>
+<p>A solved 3D sketch's closed loops in its sketch plane (<code>|z|</code> at most 1e-6
 mm: its On Sketch Plane geometry and any loop drawn there) bound profile
-regions as a planar sketch&#x27;s curves do, with the supporting face&#x27;s edges,
-its texts and derived offsets, and under the keys a planar sketch&#x27;s same
-curves have (`r{c1[c4,c2],...}`). Loops out of the plane bound none. Extrude,
+regions as a planar sketch's curves do, with the supporting face's edges,
+its texts and derived offsets, and under the keys a planar sketch's same
+curves have (<code>r{c1[c4,c2],...}</code>). Loops out of the plane bound none. Extrude,
 Revolve, Sweep and Loft profiles and every other profile user take them as
-`{&quot;sketch&quot;: &quot;F3&quot;, &quot;region&quot;: &quot;r{...}&quot;}`; the `profiles` query lists them, and
-the `sketch3d` query&#x27;s `regions` names them.
+<code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;region&quot;: &quot;r{...}&quot;}</code>; the <code>profiles</code> query lists them, and
+the <code>sketch3d</code> query's <code>regions</code> names them.</p>
+<h2>The outline set</h2>
+<p>The <code>sketch</code> query gives <code>outline_set</code> (region keys) and <code>curves_cross</code>;
+each row of the <code>profiles</code> query gives <code>outline</code> (true or false) for a
+region the sketch's own curves bound in a sketch without crossing curves,
+and <code>curves_cross: true</code> for every region of a sketch with them. A row
+with <code>&quot;outline&quot;: false</code> is what Show profiles draws without fill.</p>
+</div></details>
+</main>
 
-## The outline set
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
 
-The `sketch` query gives `outline_set` (region keys) and `curves_cross`;
-each row of the `profiles` query gives `outline` (true or false) for a
-region the sketch&#x27;s own curves bound in a sketch without crossing curves,
-and `curves_cross: true` for every region of a sketch with them. A row
-with `&quot;outline&quot;: false` is what Show profiles draws without fill.
-</pre></details></body></html>
+  </body>
+</html>

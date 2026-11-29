@@ -1,68 +1,219 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mitcad design_review</title><style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
-a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
-td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
-pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="design_review.json">Native JSON</a></nav><h1>design_review</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Design review</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Design review
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>Mitcad design_review – CAD Reference</title>
+  <meta name="description" content="" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/design_review.html" itemprop="url" />
 
-| Query | Fields | Result |
-|---|---|---|
-| `design_review` | `scope` (`all` by default, a component uid or name, or an array of feature uids), `checks` (rule ids; all when omitted, none for an empty array), `print` (`auto` by default, `true`, `false`) | `findings`: `rule`, `level` (`error`, `warning`, `info`, the Notice levels), `target` (feature uid, body uid, plate id or user parameter name), `message`, `advice`, `guide` (`topic`, `anchor`); `errors` (print checks that could not run: `rule`, `target`, `message`); `print` (`enabled`, `bodies`, `contexts`, `default_nozzle_diameter`, `default_layer_height`) |
+<meta property="og:title" content="Mitcad design_review">
+<meta
+  property="og:description"
+  content="
+    
+      
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/queries/design_review.html"><meta property="article:section" content="mitcad">
 
-## Feature definitions
 
-Shared rules:
 
-- What a feature&#x27;s panel points out while it is open, but the user
-  accepts with the result, is a remark (mitcad#1914): a fillet&#x27;s or a
-  chamfer&#x27;s tangent chain that stops where other sharp edges meet, the
-  edges that continue it left sharp ([fillet](#fillet), `tangent_chain`).
-  A remark is no warning and does not count in the feature&#x27;s `level` or
-  `status`: once the feature is accepted nothing in the application marks
-  it. Agents keep the fact: each remark is an `info` notice with its
-  places, after the feature&#x27;s other notices, in the `timeline` and
-  `feature` queries, a preview&#x27;s `notices` (without `target`) and the
-  results of `add_feature` and `edit_feature`, and its message is listed
-  in their `remarks` (the plain words). `design_review` does not count
-  it. The command panel shows a preview&#x27;s `remarks` in its message line
-  as information, after its infos; the pointer over the message paints
-  their places. Evaluators call `EvalContext::remark` (`warn_notes`
-  takes the geometry&#x27;s); `Kernel::remarks` gives the geometry&#x27;s with their
-  places (`geometry::Shape::remarks`, kept with the feature&#x27;s result in
-  the result store, not in a stored shape).
 
-## Design review
+	<meta itemprop="name" content="Mitcad design_review">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad design_review">
 
-A read-only review of the current design (`design_review`, mitcad#1513).
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" as="style" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.63f58e08c544139622d77f90571cb1ace887a47c51644b712804bfb1e7181a2b.css" rel="stylesheet" integrity="sha256-Y/WOCMVEE5Yi13&#43;QVxyxrOiHpHxRZEtxKAS/secYGis=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+<main id="content" class="reference-body hx:mx-auto hx:w-full hx:px-6 hx:py-8">
+  <nav><a href="../">Mitcad 0.70.0</a> · <a href="design_review.json">Native JSON</a></nav><h1>design_review</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Design review</p><h2>Native reference text</h2><details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown"><p>Design review</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>design_review</code></td>
+<td><code>scope</code> (<code>all</code> by default, a component uid or name, or an array of feature uids), <code>checks</code> (rule ids; all when omitted, none for an empty array), <code>print</code> (<code>auto</code> by default, <code>true</code>, <code>false</code>)</td>
+<td><code>findings</code>: <code>rule</code>, <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code>, the Notice levels), <code>target</code> (feature uid, body uid, plate id or user parameter name), <code>message</code>, <code>advice</code>, <code>guide</code> (<code>topic</code>, <code>anchor</code>); <code>errors</code> (print checks that could not run: <code>rule</code>, <code>target</code>, <code>message</code>); <code>print</code> (<code>enabled</code>, <code>bodies</code>, <code>contexts</code>, <code>default_nozzle_diameter</code>, <code>default_layer_height</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Feature definitions</h2>
+<p>Shared rules:</p>
+<ul>
+<li>What a feature's panel points out while it is open, but the user
+accepts with the result, is a remark (mitcad#1914): a fillet's or a
+chamfer's tangent chain that stops where other sharp edges meet, the
+edges that continue it left sharp (<a href="#fillet">fillet</a>, <code>tangent_chain</code>).
+A remark is no warning and does not count in the feature's <code>level</code> or
+<code>status</code>: once the feature is accepted nothing in the application marks
+it. Agents keep the fact: each remark is an <code>info</code> notice with its
+places, after the feature's other notices, in the <code>timeline</code> and
+<code>feature</code> queries, a preview's <code>notices</code> (without <code>target</code>) and the
+results of <code>add_feature</code> and <code>edit_feature</code>, and its message is listed
+in their <code>remarks</code> (the plain words). <code>design_review</code> does not count
+it. The command panel shows a preview's <code>remarks</code> in its message line
+as information, after its infos; the pointer over the message paints
+their places. Evaluators call <code>EvalContext::remark</code> (<code>warn_notes</code>
+takes the geometry's); <code>Kernel::remarks</code> gives the geometry's with their
+places (<code>geometry::Shape::remarks</code>, kept with the feature's result in
+the result store, not in a stored shape).</li>
+</ul>
+<h2>Design review</h2>
+<p>A read-only review of the current design (<code>design_review</code>, mitcad#1513).
 It returns modeling guidance from the existing definitions and computed
 results; it does not repair references, change geometry, recompute or add
-an undo step. The ordinary non-print checks do not request meshes.
-
-Examples through the model query tool:
-
-```json
-{&quot;query&quot;: &quot;design_review&quot;, &quot;print&quot;: false}
+an undo step. The ordinary non-print checks do not request meshes.</p>
+<p>Examples through the model query tool:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;design_review&quot;, &quot;print&quot;: false}
 {&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: &quot;C2&quot;, &quot;checks&quot;: [&quot;failed-feature&quot;, &quot;fixed-placement&quot;]}
 {&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: [&quot;F2&quot;, &quot;F5&quot;], &quot;checks&quot;: [&quot;sketch-underconstrained&quot;, &quot;fixed-placement&quot;, &quot;volatile-parent&quot;], &quot;print&quot;: false}
-```
-
-A component scope selects features owned by that component; `C0` selects
-only the root&#x27;s own features, while `all` selects the whole design. A
+</code></pre>
+<p>A component scope selects features owned by that component; <code>C0</code> selects
+only the root's own features, while <code>all</code> selects the whole design. A
 feature array selects exactly those features, each once; an empty array
 selects none. Unknown components, feature uids and check ids are refused.
-User parameters are global, so `unused-parameter` runs only with scope
-`all`. Geometry and sketch guidance is for unsuppressed features before
+User parameters are global, so <code>unused-parameter</code> runs only with scope
+<code>all</code>. Geometry and sketch guidance is for unsuppressed features before
 the timeline marker; names and grouping also describe rolled-back and
-suppressed definitions.
-
-## Modeling hints in MCP command results
-
-The rules are `sketch-underconstrained`, `fixed-placement`, and
-`volatile-parent`, shared with the `design_review` query. Untouched features,
+suppressed definitions.</p>
+<h2>Modeling hints in MCP command results</h2>
+<p>The rules are <code>sketch-underconstrained</code>, <code>fixed-placement</code>, and
+<code>volatile-parent</code>, shared with the <code>design_review</code> query. Untouched features,
 merely recomputed dependants and old failures are not included. An empty
-`hints` array means no finding for the edited features. A stopped command
+<code>hints</code> array means no finding for the edited features. A stopped command
 array reviews only the entries that actually ran; a refused and rolled-back
-array returns its refusal without hints. Undo and redo produce no hints.
-</pre></details></body></html>
+array returns its refusal without hints. Undo and redo produce no hints.</p>
+</div></details>
+</main>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>
