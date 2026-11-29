@@ -1,0 +1,1 @@
+"""CAD reference publication module."""

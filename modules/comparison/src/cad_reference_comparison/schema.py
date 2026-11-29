@@ -3,7 +3,7 @@ import hashlib
 from html import escape
 import json
 
-from .describe import parse_batch
+from cad_reference_solidcraft.describe import parse_batch
 
 
 def load_complete(directory, registry):

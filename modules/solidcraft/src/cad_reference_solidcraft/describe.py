@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from .solidcraft import capture_runtime, normalized_registry, _runtime_command_results, write_describe_snapshot
+from cad_reference_solidcraft.capture import capture_runtime, normalized_registry, _runtime_command_results, write_describe_snapshot
 
 
 def parse_batch(payload, ids):

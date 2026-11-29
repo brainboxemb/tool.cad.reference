@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import shutil
 
-from cad_reference.solidcraft import capture_snapshot, verify_snapshot
+from cad_reference_solidcraft.capture import capture_snapshot, verify_snapshot
 
 PINS = (
     ("0.42.0", "v0.3.2", "1b1e940cc48e4d1d5d01971a4be20e2e55647066", "0.42.0/canonical"),

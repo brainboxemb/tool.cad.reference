@@ -1,6 +1,6 @@
 """One-time migration of split generated refs to a single scoped build ref."""
 from pathlib import Path
-from cad_reference.publish import git, remote_sha, fetch_parent, scope_tree
+from cad_reference_publication.publish import git, remote_sha, fetch_parent, scope_tree
 
 
 def main():

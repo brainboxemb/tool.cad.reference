@@ -1,0 +1,1 @@
+"""CAD reference solidcraft module."""

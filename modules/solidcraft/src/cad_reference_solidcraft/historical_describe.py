@@ -1,6 +1,6 @@
 """Reproduce the full describe evidence for historical qualified SolidCraft versions."""
 from pathlib import Path
-from cad_reference.describe import capture
+from cad_reference_solidcraft.describe import capture
 
 PINS = (
     ("0.42.0", "v0.3.2", "0.42.0/canonical"),
