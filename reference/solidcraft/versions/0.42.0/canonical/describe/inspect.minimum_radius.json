@@ -1,0 +1,207 @@
+[
+  {
+    "id": "inspect.minimum_radius",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "StringList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The smallest radius of curvature of each sketch curve, edge or face, and where it is. With\nnone of `curves`, `edges` and `faces`: every face of every body.",
+      "properties": {
+        "curves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StringList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Sketch curve ids (the first 1000 are used)."
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Point3"
+          },
+          "minItems": 0,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "faces": {
+          "items": {
+            "$ref": "#/$defs/Point3"
+          },
+          "minItems": 0,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch the curves are in (default: the one being edited). Read only with `curves`."
+        }
+      },
+      "title": "MinimumRadiusParams",
+      "type": "object"
+    },
+    "label": "Minimum Radius Analysis",
+    "output": {
+      "$defs": {
+        "RadiusItem": {
+          "description": "One curve, edge or face's smallest radius of curvature.",
+          "properties": {
+            "at": {
+              "description": "Where that is; only with a radius.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "item": {
+              "description": "A sketch curve's id, `edge@x,y,z`, `face@x,y,z` (the point given) or `<body>:face<n>`.",
+              "type": "string"
+            },
+            "min_radius": {
+              "description": "Its smallest radius of curvature (mm); `null` when it is straight or flat.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "item",
+            "min_radius"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `inspect.minimum_radius` returns.",
+      "properties": {
+        "at": {
+          "description": "Where that is; `null` with it.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "items": {
+          "description": "Each curve, edge or face looked at.",
+          "items": {
+            "$ref": "#/$defs/RadiusItem"
+          },
+          "type": "array"
+        },
+        "min_radius": {
+          "description": "The smallest of them all (mm); `null` when everything is straight or flat.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "items",
+        "min_radius",
+        "at"
+      ],
+      "title": "MinimumRadii",
+      "type": "object"
+    },
+    "params": "curves?: [sketch curve ids] (sketch?) | edges?: [[x,y,z]\u2026] | faces?: [[x,y,z]\u2026] (default: every face of every body); the smallest radius of curvature of each and where it is"
+  }
+]

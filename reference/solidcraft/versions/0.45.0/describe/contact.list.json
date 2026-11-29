@@ -1,0 +1,82 @@
+[
+  {
+    "id": "contact.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "No parameters: `contact.enable_all` (every occurrence takes part in contact, as one set),\n`contact.disable_all` (contact off), `contact.list` and `contact.check` (read only).",
+      "title": "ContactNoParams",
+      "type": "object"
+    },
+    "label": "List Contact Sets",
+    "output": {
+      "$defs": {
+        "ContactSetInfo": {
+          "description": "A contact set, as the design saves it.",
+          "properties": {
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "occurrences": {
+              "description": "Its occurrences' ids.",
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "suppressed": {
+              "description": "Present, and true, when the set is suppressed.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "occurrences"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `contact.list` returns.",
+      "properties": {
+        "all": {
+          "description": "Whether every occurrence takes part, as one set, instead of `sets`.",
+          "type": "boolean"
+        },
+        "enabled": {
+          "description": "Whether contact is on.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/$defs/ContactSetInfo"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "enabled",
+        "all",
+        "sets"
+      ],
+      "title": "ContactSets",
+      "type": "object"
+    },
+    "params": "\u2192 sets, enabled, all"
+  }
+]

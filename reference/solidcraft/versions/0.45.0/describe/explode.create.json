@@ -1,0 +1,152 @@
+[
+  {
+    "id": "explode.create",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly's centre by `scale` times its offset.",
+      "properties": {
+        "moves": {
+          "description": "The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component's name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.",
+          "items": {
+            "properties": {
+              "occurrence": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "translate": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "exclusiveMaximum": 10000000.0,
+                      "exclusiveMinimum": -10000000.0,
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  {
+                    "properties": {
+                      "x": {
+                        "exclusiveMaximum": 10000000.0,
+                        "exclusiveMinimum": -10000000.0,
+                        "type": "number"
+                      },
+                      "y": {
+                        "exclusiveMaximum": 10000000.0,
+                        "exclusiveMinimum": -10000000.0,
+                        "type": "number"
+                      },
+                      "z": {
+                        "exclusiveMaximum": 10000000.0,
+                        "exclusiveMinimum": -10000000.0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "z"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "occurrence",
+              "translate"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "name": {
+          "default": null,
+          "description": "The view's name. Default: \"Exploded View\" and the first number no view's name has.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scale": {
+          "description": "For the automatic view: how far each occurrence is pushed away from the assembly's\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.",
+          "maximum": 100,
+          "minimum": -100,
+          "type": "number"
+        }
+      },
+      "title": "ExplodeCreateParams",
+      "type": "object"
+    },
+    "label": "Exploded View",
+    "output": {
+      "$defs": {
+        "ExplodeMoveInfo": {
+          "description": "One move of an exploded view.",
+          "properties": {
+            "occurrence": {
+              "description": "The occurrence, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "translate": {
+              "description": "How far it moves, in mm (world).",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "occurrence",
+            "translate"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `explode.create` returns.",
+      "properties": {
+        "moves": {
+          "items": {
+            "$ref": "#/$defs/ExplodeMoveInfo"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "view": {
+          "description": "The new view's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "view",
+        "name",
+        "moves"
+      ],
+      "title": "ExplodeCreated",
+      "type": "object"
+    },
+    "params": "name?; scale? (automatic: each occurrence pushed away from the assembly's centre by scale \u00d7 its offset, default 1); moves?: [{occurrence, translate: [x,y,z]}] (instead of automatic)"
+  }
+]

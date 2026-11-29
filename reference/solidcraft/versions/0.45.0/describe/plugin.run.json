@@ -1,0 +1,141 @@
+[
+  {
+    "id": "plugin.run",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "description": "Exact approval hash returned by plugin.inspect, after permission review.",
+          "type": "string"
+        },
+        "entry": {
+          "type": "string"
+        },
+        "named": {
+          "default": false,
+          "description": "Called by name (`<plugin>.<entry>`, as a tool): a missing grant or a read entry's refusal\ncomes back naming the plugin, the grant and how to approve it, or the refused import.",
+          "type": "boolean"
+        },
+        "params": {
+          "default": {}
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "approval",
+        "entry"
+      ],
+      "title": "RunParams",
+      "type": "object"
+    },
+    "label": "Run Plugin",
+    "output": {
+      "$defs": {
+        "PluginView": {
+          "description": "A view command a plugin called, for the window to apply after the run lands.\nThe last one in call order is the only one kept.",
+          "oneOf": [
+            {
+              "description": "`view.fit`: frame the model, keeping the view direction.",
+              "properties": {
+                "kind": {
+                  "const": "fit",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "`view.home`: frame the model from the home direction.",
+              "properties": {
+                "kind": {
+                  "const": "home",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "A command stored this camera on its session (`view.apply` and the others that do).\n`null` when the command cleared it.",
+              "properties": {
+                "camera": true,
+                "kind": {
+                  "const": "camera",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "camera"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "`view.navigate`: the window applies this reply the way the navigator does.\nThe command does not store a camera on the session.",
+              "properties": {
+                "kind": {
+                  "const": "navigate",
+                  "type": "string"
+                },
+                "reply": true
+              },
+              "required": [
+                "kind",
+                "reply"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "result": true,
+        "sketch_exits": {
+          "description": "Sketches closed by accepted guest commands, for the caller's authoring-state cleanup.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PluginView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The last view command the plugin called. The window moves the camera from this after\nthe run is accepted. Omitted when the plugin called none."
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "RunResult",
+      "type": "object"
+    },
+    "params": "path, approval: exact hash from plugin.inspect after reviewing permissions, entry, params?: JSON, named?: bool (refusals name the missing grant and how to approve it); explicit native Wasm component execution, one undo step; errors discard all edits"
+  }
+]

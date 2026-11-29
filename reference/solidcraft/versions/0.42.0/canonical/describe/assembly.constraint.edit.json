@@ -1,0 +1,234 @@
+[
+  {
+    "id": "assembly.constraint.edit",
+    "input": {
+      "$defs": {
+        "AngleExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+        },
+        "ConstraintType": {
+          "description": "The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point `offset` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point_on_axis. Case, spaces, `_` and `-` are ignored; coincident and axis are also taken.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "IdOrName": {
+          "description": "A feature's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Change a constraint (a joint made with `assembly.constraint.create`) in place: its rule, gap,\nangle, facing, name or suppression. A new rule must fit the references the constraint has; the gap\ncarries over. The change goes through joint.edit: the values start again where the parts are.",
+      "properties": {
+        "angle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AngleExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An angle rule's angle: an angle, or an expression. Needed to change to angle."
+        },
+        "constraint": {
+          "$ref": "#/$defs/IdOrName",
+          "description": "The constraint, by id or name."
+        },
+        "flip": {
+          "default": null,
+          "description": "True turns b over: from the new rule's way after a type change, else from how it faces now.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "default": null,
+          "description": "The constraint's new name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The gap: a length, or an expression the constraint follows. Default: the gap it has."
+        },
+        "quiet": {
+          "default": null,
+          "description": "Leave out the degrees of freedom and the fixed occurrences in the reply.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "suppressed": {
+          "default": null,
+          "description": "Suppress the constraint (true) or bring it back (false).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConstraintType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The new rule, as assembly.constraint.create takes it. Default: the rule it has."
+        }
+      },
+      "required": [
+        "constraint"
+      ],
+      "title": "EditConstraintParams",
+      "type": "object"
+    },
+    "label": "Edit Constraint",
+    "output": {
+      "$defs": {
+        "JointProblem": {
+          "description": "A joint the solve reports: its id, name and why.",
+          "properties": {
+            "joint": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "The joint's name.",
+              "type": "string"
+            },
+            "why": {
+              "description": "Why it conflicts or could not be applied.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "joint",
+            "name",
+            "why"
+          ],
+          "type": "object"
+        },
+        "OccurrenceDof": {
+          "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+          "properties": {
+            "dof": {
+              "description": "Its remaining degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "occurrence": {
+              "description": "The occurrence, by id (0 is the root).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "occurrence",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `joint.edit` returns: the joints that disagree with the solved placement, and those the\nsolve could not apply. Unless `quiet`, also each occurrence's degrees of freedom and the\noccurrences fixed in place.",
+      "properties": {
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "items": {
+            "$ref": "#/$defs/OccurrenceDof"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "fixed": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "conflicts",
+        "errors"
+      ],
+      "title": "EditJointResult",
+      "type": "object"
+    },
+    "params": "constraint: id|name (a joint made with assembly.constraint.create); type?: a rule as assembly.constraint.create takes it (the references it has must fit it; the gap carries over); offset?: the gap (mm or an expression); angle?: an angle rule's angle; flip?: true turns b over (from the new rule's way after a type change, else from how it faces now); name?; suppressed?; quiet?. Changed as joint.edit changes a joint: its values start again where its parts are \u2192 conflicts, errors, dof, fixed as joint.edit"
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "sketch.circle.three_tangent",
+    "input": {
+      "$defs": {
+        "CurveIds3": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          ],
+          "description": "Exactly 3 curves of the sketch (lines, circles or arcs), by id."
+        },
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Draw a circle tangent to three curves, near a point, held by three tangent constraints.",
+      "properties": {
+        "curves": {
+          "$ref": "#/$defs/CurveIds3",
+          "description": "The three curves, by id: lines, circles or arcs of the sketch."
+        },
+        "near": {
+          "$ref": "#/$defs/Point2",
+          "description": "Which of the solutions: the circle whose centre is nearest this point, [x, y] in mm."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "near",
+        "curves"
+      ],
+      "title": "ThreeTangentCircleParams",
+      "type": "object"
+    },
+    "label": "3-Tangent Circle",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What the creation commands return: what they made and the sketch's solve.",
+      "properties": {
+        "constraints": {
+          "description": "The ids of the constraints made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What it added: `{points, curves, constraints, dimensions}`."
+        },
+        "curves": {
+          "description": "The ids of the curves made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curves",
+        "constraints",
+        "sketch"
+      ],
+      "title": "DrawResult",
+      "type": "object"
+    },
+    "params": "curves: [three lines/circles/arcs], near: [x,y] (which of the solutions). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)"
+  }
+]
