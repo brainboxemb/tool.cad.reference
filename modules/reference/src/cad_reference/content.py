@@ -5,7 +5,7 @@ from pathlib import Path
 from .history import build_history
 from .markdown import fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
-from .mitcad_reference import schema_for
+from cad_reference_mitcad.snapshot import schema_for
 
 
 def title(backend):

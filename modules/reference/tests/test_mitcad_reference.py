@@ -3,7 +3,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference.mitcad_reference import validate_snapshot, build_backend, render_version, schema_for
+from cad_reference.mitcad_reference import build_backend
+from cad_reference_mitcad.snapshot import validate_snapshot, schema_for
+from cad_reference.content import mitcad_content
 
 ROOT = Path(__file__).resolve().parents[3] / "reference/mitcad"
 
@@ -20,17 +22,18 @@ class MitcadReferenceTests(unittest.TestCase):
     def test_generated_reference(self):
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp)
-            item = build_backend(ROOT, dest)[0]
-            base = dest / "0.70.0"
+            item = build_backend(ROOT, dest / "mitcad")[0]
+            base = dest / "mitcad/0.70.0"
             native = ROOT / "versions/0.70.0/commands/add_feature.json"
             self.assertEqual((base / "commands/add_feature.json").read_bytes(), native.read_bytes())
             self.assertEqual(json.loads((base / "schemas/add_feature.json").read_text()), schema_for(json.loads(native.read_text())))
-            render_version(base, item, lambda title, body: body)
-            self.assertIn("Native command JSON Schema", (base / "commands/add_feature.html").read_text())
-            self.assertIn("native lookup gap", (base / "index.html").read_text())
-            self.assertIn("No schema or description is inferred", (base / "queries/autoselect_profiles.html").read_text())
-            self.assertTrue((base / "features/box.html").is_file())
-            self.assertTrue((base / "tools/model_command.html").is_file())
+            mitcad_content(dest, dest / "content", item)
+            base = dest / "content/mitcad/0.70.0"
+            self.assertIn("Native command JSON Schema", (base / "commands/add_feature.md").read_text())
+            self.assertIn("native lookup gap", (base / "_index.md").read_text())
+            self.assertIn("No schema or description is inferred", (base / "queries/autoselect_profiles.md").read_text())
+            self.assertTrue((base / "features/box.md").is_file())
+            self.assertTrue((base / "tools/model_command.md").is_file())
 
     def test_schema_inconsistency(self):
         with self.assertRaises(ValueError):

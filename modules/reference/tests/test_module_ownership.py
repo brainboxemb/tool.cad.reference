@@ -9,7 +9,7 @@ ALLOWED = {
     "comparison": {"solidcraft"},
     "reference": {"solidcraft", "mitcad", "comparison"},
     "publication": set(),
-    "pages": {"reference", "publication", "comparison"},
+    "pages": {"publication"},
 }
 PACKAGES = {("cad_reference" if k == "reference" else "cad_reference_" + k): k for k in ALLOWED}
 
@@ -24,6 +24,7 @@ class ModuleOwnershipTests(unittest.TestCase):
             self.assertTrue(any((base / "tests").glob("test_*.py")))
             for file in (base / "src").rglob("*.py"):
                 for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
+                    self.assertNotIn("referenceBody", file.read_text(encoding="utf-8")) if owner == "reference" else None
                     imports = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
                                else [node.module] if isinstance(node, ast.ImportFrom) and node.level == 0 else [])
                     for module in imports:
