@@ -46,12 +46,18 @@ def verify(site, out):
                     assert link.count() == 1
                     link.click()
                     page.wait_for_url("**/solid.box.html")
-                    assert page.locator("#input .required-badge").count() == 3
+                    assert page.locator("#input > .table-scroll > .field-table > tbody > tr .required-badge").count() == 3
                     assert not page.locator("#input .raw-schema").evaluate("(e) => e.open")
                     page.locator("#input .raw-schema summary").click()
                     assert page.locator("#input .raw-schema").evaluate("(e) => e.open")
                     visit("solidcraft/0.50.0/commands/solid.box.html", "box")
                     visit("solidcraft/0.50.0/commands/config.rule.html", "config")
+                    if size == "mobile":
+                        assert page.locator("#input > .table-scroll").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
+                    rule = page.locator("#input > .table-scroll > table > tbody > tr").filter(has=page.locator("td:first-child > code", has_text="rule")).first
+                    rule.locator(".nested-schema summary").click()
+                    assert rule.locator(".nested-schema").evaluate("(e) => e.open")
+                    page.screenshot(path=str(out / f"{size}-nested-rule.png"), animations="disabled")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
                     visit("dev/mitcad/0.70.0/features/box.html", "mitcad-feature")
                     assert page.locator(".native-markdown pre").count() >= 1

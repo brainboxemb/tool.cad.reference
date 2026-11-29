@@ -34,6 +34,53 @@ def type_text(schema):
     return "not specified"
 
 
+def nested_fields(schema, depth=0):
+    """Bounded view of explicit object, array and combinator nodes; never dereference cycles."""
+    if not isinstance(schema, dict):
+        return ""
+    complex_node = any(k in schema for k in ("properties", "items", "prefixItems", "anyOf", "oneOf", "allOf"))
+    if not complex_node:
+        return ""
+    if depth >= 4:
+        return '<p class="schema-note">Further nesting is available in the exact JSON Schema.</p>'
+    parts = ['<ul class="schema-tree">']
+    required = set(schema.get("required", []))
+
+    def item(label, child, flag=""):
+        data = child if isinstance(child, dict) else {}
+        description = escape(str(data.get("description", ""))).replace("\n", "<br>")
+        notes = []
+        if "default" in data:
+            notes.append("Default: " + code(json.dumps(data["default"], ensure_ascii=False)))
+        if "enum" in data:
+            notes.append("Values: " + ", ".join(code(json.dumps(v, ensure_ascii=False)) for v in data["enum"]))
+        parts.append(f'<li>{code(label)} <span class="nested-type">{code(type_text(child))}</span> {flag}')
+        if description:
+            parts.append(f'<div class="nested-description">{description}</div>')
+        if notes:
+            parts.append('<div class="field-notes">' + "<br>".join(notes) + "</div>")
+        parts.append(nested_fields(child, depth + 1))
+        parts.append("</li>")
+
+    for name, child in sorted(schema.get("properties", {}).items(), key=lambda row: (row[0] not in required, row[0])):
+        flag = '<span class="nested-required">Required in this object</span>' if name in required else ""
+        item(name, child, flag)
+    if "items" in schema:
+        children = schema["items"]
+        if isinstance(children, list):
+            for i, child in enumerate(children, 1):
+                item(f"Item {i}", child)
+        else:
+            item("Array item", children)
+    for i, child in enumerate(schema.get("prefixItems", []), 1):
+        item(f"Item {i}", child)
+    for keyword in ("anyOf", "oneOf", "allOf"):
+        for i, child in enumerate(schema.get(keyword, []), 1):
+            item(f"{keyword} {i}", child)
+    parts.append("</ul>")
+    return "".join(parts)
+
+
 def property_table(schema):
     if not isinstance(schema, dict) or not isinstance(schema.get("properties"), dict):
         return ""
@@ -50,25 +97,29 @@ def property_table(schema):
         for key in ("minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems", "format"):
             if key in data:
                 notes.append(escape(key) + ": " + code(data[key]))
-        badge = '<span class="required-badge">Required</span>' if name in required else '<span class="optional-badge">Optional at root</span>'
+        badge = '<span class="required-badge">Required</span>' if name in required else '<span class="optional-badge">Not required here</span>'
         # Conditional obligations and unprojected keywords remain in the exact schema.
         parts.append(f'<tr><td>{code(name)}<br>{badge}</td><td>{code(type_text(field))}</td><td>{description}')
         if notes:
             parts.append('<div class="field-notes">' + "<br>".join(notes) + "</div>")
+        nested = nested_fields(field)
+        if nested:
+            parts.append('<details class="nested-schema"><summary>Structure</summary>' + nested + "</details>")
         parts.append("</td></tr>")
     parts.append("</tbody></table></div>")
     return "".join(parts)
 
 
-def schema_section(schema, title, *, anchor=None):
+def schema_section(schema, title, *, anchor=None, show_description=True):
     anchor = anchor or title.lower().replace(" ", "-")
     parts = [f'<section class="api-section" id="{escape(anchor)}"><h2>{escape(title)}</h2>']
     if schema is None:
         return "".join(parts) + "<p>Upstream returned null: no typed schema is published for this field.</p></section>"
     if isinstance(schema, dict):
-        if schema.get("description"):
+        if show_description and schema.get("description"):
             parts.append("<p>" + escape(schema["description"]).replace("\n", "<br>") + "</p>")
-        parts.append(property_table(schema))
+        table = property_table(schema)
+        parts.append(table or nested_fields(schema))
         defs = schema.get("$defs", schema.get("definitions", {}))
         if defs:
             parts.append('<details class="api-disclosure"><summary>Referenced types (' + str(len(defs)) + ')</summary>')
@@ -78,11 +129,11 @@ def schema_section(schema, title, *, anchor=None):
                     parts.append("<p>" + escape(str(definition.get("description", ""))) + "</p>")
                     if "enum" in definition:
                         parts.append("<p>" + ", ".join(code(json.dumps(v, ensure_ascii=False)) for v in definition["enum"]) + "</p>")
-                    parts.append(property_table(definition))
+                    parts.append(property_table(definition) or nested_fields(definition))
             parts.append("</details>")
         if schema.get("examples"):
             parts.append('<h3>Upstream examples</h3><p><small>Native documentation examples, not replay-verified.</small></p>')
             parts.append("<pre>" + json_text(schema["examples"]) + "</pre>")
     parts.append('<details class="api-disclosure raw-schema"><summary>Exact ' + escape(title) + ' (JSON)</summary><pre>' + json_text(schema) + "</pre></details>")
-    parts.append("<p class=\"schema-note\"><small>Field tables are a navigation aid. Root required flags do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section>")
+    parts.append("<p class=\"schema-note\"><small>Field tables are a navigation aid. Required flags refer only to the current object and do not describe conditional requirements; the exact JSON Schema remains authoritative.</small></p></section>")
     return "".join(parts)

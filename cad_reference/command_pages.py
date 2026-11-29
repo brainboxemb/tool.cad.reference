@@ -13,34 +13,36 @@ def formatted(value):
 def detail(base, backend, version, record, versions, target, page, history=None):
     key = record["id"]
     label = str(record.get("label", key))
-    body = [
-        '<nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · '
-        f'<a href="{escape(key)}.json">Raw command JSON</a></nav>',
-        f'<div class="api-eyebrow">{escape(backend.title())} / {escape(version)} / {escape(key.split(".", 1)[0])}</div><h1><code>{escape(key)}</code></h1><p class="api-subtitle">{escape(label)}</p>',
-        '<div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div>',
+    body = ['<article class="api-detail">', 
+        f'<nav class="api-eyebrow"><a href="../../../">Reference</a> / <a href="../../">{escape(backend.title())}</a> / <a href="../">{escape(version)}</a> / {escape(key.split(".", 1)[0])}</nav><h1><code>{escape(key)}</code></h1>',
     ]
     metadata = [
         '<details class="api-disclosure" id="registry"><summary>Registry metadata and original parameter summary</summary>',
         f'<pre>{escape(str(record.get("params", "No parameter metadata in registry")))}</pre>',
-        '<table>',
+        f'<p><a href="{escape(key)}.json">Raw command JSON</a></p><table>',
     ]
     for field, value in sorted(record.items()):
         if field not in {"id", "label", "params"}:
             metadata.append(f'<tr><th>{escape(field)}</th><td><code>{formatted(value)}</code></td></tr>')
     metadata.append("</table></details>")
     path = base / "describe" / f"{key}.json"
-    body.append("<h2 class=\"api-contract-heading\">Typed command contract</h2>")
+    links = '<div class="section-links"><a href="#input">Input</a><a href="#output">Output</a><a href="#registry">Registry</a><a href="#history">Version history</a></div>'
     if path.is_file():
         payload = json.loads(path.read_text(encoding="utf-8"))
         matches = [row for row in payload if isinstance(row, dict) and row.get("id") == key] if isinstance(payload, list) else []
         if len(matches) != 1:
             raise ValueError(f"Unexpected describe response for {key}: {path}")
         contract = matches[0]
-        body.append(f'<p><a href="../describe/{escape(key)}.json">Exact engine.describe response (JSON)</a></p>')
+        input_schema = contract.get("input")
+        description = input_schema.get("description") if isinstance(input_schema, dict) else None
+        body.append(f'<p class="api-subtitle">{escape(description or label)}</p>')
+        body.append(links)
+        body.append(f'<p class="source-links"><a href="../describe/{escape(key)}.json">Exact engine.describe JSON</a> · <a href="{escape(key)}.json">Registry JSON</a></p>')
         for field in ("input", "output"):
             if field in contract:
-                body.append(schema_section(contract[field], f"{field.title()} JSON Schema", anchor=field))
+                body.append(schema_section(contract[field], f"{field.title()} JSON Schema", anchor=field, show_description=field != "input"))
     else:
+        body.append(f'<p class="api-subtitle">{escape(label)}</p>')
         body.append("<p>Typed schema not captured for this version and command. The registry parameter summary is not a full JSON Schema.</p>")
     body.extend(metadata)
     body.append('<div id="history">')
@@ -51,7 +53,7 @@ def detail(base, backend, version, record, versions, target, page, history=None)
         other = item["version"]
         if other != version and (target / backend / other / "commands" / f"{key}.json").is_file():
             body.append(f'<li><a href="../../{escape(other)}/commands/{escape(key)}.html">{escape(other)}</a></li>')
-    body.append("</ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p>")
+    body.append("</ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></article>")
     (base / "commands" / f"{key}.html").write_text(page(f"{key} — {version}", "".join(body)), encoding="utf-8")
 
 
