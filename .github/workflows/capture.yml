@@ -1,0 +1,46 @@
+name: Capture candidate
+on:
+  workflow_dispatch:
+    inputs:
+      backend:
+        type: choice
+        options: [solidcraft, mitcad]
+        required: true
+      version:
+        description: Exact backend version
+        required: true
+        type: string
+      runtime_release:
+        description: Released runtime tag (vX.Y.Z)
+        required: true
+        type: string
+      upstream_commit:
+        description: Full upstream commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/solidcraft -e ./modules/mitcad -e ./modules/comparison -e ./modules/reference
+      - name: Capture and validate in disposable output
+        env:
+          BACKEND: ${{ inputs.backend }}
+          VERSION: ${{ inputs.version }}
+          RUNTIME_RELEASE: ${{ inputs.runtime_release }}
+          UPSTREAM_COMMIT: ${{ inputs.upstream_commit }}
+        run: |
+          python -m cad_reference.candidate --backend "$BACKEND" --version "$VERSION" --runtime-release "$RUNTIME_RELEASE" --upstream-commit "$UPSTREAM_COMMIT" --out build/candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture-candidate
+          path: build/candidate
+          if-no-files-found: error
