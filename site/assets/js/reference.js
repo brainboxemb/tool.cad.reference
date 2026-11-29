@@ -20,12 +20,16 @@
     for (let node = target; node && node !== body; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
     }
-    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+    requestAnimationFrame(() => (target.closest('h2,h3,h4,h5,h6') || target).scrollIntoView({block: 'start'}));
   }
   window.addEventListener('hashchange', revealAnchor);
   body.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (link && link.hash === location.hash) revealAnchor();
+    if (!link || !link.hash || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!document.getElementById(decodeURIComponent(link.hash.slice(1)))) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    revealAnchor();
   });
 
   function groupHeading(heading, tag, className) {

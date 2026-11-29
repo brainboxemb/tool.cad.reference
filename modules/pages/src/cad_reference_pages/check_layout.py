@@ -66,11 +66,12 @@ def verify(site, out):
                     visit("solidcraft/0.50.0/commands/solid.box.html", "box")
                     type_link = page.locator('#input .field-table a[href="#input-json-schema-type-lengthexpr"]').first
                     type_link.click()
-                    page.wait_for_url("**.html#input-json-schema-type-lengthexpr")
+                    page.wait_for_function("location.hash === '#input-json-schema-type-lengthexpr'")
                     target = page.locator("#input-json-schema-type-lengthexpr")
                     assert target.count() == 1
-                    assert target.is_visible()
                     assert target.evaluate("(e) => e.closest('details').open")
+                    assert target.locator("..").is_visible()
+                    page.screenshot(path=str(out / f"{size}-type-definition.png"), animations="disabled")
                     visit("solidcraft/0.50.0/commands/config.rule.html", "config")
                     if size == "mobile":
                         assert page.locator("#input > .table-scroll").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
