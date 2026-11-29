@@ -21,4 +21,4 @@
 - Migrate Forge and other consumers only after compatibility and access are verified.
 - Evaluate CLI search and optional MCP after file-based access is stable.
 
-Current PR implements block 1; runtime Docker capture and CI checks must still be verified. No Mitcad claims or website yet.
+Block 1 offline CI passed. Build-branch publication is implemented in block 3; verify actual push before claiming publication. Runtime Docker capture, Mitcad capture and the website remain outstanding.
