@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .history import build_history
+from .release_overview import release_overview
 from .changes_markdown import comparison_pages
 from .markdown import fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
@@ -71,7 +72,13 @@ def solidcraft_content(out, content, item, history):
         lines.extend([f'{coverage["input_schema_count"]} input and {coverage["output_schema_count"]} output schemas.',
                       "", link("Capture provenance", native_link(relative, prefix / "DESCRIBE_SOURCE.json")), ""])
     if "compared_to" in item or "schema_compared_to" in item:
-        lines.extend([link("Compare with previous release", "changes.md"), ""])
+        summaries = []
+        for field, counts, label in (("compared_to", "changes", "Registry"),
+                                     ("schema_compared_to", "schema_changes", "Typed")):
+            if field in item:
+                delta = item[counts]
+                summaries.append(f"{label} from {item[field]}: +{delta['added']} / −{delta['removed']} / {delta['changed']} changed")
+        lines.extend([link("Version changes", "changes.md") + " — " + " · ".join(summaries), ""])
         changes = ["Registry and typed metadata changes are not a compatibility classification.", ""]
         for field, filename in (("compared_to", "changes-from-"), ("schema_compared_to", "schema-changes-from-")):
             if field in item:
@@ -148,7 +155,6 @@ def generate_content(out):
     navigation = {}
     home = ["Versioned engineering reference for SolidCraft and Mitcad.", "", link("Machine index", "../index.json"), ""]
     for backend, versions in index.items():
-        backend_lines = ["Select an exact captured release.", ""]
         categories = {}
         releases = []
         history = build_history(out / backend, versions) if backend == "solidcraft" else {}
@@ -159,14 +165,14 @@ def generate_content(out):
             elif item.get("registry"):
                 categories[version] = solidcraft_content(out, content, item, history)
             else:
-                backend_lines.append(f"- {version} — historical evidence only")
                 continue
             releases.append(version)
-            backend_lines.append("- " + link(version, f"{version}/_index.md"))
         navigation[backend] = {"versions": releases, "categories": categories}
-        write_page(content, Path(backend) / "_index.md", title(backend), backend_lines)
-        home.append("- " + link(title(backend), f"{backend}/_index.md"))
-    write_page(content, Path("_index.md"), "CAD reference", home)
+        write_page(content, Path(backend) / "_index.md", title(backend),
+                   release_overview(backend, versions, categories), referenceKind="overview")
+        home.extend(["## " + link(title(backend), f"{backend}/_index.md"), "",
+                     *release_overview(backend, versions, categories, prefix=f"{backend}/")])
+    write_page(content, Path("_index.md"), "CAD reference", home, referenceKind="overview")
     data = out / "data"
     data.mkdir()
     (data / "reference_navigation.json").write_text(json.dumps(navigation, indent=2, sort_keys=True) + "\n", encoding="utf-8")
