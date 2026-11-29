@@ -28,9 +28,6 @@
 .reference-body .field-table th, .reference-body .catalog-table th { background: rgb(128 128 128 / .09); font-size: .78rem; }
 .reference-body .field-table td:nth-child(1) { width: 25%; }
 .reference-body .field-table td:nth-child(2) { width: 21%; }
-.reference-body .catalog-table td:nth-child(1) { width: 34%; }
-.reference-body .catalog-table td:nth-child(2) { width: 22%; }
-.reference-body .param-summary div { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: inherit; font-size: .83rem; }
 .reference-body .field-notes { font-size: .82rem; margin-top: .25rem; }
 .reference-body .required-badge, .reference-body .optional-badge { font-size: .72rem; color: #64748b; }
 .reference-body .required-badge { font-weight: 650; color: #0e7490; }
@@ -52,9 +49,7 @@
 .reference-body .api-button { display: inline-block; padding: .45rem .8rem; border: 1px solid rgb(128 128 128 / .3); border-radius: .4rem; }
 @media (max-width: 640px) {
   .reference-body .catalog-toolbar { grid-template-columns: 1fr; }
-  .reference-body .catalog-table th:last-child, .reference-body .catalog-table td:last-child { display: none; }
   .reference-body .field-table { min-width: 34rem; }
-  .reference-body .catalog-table td:first-child { width: 62%; }
 }
 
 .reference-body .section-links [aria-current="page"] { font-weight: 700; text-decoration: none; }
@@ -121,7 +116,6 @@
 .reference-markdown .highlight { min-width: 0; max-width: 100%; }
 .reference-markdown .highlight pre { overflow: auto; max-width: 100%; white-space: pre; }
 .reference-markdown .catalog-table td:nth-child(3) { font-size: .83rem; }
-.reference-markdown .catalog-table td:nth-child(3) { max-width: 32rem; }
 .reference-markdown .nested-schema ul { list-style: disc; }
 .reference-markdown .nested-schema li { margin: .25rem 0; }
 .reference-markdown h2 { scroll-margin-top: 5rem; }
@@ -173,4 +167,28 @@
   .reference-body .release-table { min-width: 0; font-size: .76rem; table-layout: fixed; }
   .reference-body .release-table th, .reference-body .release-table td { padding: .35rem .2rem; overflow-wrap: anywhere; }
   .reference-body .release-table th { font-size: .72rem; }
+}
+
+/* Registry is an index, not a wall of native parameter text. */
+.reference-body .catalog-table { table-layout: fixed; }
+.reference-body .catalog-table th:nth-child(1) { width: 23%; }
+.reference-body .catalog-table th:nth-child(2) { width: 15%; }
+.reference-body .catalog-table th:nth-child(3) { width: 62%; }
+.reference-body .catalog-table td { min-width: 0; padding: .4rem .5rem; overflow-wrap: anywhere; }
+.reference-body .catalog-table .parameter-summary { margin: 0; }
+.reference-body .parameter-summary > summary { display: flex; align-items: flex-start; gap: .5rem; list-style: none; }
+.reference-body .parameter-summary > summary::-webkit-details-marker { display: none; }
+.reference-body .parameter-preview { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reference-body .parameter-action { flex: none; color: #2563eb; text-decoration: underline; font-size: .78rem; }
+.dark .reference-body .parameter-action { color: #93c5fd; }
+.reference-body .parameter-summary[open] .parameter-preview { display: none; }
+.reference-body .parameter-summary[open] > summary { justify-content: flex-end; }
+.reference-body .parameter-full { margin-top: .25rem; }
+@media (max-width: 640px) {
+  .reference-body .catalog-table, .reference-body .catalog-table tbody { display: block; width: 100%; }
+  .reference-body .catalog-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .reference-body .catalog-table tr { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .2rem .55rem; padding: .5rem .2rem; border-bottom: 1px solid rgb(128 128 128 / .25); }
+  .reference-body .catalog-table td { padding: 0; border: 0; width: auto; min-width: 0; }
+  .reference-body .catalog-table td:nth-child(2) { text-align: right; }
+  .reference-body .catalog-table td:nth-child(3) { grid-column: 1 / -1; }
 }
