@@ -8,6 +8,7 @@ import shutil
 
 from .compare import compare, load_registry, render_diff
 from .schema_diff import load_complete, compare_schemas, render_schema_diff
+from .mitcad_reference import build_backend as build_mitcad
 from .solidcraft import render_commands, normalized_registry
 
 
@@ -26,6 +27,9 @@ def build(source: Path, out: Path) -> None:
     for backend in sorted(source.iterdir()):
         root = backend / "versions"
         if not root.is_dir():
+            continue
+        if backend.name == "mitcad":
+            index[backend.name] = build_mitcad(backend, out / backend.name)
             continue
         versions = sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: tuple(int(x) for x in p.name.split(".")))
         previous = None
@@ -91,7 +95,9 @@ def build(source: Path, out: Path) -> None:
         for item in versions:
             v = item["version"]
             prefix = f"{backend}/{v}"
-            if item["registry"]:
+            if item.get("native_reference"):
+                lines.append(f"- {v}: [native reference index]({prefix}/index.json), [source]({prefix}/SOURCE.json), [original reference]({prefix}/reference.md)")
+            elif item["registry"]:
                 lines.append(f"- {v}: [command index]({prefix}/index.json), [source]({prefix}/SOURCE.md)" + (f", [catalog]({prefix}/commands.md)" if backend == "solidcraft" else ""))
                 if "compared_to" in item:
                     lines.append(f"  - [Changes from {item['compared_to']}]({prefix}/changes-from-{item['compared_to']}.md)")
