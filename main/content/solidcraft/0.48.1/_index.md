@@ -17,7 +17,7 @@
 
 [Capture provenance](../../../solidcraft/0.48.1/DESCRIBE_SOURCE.json)
 
-[Compare with previous release](changes.md)
+[Version changes](changes.md) — Registry from 0.45.0: +50 / −3 / 78 changed · Typed from 0.45.0: +50 / −3 / 751 changed
 
 ## Command registry
 
