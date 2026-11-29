@@ -1,0 +1,31 @@
+name: Mitcad native reference capture
+on:
+  push:
+    branches: [issue/7-mitcad-capture]
+permissions:
+  contents: write
+  packages: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture the pinned headless reference twice
+        run: >-
+          python -m cad_reference.mitcad
+          --image ghcr.io/brainboxemb/cad-mitcad:v0.3.8
+          --version 0.70.0
+          --upstream-commit 806a4210126ab977ba678708dd476496ddbd2968
+          --out reference/mitcad/versions/0.70.0
+      - run: python -m unittest discover -s tests -v
+      - name: Commit verified native evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reference/mitcad/versions/0.70.0
+          git commit -m "Capture verified Mitcad 0.70.0 headless reference"
+          git push origin HEAD:refs/heads/issue/7-mitcad-capture
