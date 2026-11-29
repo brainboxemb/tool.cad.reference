@@ -66,6 +66,64 @@
     wrapper.append(table);
   }
 
+  // This is a visual projection of prose, not a parameter grammar.
+  // Keep every character and avoid breaks inside bracketed or quoted values.
+  function parameterClauses(full) {
+    const stack = [];
+    const closing = {'(': ')', '[': ']', '{': '}'};
+    let quote = '', start = 0;
+    const parts = [];
+    for (let i = 0; i < full.length; i++) {
+      const ch = full[i];
+      if (quote) {
+        if (ch === '\\' && quote === '"') i++;
+        else if (ch === quote) quote = '';
+        continue;
+      }
+      if (ch === '"' || ch === '“') {
+        quote = ch === '“' ? '”' : ch;
+        continue;
+      }
+      if (closing[ch]) {
+        stack.push(closing[ch]);
+        continue;
+      }
+      if (stack.length && ch === stack[stack.length - 1]) {
+        stack.pop();
+        continue;
+      }
+      if (stack.length) continue;
+      const sentence = /[.!?]/.test(ch) && /^\s+[A-Z]/.test(full.slice(i + 1));
+      if ((ch === ';' || sentence) && full.slice(i + 1).trim()) {
+        parts.push(full.slice(start, i + 1));
+        start = i + 1;
+      }
+    }
+    parts.push(full.slice(start));
+    return parts;
+  }
+
+  function readableParameters(full) {
+    const block = document.createElement('div');
+    block.className = 'parameter-clauses';
+    for (const part of parameterClauses(full)) {
+      const line = document.createElement('span');
+      line.className = 'parameter-clause';
+      const head = part.match(/^(\s*)([A-Za-z_][\w.]*\??:)/);
+      if (head) {
+        const name = document.createElement('strong');
+        name.className = 'parameter-name';
+        name.textContent = head[2];
+        line.append(document.createTextNode(head[1]), name,
+                    document.createTextNode(part.slice(head[0].length)));
+      } else {
+        line.textContent = part;
+      }
+      block.append(line);
+    }
+    return block;
+  }
+
   // Keep the original text in the DOM for expanded reading and full-text search.
   function compactParameterSummary(row) {
     const cell = row.cells[2];
@@ -92,7 +150,9 @@
     setLabel();
     const content = document.createElement('div');
     content.className = 'parameter-full';
-    while (cell.firstChild) content.append(cell.firstChild);
+    // Registry table cells contain plain native prose; the projection keeps its text verbatim.
+    content.append(readableParameters(cell.textContent));
+    cell.replaceChildren();
     summary.append(preview, action);
     details.append(summary, content);
     cell.append(details);
@@ -156,7 +216,21 @@
         const section = groupHeading(heading, 'section', 'api-section');
         section.id = name.startsWith('Input') ? 'input' : 'output';
       } else if (name === 'Registry metadata') {
-        disclosure(heading, 'api-disclosure').id = 'registry';
+        const registry = disclosure(heading, 'api-disclosure');
+        registry.id = 'registry';
+        const raw = registry.querySelector('code.language-text');
+        const codeBlock = raw?.closest('.hextra-code-block');
+        if (raw && codeBlock) {
+          const formatted = readableParameters(raw.textContent);
+          formatted.classList.add('parameter-reading');
+          codeBlock.before(formatted);
+          const exact = document.createElement('details');
+          exact.className = 'api-disclosure raw-parameter-summary';
+          const title = document.createElement('summary');
+          title.textContent = 'Exact native parameter text';
+          codeBlock.before(exact);
+          exact.append(title, codeBlock);
+        }
       } else if (name === 'Version history') {
         groupHeading(heading, 'section', 'api-section').id = 'history';
       } else if (name === 'Native reference text') {
