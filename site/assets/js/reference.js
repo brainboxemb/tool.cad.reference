@@ -66,6 +66,38 @@
     wrapper.append(table);
   }
 
+  // Keep the original text in the DOM for expanded reading and full-text search.
+  function compactParameterSummary(row) {
+    const cell = row.cells[2];
+    if (!cell) return;
+    row.dataset.searchText = row.textContent.toLowerCase();
+    const full = cell.textContent.trim();
+    if (full.length <= 120) return;
+    const details = document.createElement('details');
+    details.className = 'parameter-summary';
+    const summary = document.createElement('summary');
+    const preview = document.createElement('span');
+    preview.className = 'parameter-preview';
+    // Avoid cutting through the middle of a word where a useful boundary exists.
+    const cut = full.lastIndexOf(' ', 160);
+    preview.textContent = full.slice(0, cut > 80 ? cut : 160) + '…';
+    const action = document.createElement('span');
+    action.className = 'parameter-action';
+    const command = row.cells[0].textContent.trim();
+    const setLabel = () => {
+      action.textContent = details.open ? 'Less' : 'More';
+      summary.setAttribute('aria-label', (details.open ? 'Collapse' : 'Expand') + ' parameter summary for ' + command);
+    };
+    details.addEventListener('toggle', setLabel);
+    setLabel();
+    const content = document.createElement('div');
+    content.className = 'parameter-full';
+    while (cell.firstChild) content.append(cell.firstChild);
+    summary.append(preview, action);
+    details.append(summary, content);
+    cell.append(details);
+  }
+
   if (root.dataset.kind === 'overview') {
     for (const table of body.querySelectorAll('table')) wrapTable(table, 'release-table');
   }
@@ -79,7 +111,10 @@
       group.dataset.namespace = name;
       if (!solid) group.id = 'category-' + name.toLowerCase();
       if (solid) {
-        group.querySelectorAll('tbody tr').forEach(row => row.classList.add('command'));
+        group.querySelectorAll('tbody tr').forEach(row => {
+          row.classList.add('command');
+          compactParameterSummary(row);
+        });
         group.querySelectorAll('table').forEach(t => wrapTable(t, 'catalog-table'));
       } else {
         group.querySelectorAll(':scope > ul').forEach(ul => {
@@ -101,7 +136,7 @@
       for (const group of groups) {
         let count = 0;
         group.querySelectorAll(solid ? '.command' : '.entry').forEach(row => {
-          row.hidden = !!(ns?.value && ns.value !== group.dataset.namespace) || !row.textContent.toLowerCase().includes(q);
+          row.hidden = !!(ns?.value && ns.value !== group.dataset.namespace) || !(row.dataset.searchText ?? row.textContent.toLowerCase()).includes(q);
           if (!row.hidden) count++;
         });
         group.hidden = !count;
