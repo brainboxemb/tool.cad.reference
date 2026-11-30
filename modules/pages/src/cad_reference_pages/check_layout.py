@@ -214,7 +214,22 @@ def verify(site, out):
                     rule = page.locator("#input .nested-schema").filter(has=page.locator("summary", has_text="Structure: rule")).first
                     rule_link = page.locator("#input > .table-scroll .field-structure-link[aria-label='View structure of rule']")
                     assert rule_link.count() == 1
-                    rule_link.click()
+                    def check_structure_landing(link, label):
+                        target = link.get_attribute("href")
+                        link.click()
+                        page.wait_for_function("""(target) => {
+                            const details = document.getElementById(target.slice(1));
+                            const summary = details?.querySelector(':scope > summary');
+                            if (!details?.open || !summary || location.hash !== target) return false;
+                            const rect = summary.getBoundingClientRect();
+                            const header = document.querySelector('.hextra-nav-container');
+                            const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+                            return rect.top >= top - 1 && rect.bottom <= innerHeight;
+                        }""", arg=target)
+                        # Capture only after the actual jump lands, not while a scroll is pending.
+                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        page.screenshot(path=str(out / f"{size}-{label}.png"), animations="disabled")
+                    check_structure_landing(rule_link, "nested-rule")
                     assert rule.evaluate("(e) => e.open")
                     rules_input = page.locator("#input > .table-scroll .field-structure-link[aria-label='View structure of rules']")
                     rules_output = page.locator("#output > .table-scroll .field-structure-link[aria-label='View structure of rules']")
@@ -223,18 +238,16 @@ def verify(site, out):
                     for section, target_link in (("input", rules_input), ("output", rules_output)):
                         target = target_link.get_attribute("href")
                         assert page.locator(f"#{section} > {target}").count() == 1
-                        target_link.click()
+                        check_structure_landing(target_link, f"nested-rules-{section}")
                         assert page.locator(target).evaluate("(e) => e.open")
-                    page.screenshot(path=str(out / f"{size}-nested-rule.png"), animations="disabled")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
                     assert page.locator('.section-links a[href="#native-schema"]').count() == 1
                     assert page.locator('.section-links a[href="#native-reference"]').count() == 1
                     definition = page.locator("#native-schema > .table-scroll .field-structure-link[aria-label='View structure of def']")
                     assert definition.count() == 1
                     target = definition.get_attribute("href")
-                    definition.click()
+                    check_structure_landing(definition, "mitcad-nested-definition")
                     assert page.locator(target).evaluate("(e) => e.open")
-                    page.screenshot(path=str(out / f"{size}-mitcad-nested-definition.png"), animations="disabled")
                     if size == "mobile":
                         page.locator(".reference-sidebar summary").click()
                     page.locator('.reference-sidebar a[href$="#category-features"]').click()
