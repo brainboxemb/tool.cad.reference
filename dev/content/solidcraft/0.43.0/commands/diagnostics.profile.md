@@ -14,6 +14,8 @@
 
 What \`diagnostics.profile\` should do besides reporting.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` enabled ` | ` boolean \| null ` | No | Start (\`true\`) or stop (\`false\`) recording, after the report is taken. | default: ` null ` |
@@ -75,6 +77,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the profiler recorded: the reply of \`diagnostics.profile\`, and an import's \`profile\`.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

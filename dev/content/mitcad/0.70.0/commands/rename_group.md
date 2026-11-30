@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Renames a timeline group. Its reference: model\_reference \{"command": "rename\_group"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_group" ` | Yes |  |  |

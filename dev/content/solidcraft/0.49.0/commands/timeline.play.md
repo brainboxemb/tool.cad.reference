@@ -14,6 +14,8 @@ Play History
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` action ` | [` PlaybackAction `](#input-json-schema-type-playbackaction) | No | Omit to toggle; explicit play/stop requests are idempotent. | default: ` "toggle" ` |
@@ -60,6 +62,8 @@ Display-only timeline playback requests. The connected UI owns the animation clo
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

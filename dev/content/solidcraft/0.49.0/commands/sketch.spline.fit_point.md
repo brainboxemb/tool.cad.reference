@@ -14,6 +14,8 @@
 
 Draw a fit point spline: a cubic spline through points, optionally closed (periodic).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | [` SplinePoints `](#input-json-schema-type-splinepoints) | Yes | The points the spline passes through. |  |
@@ -341,6 +343,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

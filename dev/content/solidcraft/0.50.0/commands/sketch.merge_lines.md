@@ -14,6 +14,8 @@
 
 Merge lines joined end to end on one straight line into one line.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The lines, by id: at least two, joined end to end on one straight line. The first keeps its id and runs the whole length; the others go. |  |
@@ -121,6 +123,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.merge\_lines\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

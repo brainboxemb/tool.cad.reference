@@ -20,6 +20,8 @@ Commands \> Appearances of faces
 
 Takes every face appearance of a body away. Its reference: model\_reference \{"command": "clear\_face\_appearances"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "clear_face_appearances" ` | Yes |  |  |

@@ -20,6 +20,8 @@ Sheet process profiles \> Standard boxes
 
 Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange's profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model\_reference \{"command": "add\_glue\_flap"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_glue_flap" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Save a sketch's curves as an ASCII DXF: to the file \`path\`, or, without it, as text in the reply. Construction curves are left out; splines and other curves are written as line segments.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` join ` | ` boolean \| null ` | No | \`true\` writes closed loops as LWPOLYLINE with arc bulges. Default: false (LINE and ARC). | default: ` null ` |
@@ -124,6 +126,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.export\_dxf\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

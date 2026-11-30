@@ -14,6 +14,8 @@
 
 Read one crash report: the whole report as it was saved, with the paths of its files.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The report's id, as \`diagnostics.crash\_reports\` lists it. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 A crash report as saved, with where its files are. A report from an earlier release may lack some fields, and a report can carry more.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

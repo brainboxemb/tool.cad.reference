@@ -14,6 +14,8 @@
 
 Move the viewport (and the MCP screenshot) to a standard view, a named view or a camera. View state only: not saved with the design and not an undo step. Give \`view\` or \`camera\`, not both. (A \`view\` that is not text is read as absent when a \`camera\` is given, as the handler does.)
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` ApplyCamera `](#input-json-schema-type-applycamera) | No | A camera to turn to. Not with \`view\`. |  |
@@ -141,6 +143,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the standard views and \`view.normal\_to\` return: the camera after the turn, which the session keeps as its view.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

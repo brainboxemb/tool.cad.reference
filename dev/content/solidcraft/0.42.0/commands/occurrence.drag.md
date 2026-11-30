@@ -14,6 +14,8 @@
 
 Drag a placement by \`point - at\`, in world coordinates, and capture its position: the grabbed point \`at\` goes to \`point\`. Any chain of joints it is in that is joined to nothing grounded moves with it; other pending moves stay pending; shared definitions move in all their placements. Grounded parts and parts that joints hold to something fixed are refused (\`joint.reach\` moves those).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The grabbed point on the placement, in world coordinates (mm). |  |
@@ -172,6 +174,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`occurrence.drag\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

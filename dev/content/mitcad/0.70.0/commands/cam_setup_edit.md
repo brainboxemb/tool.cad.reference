@@ -20,6 +20,8 @@ CAM: setups, operations and machines
 
 Changes a CAM setup's fields; \{"visible"\} alone shows or hides its toolpaths. Its reference: model\_reference \{"command": "cam\_setup\_edit"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` changes ` | ` object ` | Yes | The fields to set; each field optional, those given are set (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |

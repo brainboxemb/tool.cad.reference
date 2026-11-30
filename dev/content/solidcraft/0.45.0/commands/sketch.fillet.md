@@ -14,6 +14,8 @@
 
 Round one or several corners of a sketch with an arc of one radius, tangent to both curves. The corner is two lines, or a line and an arc, or two arcs, that meet at a point. Two lines that share no end are first brought to where they meet (the nearer end of a line that stops short moves there, and a line that runs past is cut there, losing its shorter piece). With several corners the first arc carries the radius dimension and the rest are equal to it. A corner that dimensions or constraints measure to stays as a virtual sharp corner on both curves' extensions. An ellipse's axis line is never a side of a corner. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The radius: a number in mm or a length expression, above 0. |  |
@@ -210,6 +212,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.fillet\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

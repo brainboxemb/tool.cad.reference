@@ -20,6 +20,8 @@ Motion links
 
 Adds a motion link: one joint's motion follows another's. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_motion\_link"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | ` object ` | Yes | The leading motion |  |

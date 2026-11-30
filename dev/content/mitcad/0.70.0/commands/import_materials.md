@@ -20,6 +20,8 @@ Material properties
 
 Imports materials from a JSON or CSV file's text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model\_reference \{"command": "import\_materials"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "import_materials" ` | Yes |  |  |

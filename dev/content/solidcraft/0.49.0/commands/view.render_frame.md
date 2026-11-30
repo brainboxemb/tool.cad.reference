@@ -14,6 +14,8 @@ Render Frame Guides
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` aspect ` | [` FrameAspect `](#input-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |  |
@@ -73,6 +75,8 @@ enum: ` ["16:9", "3:2", "1:1", "4:5", "9:16", "custom"] `
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

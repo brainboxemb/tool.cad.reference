@@ -14,6 +14,8 @@
 
 Raise a sketch's profiles from a face of the part, or sink them into it. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the profiles are raised or sunk. |  |
@@ -669,6 +671,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

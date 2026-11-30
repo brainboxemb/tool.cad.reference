@@ -14,6 +14,8 @@
 
 Add a sheet metal flange: a base flange from sketch profiles, a contour flange along an open chain of sketch lines and tangent arcs, or edge flanges on a sheet's edges. Thickness, K-factor, bend radius and reliefs come from the sheet metal rule (\`sheet.manage\_rules\`), so those keys are refused; an edge flange may set its own \`radius\` and corner relief. \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Edge: the bend angle, more than 0 and at most 180° (an edge's own \`angle\` replaces it). Default: 90 deg. |  |
@@ -1088,6 +1090,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

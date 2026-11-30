@@ -14,6 +14,8 @@
 
 The bill of materials below a component: its parts, counted through subassemblies, by part number. Each component's bom type counts: a phantom has no row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or inseparable component is one row.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | ` number \| string \| null ` | No | The component, by id or name (default: the design). | default: ` null ` |
@@ -122,6 +124,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`assembly.bom\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Reorient Design
 
 Reorient Design: turns the whole design about an origin axis, or so that an origin plane's frame becomes XY's. Result: turn, matrix, features, moves, occurrences, views, analyses, lights. Its reference: model\_reference \{"command": "reorient\_design"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "reorient_design" ` | Yes |  |  |

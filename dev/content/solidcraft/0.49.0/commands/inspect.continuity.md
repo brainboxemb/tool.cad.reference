@@ -14,6 +14,8 @@ Continuity Analysis
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Preserve other measured seams, replacing only matching body/edge records. |  |

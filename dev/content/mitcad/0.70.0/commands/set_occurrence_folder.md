@@ -20,6 +20,8 @@ Folders of a component's occurrences
 
 Lists an occurrence in a folder of its parent component's occurrences in the browser (organization only; a folder is a name the occurrences in it share, gone when none has it), or in no folder. Refused inside a linked component. Result: folder. Its reference: model\_reference \{"command": "set\_occurrence\_folder"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_occurrence_folder" ` | Yes |  |  |

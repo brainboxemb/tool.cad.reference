@@ -14,6 +14,8 @@
 
 Draw the visible placed bodies and the shown sketches' profile curves from a camera as a 2D DXF drawing in mm: LINE and LWPOLYLINE entities on the VISIBLE and HIDDEN layers, sketch curves on SKETCH. No construction geometry, points, dimensions or constraints; finished sketches are hidden behind bodies and the active sketch is drawn on top; a perspective camera is projected onto the target plane; there is no viewport crop and no overlay. Writes the file when \`path\` is given, else returns the text.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` Camera `](#input-json-schema-type-camera) | Yes | The camera to draw from, as \`ui.inspect\` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |  |
@@ -162,6 +164,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.export\_view\_dxf\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

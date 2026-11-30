@@ -14,6 +14,8 @@
 
 Add a boss: a round post standing on a face, for a screw, with an optional hole, draft, root fillet and ribs. It joins the body it stands on. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The post's diameter at the face, at least 0.01 mm. |  |
@@ -448,6 +450,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

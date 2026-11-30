@@ -14,6 +14,8 @@
 
 Remove a body's history (#18698): the features that built only this body go, and a base feature holds its B-rep as it is. Features that also build other bodies stay. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body (its name). |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`body.remove\_history\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

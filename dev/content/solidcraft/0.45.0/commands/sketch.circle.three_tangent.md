@@ -14,6 +14,8 @@
 
 Draw a circle tangent to three curves, near a point, held by three tangent constraints.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` CurveIds3 `](#input-json-schema-type-curveids3) | Yes | The three curves, by id: lines, circles or arcs of the sketch. |  |
@@ -161,6 +163,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

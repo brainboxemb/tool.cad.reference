@@ -20,6 +20,8 @@ Print profiles
 
 Adds a printer or process profile to the design (or, with library, to that library). Result: id (with library also library, version, path). Its reference: model\_reference \{"command": "create\_print\_profile"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "create_print_profile" ` | Yes |  |  |

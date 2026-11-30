@@ -20,6 +20,8 @@ Sketch commands
 
 Removes or trims projected curves that no longer match their source. Its reference: model\_reference \{"command": "sketch.clean\_up\_stale\_projections"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.clean_up_stale_projections" ` | Yes |  |  |

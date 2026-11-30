@@ -14,6 +14,8 @@
 
 Duplicate, rename or remove a saved render shot (a named render setup) in one undo step. The resources it uses, the camera in the view, captured render results and the design's engineering data stay as they are.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. | minimum: ` 0 `; format: ` "uint64" ` |
@@ -62,6 +64,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.shot.duplicate\`, \`render.shot.rename\` and \`render.shot.remove\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

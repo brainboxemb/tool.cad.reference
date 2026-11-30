@@ -20,6 +20,8 @@ Moving features into components
 
 Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move\_to\_component query previews it. Its reference: model\_reference \{"command": "move\_to\_component"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "move_to_component" ` | Yes |  |  |

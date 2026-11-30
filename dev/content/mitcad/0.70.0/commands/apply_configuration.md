@@ -20,6 +20,8 @@ Configurations: options, rows and rules \> Commands and queries
 
 Applies a configuration row. Result: changed (parameters whose values changed), moves. Its reference: model\_reference \{"command": "apply\_configuration"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "apply_configuration" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Turn a body into sheet metal. Without \`bends\`, a plate of even thickness: its large flat face becomes the sheet, holes become cut-outs and recesses in one face up to half the thickness deep (an engraved label) become pockets. With \`bends\`, a solid or shelled body: \`face\` stays put and the flat faces reached from it across those edges become the sheet; a shell keeps its thickness, a solid takes the rule's inward, and edges between two of those faces that are no bends are cut open with the rule's gap. \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to convert. |  |
@@ -281,6 +283,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

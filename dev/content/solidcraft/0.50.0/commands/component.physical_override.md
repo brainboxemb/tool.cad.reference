@@ -14,6 +14,8 @@
 
 Set or clear the mass values robot exports use for a component's own bodies (a bought motor modelled as a solid block). Its nested components keep theirs. Give none to clear them. Properties and the bill of materials keep the mass worked out from the bodies.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The component, by id or name. Not the root design. |  |
@@ -111,6 +113,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.physical\_override\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Move placements, timeline features and bodies into a component in one undo step, all or nothing. Placements move first and take what they hold, then features, which take the bodies they made, then the bodies still elsewhere (a body transfer, which leaves its features behind). Anything already in the component is left alone.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` array \| null ` | No | The bodies to move, by name. | default: ` null ` |
@@ -164,6 +166,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`browser.reparent\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

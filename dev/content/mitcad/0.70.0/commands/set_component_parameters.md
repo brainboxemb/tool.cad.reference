@@ -20,6 +20,8 @@ Options of inserted components
 
 Sets an inserted (library or linked) component's options. Result: component, name, part, moves, refused and its options as the library\_parts query gives them. Its reference: model\_reference \{"command": "set\_component\_parameters"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_component_parameters" ` | Yes |  |  |

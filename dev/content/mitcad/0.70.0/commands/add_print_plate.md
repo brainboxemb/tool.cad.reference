@@ -20,6 +20,8 @@ Print plates
 
 Adds a print plate. Result: id, name. Its reference: model\_reference \{"command": "add\_print\_plate"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_print_plate" ` | Yes |  |  |

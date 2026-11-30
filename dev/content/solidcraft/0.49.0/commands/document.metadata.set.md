@@ -14,6 +14,8 @@
 
 Change design properties in one undo step: \`key\` and \`value\`, or \`values\` for several at once (all or nothing). A change that sets what is already there makes no undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` key ` | ` string \| null ` | No | The property to set: one of SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists), which take text, or another tool's reverse-DNS key such as \`com.example.tool\`, which takes an object. \`bom\_type\` is a component's property and is refused here. Needs \`value\`; not with \`values\`. | default: ` null ` |
@@ -61,6 +63,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`document.metadata.set\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

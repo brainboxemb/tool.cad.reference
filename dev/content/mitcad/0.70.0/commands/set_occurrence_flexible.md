@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Makes an occurrence flexible (its component's joints move in its parent for it alone) or rigid. Result: flexible. Its reference: model\_reference \{"command": "set\_occurrence\_flexible"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_occurrence_flexible" ` | Yes |  |  |

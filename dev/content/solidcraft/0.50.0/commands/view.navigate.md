@@ -14,6 +14,8 @@
 
 \`view.navigate\`: turn, pan, orbit or zoom a camera without changing the design or adding to undo. \`camera\` is always needed, and then one of three: \`direction\` (look from it), \`action\` (a turn, a roll, home or fit) or \`motion\` (direct manipulation, which wins when given and does not take \`fit\`). Keys of the other forms are not used.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` Camera `](#input-json-schema-type-camera) | Yes | The camera to move, as \`ui.inspect\` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |  |
@@ -449,6 +451,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.navigate\` returns: the camera after the move, and whether the window should also frame the whole model. The window applies both; the design is not changed.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

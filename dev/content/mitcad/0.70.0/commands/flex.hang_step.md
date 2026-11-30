@@ -20,6 +20,8 @@ Hanging cables
 
 Simulates the hanging item for a time, optionally with a point of it held by the pointer; changes only the session (no undo step). Result: the hanging item (flex, length, segment, at\_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_step"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.hang_step" ` | Yes |  |  |

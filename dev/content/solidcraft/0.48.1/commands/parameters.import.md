@@ -14,6 +14,8 @@
 
 What \`parameters.import\` takes, as the handler reads it: see \[\`ParamImportParams\`\].
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | No | A file to read the table from, in the same forms. Read when \`text\` isn't given. |  |
@@ -69,6 +71,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`parameters.import\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

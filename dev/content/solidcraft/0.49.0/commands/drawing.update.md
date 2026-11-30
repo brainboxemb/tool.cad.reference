@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.update\` returns.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` waiting ` | ` integer ` | Yes | How many views wait to be drawn on the sheet page. For a deferred drawing a command that reads their sheet draws them too; an automatic drawing's scenes and exports draw from the model at once and leave this as it is. | minimum: ` 0 `; format: ` "uint" ` |

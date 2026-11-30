@@ -14,6 +14,8 @@
 
 \`appearance.pick\_up\` takes one parameter, \`target\`, optional.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) \| ` null ` | No | The body, face or component whose look to read. Left out, the reply asks the UI to sample one. |  |
@@ -134,6 +136,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a pick-up request answers: one of the two objects the handler returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

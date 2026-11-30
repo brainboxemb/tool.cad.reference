@@ -20,6 +20,8 @@ Flex \> Commands
 
 Sets what a Flex item is: the item written whole or a Flex type's copy (a built-in type by its id: the flex\_types query lists them), its section from a sketch, its own bend radii and its fixed length; give the fields that change. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\} (Flex types). Its reference: model\_reference \{"command": "flex.set\_item"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.set_item" ` | Yes |  |  |

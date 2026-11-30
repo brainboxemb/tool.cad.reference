@@ -14,6 +14,8 @@
 
 Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so \`component.update\_links\` can read it again. One undo step. With \`reuse\`, a design already linked gets another placement instead of another link.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians (a number) or an angle expression such as "90 deg". Default: 0. Not with \`matrix\` or \`to\_matrix\`. |  |
@@ -620,6 +622,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.insert\_design\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

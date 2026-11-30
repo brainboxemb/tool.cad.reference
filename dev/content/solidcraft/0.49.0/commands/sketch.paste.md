@@ -14,6 +14,8 @@
 
 Paste what was copied into a sketch, with its constraints and dimensions, in one undo step. The pasted geometry is selected. Without \`at\` or \`translate\`, it goes a step away from the original in its own sketch (further each time), and at the same coordinates in another.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | The sketch point the copy's centre goes to. Takes the place of \`translate\`. |  |
@@ -128,6 +130,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.paste\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

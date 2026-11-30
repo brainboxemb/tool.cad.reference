@@ -20,6 +20,8 @@ View › Show of the whole design
 
 View \> Show of the whole design: shows or hides every origin, construction feature or sketch whatever their own light bulbs say; a kind left out stays as it is. Its reference: model\_reference \{"command": "set\_view\_show"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_view_show" ` | Yes |  |  |

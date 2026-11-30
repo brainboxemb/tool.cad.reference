@@ -14,6 +14,8 @@
 
 Save a sketch as an SVG drawing at its real size: to the file \`path\`, or, without it, as text in the reply. The file's \`width\` and \`height\` carry the unit and its \`viewBox\` is the same size without one, so it opens 1:1. Each closed profile is one closed path with its holes as further sub-paths; circles, arcs and lines stay what they are and other curves are written as line segments. Construction curves are left out.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the SVG text is returned. | default: ` null ` |
@@ -97,6 +99,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.export\_svg\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

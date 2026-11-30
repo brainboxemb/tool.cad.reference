@@ -14,6 +14,8 @@
 
 The rays to answer, and the app's pixel parameters, which only the running app can answer.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` all ` | ` boolean \| null ` | No | Every body each ray meets, nearest first, not only the nearest. |  |
@@ -206,6 +208,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 One entry per ray, in order: \`null\` where the ray meets nothing, a hit (\`body\`, \`face\`, \`point\`, \`normal\`, \`depth\`, with \`edge\` or \`vertex\` where the ray passes through one, and \`occurrence\`, \`occurrence\_name\`, \`component\` for a placed part's body), or with \`all\` a list of hits nearest first.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

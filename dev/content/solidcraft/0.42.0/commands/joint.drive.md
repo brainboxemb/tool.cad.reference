@@ -14,6 +14,8 @@
 
 Set a joint's values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give \`value\` or \`values\`, or \`index\` with \`value\` to drive one coordinate while the others follow.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. A rigid joint does not move. |  |
@@ -174,6 +176,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.drive\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

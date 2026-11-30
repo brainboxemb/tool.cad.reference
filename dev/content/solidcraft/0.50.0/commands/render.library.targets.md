@@ -14,6 +14,8 @@
 
 List a page of the bodies a render would show, with their place in the render scene and their looks, to pick the targets for the library's surfaces. The model is brought up to date first, as for any command; no mesh is returned.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` limit ` | ` integer ` | No | The most bodies on the page: 1 to 128. Default: 128. | default: ` 128 `; minimum: ` 1 `; maximum: ` 128 `; format: ` "uint" ` |
@@ -61,6 +63,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.targets\` returns: a page of the bodies a render would show.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

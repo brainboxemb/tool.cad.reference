@@ -20,6 +20,8 @@ Drawings in the design
 
 Adds a drawing to a component's Drawings folder with one sheet, or the sheets an export lays out (layout). Result: drawing, name, warnings. Its reference: model\_reference \{"command": "add\_drawing"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_drawing" ` | Yes |  |  |

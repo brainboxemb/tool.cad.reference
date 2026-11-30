@@ -20,6 +20,8 @@ Sketch commands
 
 An ellipse, or with start and end an elliptical arc. Its reference: model\_reference \{"command": "sketch.ellipse"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |

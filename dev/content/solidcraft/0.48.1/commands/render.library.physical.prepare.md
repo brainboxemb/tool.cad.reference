@@ -14,6 +14,8 @@
 
 Plan a material from a built-in physical reference profile, without making it: a \`material.create\` call that carries the profile's density and its native card, the receipts of the sources it came from, and what the card leaves out. Nothing is created or assigned. A profile with no single supported density is refused: nothing is guessed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` acknowledge_reference ` | ` true ` | Yes | Must be true: the profile is a reference to review, not a grade to rely on. |  |
@@ -61,6 +63,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.physical.prepare\` returns: a plan, not a change.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

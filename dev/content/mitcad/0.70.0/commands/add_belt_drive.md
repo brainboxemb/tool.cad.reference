@@ -20,6 +20,8 @@ Placement by picked geometry \> Belt Drive
 
 Adds two pulleys in one undo step; when either is refused, neither. Result: uids, names. Its reference: model\_reference \{"command": "add\_belt\_drive"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_belt_drive" ` | Yes |  |  |

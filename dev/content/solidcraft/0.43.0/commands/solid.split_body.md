@@ -14,6 +14,8 @@
 
 Cut a body into pieces along a plane, a face of another body (its surface extended), or a straight sketch line (along the sketch's normal). Each piece becomes a body.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to split, by name. |  |
@@ -413,6 +415,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Make a closed chain of lines a regular polygon: the sides equal and every corner on one (construction) circle, which is added.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` lines ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | Yes | The ids of the lines of the closed chain: 3 to 200 of them, each a line whose end points are shared with its neighbours. |  |
@@ -124,6 +126,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the polygon constraint returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Hold 3D points on a plane.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` plane ` | [` PlaneTarget `](#input-json-schema-type-planetarget) | Yes | The plane: an origin plane of the sketch's 3D space, a construction plane, or a planar model face. |  |
@@ -134,6 +136,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.on\_plane\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

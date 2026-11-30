@@ -14,6 +14,8 @@
 
 Add a construction plane, axis or point (\`construct.plane\`, \`construct.axis\`, \`construct.point\`) with the first of the family's methods (\`construct.plane.\*\`…, in the order the commands are listed) that takes the references in its reference parameters, with \`with\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` refs ` | ` array ` of ([` GeoRef `](#input-json-schema-type-georef)) | Yes | What to build it from, one to three references in any order. | minItems: ` 1 `; maxItems: ` 3 ` |
@@ -531,6 +533,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`construct.plane\`, \`construct.axis\` and \`construct.point\` return: the feature, and the method they chose.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Body transfers
 
 Body Transfer: moves bodies into an existing component on the timeline. Result: uid, name (the transfer feature), component, component\_name, bodies. The transfer\_bodies query lists the components they can go into. Its reference: model\_reference \{"command": "transfer\_bodies"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |  |

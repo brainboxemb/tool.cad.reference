@@ -14,6 +14,8 @@
 
 Auto Constrain with the position dimensions measured from a datum point instead of the origin.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle_tolerance ` | ` number \| null ` | No | How far a line may be from horizontal or vertical, or a joint from tangent, in degrees (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1. | default: ` null `; format: ` "double" ` |
@@ -117,6 +119,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the Auto Constrain commands return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

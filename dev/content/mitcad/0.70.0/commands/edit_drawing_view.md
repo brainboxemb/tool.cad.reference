@@ -20,6 +20,8 @@ Drawings in the design
 
 Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model\_reference \{"command": "edit\_drawing\_view"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_drawing_view" ` | Yes |  |  |

@@ -20,6 +20,8 @@ Joints \> Commands and queries
 
 Drags an occurrence as far as its joints let it. Result: what moved and the joints' values. Its reference: model\_reference \{"command": "drag\_occurrence"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "drag_occurrence" ` | Yes |  |  |

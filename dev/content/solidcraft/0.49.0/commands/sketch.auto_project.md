@@ -14,6 +14,8 @@
 
 Choose whether a sketch created on a face projects that face's edges into it at once, or toggle the choice. A setting the session keeps: not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` value ` | ` boolean \| null ` | No | True to project, false not to. Default: the opposite of what it is now. Anything but true or false is read as left out. | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.auto\_project\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

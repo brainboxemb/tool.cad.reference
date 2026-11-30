@@ -14,6 +14,8 @@
 
 Switch curves between normal and construction. The selection switches together (a slot or polygon as a whole): to construction unless all of it already is. Projected curves may switch too. A centerline that becomes construction stops being a centerline, and a normal line is a finite one. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) | Yes | The curves, by id. |  |
@@ -121,6 +123,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.construction\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

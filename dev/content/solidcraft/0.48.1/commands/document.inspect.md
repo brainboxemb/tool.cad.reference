@@ -14,6 +14,8 @@
 
 Read the design: its name, units, properties, parameters, timeline, bodies and sketches, the selection and the undo and redo depth. Read-only.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | [` BodiesDetail `](#input-json-schema-type-bodiesdetail) \| ` null ` | No | How much of each body to give: true (the default) as \`measure\` says; \`"names"\` only their names, nothing measured; false leaves \`bodies\` out. |  |
@@ -139,6 +141,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`document.inspect\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

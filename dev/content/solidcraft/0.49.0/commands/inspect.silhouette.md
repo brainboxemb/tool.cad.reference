@@ -14,6 +14,8 @@
 
 A tightly framed, view-aligned union of the projected body meshes, as a run-length mask. Changes nothing in the design.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | [` BodyNames `](#input-json-schema-type-bodynames) | No | The world bodies to outline, by name; a named hidden body is included. Default: the visible bodies. |  |
@@ -148,6 +150,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.silhouette\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

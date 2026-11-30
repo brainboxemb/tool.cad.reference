@@ -14,6 +14,8 @@
 
 Apply a library surface's or a Selene appearance's original scalar look (colour, opacity and PBR response) to bodies, through the ordinary appearance assignment, in one undo step. The physical properties of the bodies are kept. Spatial maps and advanced target effects are left out.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` array ` of (` string `) | Yes | The bodies to give the look, by exact name: 1 to 256, each 1 to 1024 bytes without control characters. | minItems: ` 1 `; maxItems: ` 256 ` |
@@ -72,6 +74,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.appearance.apply\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

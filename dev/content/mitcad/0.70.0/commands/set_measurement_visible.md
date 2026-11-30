@@ -20,6 +20,8 @@ Measurement objects
 
 Shows or hides a measurement (its light bulb). Its reference: model\_reference \{"command": "set\_measurement\_visible"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_measurement_visible" ` | Yes |  |  |

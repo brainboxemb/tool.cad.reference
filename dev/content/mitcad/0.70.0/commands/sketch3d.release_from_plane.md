@@ -20,6 +20,8 @@ Commands · headless MCP
 
 Takes points out of the On Sketch Plane relation. Its reference: model\_reference \{"command": "sketch3d.release\_from\_plane"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.release_from_plane" ` | Yes |  |  |

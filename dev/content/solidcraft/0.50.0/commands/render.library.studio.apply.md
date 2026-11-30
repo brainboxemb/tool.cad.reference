@@ -14,6 +14,8 @@
 
 Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject, in one undo step: its lights, and its passive cards as the setup's stage. The setup's existing lighting and environment go, and with them an existing stage only with \`replace\_stage\`. The subject's clearance from the lights is checked against bounding boxes, not exact geometry.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
@@ -184,6 +186,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.studio.apply\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

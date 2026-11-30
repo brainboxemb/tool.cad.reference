@@ -14,6 +14,8 @@
 
 Say what a joint is defined by and attached to: its two origins (the snap as saved, and the feature, face, edge or sketch curve each name refers to), whether each is found today and why not, its type, offset, angle, flip, values, expressions and motion links. Reads only: nothing changes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) \| ` null ` | No | The joint, by id or name. Default: every joint. |  |
@@ -72,6 +74,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.inspect\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Commands \> Visibility and display \> Acknowledged warnings
 
 Marks features' warnings as seen (the timeline's acknowledged), or shows them again; lapses when a warning changes. Failed features are refused. Its reference: model\_reference \{"command": "acknowledge\_warnings"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "acknowledge_warnings" ` | Yes |  |  |

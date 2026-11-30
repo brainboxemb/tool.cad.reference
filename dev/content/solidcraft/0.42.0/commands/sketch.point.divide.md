@@ -14,6 +14,8 @@
 
 Place points that divide curves into pieces of equal length.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` segments ` | [` Segments `](#input-json-schema-type-segments) | Yes | The pieces each curve is divided into. An open curve gets this many minus one points, a closed one this many. |  |
@@ -159,6 +161,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.point.divide\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

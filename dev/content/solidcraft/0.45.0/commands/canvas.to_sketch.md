@@ -14,6 +14,8 @@
 
 Trace a canvas or decal image into a new sketch lying exactly on its plane: the drawing is told from the background, its outlines become lines and cubic splines, and its holes stay holes. The picture is read at up to 512 pixels on a side, at most 40 megapixels.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` canvas ` | ` number \| string \| null ` | No | The canvas, by id or name. Default: the last canvas in the design. |  |
@@ -55,6 +57,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`canvas.to\_sketch\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

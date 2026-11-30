@@ -14,6 +14,8 @@
 
 \`file.verify\`'s parameters.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string \| null ` | No | The design file to verify. Default: the design's current file. | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 \`file.verify\`'s reply: the path checked and what verification found.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

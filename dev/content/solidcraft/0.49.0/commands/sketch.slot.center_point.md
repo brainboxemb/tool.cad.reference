@@ -14,6 +14,8 @@
 
 Draw a slot from its centre and the centre of one end arc; the other end is the mirror image. Four tangent constraints and an equal one hold it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The slot's centre, \[x, y\] in mm. |  |
@@ -179,6 +181,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a straight slot returns, including its construction centre and middle point.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

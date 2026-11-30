@@ -20,6 +20,8 @@ Drawings in the design
 
 Changes a sheet's setup; what is given changes. Result: drawing, sheet. Its reference: model\_reference \{"command": "edit\_drawing\_sheet"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_drawing_sheet" ` | Yes |  |  |

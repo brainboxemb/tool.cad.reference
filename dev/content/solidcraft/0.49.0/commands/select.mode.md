@@ -14,6 +14,8 @@
 
 Choose what a click on the model picks while no dialog or tool takes the pick: faces, edges and vertices; the face's whole body; the feature that made it; the innermost placement or the top-level component holding it; or sketch geometry only. A window setting: the design, its history and the selection are untouched.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` mode ` | ` string ` | Yes | The selection mode. | enum: ` ["faces", "bodies", "features", "parts", "components", "sketch"] ` |
@@ -53,6 +55,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`select.mode\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

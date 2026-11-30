@@ -14,6 +14,8 @@
 
 Move a sketch point to a position and solve the sketch within its constraints: the point goes as far toward it as they allow. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` point ` | ` string ` | Yes | The point, by id (\`p3\`, \`l1.end\`, \`origin\`). |  |
@@ -139,6 +141,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.move\_point\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

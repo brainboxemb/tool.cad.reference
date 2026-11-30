@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Never produced: headless calls are refused, and the app runs OK in its own dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |

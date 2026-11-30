@@ -14,6 +14,8 @@
 
 Add the outline of a body, revolved about an axis, to the active sketch as a linked 3D curve in the sketch plane. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis ` | [` SpunAxis `](#input-json-schema-type-spunaxis) | Yes | The axis to revolve about: X, Y or Z, or the id of a line of the active sketch. |  |
@@ -77,6 +79,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isoparametric\_curve\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

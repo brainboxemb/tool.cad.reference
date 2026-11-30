@@ -14,6 +14,8 @@
 
 Make two points, two lines or two circles or arcs mirror images about a line or a sketch axis (\`line\`), or about a point (\`point\`): each pair then joined by a construction line that the point is the middle of.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The first point or curve (lines mirror their ends, circles and arcs their centres). It stays; the second moves onto its mirror image. |  |
@@ -216,6 +218,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.symmetry\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

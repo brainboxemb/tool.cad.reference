@@ -14,6 +14,8 @@
 
 Change the units the design shows lengths in, and reads a bare number in. Values keep their meaning: a unit-less parameter holding a bare number that lengths read is written with the old unit (\`10\` becomes \`10 mm\`) when that keeps those lengths where they were. One undo step; the same units again changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` units ` | [` DesignUnits `](#input-json-schema-type-designunits) | Yes | The design's new units: mm, cm, m, in or ft. |  |
@@ -67,6 +69,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`document.units\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Make a line through a midpoint: the line's middle is \`mid\` and one end is \`end\`, the other is the mirror image, held by a midpoint constraint.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | One end of the line, \[x, y\] in mm. |  |
@@ -314,6 +316,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

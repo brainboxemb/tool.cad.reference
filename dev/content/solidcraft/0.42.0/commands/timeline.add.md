@@ -14,6 +14,8 @@
 
 Append one recorded feature to the timeline, as the design file holds it, so every feature kind replays exactly: the same ids, names, parameter names and stored edge and face names (the steps \`timeline.export\_script\` writes). It goes at the timeline marker. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` feature ` | [` RecordedFeature `](#input-json-schema-type-recordedfeature) | Yes | The feature, as a design file or \`timeline.inspect\` has it. |  |
@@ -121,6 +123,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.add\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

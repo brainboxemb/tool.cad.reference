@@ -14,6 +14,8 @@
 
 Cut one or several corners of two lines with a straight line that is \`distance\` back along \`a\` and meets \`b\` at \`angle\` from \`a\`. A point's \`a\` is the first of its two lines in curve order. Two lines that share no end are first brought to where they meet, as in \`sketch.fillet\`. Every corner is cut alike, in one undo step, and a corner that cannot be cut refuses them all.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle ` | ` number ` | Yes | The angle of the cut from \`a\`, in degrees (a number). It must leave room to meet the other line. | exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
@@ -195,6 +197,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the \`sketch.chamfer.\*\` commands return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

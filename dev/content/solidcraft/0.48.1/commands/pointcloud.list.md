@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`pointcloud.list\` returns.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` clouds ` | ` array ` of ([` PointCloudInfo `](#output-json-schema-type-pointcloudinfo)) | Yes | Every point cloud in the design. |  |

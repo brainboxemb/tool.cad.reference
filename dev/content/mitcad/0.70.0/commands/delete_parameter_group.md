@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Deletes a group of user parameters: its parameters move to its parent group (out of any group at the top) and its subgroups up a level; no parameter is deleted. Result: moved (the parameters that were in it). Its reference: model\_reference \{"command": "delete\_parameter\_group"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_parameter_group" ` | Yes |  |  |

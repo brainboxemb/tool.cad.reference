@@ -14,6 +14,8 @@
 
 Read the linked designs again and replace the bodies of the components whose file changed, as one undo step. Without \`component\` or \`components\`, every linked component is read. A component that is not linked is refused.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One linked component, by id or name. Not with \`components\`. |  |
@@ -88,6 +90,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.update\_links\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

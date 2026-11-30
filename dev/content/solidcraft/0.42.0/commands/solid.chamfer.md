@@ -14,6 +14,8 @@
 
 Bevel edges of a body with a flat face: \`distance\` back from each edge along both faces, or along the first face with \`distance2\` along the second, or with the bevel at \`angle\` from the first. Giving both \`distance2\` and \`angle\` is the handler's to refuse.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the bevel cuts back from the edge: along both faces, or along the first face when \`distance2\` or \`angle\` is given. |  |
@@ -362,6 +364,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

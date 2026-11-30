@@ -14,6 +14,8 @@
 
 Couple a turning joint to a sliding one as a rack and pinion: the rack travels the pinion's radius times the turn in radians. b is driven by a, in either order of turning and sliding, and keeps where it is, so the teeth mesh at the pose they are in.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driving joint by id or name: a revolute one (the pinion) or a slider (the rack). |  |
@@ -197,6 +199,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the coupling commands return: the solve, then the motion link made and its ratio.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

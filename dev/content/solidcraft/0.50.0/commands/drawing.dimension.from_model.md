@@ -14,6 +14,8 @@
 
 Bring the model's own dimensions into a view.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
@@ -75,6 +77,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`drawing.dimension.from\_model\` returns, each list in timeline order, then in the sketch's own order of dimensions.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

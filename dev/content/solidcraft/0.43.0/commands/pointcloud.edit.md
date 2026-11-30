@@ -14,6 +14,8 @@
 
 Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with \`units\`, which scales them, and \`matrix\`, which moves them.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |  |
@@ -446,6 +448,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`pointcloud.edit\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

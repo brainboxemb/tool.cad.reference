@@ -20,6 +20,8 @@ Sketch commands
 
 Adds a constraint; a coincident between two curves' end points merges them into one point. Its reference: model\_reference \{"command": "sketch.add\_constraint"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.add_constraint" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 What \`drawing.balloon.inspect\` takes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` balloon ` | [` DrawingBalloonId `](#input-json-schema-type-drawingballoonid) | Yes |  |  |
@@ -60,6 +62,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 A balloon as the model has it now.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Make the camera the design's Home view: Home goes to it instead of framing the model from the iso view (#19972). One undo step. A Home view set before is replaced.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` ViewCamera `](#input-json-schema-type-viewcamera) | Yes | The camera Home goes to: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?, roll?, up?\}\`, finite, with a distance above 0. Up is "z" or "y". |  |
@@ -119,6 +121,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.set\_home\` and \`view.reset\_home\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

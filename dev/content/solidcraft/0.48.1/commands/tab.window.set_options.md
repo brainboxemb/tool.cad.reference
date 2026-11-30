@@ -14,6 +14,8 @@
 
 Update one or more of a pop-out's options.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` card_headers ` | [` CardHeaders `](#input-json-schema-type-cardheaders) \| ` null ` | No |  |  |

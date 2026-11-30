@@ -14,6 +14,8 @@
 
 Trace a canvas or decal image into a new sketch lying exactly on its plane: the drawing is told from the background, its outlines become lines and cubic splines, and its holes stay holes. Give \`at\` to trace one region of one colour instead (a click-to-pick). The picture is read at up to 512 pixels on a side, at most 40 megapixels.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | A point on the canvas's plane, in mm, \[x, y\] (as \`canvas.calibrate\` takes them). Given, only the region of the picture around that point is traced: every pixel joined to it whose colour is within \`tolerance\` of the colour there, instead of the drawing told from the background. Refused when the point is off the image or the region is none of it or all of it. |  |
@@ -134,6 +136,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`canvas.to\_sketch\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

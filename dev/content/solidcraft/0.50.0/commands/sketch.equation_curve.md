@@ -14,6 +14,8 @@
 
 Draw a curve from formulas: x(t) and y(t) over a range of t, or y = f(x) over a range of x.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default false. | default: ` null ` |
@@ -233,6 +235,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.equation\_curve\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

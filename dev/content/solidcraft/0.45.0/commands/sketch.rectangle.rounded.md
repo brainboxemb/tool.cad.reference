@@ -14,6 +14,8 @@
 
 Draw an axis-aligned rectangle from two opposite corners, its four corners rounded alike, as one undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` p0 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | One corner of the rectangle before rounding, as \`sketch.rectangle.two\_point\` takes it. |  |
@@ -214,6 +216,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.rectangle.rounded\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Sketch commands
 
 A point on a spline where it is nearest a place. Result: made (the point). Its reference: model\_reference \{"command": "sketch.insert\_spline\_point"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array ` of (` number `) | Yes | Near where: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |

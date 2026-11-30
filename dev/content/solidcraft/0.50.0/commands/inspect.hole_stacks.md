@@ -14,6 +14,8 @@
 
 \`inspect.hole\_stacks\`: find the holes that line up through two or more touching bodies.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis_tolerance ` | ` number \| null ` | No | The largest offset between the axes of one line of holes, in mm from 0 to 10 (default 0.1). | default: ` null `; minimum: ` 0 `; maximum: ` 10.0 `; exclusiveMaximum: ` 1000000000.0 ` |
@@ -139,6 +141,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 \`inspect.hole\_stacks\`'s reply: the stacks, and the holes in no stack.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

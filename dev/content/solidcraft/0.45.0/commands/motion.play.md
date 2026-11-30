@@ -14,6 +14,8 @@
 
 Play a motion study: set its joints to the study's values at one step (contact sets stop them where parts would pass through each other), and report where the parts went. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` step ` | ` number ` | Yes | The step to play to: 0 to the study's \`steps\` (a number outside is taken to the nearer end; a fraction falls between two steps). |  |
@@ -63,6 +65,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`motion.play\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

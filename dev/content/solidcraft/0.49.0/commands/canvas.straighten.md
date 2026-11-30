@@ -14,6 +14,8 @@
 
 Turn a canvas so that a line drawn on its image, from \`a\` to \`b\`, gets the direction \`angle\`: 0 makes it horizontal, 90 vertical. The image turns about \`a\`, the shorter way (a line has no arrow, so the turn is at most 90 degrees either way and the image stays the right way up). Its size does not change. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\], on the line: the one the image turns about. |  |
@@ -151,6 +153,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`canvas.straighten\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

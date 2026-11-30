@@ -14,6 +14,8 @@
 
 Check an engineering material card: its numbers' consistency, the isotropic moduli they imply, and the conditions and sources still to review. Read-only: nothing is assigned or saved, and there is no analysis solver.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`material.properties.validate\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

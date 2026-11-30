@@ -20,6 +20,8 @@ Sketch commands
 
 Fixes points and curves where they are, or frees them. Its reference: model\_reference \{"command": "sketch.set\_fixed"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_fixed" ` | Yes |  |  |

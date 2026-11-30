@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Deletes a feature. Result: deleted (uids in timeline order). Its reference: model\_reference \{"command": "delete\_feature"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_feature" ` | Yes |  |  |

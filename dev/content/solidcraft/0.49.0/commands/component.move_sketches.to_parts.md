@@ -14,6 +14,8 @@
 
 Move sketches to the part whose face they are drawn on (\`component.move\_sketches.to\_parts\`), in one undo step. A sketch whose plane is an exactly attached face of a part's body goes to that part, staying where it is on the face; the others stay where they are.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` sketches ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | No | The sketches to look at, by id or name. Default: every sketch in the design. |  |
@@ -67,6 +69,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.move\_sketches.to\_parts\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

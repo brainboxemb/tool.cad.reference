@@ -20,6 +20,8 @@ Drawings in the design
 
 Adds a view to a sheet: a base view of the model, or a projected, section or detail view of another view; points in sheet mm. Not on a cut sheet. Result: the view's id and place. Its reference: model\_reference \{"command": "add\_drawing\_view"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_drawing_view" ` | Yes |  |  |

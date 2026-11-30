@@ -14,6 +14,8 @@
 
 Reverse a spline's direction: its last point becomes its first, and the curve runs the other way along the same path. Its points, and the constraints on them and on the curve, stay. Takes fit point, control point and closed splines; refused for a projected spline and for one an offset uses or makes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id. |  |
@@ -68,6 +70,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.spline.reverse\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

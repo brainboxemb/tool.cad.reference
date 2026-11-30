@@ -14,6 +14,8 @@
 
 Draw a control point spline with its own knots and weights (\`sketch.spline.control\_knots\`): the clamped B-spline of \`degree\` over its points, with exactly the knots it is given (#19524).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` degree ` | ` integer ` | Yes | The degree: 1 to 9. | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
@@ -364,6 +366,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Draw a shape and dimension it in one undo step. \`command\` names the sketch creator and \`params\` its parameters; \`dimensions\` gives the sizes to place, by role, as driving dimensions. With \`as\_drawn\` every other size of the shape is placed at its size as drawn (a size the sketch already determines is left out); with \`locate\` the shape is then placed from the sketch origin with horizontal and vertical distances, only where each takes freedom away. Either one makes \`dimensions\` optional. A size the sketch already has is placed as a driven (reference) dimension rather than refused.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` command ` | [` Creator `](#input-json-schema-type-creator) | Yes | The sketch creation command to run: one of the listed creators. |  |
@@ -258,6 +260,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.draw.dimensioned\` returns: what the creator returned, then the dimensions placed.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

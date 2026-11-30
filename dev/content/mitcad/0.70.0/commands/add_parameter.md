@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Adds a named user parameter. Its reference: model\_reference \{"command": "add\_parameter"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_parameter" ` | Yes |  |  |

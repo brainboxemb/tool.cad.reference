@@ -14,6 +14,8 @@
 
 \`appearance.chain\` takes one parameter: the body, face or component whose look chain to read. This is the same target \`appearance.copy\` and \`appearance.pick\_up\` take; reading a chain changes nothing, so unlike the pick-up it has no ask-the-UI form.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look chain to read. |  |
@@ -125,6 +127,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a chain request answers: the four levels in precedence order and the one that decides what the target shows. Nothing is written to the design. Imported paint is a display fallback outside these four steps, so a target with no look anywhere answers with four empty steps.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Move an occurrence's point to a place in the world by changing the values of the joints on its chain, from where they are to the nearest pose within their limits, through motion links and keeping closed loops closed as joint.drive does. With contact sets on, the joints stop where two parts of a set would pass into each other (\`stopped\_by\_contact\`). With \`z\` the occurrence's axis is turned to point that way too. Reaches as far as it can: the reply says how close it got and what stopped it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` occurrence ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | The occurrence to move, by id or name. |  |
@@ -273,6 +275,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.reach\` returns: the solve, then how close the occurrence's point got.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

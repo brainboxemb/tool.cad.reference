@@ -14,6 +14,8 @@
 
 Add columns to the configuration table: parameters, feature suppressions, and bodies' and components' materials and looks, each filled in every row with the design's current value. A column the table has is left as it is. With no rows yet, a "Default" row takes the current values and becomes the active row. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` appearances ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Bodies whose look to configure, by name. |  |
@@ -217,6 +219,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`config.table\` and \`config.rules\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

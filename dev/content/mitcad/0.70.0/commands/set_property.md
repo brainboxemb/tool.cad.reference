@@ -20,6 +20,8 @@ Properties
 
 Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited. Its reference: model\_reference \{"command": "set\_property"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_property" ` | Yes |  |  |

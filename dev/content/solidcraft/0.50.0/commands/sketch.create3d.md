@@ -14,6 +14,8 @@
 
 Start a 3D sketch with no plane to choose: a new sketch with 3D Sketch on, opened for editing, so \`sketch.line3d\`, \`sketch.spline3d\`, \`sketch.arc3d\` and \`sketch.point3d\` draw in it at once. The sketch rests on the XY origin plane of the active component, and its curves may leave that plane. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered. | default: ` null ` |
@@ -58,6 +60,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.create3d\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

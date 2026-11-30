@@ -20,6 +20,8 @@ Hanging cables
 
 Lets a Flex item hang toward the design's direction of gravity: a session that changes nothing in the design until flex.hang\_lock. Refused without a direction of gravity, or for an item without a route. Result: the hanging item (flex, length, segment, at\_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.hang" ` | Yes |  |  |

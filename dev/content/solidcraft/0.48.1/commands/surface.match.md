@@ -14,6 +14,8 @@
 
 Rebuild one face of a surface body so that its boundary nearest a picked edge chain of another body lies on that chain and repeats that body's shape there up to \`order\`, while the opposite boundary keeps its place. The body keeps its name: a match changes it rather than making one.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The surface body whose face is rebuilt, by name. |  |
@@ -196,6 +198,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

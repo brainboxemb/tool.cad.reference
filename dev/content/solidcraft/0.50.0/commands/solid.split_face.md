@@ -14,6 +14,8 @@
 
 Divide faces of a body along a plane, a face of another body (its surface extended), or a sketch's curves (along the sketch's normal), without cutting the body: each face becomes several, and the body keeps its shape.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` faces ` | [` FaceRefs `](#input-json-schema-type-facerefs) | Yes | The faces to split. |  |
@@ -475,6 +477,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

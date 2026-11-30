@@ -14,6 +14,8 @@
 
 Add, replace, delete or move the configuration table's rules, which drive parameters and suppressions from conditions, in the order they run. Give \`rule\`, \`rules\`, or \`id\` with \`delete\` or \`index\`. Every row is then checked against the rules; if one fails, nothing changes. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` delete ` | ` boolean \| null ` | No | With \`id\`: delete the rule. Default: false (move it to \`index\`). | default: ` null ` |
@@ -589,6 +591,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`config.table\` and \`config.rules\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

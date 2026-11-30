@@ -14,6 +14,8 @@ Redock Native Panel Section
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` expected_revision ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint64" ` |
@@ -182,6 +184,8 @@ Redock Native Panel Section
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

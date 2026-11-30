@@ -14,6 +14,8 @@
 
 Measure a component where its first placement puts it (every placement for the design): material-aware mass and centre of mass in world coordinates, volume, density, and inertia for closed, consistently oriented bodies, with totals and principal moments. Pending moves are included. The design is not changed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` about ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point in mm, also given the total inertia about it (\`total.inertia\_about\`). |  |
@@ -135,6 +137,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.properties\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Give each sheet of the drawing open the paper, drawing border and title block of a template's sheet, moving nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` template ` | ` string ` | Yes | A built-in's name, as \`drawing.template.list\` lists it, or a .json or .scdwg template file (\`drawing.template.save\`). Its sheet in each sheet's place is applied, its last for the sheets past its own. |  |
@@ -50,6 +52,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`drawing.template.apply\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Copy and paste of 3D sketch geometry
 
 Pastes copied sketch geometry (a sketch\_fragment answer's fragment, of a 3D or a planar sketch). Its reference: model\_reference \{"command": "sketch3d.paste"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.paste" ` | Yes |  |  |

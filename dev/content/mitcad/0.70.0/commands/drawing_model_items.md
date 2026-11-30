@@ -20,6 +20,8 @@ The model's items in drawing views
 
 The given views of a sheet (all its views when none are) retrieve the sketch dimensions and the model's annotations they see square on; true switches each on, false leaves it. One undo step. Its reference: model\_reference \{"command": "drawing\_model\_items"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "drawing_model_items" ` | Yes |  |  |

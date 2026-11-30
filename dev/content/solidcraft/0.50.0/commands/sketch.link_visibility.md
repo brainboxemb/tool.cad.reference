@@ -14,6 +14,8 @@
 
 Show or hide links. Hidden links aren't drawn or picked; they still bound profiles, keep their constraints and follow their sources. Give \`link\`, \`links\` or \`entities\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |  |
@@ -115,6 +117,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.link\_visibility\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

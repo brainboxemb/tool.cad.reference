@@ -14,6 +14,8 @@
 
 Change a constraint (a joint made with \`assembly.constraint.create\`) in place: its rule, gap, angle, facing, name or suppression. A new rule must fit the references the constraint has; the gap carries over. The change goes through joint.edit: the values start again where the parts are.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` constraint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The constraint, by id or name. |  |
@@ -212,6 +214,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.edit\` returns: the joints that disagree with the solved placement, and those the solve could not apply. Unless \`quiet\`, also each occurrence's degrees of freedom and the occurrences fixed in place.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

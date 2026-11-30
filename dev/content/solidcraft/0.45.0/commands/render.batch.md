@@ -14,6 +14,8 @@ Render All Shots
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` request ` | ` object \| null ` | No | Optional render.start request. Its setup is shared, with each saved shot's camera. Without a request, use the first saved shot's setup (name order). |  |
@@ -43,6 +45,8 @@ Render All Shots
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

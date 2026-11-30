@@ -14,6 +14,8 @@
 
 Round edges of a body: a constant radius by default, or a chord, a curvature-continuous section or a radius varying along each edge (\`type\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) | Yes | The edges to round: a point on each, or \`\{body, index\}\`. |  |
@@ -589,6 +591,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: reduce\` used.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

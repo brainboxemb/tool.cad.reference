@@ -14,6 +14,8 @@
 
 Select the closed loop of edges around a face that holds one edge (#18094): the edges of that face's boundary loop, read from the body's exact topology, not from its mesh. \`body\` and \`edge\` name the edge together; without them, the last selected edge. \`face\` says which of the edge's faces gives the loop. Without it, a flat face comes before a curved one (a fillet or a hole's wall), then a face with more than one loop (the edge bounds a pocket, a hole or a boss on it), then the face with the lowest index. The loop follows the face, so a vertex where three or more edges meet does not make the choice ambiguous. A mesh body has no edge loops and is refused. Not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Add the loop to the current selection instead of replacing it. Default: false. |  |
@@ -73,6 +75,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`select.edge\_loop\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

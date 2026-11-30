@@ -14,6 +14,8 @@
 
 Copy faces at a distance along their normals, as a new surface body (a solid where its faces close). Planes and cylinders move exactly; other faces are fitted. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far, along the faces' normals; negative: against them; 0 copies the faces. |  |
@@ -263,6 +265,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

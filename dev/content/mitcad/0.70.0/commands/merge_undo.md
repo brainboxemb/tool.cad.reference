@@ -20,6 +20,8 @@ Commands \> Undo, revisions and the saved state
 
 Merges the undo steps made since an undo depth into one step with this label. Result: undo\_depth. Its reference: model\_reference \{"command": "merge\_undo"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "merge_undo" ` | Yes |  |  |

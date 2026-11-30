@@ -14,6 +14,8 @@
 
 List the components as a tree: each with its bodies, features, sketches, construction planes, placements and children, the active component and the pending moves. The design is not changed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` boolean \| null ` | No | With \`compact\`: body names, not their count. Read only with \`compact: true\`. Default: \`false\`. | default: ` null ` |
@@ -55,6 +57,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.list\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

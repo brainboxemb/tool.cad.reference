@@ -14,6 +14,8 @@
 
 Keep a component's features in the design but out of the History bar (\`component.hide\_history\`), or put them back (\`component.show\_history\`). A component inside one that is hidden is left out of the bar too; the design itself never is, and its features always show.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |  |
@@ -63,6 +65,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What both commands return: the component they changed and how its history sits now.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

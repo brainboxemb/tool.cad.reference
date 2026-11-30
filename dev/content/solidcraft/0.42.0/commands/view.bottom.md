@@ -14,6 +14,8 @@
 
 Turn the view to the command's standard orientation (front, back, left, right, top, bottom or isometric), as the view cube does, keeping the camera's target, distance, projection and up axis. Display only: the design isn't changed and nothing is added to undo.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` Camera `](#input-json-schema-type-camera) | No | The camera to turn. Default: the session's camera, or the home view when there is none. |  |
@@ -117,6 +119,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the standard views and \`view.normal\_to\` return: the camera after the turn, which the session keeps as its view.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 \`appearance.paint\` takes a look exactly as \`appearance.assign\` does — the same five keys, read by the same parser (\`cmd::appearance\_look\`) — and \`done: true\` to end the UI's paint tool.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. | default: ` null ` |
@@ -202,6 +204,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a paint request answers: one of the two objects the handler returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

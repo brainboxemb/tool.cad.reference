@@ -14,6 +14,8 @@
 
 Export the design as a Gazebo model folder (docs/sdf.md): \`model.config\`, \`model.sdf\`, an STL mesh for each body and, for each shown decal, its image and a textured COLLADA quad, which \`model.sdf\` names as the visual's mesh and its albedo map.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The model folder to write, made if missing; a \`.sdf\` ending is dropped. Files of the model already in it are replaced, other files are left alone. |  |
@@ -176,6 +178,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.export\_sdf\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

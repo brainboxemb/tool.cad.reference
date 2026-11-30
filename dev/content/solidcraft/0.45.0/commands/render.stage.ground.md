@@ -14,6 +14,8 @@
 
 Fit one ground panel under the visible product, a little below its lowest point, and save it with a render setup in one undo step. The setup must render with the CPU raytracer or the GPU path tracer. The product's clearance from the panel is checked again on every render.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
@@ -96,6 +98,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Sketch blocks
 
 Explode Block: an instance of a sketch block becomes plain sketch geometry with its block's constraints and dimensions; it no longer follows the block. Its reference: model\_reference \{"command": "sketch.explode\_block"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.explode_block" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 \`view.tool\`: latch one of the viewport's camera tools, or \`none\` to release the one that is latched. A display setting the window applies; the design and the camera are not changed, and it never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` tool ` | [` NavigationTool `](#input-json-schema-type-navigationtool) | Yes | \`orbit\`, \`pan\`, \`zoom\` or \`none\`. |  |
@@ -76,6 +78,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.tool\` returns: the tool the window latches.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

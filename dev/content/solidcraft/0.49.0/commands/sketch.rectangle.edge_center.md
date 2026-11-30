@@ -14,6 +14,8 @@
 
 Draw a rectangle from the middle of one edge and a corner of the opposite edge (#4798). The edge can run in any direction; the middle stays at the middle of its edge.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` anchor ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The middle of the first edge. An existing point's id, or a snap such as \`"mid:l1"\` (the middle of line \`l1\`, whose direction the edge then takes unless \`direction\` or \`line\` is given). |  |
@@ -337,6 +339,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.rectangle.edge\_center\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

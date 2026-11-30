@@ -14,6 +14,8 @@
 
 \`settings.profile.delete\`: remove a profile.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to remove. |  |
@@ -60,6 +62,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`settings.profile.delete\` returns: the echo. The app answers with \`deleted\` instead, as its \`params\` text says.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

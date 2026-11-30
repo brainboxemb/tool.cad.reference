@@ -14,6 +14,8 @@
 
 Copy Render Image (\`render.result.copy\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose image to copy. Without it, or with \`null\`: the selected result. The image may be at most 4096 pixels a side and 4194304 pixels in all. |  |
@@ -98,6 +100,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.result.copy\` returns. The app copies the image; a script gets its frame only.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

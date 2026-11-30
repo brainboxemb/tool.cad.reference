@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Places an occurrence. Result: feature (the position captured on the timeline, or null). Its reference: model\_reference \{"command": "set\_occurrence\_transform"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_occurrence_transform" ` | Yes |  |  |

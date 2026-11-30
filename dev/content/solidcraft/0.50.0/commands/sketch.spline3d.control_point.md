@@ -14,6 +14,8 @@
 
 Draw a smooth cubic 3D curve shaped by world control points: it starts on the first, ends on the last and is pulled towards the ones between without passing through them. Needs 3D Sketch on for the sketch (\`sketch.options\` with \`sketch\_3d: true\`). One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | [` ControlPoints `](#input-json-schema-type-controlpoints) | Yes | The world control points \[x, y, z\] in mm, 3 to 500. The curve passes through the first and the last only. |  |
@@ -174,6 +176,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.line3d\`, \`sketch.spline3d\`, \`sketch.spline3d.control\_point\` and \`sketch.arc3d\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

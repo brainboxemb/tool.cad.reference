@@ -14,6 +14,8 @@
 
 Select the objects that use the same appearance as a body, or as one face of it. \`body\` names a body in the design and defaults to the body of the current selection; \`face\` says which face to take the appearance from and defaults to the selected face when the call doesn't name another body. A call with neither and no selection is refused, as is a body or face that isn't there and more than 10,000 matches. What it selects is \`select.set\`'s own reply. Not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The name of a body in the design. Default: the body of the current selection. |  |
@@ -55,6 +57,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`select.set\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

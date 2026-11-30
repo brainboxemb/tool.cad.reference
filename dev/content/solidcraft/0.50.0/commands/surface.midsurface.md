@@ -14,6 +14,8 @@
 
 Make the mid-surfaces of a thin-walled solid: for each pair of faces that face each other across material (flat walls and round walls), the surface halfway between them, joined where walls meet, holes through both faces carried. Without \`pairs\`, the pairs the analysis is sure of are built (see \`surface.midsurface\_analyze\`); pairs that need a decision are left out unless \`include\_review\_pairs\`. The feature stores the pairs chosen, including a chosen round pair that is not built yet (its \`warning\` names it on every rebuild, and an edit that makes its two faces cover the same part of the wall builds it): a rebuild chooses no other pairs, and checks the stored ones again (a pair that no longer faces across a wall within the thickness limits makes the rebuild fail). The reply's \`warning\` lists what is not covered. A new body: with \`stitch\` one, a solid where the sewn sheets close up and otherwise a surface body; without it a surface body per sheet, or per piece of a sheet a joint cut in pieces. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The solid, by name. |  |
@@ -340,6 +342,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

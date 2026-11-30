@@ -20,6 +20,8 @@ Sheet Unfold, Refold and Flat Pattern \> Flat Pattern
 
 Creates or changes a sheet-metal body's Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model\_reference \{"command": "set\_flat\_pattern"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The sheet-metal body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |

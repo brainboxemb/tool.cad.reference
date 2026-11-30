@@ -20,6 +20,8 @@ Sketch blocks
 
 Renames a sketch block; a name another block has is refused. Its reference: model\_reference \{"command": "rename\_sketch\_block"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` block ` | ` string ` | Yes | The block, by its name or its number |  |

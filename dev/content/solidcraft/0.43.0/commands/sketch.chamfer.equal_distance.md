@@ -14,6 +14,8 @@
 
 Cut one or several corners of two lines with a straight line, the same distance back along both lines. Two lines that share no end are first brought to where they meet, as in \`sketch.fillet\`. Every corner is cut alike, in one undo step, and a corner that cannot be cut refuses them all. A corner that dimensions or constraints measure to stays as a virtual sharp corner.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` distance ` | ` number ` | Yes | How far back from the corner along each line, in mm (a number; an expression is not read). | exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
@@ -187,6 +189,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the \`sketch.chamfer.\*\` commands return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Offset a chain of sketch curves by a distance, as new curves driven by one dimension (a parameter, \`param\`). The chain is the connected curves through the ones picked (\`chain\`). A corner is trimmed back to the crossing when the offset runs past it, and extended until the offset curves intersect when the corner falls short. Each side is its own offset association, listed in the reply's \`sides\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves to offset, 1 to 500 ids (one id is taken as a list of one). |  |
@@ -271,6 +273,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.offset\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

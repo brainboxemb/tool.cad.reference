@@ -20,6 +20,8 @@ Materials
 
 Sets a component's default material for its bodies without one of their own. Its reference: model\_reference \{"command": "set\_component\_material"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_component_material" ` | Yes |  |  |

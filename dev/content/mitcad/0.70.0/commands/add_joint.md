@@ -20,6 +20,8 @@ Joints \> Commands and queries
 
 Adds a joint: origin a on geometry of one occurrence joined to origin b on another's. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_joint"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | ` object ` | Yes | The first origin (the occurrence that moves) |  |

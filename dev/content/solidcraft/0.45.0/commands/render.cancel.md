@@ -14,6 +14,8 @@
 
 Cancel Render (\`render.cancel\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The job to cancel. Without it, or with \`null\`: the shot queue's job, and its waiting shots are dropped. A job that has already finished is left as it is. |  |

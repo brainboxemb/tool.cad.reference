@@ -14,6 +14,8 @@
 
 Insert a printed circuit board from its fabrication files into a new component named after the board, in the active component: the board outline layer (Gerber, RS-274X) and any drill files (Excellon) become a sketch \`Outline\` on XY with the outline and every drilled hole and routed slot, and one extrude of the board by its thickness as the body \`Board\`. Closed loops inside the outline are cut-outs. A hole or slot that is not wholly inside the board is skipped with a warning; holes may overlap. The component's properties say which file was which layer (\`pcb.outline\`, \`pcb.drills\`, \`pcb.\<layer\>\`) and the thickness (\`pcb.thickness\`). Copper, solder-mask and silkscreen layers (Gerber files) are optional. Each is read exactly into hidden sketches in the component (\`Top copper\`, \`Bottom mask\`...: the area the layer covers, top layers on the top face, bottom ones on the bottom face, as seen from above), kept for later work such as machining. The board is also given each side's printed look, as an image on the face (\`Top print\`, \`Bottom print\`): solder mask, copper under it, bare copper in the chosen finish and the print. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` drills ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Excellon drill files, by path: one or a list of up to 16 (plated and non-plated holes often come in separate files). Default: none. |  |
@@ -272,6 +274,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.insert\_gerber\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Annotations on drawing views
 
 Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model\_reference \{"command": "edit\_drawing\_annotation"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` annotation ` | ` integer ` | Yes | The annotation by its id |  |

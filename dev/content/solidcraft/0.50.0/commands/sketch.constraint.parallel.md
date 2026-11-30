@@ -14,6 +14,8 @@
 
 Make two lines, or a line and a sketch axis, parallel. Two different lines are needed. In a 3D sketch, also a drawn 3D line and a plane.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` ParallelOperand `](#input-json-schema-type-paralleloperand) | Yes | A line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`), or a model edge. In a 3D sketch also a plane: \`xy\`, \`yz\` or \`xz\`, a construction plane's name, or a planar model face \`\{face: \[x, y, z\], body?\}\`. |  |
@@ -220,6 +222,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

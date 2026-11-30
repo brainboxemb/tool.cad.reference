@@ -20,6 +20,8 @@ Comments
 
 Replies to a comment; its status stays. Result: reply (its number from 1), and attachments (the images' ids) when it has images. Its reference: model\_reference \{"command": "reply\_comment"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "reply_comment" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Draw a regular polygon whose sides touch a circle round its centre.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |  |
@@ -226,6 +228,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the polygon commands return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Show or hide what is in the Browser: name one kind of target (\`items\`, \`joints\`, \`features\`, \`folder\`, \`tree\_folders\` or \`paths\`). Saved with the design and undone like any other change; the camera is not. With \`isolate\`, everything else is hidden; \`unisolate\` undoes that.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` visible ` | [` Visible `](#input-json-schema-type-visible) | Yes |  |  |
@@ -302,6 +304,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`browser.visibility\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

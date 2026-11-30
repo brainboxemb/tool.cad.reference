@@ -14,6 +14,8 @@ Copy Render Check Report
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. | minLength: ` 1 `; maxLength: ` 65536 ` |
@@ -44,6 +46,8 @@ Copy Render Check Report
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

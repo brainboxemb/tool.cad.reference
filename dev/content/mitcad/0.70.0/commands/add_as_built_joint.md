@@ -20,6 +20,8 @@ Joints \> Commands and queries
 
 Joins two occurrences where they are; an origin sets the frame of the free motions. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_as\_built\_joint"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | The first occurrence: a path from the joint's component, uids or names |  |

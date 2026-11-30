@@ -20,6 +20,8 @@ Hanging cables
 
 Locks the hanging item where it rests: an ordinary Flex item again, one undo step. Result: flex, nodes, length, warnings and deviation (mm, the farthest the chain is from the route through the nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_lock"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.hang_lock" ` | Yes |  |  |

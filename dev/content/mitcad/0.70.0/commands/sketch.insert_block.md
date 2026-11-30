@@ -20,6 +20,8 @@ Sketch blocks
 
 Insert Block: an instance of one of the design's sketch blocks, a rigid copy that follows every edit of the block, placed and turned by constraints and dimensions on its points and curves (its base point, its direction line). Result: the editing commands' fields, block, name, instance (k\<n\>). Its reference: model\_reference \{"command": "sketch.insert\_block"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` block ` | ` string ` | Yes | The block, by its name or its number |  |

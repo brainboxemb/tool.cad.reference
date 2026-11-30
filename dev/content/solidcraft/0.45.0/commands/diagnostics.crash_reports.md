@@ -14,6 +14,8 @@
 
 List this computer's crash reports, newest first. They stay on this computer and are never sent anywhere. Read one with \`diagnostics.crash\_report\`; reproduce one with \`solidcraft-cli crashes replay \<id\>\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` limit ` | ` integer \| null ` | No | How many reports to list, newest first. Default: 20; at most 1000 are listed, whatever the limit. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
@@ -48,6 +50,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`diagnostics.crash\_reports\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

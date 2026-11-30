@@ -14,6 +14,8 @@
 
 Change the open drawing's own settings: one undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` font ` | ` string ` | No | The font family its text is set in, by name, never a file ("": the built-in font). |  |

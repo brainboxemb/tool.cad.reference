@@ -14,6 +14,8 @@
 
 What \`parameters.change\` takes, in the form it's read in: see \[\`ParamChangeParams\`\].
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` changes ` | ` object ` | No | Several existing parameters at once, \`\{name: expression\}\`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn't done this way. When given, no other key is read. |  |
@@ -190,6 +192,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`parameters.change\` returns: one of three shapes, by what was asked.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

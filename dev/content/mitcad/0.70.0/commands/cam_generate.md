@@ -20,6 +20,8 @@ CAM: setups, operations and machines
 
 Computes the toolpaths of a setup (every setup when left out) and records each operation's fingerprint. Result: setups (each with its operations' state, cut\_length, duration, moves and error, and the machine check's findings). Its reference: model\_reference \{"command": "cam\_generate"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "cam_generate" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 \`view.ribbon\_tabs\_only\`: fold the ribbon to its tab row, or show it whole (#10112).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` on ` | ` boolean \| null ` | No | True folds the ribbon to its tab row, false shows it whole; omitted switches between the two. | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.ribbon\_tabs\_only\` returns: the request echoed. The window applies it to its preference; the design is not changed and nothing is added to undo.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Convert an authored lighting rig to the numbers the renderers use, for a subject: its rectangular lights, a sun, and its passive cards as a stage. With \`name\`, also the setup a CPU raytrace would save, and what adopting a sun's indirect lighting needs. Nothing is changed. Rigs whose calibration is unresolved or that use an external sun are refused, and a light brighter than the CPU takes is refused, not scaled.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center_mm ` | ` array ` of (` number `) | Yes | The subject's centre, in mm: each within ±1e12. | minItems: ` 3 `; maxItems: ` 3 ` |
@@ -139,6 +141,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU projection.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

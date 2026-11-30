@@ -14,6 +14,8 @@
 
 Tie one joint's value to another's: b = ratio · a + offset, in b's units, so that when a is driven b follows. The link starts at b's value now (the offset is \`offset\`, or 0). A joint follows one link at most, and two joints may not drive each other.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driving joint, by id or name. |  |
@@ -151,6 +153,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.motion\_link\` returns: the solve, then the motion link made or replaced.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

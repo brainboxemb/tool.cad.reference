@@ -14,6 +14,8 @@
 
 Classify world-space points against an exact body at its modelling tolerance.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name (1–512 UTF-8 bytes), including a placed copy's name for an occurrence. | minLength: ` 1 `; maxLength: ` 512 ` |
@@ -159,6 +161,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 Exact point classes, in input order.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

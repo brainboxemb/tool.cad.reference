@@ -20,6 +20,8 @@ Commands \> Visibility and display
 
 Isolates the view to bodies and occurrences; none (an empty list) shows everything again. Its reference: model\_reference \{"command": "set\_isolation"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_isolation" ` | Yes |  |  |

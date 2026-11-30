@@ -20,6 +20,8 @@ Material properties
 
 Adds a material of each of several entries of the bundled material dataset, one undo step; a name there already is skipped. Result: added, skipped. Its reference: model\_reference \{"command": "create\_dataset\_materials"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "create_dataset_materials" ` | Yes |  |  |

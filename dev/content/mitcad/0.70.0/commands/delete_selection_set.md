@@ -20,6 +20,8 @@ Selection sets
 
 Deletes a selection set; its items stay. Its reference: model\_reference \{"command": "delete\_selection\_set"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_selection_set" ` | Yes |  |  |

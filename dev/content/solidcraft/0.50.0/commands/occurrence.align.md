@@ -14,6 +14,8 @@
 
 Align one or more component occurrence placements in world coordinates without modifying shared component geometry.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` capture ` | ` boolean ` | No | Capture the aligned position immediately (default: \`true\`); \`false\` leaves it pending. |  |
@@ -413,6 +415,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 Result of \`occurrence.align\`.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

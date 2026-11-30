@@ -14,6 +14,8 @@
 
 Delete curves, points and constraints (dimensions too) from a sketch, by id; a sketch's wires and linked geometry too. The sketch origin cannot be deleted. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) | Yes | What to delete: curve, point, constraint, wire or link ids. |  |
@@ -119,6 +121,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.delete\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

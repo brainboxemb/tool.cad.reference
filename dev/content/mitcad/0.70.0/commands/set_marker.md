@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Moves the timeline marker: the features from position on are rolled back. Its reference: model\_reference \{"command": "set\_marker"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_marker" ` | Yes |  |  |

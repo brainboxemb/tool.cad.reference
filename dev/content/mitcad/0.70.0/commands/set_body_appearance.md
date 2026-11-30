@@ -20,6 +20,8 @@ Commands \> Visibility and display
 
 Sets a body's appearance (an appearance outside its material's list joins it). Its reference: model\_reference \{"command": "set\_body\_appearance"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_body_appearance" ` | Yes |  |  |

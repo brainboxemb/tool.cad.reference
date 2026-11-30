@@ -14,6 +14,8 @@
 
 Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (\`from\`, \`to\`), a planar face picked by a point on it (\`from\_face\`, \`to\_face\`), a plane (\`from\_plane\`, \`to\_plane\`) or a frame (\`from\_frame\`, \`to\_frame\`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side's face against the second's, or with \`flip\` side by side); a point onto a plane moves along the plane's normal. \`axes\` keeps the move to some world axes and only goes with two points. Align makes no body, so \`body\_name\` and \`body\_names\` do nothing here (as for Remove), and \`participants\` changes nothing in the result.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies to move, by name: one, or a list of 1 to 10 000. |  |
@@ -1140,6 +1142,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Render Progress (\`render.status\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The job to report. Without it, or with \`null\`, the reply has the shot queue only. Asking also moves a started shot queue (\`render.batch\`) on to its next shot when a job has finished; it never renders. |  |

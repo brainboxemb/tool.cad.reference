@@ -14,6 +14,8 @@
 
 Tie each untied end to what it touches: coincident with another curve's end, or on another curve. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | [` PointIds `](#input-json-schema-type-pointids) \| ` null ` | No | The untied ends to tie, by point id (default: every untied end). An id that isn't an untied end is left as it is. |  |
@@ -111,6 +113,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.loose\_ends.tie\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

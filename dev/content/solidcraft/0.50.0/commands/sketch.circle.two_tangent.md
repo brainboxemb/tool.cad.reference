@@ -14,6 +14,8 @@
 
 Draw a circle tangent to two curves, with a radius or a diameter, near a point; the radius is held by a dimension.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` CurveIds2 `](#input-json-schema-type-curveids2) | Yes | The two curves, by id: lines, circles or arcs of the sketch. |  |
@@ -233,6 +235,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

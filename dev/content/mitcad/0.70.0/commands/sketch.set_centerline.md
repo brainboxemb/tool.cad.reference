@@ -20,6 +20,8 @@ Sketch commands
 
 Makes lines centre lines or not. Its reference: model\_reference \{"command": "sketch.set\_centerline"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_centerline" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Copy or move a saved design file, as \`file.copy\` and \`file.move\` read their parameters. The design that is open is not changed, and neither command makes an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` destination ` | ` string ` | Yes | Where to put it, which also renames the file when the folder stays the same. Nothing is replaced: a call whose destination already exists is refused. Both ends must keep a supported design extension, and a design whose components or drawings link other files keeps those links pointing at the same originals in the new place. | minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
@@ -57,6 +59,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.copy\` and \`file.move\` return: the design file and where it is now.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

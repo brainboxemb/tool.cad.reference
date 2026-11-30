@@ -14,6 +14,8 @@
 
 \`appearance.paste\` takes the targets of \`appearance.assign\` and no look of its own: it applies what \`appearance.copy\` put in the session's look clipboard. Naming a look here (\`appearance\`, \`color\`, \`opacity\`, \`name\` or \`pbr\`) is refused rather than dropped in silence, and the reply is the same object \`appearance.assign\` answers with.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |  |
@@ -217,6 +219,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`appearance.assign\` returns: the targets, and the look they got (\`null\`: cleared).
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

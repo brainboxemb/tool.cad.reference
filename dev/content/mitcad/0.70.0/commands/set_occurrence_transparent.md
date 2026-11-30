@@ -20,6 +20,8 @@ Commands \> Visibility and display \> Transparent bodies and occurrences
 
 Draws an occurrence, with what it contains, see-through or opaque. Its reference: model\_reference \{"command": "set\_occurrence\_transparent"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_occurrence_transparent" ` | Yes |  |  |

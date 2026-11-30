@@ -20,6 +20,8 @@ Commands \> Named views
 
 Saves a camera as a named view. Result: name. Its reference: model\_reference \{"command": "add\_named\_view"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_named_view" ` | Yes |  |  |

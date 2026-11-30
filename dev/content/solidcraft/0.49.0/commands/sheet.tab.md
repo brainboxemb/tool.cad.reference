@@ -14,6 +14,8 @@
 
 Add a tab to a sheet metal body: the closed profiles of a sketch drawn on a flat face of the sheet (either side, or in a plane level with one) join that panel through the sheet's thickness, part of its outline. The body stays one sheet: the tab unfolds with its panel (the flat pattern and DXF carry it), and later flanges, hems and folds can use its edges. Refused when the profile doesn't touch or overlap the face's outline, adds nothing to it, reaches into a bend zone, or would overlap another panel once folded or in the flat pattern, and while the sheet is unfolded. Makes no body.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The sheet metal body to add the tab to. Default: the first sheet with a face in the sketch's plane that the profile meets. | default: ` null ` |
@@ -447,6 +449,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

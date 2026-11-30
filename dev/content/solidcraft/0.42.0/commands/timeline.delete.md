@@ -14,6 +14,8 @@
 
 Delete features, and the timeline folders given with their features, joints and nested folders, as one undo step. A sketch takes the features built on it with it, and a feature that owns a component takes the component's contents; later features that fail without a deleted one stay and are named in \`failing\`. Give at least one of \`feature\`, \`features\` and \`groups\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | One feature, by id or name. \`null\` is refused. |  |
@@ -146,6 +148,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.delete\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

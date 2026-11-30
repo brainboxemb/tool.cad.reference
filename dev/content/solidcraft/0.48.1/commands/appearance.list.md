@@ -14,6 +14,8 @@
 
 \`appearance.list\` takes one parameter, \`body\`, optional.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | A body (or a placed copy's name, \`KB (K:2)\`, for the body it shows): the reply adds \`body\`, its resolved look and its faces' looks. | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`appearance.list\` returns: the looks the design assigns, by look and by target.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

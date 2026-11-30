@@ -14,6 +14,8 @@
 
 Copy features, bodies or components evenly round an axis. Give one of \`features\`, \`bodies\` or \`components\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis ` | [` PatternAxis `](#input-json-schema-type-patternaxis) | Yes | The axis to turn about. The coordinates of \`\{origin, dir\}\`'s origin may also be length expressions, which the pattern follows. |  |

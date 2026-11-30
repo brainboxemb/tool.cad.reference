@@ -14,6 +14,8 @@
 
 Set the display order of a Browser folder. An item that sits in a group belongs to the group's list only. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` folder ` | [` OrderFolder `](#input-json-schema-type-orderfolder) | Yes |  |  |
@@ -110,6 +112,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`browser.order\` returns: nothing but the warnings.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Lay structural members along the lines of a frame sketch and between pairs of points: one body per line or pair, from its start to its end, its cross-section square to it. The section is a built-in \`profile\` or the profiles of a \`profile\_sketch\`, one of them. Each member keeps its name when other lines or pairs are added or deleted. Returns the feature and the bodies it made.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point that sits on each line. Default: origin. |  |
@@ -2300,6 +2302,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

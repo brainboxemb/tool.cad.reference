@@ -20,6 +20,8 @@ Sketch commands
 
 Copies turned about a centre. Result: constraints (the pattern's id). Its reference: model\_reference \{"command": "sketch.circular\_pattern"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | The centre: an existing point, or a new point (fixed when its coordinates are numbers, held by dimensions when one is an expression): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |

@@ -14,6 +14,8 @@
 
 Copy features to the session's clipboard, and a snapshot of them for pasting into another design. The features stay where they are; the clipboard replaces what was copied before. Not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` features ` | [` FeatureKeys `](#input-json-schema-type-featurekeys) | Yes | The features to copy, by name or id: one name, or 1 to 1000 names and ids. Pasted in timeline order whatever the order given. |  |
@@ -85,6 +87,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.copy\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

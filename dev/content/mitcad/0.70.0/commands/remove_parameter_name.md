@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Gives a named parameter its automatic name back, writing its value into the expressions that used the name. Result: name (the automatic name), rewritten. Its reference: model\_reference \{"command": "remove\_parameter\_name"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "remove_parameter_name" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Insert a point cloud: the points of a \`.ply\`, \`.pcd\`, \`.e57\`, \`.xyz\`, \`.pts\` or \`.asc\` file join the design as a reference to model from. They are drawn as points and never become a body; a PLY's red, green and blue, a PCD's packed \`rgb\` or an E57 file's colours become the cloud's colours, the other properties of a PLY or PCD and an E57 file's intensity can colour and filter the points, every scan of an E57 file is read and moved by its pose, and a PLY's edge and face elements become segments and triangles.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to read: a \`.ply\`, \`.pcd\`, \`.e57\`, \`.xyz\`, \`.pts\` or \`.asc\` file. Any other file is refused. |  |
@@ -381,6 +383,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`pointcloud.insert\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

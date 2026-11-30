@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Makes a component the active one, which new features go into. Result: component; with opening also previous. Its reference: model\_reference \{"command": "activate\_component"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "activate_component" ` | Yes |  |  |

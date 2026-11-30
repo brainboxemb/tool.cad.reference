@@ -20,6 +20,8 @@ Moving features into components
 
 Moves a base feature's history into the component its bodies are in. Result: component, name, features. Its reference: model\_reference \{"command": "move\_history\_into\_component"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "move_history_into_component" ` | Yes |  |  |

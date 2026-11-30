@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Turns cage vertices, edges and faces about an axis. Result: moved. Its reference: model\_reference \{"command": "form.rotate"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle ` | ` number ` | Yes | Radians, right-handed about the axis |  |

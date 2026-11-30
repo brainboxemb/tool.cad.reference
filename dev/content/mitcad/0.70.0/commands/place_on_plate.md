@@ -20,6 +20,8 @@ Print plates
 
 Puts bodies and occurrences on a print plate; an item on another plate moves. Result: moved (each item that left another plate, with from and to) and warnings. Its reference: model\_reference \{"command": "place\_on\_plate"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "place_on_plate" ` | Yes |  |  |

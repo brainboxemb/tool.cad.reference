@@ -20,6 +20,8 @@ Properties
 
 Defines an own property type. Result: name. Its reference: model\_reference \{"command": "define\_property\_type"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` base ` | ` string ` | Yes | The standard type it is based on | enum: ` ["text", "integer", "number", "length", "area", "volume", "mass", "angle", "boolean", "date"] ` |

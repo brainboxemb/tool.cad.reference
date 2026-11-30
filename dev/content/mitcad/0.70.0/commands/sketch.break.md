@@ -20,6 +20,8 @@ Sketch commands
 
 Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line's pieces collinear, an arc's equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model\_reference \{"command": "sketch.break"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array \| string ` | Yes | The pick \[x, y\]; with mode point also an existing point id (p\<n\>) that becomes the shared end |  |

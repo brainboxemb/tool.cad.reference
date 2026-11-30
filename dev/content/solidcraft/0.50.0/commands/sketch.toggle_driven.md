@@ -14,6 +14,8 @@
 
 Make a dimension driven (it measures, and is no longer a parameter) or driving again (it gets a parameter holding its current value).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` constraint ` | [` DimensionId `](#input-json-schema-type-dimensionid) \| ` null ` | Yes | The dimension's constraint id. |  |
@@ -119,6 +121,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.toggle\_driven\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

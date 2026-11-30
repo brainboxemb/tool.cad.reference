@@ -20,6 +20,8 @@ Flex \> Commands
 
 Attaches a node to a face, an edge, a point or a port instead, or makes it free in space where it is; give one of on, port and free. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.attach\_node"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.attach_node" ` | Yes |  |  |

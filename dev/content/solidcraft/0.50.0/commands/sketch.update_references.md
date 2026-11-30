@@ -14,6 +14,8 @@
 
 Read each reference where its source is now, solve and store the sketch, and rebuild what follows it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` capture ` | ` boolean \| null ` | No | First capture the uncaptured moves of the occurrence placements the references read. Default: false. | default: ` null ` |
@@ -90,6 +92,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.update\_references\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

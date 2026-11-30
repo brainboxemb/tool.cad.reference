@@ -14,6 +14,8 @@
 
 Show or hide the scale bar in the view's bottom left corner: a bar and the round length it stands for in the design's units, at the view's centre in perspective (#375). An application preference only: not saved with the design, not an undo step, and never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | True shows the scale bar, false hides it. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 The accepted scale bar setting, applied by the app.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

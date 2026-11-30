@@ -14,6 +14,8 @@
 
 \`view.isolate\_others\`: how the view shows what an Isolate hid. A display setting the app keeps; the design is not changed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` pick ` | ` boolean \| null ` | No | Whether a click on a part shown transparent or wireframe selects it (true) or goes through it (false). | default: ` null ` |
@@ -98,6 +100,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.isolate\_others\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

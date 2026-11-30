@@ -20,6 +20,8 @@ Motion studies and contact sets
 
 Deletes a motion study. Its reference: model\_reference \{"command": "delete\_motion\_study"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_motion_study" ` | Yes |  |  |

@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Makes the cage symmetric about a plane, or takes the symmetry away; refused when a face crosses the plane. Its reference: model\_reference \{"command": "form.symmetry"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "form.symmetry" ` | Yes |  |  |

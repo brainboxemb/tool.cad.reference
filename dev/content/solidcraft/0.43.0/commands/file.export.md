@@ -14,6 +14,8 @@
 
 Export bodies, or the whole design, to a file. \`format\` names the format; without it the path's extension does. STL, OBJ and 3MF take \`quality\` (and 3MF \`objects\`); URDF takes \`mesh\_prefix\`, \`effort\` and \`velocity\` and exports the whole assembly; design JSON the complete document.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string \| null ` | Yes | The file to write. | default: ` null ` |

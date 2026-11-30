@@ -20,6 +20,8 @@ Sketch commands
 
 Four joined lines, counter-clockwise; with radius four arcs too. Result: made (the lines, then the arcs). Its reference: model\_reference \{"command": "sketch.rectangle"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.rectangle" ` | Yes |  |  |

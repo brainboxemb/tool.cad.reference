@@ -20,6 +20,8 @@ Tables as CSV
 
 Creates a table from CSV text, or replaces it whole. Result: what it did (as the table\_csv\_preview query), moves. Its reference: model\_reference \{"command": "import\_table\_csv"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "import_table_csv" ` | Yes |  |  |

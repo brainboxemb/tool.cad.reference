@@ -20,6 +20,8 @@ Sketch commands
 
 Removes the piece of a curve around a place between the curves that cross it. Its reference: model\_reference \{"command": "sketch.trim"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array ` of (` number `) | Yes | The piece's place: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |

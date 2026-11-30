@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Suppresses a feature, takes the suppression away, or makes it follow a condition. Its reference: model\_reference \{"command": "suppress\_feature"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "suppress_feature" ` | Yes |  |  |

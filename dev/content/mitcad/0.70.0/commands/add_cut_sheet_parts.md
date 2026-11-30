@@ -20,6 +20,8 @@ Cut sheets
 
 Adds bodies as parts of a cut sheet, each count times. Result: parts (their ids), warnings. Its reference: model\_reference \{"command": "add\_cut\_sheet\_parts"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` array ` of (` string \| object `) | Yes | The bodies: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |  |

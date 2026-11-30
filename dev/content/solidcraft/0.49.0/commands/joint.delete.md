@@ -14,6 +14,8 @@
 
 Delete a joint (and the motion links it is in), a joint origin or a motion link. Give \`origin\` to delete a joint origin, or else \`link\` to delete a motion link, or else \`joint\`. With \`origin\` or \`link\` the other keys are not read. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The joint to delete, by id or name. Read only without \`origin\` and \`link\`. |  |
@@ -105,6 +107,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.delete\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

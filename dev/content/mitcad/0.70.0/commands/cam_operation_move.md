@@ -20,6 +20,8 @@ CAM: setups, operations and machines
 
 Moves a CAM operation in its setup's order, or into another setup. Its reference: model\_reference \{"command": "cam\_operation\_move"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "cam_operation_move" ` | Yes |  |  |

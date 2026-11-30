@@ -20,6 +20,8 @@ Folders of the Bodies folder
 
 Puts a body in a folder of its component's Bodies folder, or back in the Bodies folder itself. Its reference: model\_reference \{"command": "set\_body\_folder"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_body_folder" ` | Yes |  |  |

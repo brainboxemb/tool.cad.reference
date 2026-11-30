@@ -14,6 +14,8 @@
 
 Move faces of a body along their normals, the faces around them following. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far, along each face's outward normal; negative: inwards; 0 leaves the faces where they are. |  |
@@ -270,6 +272,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

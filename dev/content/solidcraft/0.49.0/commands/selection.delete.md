@@ -14,6 +14,8 @@
 
 Delete what is selected, in one undo step: sketch entities (while sketching), timeline features and sketches (with the features that depend on them), construction planes and axes, bodies (a Remove feature from here on in the timeline), occurrences and components, canvases, point clouds and joints. \`dry\_run\` reports what would go and what would fail without changing anything. Give something to delete in \`items\` or one of the lists; otherwise the call is refused. With a drawing open, \`items\` may instead name its views, dimensions, balloons and notes (\`\{"type": "drawing", "drawing": id, "object": id\}\`), deleted apart from the model.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` all_bodies ` | ` boolean \| null ` | No | Delete every shown body as well, by scope rather than by name: what Select All selected (\`selection.get\` reports it as \`all\_bodies\`). Locked bodies stay. Default: false. | default: ` null ` |
@@ -676,6 +678,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`selection.delete\` returns. With \`dry\_run\` it says what would happen.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

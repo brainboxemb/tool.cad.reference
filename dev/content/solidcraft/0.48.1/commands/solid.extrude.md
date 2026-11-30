@@ -14,6 +14,8 @@
 
 Extrude sketch profiles (or a planar body face) into a solid.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | With \`face\`, among placed instances: the body whose placement \`face\` is read in (read by the engine's frame mapping, before the command runs). Default: \`face\_body\`, else the body nearest the point. | default: ` null ` |
@@ -999,6 +1001,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

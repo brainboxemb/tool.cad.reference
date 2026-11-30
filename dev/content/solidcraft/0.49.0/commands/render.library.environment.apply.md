@@ -14,6 +14,8 @@
 
 Save a built-in HDR environment (a library \`HDR-…\`) in a CPU raytrace or GPU path setup, in one undo step. The image's original bytes are checked against their hash and kept in the design, so it reopens without the library. The setup's existing environment is replaced only with \`replace\_environment\`. An HDR that carries the sun cannot be used beside an analytic sun.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The HDR, as \`render.library.list\` gives its id (\`HDR-…\`). | pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
@@ -127,6 +129,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.environment.apply\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

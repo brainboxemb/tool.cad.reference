@@ -20,6 +20,8 @@ Motion studies and contact sets
 
 Renames a motion study, changes its steps or replaces its keys. Result: name. Its reference: model\_reference \{"command": "edit\_motion\_study"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_motion_study" ` | Yes |  |  |

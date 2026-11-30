@@ -20,6 +20,8 @@ Drawing templates of one's own: sizes, images and the title block
 
 Sets a sheet's title block as the title block editor leaves it: its size, lines, fields and images, kept in the sheet's copy of its template. Its reference: model\_reference \{"command": "edit\_drawing\_title\_block"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_drawing_title_block" ` | Yes |  |  |

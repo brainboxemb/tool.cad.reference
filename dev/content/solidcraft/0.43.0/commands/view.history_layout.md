@@ -14,6 +14,8 @@
 
 \`view.history\_layout\`: the history's width, dock and whether it is collapsed; each given key is checked and echoed, and a key left out stays as it is. A display preference the app keeps; the design is not changed and it never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` collapsed ` | ` boolean ` | No | True collapses the history, false opens it. |  |
@@ -86,6 +88,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.history\_layout\` returns: the keys given, checked.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

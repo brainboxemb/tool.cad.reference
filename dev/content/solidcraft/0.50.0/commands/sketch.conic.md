@@ -14,6 +14,8 @@
 
 Draw a conic curve from its two ends and the apex where the tangents there meet.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` apex ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The apex, where the tangents at both ends meet: a point, not the start or end. |  |
@@ -350,6 +352,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Moves an occurrence (and others of the same parent) under another parent, staying where it is in space. Result: as model\_reference \{"section": "Moving an occurrence to another parent"\} says. Its reference: model\_reference \{"command": "reparent\_occurrence"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "reparent_occurrence" ` | Yes |  |  |

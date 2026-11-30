@@ -14,6 +14,8 @@
 
 \`view.render\_stage\`: show one of the four Render stages. Per-document UI state: the design is not changed or evaluated, nothing is added to undo, and no dialog opens.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` stage ` | [` RenderStage `](#input-json-schema-type-renderstage) | Yes | \`look\`, \`light\`, \`frame\` or \`output\`. |  |
@@ -66,6 +68,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.render\_stage\` returns: the stage the window shows. The command reads its one key itself and refuses anything else, so no reply carries \`param\_warnings\`.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

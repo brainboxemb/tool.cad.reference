@@ -14,6 +14,8 @@
 
 Read a material, built-in or this design's: its density, default look and physical card, with the card's check and how its density compares. The design doesn't change.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | A built-in material or one this design defines. |  |
@@ -60,6 +62,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`material.inspect\` returns. Unlike \[\`MaterialReply\`\], \`physical\_card\` is always there, \`null\` without a card.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

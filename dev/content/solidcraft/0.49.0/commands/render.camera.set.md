@@ -14,6 +14,8 @@
 
 Set the camera in the view from a complete camera snapshot. Nothing in the design changes, and there is no undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` RenderCamera `](#input-json-schema-type-rendercamera) | Yes | The camera: \`target\`, \`yaw\`, \`pitch\`, \`distance\` and \`fov\`, and optionally \`roll\` and \`up\`. |  |
@@ -130,6 +132,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.camera.set\` returns: the camera now in the view.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Commands \> Appearances
 
 Deletes a document appearance; bodies and faces that used it get the default look. Result: bodies, faces. Its reference: model\_reference \{"command": "delete\_appearance"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_appearance" ` | Yes |  |  |

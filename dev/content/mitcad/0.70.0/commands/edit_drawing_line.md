@@ -20,6 +20,8 @@ Line styles in drawing views
 
 A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again. Not on a cut sheet. Its reference: model\_reference \{"command": "edit\_drawing\_line"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_drawing_line" ` | Yes |  |  |

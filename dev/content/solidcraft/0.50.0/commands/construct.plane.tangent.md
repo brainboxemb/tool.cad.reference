@@ -14,6 +14,8 @@
 
 Add a construction plane that touches a face at a point.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` face ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | The face: a plane or any face of a body. On a cylindrical, conical, spherical or toroidal face the plane touches the whole surface the face lies on; on any other curved face (a loft's, a sweep's, a patch's, an extruded spline's) it touches the face itself, with the face's exact normal there. |  |
@@ -657,6 +659,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Rebuild a closed mesh body as an editable solid, with a parametric feature in the timeline. The solid keeps the mesh body's name and colour. Whether the body exists and is a mesh, and whether the active component may edit it, stay the handler's to check. The kernel checks the tolerance's range when the feature evaluates, so an expression is taken here whatever its value.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The mesh body, by name. Default: the one selected body. A blank name also means the selected body, as the handler reads it. | default: ` null ` |
@@ -143,6 +145,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

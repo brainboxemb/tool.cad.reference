@@ -14,6 +14,8 @@
 
 Repair a part the modelling kernel refuses, or an open part that should be a solid: faces SMLib refuses on their own are rebuilt on their own surfaces (geometry unchanged), free edges that pair up within \`gap\` are sewn (each sewn edge carries its own gap as its tolerance; the body's and the other edges' stay), and with \`patch\_holes\` the loops of free edges left (missing faces) are patched and sewn in. One undoable feature; refused, with why, when nothing applies.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The part (body name). |  |
@@ -177,6 +179,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`body.repair\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

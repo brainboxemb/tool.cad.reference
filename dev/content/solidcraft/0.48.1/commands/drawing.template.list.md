@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.template.list\` returns: the built-in templates, ISO A4 to A0 for a part and for an assembly.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` templates ` | ` array ` of ([` TemplateEntry `](#output-json-schema-type-templateentry)) | Yes |  |  |

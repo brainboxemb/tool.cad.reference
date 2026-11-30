@@ -20,6 +20,8 @@ Motion studies and contact sets
 
 Adds a motion study: joints' motions keyed at steps. Result: name. Its reference: model\_reference \{"command": "add\_motion\_study"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_motion_study" ` | Yes |  |  |

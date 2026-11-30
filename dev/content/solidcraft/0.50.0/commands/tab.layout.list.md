@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The app's saved layout names.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` layouts ` | ` array ` of (` string `) | Yes |  |  |

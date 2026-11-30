@@ -14,6 +14,8 @@
 
 Set, change or remove one corner override of a Frame Member, as one undo step: the corner, crossing or overlap \`members\` meet at finished its own way. Replaces the override of the same members, or adds one. Returns the edited feature as \`frame.member\` does.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The Frame Member, by id or name. |  |
@@ -203,6 +205,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

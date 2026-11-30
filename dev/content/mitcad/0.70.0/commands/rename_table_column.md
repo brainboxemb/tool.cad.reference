@@ -20,6 +20,8 @@ Tables
 
 Renames a table's column; the expressions that use it follow. Its reference: model\_reference \{"command": "rename\_table\_column"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_table_column" ` | Yes |  |  |

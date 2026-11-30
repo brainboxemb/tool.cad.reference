@@ -20,6 +20,8 @@ Filling a closed table
 
 Imports the configuration table's rows from CSV text. Result: what it did (as the configuration\_rows\_csv\_preview query), moves. Its reference: model\_reference \{"command": "import\_configuration\_rows\_csv"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "import_configuration_rows_csv" ` | Yes |  |  |

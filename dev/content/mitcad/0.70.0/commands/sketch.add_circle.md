@@ -20,6 +20,8 @@ Sketch commands
 
 A circle with a fixed centre and a diameter dimension. Its reference: model\_reference \{"command": "sketch.add\_circle"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | ` array ` of (` number `) | Yes | The centre, a new fixed point: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |

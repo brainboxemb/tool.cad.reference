@@ -14,6 +14,8 @@
 
 Retain Displayed Render Result (\`render.result.pin\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job to select among the eight results kept (the oldest is dropped first). Without it: the result already selected. \`null\` clears the selection. |  |
@@ -98,6 +100,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.result.pin\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

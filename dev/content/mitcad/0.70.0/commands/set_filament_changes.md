@@ -20,6 +20,8 @@ Filament changes at print heights
 
 Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model\_reference \{"command": "set\_filament\_changes"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` changes ` | ` array ` of (` object `) | Yes | The whole schedule; \[\] takes it away |  |

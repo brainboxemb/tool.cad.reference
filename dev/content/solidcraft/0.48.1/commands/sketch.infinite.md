@@ -14,6 +14,8 @@
 
 Make lines infinite lines (construction geometry drawn across the whole view through the line's two points), or ordinary lines again.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The lines, by id. |  |
@@ -122,6 +124,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.centerline\` and \`sketch.infinite\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

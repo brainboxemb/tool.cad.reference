@@ -20,6 +20,8 @@ Gravity \> Commands
 
 Sets the design's direction of gravity, which Flex items hang toward: a vector, or a planar face or a plane (gravity pulls against its normal) or an axis (along it). An item that hangs goes on hanging toward the new direction. Result: as the gravity query (direction, source, source\_direction, hanging). model\_reference \{"section": "Gravity (mitcad#1713)"\}. Its reference: model\_reference \{"command": "gravity.set"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "gravity.set" ` | Yes |  |  |

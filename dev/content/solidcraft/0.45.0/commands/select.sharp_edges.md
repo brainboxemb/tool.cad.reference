@@ -14,6 +14,8 @@
 
 Select the sharp edges of solid bodies: every edge between two faces whose outward normals turn by more than \`angle\_deg\` across it somewhere along it (0 for faces that continue each other, 90 at a box's corner). The angle is measured on the faces' exact surfaces, never on the display mesh, and tangent edges (within a degree) are never selected. \`body\` names one body; without it every shown solid body is searched. Mesh bodies are left out. What it selects is \`select.set\`'s own reply. Not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Default: false. | default: ` null ` |
@@ -67,6 +69,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`select.set\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

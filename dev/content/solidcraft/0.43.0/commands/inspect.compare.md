@@ -14,6 +14,8 @@
 
 Compare two bodies laid over each other, in world placement: measure both, sample each surface's distance to the other, and find, measure and (with \`color\`) colour the places where only one of them has material. It works from the two surfaces, without a boolean of the bodies, so near-identical bodies compare too.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | ` string \| null ` | No | The first body, by name. Give both \`a\` and \`b\`, or neither: then the two selected bodies, or the design's only two. | default: ` null ` |
@@ -182,6 +184,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.compare\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

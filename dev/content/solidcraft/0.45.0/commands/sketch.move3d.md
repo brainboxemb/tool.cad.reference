@@ -14,6 +14,8 @@
 
 Move one fit point of a drawn 3D curve or point, or a point on the sketch plane, to a world point or by a world offset. The points joined to it move too. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` by ` | [` Point3 `](#input-json-schema-type-point3) | No | How far the fit point moves, as a world offset \[dx, dy, dz\] in mm. Used when \`to\` is not given. |  |
@@ -205,6 +207,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.move3d\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

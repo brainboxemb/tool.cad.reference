@@ -14,6 +14,8 @@
 
 Insert a 3MF, STL, OBJ, PLY or glTF mesh file into the design as mesh bodies, in a new component named after the file and placed in the active component. A glTF file's node tree becomes nested components held as one rigid group until \`component.unlock\`, a mesh placed again becomes another occurrence, its materials become the bodies' appearances, and its metres become millimetres.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The file to insert: \`.3mf\`, \`.stl\`, \`.obj\`, \`.ply\` (with faces), \`.glb\`, \`.gltf\`, or OpenUSD's \`.usd\`, \`.usda\`, \`.usdc\` or \`.usdz\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. Its meshes join the design as mesh bodies in a new component, placed in the active component. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
@@ -188,6 +190,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.insert\_mesh\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

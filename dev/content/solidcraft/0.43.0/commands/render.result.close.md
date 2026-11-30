@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.result.view\` and \`render.result.close\` answer with: the view the workspace shows now. The same JSON the handlers built by hand before they built their reply from this type.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` view ` | [` ResultViewName `](#output-json-schema-type-resultviewname) | Yes | The view the workspace shows now. |  |

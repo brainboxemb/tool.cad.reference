@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Shows or hides an occurrence, or makes its visibility follow a condition. Its reference: model\_reference \{"command": "set\_occurrence\_visible"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_occurrence_visible" ` | Yes |  |  |

@@ -20,6 +20,8 @@ Image references
 
 Scales an image reference so that two points or two pixels lie a distance apart. Result: scale (a pixel's new size, mm). Its reference: model\_reference \{"command": "calibrate\_image\_reference"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "calibrate_image_reference" ` | Yes |  |  |

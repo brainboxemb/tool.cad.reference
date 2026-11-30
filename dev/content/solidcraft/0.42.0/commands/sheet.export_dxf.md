@@ -14,6 +14,8 @@
 
 Export a sheet's flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bend_lines ` | ` boolean \| null ` | No | The bend lines on layers BEND\_UP and BEND\_DOWN. Default: true; false leaves them out, for a cutter that would cut them. | default: ` null ` |

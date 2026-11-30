@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Inserts an edge loop across the quads on either side of an edge. Result: vertices, faces (the halves with new ids), edges (the new edges). Its reference: model\_reference \{"command": "form.insert\_loop"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "form.insert_loop" ` | Yes |  |  |

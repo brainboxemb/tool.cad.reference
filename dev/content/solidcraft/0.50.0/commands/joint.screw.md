@@ -14,6 +14,8 @@
 
 Couple a turn to a travel as a screw: one cylindrical joint whose turn drives its travel, or a joint that turns and one that slides, b driven by a. The travel is the pitch for each turn, and b keeps where it is.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` pitch ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | Yes | The travel for each turn: mm, or an expression, or the round face (its radius). |  |
@@ -213,6 +215,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the coupling commands return: the solve, then the motion link made and its ratio.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

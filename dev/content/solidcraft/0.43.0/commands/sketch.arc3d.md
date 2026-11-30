@@ -14,6 +14,8 @@
 
 Draw an exact circular arc through three world points: it starts at \`start\`, bends through \`through\` and ends at \`end\`. Needs 3D Sketch on for the sketch (\`sketch.options\` with \`sketch\_3d: true\`). One undo step. Three points on one line, or two that are the same point, stay the handler's to refuse.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` end ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The arc's other end, as a world point \[x, y, z\] in mm. |  |
@@ -152,6 +154,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.line3d\`, \`sketch.spline3d\` and \`sketch.arc3d\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

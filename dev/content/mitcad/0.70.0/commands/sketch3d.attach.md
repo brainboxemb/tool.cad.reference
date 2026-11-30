@@ -20,6 +20,8 @@ Commands · headless MCP
 
 Attaches a point to a source point, or puts it on a source curve or face. Its reference: model\_reference \{"command": "sketch3d.attach"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.attach" ` | Yes |  |  |

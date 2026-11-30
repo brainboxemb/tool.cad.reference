@@ -14,6 +14,8 @@
 
 \`appearance.copy\` takes one parameter, the \`appearance.chain\` target whose look goes into the session's look clipboard. Unlike \`appearance.pick\_up\`, which asks the UI to sample one, this call has no form without a target.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look to copy. |  |
@@ -125,6 +127,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a copy request answers: the look that went into the clipboard, which is what \`appearance.paste\` then applies. The clipboard is transient session state: nothing is saved with the design and no dialog opens.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

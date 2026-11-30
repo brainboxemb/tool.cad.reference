@@ -20,6 +20,8 @@ Annotations
 
 Changes one annotation (name) or several (names); null sets a field back to its default. Result: changed. Its reference: model\_reference \{"command": "edit\_annotation"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_annotation" ` | Yes |  |  |

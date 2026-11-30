@@ -14,6 +14,8 @@
 
 Add a solid made of the cells that tool bodies enclose, each picked by a point inside it, and combine it with the design's bodies. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cells ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | Yes | A point inside each cell to fill, 1 to 1000. A cell is a region inside some of the tools and outside the rest. | minItems: ` 1 `; maxItems: ` 1000 ` |
@@ -319,6 +321,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

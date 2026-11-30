@@ -20,6 +20,8 @@ Commands \> Analyses
 
 Adds a section, print or draft analysis, shown (the others hidden); no geometry changes. Result: name. Its reference: model\_reference \{"command": "add\_analysis"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_analysis" ` | Yes |  |  |

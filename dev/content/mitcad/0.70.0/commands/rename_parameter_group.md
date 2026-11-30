@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Renames a group of user parameters: its subgroups and the parameters in them follow. Refused when another group has the new path. Result: group (the new path). Its reference: model\_reference \{"command": "rename\_parameter\_group"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_parameter_group" ` | Yes |  |  |

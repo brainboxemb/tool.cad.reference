@@ -20,6 +20,8 @@ Copy and paste of sketch geometry
 
 Pastes copied sketch geometry (a sketch\_fragment answer's fragment). Its reference: model\_reference \{"command": "sketch.paste"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.paste" ` | Yes |  |  |

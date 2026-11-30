@@ -14,6 +14,8 @@
 
 Add a rest: a pad standing on a face for another part to rest on, round or rectangular, solid or hollow. It joins the body it stands on. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the pad stands out of the face, at least 0.01 mm. |  |
@@ -343,6 +345,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

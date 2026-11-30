@@ -14,6 +14,8 @@
 
 Convert to Sheet Metal (#6748): surfaces become the rule's sheet. The surfaces are the faces of a solid or a surface body: every face but the \`skip\`ped ones, or with \`face\` (and \`faces\`) those and every face a bend joins to them, each a panel however thin the body (Recognize reads a body that is sheet metal already). The sharp edges at \`bends\` become bends, and every other sharp edge between two faces of the sheet is cut open with the rule's gap; a cylinder modelled between two planes is a bend, and other cylinders and cones are rolls. The faces of a recess picked to \`engrave\` are a pocket of the panel round it. The thickness, radius and reliefs are the rule's, whatever the body's; the material lies on the faces' \`direction\` side, and panels whose material would overlap are refused. \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to convert: a solid or a surface body. |  |
@@ -366,6 +368,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

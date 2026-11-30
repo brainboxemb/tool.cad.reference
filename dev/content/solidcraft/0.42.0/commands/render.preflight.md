@@ -14,6 +14,8 @@
 
 An image request. With \`progressive: true\` it is the GPU form, without it the runtime form; each refuses the other form's keys. Render Image captures the product and queues a job; Check Render Request checks the request and estimates its cost without queuing anything. Neither changes the design.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` adaptive ` | ` object \| null ` | No | GPU: adaptive sampling: \`pilot\_samples\`, \`min\_samples\`, \`relative\_error\`, \`absolute\_error\` and \`coverage\_error\`. Default: none, the same samples for every pixel. |  |

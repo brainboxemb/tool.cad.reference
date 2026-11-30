@@ -20,6 +20,8 @@ Commands · headless MCP
 
 Makes curves construction curves or ordinary ones. Its reference: model\_reference \{"command": "sketch3d.set\_construction"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.set_construction" ` | Yes |  |  |

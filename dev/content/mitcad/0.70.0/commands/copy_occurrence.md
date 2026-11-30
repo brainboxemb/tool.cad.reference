@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Another occurrence of the same component (a linked copy). Result: occurrence, name. Its reference: model\_reference \{"command": "copy\_occurrence"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "copy_occurrence" ` | Yes |  |  |

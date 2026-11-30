@@ -14,6 +14,8 @@
 
 Make a named joint origin: a frame on a face, a round edge, an edge, a point, or given outright, that joints can then take for a side by its name. Give one of \`face\`, \`circle\`, \`edge\`, \`point\` or \`frame\`; a face or circle given by its name is found again by name, so the origin follows its face as the design changes. Keys that apply only to some of these (\`on\` and \`corner\` to an edge; \`end\` to a circle; \`body\` to a name) are read only then.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis ` | [` OriginAxis `](#input-json-schema-type-originaxis) | No | The axis to sit on: \`X\`, \`Y\` or \`Z\`, \`o:\<ids\>/origin/\<item\>\` (a placement's origin axis), a construction axis's name, or an axis definition object. Read when no \`edge\` or \`point\` is given, after \`plane\`. |  |
@@ -1109,6 +1111,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.origin\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

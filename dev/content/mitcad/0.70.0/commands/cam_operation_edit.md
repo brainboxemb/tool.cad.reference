@@ -20,6 +20,8 @@ CAM: setups, operations and machines
 
 Changes a CAM operation's fields. Its reference: model\_reference \{"command": "cam\_operation\_edit"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` changes ` | ` object ` | Yes | The fields to set; the optional values null to clear (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |

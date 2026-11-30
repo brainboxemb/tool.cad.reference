@@ -14,6 +14,8 @@
 
 What \`expr.evaluate\` takes, as the handler reads it: see \[\`ExprEvaluateParams\`\].
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` expression ` | [` ExpressionText `](#input-json-schema-type-expressiontext) | Yes | The expression: text (\`25 mm\`, \`W / 2\`, \`name = 3 \* W\`) or a number. With unit \`text\`, the text a text parameter would hold. |  |
@@ -81,6 +83,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`expr.evaluate\` returns: one of three shapes.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

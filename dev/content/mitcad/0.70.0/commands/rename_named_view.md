@@ -20,6 +20,8 @@ Commands \> Named views
 
 Renames a named view. Its reference: model\_reference \{"command": "rename\_named\_view"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_named_view" ` | Yes |  |  |

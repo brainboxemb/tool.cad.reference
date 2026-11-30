@@ -14,6 +14,8 @@
 
 Move a view to another window of its design.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` view ` | ` integer ` | Yes | The open view's id, as reported by \`tab.view.list\`. | minimum: ` 0 `; format: ` "uint64" ` |

@@ -20,6 +20,8 @@ Flex \> Commands
 
 Sets a node's twist: radians the section is turned about the route there, right hand about the route's direction (a half turn of a flat cable is pi). Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.set\_twist"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.set_twist" ` | Yes |  |  |

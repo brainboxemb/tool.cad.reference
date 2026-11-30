@@ -14,6 +14,8 @@
 
 Create a reference line in the active sketch: infinite, or a segment of a given length.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` not specified ` | Yes | Point to pass through; for tangent\_at it selects a contact on the curve. |  |
@@ -283,6 +285,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 The curves and constraints created, together with the sketch solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

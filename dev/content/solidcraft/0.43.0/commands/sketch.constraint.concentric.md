@@ -14,6 +14,8 @@
 
 Give two circles or arcs one centre, or put a circle's or an arc's centre on a sketch point (the origin too), in either order.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | A circle's or arc's id, or a sketch point's id, or a model edge or vertex. |  |
@@ -203,6 +205,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

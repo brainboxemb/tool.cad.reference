@@ -14,6 +14,8 @@
 
 Install a plugin from a \`.zip\`: \`plugin.json\` and its component at the top or in one folder.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The \`.zip\` to install; subject to the caller's file scope. |  |
@@ -194,6 +196,8 @@ A subset of the manifest's requested permissions; no unrequested access is accep
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

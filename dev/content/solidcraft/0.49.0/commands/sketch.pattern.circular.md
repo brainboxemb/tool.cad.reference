@@ -14,6 +14,8 @@
 
 Make copies of sketch curves and points evenly round a centre, as an associative pattern: the copies follow the originals, and the pattern keeps its own constraints. The quantity includes the original. With \`pattern\`, edit the pattern that id names instead of making a new one: keys left out keep their values, surviving instance ids are kept, and the pattern's type cannot change. A changed \`entities\` list rebuilds every copy with fresh ids. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` alignment ` | ` string ` | No | Where the original stands among the copies: \`left\`, \`center\` or \`right\`. Center balances the copies round it. Default: right. | enum: ` ["left", "center", "right"] ` |
@@ -256,6 +258,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the \`sketch.pattern.\*\` commands return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

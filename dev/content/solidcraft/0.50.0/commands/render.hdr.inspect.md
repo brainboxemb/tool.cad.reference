@@ -14,6 +14,8 @@
 
 Read an HDR file and check it: its size in pixels, its byte count, its SHA-256 and the colour primaries it declares. Nothing is saved, and the design doesn't change.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The HDR file, in a folder the session may read: 1 to 4096 bytes, without control characters. At most 16 MiB. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.hdr.inspect\` returns: the file's \[\`HdrSourceInfo\`\] at the top level.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

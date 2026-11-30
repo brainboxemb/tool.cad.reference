@@ -20,6 +20,8 @@ Design properties
 
 Sets the design's summary; a field left out keeps its value, an empty text removes it. Result: changed, summary. Its reference: model\_reference \{"command": "set\_design\_summary"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_design_summary" ` | Yes |  |  |

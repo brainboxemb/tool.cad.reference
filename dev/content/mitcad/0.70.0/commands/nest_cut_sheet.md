@@ -20,6 +20,8 @@ Sheet process profiles \> Cut sheets: kerf compensation and nesting
 
 Places every part of a cut sheet by simple automatic nesting: each turned so its longer side lies along the sheet's width, in rows from the lower left corner, the tallest first (mitcad#1939). Result: drawing, warnings. Its reference: model\_reference \{"command": "nest\_cut\_sheet"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "nest_cut_sheet" ` | Yes |  |  |

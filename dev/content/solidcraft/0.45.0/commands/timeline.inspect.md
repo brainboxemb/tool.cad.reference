@@ -14,6 +14,8 @@
 
 Describe a timeline folder (\`group\`), or a feature (\`feature\`): its definition, the fields \`timeline.edit\` changes with their values, and its named inputs. Nothing is changed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |  |
@@ -90,6 +92,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.inspect\` returns: a folder, or a feature.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

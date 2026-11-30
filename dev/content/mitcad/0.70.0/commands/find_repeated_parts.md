@@ -20,6 +20,8 @@ Find Repeated Parts
 
 Find Repeated Parts: a base feature's copies of one body become occurrences of one component. Result: components (component, name, feature, body, occurrences, copies each), kept. Its reference: model\_reference \{"command": "find\_repeated\_parts"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "find_repeated_parts" ` | Yes |  |  |

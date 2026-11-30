@@ -14,6 +14,8 @@
 
 Draw 3D lines through world points, one line per segment, joined end to end. Needs 3D Sketch on for the sketch (\`sketch.options\` with \`sketch\_3d: true\`). One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | [` DrawnPoints `](#input-json-schema-type-drawnpoints) | Yes | The world points \[x, y, z\] in mm, 2 to 500: one line per segment between neighbours. |  |
@@ -157,6 +159,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.line3d\`, \`sketch.spline3d\` and \`sketch.arc3d\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
