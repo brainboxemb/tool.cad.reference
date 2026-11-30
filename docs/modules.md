@@ -7,7 +7,7 @@ The repository follows the CAD library template's owned src-layout packages. Eac
 | solidcraft | cad_reference_solidcraft | Registry and describe capture, validation, historical reproduction | none |
 | mitcad | cad_reference_mitcad | Native headless MCP capture | none |
 | comparison | cad_reference_comparison | Exact registry/schema differences and coverage checks | solidcraft |
-| reference | cad_reference | Reference evidence projection and build CLI | solidcraft, mitcad, comparison |
+| reference | cad_reference | Candidate orchestration, reference evidence projection and build CLI | solidcraft, mitcad, comparison |
 | publication | cad_reference_publication | Git tree publication and scope isolation | none |
 | pages | cad_reference_pages | Site assembly, Hugo invocation, browser qualification | publication |
 
@@ -19,6 +19,7 @@ Run from the repository root after installing the local packages:
 
 - python -m cad_reference build --out build/reference
 - python -m cad_reference --help
+- python -m cad_reference.candidate --help
 - python -m cad_reference_solidcraft.describe --help
 - python -m cad_reference_solidcraft.historical_registry
 - python -m cad_reference_solidcraft.historical_describe

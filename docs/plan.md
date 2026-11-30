@@ -4,20 +4,19 @@
 
 Maintain an independent, reproducible CAD API reference for developers and agents, with exact versioned native evidence, searchable documentation and reliable metadata comparisons. Runtime behavior verification and consumer integration remain separate concerns.
 
-## 1. Repeatable capture and version maintenance — [#45](https://github.com/brainboxemb/tool.cad.reference/issues/45)
+## 1. Reference presentation
 
-- Define a uniform version discovery, capture and verification procedure for both backends.
-- Record exact runtime image and upstream provenance, verify independent captures, and report unsupported or missing native evidence.
-- Produce automatic adjacent-version comparisons; qualify Mitcad comparison when a second actual version is available.
+- Complete the field description/constraint separation ([#60](https://github.com/brainboxemb/tool.cad.reference/issues/60)) and backend source explanations ([#62](https://github.com/brainboxemb/tool.cad.reference/issues/62)).
+- Review the published desktop/mobile API pages for readability, source links and precise schema semantics.
 
-Acceptance: a new release can be added reproducibly without modifying accepted snapshots or automatically accepting unverified evidence.
+Acceptance: compact reference pages explain native sources and preserve the original contracts, without a new presentation data model.
 
-## 2. Agent reference access — [#47](https://github.com/brainboxemb/tool.cad.reference/issues/47)
+## 2. New release qualification
 
-- Provide a compact entrypoint and a documented lookup flow for backend, version, command, schema and provenance.
-- Evaluate a CLI lookup/search interface and optional MCP only where direct JSON lookup is insufficient.
+- When a new backend release is available in the qualified runtime, use the [candidate capture procedure](capture.md) and review the new evidence separately.
+- Qualify adjacent-version Mitcad comparison when a second actual version is available. Do not invent a version or alter accepted snapshots to simulate one.
 
-Acceptance: an agent can resolve exact native command contracts without loading the complete registry or assuming geometric behavior.
+Acceptance: new accepted versions have explicit provenance and reproducible native evidence.
 
 ## 3. Engineering reference extensions
 
@@ -26,7 +25,7 @@ Acceptance: an agent can resolve exact native command contracts without loading 
 
 ## 4. Consumer adoption
 
-- Evaluate Forge and MCP-workspace integration after the reference access contract is stable.
+- Evaluate Forge and MCP-workspace integration using the [direct version-scoped reference access contract](agent-reference.md). Add a new access layer only for a demonstrated consumer need.
 - Treat each consumer migration as separate work in its owning repository, with compatibility verification and approval where required.
 
 The plan contains forward work, not completion history. Use issues, PRs and Actions for implementation history and qualification. Permanent constraints are in [AGENTS.md](../AGENTS.md).
