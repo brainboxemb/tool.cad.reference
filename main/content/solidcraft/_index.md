@@ -16,6 +16,12 @@
 
 Changes compare captured native metadata, not verified compatibility. Baseline means no earlier captured release.
 
+## Engineering reference
+
+Version-scoped research notes. Read each note's scope and limitations; native API declarations are not runtime verification.
+
+- [Box placement and length expressions — SolidCraft 0.50.0](research/0.50.0-box-dimensions.md)
+
 ## Where does this information come from?
 
 The command list and parameter summaries come directly from the released SolidCraft CLI. We run `solidcraft-cli commands` and capture the input/output JSON Schemas with `engine.describe` for each command. The native registry and typed contracts are independently re-read and compared for equality.

@@ -11,6 +11,12 @@
 
 Native headless MCP coverage; baseline means no earlier captured release.
 
+## Engineering reference
+
+Version-scoped research notes. Read each note's scope and limitations; native API declarations are not runtime verification.
+
+- [Box placement and length expressions — Mitcad 0.70.0](research/0.70.0-box-dimensions.md)
+
 ## Where does this information come from?
 
 The reference comes from the released Mitcad headless MCP server, not from scraping the website. We read the native command reference resource, enumerate tools and vocabulary, and request each command, query and feature via `model_reference`, following pagination. Two independent read-only sessions must return equal data.
