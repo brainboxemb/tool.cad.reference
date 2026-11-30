@@ -36,6 +36,7 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn("#### Input JSON Schema type LengthExpr", body)
         self.assertEqual(body.count("](#input-json-schema-type-lengthexpr)"), 1)
         self.assertIn("Length. | default: ` 1 ` |", body)
+        self.assertIn("not whether the value may be null", body)
         self.assertNotIn("Length.;", body)
         output = "\n".join(schema_markdown(schema, "Output JSON Schema"))
         self.assertIn("#output-json-schema-type-lengthexpr", output)

@@ -212,9 +212,16 @@
   if (root.dataset.kind === 'command') {
     for (const heading of [...body.children].filter(e => e.tagName === 'H2')) {
       const name = heading.textContent.trim();
-      if (name === 'Input JSON Schema' || name === 'Output JSON Schema') {
+      const schemaSections = {
+        'Input JSON Schema': 'input',
+        'Output JSON Schema': 'output',
+        'Native command JSON Schema': 'native-schema',
+        'MCP inputSchema': 'input',
+        'MCP outputSchema': 'output'
+      };
+      if (Object.hasOwn(schemaSections, name)) {
         const section = groupHeading(heading, 'section', 'api-section');
-        section.id = name.startsWith('Input') ? 'input' : 'output';
+        section.id = schemaSections[name];
       } else if (name === 'Registry metadata') {
         const registry = disclosure(heading, 'api-disclosure');
         registry.id = 'registry';
@@ -234,7 +241,7 @@
       } else if (name === 'Version history') {
         groupHeading(heading, 'section', 'api-section').id = 'history';
       } else if (name === 'Native reference text') {
-        groupHeading(heading, 'section', 'native-markdown');
+        groupHeading(heading, 'section', 'native-markdown').id = 'native-reference';
       }
     }
     for (const heading of [...body.querySelectorAll('h3')]) {
@@ -267,16 +274,40 @@
         wrapTable(table, 'field-table');
       } else wrapTable(table, 'reference-table');
     }
-    if (body.querySelector('#input')) {
+    // Scope links to the current input/output/native section. Goldmark may
+    // suffix duplicate heading IDs, so use the actual disclosure ID.
+    for (const section of body.querySelectorAll('.api-section')) {
+      const structures = new Map();
+      for (const details of section.querySelectorAll(':scope > .nested-schema')) {
+        const name = details.querySelector('summary')?.textContent.trim();
+        if (details.id && name?.startsWith('Structure: ')) {
+          structures.set(name.slice('Structure: '.length).trim(), details.id);
+        }
+      }
+      for (const row of section.querySelectorAll(':scope > .table-scroll > .field-table > tbody > tr')) {
+        const field = row.cells[0]?.querySelector('code')?.textContent.trim();
+        const target = structures.get(field);
+        if (!target) continue;
+        const link = document.createElement('a');
+        link.className = 'field-structure-link';
+        link.href = '#' + target;
+        link.textContent = 'Structure';
+        link.setAttribute('aria-label', 'View structure of ' + field);
+        row.cells[0].append(document.createElement('br'), link);
+      }
+    }
+    {
       const nav = document.createElement('nav');
       nav.className = 'section-links';
-      for (const [id,label] of [['input','Input'],['output','Output'],['registry','Registry'],['history','Version history']]) {
+      nav.setAttribute('aria-label', 'Jump to API sections');
+      for (const [id,label] of [['input','Input'],['output','Output'],['native-schema','Schema'],
+                                ['native-reference','Native reference'],['registry','Registry'],['history','Version history']]) {
         if (!body.querySelector('#'+id)) continue;
         const a = document.createElement('a');
         a.href = '#'+id; a.textContent = label;
         nav.append(a);
       }
-      body.prepend(nav);
+      if (nav.childElementCount) body.prepend(nav);
     }
   }
   if (root.dataset.kind === 'changes') {
