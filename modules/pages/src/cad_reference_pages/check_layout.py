@@ -82,6 +82,41 @@ def verify(site, out):
                         native = page.locator(".release-table tbody tr").first
                         assert "345 / 343" in native.inner_text()
                         assert "Baseline" in native.inner_text()
+                    visit("solidcraft/0.50.0/?namespace=appearance", "appearance-catalog")
+                    page.locator("#filter").fill("appearance.assign")
+                    appearance = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/appearance.assign.html"]'))
+                    assert appearance.count() == 1
+                    summary = appearance.locator(".parameter-summary")
+                    summary.locator("summary").click()
+                    clauses = summary.locator(".parameter-clause")
+                    original = summary.locator(".parameter-full").text_content()
+                    assert clauses.count() >= 9
+                    unenhanced = page.evaluate("""async () => {
+                        const html = await (await fetch(location.href)).text();
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        const link = doc.querySelector('.reference-markdown a[href$="/commands/appearance.assign.html"]');
+                        return link.closest('tr').cells[2].textContent;
+                    }""")
+                    assert original == unenhanced
+                    assert "".join(clauses.all_text_contents()) == original
+                    assert "pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3}" in clauses.filter(has_text="metallic:0..1").text_content()
+                    assert summary.locator(".parameter-name").filter(has_text="bodies?:").count() == 1
+                    assert "Unavailable glass recipes" in original
+                    assert "neither appearance nor color" in appearance.get_attribute("data-search-text")
+                    appearance.scroll_into_view_if_needed()
+                    page.screenshot(path=str(out / f"{size}-appearance-clauses.png"), animations="disabled")
+                    visit("solidcraft/0.50.0/commands/appearance.assign.html", "appearance-command")
+                    assert page.locator("#input .field-table").first.locator("tbody tr").count() == 9
+                    registry = page.locator("#registry")
+                    registry.locator(":scope > summary").click()
+                    reading = registry.locator(".parameter-reading")
+                    raw_summary = registry.locator(".raw-parameter-summary")
+                    assert reading.is_visible()
+                    assert not raw_summary.evaluate("(e) => e.open")
+                    assert reading.text_content() == raw_summary.locator("code.language-text").text_content()
+                    assert reading.locator(".parameter-clause").count() >= 9
+                    reading.scroll_into_view_if_needed()
+                    page.screenshot(path=str(out / f"{size}-appearance-native-text.png"), animations="disabled")
                     visit("solidcraft/0.50.0/", "catalog")
                     check_palette("family-catalog")
                     sidebar = page.locator(".reference-sidebar")
