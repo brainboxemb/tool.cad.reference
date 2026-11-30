@@ -13,6 +13,8 @@
 
 [Source evidence](../../../solidcraft/0.42.0/SOURCE.md)
 
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 612 input and 612 output schemas.
 
 [Capture provenance](../../../solidcraft/0.42.0/DESCRIBE_SOURCE.json)
