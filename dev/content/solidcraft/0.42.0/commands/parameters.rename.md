@@ -136,6 +136,7 @@ name, new_name (expressions, feature inputs and dimensions that use it follow)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/parameters.rename.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/parameters.rename.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/parameters.rename.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/parameters.rename.md) | unchanged | output: modified |

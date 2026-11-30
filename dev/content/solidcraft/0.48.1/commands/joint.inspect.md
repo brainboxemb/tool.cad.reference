@@ -1509,6 +1509,7 @@ joint?: id|name (default: every joint, narrowed by the filters joint.list takes:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/joint.inspect.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/joint.inspect.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/joint.inspect.md) | unchanged | output: modified |
 | 0.48.1 (current) | unchanged | output: modified |

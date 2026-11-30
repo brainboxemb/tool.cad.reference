@@ -418,6 +418,7 @@ mid: [x,y], point ref or snap ("mid:<line>", "on:<curve>:x,y", model vertex/edge
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.line.midpoint.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.line.midpoint.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.line.midpoint.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

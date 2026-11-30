@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes. Its reference: model_reference {\"command\": \"set_datum_display_size\"}.",
+  "examples": [
+    {
+      "cmd": "set_datum_display_size",
+      "size": 80,
+      "uid": "F3"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_datum_display_size"
+    },
+    "size": {
+      "description": "mm; null or left out: the default size",
+      "exclusiveMinimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "uid": {
+      "description": "The construction plane or axis",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid"
+  ],
+  "title": "set_datum_display_size",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

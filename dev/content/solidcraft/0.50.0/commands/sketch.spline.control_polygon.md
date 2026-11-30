@@ -172,6 +172,7 @@ curve: an editable control point spline id. Add finite construction segments bet
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.spline.control_polygon.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

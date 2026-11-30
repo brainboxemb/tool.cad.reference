@@ -1,0 +1,427 @@
+[
+  {
+    "id": "plastic.manage_rules",
+    "input": {
+      "$defs": {
+        "AngleExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make or edit a plastic rule, make it the active rule (the one for bodies without a rule of\ntheir own), or delete it. A new rule starts from `from`; an existing one keeps the values not\ngiven. Each value is a number or an expression, and may use the design's parameters; in a\nrule's other values, `Thickness` is that rule's thickness.",
+      "properties": {
+        "active": {
+          "description": "True makes this the active rule; false stops it being the active rule.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The clearance between mating parts: a groove's gap when it gives none."
+        },
+        "delete": {
+          "description": "True deletes the rule from the design (a library rule goes back to the library's\nvalues). Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "draft": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AngleExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The draft of plastic features when they give none."
+        },
+        "from": {
+          "description": "For a new rule: the rule it starts from. Default: \"ABS (1.5mm)\".",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "knife_edge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "material": {
+          "description": "The material the rule is for, as a note (at most 128 characters are kept).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_thickness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The thickest wall allowed."
+        },
+        "min_draft": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AngleExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The least draft allowed."
+        },
+        "min_thickness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The thinnest wall allowed."
+        },
+        "name": {
+          "description": "The rule, by name: a library rule (to edit it in this design) or a new one. Trimmed,\n1 to 128 bytes.",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        },
+        "nominal_radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The nominal radius of rounds."
+        },
+        "reveal_height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thickness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The nominal wall thickness."
+        },
+        "thickness_variation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How much a wall's thickness may vary."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ManageRulesParams",
+      "type": "object"
+    },
+    "label": "Manage Plastic Rules",
+    "output": {
+      "$defs": {
+        "RuleExpressions": {
+          "description": "A rule's values as written: numbers or expressions, as text.",
+          "properties": {
+            "clearance": {
+              "type": "string"
+            },
+            "draft": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "knife_edge": {
+              "type": "string"
+            },
+            "max_thickness": {
+              "type": "string"
+            },
+            "min_draft": {
+              "type": "string"
+            },
+            "min_thickness": {
+              "type": "string"
+            },
+            "nominal_radius": {
+              "type": "string"
+            },
+            "reveal_height": {
+              "type": "string"
+            },
+            "thickness": {
+              "type": "string"
+            },
+            "thickness_variation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "thickness",
+            "nominal_radius",
+            "clearance",
+            "knife_edge",
+            "reveal_height",
+            "thickness_variation",
+            "draft",
+            "max_thickness",
+            "min_thickness",
+            "min_draft"
+          ],
+          "type": "object"
+        },
+        "RuleInfo": {
+          "description": "A plastic rule, as the rule commands give it back.",
+          "properties": {
+            "expressions": {
+              "$ref": "#/$defs/RuleExpressions"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "library": {
+              "description": "Whether the rule is one of the library's (edited in this design, or not).",
+              "type": "boolean"
+            },
+            "material": {
+              "description": "The material the rule is for, as a note; may be empty.",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "values": {
+              "$ref": "#/$defs/RuleValuesOrError"
+            }
+          },
+          "required": [
+            "name",
+            "material",
+            "library",
+            "expressions",
+            "values"
+          ],
+          "type": "object"
+        },
+        "RuleValues": {
+          "description": "A rule's values, evaluated: lengths in mm, angles in degrees.",
+          "properties": {
+            "clearance": {
+              "format": "double",
+              "type": "number"
+            },
+            "draft_deg": {
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "knife_edge": {
+              "format": "double",
+              "type": "number"
+            },
+            "max_thickness": {
+              "format": "double",
+              "type": "number"
+            },
+            "min_draft_deg": {
+              "format": "double",
+              "type": "number"
+            },
+            "min_thickness": {
+              "format": "double",
+              "type": "number"
+            },
+            "nominal_radius": {
+              "format": "double",
+              "type": "number"
+            },
+            "reveal_height": {
+              "format": "double",
+              "type": "number"
+            },
+            "thickness": {
+              "format": "double",
+              "type": "number"
+            },
+            "thickness_variation": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "thickness",
+            "nominal_radius",
+            "clearance",
+            "knife_edge",
+            "reveal_height",
+            "thickness_variation",
+            "draft_deg",
+            "max_thickness",
+            "min_thickness",
+            "min_draft_deg"
+          ],
+          "type": "object"
+        },
+        "RuleValuesOrError": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleValues"
+            },
+            {
+              "properties": {
+                "error": {
+                  "type": "string"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "error"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A rule's evaluated values, or why they don't evaluate (an expression naming a parameter the\ndesign no longer has, say)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "properties": {
+            "active": {
+              "description": "The active rule, if any.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rule": {
+              "$ref": "#/$defs/RuleInfo"
+            }
+          },
+          "required": [
+            "rule",
+            "active"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "deleted": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "deleted"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What `plastic.manage_rules` returns: the rule made or edited, with the active rule, or the\nrule deleted.",
+      "title": "ManageRulesResult"
+    },
+    "params": "name (library or new rule; a new one starts from `from`, default ABS (1.5mm)); from?; material?; thickness?, nominal_radius?, clearance?, knife_edge?, reveal_height?, thickness_variation?, draft?, max_thickness?, min_thickness?, min_draft? (expressions; `Thickness` is the rule's); active?: bool (rule for bodies without one); delete?: bool (a design rule; a library rule goes back to the library values)"
+  }
+]

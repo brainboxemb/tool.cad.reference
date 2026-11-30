@@ -1,0 +1,411 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "form",
+  "referenceKind": "command",
+  "referenceVersion": "0.52.0",
+  "title": "form.prototype.extrude_drag",
+  "type": "reference",
+  "url": "/solidcraft/0.52.0/commands/form.prototype.extrude_drag.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.52.0/commands/form.prototype.extrude_drag.json) · [Exact engine.describe JSON](../../../../solidcraft/0.52.0/describe/form.prototype.extrude_drag.json)
+
+Extrude Form by Dragging
+
+## Input JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` displacement ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` checkpoint ` | ` boolean ` | No |  | default: ` true ` |
+| ` edges ` | ` array ` of (` array ` of (` integer `)) | No |  | default: ` [] ` |
+| ` faces ` | ` array ` of (` integer `) | No |  | default: ` [] ` |
+| ` surface ` | ` boolean ` | No | Target the original evaluated surface plus displacement instead of raw cap controls. | default: ` false ` |
+
+
+### Structure: ` displacement `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` edges `
+
+- ` Array item ` — ` array ` of (` integer `): minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint" `
+
+### Structure: ` faces `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint" `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "checkpoint": {
+      "default": true,
+      "type": "boolean"
+    },
+    "displacement": {
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "edges": {
+      "default": [],
+      "items": {
+        "items": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "faces": {
+      "default": [],
+      "items": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "surface": {
+      "default": false,
+      "description": "Target the original evaluated surface plus displacement instead of raw cap controls.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "displacement"
+  ],
+  "title": "ExtrudeDrag",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` boolean ` | Yes |  |  |
+| ` consumed_features ` | ` array \| null ` | No |  |  |
+| ` edge_creases ` | ` any ` | No |  |  |
+| ` editing_feature ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` faces ` | ` array \| null ` | No |  |  |
+| ` finish_options ` | [` FinishOptions `](#output-json-schema-type-finishoptions) \| ` null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` hierarchy ` | ` any ` | No |  |  |
+| ` imported ` | ` any ` | No |  |  |
+| ` levels ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` loop_seams ` | ` array \| null ` | No | Logical seam edges created by base cage Insert Loop. |  |
+| ` match_report ` | ` any ` | No |  |  |
+| ` matching ` | ` any ` | No |  |  |
+| ` parameters ` | ` any ` | No |  |  |
+| ` parts ` | ` array \| null ` | No |  |  |
+| ` pipe ` | ` any ` | No |  |  |
+| ` pipe_segments ` | ` array \| null ` | No |  |  |
+| ` placement ` | ` any ` | No |  |  |
+| ` points ` | ` array \| null ` | No |  |  |
+| ` profile ` | ` any ` | No |  |  |
+| ` redo ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` revision ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` symmetry ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` tool_preview ` | ` boolean \| null ` | No |  |  |
+| ` triangles ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` undo ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` vertex_creases ` | ` any ` | No |  |  |
+
+
+### Structure: ` consumed_features `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` faces `
+
+- ` Array item ` — ` array ` of (` integer `)
+    - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint" `
+
+### Structure: ` finish_options `
+
+- ` anyOf 1 ` — [` FinishOptions `](#output-json-schema-type-finishoptions)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` loop_seams `
+
+- ` Array item ` — ` array ` of (` integer `): minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint" `
+
+### Structure: ` parts `
+
+- ` Array item ` — ` any `
+
+### Structure: ` pipe_segments `
+
+- ` Array item ` — ` any `
+
+### Structure: ` points `
+
+- ` Array item ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: format: ` "double" `
+
+### Referenced types
+
+#### Output JSON Schema type FinishOptions
+
+` object `
+
+
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` operation ` | ` string \| null ` | No |  |  |
+| ` tolerance ` | ` string \| null ` | No |  |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FinishOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "operation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "active": {
+      "type": "boolean"
+    },
+    "consumed_features": {
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "edge_creases": true,
+    "editing_feature": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "faces": {
+      "items": {
+        "items": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "finish_options": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FinishOptions"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "hierarchy": true,
+    "imported": true,
+    "levels": {
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "loop_seams": {
+      "description": "Logical seam edges created by base cage Insert Loop.",
+      "items": {
+        "items": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "match_report": true,
+    "matching": true,
+    "parameters": true,
+    "parts": {
+      "items": true,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "pipe": true,
+    "pipe_segments": {
+      "items": true,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "placement": true,
+    "points": {
+      "items": {
+        "items": {
+          "format": "double",
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "profile": true,
+    "redo": {
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "revision": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "symmetry": {
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tool_preview": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "triangles": {
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "undo": {
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "vertex_creases": true
+  },
+  "required": [
+    "active"
+  ],
+  "title": "Reply",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+faces? or boundary edges?; displacement:[x,y,z] mm; checkpoint?:true; surface?:false. Surface mode targets the original evaluated cap points plus displacement; the default moves raw cap controls. Later gesture frames use false and displacement from the original source. One undo step.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "edit",
+  "id": "form.prototype.extrude_drag",
+  "label": "Extrude Form by Dragging",
+  "panel": "",
+  "params": "faces? or boundary edges?; displacement:[x,y,z] mm; checkpoint?:true; surface?:false. Surface mode targets the original evaluated cap points plus displacement; the default moves raw cap controls. Later gesture frames use false and displacement from the original source. One undo step.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.52.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

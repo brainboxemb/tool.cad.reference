@@ -236,6 +236,7 @@ a, b: two curves sharing an end point (curvature continuous, G2)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.constraint.curvature.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.constraint.curvature.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.constraint.curvature.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.constraint.curvature.md) | unchanged | output: modified |

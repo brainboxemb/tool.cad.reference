@@ -190,6 +190,7 @@ link?: link id (j1) | entities?: [curve or point ids]: linked geometry becomes n
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.break_link.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.break_link.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.break_link.md) | unchanged | output: modified |

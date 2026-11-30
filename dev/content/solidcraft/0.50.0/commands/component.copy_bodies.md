@@ -46,6 +46,7 @@ bodies: [names, as the Browser shows them: a body seen in another placement of i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.copy_bodies.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/component.copy_bodies.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/component.copy_bodies.md) | unchanged | unchanged |

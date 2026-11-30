@@ -351,6 +351,7 @@ p0, p1: first edge; p2: point on the opposite edge; construction?: bool; connect
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.rectangle.three_point.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.rectangle.three_point.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.rectangle.three_point.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

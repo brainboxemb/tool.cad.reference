@@ -361,6 +361,7 @@ p0, p1: arc centres, width; returns centre_line (construction, between the arc c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.slot.center_to_center.md) | unchanged | output: modified |

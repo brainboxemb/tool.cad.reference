@@ -195,6 +195,7 @@ prefix?: the text before the cursor → word, suggestions [{text, kind: paramete
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/parameters.complete.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/parameters.complete.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/parameters.complete.md) | unchanged | output: modified |

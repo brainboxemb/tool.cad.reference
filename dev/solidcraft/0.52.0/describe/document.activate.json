@@ -1,0 +1,62 @@
+[
+  {
+    "id": "document.activate",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Show an open design in its tab and make it the one every other command acts on.",
+      "properties": {
+        "document_id": {
+          "description": "The design's id, as `document.list` or `file.new` with `new_tab` gives it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "DocumentActivateParams",
+      "type": "object"
+    },
+    "label": "Show Design",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `document.activate` returns: the design now shown.",
+      "properties": {
+        "document_id": {
+          "description": "The design now active.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The file it is saved in, or null while it has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "document_id",
+        "name",
+        "path"
+      ],
+      "title": "DocumentActivateResult",
+      "type": "object"
+    },
+    "params": "document_id: an open design's id, from document.list, document.revision or file.new with new_tab \u2192 document_id, name, path; shows that design's tab, and every command after this one acts on it. Never edits a design or opens a dialog; an id that no open design has is an error"
+  }
+]

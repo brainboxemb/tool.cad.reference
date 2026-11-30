@@ -170,6 +170,7 @@ style: shaded_with_edges|shaded|wireframe|shaded_with_hidden_edges → style, in
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.visual_style.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.visual_style.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.visual_style.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

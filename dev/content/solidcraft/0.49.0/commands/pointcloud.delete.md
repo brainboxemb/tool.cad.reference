@@ -140,6 +140,7 @@ cloud: id or name → deleted
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/pointcloud.delete.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/pointcloud.delete.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/pointcloud.delete.md) | unchanged | output: modified |

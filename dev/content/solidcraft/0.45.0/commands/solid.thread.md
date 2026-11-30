@@ -46,6 +46,7 @@ face: [x,y,z] on a cylindrical face OR faces: [{body, point:[x,y,z]}, ...] (1 to
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.thread.md) | metadata changed | input: introduced, output: introduced |
 | [0.50.0](../../0.50.0/commands/solid.thread.md) | metadata changed | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.thread.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.thread.md) | unchanged | unchanged |

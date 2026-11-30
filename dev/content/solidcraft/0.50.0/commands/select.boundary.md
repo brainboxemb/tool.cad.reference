@@ -192,6 +192,7 @@ body?: world body name, faces?: face indices of it (default: the selected faces,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/select.boundary.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

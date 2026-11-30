@@ -468,6 +468,7 @@ points: control points (2…500); degree: 1…9; knots: the clamped knot vector,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.spline.control_knots.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.spline.control_knots.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.spline.control_knots.md) | unchanged | output: modified |

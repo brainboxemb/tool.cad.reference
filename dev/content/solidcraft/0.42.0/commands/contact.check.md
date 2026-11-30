@@ -147,6 +147,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/contact.check.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/contact.check.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/contact.check.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/contact.check.md) | unchanged | output: modified |

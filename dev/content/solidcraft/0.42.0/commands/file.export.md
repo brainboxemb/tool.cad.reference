@@ -430,6 +430,7 @@ path; format?: stl|stla|obj|step|3mf|3mf-tagged|glb|urdf|json (default from exte
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.export.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/file.export.md) | metadata changed | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/file.export.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/file.export.md) | metadata changed | input: modified, output: modified |

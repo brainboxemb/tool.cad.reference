@@ -785,6 +785,7 @@ path: a .sc design, or a file an installed importer plugin reads (format?: its p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.insert_design.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/component.insert_design.md) | metadata changed | input: modified, output: modified |
 | [0.48.1](../../0.48.1/commands/component.insert_design.md) | metadata changed | output: modified |

@@ -192,6 +192,7 @@ path; mesh_prefix?; effort? (default 1000); velocity? (default 10) → {path, fo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.export_urdf.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.export_urdf.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/file.export_urdf.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/file.export_urdf.md) | unchanged | output: modified |

@@ -306,6 +306,7 @@ a, b: two circles/arcs, or a circle/arc and a sketch point (including origin), i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.constraint.concentric.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/sketch.constraint.concentric.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.constraint.concentric.md) | unchanged | output: modified |

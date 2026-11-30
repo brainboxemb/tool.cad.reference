@@ -890,6 +890,7 @@ edges: [[x,y,z] point on edge | {body, index}] ; radius: expr; tangent_chain?: b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.fillet.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.fillet.md) | unchanged | input: modified |
 | [0.49.0](../../0.49.0/commands/solid.fillet.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.fillet.md) | unchanged | output: modified |

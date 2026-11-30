@@ -627,6 +627,7 @@ name (not a built-in material's); density_g_cm3: (0, 1000]; appearance?: library
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/material.create.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/material.create.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/material.create.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/material.create.md) | unchanged | output: modified |

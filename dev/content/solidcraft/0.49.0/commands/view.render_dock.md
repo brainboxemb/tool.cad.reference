@@ -177,6 +177,7 @@ panel: inspector|browser; side: left|right → {panel, side}; Render dock UI pre
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.render_dock.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.render_dock.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.render_dock.md) | unchanged | output: modified |

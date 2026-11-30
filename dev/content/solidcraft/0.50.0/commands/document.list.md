@@ -178,6 +178,7 @@ no parameters → documents: [{document_id, name, path, active, dirty}] of the o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/document.list.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/document.list.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/document.list.md) | added | not compared |

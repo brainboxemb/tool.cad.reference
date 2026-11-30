@@ -260,6 +260,7 @@ curves: [three lines/circles/arcs], near: [x,y] (which of the solutions). Return
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.circle.three_tangent.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.circle.three_tangent.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.circle.three_tangent.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.circle.three_tangent.md) | unchanged | output: modified |

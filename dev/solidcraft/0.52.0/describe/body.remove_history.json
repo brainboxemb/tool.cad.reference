@@ -1,0 +1,151 @@
+[
+  {
+    "id": "body.remove_history",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Remove a body's history (#18698): the features that built only this body go, and a base\nfeature holds its B-rep as it is. Features that also build other bodies stay. One undo step.",
+      "properties": {
+        "body": {
+          "description": "The body (its name).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "title": "RemoveHistoryParams",
+      "type": "object"
+    },
+    "label": "Remove History",
+    "output": {
+      "$defs": {
+        "RemoveHistoryBroken": {
+          "description": "A feature that worked before Remove History and fails after it, with why.",
+          "properties": {
+            "error": {
+              "description": "Why it fails now.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "feature",
+            "error"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `body.remove_history` returns.",
+      "properties": {
+        "broken": {
+          "description": "Features that worked before and now fail: a reference the base feature's faces do not keep.",
+          "items": {
+            "$ref": "#/$defs/RemoveHistoryBroken"
+          },
+          "type": "array"
+        },
+        "edges": {
+          "description": "The body's edges after (the same as before).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "faces": {
+          "description": "The body's faces after (the same as before).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "feature": {
+          "description": "The base feature's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "kept": {
+          "description": "Features that built this body and stay, because they also build or change other bodies.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The base feature's name.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "References to the body's faces (sketch attachments, face appearances, print faces) that\ncould not move to the base feature's faces, each with why.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "remove": {
+          "description": "The Remove feature added before the base when kept features still build the body.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "removed": {
+          "description": "The features that went: those that built only this body, and the sketches only they used.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vertices": {
+          "description": "The body's vertices after (the same as before).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "volume_after": {
+          "description": "The body's volume after, in mm\u00b3 (the same as before, within the kernel's accuracy).",
+          "format": "double",
+          "type": "number"
+        },
+        "volume_before": {
+          "description": "The body's volume before, in mm\u00b3.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "name",
+        "removed",
+        "kept",
+        "faces",
+        "edges",
+        "vertices",
+        "volume_before",
+        "volume_after",
+        "broken"
+      ],
+      "title": "RemoveHistoryResult",
+      "type": "object"
+    },
+    "params": "body: its name \u2192 feature, name: the base feature that now holds the body's B-rep; removed: [the features that went: those that built only this body, and the sketches only they used]; kept: [features that built this body and also build or change other bodies, so they stay]; remove?: the Remove feature added before the base when kept features still build the body; faces, edges, vertices, volume_before, volume_after: the body before and after; broken: [{feature, error}] (features that worked and now fail); notes?: [references to the body's faces that could not move to the base feature's]. One undo step; refused, with why, when nothing can be removed"
+  }
+]

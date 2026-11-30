@@ -221,6 +221,7 @@ point: a 3D point ref (`w1.start`, `.end`, `.through`, `.<n>`, or a 3D point's i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.constraint.on_plane.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sketch.constraint.on_plane.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.constraint.on_plane.md) | unchanged | output: modified |

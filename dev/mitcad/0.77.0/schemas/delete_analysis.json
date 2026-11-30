@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes an analysis. Its reference: model_reference {\"command\": \"delete_analysis\"}.",
+  "examples": [
+    {
+      "cmd": "delete_analysis",
+      "name": "Section1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "delete_analysis"
+    },
+    "name": {
+      "description": "The analysis by its name",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "delete_analysis",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -466,6 +466,7 @@ Construction line, tangent_external. at: point; through?: second point; curve?, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.construction_line.tangent_external.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.construction_line.tangent_external.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.construction_line.tangent_external.md) | unchanged | output: modified |

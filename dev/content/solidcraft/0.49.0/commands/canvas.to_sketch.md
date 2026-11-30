@@ -247,6 +247,7 @@ canvas?: id or name (default: the last canvas); name?: the new sketch's name. Tr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/canvas.to_sketch.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/canvas.to_sketch.md) | metadata changed | input: modified |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/canvas.to_sketch.md) | unchanged | output: modified |

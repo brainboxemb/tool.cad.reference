@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.explode_block",
+    "path": "Sketch blocks",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Explode Block: an instance of a sketch block becomes plain sketch geometry with its block's constraints and dimensions; it no longer follows the block. Its reference: model_reference {\"command\": \"sketch.explode_block\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.explode_block",
+          "instance": "k7",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.explode_block"
+        },
+        "instance": {
+          "description": "The instance (k<n>, the sketch query's blocks)",
+          "pattern": "^k[0-9]+$",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "instance"
+      ],
+      "title": "sketch.explode_block",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch blocks",
+    "sections": [],
+    "text": "Sketch blocks\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.explode_block` | `sketch`, `instance` (`k9`) | Explode Block |\n\n## Sketch blocks\n\n- **Explode Block** (`sketch.explode_block`) turns an instance into plain\n  sketch geometry with its block's constraints and dimensions; nested\n  instances stay instances. Its base point and direction line go unless\n  the sketch's constraints use them.\n",
+    "truncated": false
+  }
+]

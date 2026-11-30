@@ -1168,6 +1168,7 @@ name, expected_revision?: apply preset to current workspace through retained run
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/layout.apply.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/layout.apply.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/layout.apply.md) | unchanged | output: modified |

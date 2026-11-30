@@ -1000,6 +1000,7 @@ bodies?: [names] (default all); names_only?: bool (each world body's name and it
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/inspect.measure.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/inspect.measure.md) | metadata changed | input: modified |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/inspect.measure.md) | unchanged | output: modified |

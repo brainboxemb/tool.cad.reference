@@ -594,6 +594,7 @@ path: a PNG, JPEG or SVG file; resolution?: pixels (an SVG's longest side, defau
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/canvas.decal.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/canvas.decal.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/canvas.decal.md) | unchanged | unchanged |
 | 0.48.1 (current) | metadata changed | input: modified, output: modified |

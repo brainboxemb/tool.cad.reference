@@ -549,6 +549,7 @@ from, to: {body, edges: [[x,y,z]]} (points on the edges of one chain of each bod
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/surface.blend.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/surface.blend.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/surface.blend.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

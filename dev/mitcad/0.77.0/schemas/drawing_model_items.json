@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The given views of a sheet (all its views when none are) retrieve the sketch dimensions and the model's annotations they see square on; true switches each on, false leaves it. One undo step. Its reference: model_reference {\"command\": \"drawing_model_items\"}.",
+  "examples": [
+    {
+      "cmd": "drawing_model_items",
+      "drawing": "D1",
+      "model_annotations": false,
+      "views": [
+        1,
+        2
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drawing_model_items"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "model_annotations": {
+      "default": true,
+      "description": "The model's annotations",
+      "type": "boolean"
+    },
+    "sheet": {
+      "description": "The sheet, from 0 (default 0)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sketch_dimensions": {
+      "default": true,
+      "description": "Sketch dimensions",
+      "type": "boolean"
+    },
+    "views": {
+      "description": "The views by their ids; all the sheet's when left out",
+      "items": {
+        "type": "integer"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drawing_model_items",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

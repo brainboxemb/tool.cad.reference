@@ -1175,6 +1175,7 @@ joint; a?, b?: joint origins as joint.create takes them (a side left out keeps i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/joint.edit.md) | unchanged | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/joint.edit.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/joint.edit.md) | unchanged | unchanged |
 | 0.48.1 (current) | metadata changed | input: modified, output: modified |

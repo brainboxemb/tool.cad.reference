@@ -317,6 +317,7 @@ path, format?: installed importer plugin_id.entry (default: the one claiming the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.import.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.import.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/file.import.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

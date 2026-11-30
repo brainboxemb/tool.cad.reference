@@ -657,6 +657,7 @@ face: [x,y,z] and distance: expr (positive adds material, negative cuts), or edg
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.press_pull.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.press_pull.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.press_pull.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

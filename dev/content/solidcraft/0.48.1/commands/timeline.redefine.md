@@ -224,6 +224,7 @@ feature: id|name, command: the feature's command id, params: its parameters (the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/timeline.redefine.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/timeline.redefine.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/timeline.redefine.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | input: modified, output: modified |

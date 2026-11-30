@@ -99,6 +99,7 @@ no parameters → layouts: names of the app's saved view layouts; read-only
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/tab.layout.list.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/tab.layout.list.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/tab.layout.list.md) | added | not compared |

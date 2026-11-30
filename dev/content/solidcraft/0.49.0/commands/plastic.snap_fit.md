@@ -568,6 +568,7 @@ position: [x,y,z] on a face; direction? (default: out of the face); hook: [x,y,z
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/plastic.snap_fit.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/plastic.snap_fit.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/plastic.snap_fit.md) | unchanged | output: modified |

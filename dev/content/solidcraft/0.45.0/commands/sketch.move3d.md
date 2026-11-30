@@ -312,6 +312,7 @@ wire: drawn 3D curve or point id, index?: fit point (default 0) | point: a point
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.move3d.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.move3d.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.move3d.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/sketch.move3d.md) | unchanged | output: modified |

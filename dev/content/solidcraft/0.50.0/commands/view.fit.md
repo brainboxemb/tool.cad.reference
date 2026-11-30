@@ -85,6 +85,7 @@ no parameters → frame the active canvas or selection (with a drawing open, its
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.fit.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.fit.md) | metadata changed | unchanged |
 | [0.48.1](../../0.48.1/commands/view.fit.md) | unchanged | input: introduced, output: introduced |

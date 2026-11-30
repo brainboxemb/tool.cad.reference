@@ -459,6 +459,7 @@ feature: the Frame Member (id or name); members: [2 to 1000 line or pair ids, or
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/frame.multi_trim.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/frame.multi_trim.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/frame.multi_trim.md) | unchanged | unchanged |
 | 0.48.1 (current) | added | not compared |

@@ -89,6 +89,7 @@ Validate access to the application bar editor; returns {available: true}. Only a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/ui.appBarCustomize.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/ui.appBarCustomize.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/ui.appBarCustomize.md) | added | not compared |

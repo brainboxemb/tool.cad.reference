@@ -371,6 +371,7 @@ family (socket_head_cap_screw | button_head_cap_screw | countersunk_socket_screw
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/parts.insert.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/parts.insert.md) | metadata changed | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/parts.insert.md) | metadata changed | input: modified |
 | 0.48.1 (current) | unchanged | output: modified |

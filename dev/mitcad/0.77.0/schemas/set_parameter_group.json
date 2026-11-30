@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves user parameters into a group in one undo step (the group made when it does not exist), or out of their groups with \"\". Result: group. Its reference: model_reference {\"command\": \"set_parameter_group\"}.",
+  "examples": [
+    {
+      "cmd": "set_parameter_group",
+      "group": "Cabinet",
+      "names": [
+        "width",
+        "depth"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_parameter_group"
+    },
+    "group": {
+      "default": "",
+      "description": "The group's path; empty for none",
+      "type": "string"
+    },
+    "names": {
+      "description": "The user parameters",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "names"
+  ],
+  "title": "set_parameter_group",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

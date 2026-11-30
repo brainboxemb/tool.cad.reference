@@ -485,6 +485,7 @@ set?: a board's files as one: a zip, a folder, or any file in the board's folder
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.insert_gerber.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.insert_gerber.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/file.insert_gerber.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

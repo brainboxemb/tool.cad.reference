@@ -357,6 +357,7 @@ a, b: end points of two curves ("l1.end", "a2.start"), continuity?: g1|g2|g3|g4 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.blend_curve.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.blend_curve.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.blend_curve.md) | unchanged | output: modified |

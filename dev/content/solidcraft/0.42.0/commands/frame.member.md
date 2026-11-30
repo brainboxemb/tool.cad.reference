@@ -1516,6 +1516,7 @@ sketch: the frame sketch (id or name; 2D or 3D); lines?: [curve ids] (one member
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/frame.member.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/frame.member.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/frame.member.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/frame.member.md) | metadata changed | input: modified, output: modified |

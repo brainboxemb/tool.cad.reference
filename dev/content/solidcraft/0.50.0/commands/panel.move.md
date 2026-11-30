@@ -1740,6 +1740,7 @@ target or legacy id, destination: new_section, join_tab or relative, activate?: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/panel.move.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/panel.move.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/panel.move.md) | unchanged | output: modified |

@@ -419,6 +419,7 @@ moves: [{point: ref | near: [x,y], to: [x,y]}] (each point to its own target; `n
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.move_points.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.move_points.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.move_points.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

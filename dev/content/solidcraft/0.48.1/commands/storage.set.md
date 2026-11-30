@@ -122,6 +122,7 @@ document: any JSON, at most 16 MiB → replaces the running plugin's main docume
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/storage.set.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/storage.set.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/storage.set.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

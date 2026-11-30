@@ -207,6 +207,7 @@ body?: name (a placed copy's name means the body it shows; default every body) â
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/model.body_features.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/model.body_features.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/model.body_features.md) | unchanged | output: modified |

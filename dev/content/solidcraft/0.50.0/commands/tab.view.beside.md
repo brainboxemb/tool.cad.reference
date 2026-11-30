@@ -668,6 +668,7 @@ id?: the open Model, Sheet or Render view to show (default: a new Model angle); 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/tab.view.beside.md) | unchanged | output: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.view.beside.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/tab.view.beside.md) | added | not compared |

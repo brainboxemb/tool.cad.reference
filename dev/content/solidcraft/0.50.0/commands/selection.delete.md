@@ -938,6 +938,7 @@ items?: [selection items]; components?, occurrences?, canvases?, point_clouds?, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/selection.delete.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/selection.delete.md) | unchanged | input: modified |
 | [0.48.1](../../0.48.1/commands/selection.delete.md) | metadata changed | input: modified, output: modified |

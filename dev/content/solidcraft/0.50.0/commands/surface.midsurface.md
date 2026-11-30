@@ -596,6 +596,7 @@ body; max_thickness?: expr (default: the analysis's suggestion); min_thickness?:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/surface.midsurface.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

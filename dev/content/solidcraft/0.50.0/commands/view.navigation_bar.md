@@ -116,6 +116,7 @@ visible?: bool (omitted: toggle) → visible?; show the navigation bar (window s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.navigation_bar.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.navigation_bar.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.navigation_bar.md) | unchanged | output: modified |

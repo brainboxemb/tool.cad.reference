@@ -384,6 +384,7 @@ body?: mesh body name (default: the selected mesh body); tolerance?: length expr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/mesh.convert.md) | metadata changed | unchanged |
 | [0.50.0](../../0.50.0/commands/mesh.convert.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/mesh.convert.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/mesh.convert.md) | unchanged | output: modified |

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Closes ends of profiles cut to length (tubes, bars, slot profiles) with plates of their outer sections, each cap a part of its own joined to its end; an end that has a cap has it changed. One undo step. Result: caps (component, occurrence, member, end, name, designation, new), count; refusals in words (a mitered end, a part on the end, an inset or chamfer that does not fit). The build_end_caps query previews them and lists the caps. model_reference {\"section\": \"End caps\"}. Its reference: model_reference {\"command\": \"build_end_cap\"}.",
+  "examples": [
+    {
+      "cmd": "build_end_cap",
+      "ends": [
+        {
+          "component": "C2",
+          "end": "a"
+        },
+        {
+          "component": "C2",
+          "end": "b"
+        }
+      ],
+      "thickness": 5
+    },
+    {
+      "chamfer": 6,
+      "cmd": "build_end_cap",
+      "direction": "inward",
+      "ends": [
+        {
+          "component": "C2",
+          "end": "b"
+        }
+      ],
+      "inset": 1,
+      "thickness": "5 mm"
+    }
+  ],
+  "properties": {
+    "chamfer": {
+      "description": "The plate's corners chamfered, at least the section's corner round; left out or 0: none: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "cmd": {
+      "const": "build_end_cap"
+    },
+    "direction": {
+      "default": "outward",
+      "description": "outward: the plate past the end; inward: the member cut back by the thickness and the plate in its place",
+      "enum": [
+        "outward",
+        "inward"
+      ],
+      "type": "string"
+    },
+    "ends": {
+      "description": "The ends to cap: a BUILD part (uid or name; an end cap stands for its member's end) and its end",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "component": {
+            "description": "The part's component (uid or name)",
+            "type": "string"
+          },
+          "end": {
+            "description": "Its end A or B",
+            "enum": [
+              "a",
+              "b"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "component",
+          "end"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "inset": {
+      "description": "How far the plate is set in from the outside of the section; left out: flush: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "ratio": {
+      "description": "Or the inset as a share of the thickness (0.2); not with inset: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "thickness": {
+      "description": "The plate's thickness, greater than 0: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "ends",
+    "thickness"
+  ],
+  "title": "build_end_cap",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

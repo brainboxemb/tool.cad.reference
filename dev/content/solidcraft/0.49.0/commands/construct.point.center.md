@@ -819,6 +819,7 @@ of: ref (circular edge, sketch circle or arc, sphere or torus face); name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/construct.point.center.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/construct.point.center.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/construct.point.center.md) | unchanged | output: modified |

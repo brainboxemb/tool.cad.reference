@@ -3,6 +3,7 @@
 ## mitcad
 
 - 0.70.0: [native reference index](mitcad/0.70.0/index.json), [source](mitcad/0.70.0/SOURCE.json), [original reference](mitcad/0.70.0/reference.md)
+- 0.77.0: [native reference index](mitcad/0.77.0/index.json), [source](mitcad/0.77.0/SOURCE.json), [original reference](mitcad/0.77.0/reference.md)
 
 ## solidcraft
 
@@ -17,6 +18,8 @@
   - [Changes from 0.48.1](solidcraft/0.49.0/changes-from-0.48.1.md)
 - 0.50.0: [command index](solidcraft/0.50.0/index.json), [source](solidcraft/0.50.0/SOURCE.md), [catalog](solidcraft/0.50.0/commands.md)
   - [Changes from 0.49.0](solidcraft/0.50.0/changes-from-0.49.0.md)
+- 0.52.0: [command index](solidcraft/0.52.0/index.json), [source](solidcraft/0.52.0/SOURCE.md), [catalog](solidcraft/0.52.0/commands.md)
+  - [Changes from 0.50.0](solidcraft/0.52.0/changes-from-0.50.0.md)
 
 ## Developer documentation
 

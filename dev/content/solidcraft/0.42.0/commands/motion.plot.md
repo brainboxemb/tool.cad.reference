@@ -548,6 +548,7 @@ study: id|name; joints?: [id|name] (default: every joint that moves); occurrence
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/motion.plot.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/motion.plot.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/motion.plot.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/motion.plot.md) | unchanged | output: modified |

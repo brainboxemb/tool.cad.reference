@@ -647,6 +647,7 @@ material: a material defined in this design; name? (bodies and configuration cel
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/material.edit.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/material.edit.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/material.edit.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/material.edit.md) | unchanged | output: modified |

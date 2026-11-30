@@ -138,6 +138,7 @@ name?; new_tab?: bool (true opens the design in a tab of its own after the activ
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.new.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.new.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/file.new.md) | metadata changed | input: modified, output: modified |

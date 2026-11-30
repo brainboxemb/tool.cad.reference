@@ -7,9 +7,10 @@
 
 | Version | Commands / schemas | Queries | Features | MCP tools | Native changes |
 | --- | --- | --- | --- | --- | --- |
+| [0.77.0](0.77.0/_index.md) | 378 / 376 | 201 | 132 | 10 | [0.70.0: +71 / −0 / 387 changed](0.77.0/_index.md) |
 | [0.70.0](0.70.0/_index.md) | 345 / 343 | 177 | 118 | 10 | Baseline |
 
-Native headless MCP coverage; baseline means no earlier captured release.
+Native headless MCP coverage; changes count commands, queries, features and MCP tools together, including documentation changes. Baseline means no earlier captured release.
 
 ## Engineering reference
 

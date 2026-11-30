@@ -338,6 +338,7 @@ curve: id, at: [x,y] (split at the nearest crossing or constrained point on each
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.break.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.break.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.break.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

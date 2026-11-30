@@ -1,0 +1,117 @@
+[
+  {
+    "brief": false,
+    "command": "set_parameter",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {\"command\": \"set_parameter\"}.",
+      "examples": [
+        {
+          "cmd": "set_parameter",
+          "name": "w",
+          "value": 50
+        },
+        {
+          "cmd": "set_parameter",
+          "expression": "2 * h",
+          "name": "w"
+        },
+        {
+          "cmd": "set_parameter",
+          "group": "Cabinet",
+          "name": "w"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_parameter"
+        },
+        "comment": {
+          "description": "Its comment",
+          "type": "string"
+        },
+        "expression": {
+          "description": "Instead of value: an expression",
+          "type": "string"
+        },
+        "favorite": {
+          "description": "A favourite",
+          "type": "boolean"
+        },
+        "group": {
+          "description": "A user parameter's group: a path nested with / (Cabinet/Doors), made when it does not exist; \"\" takes it out of its group",
+          "type": "string"
+        },
+        "max": {
+          "description": "The greatest value (a value or an expression; null or \"\" removes it; model_reference {\"section\": \"Parameter limits\"})",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "min": {
+          "description": "The least value (a value or an expression; null or \"\" removes it; model_reference {\"section\": \"Parameter limits\"})",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The parameter",
+          "minLength": 1,
+          "type": "string"
+        },
+        "step": {
+          "description": "The step between allowed values (a value or an expression; null or \"\" removes it; model_reference {\"section\": \"Parameter limits\"})",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "strict": {
+          "description": "Refuse values outside the limits instead of warning",
+          "type": "boolean"
+        },
+        "unit": {
+          "description": "Its unit",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its new value, written in the parameter's unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "values": {
+          "description": "The allowed values; null or [] removes them",
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "set_parameter",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_parameter` | `name`, and any of: `value` (number in mm or rad, written in the parameter's unit, or an expression) or `expression`, `unit`, `comment`, `favorite`, `min`, `max`, `step`, `strict` ([Parameter limits](commands-2.md#parameter-limits)), `group` (a user parameter's; `\"\"` takes it out of its group, [Parameter groups](#parameter-groups-mitcad2180)) | `changed`: parameters whose values changed, the text parameters whose texts changed among them, whether `value` or `expression` was given |\n\n## Values\n\n- **A sketch dimension's value that uses the dimension's own parameter**\n  (mitcad#1535), by its name or through other parameters\n  (`BuckleDiameter * 2` in the dimension of `BuckleDiameter`), keeps\n  that parameter, with its name, expression and value, as a user\n  parameter, and the dimension takes the value as a new parameter of its\n  own (the next free `d<n>`; `Slot = BuckleDiameter * 2` names it `Slot`),\n  in the same `sketch.set_dimension` and undo step. Every expression,\n  configuration and comment that names the parameter keeps it. The bare\n  name (`BuckleDiameter`) only moves the parameter to the user parameters\n  and makes the dimension use it, at the same value. The result's\n  `user_parameters` lists what moved (`name`, `dimension`, and the\n  `parameter` the dimension uses now) and its `notes` say it\n  (`BuckleDiameter is now a user parameter (5 mm); dimension k3 is d7 =\n  BuckleDiameter * 2`), and its `note_messages` in plain words for a\n  person (`…; the dimension is d7 = BuckleDiameter * 2`, mitcad#1612: a\n  sketch command's `warnings` and `notes` are the agents', with ids, and\n  `warning_messages` and `note_messages` beside them what the application\n  shows). A parameter that another dimension of the sketch\n  uses as well stays the sketch's: the dimension only gets a parameter of\n  its own. `BuckleDiameter = BuckleDiameter * 2` (the own name on the\n  left) names and sets the own parameter as before, so it is refused as a\n  circular reference, as any parameter's own name in its own expression\n  is (`set_parameter`). A 3D sketch's dimensions follow the same rule in\n  `sketch3d.set_dimension`, with the same result fields (mitcad#1550).\n\n- A driven sketch dimension has a read-only **reference parameter**\n  (mitcad#231): the next free `d<n>`, commented `Sketch1 length (driven)`,\n  kind `reference` in the `parameters` query, owned by the sketch. Its\n  value is what the dimension measures, set each time the sketch solves;\n  its expression is that value as a number. It can be renamed and used in\n  expressions; `set_parameter` with a value, an expression or a unit is\n  refused. `sketch.set_dimension` on the dimension makes it driving, and\n  the reference becomes its model parameter under the same name;\n  `sketch.set_driven` makes a driving dimension's own parameter its\n  reference, keeping the name.\n\n## Commands\n\nA command that brings a warning to a feature that was there before it\nsays so in its result (mitcad#1729): `\"warnings\"` lists each warning such\na feature has now and did not have before the command, as\n`\"<feature's name>: <warning>\"` in timeline order, the text the `feature`\nquery gives (with the names, for agents), and `\"warning_messages\"` says\nthe same in plain words. So `set_parameter`, `suppress_feature`,\n`set_marker`, `undo` and the others tell, for example, that a driven\ndimension split an extruded profile and the extrude kept its region as\nthe pieces (`\"Extrude1: region r{…} found as r{…} + r{…} after a change in\nSketch1\"`), without a look at the timeline; a warning that stays as it\nwas is not repeated, and one that goes brings nothing. In `add_feature`\nand `edit_feature` they come after the feature's own warnings (which are\nwithout its name; no `\"warning_messages\"` there); in a sketch command\nafter its own, in both lists. A feature the command added is left out\n(`add_feature` gives its own, an import reports its items). A command\nwhose `\"warnings\"` say something else (an export's, a count) keeps them\nas they are. In every case each is also a warning among the result's\n`\"notices\"`, with the feature's uid as its `target` and its places.\nTests: `core.model.sketch-refs` (`profile_selection_tests.rs`), `cli.mcp`\n(`mcp-test.py`, with `\"timeline\": \"none\"`).\n\n### Commands > Timeline and parameters\n\n- `add_parameter` and `set_parameter` reject commands containing both\n  `value` and `expression`. `set_parameter` also accepts only `unit`,\n  `comment`, `favorite` or `group`; a unit-only edit keeps the existing expression.\n\n## A parameter's range tried on a copy\n\nThe `parameter_range` query (mitcad#1730) evaluates the design at values\nof one parameter, by default its min and its max ([Parameter\nlimits](commands-2.md#parameter-limits)), without changing the document: each value\nis set with `set_parameter` on a copy of the document that recomputes\nfrom its cached results, and the answer compares the design there with\nthe design at the current value. The document, its undo history, its\nresults and its revision stay as they were. One parameter at a time.\n\n| Query | Fields | Result |\n|---|---|---|\n| `parameter_range` | `parameter` (name); optional `values` (1 to 50 numbers in mm, radians or plain numbers, as `set_parameter`'s `value`) or `steps` (2 to 50 values evenly from its min to its max, both included; 2 when neither is given), `time_limit_s` (1 to 600 seconds for all values together, default 30) | `parameter`; `current` (`value`, `text`, `body_count`, `bodies`, `failed_features`, `feature_warnings`); `values`, one per value: `value`, `text`, then `changed`, `body_count`, `body_count_change`, `bodies` (`uid`, `name`, `volume`, `bbox` {`min`, `max`}, and `volume_change` and `bbox_change` {`min`, `max`} against the same body now, or `new`; `changed`), `removed_bodies` (`uid`, `name`), `failed_features` (`feature`, `name`, `error`, `new` when it does not fail now), `new_warnings` (`feature`, `name`, `warning` as the feature gives it, `message` as a person reads it), `applied`, `applied_text` and `limited` when the limits held the parameter at another value; or `error` when `set_parameter` refused the value; or `timed_out`; `timing_ms` each; `timed_out`, `timing_ms` and `time_limit_s` of the whole query; changes nothing |\n\n- A value is set as `set_parameter`'s `value` sets it: limits that are\n  not strict hold it at the min, the max or the step (`applied`,\n  `limited`), a strict limit refuses it (`error`), and the\n  configurations' rules follow it.\n\n## BUILD: a part's automatic name\n\nA placed BUILD part is named after its designation (`Profile 30x30 B8\nL=1000`, the library's pattern with the part's values; a second part of\nthe same designation `… L=1000 (1)`, as a free component name). The name\nfollows the designation while it is automatic:\n\n- **When:** every command whose step changes what a part's designation is\n  made of: a typed length (`build_edit`'s `length`, Derived Component's\n  Length, Press Pull's Edit Instead on its free end), a bound length that\n  follows its face (the face's part edited), an along-edge member's edge or\n  offsets (or the face it lies on moving), a length formula's parameters\n  (`set_parameter`), a row or the options (`build_edit`'s `config`,\n  `parameters`). The part takes the new designation, made unique among the\n  components (when two parts trade designations in one step, each takes\n  the plain name the other leaves).\n\n## Parameter groups\n\n- **A parameter is in at most one group.** `add_parameter` takes `group`\n  (in the same undo step; the group is made when it does not exist), and\n  `set_parameter`'s `group` moves a parameter (`\"\"` takes it out of its\n  group). `set_parameter_group` moves several in one undo step\n  (`{\"cmd\": \"set_parameter_group\", \"names\": [\"width\", \"depth\"], \"group\":\n  \"Cabinet\"}`, `Move 2 Parameters to Group Cabinet`). Only user\n  parameters have groups: a dimension's or a feature's parameter is\n  refused (`d1 is not a user parameter: only user parameters go in\n  groups`). A parameter that is deleted, or that a feature adopts, leaves\n  its group; a renamed one keeps it.\n\n## Refused expressions in words\n\nA parameter command refused for its expression or a limit (`add_parameter`,\n`set_parameter`: a syntax error, a name that is no parameter, a value of\nanother kind, a division by zero) says what is wrong and where in words,\nwithout the parser's byte offset and without a `parameter X:` before it;\nthe model's own text, with the offset, is the agents' detail, in the\nrefusal's last line ([Errors: message, places and\ndetail](commands-2.md#errors-message-places-and-detail)):\n\n```json\n{\"cmd\": \"add_parameter\", \"name\": \"cabinet_lenght\", \"expression\": \"table_lenght+sheet_thickness\", \"unit\": \"mm\"}\n```\n\n## Parameters in drawings' texts\n\nCode: `core/model/src/drawing/parameter_text.rs` (`fill_references`,\n`references`, `rename_references`, `Drawing::rename_parameter`, called\nfrom `Document::apply_inner` with the configurations' renames),\n`DrawingTemplatesOps::parameter_text`, `with_parameters` and\n`missing_title_parameters` and the title block's `param:` names\n(`core/model-api/src/drawing_templates.rs`), the notes and texts laid out\nwith their values in `annotate_sheet` (`drawing_annotations.rs`) and the\ntitle block's warning in `draw_sheet` (`drawings.rs`). Tests:\n`core.model.drawing` (`core/model-tests/drawing/src/parameter_reference_tests.rs`):\na text note, a leader note, a text in a view and a title block field show\na number with its unit, an angle in degrees and a text parameter, follow\n`set_parameter` on the sheet and in the PDF, SVG, DXF and DWG files and a\nrename; two drawings follow their own parameters and keep them through\nsaving and opening; a template saved with references opens in a design\nthat lacks one, shows it as written with the warning and can be edited;\nand the reading rules in `parameter_text.rs`'s own tests.\n\n### Configurations: options, rows and rules > The table\n\n`configurations` in the design file and in `set_configurations`:\n\n- **The row of a combination.** The row whose option values the\n  parameters have (all its values in a table without options) is the\n  combination's row; it gives the designation, the part\n  number and the supplier URL. Any other combination of an open table\n  takes the library's designation pattern with the option values in\n  braces (`ISO 4762 M{Size}x{Length}`: a text option's text, a number\n  option's number in its unit without the unit, `16`), as BUILD writes\n  `{L}`. A closed table refuses a combination that is no row, and a\n  command that chooses its options (`configure`, `set_parameter` of an\n  option, the cascade) also sets the row's other `parameters`, except\n  those the command sets itself.\n\n### Configurations: options, rows and rules > Allowed values\n\n- `add_parameter` and `set_parameter` take `values` as a list of\n  expression texts or numbers (in the parameter's unit); `null` or `[]`\n  removes it in `set_parameter`. The `parameters` query's `limits` has\n  `values` (as written, or null), `values_value` (evaluated: mm or rad for\n  a number, the texts for a text) and `values_text` (`[\"300 mm\", …]`).\n  The design file stores `values` with the parameter; undo, copies and\n  renames treat it as the other limits; the parameters CSV has a `values`\n  column (the list as a JSON array of expression texts, `[\"300\n  mm\",\"500 mm\"]`; empty for none).\n\n### Configurations: options, rows and rules > The cascade\n\nAfter every change of parameters (`set_parameter`, `apply_configuration`,\n`configure`, the parameters CSV import, `set_configurations`, and so MCP\nand the CLI, which send those commands), the model goes through the\noptions in order:\n\n1. An option keeps its value when it is allowed.\n\n2. Otherwise it **moves**: a number with a range to the nearest allowed\n   value by the step rule of [Parameter limits](#parameter-limits); a list\n   to the nearest listed value (a number), else to the default row's value\n   when it is allowed, else to the first allowed value; a single allowed\n   value is chosen by itself.\n\n3. An option the change itself set, an option before the first of those\n   (only the later options move; all may when the change set no option),\n   and a driven option, is never moved.\n\n`set_parameter`, `apply_configuration` and `import_parameters_csv` add\n`moves` to their answers (left out when empty for the first and the\nlast). Rust: `Document::configuration_moves()` gives the moves of the\nlast command.\n\n### Configurations: options, rows and rules > Commands and queries\n\nA **value** in `configure` and in the `configure` query is a text\noption's text (`\"Black\"`), or for a number option a number in mm or rad\n(as `set_parameter`'s `value`) or a constant expression (`\"800 mm\"`);\n`configure` writes the constant (`'Black'`, `800 mm`). An expression with\nparameter references, a driven option and a parameter that is no option\nare refused.\n\nTests: `core/model-tests/api/src/configurations_tests.rs` (`values` on\nnumbers and texts with save, load, undo, renames and the CSV; the\n`configure` query on list, range and driven options; `configure`; open\nand closed tables; an old table opened and written new; the design\nnote's rules and moves, opposite rules, an empty intersection, refusals\nof `set_parameter`, driven options and the CSV, renames and deletes,\nCheck Rules), `expr::limits::tests` (snapping to the allowed values),\n`library::tests` (the designation of a combination that is no row),\n`core/model-tests/links/src/library_tests.rs` (old tables through\n`set_configurations` and library parts).\n\n## Options of inserted components\n\n- **The source's rules hold.** A **bound** value (its expression names\n  this design's parameters, or it is one) is never moved; a **constant**\n  is. The cascade runs when the options are set (insert,\n  `set_component_parameters`, `update_library_parts`, `update_links`):\n  the constants it moves are written into the part and listed in `moves`\n  (`option`, `from`, `to`, `from_expression`, `to_expression`, `rule`,\n  `text`: `Length 1500 mm → 1000 mm: Black is short`). When a bound value\n  breaks a rule, the part fails with the rule (`the rule Black is short:\n  …`): the component has the error status of a failed feature, the answers\n  give it as `refused` (`rule`, `message`, `text`), and the design's own\n  change (`set_parameter` of the bound parameter) goes through. A constant\n  that a later change of a bound value no longer allows is moved in the\n  evaluation, with a warning on the part.\n\n## Configurations and tables\n\n**Option values from a column.** A parameter's `values` limit\n([Allowed values](#allowed-values)) can be a table column instead of a\nlist: `\"values\": \"Screws.Size\"` in `add_parameter`, `set_parameter`, the\n`parameters` query and the design file (which also reads the list of that\none entry, `[\"Screws.Size\"]`; a column is a whole list, never mixed with\nlisted values).\n\n## Parameter limits\n\n`add_parameter` and `set_parameter` take `min`, `max` and `step` as an\nexpression text or a number (in the parameter's unit), `null` or `\"\"`\nremoving one in `set_parameter`, and `strict` as a boolean; fields left out\nkeep what the parameter has. `set_parameter` with limits and an\n`expression` (or `value`, `unit`) changes them in one undo step (`Change\nLimits of Width`), so that a new expression is checked against the new\nlimits; the same limits and expression again are no command.\n\n## Text parameters\n\n- **Commands.** `add_parameter` with a text expression and no `unit` makes\n  a text parameter (`{\"cmd\": \"add_parameter\", \"name\": \"Label\",\n  \"expression\": \"'6qt'\"}`), as does `\"unit\": \"Text\"`. `set_parameter` with\n  `unit` `Text` makes a parameter a text one (its expression must give a\n  text), and another unit a number again; a parameter a sketch text\n  follows keeps its unit (`… Sketch1 uses it as a text`). A text\n  parameter has no limits: `min`, `max` or `step` for one is refused (\"a\n  text parameter has no minimum, maximum or step\").\n\n## Formula assistance\n\nThe editor's templates are ordinary expression text. Limits continue to use\n`set_parameter` with `min`, `max`, `step` and `strict`; setting a formula and its\nlimits together remains one undoable parameter command.\n",
+    "truncated": false
+  }
+]

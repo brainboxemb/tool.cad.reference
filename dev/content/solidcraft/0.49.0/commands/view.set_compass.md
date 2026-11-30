@@ -121,6 +121,7 @@ view: the id of an open 3D view; on: whether its compass is visible → view, on
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.set_compass.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.set_compass.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.set_compass.md) | added | not compared |

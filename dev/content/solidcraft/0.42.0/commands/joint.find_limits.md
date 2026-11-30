@@ -555,6 +555,7 @@ joint: id|name; index? (one value; default every value); refine?, step?, occurre
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/joint.find_limits.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/joint.find_limits.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/joint.find_limits.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/joint.find_limits.md) | unchanged | output: modified |

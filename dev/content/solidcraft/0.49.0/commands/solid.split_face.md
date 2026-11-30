@@ -731,6 +731,7 @@ faces: [[x,y,z] points on the faces to split, or face names from model.faces]; b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.split_face.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.split_face.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.split_face.md) | unchanged | output: modified |

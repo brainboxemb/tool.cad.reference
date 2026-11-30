@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_signed",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes a horizontal or vertical distance signed (b - a) or not; the point stays. Its reference: model_reference {\"command\": \"sketch.set_signed\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_signed",
+          "dimension": "k3",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_signed"
+        },
+        "dimension": {
+          "description": "The dimension (k<n>)",
+          "type": "string"
+        },
+        "signed": {
+          "default": true,
+          "description": "Signed",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension"
+      ],
+      "title": "sketch.set_signed",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_signed` | `dimension` (a `horizontal_distance` or `vertical_distance`), `signed` (default true) | the point stays where it is: a driving value is negated where `b` lies on the negative side (see [Signed point dimensions](commands-2.md#signed-point-dimensions)) |\n\n## Signed point dimensions\n\n`sketch.set_signed` switches an existing horizontal or vertical distance\nbetween signed and unsigned (mitcad#409), one undo step `Change Dimension\nin Sketch1`, keeping the point where it is:\n\n```json\n{\"cmd\": \"sketch.set_signed\", \"sketch\": \"F1\", \"dimension\": \"k4\", \"signed\": true}\n```\n\n- Where `b` lies on the positive side of `a` (or level with it), the\n  value stays as it is. Where it lies on the negative side, a driving\n  value is negated: a value without parameters as a number (30 becomes\n  -30), an expression as `-(…)` (`r * 0.6` becomes `-(r * 0.6)`; one\n  that is `-(…)` already loses it instead, so switching back and forth\n  does not nest), and a dimension that uses another parameter by name\n  gets an expression of its own (`w` becomes `-w`).\n\n- A driven dimension only measures the other way.\n\n- Other dimension types are refused (`dimension k3 is a length, not a\n  horizontal or vertical distance`); switching to what it is already\n  changes nothing.\n",
+    "truncated": false
+  }
+]

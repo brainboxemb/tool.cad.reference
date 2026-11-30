@@ -425,6 +425,7 @@ id: SURF-*; body_index and body_name from render.scene; origin?:[0,0,0]; plane?:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.library.surface.prepare.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.library.surface.prepare.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/render.library.surface.prepare.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

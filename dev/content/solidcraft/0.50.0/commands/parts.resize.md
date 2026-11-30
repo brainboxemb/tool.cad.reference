@@ -182,6 +182,7 @@ component: id|name of an inserted part; size?; length? — rebuilds it (joints k
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/parts.resize.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/parts.resize.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/parts.resize.md) | unchanged | output: modified |

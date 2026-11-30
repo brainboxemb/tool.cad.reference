@@ -173,6 +173,7 @@ name, before | after: another user parameter; the user parameter is listed just 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/parameters.move.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/parameters.move.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/parameters.move.md) | unchanged | output: modified |

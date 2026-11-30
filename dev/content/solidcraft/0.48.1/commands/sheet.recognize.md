@@ -591,6 +591,7 @@ body (sheet metal already: a shell, a plate, an imported part, of one even thick
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sheet.recognize.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sheet.recognize.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sheet.recognize.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

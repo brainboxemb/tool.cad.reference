@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.project_again",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Projects anew a linked projection that stopped following its source. Its reference: model_reference {\"command\": \"sketch.project_again\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.project_again",
+          "sketch": "F2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.project_again"
+        },
+        "projection": {
+          "description": "Its index, an entity of it (c4) or its source's name; all that do not follow when left out",
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "successor": {
+          "description": "For one whose source edge is gone: one of its candidates",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch"
+      ],
+      "title": "sketch.project_again",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.project_again` | `projection` (optional: its index in the sketch's `projections`, an entity of it such as `\"c4\"`, or its source's name; all the sketch's linked projections that do not follow when left out), `successor` (optional, mitcad#1784: for one whose source edge is gone, one of its `candidates`, the edge on its curve that took its place, which becomes its source; the projection with that candidate when `projection` is left out) | as other edits, and `again` (one per projection: `{\"source\", \"carried\": [{\"from\", \"to\"}], \"kept\": [{\"entity\", \"held_by\"}], \"left\": [constraints and dimensions]}`: the old entities and the new ones that took their place, the old ones kept as construction references with the constraints, dimensions, patterns, offsets, texts and curves that hold them, and the constraints and dimensions that stay on them) and `warnings` (what was kept and why, curves the same as another projection's, regions later features use that change their names); undo step `Project Again in Sketch1`; refused for a projection that follows its source and for one whose source is gone (one with `candidates` asks for a `successor`); see [Project Again](#project-again) (mitcad#1303) |\n\n### Sketch commands > Project Again\n\n`sketch.project_again` (mitcad#1303, `sketch/again.rs`) repairs a linked\nprojection that did not follow its source at the last evaluation: one\nthat kept its geometry (`kept`: its curves no longer match the source's)\nor has entities that found nothing like them (`unfollowed`) or that match\nnothing of the source (`stale`). Its source must be there (a `lost` one\nis for [Clean Up Stale Projections](#clean-up-stale-projections)). The\nprojection is made anew from the source's curves as that evaluation found\nthem, as `sketch.project` makes it (joined to the other projections of the\nsame body, `by_geometry` from then on), and what the sketch tied to its\nold entities goes with them where that is unambiguous:\n\n- the old outline is laid over the new one (its bounds moved and scaled\n  onto the new outline's), so that an outline that moved or was resized\n  covers itself;\n\n- an old curve goes to the new curve of its kind (a circle and an arc\n  count as one kind) that covers the most of it: the new curves nearest to\n  more than half of 17 points along it, new curves on one line or one\n  circle counted together (an arc split in two goes to its larger piece);\n  a curve no new one covers so goes nowhere;\n\n- a point of such a curve goes to the new curve's point in the same role\n  (a line's end, either way round; an arc's centre and ends), another\n  point to the new point nearest to where it lies; each only within a\n  tenth of the new outline's size, and the nearest only when no other new\n  point is within twice its distance;\n\n- a constraint or dimension on them moves with them when every one of its\n  entities of the projection moves (one that needs an arc's ends or length,\n  as Arc Length or Midpoint, stays off an arc that became a circle), and so\n  do the ends of the user's curves on its points and an offset whose\n  curves all go one to one to curves of their kind; constraints that then\n  say nothing (two arcs Equal that became one circle) go;\n\n- a new entity that takes the place of old ones takes the lowest of their\n  ids, so that the regions keep their names where their outline is the\n  same; a region whose name changes and that a later feature uses is a\n  warning;\n\n- the old entities go; one that something still needs (a constraint or a\n  dimension that did not move, a pattern, an offset or a text, a curve of\n  the user's ending on a point that did not move) stays outside the\n  projection, a curve as a construction reference, listed in `kept` with\n  what holds it, so that nothing is dropped silently; points the\n  projection shares with another projection stay as they are;\n\n- the whole is one undo step; the sketch must solve after it, or it is\n  refused.\n\n### Sketch commands > A source edge merged or split\n\nWith none, or with several that leave its used points no one place, it\nkeeps its last geometry and warns as before (`lost`), and the sketch query\nlists the edges that could have taken its place (`candidates`).\n`sketch.project_again` with one of them as `successor` makes that edge the\nprojection's source and projects it again from it, as Project Again\nprojects one; without it Project Again refuses such a projection and asks\nfor one. The sketch query describes each candidate for a list a person\nreads (`candidate_curves`, one per name in `candidates`, mitcad#1794):\n`{\"type\", \"length\", \"radius\"}`, its curve of the projection's kind as\nprojected onto the sketch's plane (`line`, `arc` or `circle`; `radius`\nfor an arc or a circle; lengths in mm). The application's Project Again\noffers them so (mitcad#1794, `app/COMMANDS.md`): a row per candidate that\nsays in words which edge it is, the edge painted while the pointer is\nover its row, the chosen one the `successor`.\n",
+    "truncated": false
+  }
+]

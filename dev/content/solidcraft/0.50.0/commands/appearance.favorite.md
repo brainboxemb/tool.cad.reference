@@ -389,6 +389,7 @@ look: appearance.assign look keys (appearance, or color/name/opacity/pbr); favor
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/appearance.favorite.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/appearance.favorite.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/appearance.favorite.md) | metadata changed | input: introduced, output: introduced |

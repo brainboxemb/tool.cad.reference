@@ -264,6 +264,7 @@ component?: id or name (default: every linked component); components?: a list of
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.update_links.md) | metadata changed | unchanged |
 | 0.50.0 (current) | metadata changed | unchanged |
 | [0.49.0](../../0.49.0/commands/component.update_links.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/component.update_links.md) | unchanged | output: modified |

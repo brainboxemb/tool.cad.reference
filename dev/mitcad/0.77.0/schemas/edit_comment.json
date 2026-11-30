@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes a comment's text. Result: changed. Its reference: model_reference {\"command\": \"edit_comment\"}.",
+  "examples": [
+    {
+      "cmd": "edit_comment",
+      "id": "C1",
+      "text": "Make this wall 4 mm"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_comment"
+    },
+    "id": {
+      "description": "The comment (C3)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "text": {
+      "description": "Its new text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "id",
+    "text"
+  ],
+  "title": "edit_comment",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -366,6 +366,7 @@ the Insert Part dialog's command (same as parts.insert): family, size, length?, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/parts.fastener.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/parts.fastener.md) | unchanged | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/parts.fastener.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/parts.fastener.md) | unchanged | output: modified |

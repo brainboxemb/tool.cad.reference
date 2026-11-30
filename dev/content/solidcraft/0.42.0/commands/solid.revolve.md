@@ -1239,6 +1239,7 @@ axis: sketch line id | x | y (sketch axes) | X|Y|Z (world) | {type: world, axis:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.revolve.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.revolve.md) | unchanged | input: modified |
 | [0.49.0](../../0.49.0/commands/solid.revolve.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.revolve.md) | unchanged | output: modified |

@@ -511,6 +511,7 @@ path | data (base64 PNG or JPEG); plane?: XY|XZ|YZ|{face: [x,y,z]}|… (default 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/canvas.insert.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/canvas.insert.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/canvas.insert.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/canvas.insert.md) | metadata changed | input: modified, output: modified |

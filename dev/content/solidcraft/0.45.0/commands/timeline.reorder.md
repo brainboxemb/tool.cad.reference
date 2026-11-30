@@ -249,6 +249,7 @@ feature: id|name, position: its new index, active?: bool (true = it ends up befo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/timeline.reorder.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/timeline.reorder.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/timeline.reorder.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/timeline.reorder.md) | unchanged | output: modified |

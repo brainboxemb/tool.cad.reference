@@ -534,6 +534,7 @@ path: .ply, .pcd, .e57, .xyz, .pts or .asc file (its points join the design as a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/pointcloud.insert.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/pointcloud.insert.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/pointcloud.insert.md) | metadata changed | input: modified, output: modified |

@@ -195,6 +195,7 @@ preset: performance|quality → preset, enabled, display_quality, supersampling,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.graphics_preset.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.graphics_preset.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.graphics_preset.md) | unchanged | output: modified |

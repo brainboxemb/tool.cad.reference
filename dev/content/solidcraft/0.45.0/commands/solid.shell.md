@@ -46,6 +46,7 @@ faces: [[x,y,z] points on the faces to remove, or face names from model.faces; n
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.shell.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.shell.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.shell.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.shell.md) | unchanged | input: introduced, output: introduced |

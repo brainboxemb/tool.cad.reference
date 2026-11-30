@@ -1192,6 +1192,7 @@ name?, export_frame?: bool (robot exports write it as a frame of its own), occur
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/joint.origin.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/joint.origin.md) | unchanged | unchanged |
 | 0.49.0 (current) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/joint.origin.md) | unchanged | input: modified, output: modified |

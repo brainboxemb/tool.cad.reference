@@ -298,6 +298,7 @@ path (a design file name, .sc as a rule; one that opens as another kind of file,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.save_as.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.save_as.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/file.save_as.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/file.save_as.md) | metadata changed | output: modified |

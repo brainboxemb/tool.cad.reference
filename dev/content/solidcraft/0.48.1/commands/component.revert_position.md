@@ -150,6 +150,7 @@ occurrences?: [ids] (default all); drops selected pending occurrence moves; with
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.revert_position.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/component.revert_position.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/component.revert_position.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

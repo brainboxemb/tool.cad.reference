@@ -320,6 +320,7 @@ entities: [curve, point or constraint ids]; preserve_projection_link?: bool (def
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.delete.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/sketch.delete.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.delete.md) | unchanged | output: modified |

@@ -188,6 +188,7 @@ Leaves the sketch without keeping what changed since it was created or opened fo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.cancel.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.cancel.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.cancel.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

@@ -1,0 +1,214 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "parameters",
+  "referenceKind": "command",
+  "referenceVersion": "0.52.0",
+  "title": "parameters.import",
+  "type": "reference",
+  "url": "/solidcraft/0.52.0/commands/parameters.import.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.52.0/commands/parameters.import.json) · [Exact engine.describe JSON](../../../../solidcraft/0.52.0/describe/parameters.import.json)
+
+## Input JSON Schema
+
+What \`parameters.import\` takes, as the handler reads it: see \[\`ParamImportParams\`\].
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | No | A file to read the table from, in the same forms. Read when \`text\` isn't given. |  |
+| ` text ` | ` string ` | No | The table as text: CSV with a header (\`name\`, \`expression\`, and optionally \`unit\` and \`comment\`), or JSON \`\[\{name, expression, unit?, comment?\}\]\`. When given, \`path\` isn't read. |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    {
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  ],
+  "description": "What `parameters.import` takes, as the handler reads it: see [`ParamImportParams`].",
+  "properties": {
+    "path": {
+      "description": "A file to read the table from, in the same forms. Read when `text` isn't given.",
+      "type": "string"
+    },
+    "text": {
+      "description": "The table as text: CSV with a header (`name`, `expression`, and optionally `unit` and\n`comment`), or JSON `[{name, expression, unit?, comment?}]`. When given, `path` isn't\nread.",
+      "type": "string"
+    }
+  },
+  "title": "ParamImportParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`parameters.import\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` errors ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes | The features that failed to rebuild with them. |  |
+| ` imported ` | ` array ` of (` string `) | Yes | The names of the parameters added, in order. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` errors `
+
+- ` Array item ` — [` FailedFeature `](#output-json-schema-type-failedfeature)
+
+### Structure: ` imported `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### Output JSON Schema type FailedFeature
+
+` object `
+
+A feature that failed to rebuild: its name and error.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it failed. |  |
+| ` feature ` | ` string ` | Yes | The feature's name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FailedFeature": {
+      "description": "A feature that failed to rebuild: its name and error.",
+      "properties": {
+        "error": {
+          "description": "Why it failed.",
+          "type": "string"
+        },
+        "feature": {
+          "description": "The feature's name.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "error"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `parameters.import` returns.",
+  "properties": {
+    "errors": {
+      "description": "The features that failed to rebuild with them.",
+      "items": {
+        "$ref": "#/$defs/FailedFeature"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "imported": {
+      "description": "The names of the parameters added, in order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "imported",
+    "errors"
+  ],
+  "title": "ParamImportResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+text: CSV (header with name, expression, unit?, comment?) or JSON [{name, expression, unit?, comment?}] | path; all or nothing
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "import",
+  "id": "parameters.import",
+  "label": "Import Parameters",
+  "panel": "",
+  "params": "text: CSV (header with name, expression, unit?, comment?) or JSON [{name, expression, unit?, comment?}] | path; all or nothing",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.52.0 (current) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/parameters.import.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/parameters.import.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/parameters.import.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/parameters.import.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/parameters.import.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/parameters.import.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.
