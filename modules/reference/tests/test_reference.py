@@ -123,11 +123,13 @@ class ReferenceTests(unittest.TestCase):
             ):
                 catalog = (a / f"content/{backend}/{version}/_index.md").read_text()
                 self.assertIn("/tree/" + commit, catalog)
-            for backend, version, record in (
-                ("solidcraft", "0.50.0", "describe/solid.box.json"),
-                ("mitcad", "0.70.0", "features/box.json"),
+            for backend, version, topic, record in (
+                ("solidcraft", "0.50.0", "box-dimensions", "describe/solid.box.json"),
+                ("mitcad", "0.70.0", "box-dimensions", "features/box.json"),
+                ("solidcraft", "0.52.0", "sketch-to-solid", "describe/solid.extrude.json"),
+                ("mitcad", "0.77.0", "sketch-to-solid", "features/extrude.json"),
             ):
-                name = f"{version}-box-dimensions.md"
+                name = f"{version}-{topic}.md"
                 overview = (a / f"content/{backend}/_index.md").read_text()
                 self.assertIn("## Engineering reference", overview)
                 self.assertIn(f"(research/{name})", overview)
