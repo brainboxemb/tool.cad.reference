@@ -73,6 +73,24 @@ class ReferenceTests(unittest.TestCase):
             mitcad = (a / "content/mitcad/_index.md").read_text()
             self.assertIn("[0.70.0](0.70.0/_index.md) | 345 / 343 | 177 | 118 | 10 | Baseline", mitcad)
             self.assertIn("[0.70.0](mitcad/0.70.0/_index.md)", (a / "content/_index.md").read_text())
+            solid = (a / "content/solidcraft/_index.md").read_text()
+            for body, native, official in (
+                (solid, "solidcraft-cli commands", "https://docs.solidcraft.io/reference/commands.html"),
+                (mitcad, "mitcad://reference/commands", "https://github.com/mitcad/Mitcad/blob/main/docs/mcp.md"),
+            ):
+                self.assertIn("## Where does this information come from?", body)
+                self.assertIn(native, body)
+                self.assertIn(official, body)
+                self.assertIn("may describe a newer release", body)
+                self.assertLess(body.index("| Version |"), body.index("## Where does this information come from?"))
+            self.assertIn("engine.describe", solid)
+            self.assertIn("model_reference", mitcad)
+            for backend, version, commit in (
+                ("solidcraft", "0.50.0", "eeb366c2ff276987a15c043d63b9072b58274703"),
+                ("mitcad", "0.70.0", "806a4210126ab977ba678708dd476496ddbd2968"),
+            ):
+                catalog = (a / f"content/{backend}/{version}/_index.md").read_text()
+                self.assertIn("/tree/" + commit, catalog)
             self.assertEqual(len(list((a / "content/solidcraft/0.50.0/commands").glob("*.md"))), 930)
             self.assertEqual(len(list((a / "content/mitcad/0.70.0/features").glob("*.md"))), 118)
             doc = a / "content/solidcraft/0.50.0/commands/solid.box.md"

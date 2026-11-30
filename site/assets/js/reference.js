@@ -245,18 +245,25 @@
     }
     for (const table of body.querySelectorAll('table')) {
       const labels = [...table.querySelectorAll('th')].map(th => th.textContent.trim());
-      if (labels.join('|') === 'Field|Type|Required here|Description / constraints') {
+      const separate = labels.join('|') === 'Field|Type|Required here|Description|Constraints';
+      if (separate || labels.join('|') === 'Field|Type|Required here|Description / constraints') {
         for (const row of table.querySelectorAll('tbody tr')) {
           const cells = row.cells;
-          if (cells.length !== 4) continue;
+          if (cells.length !== (separate ? 5 : 4)) continue;
           const badge = document.createElement('span');
           const required = cells[2].textContent.trim() === 'Yes';
           badge.className = required ? 'required-badge' : 'optional-badge';
-          badge.textContent = required ? 'Required' : 'Not required here';
+          badge.textContent = required ? 'Required' : 'Optional';
+          badge.title = required ? 'Required in this object' : 'Not required in this object';
           cells[0].append(document.createElement('br'), badge);
+          if (separate) {
+            cells[4].classList.add('field-constraints');
+            if (!cells[4].textContent.trim()) cells[4].classList.add('field-constraints-empty');
+          }
           cells[2].remove();
         }
         table.querySelector('thead tr').cells[2].remove();
+        if (separate) table.classList.add('field-table-separated');
         wrapTable(table, 'field-table');
       } else wrapTable(table, 'reference-table');
     }
