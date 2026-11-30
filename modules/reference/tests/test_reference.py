@@ -91,6 +91,21 @@ class ReferenceTests(unittest.TestCase):
             ):
                 catalog = (a / f"content/{backend}/{version}/_index.md").read_text()
                 self.assertIn("/tree/" + commit, catalog)
+            for backend, version, record in (
+                ("solidcraft", "0.50.0", "describe/solid.box.json"),
+                ("mitcad", "0.70.0", "features/box.json"),
+            ):
+                name = f"{version}-box-dimensions.md"
+                overview = (a / f"content/{backend}/_index.md").read_text()
+                self.assertIn("## Engineering reference", overview)
+                self.assertIn(f"(research/{name})", overview)
+                research = a / f"content/{backend}/research/{name}"
+                metadata, end = json.JSONDecoder().raw_decode(research.read_text())
+                self.assertEqual(metadata["referenceVersion"], version)
+                self.assertEqual(metadata["referenceKind"], "research")
+                self.assertIn("## Interpretation and limitations", research.read_text()[end:])
+                self.assertIn(f"(../../../{backend}/{version}/{record})", research.read_text()[end:])
+                self.assertTrue((research.parent / f"../../../{backend}/{version}/{record}").resolve().is_file())
             self.assertEqual(len(list((a / "content/solidcraft/0.50.0/commands").glob("*.md"))), 930)
             self.assertEqual(len(list((a / "content/mitcad/0.70.0/features").glob("*.md"))), 118)
             doc = a / "content/solidcraft/0.50.0/commands/solid.box.md"

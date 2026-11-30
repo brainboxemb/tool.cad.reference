@@ -107,4 +107,4 @@ def build(source: Path, out: Path) -> None:
         lines.append("")
     lines.extend(["## Developer documentation", "", "[Generated Markdown reference](content/_index.md)", ""])
     (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    generate_content(out)
+    generate_content(out, source)
