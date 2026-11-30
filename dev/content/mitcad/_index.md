@@ -17,6 +17,7 @@ Native headless MCP coverage; changes count commands, queries, features and MCP 
 Version-scoped research notes. Read each note's scope and limitations; native API declarations are not runtime verification.
 
 - [Box placement and length expressions — Mitcad 0.70.0](research/0.70.0-box-dimensions.md)
+- [Sketch-to-solid profile selection — Mitcad 0.77.0](research/0.77.0-sketch-to-solid.md)
 
 ## Where does this information come from?
 
