@@ -14,11 +14,11 @@
 
 Set what a body, or every body of a component, looks like to a simulator.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` shape ` | ` string ` | Yes | \`auto\` (the export decides), \`mesh\`, \`box\`, \`cylinder\`, \`sphere\` or \`none\`. |
-| ` body ` | ` string \| null ` | No | The body, by name. Give this or \`component\`. default: ` null ` |
-| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component whose bodies to set, by id or name. Give this or \`body\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` shape ` | ` string ` | Yes | \`auto\` (the export decides), \`mesh\`, \`box\`, \`cylinder\`, \`sphere\` or \`none\`. |  |
+| ` body ` | ` string \| null ` | No | The body, by name. Give this or \`component\`. | default: ` null ` |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component whose bodies to set, by id or name. Give this or \`body\`. |  |
 
 
 ### Structure: ` component `
@@ -90,12 +90,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`body.collision\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies set. |
-| ` shape ` | ` string ` | Yes | The shape they now have. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies set. |  |
+| ` shape ` | ` string ` | Yes | The shape they now have. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

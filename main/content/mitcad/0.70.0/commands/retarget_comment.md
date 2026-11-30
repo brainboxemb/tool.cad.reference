@@ -20,11 +20,11 @@ Comments
 
 Pins a comment to another target. Result: changed. Its reference: model\_reference \{"command": "retarget\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "retarget_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
-| ` target ` | ` object ` | Yes | What the comment is pinned to: \{"feature"\}, \{"body"\} with face, edge or vertex, \{"sketch"\} with curve, point, constraint or dimension, \{"parameter"\}, \{"at": \[x, y, z\]\} (mm in its component's coordinates) with component, or \{"design": true\} (the whole design, also an empty one); occurrence places a body or a point's component |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "retarget_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
+| ` target ` | ` object ` | Yes | What the comment is pinned to: \{"feature"\}, \{"body"\} with face, edge or vertex, \{"sketch"\} with curve, point, constraint or dimension, \{"parameter"\}, \{"at": \[x, y, z\]\} (mm in its component's coordinates) with component, or \{"design": true\} (the whole design, also an empty one); occurrence places a body or a point's component |  |
 
 
 ### Structure: ` target `

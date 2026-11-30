@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The app's saved layout names.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` layouts ` | ` array ` of (` string `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` layouts ` | ` array ` of (` string `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` layouts `

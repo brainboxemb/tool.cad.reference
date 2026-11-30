@@ -14,10 +14,10 @@
 
 List the components as a tree: each with its bodies, features, sketches, construction planes, placements and children, the active component and the pending moves. The design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` boolean \| null ` | No | With \`compact\`: body names, not their count. Read only with \`compact: true\`. Default: \`false\`. default: ` null ` |
-| ` compact ` | ` boolean \| null ` | No | Counts of bodies, features, sketches and construction planes instead of their names; placements leave out identity transforms; children as occurrence ids. Default: \`false\`. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` boolean \| null ` | No | With \`compact\`: body names, not their count. Read only with \`compact: true\`. Default: \`false\`. | default: ` null ` |
+| ` compact ` | ` boolean \| null ` | No | Counts of bodies, features, sketches and construction planes instead of their names; placements leave out identity transforms; children as occurrence ids. Default: \`false\`. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,12 +56,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.list\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` integer ` | Yes | The active component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` components ` | ` array ` of ([` ComponentNode `](#output-json-schema-type-componentnode)) | Yes | The design and its components. |
-| ` pending_moves ` | ` array ` of (` integer `) | Yes | The occurrences with a move not captured yet, by id. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` integer ` | Yes | The active component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` components ` | ` array ` of ([` ComponentNode `](#output-json-schema-type-componentnode)) | Yes | The design and its components. |  |
+| ` pending_moves ` | ` array ` of (` integer `) | Yes | The occurrences with a move not captured yet, by id. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` components `
@@ -93,13 +93,13 @@ A placement in a component's \`children\`: in full, or with \`compact\` its id.
 
 A placement as \`compact\` \`component.list\` shows it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` grounded ` | ` boolean ` | Yes | Whether it is grounded. |
-| ` id ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` parent ` | ` integer ` | Yes | The component it sits in, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` transform ` | ` array \| null ` | No | Its placement in its parent, as a 4×4 matrix; left out when it is the identity. minItems: ` 4 `; maxItems: ` 4 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` grounded ` | ` boolean ` | Yes | Whether it is grounded. |  |
+| ` id ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` parent ` | ` integer ` | Yes | The component it sits in, by id (0 is the design). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` transform ` | ` array \| null ` | No | Its placement in its parent, as a 4×4 matrix; left out when it is the identity. | minItems: ` 4 `; maxItems: ` 4 ` |
 
 
 #### Output JSON Schema type ComponentNode
@@ -108,17 +108,17 @@ A placement as \`compact\` \`component.list\` shows it.
 
 One component of \`component.list\`; the design itself is the first, with id 0.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its bodies by name; with \`compact\` their count unless \`bodies\` is true. |
-| ` children ` | ` array ` of ([` ChildEntry `](#output-json-schema-type-childentry)) | Yes | The placements it holds. |
-| ` construction ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its construction planes, by name; with \`compact\` their count. |
-| ` features ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its features other than sketches and construction planes, by name; with \`compact\` their count. |
-| ` id ` | ` integer ` | Yes | The component, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` occurrences ` | ` array ` of ([` PlacementEntry `](#output-json-schema-type-placemententry)) | Yes | Where it is placed. |
-| ` parent ` | ` integer \| null ` | Yes | The component it is in; null for the design. minimum: ` 0 `; format: ` "uint64" ` |
-| ` sketches ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its sketches, by name; with \`compact\` their count. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its bodies by name; with \`compact\` their count unless \`bodies\` is true. |  |
+| ` children ` | ` array ` of ([` ChildEntry `](#output-json-schema-type-childentry)) | Yes | The placements it holds. |  |
+| ` construction ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its construction planes, by name; with \`compact\` their count. |  |
+| ` features ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its features other than sketches and construction planes, by name; with \`compact\` their count. |  |
+| ` id ` | ` integer ` | Yes | The component, by id (0 is the design). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` occurrences ` | ` array ` of ([` PlacementEntry `](#output-json-schema-type-placemententry)) | Yes | Where it is placed. |  |
+| ` parent ` | ` integer \| null ` | Yes | The component it is in; null for the design. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketches ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its sketches, by name; with \`compact\` their count. |  |
 
 
 #### Output JSON Schema type NamesOrCount
@@ -146,14 +146,14 @@ A placement in a component's \`occurrences\`: in full, or compact.
 
 A placement as \`component.list\` shows it, in full.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component it places, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` grounded ` | ` boolean ` | Yes | Whether it is grounded. |
-| ` id ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` parent ` | ` integer ` | Yes | The component it sits in, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent, as a 4×4 matrix. minItems: ` 4 `; maxItems: ` 4 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component it places, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` grounded ` | ` boolean ` | Yes | Whether it is grounded. |  |
+| ` id ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` parent ` | ` integer ` | Yes | The component it sits in, by id (0 is the design). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent, as a 4×4 matrix. | minItems: ` 4 `; maxItems: ` 4 ` |
 
 
 ### Exact Output JSON Schema

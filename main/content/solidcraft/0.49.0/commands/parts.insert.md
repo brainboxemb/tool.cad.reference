@@ -14,17 +14,17 @@
 
 Insert a standard part as a new component: seated in holes with a rigid joint each (\`at\`), placed at a point (\`point\`), or at the origin. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | ` string ` | Yes | The family, as \`parts.library\` lists it: socket\_head\_cap\_screw, button\_head\_cap\_screw, countersunk\_socket\_screw, hex\_bolt, hex\_nut, washer, set\_screw, dowel\_pin, bearing, hex\_bolt\_gost, socket\_head\_cap\_screw\_gost, set\_screw\_gost, hex\_nut\_gost, hex\_nut\_thin\_gost, washer\_gost, washer\_large\_gost, dowel\_pin\_gost, hex\_cap\_screw\_inch, hex\_nut\_inch, washer\_sae or washer\_uss. |
-| ` size ` | ` string ` | Yes | The size, as \`parts.library\` lists it: \`M6\`, \`608\` for a bearing, \`1/2-13 UNC\` for an inch screw or nut, \`1/2\` for an inch washer. |
-| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null ` | No |  |
-| ` direction ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | With \`point\`: the direction the part's +Z turns to (default +Z), a non-zero \`\[x, y, z\]\`. |
-| ` flip ` | ` boolean \| null ` | No | Turn the part over from the way it is placed: with \`at\`, head into the material and shank out of the face; with \`point\`, its +Z against \`direction\` (default false). default: ` null ` |
-| ` length ` | ` number \| null ` | No | For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: ` null `; maximum: ` 2000 `; exclusiveMinimum: ` 0 ` |
-| ` material ` | ` string \| null ` | No | Physical material for the generated solid (default: "Steel"). default: ` null ` |
-| ` name ` | ` string \| null ` | No | The component's name (default: the part's, such as \`Socket Head Cap Screw M6x20\`). default: ` null ` |
-| ` point ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | Without \`at\`: where the part's origin goes, with no joint. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | ` string ` | Yes | The family, as \`parts.library\` lists it: socket\_head\_cap\_screw, button\_head\_cap\_screw, countersunk\_socket\_screw, hex\_bolt, hex\_nut, washer, set\_screw, dowel\_pin, bearing, hex\_bolt\_gost, socket\_head\_cap\_screw\_gost, set\_screw\_gost, hex\_nut\_gost, hex\_nut\_thin\_gost, washer\_gost, washer\_large\_gost, dowel\_pin\_gost, hex\_cap\_screw\_inch, hex\_nut\_inch, washer\_sae or washer\_uss. |  |
+| ` size ` | ` string ` | Yes | The size, as \`parts.library\` lists it: \`M6\`, \`608\` for a bearing, \`1/2-13 UNC\` for an inch screw or nut, \`1/2\` for an inch washer. |  |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null ` | No |  |  |
+| ` direction ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | With \`point\`: the direction the part's +Z turns to (default +Z), a non-zero \`\[x, y, z\]\`. |  |
+| ` flip ` | ` boolean \| null ` | No | Turn the part over from the way it is placed: with \`at\`, head into the material and shank out of the face; with \`point\`, its +Z against \`direction\` (default false). | default: ` null ` |
+| ` length ` | ` number \| null ` | No | For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). | default: ` null `; maximum: ` 2000 `; exclusiveMinimum: ` 0 ` |
+| ` material ` | ` string \| null ` | No | Physical material for the generated solid (default: "Steel"). | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The component's name (default: the part's, such as \`Socket Head Cap Screw M6x20\`). | default: ` null ` |
+| ` point ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | Without \`at\`: where the part's origin goes, with no joint. |  |
 
 
 ### Structure: ` at `
@@ -227,17 +227,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parts.insert\` and \`parts.fastener\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The component's name. |
-| ` occurrence ` | ` integer ` | Yes | Its first occurrence's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` directions ` | ` array ` of (` array ` of (` number `)) | No | The way each placement's head points (its +Z, from the shank's tip toward the head), in world coordinates and in pick order: the direction that was chosen. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` joint ` | ` integer \| null ` | No | With \`at\`: the first hole's joint. minimum: ` 0 `; format: ` "uint64" ` |
-| ` joints ` | ` array \| null ` | No | With \`at\`: a joint per hole, in pick order. |
-| ` occurrences ` | ` array \| null ` | No | With \`at\`: an occurrence per hole, in pick order. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The new component's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The component's name. |  |
+| ` occurrence ` | ` integer ` | Yes | Its first occurrence's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` directions ` | ` array ` of (` array ` of (` number `)) | No | The way each placement's head points (its +Z, from the shank's tip toward the head), in world coordinates and in pick order: the direction that was chosen. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` joint ` | ` integer \| null ` | No | With \`at\`: the first hole's joint. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` joints ` | ` array \| null ` | No | With \`at\`: a joint per hole, in pick order. |  |
+| ` occurrences ` | ` array \| null ` | No | With \`at\`: an occurrence per hole, in pick order. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` directions `

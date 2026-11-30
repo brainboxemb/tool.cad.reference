@@ -33,9 +33,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Never produced: headless calls are refused, and the app runs OK in its own dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

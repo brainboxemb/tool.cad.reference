@@ -14,10 +14,10 @@
 
 Make what is selected the given items, or add them to it. Nothing changes when an item is refused. A body, face or edge must exist in the design; a body or occurrence that isn't there is refused. At most 10,000 items. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Items already selected are not added twice. Default: false. default: ` null ` |
-| ` items ` | ` array \| null ` | No | What to select. Default: none (the selection is cleared, or left as it is with \`add\`). A face or edge may give just an \`index\` or just a \`point\`; the engine fills in the other. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Items already selected are not added twice. Default: false. | default: ` null ` |
+| ` items ` | ` array \| null ` | No | What to select. Default: none (the selection is cleared, or left as it is with \`add\`). A face or edge may give just an \`index\` or just a \`point\`; the engine fills in the other. |  |
 
 
 ### Structure: ` items `
@@ -484,10 +484,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.set\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

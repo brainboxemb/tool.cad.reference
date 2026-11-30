@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`edit.undo\` returns. With nothing to undo it is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` undone ` | ` string ` | Yes | The name of the step taken back, as the undo history labels it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` undone ` | ` string ` | Yes | The name of the step taken back, as the undo history labels it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

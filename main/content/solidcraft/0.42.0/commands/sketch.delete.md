@@ -14,10 +14,10 @@
 
 Delete curves, points and constraints (dimensions too) from a sketch, by id; a sketch's wires and linked geometry too. The sketch origin cannot be deleted. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) | Yes | What to delete: curve, point, constraint, wire or link ids. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) | Yes | What to delete: curve, point, constraint, wire or link ids. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -114,11 +114,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` integer ` | Yes | How many ids were given (all of them were found). minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` integer ` | Yes | How many ids were given (all of them were found). | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -138,10 +138,10 @@ What \`sketch.delete\` returns.
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left. | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
 
 
 ### Exact Output JSON Schema

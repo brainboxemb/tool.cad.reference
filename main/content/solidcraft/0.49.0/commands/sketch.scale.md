@@ -14,12 +14,12 @@
 
 Scale sketch curves and points about a base point. Circles and arcs scale their radii; a fixed or projected point cannot move. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to scale, by id (one id is taken as a list of one). |
-| ` factor ` | ` number ` | Yes | The factor, a number above 1e-9 and below 1e6. exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
-| ` base ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What stays put: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to scale, by id (one id is taken as a list of one). |  |
+| ` factor ` | ` number ` | Yes | The factor, a number above 1e-9 and below 1e6. | exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
+| ` base ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What stays put: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -192,12 +192,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.scale\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves scaled, by id (an ellipse's axes come with it). |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves scaled, by id (an ellipse's axes come with it). |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

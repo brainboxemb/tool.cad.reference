@@ -20,13 +20,13 @@ Motion studies and contact sets
 
 Renames a contact set, replaces its occurrences or suppresses it. Its reference: model\_reference \{"command": "edit\_contact\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_contact_set" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The contact set by its name |
-| ` new_name ` | ` string ` | No | Its new name |
-| ` occurrences ` | ` array ` of (` string `) | No | Its occurrences, replacing all |
-| ` suppressed ` | ` boolean ` | No | Suppressed |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_contact_set" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The contact set by its name |  |
+| ` new_name ` | ` string ` | No | Its new name |  |
+| ` occurrences ` | ` array ` of (` string `) | No | Its occurrences, replacing all |  |
+| ` suppressed ` | ` boolean ` | No | Suppressed |  |
 
 
 ### Structure: ` occurrences `

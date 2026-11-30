@@ -20,12 +20,12 @@ Sketch commands
 
 A point on a spline where it is nearest a place. Result: made (the point). Its reference: model\_reference \{"command": "sketch.insert\_spline\_point"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | Near where: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cmd ` | ` "sketch.insert_spline_point" ` | Yes |  |
-| ` curve ` | ` string ` | Yes | The spline (c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes | Near where: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cmd ` | ` "sketch.insert_spline_point" ` | Yes |  |  |
+| ` curve ` | ` string ` | Yes | The spline (c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` at `

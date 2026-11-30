@@ -20,10 +20,10 @@ Commands · headless MCP
 
 Turns a planar sketch into a 3D sketch in place. Its reference: model\_reference \{"command": "sketch3d.convert"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.convert" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The planar sketch; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.convert" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The planar sketch | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

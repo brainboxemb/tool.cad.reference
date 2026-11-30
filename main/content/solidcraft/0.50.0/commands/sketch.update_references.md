@@ -14,11 +14,11 @@
 
 Read each reference where its source is now, solve and store the sketch, and rebuild what follows it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` capture ` | ` boolean \| null ` | No | First capture the uncaptured moves of the occurrence placements the references read. Default: false. default: ` null ` |
-| ` files ` | ` boolean \| null ` | No | First update linked designs, one component at a time; a component whose file can't be read keeps its bodies and is reported unavailable. Default: false. default: ` null ` |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited, else every sketch with references. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` capture ` | ` boolean \| null ` | No | First capture the uncaptured moves of the occurrence placements the references read. Default: false. | default: ` null ` |
+| ` files ` | ` boolean \| null ` | No | First update linked designs, one component at a time; a component whose file can't be read keeps its bodies and is reported unavailable. Default: false. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited, else every sketch with references. |  |
 
 
 ### Structure: ` sketch `
@@ -91,15 +91,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.update\_references\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` captured ` | ` array ` of (` integer `) | Yes | The occurrences whose moves were captured (with \`capture\`). |
-| ` failed ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes |  |
-| ` files ` | [` FilesUpdate `](#output-json-schema-type-filesupdate) \| ` null ` | Yes | What updating linked designs did (with \`files\`), else \`null\`. |
-| ` links ` | ` array ` of ([` LinkUpdate `](#output-json-schema-type-linkupdate)) | Yes |  |
-| ` ok ` | ` boolean ` | Yes | Nothing failed, no reference is lost and every linked design could be read. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` captured ` | ` array ` of (` integer `) | Yes | The occurrences whose moves were captured (with \`capture\`). |  |
+| ` failed ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes |  |  |
+| ` files ` | [` FilesUpdate `](#output-json-schema-type-filesupdate) \| ` null ` | Yes | What updating linked designs did (with \`files\`), else \`null\`. |  |
+| ` links ` | ` array ` of ([` LinkUpdate `](#output-json-schema-type-linkupdate)) | Yes |  |  |
+| ` ok ` | ` boolean ` | Yes | Nothing failed, no reference is lost and every linked design could be read. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` captured `
@@ -131,12 +131,12 @@ What \`sketch.update\_references\` returns.
 
 A feature after the updated sketches that failed to rebuild.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes |  |
-| ` feature ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes |  |  |
+| ` feature ` | ` integer ` | Yes | The feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FilesUpdate
@@ -145,12 +145,12 @@ A feature after the updated sketches that failed to rebuild.
 
 What updating linked designs did.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` unavailable ` | ` array ` of ([` UnavailableFile `](#output-json-schema-type-unavailablefile)) | Yes |  |
-| ` unchanged ` | ` array ` of (` string `) | Yes | The ones it found unchanged, by name. |
-| ` updated ` | ` array ` of (` string `) | Yes | The linked components \`component.update\_links\` updated, by name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` unavailable ` | ` array ` of ([` UnavailableFile `](#output-json-schema-type-unavailablefile)) | Yes |  |  |
+| ` unchanged ` | ` array ` of (` string `) | Yes | The ones it found unchanged, by name. |  |
+| ` updated ` | ` array ` of (` string `) | Yes | The linked components \`component.update\_links\` updated, by name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LinkUpdate
@@ -177,11 +177,11 @@ One entry of what \`sketch.update\_references\` did: a link and how it went, or 
 
 A linked component whose design file couldn't be read.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` error ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` error ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

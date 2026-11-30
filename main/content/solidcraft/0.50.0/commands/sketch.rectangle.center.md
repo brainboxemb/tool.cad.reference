@@ -14,13 +14,13 @@
 
 Draw an axis-aligned rectangle from its centre and one corner, with construction diagonals that hold the centre.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | The centre. A coordinate typed as an expression holds the centre where the parameters put it; a snap holds it on the curve, midpoint, crossing or model vertex it names. |
-| ` corner ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | One corner, in any quadrant round the centre, given as \`center\` is. It must differ from \`center\` in both x and y. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | The centre. A coordinate typed as an expression holds the centre where the parameters put it; a snap holds it on the curve, midpoint, crossing or model vertex it names. |  |
+| ` corner ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | One corner, in any quadrant round the centre, given as \`center\` is. It must differ from \`center\` in both x and y. |  |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -293,16 +293,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.rectangle.two\_point\` and \`sketch.rectangle.center\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: horizontal and vertical sides, a coincident for a corner that landed on an existing point, the centre rectangle's midpoint. |
-| ` corners ` | [` RectCorners `](#output-json-schema-type-rectcorners) | Yes | The corners by place. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides, counter-clockwise from the bottom side. |
-| ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place, so a caller can dimension them without inspecting the sketch. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: horizontal and vertical sides, a coincident for a corner that landed on an existing point, the centre rectangle's midpoint. |  |
+| ` corners ` | [` RectCorners `](#output-json-schema-type-rectcorners) | Yes | The corners by place. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides, counter-clockwise from the bottom side. |  |
+| ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place, so a caller can dimension them without inspecting the sketch. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -330,14 +330,14 @@ What \`sketch.rectangle.two\_point\` and \`sketch.rectangle.center\` return.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 #### Output JSON Schema type RectCorners
@@ -346,13 +346,13 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 An axis-aligned rectangle's corners by place, as point ids.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom_left ` | ` string \| null ` | Yes | The corner with the least x and y. |
-| ` bottom_right ` | ` string \| null ` | Yes | The corner with the greatest x and least y. |
-| ` top_left ` | ` string \| null ` | Yes | The corner with the least x and greatest y. |
-| ` top_right ` | ` string \| null ` | Yes | The corner with the greatest x and y. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom_left ` | ` string \| null ` | Yes | The corner with the least x and y. |  |
+| ` bottom_right ` | ` string \| null ` | Yes | The corner with the greatest x and least y. |  |
+| ` top_left ` | ` string \| null ` | Yes | The corner with the least x and greatest y. |  |
+| ` top_right ` | ` string \| null ` | Yes | The corner with the greatest x and y. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type RectSides
@@ -361,13 +361,13 @@ An axis-aligned rectangle's corners by place, as point ids.
 
 An axis-aligned rectangle's sides by place, as line ids.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom ` | ` string \| null ` | Yes | The bottom side (least y). |
-| ` left ` | ` string \| null ` | Yes | The left side (least x). |
-| ` right ` | ` string \| null ` | Yes | The right side (greatest x). |
-| ` top ` | ` string \| null ` | Yes | The top side (greatest y). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom ` | ` string \| null ` | Yes | The bottom side (least y). |  |
+| ` left ` | ` string \| null ` | Yes | The left side (least x). |  |
+| ` right ` | ` string \| null ` | Yes | The right side (greatest x). |  |
+| ` top ` | ` string \| null ` | Yes | The top side (greatest y). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -20,12 +20,12 @@ Design policy
 
 Sets a component's design policy: a preset first, then settings changed (the others stay). Result: component, policy. Its reference: model\_reference \{"command": "set\_policy"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_policy" ` | Yes |  |
-| ` component ` | ` string ` | No | The component: its uid (C2; C0 the root) or name |
-| ` policy ` | ` object ` | No | Settings to change, each true or false: sketches, features, components, attach\_to\_others, attachments\_from\_others, first\_sketch\_attaches, first\_sketch\_attachments\_from\_others, reference\_others, references\_from\_others |
-| ` preset ` | ` string ` | No | A preset applied first (defaults is hybrid); enum: ` ["hybrid", "defaults", "part", "assembly"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_policy" ` | Yes |  |  |
+| ` component ` | ` string ` | No | The component: its uid (C2; C0 the root) or name |  |
+| ` policy ` | ` object ` | No | Settings to change, each true or false: sketches, features, components, attach\_to\_others, attachments\_from\_others, first\_sketch\_attaches, first\_sketch\_attachments\_from\_others, reference\_others, references\_from\_others |  |
+| ` preset ` | ` string ` | No | A preset applied first (defaults is hybrid) | enum: ` ["hybrid", "defaults", "part", "assembly"] ` |
 
 
 ### Upstream examples (not replay-verified)

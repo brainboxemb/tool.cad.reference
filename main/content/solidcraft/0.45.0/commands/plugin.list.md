@@ -30,11 +30,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` plugins ` | ` array ` of ([` ListedPlugin `](#output-json-schema-type-listedplugin)) | Yes |  |
-| ` importers ` | ` array ` of ([` ImporterInfo `](#output-json-schema-type-importerinfo)) | No | The installed, enabled importers: the files \`doc.open\` and \`file.import\` open with them. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` plugins ` | ` array ` of ([` ListedPlugin `](#output-json-schema-type-listedplugin)) | Yes |  |  |
+| ` importers ` | ` array ` of ([` ImporterInfo `](#output-json-schema-type-importerinfo)) | No | The installed, enabled importers: the files \`doc.open\` and \`file.import\` open with them. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` importers `
@@ -67,14 +67,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |
-| ` input_schema ` | ` any ` | Yes |  |
-| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |  |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |  |
+| ` input_schema ` | ` any ` | Yes |  |  |
+| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |  |
 
 
 #### Output JSON Schema type EntryKind
@@ -90,11 +90,11 @@ What an entry is: a command the plugin runs on the open design, or an importer t
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` read ` | ` boolean ` | Yes | default: ` false ` |
-| ` write ` | ` boolean ` | Yes | default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` read ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` write ` | ` boolean ` | Yes |  | default: ` false ` |
 
 
 #### Output JSON Schema type ImporterInfo
@@ -103,12 +103,12 @@ What an entry is: a command the plugin runs on the open design, or an importer t
 
 An installed importer entry.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions it claims, lowercase, without the dot. |
-| ` id ` | ` string ` | Yes | \`plugin\_id.entry\`: what \`format\` names. |
-| ` input_schema ` | ` not specified ` | Yes | Its options, as a JSON schema. |
-| ` name ` | ` string ` | Yes | The plugin's name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions it claims, lowercase, without the dot. |  |
+| ` id ` | ` string ` | Yes | \`plugin\_id.entry\`: what \`format\` names. |  |
+| ` input_schema ` | ` not specified ` | Yes | Its options, as a JSON schema. |  |
+| ` name ` | ` string ` | Yes | The plugin's name. |  |
 
 
 #### Output JSON Schema type Limits
@@ -117,12 +117,12 @@ An installed importer entry.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deadline_ms ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` fuel ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` memory_mib ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` stack_kib ` | ` integer \| null ` | No | The guest stack in KiB, when the default is too small (a real decoder needed about 16 MiB). minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deadline_ms ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` fuel ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` memory_mib ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` stack_kib ` | ` integer \| null ` | No | The guest stack in KiB, when the default is too small (a real decoder needed about 16 MiB). | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type ListedPlugin
@@ -131,11 +131,11 @@ An installed importer entry.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` commands ` | ` array ` of (` string `) | Yes |  |
-| ` disabled ` | ` boolean ` | Yes |  |
-| ` manifest ` | [` Manifest `](#output-json-schema-type-manifest) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` commands ` | ` array ` of (` string `) | Yes |  |  |
+| ` disabled ` | ` boolean ` | Yes |  |  |
+| ` manifest ` | [` Manifest `](#output-json-schema-type-manifest) | Yes |  |  |
 
 
 #### Output JSON Schema type Manifest
@@ -144,14 +144,14 @@ An installed importer entry.
 
 Metadata is inert; executing its runtime still requires the app's explicit approval.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` capabilities ` | ` array ` of (` string `) | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. default: ` [] ` |
-| ` description ` | ` string ` | Yes | default: ` "" ` |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` version ` | ` string ` | Yes |  |
-| ` runtime ` | [` RuntimeManifest `](#output-json-schema-type-runtimemanifest) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` capabilities ` | ` array ` of (` string `) | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. | default: ` [] ` |
+| ` description ` | ` string ` | Yes |  | default: ` "" ` |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` version ` | ` string ` | Yes |  |  |
+| ` runtime ` | [` RuntimeManifest `](#output-json-schema-type-runtimemanifest) \| ` null ` | No |  |  |
 
 
 #### Output JSON Schema type Permissions
@@ -160,13 +160,13 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
-| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
-| ` input_folder ` | ` boolean ` | Yes | An importer may read the other files in the folder of the file it imports (an assembly's parts), through \`source\`. Nothing outside that folder, and only during that one import. default: ` false ` |
-| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clock ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. | default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes |  | default: ` [] ` |
+| ` input_folder ` | ` boolean ` | Yes | An importer may read the other files in the folder of the file it imports (an assembly's parts), through \`source\`. Nothing outside that folder, and only during that one import. | default: ` false ` |
+| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. | default: ` false ` |
 
 
 #### Output JSON Schema type RuntimeManifest
@@ -175,14 +175,14 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` commands ` | ` array ` of (` string `) | Yes | Exact app command ids, intersected with the app catalog by the runtime. |
-| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes |  |
-| ` limits ` | [` Limits `](#output-json-schema-type-limits) | Yes | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
-| ` module ` | ` string ` | Yes | A single file name within the package, never a directory or absolute path. |
-| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | default: ` {"clock": false, "command_groups": [], "files": [], "input_folder": false, "net": false} ` |
-| ` data_format ` | ` integer \| null ` | No | The format number of the data the plugin keeps in a design (capability \`storage@0.1\`), 1 or more. The app stamps it on what the plugin saves; data saved with a higher number (by a newer version of the plugin) is read-only to this version, and a lower one tells the plugin to migrate it. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` commands ` | ` array ` of (` string `) | Yes | Exact app command ids, intersected with the app catalog by the runtime. |  |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes |  |  |
+| ` limits ` | [` Limits `](#output-json-schema-type-limits) | Yes |  | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
+| ` module ` | ` string ` | Yes | A single file name within the package, never a directory or absolute path. |  |
+| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes |  | default: ` {"clock": false, "command_groups": [], "files": [], "input_folder": false, "net": false} ` |
+| ` data_format ` | ` integer \| null ` | No | The format number of the data the plugin keeps in a design (capability \`storage@0.1\`), 1 or more. The app stamps it on what the plugin saves; data saved with a higher number (by a newer version of the plugin) is read-only to this version, and a lower one tells the plugin to migrate it. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type UiSlot

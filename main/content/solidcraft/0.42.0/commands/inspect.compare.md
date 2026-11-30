@@ -14,15 +14,15 @@
 
 Compare two bodies laid over each other, in world placement: measure both, sample each surface's distance to the other, and find, measure and (with \`color\`) colour the places where only one of them has material. It works from the two surfaces, without a boolean of the bodies, so near-identical bodies compare too.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string \| null ` | No | The first body, by name. Give both \`a\` and \`b\`, or neither: then the two selected bodies, or the design's only two. default: ` null ` |
-| ` b ` | ` string \| null ` | No | The second body, by name. default: ` null ` |
-| ` color ` | ` boolean ` \| ` object ` \| ` null ` | No |  |
-| ` max_points ` | ` number \| null ` | No | The most samples per body: 10 000 to 50 million (default 8 million). default: ` null `; minimum: ` 10000.0 `; maximum: ` 50000000.0 ` |
-| ` max_regions ` | ` number \| null ` | No | The most regions measured: 1 to 1000 (default 50); more are counted in \`unlisted\_regions\`. default: ` null `; minimum: ` 1.0 `; maximum: ` 1000.0 ` |
-| ` spacing ` | ` number \| null ` | No | The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than \`max\_points\` samples. default: ` null `; minimum: ` 0.01 `; maximum: ` 1000.0 ` |
-| ` tolerance ` | ` number \| null ` | No | Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: ` null `; minimum: ` 0.001 `; maximum: ` 10.0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string \| null ` | No | The first body, by name. Give both \`a\` and \`b\`, or neither: then the two selected bodies, or the design's only two. | default: ` null ` |
+| ` b ` | ` string \| null ` | No | The second body, by name. | default: ` null ` |
+| ` color ` | ` boolean ` \| ` object ` \| ` null ` | No |  |  |
+| ` max_points ` | ` number \| null ` | No | The most samples per body: 10 000 to 50 million (default 8 million). | default: ` null `; minimum: ` 10000.0 `; maximum: ` 50000000.0 ` |
+| ` max_regions ` | ` number \| null ` | No | The most regions measured: 1 to 1000 (default 50); more are counted in \`unlisted\_regions\`. | default: ` null `; minimum: ` 1.0 `; maximum: ` 1000.0 ` |
+| ` spacing ` | ` number \| null ` | No | The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than \`max\_points\` samples. | default: ` null `; minimum: ` 0.01 `; maximum: ` 1000.0 ` |
+| ` tolerance ` | ` number \| null ` | No | Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). | default: ` null `; minimum: ` 0.001 `; maximum: ` 10.0 ` |
 
 
 ### Structure: ` color `
@@ -183,23 +183,23 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.compare\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` object ` | Yes | \`a\`'s measures, as \`inspect.measure\` gives a body's. |
-| ` b ` | ` object ` | Yes | \`b\`'s measures, as \`inspect.measure\` gives a body's. |
-| ` deviation ` | [` Deviations `](#output-json-schema-type-deviations) | Yes | How far each surface is from the other. |
-| ` difference ` | [` Difference `](#output-json-schema-type-difference) | Yes | \`b\` less \`a\`. |
-| ` identical ` | ` boolean ` | Yes | Whether no region differs by more than the tolerance. |
-| ` only_in_a ` | [` SideTotal `](#output-json-schema-type-sidetotal) | Yes | The regions with material only in \`a\`, and their volume together. |
-| ` only_in_b ` | [` SideTotal `](#output-json-schema-type-sidetotal) | Yes | The regions with material only in \`b\`, and their volume together. |
-| ` regions ` | ` array ` of ([` Region `](#output-json-schema-type-region)) | Yes | The regions where only one body has material, largest first. |
-| ` sampling ` | [` Sampling `](#output-json-schema-type-sampling) | Yes | How the surfaces were sampled. |
-| ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm). format: ` "double" ` |
-| ` unlisted_regions ` | ` integer ` | Yes | Regions beyond \`max\_regions\`, counted but not measured. minimum: ` 0 `; format: ` "uint" ` |
-| ` verdict ` | ` string ` | Yes | The comparison in a sentence. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What makes the comparison less certain: a body whose surface doesn't enclose what it measures, a cut that couldn't be made, a body that encloses no volume. |
-| ` colored_faces ` | ` integer \| null ` | No | With \`color\`: how many faces were coloured. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` object ` | Yes | \`a\`'s measures, as \`inspect.measure\` gives a body's. |  |
+| ` b ` | ` object ` | Yes | \`b\`'s measures, as \`inspect.measure\` gives a body's. |  |
+| ` deviation ` | [` Deviations `](#output-json-schema-type-deviations) | Yes | How far each surface is from the other. |  |
+| ` difference ` | [` Difference `](#output-json-schema-type-difference) | Yes | \`b\` less \`a\`. |  |
+| ` identical ` | ` boolean ` | Yes | Whether no region differs by more than the tolerance. |  |
+| ` only_in_a ` | [` SideTotal `](#output-json-schema-type-sidetotal) | Yes | The regions with material only in \`a\`, and their volume together. |  |
+| ` only_in_b ` | [` SideTotal `](#output-json-schema-type-sidetotal) | Yes | The regions with material only in \`b\`, and their volume together. |  |
+| ` regions ` | ` array ` of ([` Region `](#output-json-schema-type-region)) | Yes | The regions where only one body has material, largest first. |  |
+| ` sampling ` | [` Sampling `](#output-json-schema-type-sampling) | Yes | How the surfaces were sampled. |  |
+| ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm). | format: ` "double" ` |
+| ` unlisted_regions ` | ` integer ` | Yes | Regions beyond \`max\_regions\`, counted but not measured. | minimum: ` 0 `; format: ` "uint" ` |
+| ` verdict ` | ` string ` | Yes | The comparison in a sentence. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What makes the comparison less certain: a body whose surface doesn't enclose what it measures, a cut that couldn't be made, a body that encloses no volume. |  |
+| ` colored_faces ` | ` integer \| null ` | No | With \`color\`: how many faces were coloured. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -222,10 +222,10 @@ What \`inspect.compare\` returns.
 
 A box, by its corners.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type CompareSide
@@ -241,14 +241,14 @@ Which body alone has a region's material. enum: ` ["only_in_a", "only_in_b"] `
 
 One surface's distance to the other, over its samples.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area_beyond_mm2 ` | ` number ` | Yes | The area further than the tolerance (mm²). format: ` "double" ` |
-| ` area_mm2 ` | ` number ` | Yes | The area sampled (mm²). format: ` "double" ` |
-| ` at ` | ` array ` of (` number `) | Yes | Where the largest is. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` max_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` mean_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many samples. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area_beyond_mm2 ` | ` number ` | Yes | The area further than the tolerance (mm²). | format: ` "double" ` |
+| ` area_mm2 ` | ` number ` | Yes | The area sampled (mm²). | format: ` "double" ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where the largest is. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` mean_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many samples. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type Deviations
@@ -257,11 +257,11 @@ One surface's distance to the other, over its samples.
 
 How far each surface is from the other.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a_to_b ` | [` Deviation `](#output-json-schema-type-deviation) | Yes | From \`a\`'s surface to \`b\`'s. |
-| ` b_to_a ` | [` Deviation `](#output-json-schema-type-deviation) | Yes | From \`b\`'s surface to \`a\`'s. |
-| ` max_mm ` | ` number ` | Yes | The larger of the two maxima (mm). format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a_to_b ` | [` Deviation `](#output-json-schema-type-deviation) | Yes | From \`a\`'s surface to \`b\`'s. |  |
+| ` b_to_a ` | [` Deviation `](#output-json-schema-type-deviation) | Yes | From \`b\`'s surface to \`a\`'s. |  |
+| ` max_mm ` | ` number ` | Yes | The larger of the two maxima (mm). | format: ` "double" ` |
 
 
 #### Output JSON Schema type Difference
@@ -270,15 +270,15 @@ How far each surface is from the other.
 
 \`b\` less \`a\`; \`null\` where either has no such measure.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area_mm2 ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` bbox_max ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` bbox_min ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` center_of_mass ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` center_of_mass_distance_mm ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` volume_mm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` volume_percent ` | ` number \| null ` | Yes | The volume difference as a share of \`a\`'s (%). format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area_mm2 ` | ` number \| null ` | Yes |  | format: ` "double" ` |
+| ` bbox_max ` | ` array \| null ` | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bbox_min ` | ` array \| null ` | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_of_mass ` | ` array \| null ` | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_of_mass_distance_mm ` | ` number \| null ` | Yes |  | format: ` "double" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes |  | format: ` "double" ` |
+| ` volume_percent ` | ` number \| null ` | Yes | The volume difference as a share of \`a\`'s (%). | format: ` "double" ` |
 
 
 #### Output JSON Schema type MeasuredBy
@@ -296,24 +296,24 @@ How a region was measured.
 
 A region where only one body has material.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area_a_mm2 ` | ` number ` | Yes | format: ` "double" ` |
-| ` area_b_mm2 ` | ` number ` | Yes | format: ` "double" ` |
-| ` area_mm2 ` | ` number ` | Yes | Its surface on both bodies (mm²). format: ` "double" ` |
-| ` at ` | ` array ` of (` number `) | Yes | Where that is. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` bbox ` | [` Bounds `](#output-json-schema-type-bounds) | Yes | The measured pieces' box, or the box the region was found in when it isn't measured. |
-| ` center ` | ` array \| null ` | Yes | Its centre of volume, measured with the volume; \`null\` when it isn't measured. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` faces_a ` | ` array ` of (` integer `) | Yes | The faces of \`a\` it lies on, by index, as \`model.faces\` lists them. |
-| ` faces_b ` | ` array ` of (` integer `) | Yes | The faces of \`b\` it lies on. |
-| ` index ` | ` integer ` | Yes | Its number, from 1, largest first. minimum: ` 0 `; format: ` "uint" ` |
-| ` material_of ` | ` string ` | Yes | The body that has the material. |
-| ` max_deviation_mm ` | ` number ` | Yes | How far the surfaces are apart there at most (mm). format: ` "double" ` |
-| ` measured_by ` | [` MeasuredBy `](#output-json-schema-type-measuredby) | Yes | \`boolean\` when the volume, centre and box were measured on the cut, else \`not measured\`. |
-| ` not_measured ` | ` string \| null ` | Yes | Why it isn't measured (the cut couldn't be made, a body encloses no volume, no piece fell here); \`null\` when it is. |
-| ` resolution ` | [` Resolution `](#output-json-schema-type-resolution) | Yes | The lines through it the surfaces were sampled along. |
-| ` side ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |
-| ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³), measured exactly on the pieces of the cut on its side (a − b or b − a) that lie there; \`null\` when it isn't measured, never an estimate. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area_a_mm2 ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` area_b_mm2 ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` area_mm2 ` | ` number ` | Yes | Its surface on both bodies (mm²). | format: ` "double" ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where that is. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bbox ` | [` Bounds `](#output-json-schema-type-bounds) | Yes | The measured pieces' box, or the box the region was found in when it isn't measured. |  |
+| ` center ` | ` array \| null ` | Yes | Its centre of volume, measured with the volume; \`null\` when it isn't measured. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` faces_a ` | ` array ` of (` integer `) | Yes | The faces of \`a\` it lies on, by index, as \`model.faces\` lists them. |  |
+| ` faces_b ` | ` array ` of (` integer `) | Yes | The faces of \`b\` it lies on. |  |
+| ` index ` | ` integer ` | Yes | Its number, from 1, largest first. | minimum: ` 0 `; format: ` "uint" ` |
+| ` material_of ` | ` string ` | Yes | The body that has the material. |  |
+| ` max_deviation_mm ` | ` number ` | Yes | How far the surfaces are apart there at most (mm). | format: ` "double" ` |
+| ` measured_by ` | [` MeasuredBy `](#output-json-schema-type-measuredby) | Yes | \`boolean\` when the volume, centre and box were measured on the cut, else \`not measured\`. |  |
+| ` not_measured ` | ` string \| null ` | Yes | Why it isn't measured (the cut couldn't be made, a body encloses no volume, no piece fell here); \`null\` when it is. |  |
+| ` resolution ` | [` Resolution `](#output-json-schema-type-resolution) | Yes | The lines through it the surfaces were sampled along. |  |
+| ` side ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |  |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³), measured exactly on the pieces of the cut on its side (a − b or b − a) that lie there; \`null\` when it isn't measured, never an estimate. | format: ` "double" ` |
 
 
 #### Output JSON Schema type Resolution
@@ -322,12 +322,12 @@ A region where only one body has material.
 
 The lines through a region the surfaces were sampled along.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` along ` | ` string ` | Yes | The axis they run along: \`X\`, \`Y\` or \`Z\`. |
-| ` line_spacing_mm ` | ` array ` of (` number `) | Yes | Their spacing across the other two axes (mm). minItems: ` 2 `; maxItems: ` 2 ` |
-| ` lines ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` skipped_lines ` | ` integer ` | Yes | Lines that crossed a gap in a surface and were left out. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` along ` | ` string ` | Yes | The axis they run along: \`X\`, \`Y\` or \`Z\`. |  |
+| ` line_spacing_mm ` | ` array ` of (` number `) | Yes | Their spacing across the other two axes (mm). | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` lines ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` skipped_lines ` | ` integer ` | Yes | Lines that crossed a gap in a surface and were left out. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type Sampling
@@ -336,12 +336,12 @@ The lines through a region the surfaces were sampled along.
 
 How the surfaces were sampled.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` chord_mm ` | ` number ` | Yes | How closely the meshes follow the surfaces (mm): a quarter of the tolerance. format: ` "double" ` |
-| ` spacing_mm ` | ` number ` | Yes | The sample spacing used (mm). format: ` "double" ` |
-| ` triangles_a ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles_b ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` chord_mm ` | ` number ` | Yes | How closely the meshes follow the surfaces (mm): a quarter of the tolerance. | format: ` "double" ` |
+| ` spacing_mm ` | ` number ` | Yes | The sample spacing used (mm). | format: ` "double" ` |
+| ` triangles_a ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles_b ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type SideTotal
@@ -350,10 +350,10 @@ How the surfaces were sampled.
 
 The regions on one side, and their volume together.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` regions ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` volume_mm3 ` | ` number \| null ` | Yes | Their volume together (mm³); \`null\` when one of them isn't measured. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` regions ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Their volume together (mm³); \`null\` when one of them isn't measured. | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

@@ -20,11 +20,11 @@ Commands \> Visibility and display
 
 Shows or hides the root's origin planes, axes and point. Its reference: model\_reference \{"command": "set\_origin\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_origin_visible" ` | Yes |  |
-| ` visible ` | ` boolean ` | Yes | Shown or hidden |
-| ` opening ` | ` boolean ` | No | As a new design opens: no undo step, no new revision; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_origin_visible" ` | Yes |  |  |
+| ` visible ` | ` boolean ` | Yes | Shown or hidden |  |
+| ` opening ` | ` boolean ` | No | As a new design opens: no undo step, no new revision | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

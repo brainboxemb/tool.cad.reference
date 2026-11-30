@@ -14,11 +14,11 @@
 
 How big a drawing is in its own file, to size it before inserting it: the drawing is read as \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` read it, and its bounds are the answer. Nothing is added to a sketch, so it needs no sketch and changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` format ` | ` string \| null ` | No | Which reader the drawing is read with, in any case: \`dxf\` reads a DXF, and so does any other text (\`format: "png"\` reads an SVG). Left out: a \`path\` ending in \`.dxf\` is a DXF, anything else an SVG. |
-| ` path ` | ` not specified ` | No | The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |
-| ` text ` | [` DrawingText `](#input-json-schema-type-drawingtext) \| ` null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` format ` | ` string \| null ` | No | Which reader the drawing is read with, in any case: \`dxf\` reads a DXF, and so does any other text (\`format: "png"\` reads an SVG). Left out: a \`path\` ending in \`.dxf\` is a DXF, anything else an SVG. |  |
+| ` path ` | ` not specified ` | No | The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |  |
+| ` text ` | [` DrawingText `](#input-json-schema-type-drawingtext) \| ` null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |  |
 
 
 ### Structure: ` text `
@@ -100,15 +100,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.drawing\_bounds\` returns: the box around the drawing's geometry, and the SVG sheet's box when the file has a sheet.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. format: ` "double" ` |
-| ` max ` | ` array ` of (` number `) | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` sheet ` | [` DrawingBox `](#output-json-schema-type-drawingbox) \| ` null ` | No | The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an SVG that names no sheet. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. | format: ` "double" ` |
+| ` max ` | ` array ` of (` number `) | Yes | The box's upper right corner, \`\[x, y\]\` in mm. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | The box's lower left corner, \`\[x, y\]\` in mm. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` sheet ` | [` DrawingBox `](#output-json-schema-type-drawingbox) \| ` null ` | No | The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an SVG that names no sheet. |  |
 
 
 ### Structure: ` max `
@@ -136,13 +136,13 @@ What \`sketch.drawing\_bounds\` returns: the box around the drawing's geometry, 
 
 A box around drawn geometry, in millimetres: what \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` size against when the caller gives a \`width\`. A DXF's coordinates are taken as they are; an SVG's user units are scaled by what its \`width\` and \`viewBox\` say, and a file that names no size is read at 96 dpi. The box is in SolidCraft's y-up coordinates, so a file whose y axis points down (an SVG) comes back turned over: a viewBox \`0 0 20 10\` at 1 mm per unit is \`min: \[0, -10\]\`, \`max: \[20, 0\]\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. format: ` "double" ` |
-| ` max ` | ` array ` of (` number `) | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. | format: ` "double" ` |
+| ` max ` | ` array ` of (` number `) | Yes | The box's upper right corner, \`\[x, y\]\` in mm. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | The box's lower left corner, \`\[x, y\]\` in mm. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

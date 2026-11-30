@@ -20,15 +20,15 @@ Sketch commands \> Scaling a sketch
 
 Scales the whole sketch, or selected points, curves and texts (Sketch Scale), once by a factor about a point. With entities: the constraints among them stay, what ties them to the rest stays while it holds and is removed otherwise (counted in notes); nothing else moves. Result: made (the copies, with copy). Its reference: model\_reference \{"command": "sketch.scale"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.scale" ` | Yes |  |
-| ` factor ` | ` number ` | Yes | The factor |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` center ` | ` string ` \| ` array ` of (` number `) | No | The centre; the sketch origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
-| ` copy ` | ` boolean ` | No | Scales copies; the selection stays; default: ` false ` |
-| ` dimensions ` | ` string ` | No | The driving lengths among them (dimensions, offset distances, pattern spacings): multiplied by the factor, or kept and the scaled geometry solved with them; default: ` "scale" `; enum: ` ["scale", "keep"] ` |
-| ` entities ` | ` array ` of (` string `) | No | The points, curves and texts to scale (p\<n\>, c\<n\>, t\<n\>); the whole sketch when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.scale" ` | Yes |  |  |
+| ` factor ` | ` number ` | Yes | The factor |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` center ` | ` string ` \| ` array ` of (` number `) | No | The centre; the sketch origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |  |
+| ` copy ` | ` boolean ` | No | Scales copies; the selection stays | default: ` false ` |
+| ` dimensions ` | ` string ` | No | The driving lengths among them (dimensions, offset distances, pattern spacings): multiplied by the factor, or kept and the scaled geometry solved with them | default: ` "scale" `; enum: ` ["scale", "keep"] ` |
+| ` entities ` | ` array ` of (` string `) | No | The points, curves and texts to scale (p\<n\>, c\<n\>, t\<n\>); the whole sketch when left out |  |
 
 
 ### Structure: ` center `

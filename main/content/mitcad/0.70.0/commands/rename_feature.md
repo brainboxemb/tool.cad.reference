@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Renames a feature. Its reference: model\_reference \{"command": "rename\_feature"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_feature" ` | Yes |  |
-| ` name ` | ` string ` | Yes | Its new name; minLength: ` 1 ` |
-| ` uid ` | ` string ` | Yes | The feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_feature" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | Its new name | minLength: ` 1 ` |
+| ` uid ` | ` string ` | Yes | The feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

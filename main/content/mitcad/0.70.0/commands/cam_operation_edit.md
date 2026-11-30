@@ -20,11 +20,11 @@ CAM: setups, operations and machines
 
 Changes a CAM operation's fields. Its reference: model\_reference \{"command": "cam\_operation\_edit"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changes ` | ` object ` | Yes | The fields to set; the optional values null to clear (model\_reference \{"section": "CAM: setups, operations and machines"\}) |
-| ` cmd ` | ` "cam_operation_edit" ` | Yes |  |
-| ` operation ` | ` integer ` | Yes | The operation's id; minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changes ` | ` object ` | Yes | The fields to set; the optional values null to clear (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |
+| ` cmd ` | ` "cam_operation_edit" ` | Yes |  |  |
+| ` operation ` | ` integer ` | Yes | The operation's id | minimum: ` 0 ` |
 
 
 ### Structure: ` changes `

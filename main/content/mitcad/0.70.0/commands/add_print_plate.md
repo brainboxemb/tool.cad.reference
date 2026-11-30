@@ -20,10 +20,10 @@ Print plates
 
 Adds a print plate. Result: id, name. Its reference: model\_reference \{"command": "add\_print\_plate"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_print_plate" ` | Yes |  |
-| ` name ` | ` string ` | No | Its name, unique ignoring case; default Plate \<n\>; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_print_plate" ` | Yes |  |  |
+| ` name ` | ` string ` | No | Its name, unique ignoring case; default Plate \<n\> | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

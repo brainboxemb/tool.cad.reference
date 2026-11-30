@@ -14,11 +14,11 @@
 
 Save a sketch as an SVG drawing at its real size: to the file \`path\`, or, without it, as text in the reply. The file's \`width\` and \`height\` carry the unit and its \`viewBox\` is the same size without one, so it opens 1:1. Each closed profile is one closed path with its holes as further sub-paths; circles, arcs and lines stay what they are and other curves are written as line segments. Construction curves are left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the SVG text is returned. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or its name. Default: the one being edited. |
-| ` units ` | ` string \| null ` | No | The drawing's unit (any case): \`mm\`, \`cm\`, or \`in\` or \`inch\`. Default: mm. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the SVG text is returned. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or its name. Default: the one being edited. |  |
+| ` units ` | ` string \| null ` | No | The drawing's unit (any case): \`mm\`, \`cm\`, or \`in\` or \`inch\`. Default: mm. | default: ` null ` |
 
 
 ### Structure: ` sketch `
@@ -98,10 +98,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.export\_svg\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

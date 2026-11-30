@@ -20,10 +20,10 @@ Commands · headless MCP
 
 Turns a 3D sketch whose geometry lies in its plane back into a planar sketch. Its reference: model\_reference \{"command": "sketch3d.convert\_to\_2d"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.convert_to_2d" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.convert_to_2d" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

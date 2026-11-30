@@ -14,9 +14,9 @@ List Fill Profiles
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketch ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | ` string ` | Yes |  |  |
 
 
 ### Exact Input JSON Schema
@@ -42,12 +42,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawing ` | ` string ` | Yes |  |
-| ` fill_profiles ` | [` Profiles `](#output-json-schema-type-profiles) | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` fill_profiles ` | [` Profiles `](#output-json-schema-type-profiles) | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Referenced types
@@ -58,11 +58,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
-| ` outer ` | ` array ` of (` string `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Profiles
@@ -71,11 +71,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Current certified whole-profile choices; identities are saved instead of indices.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundaries ` | ` array ` of ([` Boundary `](#output-json-schema-type-boundary)) | Yes |  |
-| ` uncertified ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundaries ` | ` array ` of ([` Boundary `](#output-json-schema-type-boundary)) | Yes |  |  |
+| ` uncertified ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

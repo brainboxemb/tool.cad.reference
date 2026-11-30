@@ -14,10 +14,10 @@
 
 Delete a physical material this design defines. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | The material, one this design defines. |
-| ` replace ` | ` string \| null ` | No | Another material, built-in or this design's, for the bodies and configuration cells that use the deleted one. Without it, a material in use is refused. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | The material, one this design defines. |  |
+| ` replace ` | ` string \| null ` | No | Another material, built-in or this design's, for the bodies and configuration cells that use the deleted one. Without it, a material in use is refused. | default: ` null ` |
 
 
 ### Referenced types
@@ -70,13 +70,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`material.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that used it. |
-| ` deleted ` | ` string ` | Yes | The deleted material's name. |
-| ` replaced_by ` | ` string \| null ` | Yes | The material its bodies and configuration cells now use; \`null\` when it wasn't in use. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that used it. |  |
+| ` deleted ` | ` string ` | Yes | The deleted material's name. |  |
+| ` replaced_by ` | ` string \| null ` | Yes | The material its bodies and configuration cells now use; \`null\` when it wasn't in use. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

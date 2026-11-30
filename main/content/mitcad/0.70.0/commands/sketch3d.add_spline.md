@@ -20,15 +20,15 @@ Commands · headless MCP
 
 A spline through its points, or with degree by its control points. Result: made, spline\_points. Its reference: model\_reference \{"command": "sketch3d.add\_spline"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.add_spline" ` | Yes |  |
-| ` points ` | ` array ` of (` string ` \| ` array ` of (` number \| string `)) | Yes | Its points in order; minItems: ` 2 ` |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` closed ` | ` boolean ` | No | Fit points only: periodic through the first point; default: ` false ` |
-| ` construction ` | ` boolean ` | No | A construction spline; default: ` false ` |
-| ` degree ` | ` integer ` | No | A B-spline by these control points; left out: a cubic through them; minimum: ` 1 ` |
-| ` ends ` | ` array ` of (` string `) | No | An open fit-point spline's end conditions \[start, end\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.add_spline" ` | Yes |  |  |
+| ` points ` | ` array ` of (` string ` \| ` array ` of (` number \| string `)) | Yes | Its points in order | minItems: ` 2 ` |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` closed ` | ` boolean ` | No | Fit points only: periodic through the first point | default: ` false ` |
+| ` construction ` | ` boolean ` | No | A construction spline | default: ` false ` |
+| ` degree ` | ` integer ` | No | A B-spline by these control points; left out: a cubic through them | minimum: ` 1 ` |
+| ` ends ` | ` array ` of (` string `) | No | An open fit-point spline's end conditions \[start, end\] | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` ends `

@@ -20,15 +20,15 @@ Mesh tools for reverse engineering \> Mesh sections into sketches
 
 A mesh body's section by a sketch's plane as the sketch's lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model\_reference \{"command": "mesh\_section"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The mesh body (F2.b0) |
-| ` cmd ` | ` "mesh_section" ` | Yes |  |
-| ` count ` | ` integer ` | No | Sections in all (default 1); minimum: ` 1 `; maximum: ` 200 ` |
-| ` plane ` | ` string \| object ` | No | Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane "F4" or a planar face \{"face", "body"\} |
-| ` sketch ` | ` string ` | No | Into this sketch; or plane; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` spacing ` | ` number ` | No | mm between neighbouring sections along the first sketch's normal (not 0 with count above 1) |
-| ` tolerance ` | ` number ` | No | How far a curve may lie from the section's points, mm (more than 0, at most 10; default 0.05) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The mesh body (F2.b0) |  |
+| ` cmd ` | ` "mesh_section" ` | Yes |  |  |
+| ` count ` | ` integer ` | No | Sections in all (default 1) | minimum: ` 1 `; maximum: ` 200 ` |
+| ` plane ` | ` string \| object ` | No | Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane "F4" or a planar face \{"face", "body"\} |  |
+| ` sketch ` | ` string ` | No | Into this sketch; or plane | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` spacing ` | ` number ` | No | mm between neighbouring sections along the first sketch's normal (not 0 with count above 1) |  |
+| ` tolerance ` | ` number ` | No | How far a curve may lie from the section's points, mm (more than 0, at most 10; default 0.05) |  |
 
 
 ### Upstream examples (not replay-verified)

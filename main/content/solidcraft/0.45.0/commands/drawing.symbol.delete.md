@@ -14,9 +14,9 @@
 
 What \`drawing.symbol.delete\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` symbol ` | [` DrawingSymbolId `](#input-json-schema-type-drawingsymbolid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` symbol ` | [` DrawingSymbolId `](#input-json-schema-type-drawingsymbolid) | Yes |  |  |
 
 
 ### Referenced types
@@ -60,9 +60,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.symbol.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` symbol ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` symbol ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

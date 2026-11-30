@@ -14,12 +14,12 @@ Set Render Environment
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` intensity ` | ` number \| null ` | No | Linear intensity: 0..64 for CPU and 0..100 for GPU. format: ` "double" ` |
-| ` rotation_deg ` | ` number \| null ` | No | Finite degrees within +/- one million; wrapped to \[-180, 180). format: ` "double" ` |
-| ` set ` | ` not specified ` | No | Complete numerical draft, validated before applying the requested edit. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` intensity ` | ` number \| null ` | No | Linear intensity: 0..64 for CPU and 0..100 for GPU. | format: ` "double" ` |
+| ` rotation_deg ` | ` number \| null ` | No | Finite degrees within +/- one million; wrapped to \[-180, 180). | format: ` "double" ` |
+| ` set ` | ` not specified ` | No | Complete numerical draft, validated before applying the requested edit. | default: ` {} ` |
 
 
 ### Exact Input JSON Schema
@@ -65,11 +65,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` setup ` | ` any ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` setup ` | ` any ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

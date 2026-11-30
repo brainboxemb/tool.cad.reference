@@ -20,19 +20,19 @@ Line styles in drawing views
 
 A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again. Not on a cut sheet. Its reference: model\_reference \{"command": "edit\_drawing\_line"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_drawing_line" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
-| ` at ` | ` array ` of (` number `) | No | A point on the view: the edge a click there picks: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` body ` | ` string ` | No | Instead of at: the body (F2.b0) |
-| ` edge ` | ` string ` | No | With body: the edge's topological name |
-| ` occurrence ` | ` string ` | No | With body: the occurrence path that places it (O1/O4) |
-| ` of ` | ` string ` | No | What of the edge picked at at: its lines (the default), its body's or its occurrence's; enum: ` ["edge", "body", "component"] ` |
-| ` pattern ` | ` string ` | No | The lines' pattern; enum: ` ["continuous", "dashed", "chain", "phantom"] ` |
-| ` reset ` | ` boolean ` | No | The view's own lines again: the choice removed; default: ` false ` |
-| ` width ` | ` string ` | No | The lines' width; enum: ` ["thin", "thick", "extra_thick"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_drawing_line" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them) | minimum: ` 1 ` |
+| ` at ` | ` array ` of (` number `) | No | A point on the view: the edge a click there picks: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` body ` | ` string ` | No | Instead of at: the body (F2.b0) |  |
+| ` edge ` | ` string ` | No | With body: the edge's topological name |  |
+| ` occurrence ` | ` string ` | No | With body: the occurrence path that places it (O1/O4) |  |
+| ` of ` | ` string ` | No | What of the edge picked at at: its lines (the default), its body's or its occurrence's | enum: ` ["edge", "body", "component"] ` |
+| ` pattern ` | ` string ` | No | The lines' pattern | enum: ` ["continuous", "dashed", "chain", "phantom"] ` |
+| ` reset ` | ` boolean ` | No | The view's own lines again: the choice removed | default: ` false ` |
+| ` width ` | ` string ` | No | The lines' width | enum: ` ["thin", "thick", "extra_thick"] ` |
 
 
 ### Structure: ` at `

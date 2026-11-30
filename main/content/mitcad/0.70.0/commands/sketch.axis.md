@@ -20,11 +20,11 @@ The sketch's axes and origin as entities
 
 The sketch's own axis or origin as an entity: the one there is, or a new one. Its reference: model\_reference \{"command": "sketch.axis"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | ` string ` | Yes | Which; enum: ` ["x", "y", "origin"] ` |
-| ` cmd ` | ` "sketch.axis" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | ` string ` | Yes | Which | enum: ` ["x", "y", "origin"] ` |
+| ` cmd ` | ` "sketch.axis" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,12 +20,12 @@ Sketch blocks
 
 Edit Block: opens a block for an edit, in place at an instance (sketch and instance: its geometry free with the block's constraints and dimensions) or, without them, in a sketch made for the edit (its base point at the origin). What the sketch editing commands make there joins the block; finish\_sketch\_block ends the edit. One block is open at a time. Result: sketch, instance. Its reference: model\_reference \{"command": "edit\_sketch\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` block ` | ` string ` | Yes | The block, by its name or its number |
-| ` cmd ` | ` "edit_sketch_block" ` | Yes |  |
-| ` instance ` | ` string ` | No | The instance (k\<n\>); pattern: ` "^k[0-9]+$" ` |
-| ` sketch ` | ` string ` | No | The sketch of the instance to edit it at; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` block ` | ` string ` | Yes | The block, by its name or its number |  |
+| ` cmd ` | ` "edit_sketch_block" ` | Yes |  |  |
+| ` instance ` | ` string ` | No | The instance (k\<n\>) | pattern: ` "^k[0-9]+$" ` |
+| ` sketch ` | ` string ` | No | The sketch of the instance to edit it at | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

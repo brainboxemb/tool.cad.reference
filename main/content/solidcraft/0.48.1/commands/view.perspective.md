@@ -14,9 +14,9 @@
 
 \`view.perspective\`: draw the view in perspective or orthographic. A display setting the app keeps, not saved with the design; a sketch being edited is always drawn orthographic.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | True draws the view in perspective, false orthographic. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | True draws the view in perspective, false orthographic. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,11 +46,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.perspective\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | Whether the view is drawn in perspective now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | Whether the view is drawn in perspective now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

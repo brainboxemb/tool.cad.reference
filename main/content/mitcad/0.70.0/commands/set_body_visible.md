@@ -20,12 +20,12 @@ Commands \> Visibility and display
 
 Shows or hides a body, or makes its visibility follow a condition; one of visible and expression. Its reference: model\_reference \{"command": "set\_body\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_body_visible" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` expression ` | ` string ` | No | Instead of visible: a condition the visibility follows (Lid = 'Yes'); "" removes it |
-| ` visible ` | ` boolean ` | No | Shown or hidden |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_body_visible" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` expression ` | ` string ` | No | Instead of visible: a condition the visibility follows (Lid = 'Yes'); "" removes it |  |
+| ` visible ` | ` boolean ` | No | Shown or hidden |  |
 
 
 ### Upstream examples (not replay-verified)

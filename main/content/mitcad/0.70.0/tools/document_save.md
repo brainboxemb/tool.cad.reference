@@ -16,11 +16,11 @@ Save a document as a MitCad project inside the workspace. An existing file requi
 
 ## MCP inputSchema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open; minLength: ` 1 `; maxLength: ` 256 ` |
-| ` path ` | ` string ` | Yes | Path within the configured workspace; minLength: ` 1 `; maxLength: ` 4096 ` |
-| ` overwrite ` | ` boolean ` | No | Explicitly allow replacement of an existing file; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open | minLength: ` 1 `; maxLength: ` 256 ` |
+| ` path ` | ` string ` | Yes | Path within the configured workspace | minLength: ` 1 `; maxLength: ` 4096 ` |
+| ` overwrite ` | ` boolean ` | No | Explicitly allow replacement of an existing file | default: ` false ` |
 
 
 ### Exact MCP inputSchema

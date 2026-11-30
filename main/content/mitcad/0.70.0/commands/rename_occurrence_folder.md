@@ -20,12 +20,12 @@ Folders of a component's occurrences
 
 Renames a folder of a component's occurrences in the browser: every occurrence in it takes the new name. Refused when another of the component's folders has the name. Result: folder. Its reference: model\_reference \{"command": "rename\_occurrence\_folder"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_occurrence_folder" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |
-| ` folder ` | ` string ` | Yes | The folder's name |
-| ` name ` | ` string ` | Yes | Its new name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_occurrence_folder" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |  |
+| ` folder ` | ` string ` | Yes | The folder's name |  |
+| ` name ` | ` string ` | Yes | Its new name |  |
 
 
 ### Upstream examples (not replay-verified)

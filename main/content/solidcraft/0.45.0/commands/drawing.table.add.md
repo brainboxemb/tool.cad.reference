@@ -14,11 +14,11 @@
 
 What \`drawing.table.add\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | [` KindParam `](#input-json-schema-type-kindparam) | Yes |  |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` set ` | [` TableSet `](#input-json-schema-type-tableset) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | [` KindParam `](#input-json-schema-type-kindparam) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
+| ` set ` | [` TableSet `](#input-json-schema-type-tableset) | No |  |  |
 
 
 ### Referenced types
@@ -36,14 +36,14 @@ What a table lists: \`revision\`, or \`parts\_list\`. enum: ` ["revision", "part
 
 The view a parts list lists, as \`assembly.bom\` takes it: each left out stays as it is, or is the default on a new list.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` not specified ` | No | Id or name. A new list takes the component its sheet documents, else the design. |
-| ` group_by ` | ` string ` | No | \`part\_number\` or \`definition\`. |
-| ` group_children ` | ` boolean ` | No |  |
-| ` levels ` | ` string ` | No | \`flat\`, \`top\` or \`all\`. |
-| ` mass ` | ` not specified ` | No | How it shows a mass: \`\{unit: g \| kg \| lb, decimals: 0 to 6\}\` (default kg to 2). |
-| ` show_purchased_contents ` | ` boolean ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` not specified ` | No | Id or name. A new list takes the component its sheet documents, else the design. |  |
+| ` group_by ` | ` string ` | No | \`part\_number\` or \`definition\`. |  |
+| ` group_children ` | ` boolean ` | No |  |  |
+| ` levels ` | ` string ` | No | \`flat\`, \`top\` or \`all\`. |  |
+| ` mass ` | ` not specified ` | No | How it shows a mass: \`\{unit: g \| kg \| lb, decimals: 0 to 6\}\` (default kg to 2). |  |
+| ` show_purchased_contents ` | ` boolean ` | No |  |  |
 
 
 #### Input JSON Schema type TableSet
@@ -52,17 +52,17 @@ The view a parts list lists, as \`assembly.bom\` takes it: each left out stays a
 
 What a table reads like and where it sits: each left out stays as it is.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cap_mm ` | ` number ` | No | format: ` "double" ` |
-| ` columns ` | ` any ` | No |  |
-| ` filter ` | ` any ` | No |  |
-| ` heading ` | ` string ` | No | \`top\` or \`bottom\`. |
-| ` list ` | [` ListSet `](#input-json-schema-type-listset) | No | A parts list's view: refused on a revision table. |
-| ` overrides ` | ` any ` | No |  |
-| ` place ` | ` not specified ` | No | \`\{anchor: \{corner: top\_left \| top\_right \| bottom\_left \| bottom\_right, offset\_mm?: \[x, y\]\}\}\`, or \`\{at: \[x, y\]\}\`, its outline's top left from the sheet's lower-left corner. |
-| ` row_height_mm ` | ` number ` | No | format: ` "double" ` |
-| ` sheet ` | ` string ` | No | The sheet, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cap_mm ` | ` number ` | No |  | format: ` "double" ` |
+| ` columns ` | ` any ` | No |  |  |
+| ` filter ` | ` any ` | No |  |  |
+| ` heading ` | ` string ` | No | \`top\` or \`bottom\`. |  |
+| ` list ` | [` ListSet `](#input-json-schema-type-listset) | No | A parts list's view: refused on a revision table. |  |
+| ` overrides ` | ` any ` | No |  |  |
+| ` place ` | ` not specified ` | No | \`\{anchor: \{corner: top\_left \| top\_right \| bottom\_left \| bottom\_right, offset\_mm?: \[x, y\]\}\}\`, or \`\{at: \[x, y\]\}\`, its outline's top left from the sheet's lower-left corner. |  |
+| ` row_height_mm ` | ` number ` | No |  | format: ` "double" ` |
+| ` sheet ` | ` string ` | No | The sheet, by id or name. |  |
 
 
 ### Exact Input JSON Schema
@@ -169,12 +169,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A table on a sheet.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
-| ` sheet ` | ` string ` | Yes |  |
-| ` table ` | ` string ` | Yes |  |
-| ` warnings ` | ` array ` of (` string `) | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` table ` | ` string ` | Yes |  |  |
+| ` warnings ` | ` array ` of (` string `) | No | Its view's item numbers couldn't be saved, so they can still move, and why. |  |
 
 
 ### Structure: ` warnings `

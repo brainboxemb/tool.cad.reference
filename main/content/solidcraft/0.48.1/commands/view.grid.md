@@ -14,9 +14,9 @@
 
 Show or hide a viewport display setting: the Grid, the Ground Shadow or Continuous Orbit. The three commands read the one key the same way (\`cmd/view\_navigation.rs\`'s \`view\_toggle\`), so one contract describes all three. Omitting the key asks the UI to toggle the setting; \`null\` is not omitting it, which is what the handlers have always refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` on ` | ` boolean ` | No | True shows it or starts it, false hides it or stops it; omitted toggles it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` on ` | ` boolean ` | No | True shows it or starts it, false hides it or stops it; omitted toggles it. |  |
 
 
 ### Exact Input JSON Schema
@@ -43,11 +43,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the viewport display toggles answer: the flag they were given, and nothing when the call asked for a toggle. The UI applies the echo; the setting is the app's, never saved in the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` on ` | ` boolean \| null ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` on ` | ` boolean \| null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

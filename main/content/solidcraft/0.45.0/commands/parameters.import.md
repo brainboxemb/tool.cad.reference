@@ -14,10 +14,10 @@
 
 What \`parameters.import\` takes, as the handler reads it: see \[\`ParamImportParams\`\].
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | No | A file to read the table from, in the same forms. Read when \`text\` isn't given. |
-| ` text ` | ` string ` | No | The table as text: CSV with a header (\`name\`, \`expression\`, and optionally \`unit\` and \`comment\`), or JSON \`\[\{name, expression, unit?, comment?\}\]\`. When given, \`path\` isn't read. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | No | A file to read the table from, in the same forms. Read when \`text\` isn't given. |  |
+| ` text ` | ` string ` | No | The table as text: CSV with a header (\`name\`, \`expression\`, and optionally \`unit\` and \`comment\`), or JSON \`\[\{name, expression, unit?, comment?\}\]\`. When given, \`path\` isn't read. |  |
 
 
 ### Exact Input JSON Schema
@@ -70,11 +70,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.import\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` errors ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes | The features that failed to rebuild with them. |
-| ` imported ` | ` array ` of (` string `) | Yes | The names of the parameters added, in order. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` errors ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes | The features that failed to rebuild with them. |  |
+| ` imported ` | ` array ` of (` string `) | Yes | The names of the parameters added, in order. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` errors `
@@ -97,10 +97,10 @@ What \`parameters.import\` returns.
 
 A feature that failed to rebuild: its name and error.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes | Why it failed. |
-| ` feature ` | ` string ` | Yes | The feature's name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it failed. |  |
+| ` feature ` | ` string ` | Yes | The feature's name. |  |
 
 
 ### Exact Output JSON Schema

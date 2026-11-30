@@ -20,11 +20,11 @@ Drawings in the design
 
 Deletes a sheet with its views; a drawing keeps one sheet at least. Result: drawing. Its reference: model\_reference \{"command": "delete\_drawing\_sheet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_drawing_sheet" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` sheet ` | ` integer ` | Yes | The sheet, from 0; minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_drawing_sheet" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` sheet ` | ` integer ` | Yes | The sheet, from 0 | minimum: ` 0 ` |
 
 
 ### Upstream examples (not replay-verified)

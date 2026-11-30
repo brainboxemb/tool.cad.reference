@@ -20,10 +20,10 @@ Commands \> Timeline and parameters
 
 Gives a named parameter its automatic name back, writing its value into the expressions that used the name. Result: name (the automatic name), rewritten. Its reference: model\_reference \{"command": "remove\_parameter\_name"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "remove_parameter_name" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The parameter by its name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "remove_parameter_name" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The parameter by its name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

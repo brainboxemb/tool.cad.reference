@@ -31,12 +31,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` continuity ` | ` array ` of ([` ContinuityDetail `](#output-json-schema-type-continuitydetail)) | Yes |  |
-| ` document_id ` | ` string ` | Yes |  |
-| ` items ` | ` array ` of ([` StatusDetailItem `](#output-json-schema-type-statusdetailitem)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` continuity ` | ` array ` of ([` ContinuityDetail `](#output-json-schema-type-continuitydetail)) | Yes |  |  |
+| ` document_id ` | ` string ` | Yes |  |  |
+| ` items ` | ` array ` of ([` StatusDetailItem `](#output-json-schema-type-statusdetailitem)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` continuity `
@@ -59,28 +59,28 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_tolerance_deg ` | ` number ` | Yes | format: ` "double" ` |
-| ` body ` | ` string ` | Yes |  |
-| ` current ` | ` boolean ` | Yes | True only while the exact evaluated geometry and occurrence placement still exist. |
-| ` curvature_jump_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` curvature_jump_fraction ` | ` number ` | Yes | format: ` "double" ` |
-| ` curvature_jump_per_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` curvature_tolerance_per_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` edge ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` gap_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` gap_fraction ` | ` number ` | Yes | format: ` "double" ` |
-| ` gap_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` gap_tolerance_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` length_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` normal_angle_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` normal_angle_deg ` | ` number ` | Yes | format: ` "double" ` |
-| ` normal_angle_fraction ` | ` number ` | Yes | format: ` "double" ` |
-| ` samples ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` skipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` unmeasured ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` verdict ` | [` ContinuityVerdict `](#output-json-schema-type-continuityverdict) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_tolerance_deg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` body ` | ` string ` | Yes |  |  |
+| ` current ` | ` boolean ` | Yes | True only while the exact evaluated geometry and occurrence placement still exist. |  |
+| ` curvature_jump_at ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` curvature_jump_fraction ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` curvature_jump_per_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` curvature_tolerance_per_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` edge ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` gap_at ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` gap_fraction ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` gap_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` gap_tolerance_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` length_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` normal_angle_at ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal_angle_deg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` normal_angle_fraction ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` samples ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` skipped ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` unmeasured ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` verdict ` | [` ContinuityVerdict `](#output-json-schema-type-continuityverdict) | Yes |  |  |
 
 
 #### Output JSON Schema type ContinuityVerdict
@@ -96,10 +96,10 @@ enum: ` ["smooth", "curvature_jump", "sharp", "gap"] `
 
 An executable request that ends this effect, through the same command as other clients.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes |  |
-| ` params ` | [` StatusClearParams `](#output-json-schema-type-statusclearparams) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes |  |  |
+| ` params ` | [` StatusClearParams `](#output-json-schema-type-statusclearparams) | Yes |  |  |
 
 
 #### Output JSON Schema type StatusClearParams
@@ -108,9 +108,9 @@ An executable request that ends this effect, through the same command as other c
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | ` boolean ` | Yes |  |  |
 
 
 #### Output JSON Schema type StatusDetailItem
@@ -119,10 +119,10 @@ An executable request that ends this effect, through the same command as other c
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` has_details ` | ` boolean ` | Yes |  |
-| ` source ` | [` StatusItem `](#output-json-schema-type-statusitem) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` has_details ` | ` boolean ` | Yes |  |  |
+| ` source ` | [` StatusItem `](#output-json-schema-type-statusitem) | Yes |  |  |
 
 
 #### Output JSON Schema type StatusId
@@ -140,14 +140,14 @@ Stable identity of an effect slot, retained when its analysis is replaced.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | [` StatusClear `](#output-json-schema-type-statusclear) | Yes |  |
-| ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |
-| ` has_key ` | ` boolean ` | Yes |  |
-| ` id ` | [` StatusId `](#output-json-schema-type-statusid) | Yes |  |
-| ` kind ` | [` StatusKind `](#output-json-schema-type-statuskind) | Yes |  |
-| ` setting ` | [` StatusSetting `](#output-json-schema-type-statussetting) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | [` StatusClear `](#output-json-schema-type-statusclear) | Yes |  |  |
+| ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |  |
+| ` has_key ` | ` boolean ` | Yes |  |  |
+| ` id ` | [` StatusId `](#output-json-schema-type-statusid) | Yes |  |  |
+| ` kind ` | [` StatusKind `](#output-json-schema-type-statuskind) | Yes |  |  |
+| ` setting ` | [` StatusSetting `](#output-json-schema-type-statussetting) | Yes |  |  |
 
 
 #### Output JSON Schema type StatusKind

@@ -14,11 +14,11 @@
 
 \`appearance.replace\` rewrites the saved overrides that match \`from\` exactly — label, colour, opacity and PBR alike — with \`to\`, in \`scope\` or in the whole design. One undo step; a call that matches nothing changes neither the design nor its history. Physical-material defaults are outside its scope.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | [` ReplaceLook `](#input-json-schema-type-replacelook) | Yes | The look to replace: a library appearance or starter recipe by name, or a look object. |
-| ` to ` | [` ReplaceLook `](#input-json-schema-type-replacelook) | Yes | The look to write in its place, in the same two forms. |
-| ` scope ` | [` ReplaceScope `](#input-json-schema-type-replacescope) | No | Which saved overrides to search: \`\{bodies\}\` and/or \`\{components\}\`. Left out, every override in the design, including hidden and suppressed ones. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | [` ReplaceLook `](#input-json-schema-type-replacelook) | Yes | The look to replace: a library appearance or starter recipe by name, or a look object. |  |
+| ` to ` | [` ReplaceLook `](#input-json-schema-type-replacelook) | Yes | The look to write in its place, in the same two forms. |  |
+| ` scope ` | [` ReplaceScope `](#input-json-schema-type-replacescope) | No | Which saved overrides to search: \`\{bodies\}\` and/or \`\{components\}\`. Left out, every override in the design, including hidden and suppressed ones. |  |
 
 
 ### Referenced types
@@ -39,13 +39,13 @@ A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
 
 The look \`appearance.favorite\` asks about: the same five keys \`appearance.assign\` and \`appearance.paint\` take, read by the same parser (\`cmd::appearance\_look\`), so a call either names a library appearance or a starter recipe, or describes a look by \`color\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. default: ` null ` |
-| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. |
-| ` name ` | [` LookLabel `](#input-json-schema-type-looklabel) \| ` null ` | No | A label for the look: needs \`color\`, not with \`appearance\`. |
-| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. default: ` null `; format: ` "double" ` |
-| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. | default: ` null ` |
+| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. |  |
+| ` name ` | [` LookLabel `](#input-json-schema-type-looklabel) \| ` null ` | No | A label for the look: needs \`color\`, not with \`appearance\`. |  |
+| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. | default: ` null `; format: ` "double" ` |
+| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). |  |
 
 
 #### Input JSON Schema type LookLabel
@@ -61,11 +61,11 @@ A label for a copied look, without control characters. minLength: ` 1 `; maxLeng
 
 An opaque PBR response.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | minimum: ` 1 `; maximum: ` 3 ` |
-| ` metallic ` | ` number ` | Yes | minimum: ` 0 `; maximum: ` 1 ` |
-| ` roughness ` | ` number ` | Yes | minimum: ` 0.045 `; maximum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | minimum: ` 1 `; maximum: ` 3 ` |
+| ` metallic ` | ` number ` | Yes |  | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | Yes |  | minimum: ` 0.045 `; maximum: ` 1 ` |
 
 
 #### Input JSON Schema type ReplaceLook
@@ -83,10 +83,10 @@ A library appearance or starter recipe by name, or a look object with the assign
 
 The saved overrides to search: \{bodies: \[names\]\} and/or \{components: \[names or ids\]\}, at most 10000 targets in all.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | No | maxItems: ` 10000 ` |
-| ` components ` | ` array ` of (` string ` \| ` integer `) | No | maxItems: ` 10000 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | No |  | maxItems: ` 10000 ` |
+| ` components ` | ` array ` of (` string ` \| ` integer `) | No |  | maxItems: ` 10000 ` |
 
 
 ### Exact Input JSON Schema
@@ -283,11 +283,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a replacement answers: how many saved overrides it rewrote. \`0\` means nothing matched — \`from\` and \`to\` the same look, or no override in scope — which leaves the design and its history unchanged.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | The overrides that were rewritten: bodies, faces and components that matched \`from\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes | The overrides that were rewritten: bodies, faces and components that matched \`from\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

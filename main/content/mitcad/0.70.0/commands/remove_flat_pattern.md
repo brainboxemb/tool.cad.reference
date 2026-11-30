@@ -20,10 +20,10 @@ Sheet Unfold, Refold and Flat Pattern \> Flat Pattern
 
 Removes a body's Flat Pattern. Its reference: model\_reference \{"command": "remove\_flat\_pattern"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The sheet-metal body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` cmd ` | ` "remove_flat_pattern" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The sheet-metal body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` cmd ` | ` "remove_flat_pattern" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,11 +20,11 @@ BUILD: profile assemblies \> Commands
 
 Removes a placed part and what it adds. Result: removed (components, features, detached, freed), notices. model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_remove"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "build_remove" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The part's component (uid or name) |
-| ` set ` | ` boolean ` | No | The whole spacing set it is in; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "build_remove" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The part's component (uid or name) |  |
+| ` set ` | ` boolean ` | No | The whole spacing set it is in | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,9 +14,9 @@
 
 Show an open design in its tab and make it the one every other command acts on.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_id ` | ` string ` | Yes | The design's id, as \`document.list\` or \`file.new\` with \`new\_tab\` gives it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_id ` | ` string ` | Yes | The design's id, as \`document.list\` or \`file.new\` with \`new\_tab\` gives it. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,13 +46,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`document.activate\` returns: the design now shown.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_id ` | ` string ` | Yes | The design now active. |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` path ` | ` string \| null ` | Yes | The file it is saved in, or null while it has none. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_id ` | ` string ` | Yes | The design now active. |  |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` path ` | ` string \| null ` | Yes | The file it is saved in, or null while it has none. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,12 +20,12 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in \<Form\>. Its reference: model\_reference \{"command": "form.set\_cage"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cage ` | ` object ` | Yes | The new cage: vertices \[\{id, at \[x, y, z\] mm\}\], faces \[\{id, vertices (counter-clockwise from outside, three or more)\}\], creases \[\{edge \[a, b\], sharpness\}\], corners, symmetry \{origin, normal\}, next\_vertex, next\_face (model\_reference \{"feature": "form"\}) |
-| ` cmd ` | ` "form.set_cage" ` | Yes |  |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cage ` | ` object ` | Yes | The new cage: vertices \[\{id, at \[x, y, z\] mm\}\], faces \[\{id, vertices (counter-clockwise from outside, three or more)\}\], creases \[\{edge \[a, b\], sharpness\}\], corners, symmetry \{origin, normal\}, next\_vertex, next\_face (model\_reference \{"feature": "form"\}) |  |
+| ` cmd ` | ` "form.set_cage" ` | Yes |  |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
 
 
 ### Structure: ` cage `

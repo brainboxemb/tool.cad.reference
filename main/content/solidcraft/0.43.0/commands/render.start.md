@@ -14,41 +14,41 @@
 
 An image request. With \`progressive: true\` it is the GPU form, without it the runtime form; each refuses the other form's keys. Render Image captures the product and queues a job; Check Render Request checks the request and estimates its cost without queuing anything. Neither changes the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` adaptive ` | ` object \| null ` | No | GPU: adaptive sampling: \`pilot\_samples\`, \`min\_samples\`, \`relative\_error\`, \`absolute\_error\` and \`coverage\_error\`. Default: none, the same samples for every pixel. |
-| ` aging ` | ` array ` of (` object `) | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. maxItems: ` 8 ` |
-| ` backdrop ` | ` object \| null ` | No | GPU: a gradient behind the product, as Regrade Linear Master's \`presentation\` takes it. Default: none. |
-| ` caustics ` | ` object \| null ` | No | GPU: photon caustics: \`photons\`, \`radius\_mm\`, \`max\_depth\`, \`seed\` and the optional \`area\_lights\`, \`environment\`, \`guided\_emission\` and \`refresh\_per\_pass\`. Default: none. |
-| ` clamp_indirect ` | ` number \| null ` | No | GPU: cap each contribution from the first bounce on at this value, from 0.000001 to 1000000, keeping its hue. Biased. Without \`progressive: true\`, only \`null\`. Default: none. |
-| ` denoise ` | ` boolean ` | No | GPU: denoise the image. Without \`progressive: true\`, only \`false\`. Default: false. default: ` false ` |
-| ` denoise_diagnostics ` | ` boolean ` | No | GPU: keep the denoiser's guide mask, for \`render.export\` with \`format: denoise\_mask\`. Default: false. default: ` false ` |
-| ` denoise_settings ` | ` object ` | No | GPU: the denoiser's \`passes\` (1 to 3), \`strength\` (0 to 1), \`firefly\_suppression\` and \`optical\_filter\`. |
-| ` environment ` | ` object \| null ` | No | Without \`progressive\`: a CPU HDR environment, with \`integrator: raytrace\`: \`\{path, expected\_sha256?, rotation\_radians?, intensity?, samples?\}\` for a file or \`\{resource, rotation\_radians?, intensity?, samples?\}\` for an HDR saved in the design. With \`progressive: true\`: a GPU environment, by \`kind\`: \`\{kind: builtin\_hdr, id, rotation\_rad?, intensity?\}\`, \`\{kind: hdr, path, expected\_sha256?, rotation\_rad?, intensity?, assume\_linear\_srgb?\}\`, \`\{kind: embedded\_hdr, resource, rotation\_rad?, intensity?, assume\_linear\_srgb?\}\` or \`\{kind: sky, gradient?, rotation\_rad?, intensity?\}\`. An HDR's \`resource\` and \`expected\_sha256\` are its SHA-256, 64 lowercase hex digits. Default: none. |
-| ` finishing ` | ` object ` | No | GPU: creative finishing, as Regrade Linear Master's \`presentation\` takes it: \`looks\`, \`photographic\`, \`bloom\`, \`rgb\_gain\`, \`contrast\`, \`saturation\` and \`vignette\`. Default: none. |
-| ` integrator ` | ` string ` | No | \`raster\` or \`raytrace\` (CPU ray tracing, in a build with it). With \`progressive: true\`, only \`raster\`. Default: raster. default: ` "raster" `; enum: ` ["raster", "raytrace"] ` |
-| ` led_samples ` | ` integer \| null ` | No | CPU only: the samples for the whole LED strip: 1, 4, 16 or 64. Needs \`led\_strip\`. Default: 16. minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` led_strip ` | ` object \| null ` | No | CPU only, with \`integrator: raytrace\`: a continuous LED strip, a rectangle in world mm (\`center\_mm\`, \`length\_mm\`, \`width\_mm\`, \`length\_axis\`, \`width\_axis\`, \`color\`, \`intensity\`), lit as area lights. |
-| ` lens ` | ` object \| null ` | No | GPU: a thin lens, \`\{aperture\_radius\_mm, focus\_distance\_mm\}\`. Default: none, a pinhole camera. |
-| ` lighting ` | ` object \| null ` | No | GPU: studio lighting in place of the implicit studio. Default: none. |
-| ` linear_exr ` | ` boolean ` | No | GPU: keep the raw linear FLOAT32 master, for \`render.export\` with \`format: exr\`. Default: false. default: ` false ` |
-| ` max_depth ` | ` integer \| null ` | No | GPU: the most bounces, from 1 to 64. Without \`progressive: true\`, only \`null\`. minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` metal_energy_compensation ` | ` boolean ` | No | GPU: restore the energy rough isotropic metals lose. Default: false. default: ` false ` |
-| ` nested_media ` | ` boolean ` | No | GPU: trace strictly nested solids (glass in glass, an air bubble) as nested media. Default: false. default: ` false ` |
-| ` progressive ` | ` boolean ` | No | \`true\`: the GPU form, rendered progressively by the GPU path tracer; the keys marked GPU apply. \`false\` or left out: the runtime form, for the raster executor or, with \`integrator: raytrace\`, the CPU ray tracer. Default: false. default: ` false ` |
-| ` raytrace ` | ` object \| null ` | No | Without \`progressive\`: the CPU ray tracer's options (lights, reflections, \`path\`, \`progressive\` sampling, \`output\`, \`budget\` and others; see docs/render-jobs.md), with \`integrator: raytrace\`. With \`progressive: true\`: the GPU's \`dielectrics\`, \`clear\_coats\` and \`textures\` overrides, each a list. |
-| ` replace ` | ` boolean ` | No | Render Image: cancel the design's active and waiting render jobs before this one starts. Check Render Request ignores it. Default: false. default: ` false ` |
-| ` samples ` | ` integer \| null ` | No | GPU: samples per pixel, from 1 to 65536. Without \`progressive: true\`, only \`null\`. minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` seed ` | ` integer \| null ` | No | GPU: the random seed. Without \`progressive: true\`, only \`null\`. minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` settings ` | ` object \| null ` | No | A whole render setup, as \`render.settings.get\` gives one, used without saving it; a setup with a \`job\` as for \`setup\`. Not with \`setup\`. Without either: the default setup, seen from the current camera or fitted to the product. |
-| ` setup ` | ` string \| null ` | No | A saved render setup, by name. A setup with a saved \`job\` decides the method and its options, and only \`replace\` and \`studio\_weights\` may come with it (\`studio\_weights\` only where its method takes them). Not with \`settings\`. |
-| ` studio_weights ` | ` array \| null ` | No | Three visibility weights, each from 0 to 1, for the studio's sources: with the raster executor, or on the GPU with its implicit studio (no \`lighting\` and no environment). Never saved. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` supersampling ` | ` integer \| null ` | No | GPU: 1 or 2. At 2 the image is traced at twice the width and height and averaged down. Default: 1. minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` texture_filtering ` | ` boolean ` | No | GPU: filter surface maps by the ray's footprint (mip levels and bounded anisotropy). Default: false, which samples the finest level bilinearly. default: ` false ` |
-| ` tone_map ` | ` string \| null ` | No | GPU: the tone response, \`reinhard\` or \`aces\_fitted\`. Default: reinhard. enum: ` ["reinhard", "aces_fitted", null] ` |
-| ` transmission_samples ` | ` integer \| null ` | No | GPU: 1, 2 or 4 strata for the first Fresnel branch. Default: 1. minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` transparent_background ` | ` boolean ` | No | Leave the background transparent. Default: false. default: ` false ` |
-| ` volume ` | ` object \| null ` | No | GPU: one homogeneous medium: \`min\_mm\`, \`max\_mm\`, \`extinction\_per\_mm\` (0 to 1000), \`scattering\_albedo\` \[r, g, b\] and \`anisotropy\` (-0.95 to 0.95). Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` adaptive ` | ` object \| null ` | No | GPU: adaptive sampling: \`pilot\_samples\`, \`min\_samples\`, \`relative\_error\`, \`absolute\_error\` and \`coverage\_error\`. Default: none, the same samples for every pixel. |  |
+| ` aging ` | ` array ` of (` object `) | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. | maxItems: ` 8 ` |
+| ` backdrop ` | ` object \| null ` | No | GPU: a gradient behind the product, as Regrade Linear Master's \`presentation\` takes it. Default: none. |  |
+| ` caustics ` | ` object \| null ` | No | GPU: photon caustics: \`photons\`, \`radius\_mm\`, \`max\_depth\`, \`seed\` and the optional \`area\_lights\`, \`environment\`, \`guided\_emission\` and \`refresh\_per\_pass\`. Default: none. |  |
+| ` clamp_indirect ` | ` number \| null ` | No | GPU: cap each contribution from the first bounce on at this value, from 0.000001 to 1000000, keeping its hue. Biased. Without \`progressive: true\`, only \`null\`. Default: none. |  |
+| ` denoise ` | ` boolean ` | No | GPU: denoise the image. Without \`progressive: true\`, only \`false\`. Default: false. | default: ` false ` |
+| ` denoise_diagnostics ` | ` boolean ` | No | GPU: keep the denoiser's guide mask, for \`render.export\` with \`format: denoise\_mask\`. Default: false. | default: ` false ` |
+| ` denoise_settings ` | ` object ` | No | GPU: the denoiser's \`passes\` (1 to 3), \`strength\` (0 to 1), \`firefly\_suppression\` and \`optical\_filter\`. |  |
+| ` environment ` | ` object \| null ` | No | Without \`progressive\`: a CPU HDR environment, with \`integrator: raytrace\`: \`\{path, expected\_sha256?, rotation\_radians?, intensity?, samples?\}\` for a file or \`\{resource, rotation\_radians?, intensity?, samples?\}\` for an HDR saved in the design. With \`progressive: true\`: a GPU environment, by \`kind\`: \`\{kind: builtin\_hdr, id, rotation\_rad?, intensity?\}\`, \`\{kind: hdr, path, expected\_sha256?, rotation\_rad?, intensity?, assume\_linear\_srgb?\}\`, \`\{kind: embedded\_hdr, resource, rotation\_rad?, intensity?, assume\_linear\_srgb?\}\` or \`\{kind: sky, gradient?, rotation\_rad?, intensity?\}\`. An HDR's \`resource\` and \`expected\_sha256\` are its SHA-256, 64 lowercase hex digits. Default: none. |  |
+| ` finishing ` | ` object ` | No | GPU: creative finishing, as Regrade Linear Master's \`presentation\` takes it: \`looks\`, \`photographic\`, \`bloom\`, \`rgb\_gain\`, \`contrast\`, \`saturation\` and \`vignette\`. Default: none. |  |
+| ` integrator ` | ` string ` | No | \`raster\` or \`raytrace\` (CPU ray tracing, in a build with it). With \`progressive: true\`, only \`raster\`. Default: raster. | default: ` "raster" `; enum: ` ["raster", "raytrace"] ` |
+| ` led_samples ` | ` integer \| null ` | No | CPU only: the samples for the whole LED strip: 1, 4, 16 or 64. Needs \`led\_strip\`. Default: 16. | minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` led_strip ` | ` object \| null ` | No | CPU only, with \`integrator: raytrace\`: a continuous LED strip, a rectangle in world mm (\`center\_mm\`, \`length\_mm\`, \`width\_mm\`, \`length\_axis\`, \`width\_axis\`, \`color\`, \`intensity\`), lit as area lights. |  |
+| ` lens ` | ` object \| null ` | No | GPU: a thin lens, \`\{aperture\_radius\_mm, focus\_distance\_mm\}\`. Default: none, a pinhole camera. |  |
+| ` lighting ` | ` object \| null ` | No | GPU: studio lighting in place of the implicit studio. Default: none. |  |
+| ` linear_exr ` | ` boolean ` | No | GPU: keep the raw linear FLOAT32 master, for \`render.export\` with \`format: exr\`. Default: false. | default: ` false ` |
+| ` max_depth ` | ` integer \| null ` | No | GPU: the most bounces, from 1 to 64. Without \`progressive: true\`, only \`null\`. | minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` metal_energy_compensation ` | ` boolean ` | No | GPU: restore the energy rough isotropic metals lose. Default: false. | default: ` false ` |
+| ` nested_media ` | ` boolean ` | No | GPU: trace strictly nested solids (glass in glass, an air bubble) as nested media. Default: false. | default: ` false ` |
+| ` progressive ` | ` boolean ` | No | \`true\`: the GPU form, rendered progressively by the GPU path tracer; the keys marked GPU apply. \`false\` or left out: the runtime form, for the raster executor or, with \`integrator: raytrace\`, the CPU ray tracer. Default: false. | default: ` false ` |
+| ` raytrace ` | ` object \| null ` | No | Without \`progressive\`: the CPU ray tracer's options (lights, reflections, \`path\`, \`progressive\` sampling, \`output\`, \`budget\` and others; see docs/render-jobs.md), with \`integrator: raytrace\`. With \`progressive: true\`: the GPU's \`dielectrics\`, \`clear\_coats\` and \`textures\` overrides, each a list. |  |
+| ` replace ` | ` boolean ` | No | Render Image: cancel the design's active and waiting render jobs before this one starts. Check Render Request ignores it. Default: false. | default: ` false ` |
+| ` samples ` | ` integer \| null ` | No | GPU: samples per pixel, from 1 to 65536. Without \`progressive: true\`, only \`null\`. | minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` seed ` | ` integer \| null ` | No | GPU: the random seed. Without \`progressive: true\`, only \`null\`. | minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` settings ` | ` object \| null ` | No | A whole render setup, as \`render.settings.get\` gives one, used without saving it; a setup with a \`job\` as for \`setup\`. Not with \`setup\`. Without either: the default setup, seen from the current camera or fitted to the product. |  |
+| ` setup ` | ` string \| null ` | No | A saved render setup, by name. A setup with a saved \`job\` decides the method and its options, and only \`replace\` and \`studio\_weights\` may come with it (\`studio\_weights\` only where its method takes them). Not with \`settings\`. |  |
+| ` studio_weights ` | ` array \| null ` | No | Three visibility weights, each from 0 to 1, for the studio's sources: with the raster executor, or on the GPU with its implicit studio (no \`lighting\` and no environment). Never saved. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` supersampling ` | ` integer \| null ` | No | GPU: 1 or 2. At 2 the image is traced at twice the width and height and averaged down. Default: 1. | minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` texture_filtering ` | ` boolean ` | No | GPU: filter surface maps by the ray's footprint (mip levels and bounded anisotropy). Default: false, which samples the finest level bilinearly. | default: ` false ` |
+| ` tone_map ` | ` string \| null ` | No | GPU: the tone response, \`reinhard\` or \`aces\_fitted\`. Default: reinhard. | enum: ` ["reinhard", "aces_fitted", null] ` |
+| ` transmission_samples ` | ` integer \| null ` | No | GPU: 1, 2 or 4 strata for the first Fresnel branch. Default: 1. | minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` transparent_background ` | ` boolean ` | No | Leave the background transparent. Default: false. | default: ` false ` |
+| ` volume ` | ` object \| null ` | No | GPU: one homogeneous medium: \`min\_mm\`, \`max\_mm\`, \`extinction\_per\_mm\` (0 to 1000), \`scattering\_albedo\` \[r, g, b\] and \`anisotropy\` (-0.95 to 0.95). Default: none. |  |
 
 
 ### Structure: ` aging `
@@ -709,20 +709,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What Render Image (\`render.start\`) returns: the queued job's status, as Render Progress gives it for a job, without the shot queue.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | [` JobFailure `](#output-json-schema-type-jobfailure) \| ` null ` | Yes | Why it failed, or \`null\`. |
-| ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | Yes | Its finished image, or \`null\` until it completes. |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |
-| ` options ` | ` object ` | Yes | Its options, as the render crate gives them. |
-| ` preview_retention_skips ` | ` integer ` | Yes | Preview passes left out because both preview images were still in use. The final image is complete all the same. minimum: ` 0 `; format: ` "uint32" ` |
-| ` progress ` | [` JobProgress `](#output-json-schema-type-jobprogress) | Yes |  |
-| ` request ` | ` object ` | Yes | The image request it runs, as the render crate gives it. |
-| ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
-| ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
-| ` ignored_controls ` | ` array \| null ` | No | For a runtime request: the setup's controls the raster image executor leaves out (\`exposure\_ev\`, \`environment\_rotation\`, \`environment\_intensity\`, those not at their neutral value), as in Check Render Request. Left out for a GPU request. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | [` JobFailure `](#output-json-schema-type-jobfailure) \| ` null ` | Yes | Why it failed, or \`null\`. |  |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | Yes | Its finished image, or \`null\` until it completes. |  |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |  |
+| ` options ` | ` object ` | Yes | Its options, as the render crate gives them. |  |
+| ` preview_retention_skips ` | ` integer ` | Yes | Preview passes left out because both preview images were still in use. The final image is complete all the same. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` progress ` | [` JobProgress `](#output-json-schema-type-jobprogress) | Yes |  |  |
+| ` request ` | ` object ` | Yes | The image request it runs, as the render crate gives it. |  |
+| ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |  |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |  |
+| ` ignored_controls ` | ` array \| null ` | No | For a runtime request: the setup's controls the raster image executor leaves out (\`exposure\_ev\`, \`environment\_rotation\`, \`environment\_intensity\`, those not at their neutral value), as in Check Render Request. Left out for a GPU request. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` error `
@@ -751,18 +751,18 @@ What Render Image (\`render.start\`) returns: the queued job's status, as Render
 
 A finished image.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |
-| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |
-| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |
-| ` executor ` | ` string ` | Yes |  |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |
-| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` integer ` | Yes | Its size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |  |
+| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |  |
+| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |  |
+| ` executor ` | ` string ` | Yes |  |  |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |  |
+| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |  |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` integer ` | Yes | Its size, in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type JobFailure
@@ -771,10 +771,10 @@ A finished image.
 
 Why a job failed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` code ` | ` string ` | Yes | The kind of failure, in snake\_case: \`invalid\_request\`, \`limit\_exceeded\`, \`cancelled\`, \`not\_completed\` and others. |
-| ` message ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` code ` | ` string ` | Yes | The kind of failure, in snake\_case: \`invalid\_request\`, \`limit\_exceeded\`, \`cancelled\`, \`not\_completed\` and others. |  |
+| ` message ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type JobPhase
@@ -790,11 +790,11 @@ Where a job is. It has finished once \`cancelled\`, \`completed\` (its image is 
 
 A job's progress.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` done ` | ` integer ` | Yes | The work done, of \`total\`, in the job's own units (passes or tiles). minimum: ` 0 `; format: ` "uint64" ` |
-| ` phase ` | [` JobPhase `](#output-json-schema-type-jobphase) | Yes |  |
-| ` total ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` done ` | ` integer ` | Yes | The work done, of \`total\`, in the job's own units (passes or tiles). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` phase ` | [` JobPhase `](#output-json-schema-type-jobphase) | Yes |  |  |
+| ` total ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type RenderJob
@@ -803,11 +803,11 @@ A job's progress.
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
 
 
 ### Exact Output JSON Schema

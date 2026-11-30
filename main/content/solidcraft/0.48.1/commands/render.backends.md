@@ -33,14 +33,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.backends\` returns: metadata only; nothing renders and no GPU is probed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` backends ` | ` array ` of (` object `) | Yes | Each backend with its executors, their availability, profiles and limits. |
-| ` cpu_resource_profiles ` | ` array ` of ([` CpuResourceProfile `](#output-json-schema-type-cpuresourceprofile)) | Yes | The CPU raytracer's resource profiles. |
-| ` default_backend ` | ` string ` | Yes | The backend a render uses unless a setup names another: \`builtin\`. |
-| ` schema_version ` | ` integer ` | Yes | The version of this reply's shape: 1. minimum: ` 0 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` backends ` | ` array ` of (` object `) | Yes | Each backend with its executors, their availability, profiles and limits. |  |
+| ` cpu_resource_profiles ` | ` array ` of ([` CpuResourceProfile `](#output-json-schema-type-cpuresourceprofile)) | Yes | The CPU raytracer's resource profiles. |  |
+| ` default_backend ` | ` string ` | Yes | The backend a render uses unless a setup names another: \`builtin\`. |  |
+| ` schema_version ` | ` integer ` | Yes | The version of this reply's shape: 1. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` backends `
@@ -63,11 +63,11 @@ What \`render.backends\` returns: metadata only; nothing renders and no GPU is p
 
 A CPU render resource profile: its id and its image, geometry, memory and work limits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` not specified ` | Yes | The profile's id (\`compact\`, \`studio\`, \`workstation\`). |
-| ` limits ` | ` object ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` not specified ` | Yes | The profile's id (\`compact\`, \`studio\`, \`workstation\`). |  |
+| ` limits ` | ` object ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

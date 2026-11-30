@@ -14,15 +14,15 @@
 
 Set a joint's values by hand, as far as its limits, contact sets and closed loops allow; the other joints of a closed loop follow, and the motion stops where the loop can no longer close. A value driven drops the expression joint.create gave it. Give \`value\` or \`values\`, or \`index\` with \`value\` to drive one coordinate while the others follow.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. A rigid joint does not move. |
-| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false. default: ` null ` |
-| ` index ` | ` integer ` | No | Drive only this coordinate, counted from zero (0 for a revolute joint's angle); the others follow. Goes with \`value\`, not \`values\`. minimum: ` 0 `; format: ` "uint64" ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
-| ` stop_at_budget ` | ` boolean \| null ` | No | Where a contact check runs past its sample or work budget: false fails the drive; true stops it at the last placement checked clear (\`stopped\_by\_budget\`). Default: false. default: ` null ` |
-| ` value ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | One value: the joint's first coordinate, or with \`index\` the one that \`index\` names. Used when \`values\` is not a list; ignored (and not checked) when it is. |
-| ` values ` | [` JointValues `](#input-json-schema-type-jointvalues) \| ` null ` | No | The values to drive to: one per coordinate (angles in degrees, distances in mm, or expressions worked out once). A value not given keeps its own. Not with \`index\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. A rigid joint does not move. |  |
+| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false. | default: ` null ` |
+| ` index ` | ` integer ` | No | Drive only this coordinate, counted from zero (0 for a revolute joint's angle); the others follow. Goes with \`value\`, not \`values\`. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` stop_at_budget ` | ` boolean \| null ` | No | Where a contact check runs past its sample or work budget: false fails the drive; true stops it at the last placement checked clear (\`stopped\_by\_budget\`). Default: false. | default: ` null ` |
+| ` value ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | One value: the joint's first coordinate, or with \`index\` the one that \`index\` names. Used when \`values\` is not a list; ignored (and not checked) when it is. |  |
+| ` values ` | [` JointValues `](#input-json-schema-type-jointvalues) \| ` null ` | No | The values to drive to: one per coordinate (angles in degrees, distances in mm, or expressions worked out once). A value not given keeps its own. Not with \`index\`. |  |
 
 
 ### Structure: ` values `
@@ -175,25 +175,25 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.drive\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` joint ` | ` integer ` | Yes | The joint driven, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
-| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | The bodies that touched, when contact stopped the drive short; \`null\` otherwise. |
-| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | The closed loop that stopped the drive short; \`null\` otherwise. |
-| ` values ` | ` array \| null ` | Yes | Its values now, as joint.list gives them. |
-| ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` held ` | ` array \| null ` | No | Each driven value that ended up elsewhere than asked, and why. Left out when there is none. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` reason ` | ` string \| null ` | No | Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins nothing grounded, or, when nothing moved, the first held value's reason. |
-| ` requested ` | ` array \| null ` | No | The values asked for, in the same form as \`values\`. |
-| ` stopped_by_budget ` | [` BudgetStop `](#output-json-schema-type-budgetstop) \| ` null ` | No | With \`stop\_at\_budget\`: the budget that stopped the drive short; left out otherwise. |
-| ` unconnected ` | ` string \| null ` | No | The occurrence joined to nothing grounded, when that is the reason. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` joint ` | ` integer ` | Yes | The joint driven, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |  |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | The bodies that touched, when contact stopped the drive short; \`null\` otherwise. |  |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | The closed loop that stopped the drive short; \`null\` otherwise. |  |
+| ` values ` | ` array \| null ` | Yes | Its values now, as joint.list gives them. |  |
+| ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` held ` | ` array \| null ` | No | Each driven value that ended up elsewhere than asked, and why. Left out when there is none. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` reason ` | ` string \| null ` | No | Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins nothing grounded, or, when nothing moved, the first held value's reason. |  |
+| ` requested ` | ` array \| null ` | No | The values asked for, in the same form as \`values\`. |  |
+| ` stopped_by_budget ` | [` BudgetStop `](#output-json-schema-type-budgetstop) \| ` null ` | No | With \`stop\_at\_budget\`: the budget that stopped the drive short; left out otherwise. |  |
+| ` unconnected ` | ` string \| null ` | No | The occurrence joined to nothing grounded, when that is the reason. |  |
 
 
 ### Structure: ` conflicts `
@@ -251,11 +251,11 @@ What \`joint.drive\` returns.
 
 Where a contact check's budget stopped a drive (\`stop\_at\_budget\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` budget ` | ` string ` | Yes | Which budget ran out: \`samples\`, \`work\` or \`intersections\`. |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` budget ` | ` string ` | Yes | Which budget ran out: \`samples\`, \`work\` or \`intersections\`. |  |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ContactStop
@@ -264,12 +264,12 @@ Where a contact check's budget stopped a drive (\`stop\_at\_budget\`).
 
 Where contact stopped a drive.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | One of the bodies that touch. |
-| ` b ` | ` string ` | Yes | The other. |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | One of the bodies that touch. |  |
+| ` b ` | ` string ` | Yes | The other. |  |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type HeldValue
@@ -278,14 +278,14 @@ Where contact stopped a drive.
 
 One driven value that ended up elsewhere than asked.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The coordinate's name. |
-| ` requested ` | ` number ` | Yes | The value asked for, in \`unit\`. format: ` "double" ` |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` or \`mm\`. |
-| ` value ` | ` number ` | Yes | The value it has, in \`unit\`. format: ` "double" ` |
-| ` why ` | ` string ` | Yes | Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The coordinate's name. |  |
+| ` requested ` | ` number ` | Yes | The value asked for, in \`unit\`. | format: ` "double" ` |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` or \`mm\`. |  |
+| ` value ` | ` number ` | Yes | The value it has, in \`unit\`. | format: ` "double" ` |
+| ` why ` | ` string ` | Yes | Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JointProblem
@@ -294,12 +294,12 @@ One driven value that ended up elsewhere than asked.
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LoopStop
@@ -308,11 +308,11 @@ A joint the solve reports: its id, name and why.
 
 Where a closed loop stopped a drive.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
-| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). | format: ` "double" ` |
+| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NamedValue
@@ -321,14 +321,14 @@ Where a closed loop stopped a drive.
 
 One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dynamics ` | [` ValueDynamics `](#output-json-schema-type-valuedynamics) \| ` null ` | Yes | What a simulator reads for it (\`joint.dynamics\`), or \`null\` for none saved. |
-| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |
-| ` value ` | ` number ` | Yes | Its value, in \`unit\`. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dynamics ` | [` ValueDynamics `](#output-json-schema-type-valuedynamics) \| ` null ` | Yes | What a simulator reads for it (\`joint.dynamics\`), or \`null\` for none saved. |  |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |  |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |  |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -337,11 +337,11 @@ One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ValueDynamics
@@ -350,13 +350,13 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 A joint value's saved dynamics, in SI (\`joint.dynamics\`); each \`null\` when not set.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` damping ` | ` number \| null ` | Yes | Damping, in N s/m or N m s/rad. format: ` "double" ` |
-| ` effort ` | ` number \| null ` | Yes | The most force or torque, in N or N m. format: ` "double" ` |
-| ` friction ` | ` number \| null ` | Yes | Friction, in N or N m. format: ` "double" ` |
-| ` velocity ` | ` number \| null ` | Yes | The highest speed, in m/s or rad/s. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` damping ` | ` number \| null ` | Yes | Damping, in N s/m or N m s/rad. | format: ` "double" ` |
+| ` effort ` | ` number \| null ` | Yes | The most force or torque, in N or N m. | format: ` "double" ` |
+| ` friction ` | ` number \| null ` | Yes | Friction, in N or N m. | format: ` "double" ` |
+| ` velocity ` | ` number \| null ` | Yes | The highest speed, in m/s or rad/s. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ValueUnit

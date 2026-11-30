@@ -14,19 +14,19 @@
 
 Insert a point cloud: the points of a \`.ply\`, \`.xyz\` or \`.pts\` file join the design as a reference to model from. They are drawn as points and never become a body; a PLY's red, green and blue become the cloud's colours, its other properties can colour and filter the points, and its edge and face elements become segments and triangles.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to read: a \`.ply\`, \`.xyz\` or \`.pts\` file. Any other file is refused. |
-| ` center ` | ` boolean \| null ` | No | \`true\` moves the cloud so the middle of its base sits at the origin. Default: false. default: ` null ` |
-| ` color ` | [` CloudColor `](#input-json-schema-type-cloudcolor) \| ` null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
-| ` color_by ` | [` CloudColorBy `](#input-json-schema-type-cloudcolorby) \| ` null ` | No | How the points are coloured. Default: the file's colours. |
-| ` color_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
-| ` filters ` | [` CloudFilters `](#input-json-schema-type-cloudfilters) | No | Which elements are shown: only what every filter keeps. \`null\` means no filters. |
-| ` height_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The same as \`color\_range\`, which is read first when both are given. |
-| ` max_points ` | [` MaxPoints `](#input-json-schema-type-maxpoints) \| ` null ` | No | The most points kept; a file with more is thinned evenly. Default: 5000000. |
-| ` name ` | ` string \| null ` | No | The cloud's name in the design. Default: the file's name without its extension, with \` (2)\` and so on added when another cloud already has that name. default: ` null ` |
-| ` point_size ` | [` CloudPointSize `](#input-json-schema-type-cloudpointsize) \| ` null ` | No | The size of a point on screen, in pixels. Default: 2. |
-| ` units ` | [` CloudUnits `](#input-json-schema-type-cloudunits) \| ` null ` | No | The file's length unit: the points are scaled from the unit they came in as to mm. Default: mm. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to read: a \`.ply\`, \`.xyz\` or \`.pts\` file. Any other file is refused. |  |
+| ` center ` | ` boolean \| null ` | No | \`true\` moves the cloud so the middle of its base sits at the origin. Default: false. | default: ` null ` |
+| ` color ` | [` CloudColor `](#input-json-schema-type-cloudcolor) \| ` null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |  |
+| ` color_by ` | [` CloudColorBy `](#input-json-schema-type-cloudcolorby) \| ` null ` | No | How the points are coloured. Default: the file's colours. |  |
+| ` color_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The range the colour ramp runs between. \`null\` works the range out. |  |
+| ` filters ` | [` CloudFilters `](#input-json-schema-type-cloudfilters) | No | Which elements are shown: only what every filter keeps. \`null\` means no filters. |  |
+| ` height_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The same as \`color\_range\`, which is read first when both are given. |  |
+| ` max_points ` | [` MaxPoints `](#input-json-schema-type-maxpoints) \| ` null ` | No | The most points kept; a file with more is thinned evenly. Default: 5000000. |  |
+| ` name ` | ` string \| null ` | No | The cloud's name in the design. Default: the file's name without its extension, with \` (2)\` and so on added when another cloud already has that name. | default: ` null ` |
+| ` point_size ` | [` CloudPointSize `](#input-json-schema-type-cloudpointsize) \| ` null ` | No | The size of a point on screen, in pixels. Default: 2. |  |
+| ` units ` | [` CloudUnits `](#input-json-schema-type-cloudunits) \| ` null ` | No | The file's length unit: the points are scaled from the unit they came in as to mm. Default: mm. |  |
 
 
 ### Structure: ` color `
@@ -133,9 +133,9 @@ A file path: text with a character that is not white space, under 4096 bytes lon
 
 A filter on one of a point cloud's properties.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` property ` | ` string ` | Yes | The property it filters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` property ` | ` string ` | Yes | The property it filters. |  |
 
 
 ### Exact Input JSON Schema
@@ -382,17 +382,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`pointcloud.insert\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cloud ` | ` integer ` | Yes | The cloud's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name in the design. |
-| ` points ` | ` integer ` | Yes | How many points it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` segments ` | ` integer ` | Yes | How many segments it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). minimum: ` 0 `; format: ` "uint64" ` |
-| ` triangles ` | ` integer ` | Yes | How many triangles it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cloud ` | ` integer ` | Yes | The cloud's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name in the design. |  |
+| ` points ` | ` integer ` | Yes | How many points it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` segments ` | ` integer ` | Yes | How many segments it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bounds `

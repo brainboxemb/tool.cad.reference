@@ -20,11 +20,11 @@ Folders of a component's occurrences
 
 Lists an occurrence in a folder of its parent component's occurrences in the browser (organization only; a folder is a name the occurrences in it share, gone when none has it), or in no folder. Refused inside a linked component. Result: folder. Its reference: model\_reference \{"command": "set\_occurrence\_folder"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_occurrence_folder" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` folder ` | ` string \| null ` | No | The folder's name; null or left out: in no folder |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_occurrence_folder" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` folder ` | ` string \| null ` | No | The folder's name; null or left out: in no folder |  |
 
 
 ### Upstream examples (not replay-verified)

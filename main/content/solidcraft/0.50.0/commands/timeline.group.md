@@ -14,13 +14,13 @@
 
 Make a new timeline folder holding features, joints and other folders, inside another folder or at the top level. The features and joints leave any other folder they were in. Each folder must hold one unbroken run of features, so the features given must be next to each other in the history. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to put in the folder, by id or name. Default: none. |
-| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move into the new one, by id. Default: none. |
-| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) | No | Joints to put in the folder, by id or name. Default: none. |
-| ` name ` | [` FolderName `](#input-json-schema-type-foldername) \| ` null ` | No | The folder's name. Default: \`Folder\` and the number of folders there will be. |
-| ` parent ` | [` ParentFolder `](#input-json-schema-type-parentfolder) \| ` null ` | No | The folder to put the new one in, by id. Default: the top level. \`null\` is read as absent. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to put in the folder, by id or name. Default: none. |  |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move into the new one, by id. Default: none. |  |
+| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) | No | Joints to put in the folder, by id or name. Default: none. |  |
+| ` name ` | [` FolderName `](#input-json-schema-type-foldername) \| ` null ` | No | The folder's name. Default: \`Folder\` and the number of folders there will be. |  |
+| ` parent ` | [` ParentFolder `](#input-json-schema-type-parentfolder) \| ` null ` | No | The folder to put the new one in, by id. Default: the top level. \`null\` is read as absent. |  |
 
 
 ### Structure: ` name `
@@ -183,14 +183,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.group\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The new folder, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved into it, by id. |
-| ` name ` | ` string ` | Yes | Its name, without the whitespace around it. |
-| ` parent ` | ` integer \| null ` | Yes | The folder it is in, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` integer ` | Yes | The new folder, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved into it, by id. |  |
+| ` name ` | ` string ` | Yes | Its name, without the whitespace around it. |  |
+| ` parent ` | ` integer \| null ` | Yes | The folder it is in, by id; \`null\` at the top level. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` groups `

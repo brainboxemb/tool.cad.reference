@@ -14,15 +14,15 @@ Save Clear Coat
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` body_name ` | ` string ` | Yes |  |
-| ` coat ` | [` CoatNumbers `](#input-json-schema-type-coatnumbers) | Yes |  |
-| ` expected_revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` replace ` | ` boolean ` | No | default: ` false ` |
-| ` set ` | ` not specified ` | No | Numerical shot snapshot; cannot replace existing coat bindings through this patch. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body_index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` body_name ` | ` string ` | Yes |  |  |
+| ` coat ` | [` CoatNumbers `](#input-json-schema-type-coatnumbers) | Yes |  |  |
+| ` expected_revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` replace ` | ` boolean ` | No |  | default: ` false ` |
+| ` set ` | ` not specified ` | No | Numerical shot snapshot; cannot replace existing coat bindings through this patch. | default: ` {} ` |
 
 
 ### Referenced types
@@ -33,11 +33,11 @@ Save Clear Coat
 
 Shared clear-coat numbers; the handler validates the renderer's exact domain.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` ior ` | ` number ` | No | default: ` 1.5 `; format: ` "double" ` |
-| ` roughness ` | ` number ` | No | default: ` 0.12 `; format: ` "double" ` |
-| ` weight ` | ` number ` | No | default: ` 1.0 `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` ior ` | ` number ` | No |  | default: ` 1.5 `; format: ` "double" ` |
+| ` roughness ` | ` number ` | No |  | default: ` 0.12 `; format: ` "double" ` |
+| ` weight ` | ` number ` | No |  | default: ` 1.0 `; format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -115,12 +115,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` geometry_and_engineering_unchanged ` | ` boolean ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` setup ` | ` any ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` geometry_and_engineering_unchanged ` | ` boolean ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` setup ` | ` any ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

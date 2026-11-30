@@ -14,9 +14,9 @@
 
 \`settings.profile.apply\`: switch to a profile, changing every setting it holds at once.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to apply. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to apply. |  |
 
 
 ### Referenced types
@@ -61,11 +61,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`settings.profile.apply\` returns: the echo. The app answers with \`applied\` and \`skipped\` too, as its \`params\` text says.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,9 +14,9 @@
 
 \`appearance.pick\_up\` takes one parameter, \`target\`, optional.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) \| ` null ` | No | The body, face or component whose look to read. Left out, the reply asks the UI to sample one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) \| ` null ` | No | The body, face or component whose look to read. Left out, the reply asks the UI to sample one. |  |
 
 
 ### Structure: ` target `
@@ -135,11 +135,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a pick-up request answers: one of the two objects the handler returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | No | The look the target resolves to, when a target was given. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` tool ` | ` string \| null ` | No | \`"pick\_up"\` when no target was given, which asks the UI to sample a look. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | No | The look the target resolves to, when a target was given. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` tool ` | ` string \| null ` | No | \`"pick\_up"\` when no target was given, which asks the UI to sample a look. |  |
 
 
 ### Structure: ` look `
@@ -159,12 +159,12 @@ What a pick-up request answers: one of the two objects the handler returns.
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -173,11 +173,11 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

@@ -14,11 +14,11 @@
 
 Anchor a new note to a point in model space.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` text ` | ` string ` | Yes | The note's text (may span lines). |
-| ` anchor ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the note is anchored to: \`\[x, y, z\]\` (mm). Without it the note lands where the selection points (the picked point, a body, a construction point or a sketch point), or at the origin when nothing is selected. |
-| ` hidden ` | ` boolean ` | No | Save the note hidden: kept with the design but not drawn. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` text ` | ` string ` | Yes | The note's text (may span lines). |  |
+| ` anchor ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the note is anchored to: \`\[x, y, z\]\` (mm). Without it the note lands where the selection points (the picked point, a body, a construction point or a sketch point), or at the origin when nothing is selected. |  |
+| ` hidden ` | ` boolean ` | No | Save the note hidden: kept with the design but not drawn. | default: ` false ` |
 
 
 ### Referenced types
@@ -114,10 +114,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The result of \`note.add\` and \`note.update\`: the note's id.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` note ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` note ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,9 +14,9 @@
 
 Fit lines and arcs to the section of a mesh or solid body with the sketch plane, and add them to the active sketch as normal (unlinked) geometry. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | Yes | The body to cut with the sketch plane. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | Yes | The body to cut with the sketch plane. |  |
 
 
 ### Referenced types
@@ -61,11 +61,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.fit\_curves\_to\_section\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves added. |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves added. |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

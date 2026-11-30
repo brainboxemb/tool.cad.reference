@@ -14,11 +14,11 @@ Add Center Mark
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | Yes |  |
-| ` overshoot_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | Yes |  |  |
+| ` overshoot_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
 
 
 ### Referenced types
@@ -95,20 +95,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` exact ` | ` boolean ` | Yes |  |
-| ` mark ` | ` string ` | Yes |  |
-| ` record ` | ` any ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
-| ` centre ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` radius_mm ` | ` number \| null ` | No | format: ` "double" ` |
-| ` warnings ` | ` array ` of (` string `) | No | Why its view no longer draws a referenced part, when changed after the annotation was added. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` exact ` | ` boolean ` | Yes |  |  |
+| ` mark ` | ` string ` | Yes |  |  |
+| ` record ` | ` any ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |  |
+| ` centre ` | ` array \| null ` | No |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` radius_mm ` | ` number \| null ` | No |  | format: ` "double" ` |
+| ` warnings ` | ` array ` of (` string `) | No | Why its view no longer draws a referenced part, when changed after the annotation was added. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 ### Structure: ` candidates `

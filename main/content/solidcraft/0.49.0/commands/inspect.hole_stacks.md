@@ -14,13 +14,13 @@
 
 \`inspect.hole\_stacks\`: find the holes that line up through two or more touching bodies.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis_tolerance ` | ` number \| null ` | No | The largest offset between the axes of one line of holes, in mm from 0 to 10 (default 0.1). default: ` null `; minimum: ` 0 `; maximum: ` 10.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to look at (default: every body but already placed standard parts). |
-| ` diameters ` | ` array \| null ` | No | Diameter ranges in mm, \`\[\[min, max\], …\]\` with min ≤ max: only holes and slot widths inside a range count (default: every size). default: ` null `; maxItems: ` 64 ` |
-| ` slots ` | ` boolean \| null ` | No | Whether obround slots count (default true). default: ` null ` |
-| ` touching ` | ` number \| null ` | No | The largest gap between the layers of one stack, in mm from 0 to 10 (default 0.05). default: ` null `; minimum: ` 0 `; maximum: ` 10.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis_tolerance ` | ` number \| null ` | No | The largest offset between the axes of one line of holes, in mm from 0 to 10 (default 0.1). | default: ` null `; minimum: ` 0 `; maximum: ` 10.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to look at (default: every body but already placed standard parts). |  |
+| ` diameters ` | ` array \| null ` | No | Diameter ranges in mm, \`\[\[min, max\], …\]\` with min ≤ max: only holes and slot widths inside a range count (default: every size). | default: ` null `; maxItems: ` 64 ` |
+| ` slots ` | ` boolean \| null ` | No | Whether obround slots count (default true). | default: ` null ` |
+| ` touching ` | ` number \| null ` | No | The largest gap between the layers of one stack, in mm from 0 to 10 (default 0.05). | default: ` null `; minimum: ` 0 `; maximum: ` 10.0 `; exclusiveMaximum: ` 1000000000.0 ` |
 
 
 ### Structure: ` bodies `
@@ -140,11 +140,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 \`inspect.hole\_stacks\`'s reply: the stacks, and the holes in no stack.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` lone ` | ` array ` of ([` LoneHole `](#output-json-schema-type-lonehole)) | Yes | Holes in no stack. |
-| ` stacks ` | ` array ` of ([` Stack `](#output-json-schema-type-stack)) | Yes | Stacks of holes through two or more touching bodies, ordered by their start points. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` lone ` | ` array ` of ([` LoneHole `](#output-json-schema-type-lonehole)) | Yes | Holes in no stack. |  |
+| ` stacks ` | ` array ` of ([` Stack `](#output-json-schema-type-stack)) | Yes | Stacks of holes through two or more touching bodies, ordered by their start points. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` lone `
@@ -163,13 +163,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One layer of a stack: the bores of one body that run together (a counterbore and its through hole are one layer, of their narrowest opening).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name. |
-| ` d_mm ` | ` number ` | Yes | The layer's narrowest diameter, in mm. format: ` "double" ` |
-| ` slot ` | [` Slot `](#output-json-schema-type-slot) \| ` null ` | Yes | The narrowest bore's slot shape. |
-| ` t ` | ` array ` of (` number `) | Yes | The extent from the stack's start, in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name. |  |
+| ` d_mm ` | ` number ` | Yes | The layer's narrowest diameter, in mm. | format: ` "double" ` |
+| ` slot ` | [` Slot `](#output-json-schema-type-slot) \| ` null ` | Yes | The narrowest bore's slot shape. |  |
+| ` t ` | ` array ` of (` number `) | Yes | The extent from the stack's start, in mm. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LoneHole
@@ -178,15 +178,15 @@ One layer of a stack: the bores of one body that run together (a counterbore and
 
 A hole in no stack.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | A point on the hole's axis. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` axis ` | ` array ` of (` number `) | Yes | The unit axis, either way round. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` body ` | ` string ` | Yes | The body's name. |
-| ` d_mm ` | ` number ` | Yes | The hole's diameter, in mm. format: ` "double" ` |
-| ` depth_mm ` | ` number ` | Yes | The wall's extent along the axis, in mm. format: ` "double" ` |
-| ` slot ` | [` Slot `](#output-json-schema-type-slot) \| ` null ` | Yes | The slot's shape. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes | A point on the hole's axis. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis ` | ` array ` of (` number `) | Yes | The unit axis, either way round. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` body ` | ` string ` | Yes | The body's name. |  |
+| ` d_mm ` | ` number ` | Yes | The hole's diameter, in mm. | format: ` "double" ` |
+| ` depth_mm ` | ` number ` | Yes | The wall's extent along the axis, in mm. | format: ` "double" ` |
+| ` slot ` | [` Slot `](#output-json-schema-type-slot) \| ` null ` | Yes | The slot's shape. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Slot
@@ -195,11 +195,11 @@ A hole in no stack.
 
 An obround slot's shape across the axis.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` along ` | ` array ` of (` number `) | Yes | The unit direction of the length. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` length_mm ` | ` number ` | Yes | The overall length, end to end, in mm. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` along ` | ` array ` of (` number `) | Yes | The unit direction of the length. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` length_mm ` | ` number ` | Yes | The overall length, end to end, in mm. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Stack
@@ -208,14 +208,14 @@ An obround slot's shape across the axis.
 
 One stack: holes that line up through two or more touching bodies.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | ` array ` of (` number `) | Yes | Unit axis, from the start into the stack (−z for a vertical stack). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` end ` | ` array ` of (` number `) | Yes | The point on the axis the last layer ends at. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` grip_mm ` | ` number ` | Yes | The clamped thickness, in mm. format: ` "double" ` |
-| ` layers ` | ` array ` of ([` Layer `](#output-json-schema-type-layer)) | Yes | The stack's layers, from its start along \`axis\`. |
-| ` start ` | ` array ` of (` number `) | Yes | The point on the axis the first layer starts at. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | ` array ` of (` number `) | Yes | Unit axis, from the start into the stack (−z for a vertical stack). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` end ` | ` array ` of (` number `) | Yes | The point on the axis the last layer ends at. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` grip_mm ` | ` number ` | Yes | The clamped thickness, in mm. | format: ` "double" ` |
+| ` layers ` | ` array ` of ([` Layer `](#output-json-schema-type-layer)) | Yes | The stack's layers, from its start along \`axis\`. |  |
+| ` start ` | ` array ` of (` number `) | Yes | The point on the axis the first layer starts at. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

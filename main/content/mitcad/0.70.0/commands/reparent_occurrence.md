@@ -20,12 +20,12 @@ Components and occurrences \> Component commands and queries
 
 Moves an occurrence (and others of the same parent) under another parent, staying where it is in space. Result: as model\_reference \{"section": "Moving an occurrence to another parent"\} says. Its reference: model\_reference \{"command": "reparent\_occurrence"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reparent_occurrence" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: occurrence ids from the root, "O1/O4"; "" the root itself |
-| ` parent ` | ` string ` | No | The new parent's occurrence path from the root ("O1/O4"); "" or left out: the root; default: ` "" ` |
-| ` with ` | ` array ` of (` string `) | No | More occurrences of the same parent that go along, by their paths from the root; default: ` [] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reparent_occurrence" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: occurrence ids from the root, "O1/O4"; "" the root itself |  |
+| ` parent ` | ` string ` | No | The new parent's occurrence path from the root ("O1/O4"); "" or left out: the root | default: ` "" ` |
+| ` with ` | ` array ` of (` string `) | No | More occurrences of the same parent that go along, by their paths from the root | default: ` [] ` |
 
 
 ### Structure: ` with `

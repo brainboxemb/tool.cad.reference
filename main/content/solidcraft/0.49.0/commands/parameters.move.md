@@ -14,11 +14,11 @@
 
 Move a user parameter just before or after another, in the order the user parameters are listed. Give exactly one of \`before\` and \`after\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The user parameter, by name. minLength: ` 1 ` |
-| ` after ` | ` string \| null ` | No | Another user parameter, by name: the parameter is listed just after it. default: ` null ` |
-| ` before ` | ` string \| null ` | No | Another user parameter, by name: the parameter is listed just before it. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The user parameter, by name. | minLength: ` 1 ` |
+| ` after ` | ` string \| null ` | No | Another user parameter, by name: the parameter is listed just after it. | default: ` null ` |
+| ` before ` | ` string \| null ` | No | Another user parameter, by name: the parameter is listed just before it. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -87,12 +87,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.move\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` order ` | ` array ` of (` string `) | Yes | The user parameters' names, in their new order. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` order ` | ` array ` of (` string `) | Yes | The user parameters' names, in their new order. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` order `

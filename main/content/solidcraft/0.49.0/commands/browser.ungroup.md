@@ -14,9 +14,9 @@
 
 Remove a group: its items and child groups go up to the group that holds it, or the folder, in the place the group had. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | [` GroupId `](#input-json-schema-type-groupid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | [` GroupId `](#input-json-schema-type-groupid) | Yes |  |  |
 
 
 ### Referenced types
@@ -61,11 +61,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.ungroup\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The group that is gone. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` integer ` | Yes | The group that is gone. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

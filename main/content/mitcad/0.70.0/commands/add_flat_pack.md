@@ -20,17 +20,17 @@ Sheet process profiles \> Flat Pack
 
 Turns a box body into the six finger-jointed plates of a laser-cut box (a flat\_pack feature) and lays them out on a new cut sheet, nested, in one undo step (mitcad#1939). Result: uid, bodies, drawing, warnings. Its reference: model\_reference \{"command": "add\_flat\_pack"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The box: a rectangular block along the component's axes (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` cmd ` | ` "add_flat_pack" ` | Yes |  |
-| ` thickness ` | ` number \| string ` | Yes | The sheet's thickness, mm (or an expression) |
-| ` clearance ` | ` number \| string ` | No | Each finger's clearance in its slot on each side, mm; 0.1 when left out |
-| ` finger_width ` | ` number \| string ` | No | The fingers' width, mm; 2.5 times the thickness when left out |
-| ` height ` | ` number ` | No | The cut sheet's height, mm |
-| ` inside ` | ` boolean ` | No | The box is the room inside the plates; default: ` false ` |
-| ` kerf ` | ` number ` | No | The cut sheet's kerf, mm (0 to 10) |
-| ` width ` | ` number ` | No | The cut sheet's width, mm |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The box: a rectangular block along the component's axes (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` cmd ` | ` "add_flat_pack" ` | Yes |  |  |
+| ` thickness ` | ` number \| string ` | Yes | The sheet's thickness, mm (or an expression) |  |
+| ` clearance ` | ` number \| string ` | No | Each finger's clearance in its slot on each side, mm; 0.1 when left out |  |
+| ` finger_width ` | ` number \| string ` | No | The fingers' width, mm; 2.5 times the thickness when left out |  |
+| ` height ` | ` number ` | No | The cut sheet's height, mm |  |
+| ` inside ` | ` boolean ` | No | The box is the room inside the plates | default: ` false ` |
+| ` kerf ` | ` number ` | No | The cut sheet's kerf, mm (0 to 10) |  |
+| ` width ` | ` number ` | No | The cut sheet's width, mm |  |
 
 
 ### Upstream examples (not replay-verified)

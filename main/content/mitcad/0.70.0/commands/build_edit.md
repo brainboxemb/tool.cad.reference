@@ -20,29 +20,29 @@ BUILD: profile assemblies \> Commands
 
 Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_edit"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "build_edit" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The part's component (uid or name) |
-| ` along ` | ` object ` | No | A member along an edge: its edge, face and offsets; along a sketch line also its align |
-| ` at ` | ` object ` | No | Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot) |
-| ` config ` | ` string ` | No | Its configuration row |
-| ` cuts ` | ` string ` | No | refit: its joinery cut anew from where the members are; enum: ` ["refit"] ` |
-| ` ends ` | ` object ` | No | Its end cuts: \{"a": \{"angle", "tilt"\}, "b": ...\}; null squares an end, left out keeps it |
-| ` flip ` | ` boolean ` | No | Which end meets |
-| ` frame ` | ` object ` | No | The timber frame it is in, laid out again with these fields |
-| ` grade ` | ` string \| null ` | No | Its own grade; null clears it |
-| ` joint ` | ` object ` | No | On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build\_end\_meets query reports it); the reference's Joint conditions |
-| ` length ` | ` number \| string \| object ` | No | Its length: a value detaches, a bind binds: a value, or \{"bind": \{"occurrence", "geometry"\}, "mode": "face"/"centre"/"through", "add"\}, or to a picked face \{"mode": "to\_face", "face": \{"occurrence", "geometry"\}, "offset"\}, or in parallel the target's \{"match": "target"\} |
-| ` lie ` | ` object ` | No | A member by two points: its lie again |
-| ` limits ` | ` object ` | No | A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default) |
-| ` machining ` | ` array ` of (` object `) | No | The part's own end machining, replacing the whole list (\[\] takes it away): \[\{"end": "a"/"b", "hole": \{"diameter", "depth", "thread"\}\}\] |
-| ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |
-| ` rotate ` | ` number \| string ` | No | Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` shared_mitre ` | ` string ` | No | On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition mitre; enum: ` ["a", "b"] ` |
-| ` spacing ` | ` object ` | No | The spacing set it is in: its fields changed |
-| ` tilt ` | ` number \| string ` | No | A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` to ` | ` object ` | No | A member by two points: its end again |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "build_edit" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The part's component (uid or name) |  |
+| ` along ` | ` object ` | No | A member along an edge: its edge, face and offsets; along a sketch line also its align |  |
+| ` at ` | ` object ` | No | Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot) |  |
+| ` config ` | ` string ` | No | Its configuration row |  |
+| ` cuts ` | ` string ` | No | refit: its joinery cut anew from where the members are | enum: ` ["refit"] ` |
+| ` ends ` | ` object ` | No | Its end cuts: \{"a": \{"angle", "tilt"\}, "b": ...\}; null squares an end, left out keeps it |  |
+| ` flip ` | ` boolean ` | No | Which end meets |  |
+| ` frame ` | ` object ` | No | The timber frame it is in, laid out again with these fields |  |
+| ` grade ` | ` string \| null ` | No | Its own grade; null clears it |  |
+| ` joint ` | ` object ` | No | On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build\_end\_meets query reports it); the reference's Joint conditions |  |
+| ` length ` | ` number \| string \| object ` | No | Its length: a value detaches, a bind binds: a value, or \{"bind": \{"occurrence", "geometry"\}, "mode": "face"/"centre"/"through", "add"\}, or to a picked face \{"mode": "to\_face", "face": \{"occurrence", "geometry"\}, "offset"\}, or in parallel the target's \{"match": "target"\} |  |
+| ` lie ` | ` object ` | No | A member by two points: its lie again |  |
+| ` limits ` | ` object ` | No | A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default) |  |
+| ` machining ` | ` array ` of (` object `) | No | The part's own end machining, replacing the whole list (\[\] takes it away): \[\{"end": "a"/"b", "hole": \{"diameter", "depth", "thread"\}\}\] |  |
+| ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |  |
+| ` rotate ` | ` number \| string ` | No | Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` shared_mitre ` | ` string ` | No | On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition mitre | enum: ` ["a", "b"] ` |
+| ` spacing ` | ` object ` | No | The spacing set it is in: its fields changed |  |
+| ` tilt ` | ` number \| string ` | No | A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` to ` | ` object ` | No | A member by two points: its end again |  |
 
 
 ### Structure: ` at `

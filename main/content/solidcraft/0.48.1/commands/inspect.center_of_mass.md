@@ -14,9 +14,9 @@
 
 The centre of mass of bodies, at uniform density, each and all together, where the bodies are placed in the assembly.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies, by name (default: all). A body whose volume can't be measured is left out. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies, by name (default: all). A body whose volume can't be measured is left out. |  |
 
 
 ### Structure: ` bodies `
@@ -84,14 +84,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.center\_of\_mass\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of ([` BodyCenter `](#output-json-schema-type-bodycenter)) | Yes | Each body measured. |
-| ` center ` | ` array ` of (` number `) | Yes | The centre of mass of the bodies together. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` skipped ` | ` array ` of ([` SkippedBody `](#output-json-schema-type-skippedbody)) | Yes | The bodies left out: those that enclose no volume or could not be measured. |
-| ` volume ` | ` number ` | Yes | Their volume together (mm³). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of ([` BodyCenter `](#output-json-schema-type-bodycenter)) | Yes | Each body measured. |  |
+| ` center ` | ` array ` of (` number `) | Yes | The centre of mass of the bodies together. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` skipped ` | ` array ` of ([` SkippedBody `](#output-json-schema-type-skippedbody)) | Yes | The bodies left out: those that enclose no volume or could not be measured. |  |
+| ` volume ` | ` number ` | Yes | Their volume together (mm³). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -118,12 +118,12 @@ What \`inspect.center\_of\_mass\` returns.
 
 One body's centre of mass.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | Its name, in the assembly. |
-| ` center ` | ` array ` of (` number `) | Yes | Its centre of mass. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` volume ` | ` number ` | Yes | Its volume (mm³). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | Its name, in the assembly. |  |
+| ` center ` | ` array ` of (` number `) | Yes | Its centre of mass. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` volume ` | ` number ` | Yes | Its volume (mm³). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SkippedBody
@@ -132,11 +132,11 @@ One body's centre of mass.
 
 A body the centre of mass leaves out, and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` reason ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` reason ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

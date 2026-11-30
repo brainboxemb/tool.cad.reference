@@ -14,17 +14,17 @@
 
 The rays to answer, and the app's pixel parameters, which only the running app can answer.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` all ` | ` boolean \| null ` | No | Every body each ray meets, nearest first, not only the nearest. |
-| ` edge_px ` | ` number \| null ` | No | How near a pixel an edge counts: the running app's. format: ` "double" ` |
-| ` edges ` | ` boolean \| null ` | No | Edges and vertices near a pixel: the running app's. |
-| ` frame ` | ` string \| null ` | No | The pixels' frame (\`window\` or \`model\`): the running app's. |
-| ` height ` | ` number \| null ` | No | A model render's height for its pixels: the running app's. format: ` "double" ` |
-| ` include_ghosted ` | ` boolean \| null ` | No | Ghosted bodies: the running app's. |
-| ` pixels ` | ` array \| null ` | No | Screenshot pixels: answered only by the running app. |
-| ` rays ` | ` array \| null ` | No | World rays, answered in order. |
-| ` width ` | ` number \| null ` | No | A model render's width for its pixels: the running app's. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` all ` | ` boolean \| null ` | No | Every body each ray meets, nearest first, not only the nearest. |  |
+| ` edge_px ` | ` number \| null ` | No | How near a pixel an edge counts: the running app's. | format: ` "double" ` |
+| ` edges ` | ` boolean \| null ` | No | Edges and vertices near a pixel: the running app's. |  |
+| ` frame ` | ` string \| null ` | No | The pixels' frame (\`window\` or \`model\`): the running app's. |  |
+| ` height ` | ` number \| null ` | No | A model render's height for its pixels: the running app's. | format: ` "double" ` |
+| ` include_ghosted ` | ` boolean \| null ` | No | Ghosted bodies: the running app's. |  |
+| ` pixels ` | ` array \| null ` | No | Screenshot pixels: answered only by the running app. |  |
+| ` rays ` | ` array \| null ` | No | World rays, answered in order. |  |
+| ` width ` | ` number \| null ` | No | A model render's width for its pixels: the running app's. | format: ` "double" ` |
 
 
 ### Structure: ` pixels `
@@ -44,10 +44,10 @@ The rays to answer, and the app's pixel parameters, which only the running app c
 
 One world-space ray.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dir ` | ` array ` of (` number `) | Yes | Its direction (any length but zero). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | Where the ray starts, in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dir ` | ` array ` of (` number `) | Yes | Its direction (any length but zero). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | Where the ray starts, in world millimetres. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Exact Input JSON Schema
@@ -181,10 +181,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One entry per ray, in order: \`null\` where the ray meets nothing, a hit (\`body\`, \`face\`, \`point\`, \`normal\`, \`depth\`, with \`edge\` or \`vertex\` where the ray passes through one, and \`occurrence\`, \`occurrence\_name\`, \`component\` for a placed part's body), or with \`all\` a list of hits nearest first.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` frame ` | ` string ` | Yes | \`rays\`: the answers are of world rays, not of a view. |
-| ` hits ` | ` array<any> ` | Yes | One entry per ray. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` frame ` | ` string ` | Yes | \`rays\`: the answers are of world rays, not of a view. |  |
+| ` hits ` | ` array<any> ` | Yes | One entry per ray. |  |
 
 
 ### Structure: ` hits `

@@ -14,9 +14,9 @@
 
 Copy Render Image (\`render.result.copy\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose image to copy. Without it, or with \`null\`: the selected result. The image may be at most 4096 pixels a side and 4194304 pixels in all. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose image to copy. Without it, or with \`null\`: the selected result. The image may be at most 4096 pixels a side and 4194304 pixels in all. |  |
 
 
 ### Structure: ` job `
@@ -32,11 +32,11 @@ Copy Render Image (\`render.result.copy\`).
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
 
 
 ### Exact Input JSON Schema
@@ -99,10 +99,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.result.copy\` returns. The app copies the image; a script gets its frame only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` frame ` | [` Frame `](#output-json-schema-type-frame) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -117,18 +117,18 @@ What \`render.result.copy\` returns. The app copies the image; a script gets its
 
 A finished image.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |
-| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |
-| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |
-| ` executor ` | ` string ` | Yes |  |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |
-| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` integer ` | Yes | Its size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |  |
+| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |  |
+| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |  |
+| ` executor ` | ` string ` | Yes |  |  |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |  |
+| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |  |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` integer ` | Yes | Its size, in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type RenderJob
@@ -137,11 +137,11 @@ A finished image.
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
 
 
 ### Exact Output JSON Schema

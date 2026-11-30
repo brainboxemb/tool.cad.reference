@@ -20,15 +20,15 @@ Sketch commands
 
 Pulls geometry as far as the constraints allow. Its reference: model\_reference \{"command": "sketch.drag"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.drag" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` by ` | ` array ` of (` number `) | No | An offset \[dx, dy\]: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` entities ` | ` array ` of (` string `) | No | Instead of entity: a selection dragged together by by |
-| ` entity ` | ` string ` | No | A point (with to) or a curve (with by or radius) |
-| ` radius ` | ` number ` | No | A circle's or arc's target radius, mm |
-| ` to ` | ` array ` of (` number `) | No | A point's target: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.drag" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` by ` | ` array ` of (` number `) | No | An offset \[dx, dy\]: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` entities ` | ` array ` of (` string `) | No | Instead of entity: a selection dragged together by by |  |
+| ` entity ` | ` string ` | No | A point (with to) or a curve (with by or radius) |  |
+| ` radius ` | ` number ` | No | A circle's or arc's target radius, mm |  |
+| ` to ` | ` array ` of (` number `) | No | A point's target: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` by `

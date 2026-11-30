@@ -33,9 +33,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`edit.repeat\` returns: nothing. Called through the engine it is always refused, since only the app has a tool to start.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

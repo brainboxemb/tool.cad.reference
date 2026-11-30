@@ -20,22 +20,22 @@ Drawings in the design
 
 Adds a drawing to a component's Drawings folder with one sheet, or the sheets an export lays out (layout). Result: drawing, name, warnings. Its reference: model\_reference \{"command": "add\_drawing"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_drawing" ` | Yes |  |
-| ` annotations ` | ` object ` | No | What the sheet works out by itself |
-| ` component ` | ` string ` | No | The component (uid or name); the root's when left out |
-| ` decimals ` | ` integer ` | No | The decimals of its dimensions and annotations without their own; minimum: ` 0 ` |
-| ` layout ` | ` object ` | No | export\_drawing's options and bodies: its sheets laid out as File \> Export Drawing does (the root's drawings only) (model\_reference \{"section": "Drawings in the design"\}) |
-| ` name ` | ` string ` | No | Its name; default the next Drawing\<n\> |
-| ` orientation ` | ` string ` | No | The sheet's orientation; enum: ` ["landscape", "portrait"] ` |
-| ` projection ` | ` string ` | No | The projection method (ISO 5456-2); enum: ` ["third_angle", "first_angle"] ` |
-| ` size ` | ` string ` \| ` object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |
-| ` standard ` | ` string ` | No | The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); the template's when left out (ANSI's asme), else iso; enum: ` ["iso", "asme"] ` |
-| ` template ` | ` string \| object \| null ` | No | The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing\_templates query lists it, or "" or null for the simple title block |
-| ` text_height ` | ` number ` | No | The letters' height of its annotations without their own, mm |
-| ` title_block ` | ` object ` | No | The title block's fields: left out, a field stays; "" clears it |
-| ` units ` | ` string ` | No | The sheet's length unit by its symbol (mm, in); "" for the design's |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_drawing" ` | Yes |  |  |
+| ` annotations ` | ` object ` | No | What the sheet works out by itself |  |
+| ` component ` | ` string ` | No | The component (uid or name); the root's when left out |  |
+| ` decimals ` | ` integer ` | No | The decimals of its dimensions and annotations without their own | minimum: ` 0 ` |
+| ` layout ` | ` object ` | No | export\_drawing's options and bodies: its sheets laid out as File \> Export Drawing does (the root's drawings only) (model\_reference \{"section": "Drawings in the design"\}) |  |
+| ` name ` | ` string ` | No | Its name; default the next Drawing\<n\> |  |
+| ` orientation ` | ` string ` | No | The sheet's orientation | enum: ` ["landscape", "portrait"] ` |
+| ` projection ` | ` string ` | No | The projection method (ISO 5456-2) | enum: ` ["third_angle", "first_angle"] ` |
+| ` size ` | ` string ` \| ` object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |  |
+| ` standard ` | ` string ` | No | The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); the template's when left out (ANSI's asme), else iso | enum: ` ["iso", "asme"] ` |
+| ` template ` | ` string \| object \| null ` | No | The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing\_templates query lists it, or "" or null for the simple title block |  |
+| ` text_height ` | ` number ` | No | The letters' height of its annotations without their own, mm |  |
+| ` title_block ` | ` object ` | No | The title block's fields: left out, a field stays; "" clears it |  |
+| ` units ` | ` string ` | No | The sheet's length unit by its symbol (mm, in); "" for the design's |  |
 
 
 ### Structure: ` annotations `

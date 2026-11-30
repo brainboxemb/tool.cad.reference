@@ -14,10 +14,10 @@ Curvature Map Analysis
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | ` boolean \| null ` | No |  |
-| ` radius ` | ` number \| null ` | No | Radius in mm shown red, greater than 1e-6 and less than 1e9. Default a tenth of the largest model diagonal, or 10 mm for an empty model. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | ` boolean \| null ` | No |  |  |
+| ` radius ` | ` number \| null ` | No | Radius in mm shown red, greater than 1e-6 and less than 1e9. Default a tenth of the largest model diagonal, or 10 mm for an empty model. | format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -51,10 +51,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` analysis `

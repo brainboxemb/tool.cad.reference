@@ -14,11 +14,11 @@
 
 Select the sharp edges of solid bodies: every edge between two faces whose outward normals turn by more than \`angle\_deg\` across it somewhere along it (0 for faces that continue each other, 90 at a box's corner). The angle is measured on the faces' exact surfaces, never on the display mesh, and tangent edges (within a degree) are never selected. \`body\` names one body; without it every shown solid body is searched. Mesh bodies are left out. What it selects is \`select.set\`'s own reply. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Default: false. default: ` null ` |
-| ` angle_deg ` | ` number \| null ` | No | The threshold in degrees, 1 to 179: an edge is selected where its faces' normals turn by more than this. Default: 30. default: ` null `; minimum: ` 1.0 `; maximum: ` 179.0 `; format: ` "double" ` |
-| ` body ` | ` string \| null ` | No | The name of a solid body in the design. Default: every shown solid body. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Default: false. | default: ` null ` |
+| ` angle_deg ` | ` number \| null ` | No | The threshold in degrees, 1 to 179: an edge is selected where its faces' normals turn by more than this. Default: 30. | default: ` null `; minimum: ` 1.0 `; maximum: ` 179.0 `; format: ` "double" ` |
+| ` body ` | ` string \| null ` | No | The name of a solid body in the design. Default: every shown solid body. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -68,10 +68,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.set\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

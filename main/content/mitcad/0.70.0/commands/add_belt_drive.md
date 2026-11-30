@@ -20,13 +20,13 @@ Placement by picked geometry \> Belt Drive
 
 Adds two pulleys in one undo step; when either is refused, neither. Result: uids, names. Its reference: model\_reference \{"command": "add\_belt\_drive"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_belt_drive" ` | Yes |  |
-| ` first ` | ` object ` | Yes | A pulley definition as add\_feature's def takes it, without type (model\_reference \{"feature": "pulley"\}), usually with its at placement |
-| ` second ` | ` object ` | Yes | A pulley definition as add\_feature's def takes it, without type (model\_reference \{"feature": "pulley"\}), usually with its at placement |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` names ` | ` array ` of (` string `) | No | The two features' names \[first, second\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_belt_drive" ` | Yes |  |  |
+| ` first ` | ` object ` | Yes | A pulley definition as add\_feature's def takes it, without type (model\_reference \{"feature": "pulley"\}), usually with its at placement |  |
+| ` second ` | ` object ` | Yes | A pulley definition as add\_feature's def takes it, without type (model\_reference \{"feature": "pulley"\}), usually with its at placement |  |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` names ` | ` array ` of (` string `) | No | The two features' names \[first, second\] | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` names `

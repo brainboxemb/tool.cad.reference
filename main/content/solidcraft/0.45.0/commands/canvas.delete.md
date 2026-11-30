@@ -14,9 +14,9 @@
 
 Remove a canvas or decal from the design. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |  |
 
 
 ### Referenced types
@@ -64,10 +64,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` integer ` | Yes | The id the canvas had. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` integer ` | Yes | The id the canvas had. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

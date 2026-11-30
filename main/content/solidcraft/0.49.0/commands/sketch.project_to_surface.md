@@ -14,11 +14,11 @@
 
 Project curves of other sketches along the active sketch's normal onto a face of the model, as linked 3D curves. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` SurfaceCurves `](#input-json-schema-type-surfacecurves) | Yes | The curves to project: 1 to 500 of \`\{"sketch": id or name, "curve": id\}\`, curves of other sketches. |
-| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point \[x, y, z\] in mm on the target face. |
-| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` SurfaceCurves `](#input-json-schema-type-surfacecurves) | Yes | The curves to project: 1 to 500 of \`\{"sketch": id or name, "curve": id\}\`, curves of other sketches. |  |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point \[x, y, z\] in mm on the target face. |  |
+| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out. | default: ` null ` |
 
 
 ### Referenced types
@@ -152,12 +152,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.project\_to\_surface\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` links ` | ` array ` of ([` LinkMade `](#output-json-schema-type-linkmade)) | Yes | One link for each curve, in order. |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` links ` | ` array ` of ([` LinkMade `](#output-json-schema-type-linkmade)) | Yes | One link for each curve, in order. |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` links `
@@ -176,13 +176,13 @@ What \`sketch.project\_to\_surface\` returns.
 
 The link one command made: what \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isoparametric\_curve\` return, and each of the \`links\` of \`sketch.project\_to\_surface\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
-| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
-| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |  |
+| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |  |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |  |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

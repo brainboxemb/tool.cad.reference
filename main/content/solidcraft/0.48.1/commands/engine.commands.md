@@ -41,19 +41,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One command of \`engine.commands\`' list.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` disabled_reason ` | ` string \| null ` | Yes | Why it can't; \`null\` when it can. |
-| ` enabled ` | ` boolean ` | Yes | Whether it can run in the session's state now. |
-| ` icon ` | ` string ` | Yes |  |
-| ` id ` | ` string ` | Yes | The command's id, such as \`solid.extrude\`. |
-| ` label ` | ` string ` | Yes |  |
-| ` panel ` | ` string ` | Yes | The panel of that tab. |
-| ` params ` | ` string ` | Yes | The parameter documentation, as prose (\`engine.describe\` has the schemas). |
-| ` shortcut ` | ` string \| null ` | Yes |  |
-| ` tab ` | ` string ` | Yes | The toolbar tab it is on; empty when it is on none. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planned ` | ` string \| null ` | No | For a command that is planned and not built yet: what is planned. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` disabled_reason ` | ` string \| null ` | Yes | Why it can't; \`null\` when it can. |  |
+| ` enabled ` | ` boolean ` | Yes | Whether it can run in the session's state now. |  |
+| ` icon ` | ` string ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The command's id, such as \`solid.extrude\`. |  |
+| ` label ` | ` string ` | Yes |  |  |
+| ` panel ` | ` string ` | Yes | The panel of that tab. |  |
+| ` params ` | ` string ` | Yes | The parameter documentation, as prose (\`engine.describe\` has the schemas). |  |
+| ` shortcut ` | ` string \| null ` | Yes |  |  |
+| ` tab ` | ` string ` | Yes | The toolbar tab it is on; empty when it is on none. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planned ` | ` string \| null ` | No | For a command that is planned and not built yet: what is planned. |  |
 
 
 ### Exact Output JSON Schema

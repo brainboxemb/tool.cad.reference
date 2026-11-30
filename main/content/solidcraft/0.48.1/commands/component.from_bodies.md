@@ -14,9 +14,9 @@
 
 Make one new component per body, in the active component and named after the body, and move each body into its component, keeping it where it is in the world. All or nothing, one undo step; refused while the timeline is rolled back.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` DefinitionBodies `](#input-json-schema-type-definitionbodies) | Yes | The bodies, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` DefinitionBodies `](#input-json-schema-type-definitionbodies) | Yes | The bodies, by name. |  |
 
 
 ### Referenced types
@@ -68,11 +68,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.from\_bodies\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` components ` | ` array ` of ([` BodyComponent `](#output-json-schema-type-bodycomponent)) | Yes | The new components, in the order of \`bodies\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` components ` | ` array ` of ([` BodyComponent `](#output-json-schema-type-bodycomponent)) | Yes | The new components, in the order of \`bodies\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` components `
@@ -91,12 +91,12 @@ What \`component.from\_bodies\` returns.
 
 One component \`component.from\_bodies\` made.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body it holds, by name. |
-| ` component ` | ` integer ` | Yes | The new component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` feature ` | ` integer ` | Yes | The Body Transfer feature that moved the body, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body it holds, by name. |  |
+| ` component ` | ` integer ` | Yes | The new component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The Body Transfer feature that moved the body, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

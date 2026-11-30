@@ -14,11 +14,11 @@
 
 Draw a circle tangent to three curves, near a point, held by three tangent constraints.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` CurveIds3 `](#input-json-schema-type-curveids3) | Yes | The three curves, by id: lines, circles or arcs of the sketch. |
-| ` near ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` CurveIds3 `](#input-json-schema-type-curveids3) | Yes | The three curves, by id: lines, circles or arcs of the sketch. |  |
+| ` near ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -162,13 +162,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

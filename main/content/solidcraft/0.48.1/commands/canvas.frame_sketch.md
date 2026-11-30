@@ -14,10 +14,10 @@
 
 Draw a construction rectangle exactly around a canvas or decal image and anchor the image's corners to it, so the sketch's dimensions and constraints place, turn and size the image. The rectangle goes into the sketch being edited, which the image must lie on (it can then be tied to that sketch's own geometry), or, with no sketch being edited, into a new sketch on the image's plane. The canvas must belong to the active component and follow no sketch yet. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
-| ` name ` | ` string \| null ` | No | The new sketch's name, when no sketch is being edited. Default: \`\<the canvas's name\> frame\`. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |  |
+| ` name ` | ` string \| null ` | No | The new sketch's name, when no sketch is being edited. Default: \`\<the canvas's name\> frame\`. | default: ` null ` |
 
 
 ### Referenced types
@@ -73,16 +73,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.frame\_sketch\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |
-| ` bottom_right ` | ` string ` | Yes |  |
-| ` canvas ` | ` integer ` | Yes | The canvas, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` sketch ` | ` integer ` | Yes | The sketch holding the rectangle, by feature id: the one being edited, or the new one. minimum: ` 0 `; format: ` "uint64" ` |
-| ` top_left ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |  |
+| ` bottom_right ` | ` string ` | Yes |  |  |
+| ` canvas ` | ` integer ` | Yes | The canvas, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` sketch ` | ` integer ` | Yes | The sketch holding the rectangle, by feature id: the one being edited, or the new one. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` top_left ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

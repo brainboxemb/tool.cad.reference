@@ -14,10 +14,10 @@
 
 Export the user parameters as CSV or JSON text, and write it to a file when a path is given. Changes nothing in the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` format ` | ` string \| null ` | No | \`csv\` or \`json\`, ignoring case. Default: \`json\` when \`path\` ends in \`.json\`, else \`csv\`. default: ` null ` |
-| ` path ` | ` string \| null ` | No | A file to write the text to. Default: none is written. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` format ` | ` string \| null ` | No | \`csv\` or \`json\`, ignoring case. Default: \`json\` when \`path\` ends in \`.json\`, else \`csv\`. | default: ` null ` |
+| ` path ` | ` string \| null ` | No | A file to write the text to. Default: none is written. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,12 +56,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.export\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` format ` | ` string ` | Yes | The format used, \`csv\` or \`json\`. |
-| ` path ` | ` string \| null ` | Yes | The file written; \`null\` if none was. |
-| ` text ` | ` string ` | Yes | The exported text. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` format ` | ` string ` | Yes | The format used, \`csv\` or \`json\`. |  |
+| ` path ` | ` string \| null ` | Yes | The file written; \`null\` if none was. |  |
+| ` text ` | ` string ` | Yes | The exported text. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

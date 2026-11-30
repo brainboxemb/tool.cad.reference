@@ -20,13 +20,13 @@ Commands · headless MCP
 
 A new point. Result: made. Its reference: model\_reference \{"command": "sketch3d.add\_point"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number \| string `) | Yes | Where: \[x, y, z\]; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}); minItems: ` 3 `; maxItems: ` 3 ` |
-| ` cmd ` | ` "sketch3d.add_point" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` fixed ` | ` boolean ` | No | Fixed where it is; default: ` false ` |
-| ` source ` | ` string \| object ` | No | Attached to a source point, or put on a source curve or face: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number \| string `) | Yes | Where: \[x, y, z\]; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` cmd ` | ` "sketch3d.add_point" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` fixed ` | ` boolean ` | No | Fixed where it is | default: ` false ` |
+| ` source ` | ` string \| object ` | No | Attached to a source point, or put on a source curve or face: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |  |
 
 
 ### Structure: ` at `

@@ -20,10 +20,10 @@ Comments
 
 Deletes a comment; its id is not given again. Its reference: model\_reference \{"command": "delete\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,11 +20,11 @@ CAM: setups, operations and machines
 
 Puts a tool into a machine's tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model\_reference \{"command": "cam\_tool\_put"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_tool_put" ` | Yes |  |
-| ` machine ` | ` string ` | Yes | The machine's id; minLength: ` 1 ` |
-| ` tool ` | ` object ` | Yes | The tool; lengths and angles as values with units (model\_reference \{"section": "CAM: setups, operations and machines"\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_tool_put" ` | Yes |  |  |
+| ` machine ` | ` string ` | Yes | The machine's id | minLength: ` 1 ` |
+| ` tool ` | ` object ` | Yes | The tool; lengths and angles as values with units (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |
 
 
 ### Structure: ` tool `

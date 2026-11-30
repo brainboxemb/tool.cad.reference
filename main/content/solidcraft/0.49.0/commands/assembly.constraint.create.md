@@ -14,16 +14,16 @@
 
 Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side a's reference: a joint origin, as joint.create takes it (a face for a plane, a circle for an axis, a point). A round face given as a face is its axis where the rule needs one. |
-| ` b ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side b's reference, as \`a\`; b is the part that moves. |
-| ` type ` | [` ConstraintType `](#input-json-schema-type-constrainttype) | Yes | The rule. |
-| ` angle ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | An angle constraint's angle, in degrees or an expression (needed for angle). |
-| ` flip ` | ` boolean \| null ` | No | Turn b over: its reference along a's instead of the way the rule puts it. Default: a mate is against, a flush along, the others as the parts face now. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The constraint's name. Default: the rule and the first free number (Mate1). default: ` null ` |
-| ` offset ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The gap from a's reference to b's, in mm or an expression (a mate's or flush's gap, a distance; needed for distance). Default: 0. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side a's reference: a joint origin, as joint.create takes it (a face for a plane, a circle for an axis, a point). A round face given as a face is its axis where the rule needs one. |  |
+| ` b ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side b's reference, as \`a\`; b is the part that moves. |  |
+| ` type ` | [` ConstraintType `](#input-json-schema-type-constrainttype) | Yes | The rule. |  |
+| ` angle ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | An angle constraint's angle, in degrees or an expression (needed for angle). |  |
+| ` flip ` | ` boolean \| null ` | No | Turn b over: its reference along a's instead of the way the rule puts it. Default: a mate is against, a flush along, the others as the parts face now. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The constraint's name. Default: the rule and the first free number (Mate1). | default: ` null ` |
+| ` offset ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The gap from a's reference to b's, in mm or an expression (a mate's or flush's gap, a distance; needed for distance). Default: 0. |  |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
 
 
 ### Referenced types
@@ -945,17 +945,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` joint ` | ` integer ` | Yes | The new joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` joint ` | ` integer ` | Yes | The new joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |  |
 
 
 ### Structure: ` conflicts `
@@ -990,12 +990,12 @@ What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint 
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -1004,11 +1004,11 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

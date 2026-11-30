@@ -20,10 +20,10 @@ Configurations: options, rows and rules \> Commands and queries
 
 Sets the design's configuration table. Result: rows (count), options, added, warnings. Its reference: model\_reference \{"command": "set\_configurations"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_configurations" ` | Yes |  |
-| ` configurations ` | ` object \| null ` | No | The table; null or an empty table removes it (model\_reference \{"section": "Configurations: options, rows and rules"\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_configurations" ` | Yes |  |  |
+| ` configurations ` | ` object \| null ` | No | The table; null or an empty table removes it (model\_reference \{"section": "Configurations: options, rows and rules"\}) |  |
 
 
 ### Structure: ` configurations `

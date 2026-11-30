@@ -20,12 +20,12 @@ The model's items in drawing views
 
 Keeps the model's annotations a view draws as the drawing's own annotations of that view, to be moved and edited without changing the model (the design's drawings only). One undo step. Its reference: model\_reference \{"command": "keep\_drawing\_model\_items"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "keep_drawing_model_items" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
-| ` names ` | ` array ` of (` string `) | No | The model's annotations by the names the drawing query lists; all of the view's when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "keep_drawing_model_items" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them) | minimum: ` 1 ` |
+| ` names ` | ` array ` of (` string `) | No | The model's annotations by the names the drawing query lists; all of the view's when left out |  |
 
 
 ### Structure: ` names `

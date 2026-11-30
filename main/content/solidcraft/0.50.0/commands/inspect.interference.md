@@ -14,12 +14,12 @@
 
 Find the pairs of solid bodies that share volume, in world placement, and how much. Pairs are ruled out by their boxes, then by their meshes; the pairs left are intersected exactly, slowest first, within \`budget\_s\`. Mesh bodies aren't intersected: each is listed in \`unchecked\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to check, by name. Default (or \`null\`): every body. A name that is no body is refused. |
-| ` budget_s ` | ` number \| null ` | No | The seconds the exact checks may take, above 0, at most 86400 (a day). Pairs not finished by then are listed in \`unchecked\`, and the call returns. Default (or \`null\`): 240. default: ` null `; maximum: ` 86400.0 `; exclusiveMinimum: ` 0 ` |
-| ` envelopes ` | ` boolean \| null ` | No | Component envelopes (\`solid.bounding\_solid\` with \`component\`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: ` null ` |
-| ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each side a body's world name or an occurrence's id or name, matching every body under it. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to check, by name. Default (or \`null\`): every body. A name that is no body is refused. |  |
+| ` budget_s ` | ` number \| null ` | No | The seconds the exact checks may take, above 0, at most 86400 (a day). Pairs not finished by then are listed in \`unchecked\`, and the call returns. Default (or \`null\`): 240. | default: ` null `; maximum: ` 86400.0 `; exclusiveMinimum: ` 0 ` |
+| ` envelopes ` | ` boolean \| null ` | No | Component envelopes (\`solid.bounding\_solid\` with \`component\`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. | default: ` null ` |
+| ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each side a body's world name or an occurrence's id or name, matching every body under it. Default: none. |  |
 
 
 ### Structure: ` bodies `
@@ -139,28 +139,28 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.interference\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boolean_ms ` | ` number ` | Yes | The kernel's boolean and tessellation time, summed over the pairs, in ms. format: ` "double" ` |
-| ` budget_exceeded ` | ` boolean ` | Yes | Whether it ran out. |
-| ` budget_s ` | ` number ` | Yes | The time budget, in seconds. format: ` "double" ` |
-| ` checked ` | ` integer ` | Yes | How many solid bodies were checked. minimum: ` 0 `; format: ` "uint" ` |
-| ` count ` | ` integer ` | Yes | How many: 0 isn't "no overlap" while \`unchecked\` lists pairs. minimum: ` 0 `; format: ` "uint" ` |
-| ` interferences ` | ` array ` of ([` PlacedOverlap `](#output-json-schema-type-placedoverlap)) | Yes | The pairs that share volume, with the volume, its surface area, its box and its centre. |
-| ` ms ` | ` number ` | Yes | The time the whole call took, in ms. format: ` "double" ` |
-| ` pairs_candidate ` | ` integer ` | Yes | The pairs whose boxes overlap. minimum: ` 0 `; format: ` "uint" ` |
-| ` pairs_cleared ` | ` integer ` | Yes | Of those, the pairs cleared by their meshes, without a boolean. minimum: ` 0 `; format: ` "uint" ` |
-| ` pairs_excluded ` | ` integer ` | Yes | The pairs left out by \`exclude\_pairs\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` pairs_intersected ` | ` integer ` | Yes | The pairs intersected exactly. minimum: ` 0 `; format: ` "uint" ` |
-| ` pairs_not_checked ` | ` integer ` | Yes | The pairs not finished within the time budget. minimum: ` 0 `; format: ` "uint" ` |
-| ` skipped_pairs ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` slowest ` | ` array ` of ([` PairTime `](#output-json-schema-type-pairtime)) | Yes | The slowest pairs, at most 8, slowest first. |
-| ` tessellate_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` threads ` | ` integer ` | Yes | The worker threads the exact checks ran on; 0: on the calling thread. minimum: ` 0 `; format: ` "uint" ` |
-| ` truncated ` | ` boolean ` | Yes | Whether more than 20000 pairs had overlapping boxes, so \`skipped\_pairs\` were left out. |
-| ` unchecked ` | ` array ` of ([` PlacedUnchecked `](#output-json-schema-type-placedunchecked)) | Yes | The pairs that couldn't be checked, with the reason (a boolean that failed, or the time budget ran out), and each mesh body (\`b\` is then \`null\`). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boolean_ms ` | ` number ` | Yes | The kernel's boolean and tessellation time, summed over the pairs, in ms. | format: ` "double" ` |
+| ` budget_exceeded ` | ` boolean ` | Yes | Whether it ran out. |  |
+| ` budget_s ` | ` number ` | Yes | The time budget, in seconds. | format: ` "double" ` |
+| ` checked ` | ` integer ` | Yes | How many solid bodies were checked. | minimum: ` 0 `; format: ` "uint" ` |
+| ` count ` | ` integer ` | Yes | How many: 0 isn't "no overlap" while \`unchecked\` lists pairs. | minimum: ` 0 `; format: ` "uint" ` |
+| ` interferences ` | ` array ` of ([` PlacedOverlap `](#output-json-schema-type-placedoverlap)) | Yes | The pairs that share volume, with the volume, its surface area, its box and its centre. |  |
+| ` ms ` | ` number ` | Yes | The time the whole call took, in ms. | format: ` "double" ` |
+| ` pairs_candidate ` | ` integer ` | Yes | The pairs whose boxes overlap. | minimum: ` 0 `; format: ` "uint" ` |
+| ` pairs_cleared ` | ` integer ` | Yes | Of those, the pairs cleared by their meshes, without a boolean. | minimum: ` 0 `; format: ` "uint" ` |
+| ` pairs_excluded ` | ` integer ` | Yes | The pairs left out by \`exclude\_pairs\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` pairs_intersected ` | ` integer ` | Yes | The pairs intersected exactly. | minimum: ` 0 `; format: ` "uint" ` |
+| ` pairs_not_checked ` | ` integer ` | Yes | The pairs not finished within the time budget. | minimum: ` 0 `; format: ` "uint" ` |
+| ` skipped_pairs ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` slowest ` | ` array ` of ([` PairTime `](#output-json-schema-type-pairtime)) | Yes | The slowest pairs, at most 8, slowest first. |  |
+| ` tessellate_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` threads ` | ` integer ` | Yes | The worker threads the exact checks ran on; 0: on the calling thread. | minimum: ` 0 `; format: ` "uint" ` |
+| ` truncated ` | ` boolean ` | Yes | Whether more than 20000 pairs had overlapping boxes, so \`skipped\_pairs\` were left out. |  |
+| ` unchecked ` | ` array ` of ([` PlacedUnchecked `](#output-json-schema-type-placedunchecked)) | Yes | The pairs that couldn't be checked, with the reason (a boolean that failed, or the time budget ran out), and each mesh body (\`b\` is then \`null\`). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` interferences `
@@ -187,11 +187,11 @@ What \`inspect.interference\` returns.
 
 A box, by its corners.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PairTime
@@ -200,14 +200,14 @@ A box, by its corners.
 
 The time one pair's exact check took, in ms.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes |  |
-| ` b ` | ` string ` | Yes |  |
-| ` boolean_ms ` | ` number ` | Yes | The kernel's boolean time within it. format: ` "double" ` |
-| ` ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` tessellate_ms ` | ` number ` | Yes | The kernel's tessellation time within it. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes |  |  |
+| ` b ` | ` string ` | Yes |  |  |
+| ` boolean_ms ` | ` number ` | Yes | The kernel's boolean time within it. | format: ` "double" ` |
+| ` ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` tessellate_ms ` | ` number ` | Yes | The kernel's tessellation time within it. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PartPlace
@@ -216,12 +216,12 @@ The time one pair's exact check took, in ms.
 
 Where a body of a reported pair sits in the assembly: in an assembly of copies, which copy.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |
-| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |
-| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |  |
+| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |  |
+| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PlacedOverlap
@@ -230,17 +230,17 @@ Where a body of a reported pair sits in the assembly: in an assembly of copies, 
 
 A pair that shares volume, and where each body sits in the assembly.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes |  |
-| ` a_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |
-| ` area_mm2 ` | ` number ` | Yes | The area of the shared volume's surface (mm²). format: ` "double" ` |
-| ` b ` | ` string ` | Yes |  |
-| ` b_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |
-| ` bbox ` | [` OverlapBounds `](#output-json-schema-type-overlapbounds) | Yes |  |
-| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` volume_mm3 ` | ` number ` | Yes | The volume they share (mm³). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes |  |  |
+| ` a_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |  |
+| ` area_mm2 ` | ` number ` | Yes | The area of the shared volume's surface (mm²). | format: ` "double" ` |
+| ` b ` | ` string ` | Yes |  |  |
+| ` b_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |  |
+| ` bbox ` | [` OverlapBounds `](#output-json-schema-type-overlapbounds) | Yes |  |  |
+| ` center ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` volume_mm3 ` | ` number ` | Yes | The volume they share (mm³). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PlacedUnchecked
@@ -249,16 +249,16 @@ A pair that shares volume, and where each body sits in the assembly.
 
 A pair or mesh body not checked, and where each body sits in the assembly.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes |  |
-| ` a_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |
-| ` b ` | ` string \| null ` | Yes | The other body; \`null\` for a mesh body. |
-| ` b_part ` | [` PartPlace `](#output-json-schema-type-partplace) \| ` null ` | Yes | \`null\` for a mesh body. |
-| ` reason ` | ` string ` | Yes |  |
-| ` distance_mm ` | ` number \| null ` | No | Non-boolean minimum distance between the pair (mm), when overlap could not be worked out but the boundary distance was still computable; absent for mesh bodies or when distance could not be computed. format: ` "double" ` |
-| ` exact ` | ` boolean \| null ` | No | \`false\` when \`distance\_mm\` was measured on the meshes; absent when measured on the exact faces and edges or when \`distance\_mm\` is absent. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes |  |  |
+| ` a_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |  |
+| ` b ` | ` string \| null ` | Yes | The other body; \`null\` for a mesh body. |  |
+| ` b_part ` | [` PartPlace `](#output-json-schema-type-partplace) \| ` null ` | Yes | \`null\` for a mesh body. |  |
+| ` reason ` | ` string ` | Yes |  |  |
+| ` distance_mm ` | ` number \| null ` | No | Non-boolean minimum distance between the pair (mm), when overlap could not be worked out but the boundary distance was still computable; absent for mesh bodies or when distance could not be computed. | format: ` "double" ` |
+| ` exact ` | ` boolean \| null ` | No | \`false\` when \`distance\_mm\` was measured on the meshes; absent when measured on the exact faces and edges or when \`distance\_mm\` is absent. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -20,10 +20,10 @@ Properties
 
 Removes an own property type. Result: converted (how many properties keep their values under its base type). Its reference: model\_reference \{"command": "remove\_property\_type"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "remove_property_type" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The type |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "remove_property_type" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The type |  |
 
 
 ### Upstream examples (not replay-verified)

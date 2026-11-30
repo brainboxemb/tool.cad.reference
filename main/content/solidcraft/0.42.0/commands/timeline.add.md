@@ -14,10 +14,10 @@
 
 Append one recorded feature to the timeline, as the design file holds it, so every feature kind replays exactly: the same ids, names, parameter names and stored edge and face names (the steps \`timeline.export\_script\` writes). It goes at the timeline marker. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` RecordedFeature `](#input-json-schema-type-recordedfeature) | Yes | The feature, as a design file or \`timeline.inspect\` has it. |
-| ` params ` | [` StepParams `](#input-json-schema-type-stepparams) | No | The model parameters its sketch dimensions use, each \{name, expression, unit?, comment?\}. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` RecordedFeature `](#input-json-schema-type-recordedfeature) | Yes | The feature, as a design file or \`timeline.inspect\` has it. |  |
+| ` params ` | [` StepParams `](#input-json-schema-type-stepparams) | No | The model parameters its sketch dimensions use, each \{name, expression, unit?, comment?\}. Default: none. |  |
 
 
 ### Referenced types
@@ -122,13 +122,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.add\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string \| null ` | Yes | Why it did not build, or null. |
-| ` feature ` | ` integer ` | Yes | The new feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` warning ` | ` string \| null ` | Yes | A warning from building it, or null. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string \| null ` | Yes | Why it did not build, or null. |  |
+| ` feature ` | ` integer ` | Yes | The new feature, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from building it, or null. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

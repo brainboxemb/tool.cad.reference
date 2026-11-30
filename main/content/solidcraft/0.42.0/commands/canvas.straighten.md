@@ -14,12 +14,12 @@
 
 Turn a canvas so that a line drawn on its image, from \`a\` to \`b\`, gets the direction \`angle\`: 0 makes it horizontal, 90 vertical. The image turns about \`a\`, the shorter way (a line has no arrow, so the turn is at most 90 degrees either way and the image stays the right way up). Its size does not change. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\], on the line: the one the image turns about. |
-| ` b ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Another point on the line, in mm, \[x, y\], not the same as \`a\`. |
-| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
-| ` angle ` | [` StraightenAngle `](#input-json-schema-type-straightenangle) \| ` null ` | No | The direction the line should have on the plane, in degrees from the plane's x axis, counter-clockwise: 0 horizontal, 90 vertical. Default: 0. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\], on the line: the one the image turns about. |  |
+| ` b ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Another point on the line, in mm, \[x, y\], not the same as \`a\`. |  |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |  |
+| ` angle ` | [` StraightenAngle `](#input-json-schema-type-straightenangle) \| ` null ` | No | The direction the line should have on the plane, in degrees from the plane's x axis, counter-clockwise: 0 horizontal, 90 vertical. Default: 0. |  |
 
 
 ### Structure: ` angle `
@@ -152,12 +152,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.straighten\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle ` | ` number ` | Yes | Its rotation on the plane now, in degrees: above -180, at most 180. format: ` "double" ` |
-| ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` turned ` | ` number ` | Yes | How far it turned, in degrees, counter-clockwise; above -90, at most 90. format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle ` | ` number ` | Yes | Its rotation on the plane now, in degrees: above -180, at most 180. | format: ` "double" ` |
+| ` canvas ` | ` integer ` | Yes | The canvas's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` turned ` | ` number ` | Yes | How far it turned, in degrees, counter-clockwise; above -90, at most 90. | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

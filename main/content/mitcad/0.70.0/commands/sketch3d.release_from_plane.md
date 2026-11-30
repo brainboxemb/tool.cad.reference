@@ -20,11 +20,11 @@ Commands · headless MCP
 
 Takes points out of the On Sketch Plane relation. Its reference: model\_reference \{"command": "sketch3d.release\_from\_plane"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.release_from_plane" ` | Yes |  |
-| ` points ` | ` array ` of (` string `) | Yes | The points (p\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.release_from_plane" ` | Yes |  |  |
+| ` points ` | ` array ` of (` string `) | Yes | The points (p\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` points `

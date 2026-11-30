@@ -14,9 +14,9 @@
 
 Show or hide the scale bar in the view's bottom left corner: a bar and the round length it stands for in the design's units, at the view's centre in perspective (#375). An application preference only: not saved with the design, not an undo step, and never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | True shows the scale bar, false hides it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | True shows the scale bar, false hides it. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,11 +46,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The accepted scale bar setting, applied by the app.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | Whether the scale bar is shown now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | Whether the scale bar is shown now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

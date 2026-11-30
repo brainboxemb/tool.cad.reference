@@ -14,10 +14,10 @@
 
 Delete a sheet; a drawing keeps at least one. A sheet with anything on it is refused, naming what, unless \`contents\` is \`delete\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` contents ` | ` string ` | No | \`delete\`: the views on it and their dimensions go with it, in the same undo step. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
+| ` contents ` | ` string ` | No | \`delete\`: the views on it and their dimensions go with it, in the same undo step. |  |
 
 
 ### Exact Input JSON Schema
@@ -51,13 +51,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the sheet commands return: the drawing's sheets in order, the new sheet's id from \`drawing.sheet.add\`, and the views a change of paper leaves outside from \`drawing.sheet.set\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheets ` | ` array ` of ([` SheetName `](#output-json-schema-type-sheetname)) | Yes |  |
-| ` lost ` | ` array ` of (` string `) | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
-| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` sheet ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheets ` | ` array ` of ([` SheetName `](#output-json-schema-type-sheetname)) | Yes |  |  |
+| ` lost ` | ` array ` of (` string `) | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` sheet ` | ` string \| null ` | No |  |  |
 
 
 ### Structure: ` lost `
@@ -84,10 +84,10 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult
@@ -96,11 +96,11 @@ A box on the sheet, in paper millimetres.
 
 A view whose boundary leaves its sheet's drawing space, and where it sits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |  |
 
 
 #### Output JSON Schema type SheetName
@@ -109,10 +109,10 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 One of the drawing's sheets.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

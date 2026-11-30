@@ -14,9 +14,9 @@
 
 \`settings.profile.save\`: keep the current input and interface settings under a name, and make that profile the active one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to save under, replacing one of that name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to save under, replacing one of that name. |  |
 
 
 ### Referenced types
@@ -61,10 +61,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`settings.profile.save\` returns: the name as it is kept.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

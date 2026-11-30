@@ -14,11 +14,11 @@ Draft Analysis
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle ` | ` number \| null ` | No | Threshold in degrees, 0 inclusive to 90 exclusive. Default 1. format: ` "double" ` |
-| ` clear ` | ` boolean \| null ` | No |  |
-| ` pull ` | [` AxisDir `](#input-json-schema-type-axisdir) | No | Nonzero pull direction. Default +Z; normalised by the handler. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle ` | ` number \| null ` | No | Threshold in degrees, 0 inclusive to 90 exclusive. Default 1. | format: ` "double" ` |
+| ` clear ` | ` boolean \| null ` | No |  |  |
+| ` pull ` | [` AxisDir `](#input-json-schema-type-axisdir) | No | Nonzero pull direction. Default +Z; normalised by the handler. |  |
 
 
 ### Referenced types
@@ -134,10 +134,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` analysis `

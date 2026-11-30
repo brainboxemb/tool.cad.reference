@@ -20,12 +20,12 @@ Commands \> Analyses
 
 Replaces an analysis' definition (section, print or draft). Its reference: model\_reference \{"command": "edit\_analysis"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_analysis" ` | Yes |  |
-| ` def ` | ` object ` \| ` object ` \| ` object ` | Yes | What the analysis is, by its type: section, print or draft |
-| ` name ` | ` string ` | Yes | The analysis by its name; minLength: ` 1 ` |
-| ` visible ` | ` boolean ` | No | Shows it (hiding the others) or hides it; as it was when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_analysis" ` | Yes |  |  |
+| ` def ` | ` object ` \| ` object ` \| ` object ` | Yes | What the analysis is, by its type: section, print or draft |  |
+| ` name ` | ` string ` | Yes | The analysis by its name | minLength: ` 1 ` |
+| ` visible ` | ` boolean ` | No | Shows it (hiding the others) or hides it; as it was when left out |  |
 
 
 ### Structure: ` def `

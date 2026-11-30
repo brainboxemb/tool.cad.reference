@@ -14,15 +14,15 @@
 
 Draw an ellipse from its centre, the end of its major axis and its minor radius or a point on its minor side. By default it also gets its major and minor axes as construction lines, held by midpoint, perpendicular and point-on-curve constraints.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The ellipse's centre, \[x, y\] in mm. A coordinate typed as an expression holds it where the parameters put it. |
-| ` major ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The end of the major axis, \[x, y\] in mm, as \`center\` is given; not the centre. |
-| ` axes ` | ` boolean ` | No | Also add the major and minor axes as construction lines. Default: true. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
-| ` minor ` | [` Point2 `](#input-json-schema-type-point2) | No | Without \`minor\_radius\`: a point \[x, y\] in mm the ellipse passes through on its minor side; it must lie within the span of the major axis. |
-| ` minor_radius ` | [` MinorRadius `](#input-json-schema-type-minorradius) | No | The minor radius in mm: a number, or an expression over the design's parameters, which makes it a dimension driven by them. Wins over \`minor\`, which is then not read. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The ellipse's centre, \[x, y\] in mm. A coordinate typed as an expression holds it where the parameters put it. |  |
+| ` major ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The end of the major axis, \[x, y\] in mm, as \`center\` is given; not the centre. |  |
+| ` axes ` | ` boolean ` | No | Also add the major and minor axes as construction lines. Default: true. |  |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. | default: ` null ` |
+| ` minor ` | [` Point2 `](#input-json-schema-type-point2) | No | Without \`minor\_radius\`: a point \[x, y\] in mm the ellipse passes through on its minor side; it must lie within the span of the major axis. |  |
+| ` minor_radius ` | [` MinorRadius `](#input-json-schema-type-minorradius) | No | The minor radius in mm: a number, or an expression over the design's parameters, which makes it a dimension driven by them. Wins over \`minor\`, which is then not read. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -252,14 +252,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

@@ -20,14 +20,14 @@ Drawings in the design
 
 Renames a drawing and sets the defaults of its dimensions and annotations. Result: drawing. Its reference: model\_reference \{"command": "edit\_drawing"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_drawing" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` decimals ` | ` integer \| null ` | No | The decimals of its dimensions and annotations without their own; null sets it back to its default |
-| ` name ` | ` string ` | No | Its new name |
-| ` standard ` | ` string ` | No | The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); every dimension of the drawing follows; enum: ` ["iso", "asme"] ` |
-| ` text_height ` | ` number \| null ` | No | The letters' height of its annotations without their own, mm; null sets it back to its default |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_drawing" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` decimals ` | ` integer \| null ` | No | The decimals of its dimensions and annotations without their own; null sets it back to its default |  |
+| ` name ` | ` string ` | No | Its new name |  |
+| ` standard ` | ` string ` | No | The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); every dimension of the drawing follows | enum: ` ["iso", "asme"] ` |
+| ` text_height ` | ` number \| null ` | No | The letters' height of its annotations without their own, mm; null sets it back to its default |  |
 
 
 ### Upstream examples (not replay-verified)

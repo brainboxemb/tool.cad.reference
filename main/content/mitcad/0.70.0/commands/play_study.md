@@ -20,11 +20,11 @@ Motion studies and contact sets
 
 Moves the joints to a study's values at a step. Result: the joints' values, study, step; contact when a contact set stopped it. Its reference: model\_reference \{"command": "play\_study"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "play_study" ` | Yes |  |
-| ` step ` | ` number ` | Yes | The step |
-| ` study ` | ` string ` | Yes | The motion study by its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "play_study" ` | Yes |  |  |
+| ` step ` | ` number ` | Yes | The step |  |
+| ` study ` | ` string ` | Yes | The motion study by its name |  |
 
 
 ### Upstream examples (not replay-verified)

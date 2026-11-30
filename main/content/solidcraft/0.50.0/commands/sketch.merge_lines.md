@@ -14,10 +14,10 @@
 
 Merge lines joined end to end on one straight line into one line.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The lines, by id: at least two, joined end to end on one straight line. The first keeps its id and runs the whole length; the others go. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The lines, by id: at least two, joined end to end on one straight line. The first keeps its id and runs the whole length; the others go. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` curves `
@@ -122,15 +122,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.merge\_lines\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` line ` | ` string ` | Yes | The id of the merged line: the first line given. |
-| ` removed ` | ` array ` of (` string `) | Yes | The ids of the lines merged into it, now gone. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` frames ` | ` array ` of (` string `) | No | The Frame Members built on the run whose line lists now name the merged line instead, and the Rotate steps that now turn it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` line ` | ` string ` | Yes | The id of the merged line: the first line given. |  |
+| ` removed ` | ` array ` of (` string `) | Yes | The ids of the lines merged into it, now gone. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` frames ` | ` array ` of (` string `) | No | The Frame Members built on the run whose line lists now name the merged line instead, and the Rotate steps that now turn it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` created `
@@ -158,14 +158,14 @@ What \`sketch.merge\_lines\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

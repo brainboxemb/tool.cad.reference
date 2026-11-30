@@ -14,9 +14,9 @@
 
 \`view.ambient\_occlusion\`: soft contact shading in the GPU viewport, on or off. A display setting the app keeps; the design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | True turns it on, false off. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | True turns it on, false off. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,11 +46,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.ambient\_occlusion\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | Whether it is on now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | Whether it is on now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,10 +20,10 @@ Commands \> Appearances of faces
 
 Takes every face appearance of a body away. Its reference: model\_reference \{"command": "clear\_face\_appearances"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "clear_face_appearances" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The body; pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "clear_face_appearances" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The body | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,10 +14,10 @@
 
 The curves joined end to end to a curve, as a double-click selects them. The design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The curve, by id. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The curve, by id. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -88,10 +88,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.chain\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The chain's curves, by id, the given one included. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The chain's curves, by id, the given one included. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

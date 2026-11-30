@@ -20,11 +20,11 @@ Commands \> Visibility and display
 
 The light bulb of a sketch or a construction feature. Its reference: model\_reference \{"command": "set\_feature\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_feature_visible" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The sketch or construction feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` visible ` | ` boolean ` | Yes | Shown or hidden |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_feature_visible" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The sketch or construction feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` visible ` | ` boolean ` | Yes | Shown or hidden |  |
 
 
 ### Upstream examples (not replay-verified)

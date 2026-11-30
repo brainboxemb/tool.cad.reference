@@ -14,11 +14,11 @@
 
 What \`expr.evaluate\` takes, as the handler reads it: see \[\`ExprEvaluateParams\`\].
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expression ` | [` ExpressionText `](#input-json-schema-type-expressiontext) | Yes | The expression: text (\`25 mm\`, \`W / 2\`, \`name = 3 \* W\`) or a number. With unit \`text\`, the text a text parameter would hold. |
-| ` kind ` | ` string \| null ` | No | What it must evaluate to: \`length\`, \`angle\` or \`unitless\` (\`number\` too). Default: the unit's kind, or what the expression is. Not read when \`unit\` is \`text\`. default: ` null ` |
-| ` unit ` | ` string \| null ` | No | The unit the answer is shown in, and what bare numbers mean: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (none) or \`text\` (a text parameter's text). Default: none; bare numbers follow the design's length unit. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expression ` | [` ExpressionText `](#input-json-schema-type-expressiontext) | Yes | The expression: text (\`25 mm\`, \`W / 2\`, \`name = 3 \* W\`) or a number. With unit \`text\`, the text a text parameter would hold. |  |
+| ` kind ` | ` string \| null ` | No | What it must evaluate to: \`length\`, \`angle\` or \`unitless\` (\`number\` too). Default: the unit's kind, or what the expression is. Not read when \`unit\` is \`text\`. | default: ` null ` |
+| ` unit ` | ` string \| null ` | No | The unit the answer is shown in, and what bare numbers mean: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (none) or \`text\` (a text parameter's text). Default: none; bare numbers follow the design's length unit. | default: ` null ` |
 
 
 ### Referenced types
@@ -82,10 +82,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`expr.evaluate\` returns: one of three shapes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

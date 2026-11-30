@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Replaces a feature's definition (the same type) and recomputes. Result: parameters created. Its reference: model\_reference \{"command": "edit\_feature"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_feature" ` | Yes |  |
-| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |
-| ` uid ` | ` string ` | Yes | The feature (F\<number\>; a name is refused); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_feature" ` | Yes |  |  |
+| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |  |
+| ` uid ` | ` string ` | Yes | The feature (F\<number\>; a name is refused) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` def `

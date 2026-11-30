@@ -14,10 +14,10 @@
 
 Add where two pieces of model geometry meet to the active sketch, as a linked 3D curve. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` IntersectionSideA `](#input-json-schema-type-intersectionsidea) | Yes | The first side: a body, a face or a curve of another sketch. |
-| ` b ` | [` IntersectionSideB `](#input-json-schema-type-intersectionsideb) | Yes | The second side, of the same forms. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` IntersectionSideA `](#input-json-schema-type-intersectionsidea) | Yes | The first side: a body, a face or a curve of another sketch. |  |
+| ` b ` | [` IntersectionSideB `](#input-json-schema-type-intersectionsideb) | Yes | The second side, of the same forms. |  |
 
 
 ### Referenced types
@@ -243,14 +243,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isoparametric\_curve\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
-| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
-| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |  |
+| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |  |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |  |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

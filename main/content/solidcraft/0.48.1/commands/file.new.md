@@ -14,10 +14,10 @@
 
 Start a new, empty design and make it the current one. Without \`new\_tab\` it replaces the design that is open (save it first: this does not ask). A name you give is kept by Save As. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | The design's name. Default: "Untitled". A name other than "Untitled" (and not blank) is the user's own, so Save As offers it as the file name. default: ` null ` |
-| ` new_tab ` | ` boolean \| null ` | No | true opens the new design in a tab of its own, after the active one, and shows it: the design that was open stays open, as it was, and every command after this one acts on the new design. It always opens a tab, even when the active design is empty. Only a window with design tabs has them: the command line and headless servers refuse it. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string \| null ` | No | The design's name. Default: "Untitled". A name other than "Untitled" (and not blank) is the user's own, so Save As offers it as the file name. | default: ` null ` |
+| ` new_tab ` | ` boolean \| null ` | No | true opens the new design in a tab of its own, after the active one, and shows it: the design that was open stays open, as it was, and every command after this one acts on the new design. It always opens a tab, even when the active design is empty. Only a window with design tabs has them: the command line and headless servers refuse it. Default: false. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,12 +56,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.new\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The new design's name: the \`name\` given, else "Untitled". |
-| ` document_id ` | ` string \| null ` | No | With \`new\_tab\`: the new design's id, as \`document.list\` and \`document.revision\` give it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The new design's name: the \`name\` given, else "Untitled". |  |
+| ` document_id ` | ` string \| null ` | No | With \`new\_tab\`: the new design's id, as \`document.list\` and \`document.revision\` give it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

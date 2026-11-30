@@ -33,14 +33,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.status\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimensions ` | ` array ` of ([` DimensionStatusResult `](#output-json-schema-type-dimensionstatusresult)) | Yes | Each dimension, in id order. |
-| ` views ` | ` array ` of ([` ViewStatusResult `](#output-json-schema-type-viewstatusresult)) | Yes | Each view of the drawing, in id order. |
-| ` waiting ` | ` integer ` | Yes | How many views are out of date on the sheet page. An automatic drawing's scenes and exports draw from the model at once and don't change it. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` held ` | ` boolean ` | No | A deferred drawing: its views and dimensions out of date wait for \`drawing.update\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimensions ` | ` array ` of ([` DimensionStatusResult `](#output-json-schema-type-dimensionstatusresult)) | Yes | Each dimension, in id order. |  |
+| ` views ` | ` array ` of ([` ViewStatusResult `](#output-json-schema-type-viewstatusresult)) | Yes | Each view of the drawing, in id order. |  |
+| ` waiting ` | ` integer ` | Yes | How many views are out of date on the sheet page. An automatic drawing's scenes and exports draw from the model at once and don't change it. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` held ` | ` boolean ` | No | A deferred drawing: its views and dimensions out of date wait for \`drawing.update\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` dimensions `
@@ -63,13 +63,13 @@ What \`drawing.status\` returns.
 
 One dimension, in the words \`drawing.dimension.inspect\` uses.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimension ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` out_of_date ` | ` boolean ` | No | Its sheet shows it as it last was, or not at all: its view is out of date, or it was read from another model or record than it has now. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimension ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` out_of_date ` | ` boolean ` | No | Its sheet shows it as it last was, or not at all: its view is out of date, or it was read from another model or record than it has now. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type ViewStatusResult
@@ -78,13 +78,13 @@ One dimension, in the words \`drawing.dimension.inspect\` uses.
 
 One view: \`current\`, \`out\_of\_date\`, \`placeholder\` or \`failed\`, with why for the last two.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

@@ -20,11 +20,11 @@ Print bed faces
 
 Sets the planar face of a body that lies on the print bed, or takes it away. Its reference: model\_reference \{"command": "set\_print\_bed\_face"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_print_bed_face" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` face ` | ` string \| null ` | No | A planar face of the body at the marker by its topological name; null or left out takes it away |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_print_bed_face" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` face ` | ` string \| null ` | No | A planar face of the body at the marker by its topological name; null or left out takes it away |  |
 
 
 ### Upstream examples (not replay-verified)

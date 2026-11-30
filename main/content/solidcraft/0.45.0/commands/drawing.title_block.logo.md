@@ -14,11 +14,11 @@
 
 What \`drawing.title\_block.logo\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cell ` | ` string ` | Yes | A text cell's name in a sheet's title block. |
-| ` file ` | ` string ` | Yes | The PNG or JPEG file to show in place of the cell's text, or null for its text again. Its bytes are saved in the design and its path isn't. |
-| ` sheets ` | ` array \| null ` | No | The sheets, by id or name: every sheet whose block has the cell when not given. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cell ` | ` string ` | Yes | A text cell's name in a sheet's title block. |  |
+| ` file ` | ` string ` | Yes | The PNG or JPEG file to show in place of the cell's text, or null for its text again. Its bytes are saved in the design and its path isn't. |  |
+| ` sheets ` | ` array \| null ` | No | The sheets, by id or name: every sheet whose block has the cell when not given. | default: ` null ` |
 
 
 ### Structure: ` sheets `
@@ -68,11 +68,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.title\_block.logo\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` image ` | ` string \| null ` | Yes | The image file the cell shows; null when it shows its text. |
-| ` sheets ` | ` array ` of (` string `) | Yes | The sheets it set. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` image ` | ` string \| null ` | Yes | The image file the cell shows; null when it shows its text. |  |
+| ` sheets ` | ` array ` of (` string `) | Yes | The sheets it set. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

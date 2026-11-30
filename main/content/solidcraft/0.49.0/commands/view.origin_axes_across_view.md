@@ -14,9 +14,9 @@
 
 Show long origin axes across the viewport, or keep the short axes. An application preference only: not saved with the design, not an undo step, and never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | True extends the axes across the view, false keeps the short axes. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | True extends the axes across the view, false keeps the short axes. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,11 +46,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The accepted origin-axis display setting, applied by the app.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `

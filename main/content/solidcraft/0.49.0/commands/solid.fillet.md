@@ -14,28 +14,28 @@
 
 Round edges of a body: a constant radius by default, or a chord, a curvature-continuous section or a radius varying along each edge (\`type\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) | Yes | The edges to round: a point on each, or \`\{body, index\}\`. |
-| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The radius; the chord's width with \`type: chord\`, the equivalent circular setback with \`type: curvature\`, the start radius with \`type: variable\` or \`spline\`. |
-| ` body ` | ` string \| null ` | No | The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` corner ` | [` FilletCornerParam `](#input-json-schema-type-filletcornerparam) \| ` null ` | No |  |
-| ` edge_radii ` | ` array \| null ` | No | Each picked edge's own radius, one per edge in the order of \`edges\`, all rounded in one fillet (\`radius\` is then the nominal one, usually the first). Takes a constant, exact, rolling-corner, mitred round with \`tangent\_chain: false\`. |
-| ` fit ` | [` FilletFitParam `](#input-json-schema-type-filletfitparam) \| ` null ` | No |  |
-| ` knots ` | ` array \| null ` | No | \`type: spline\`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: ` null ` |
-| ` mid ` | ` array \| null ` | No | \`type: variable\`: radii between the ends, each \`\[position, radius\]\`, the position between 0 and 1 from the start end. At most 100 are read. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` radii ` | ` array \| null ` | No | \`type: spline\`: the control radii after \`radius\`. At most 100 are read. |
-| ` radius2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | \`type: variable\`: the radius at the end away from \`start\`; it or \`radius\` may be 0, where the round closes to the corner. |
-| ` setbacks ` | ` array \| null ` | No | Corner setbacks: the corner at the vertex nearest each \`vertex\`, where every edge meeting it is rounded, starts its patch \`distance\` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. |
-| ` smooth ` | ` boolean \| null ` | No | \`type: variable\`: smooth instead of straight between the radii. Default: false. default: ` null ` |
-| ` start ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | \`type: variable\` or \`spline\`: a point near the end the radius starts from. |
-| ` tangent_chain ` | ` boolean \| null ` | No | Round each picked edge's tangent chain with it. Default: true; false rounds exactly the picked edges. default: ` null ` |
-| ` turn ` | [` FilletTurnParam `](#input-json-schema-type-filletturnparam) \| ` null ` | No |  |
-| ` type ` | [` FilletTypeParam `](#input-json-schema-type-fillettypeparam) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) | Yes | The edges to round: a point on each, or \`\{body, index\}\`. |  |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The radius; the chord's width with \`type: chord\`, the equivalent circular setback with \`type: curvature\`, the start radius with \`type: variable\` or \`spline\`. |  |
+| ` body ` | ` string \| null ` | No | The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` corner ` | [` FilletCornerParam `](#input-json-schema-type-filletcornerparam) \| ` null ` | No |  |  |
+| ` edge_radii ` | ` array \| null ` | No | Each picked edge's own radius, one per edge in the order of \`edges\`, all rounded in one fillet (\`radius\` is then the nominal one, usually the first). Takes a constant, exact, rolling-corner, mitred round with \`tangent\_chain: false\`. |  |
+| ` fit ` | [` FilletFitParam `](#input-json-schema-type-filletfitparam) \| ` null ` | No |  |  |
+| ` knots ` | ` array \| null ` | No | \`type: spline\`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. | default: ` null ` |
+| ` mid ` | ` array \| null ` | No | \`type: variable\`: radii between the ends, each \`\[position, radius\]\`, the position between 0 and 1 from the start end. At most 100 are read. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` radii ` | ` array \| null ` | No | \`type: spline\`: the control radii after \`radius\`. At most 100 are read. |  |
+| ` radius2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | \`type: variable\`: the radius at the end away from \`start\`; it or \`radius\` may be 0, where the round closes to the corner. |  |
+| ` setbacks ` | ` array \| null ` | No | Corner setbacks: the corner at the vertex nearest each \`vertex\`, where every edge meeting it is rounded, starts its patch \`distance\` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. |  |
+| ` smooth ` | ` boolean \| null ` | No | \`type: variable\`: smooth instead of straight between the radii. Default: false. | default: ` null ` |
+| ` start ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | \`type: variable\` or \`spline\`: a point near the end the radius starts from. |  |
+| ` tangent_chain ` | ` boolean \| null ` | No | Round each picked edge's tangent chain with it. Default: true; false rounds exactly the picked edges. | default: ` null ` |
+| ` turn ` | [` FilletTurnParam `](#input-json-schema-type-filletturnparam) \| ` null ` | No |  |  |
+| ` type ` | [` FilletTypeParam `](#input-json-schema-type-fillettypeparam) \| ` null ` | No |  |  |
 
 
 ### Structure: ` body_names `
@@ -179,10 +179,10 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 A fillet corner set back.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far along each edge there the corner's patch starts. |
-| ` vertex ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point at the corner's vertex. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far along each edge there the corner's patch starts. |  |
+| ` vertex ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point at the corner's vertex. |  |
 
 
 #### Input JSON Schema type StringList
@@ -589,21 +589,21 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: reduce\` used.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` radii_applied ` | ` array \| null ` | No | With \`fit: reduce\` where it reduced the radius: each edge's radius. |
-| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` radii_applied ` | ` array \| null ` | No | With \`fit: reduce\` where it reduced the radius: each edge's radius. |  |
+| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used. | format: ` "double" ` |
 
 
 ### Structure: ` bodies `
@@ -643,11 +643,11 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 The radius \`fit: reduce\` gave one edge.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edge ` | ` array ` of (` number `) | Yes | A point on the edge. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` radius ` | ` number ` | Yes | The radius it was rounded at. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edge ` | ` array ` of (` number `) | Yes | A point on the edge. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` radius ` | ` number ` | Yes | The radius it was rounded at. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FeatureNotice
@@ -656,12 +656,12 @@ The radius \`fit: reduce\` gave one edge.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -670,12 +670,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

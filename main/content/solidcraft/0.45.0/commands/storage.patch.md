@@ -14,9 +14,9 @@
 
 Change the calling plugin's main document with an RFC 7396 merge patch: one undoable edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` patch ` | ` not specified ` | Yes | The merge patch: objects merge key by key, \`null\` removes a key, anything else replaces. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` patch ` | ` not specified ` | Yes | The merge patch: objects merge key by key, \`null\` removes a key, anything else replaces. |  |
 
 
 ### Exact Input JSON Schema
@@ -45,11 +45,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a write left.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The main document's size, written out. minimum: ` 0 `; format: ` "uint64" ` |
-| ` format ` | ` integer ` | Yes | The format the data is now saved in: the running plugin's. minimum: ` 0 `; format: ` "uint32" ` |
-| ` plugin ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The main document's size, written out. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` format ` | ` integer ` | Yes | The format the data is now saved in: the running plugin's. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` plugin ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

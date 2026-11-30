@@ -14,13 +14,13 @@
 
 Fit one spline to a contour of many points within a tolerance (#20048), passing through as few of the points as the tolerance needs.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` points ` | [` ContourPoints `](#input-json-schema-type-contourpoints) | Yes | The contour's points, in order along it. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
-| ` periodic ` | [` Periodic `](#input-json-schema-type-periodic) | No | Close the contour smoothly. Default: false. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) any given point may stray from the spline. Default: 0.01. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` points ` | [` ContourPoints `](#input-json-schema-type-contourpoints) | Yes | The contour's points, in order along it. |  |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. | default: ` null ` |
+| ` periodic ` | [` Periodic `](#input-json-schema-type-periodic) | No | Close the contour smoothly. Default: false. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) any given point may stray from the spline. Default: 0.01. |  |
 
 
 ### Structure: ` sketch `
@@ -167,17 +167,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.spline.fit\_tolerance\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` closed ` | ` boolean ` | Yes | The contour closes smoothly where it ends. |
-| ` curve ` | ` string ` | Yes | The new curve's id. |
-| ` curves ` | ` array ` of (` string `) | Yes | The new curve's id, as a list (as other drawing commands return it). |
-| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the given points. format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many of the given points the spline goes through (a closed contour's start counted once). minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` closed ` | ` boolean ` | Yes | The contour closes smoothly where it ends. |  |
+| ` curve ` | ` string ` | Yes | The new curve's id. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The new curve's id, as a list (as other drawing commands return it). |  |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the given points. | format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many of the given points the spline goes through (a closed contour's start counted once). | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

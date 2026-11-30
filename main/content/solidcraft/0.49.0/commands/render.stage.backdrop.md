@@ -14,14 +14,14 @@
 
 Fit a floor and a wall, or a curved cyclorama of 24 flat strips, behind the visible product, facing the setup's camera, and save it with the render setup in one undo step. The setup must render with the CPU raytracer or the GPU path tracer. World +Z is up. This is a finite background, not an infinite floor or a smooth CAD face.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | [` BackdropKind `](#input-json-schema-type-backdropkind) | Yes |  |
-| ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` reflectance_linear ` | ` array ` of (` number `) | No | How much light the panels reflect, as linear red, green and blue: each 0 to 1. Default: 0.18 each. default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup before the backdrop is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` BackdropKind `](#input-json-schema-type-backdropkind) | Yes |  |  |
+| ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
+| ` reflectance_linear ` | ` array ` of (` number `) | No | How much light the panels reflect, as linear red, green and blue: each 0 to 1. Default: 0.18 each. | default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. | default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup before the backdrop is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` reflectance_linear `
@@ -120,19 +120,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clearance ` | ` string ` | Yes | How the product's clearance from the panels is checked. |
-| ` engineering_geometry_unchanged ` | ` boolean ` | Yes | Always true: the design's bodies don't change. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` stage_only ` | ` boolean ` | Yes | Always true: the panels exist only in renders. |
-| ` camera_preserved ` | ` boolean \| null ` | No | A backdrop: always true, the setup's camera stays as it is. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |
-| ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |
-| ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clearance ` | ` string ` | Yes | How the product's clearance from the panels is checked. |  |
+| ` engineering_geometry_unchanged ` | ` boolean ` | Yes | Always true: the design's bodies don't change. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` stage_only ` | ` boolean ` | Yes | Always true: the panels exist only in renders. |  |
+| ` camera_preserved ` | ` boolean \| null ` | No | A backdrop: always true, the setup's camera stays as it is. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |  |
+| ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |  |
+| ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` limitations `

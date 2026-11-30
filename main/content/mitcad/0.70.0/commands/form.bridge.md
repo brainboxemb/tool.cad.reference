@@ -20,14 +20,14 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Joins two openings, or two runs of open edges of as many edges each, with a strip of quads. On a symmetric cage the mirror image is bridged too. Result: faces, vertices (the new ones), closed; undo step Bridge in \<Form\>. Its reference: model\_reference \{"command": "form.bridge"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "form.bridge" ` | Yes |  |
-| ` edges ` | ` array ` of (` array ` of (` integer `)) | Yes | The boundary edges of both sides; the runs they make along the boundary are the two sides |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` loops ` | ` boolean ` | No | Each edge stands for the whole opening it lies on: one edge a side is enough; default: ` false ` |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
-| ` segments ` | ` integer ` | No | Rows of quads across the strip; default: ` 1 `; minimum: ` 1 `; maximum: ` 100 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "form.bridge" ` | Yes |  |  |
+| ` edges ` | ` array ` of (` array ` of (` integer `)) | Yes | The boundary edges of both sides; the runs they make along the boundary are the two sides |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` loops ` | ` boolean ` | No | Each edge stands for the whole opening it lies on: one edge a side is enough | default: ` false ` |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
+| ` segments ` | ` integer ` | No | Rows of quads across the strip | default: ` 1 `; minimum: ` 1 `; maximum: ` 100 ` |
 
 
 ### Structure: ` edges `

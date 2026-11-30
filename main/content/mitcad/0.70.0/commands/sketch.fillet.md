@@ -20,15 +20,15 @@ Sketch commands
 
 A tangent arc with a radius dimension at a corner, or at several corners. Its reference: model\_reference \{"command": "sketch.fillet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.fillet" ` | Yes |  |
-| ` radius ` | ` number \| string ` | Yes | The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` a ` | ` string ` | No | A curve of the corner (c\<n\>) |
-| ` b ` | ` string ` | No | The other curve |
-| ` curves ` | ` array ` of (` string `) | No | Several corners: where two of these lines end together |
-| ` points ` | ` array ` of (` string `) | No | Several corners: these corner points (p\<n\>) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.fillet" ` | Yes |  |  |
+| ` radius ` | ` number \| string ` | Yes | The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` a ` | ` string ` | No | A curve of the corner (c\<n\>) |  |
+| ` b ` | ` string ` | No | The other curve |  |
+| ` curves ` | ` array ` of (` string `) | No | Several corners: where two of these lines end together |  |
+| ` points ` | ` array ` of (` string `) | No | Several corners: these corner points (p\<n\>) |  |
 
 
 ### Structure: ` curves `

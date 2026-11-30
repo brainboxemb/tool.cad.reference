@@ -20,9 +20,9 @@ Commands \> Undo, revisions and the saved state
 
 Undoes the last undo step. Result: label (null when there was none). Its reference: model\_reference \{"command": "undo"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "undo" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "undo" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

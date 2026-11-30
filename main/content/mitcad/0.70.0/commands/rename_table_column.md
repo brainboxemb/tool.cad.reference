@@ -20,12 +20,12 @@ Tables
 
 Renames a table's column; the expressions that use it follow. Its reference: model\_reference \{"command": "rename\_table\_column"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_table_column" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The column |
-| ` new_name ` | ` string ` | Yes | Its new name |
-| ` table ` | ` string ` | Yes | The table |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_table_column" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The column |  |
+| ` new_name ` | ` string ` | Yes | Its new name |  |
+| ` table ` | ` string ` | Yes | The table |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,12 +14,12 @@
 
 Change a note's text, anchor, or hidden flag.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` note ` | ` integer ` | Yes | The note's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` anchor ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The new anchor point: \`\[x, y, z\]\` (mm). |
-| ` hidden ` | ` boolean \| null ` | No | Show or hide the note. default: ` null ` |
-| ` text ` | ` string \| null ` | No | The new text (may span lines). default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` note ` | ` integer ` | Yes | The note's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` anchor ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The new anchor point: \`\[x, y, z\]\` (mm). |  |
+| ` hidden ` | ` boolean \| null ` | No | Show or hide the note. | default: ` null ` |
+| ` text ` | ` string \| null ` | No | The new text (may span lines). | default: ` null ` |
 
 
 ### Structure: ` anchor `
@@ -140,9 +140,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The result of \`note.add\` and \`note.update\`: the note's id.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` note ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` note ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

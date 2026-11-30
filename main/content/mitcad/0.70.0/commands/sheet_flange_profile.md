@@ -20,10 +20,10 @@ Folded sheet features \> A flange's profile sketch
 
 Makes a flange's profile sketch on the wall where the flange puts it (a flange\_wall construction plane and a sketch on it, at the marker, one undo step), or moves the plane of the profile the definition names onto the wall. Result: sketch, plane, added. Its reference: model\_reference \{"command": "sheet\_flange\_profile"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sheet_flange_profile" ` | Yes |  |
-| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sheet_flange_profile" ` | Yes |  |  |
+| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |  |
 
 
 ### Structure: ` def `

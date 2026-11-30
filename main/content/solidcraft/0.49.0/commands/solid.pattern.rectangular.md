@@ -14,31 +14,31 @@
 
 Copy features, bodies or components in a row, or a grid with a second direction. Give one of \`features\`, \`bodies\` or \`components\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dir1 ` | [` PatternDir `](#input-json-schema-type-patterndir) | Yes | The first direction. |
-| ` alignment ` | ` string ` | No | Where the original sits along the first direction. Default: right, the original at the start. enum: ` ["left", "center", "right"] ` |
-| ` alignment2 ` | ` string ` | No | Where the original sits along the second direction. Default: right. enum: ` ["left", "center", "right"] ` |
-| ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` components ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The components to place more of, by id or name. The reply then lists the new occurrences. |
-| ` copy_at_end1 ` | ` boolean \| null ` | No | \`spacing\_extent\`: one more copy exactly at the extent's end when the spacing doesn't divide it, so only the last gap is shorter. Default false. default: ` null ` |
-| ` copy_at_end2 ` | ` boolean \| null ` | No | As \`copy\_at\_end1\`, along the second direction. default: ` null ` |
-| ` count1 ` | [` NumberExpr `](#input-json-schema-type-numberexpr) | No | How many along the first direction, the original included: a whole number or an expression that gives one. Not needed with \`spacing\_extent\`. |
-| ` count2 ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | How many along the second direction, the original included. |
-| ` dir2 ` | [` PatternDir `](#input-json-schema-type-patterndir) \| ` null ` | No | A second direction, for a grid. Default: none, a single row. |
-| ` distance1 ` | [` PatternDistanceParam `](#input-json-schema-type-patterndistanceparam) \| ` null ` | No | What sets the first direction's copies: \`count\_spacing\` (the default: \`count1\` and \`spacing1\`), \`count\_extent\` (\`count1\` and \`extent1\`; the spacing is the extent divided by one less than the count) or \`spacing\_extent\` (\`spacing1\` and \`extent1\`; as many copies as fit, none past the extent's end). |
-| ` distance2 ` | [` PatternDistanceParam `](#input-json-schema-type-patterndistanceparam) \| ` null ` | No | What sets the second direction's copies, as \`distance1\`. |
-| ` extent1 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance from the first copy to the last along the first direction, greater than zero, for \`count\_extent\` and \`spacing\_extent\`. |
-| ` extent2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The extent along the second direction. |
-| ` features ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The features to copy, by name. Used when \`bodies\` and \`components\` are left out or empty. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` reversed ` | ` boolean ` | No | Flip the first direction; for an even count centred, selects the extra side. |
-| ` reversed2 ` | ` boolean ` | No | Flip the second direction. |
-| ` spacing1 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | The step between neighbours along the first direction. Not needed with \`count\_extent\`. |
-| ` spacing2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The step between neighbours along the second direction. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dir1 ` | [` PatternDir `](#input-json-schema-type-patterndir) | Yes | The first direction. |  |
+| ` alignment ` | ` string ` | No | Where the original sits along the first direction. Default: right, the original at the start. | enum: ` ["left", "center", "right"] ` |
+| ` alignment2 ` | ` string ` | No | Where the original sits along the second direction. Default: right. | enum: ` ["left", "center", "right"] ` |
+| ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` components ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The components to place more of, by id or name. The reply then lists the new occurrences. |  |
+| ` copy_at_end1 ` | ` boolean \| null ` | No | \`spacing\_extent\`: one more copy exactly at the extent's end when the spacing doesn't divide it, so only the last gap is shorter. Default false. | default: ` null ` |
+| ` copy_at_end2 ` | ` boolean \| null ` | No | As \`copy\_at\_end1\`, along the second direction. | default: ` null ` |
+| ` count1 ` | [` NumberExpr `](#input-json-schema-type-numberexpr) | No | How many along the first direction, the original included: a whole number or an expression that gives one. Not needed with \`spacing\_extent\`. |  |
+| ` count2 ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | How many along the second direction, the original included. |  |
+| ` dir2 ` | [` PatternDir `](#input-json-schema-type-patterndir) \| ` null ` | No | A second direction, for a grid. Default: none, a single row. |  |
+| ` distance1 ` | [` PatternDistanceParam `](#input-json-schema-type-patterndistanceparam) \| ` null ` | No | What sets the first direction's copies: \`count\_spacing\` (the default: \`count1\` and \`spacing1\`), \`count\_extent\` (\`count1\` and \`extent1\`; the spacing is the extent divided by one less than the count) or \`spacing\_extent\` (\`spacing1\` and \`extent1\`; as many copies as fit, none past the extent's end). |  |
+| ` distance2 ` | [` PatternDistanceParam `](#input-json-schema-type-patterndistanceparam) \| ` null ` | No | What sets the second direction's copies, as \`distance1\`. |  |
+| ` extent1 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance from the first copy to the last along the first direction, greater than zero, for \`count\_extent\` and \`spacing\_extent\`. |  |
+| ` extent2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The extent along the second direction. |  |
+| ` features ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The features to copy, by name. Used when \`bodies\` and \`components\` are left out or empty. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` reversed ` | ` boolean ` | No | Flip the first direction; for an even count centred, selects the extra side. |  |
+| ` reversed2 ` | ` boolean ` | No | Flip the second direction. |  |
+| ` spacing1 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | The step between neighbours along the first direction. Not needed with \`count\_extent\`. |  |
+| ` spacing2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The step between neighbours along the second direction. |  |
 
 
 ### Structure: ` bodies `
@@ -515,12 +515,12 @@ What the patterns return: \`solid.pattern.rectangular\`, \`solid.pattern.circula
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FeatureResult
@@ -529,19 +529,19 @@ Something a feature's result tells the user without stopping them, with an actio
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -550,12 +550,12 @@ What a feature command returns.
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

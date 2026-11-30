@@ -20,13 +20,13 @@ Sketch commands
 
 Adds a constraint; a coincident between two curves' end points merges them into one point. Its reference: model\_reference \{"command": "sketch.add\_constraint"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.add_constraint" ` | Yes |  |
-| ` constraint ` | ` object ` | Yes | A constraint as in the sketch definition, without id; model\_reference \{"feature": "sketch"\} gives each type's fields |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` auto ` | ` boolean ` | No | Only when safe: refused when the others imply it, it conflicts or the solve moves anything; default: ` false ` |
-| ` check ` | ` boolean ` | No | Nothing changes: answers \{"check": true\} when the constraint would be added, else refused as it would be; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.add_constraint" ` | Yes |  |  |
+| ` constraint ` | ` object ` | Yes | A constraint as in the sketch definition, without id; model\_reference \{"feature": "sketch"\} gives each type's fields |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` auto ` | ` boolean ` | No | Only when safe: refused when the others imply it, it conflicts or the solve moves anything | default: ` false ` |
+| ` check ` | ` boolean ` | No | Nothing changes: answers \{"check": true\} when the constraint would be added, else refused as it would be | default: ` false ` |
 
 
 ### Structure: ` constraint `

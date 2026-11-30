@@ -20,12 +20,12 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Puts cage vertices where they were dragged; undo step Drag in \<Form\>. Its reference: model\_reference \{"command": "form.set\_positions"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "form.set_positions" ` | Yes |  |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` positions ` | ` array ` of (` object `) | Yes | Where each vertex goes |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "form.set_positions" ` | Yes |  |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` positions ` | ` array ` of (` object `) | Yes | Where each vertex goes |  |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
 
 
 ### Structure: ` positions `

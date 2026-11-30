@@ -14,12 +14,12 @@
 
 Move one feature to another place in the timeline. Refused when a feature that worked would fail, unless \`allow\_errors\` is true. A feature in a timeline folder must stay next to the others of its folder.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature to move, by id or name. |
-| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Its new index in the timeline, from 0. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the last slot (the reply's \`note\` says so). |
-| ` active ` | ` boolean \| null ` | No | True: the feature ends up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |
-| ` allow_errors ` | ` boolean \| null ` | No | True: make the move even when it breaks features that worked; they are listed in \`broken\`. Default: false, the move is refused. \`null\` is read as absent. Anything but true, false or \`null\` is refused, except when \`allow\_errors\` is not read: when the feature is already at \`position\` (and \`active\` is not given) nothing is moved, and a move that would break a timeline folder is refused first. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature to move, by id or name. |  |
+| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Its new index in the timeline, from 0. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the last slot (the reply's \`note\` says so). |  |
+| ` active ` | ` boolean \| null ` | No | True: the feature ends up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |  |
+| ` allow_errors ` | ` boolean \| null ` | No | True: make the move even when it breaks features that worked; they are listed in \`broken\`. Default: false, the move is refused. \`null\` is read as absent. Anything but true, false or \`null\` is refused, except when \`allow\_errors\` is not read: when the feature is already at \`position\` (and \`active\` is not given) nothing is moved, and a move that would break a timeline folder is refused first. |  |
 
 
 ### Referenced types
@@ -99,16 +99,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.reorder\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` from ` | ` integer ` | Yes | Its index before. minimum: ` 0 `; format: ` "uint" ` |
-| ` moved ` | ` boolean ` | Yes | Whether it changed place. |
-| ` position ` | ` integer ` | Yes | Its index now. minimum: ` 0 `; format: ` "uint" ` |
-| ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` note ` | ` string \| null ` | No | Why nothing moved, or that a position past the end meant the last slot. Absent when there is nothing to say. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | ` integer ` | Yes | The feature, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` from ` | ` integer ` | Yes | Its index before. | minimum: ` 0 `; format: ` "uint" ` |
+| ` moved ` | ` boolean ` | Yes | Whether it changed place. |  |
+| ` position ` | ` integer ` | Yes | Its index now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` note ` | ` string \| null ` | No | Why nothing moved, or that a position past the end meant the last slot. Absent when there is nothing to say. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` broken `
@@ -127,11 +127,11 @@ What \`timeline.reorder\` returns.
 
 A feature a move broke, which worked before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes | Why it fails now. |
-| ` feature ` | ` string ` | Yes | The feature's name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it fails now. |  |
+| ` feature ` | ` string ` | Yes | The feature's name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

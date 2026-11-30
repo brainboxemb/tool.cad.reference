@@ -14,12 +14,12 @@
 
 Work out the GPU path tracer's fixed sampling budget for a quality profile: the image size, samples, depth and seed it asks for. Nothing is saved, and the design doesn't change. A profile the GPU path tracer can't meet whole is refused, never silently reduced.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` acknowledge_omissions ` | ` boolean ` | Yes | Agree that the budget leaves out what the profile asks for beyond a fixed budget (see \`omitted\` in the reply). Required as true. |
-| ` id ` | ` string ` | Yes | The quality profile: \`Q-\` and its number, as \`render.library.list\` with \`kind: quality\` gives it. |
-| ` variant ` | ` string ` | Yes | \`fixed\_samples\_png\` for GPU or \`cpu\_progressive\_png\` for CPU cost budgets. enum: ` ["fixed_samples_png", "cpu_progressive_png"] ` |
-| ` cpu ` | [` CpuQuality `](#input-json-schema-type-cpuquality) \| ` null ` | No | Optional CPU budget/adaptive context; refused for the GPU variant. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` acknowledge_omissions ` | ` boolean ` | Yes | Agree that the budget leaves out what the profile asks for beyond a fixed budget (see \`omitted\` in the reply). Required as true. |  |
+| ` id ` | ` string ` | Yes | The quality profile: \`Q-\` and its number, as \`render.library.list\` with \`kind: quality\` gives it. |  |
+| ` variant ` | ` string ` | Yes | \`fixed\_samples\_png\` for GPU or \`cpu\_progressive\_png\` for CPU cost budgets. | enum: ` ["fixed_samples_png", "cpu_progressive_png"] ` |
+| ` cpu ` | [` CpuQuality `](#input-json-schema-type-cpuquality) \| ` null ` | No | Optional CPU budget/adaptive context; refused for the GPU variant. |  |
 
 
 ### Structure: ` cpu `
@@ -35,10 +35,10 @@ Work out the GPU path tracer's fixed sampling budget for a quality profile: the 
 
 CPU quality context, deserialized with the renderer's original field types.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` adaptive ` | ` null ` \| ` object ` | No | default: ` null ` |
-| ` minimum_budget ` | ` string ` | No | default: ` "compact" `; enum: ` ["compact", "studio", "workstation"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` adaptive ` | ` null ` \| ` object ` | No |  | default: ` null ` |
+| ` minimum_budget ` | ` string ` | No |  | default: ` "compact" `; enum: ` ["compact", "studio", "workstation"] ` |
 
 
 ### Exact Input JSON Schema
@@ -155,10 +155,10 @@ Both quality command projections; each serialized branch retains its existing fi
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` samples_per_pixel ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` seed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` samples_per_pixel ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` seed ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type CpuQualityContext
@@ -167,10 +167,10 @@ Both quality command projections; each serialized branch retains its existing fi
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` adaptive ` | ` null ` \| ` object ` | Yes |  |
-| ` minimum_budget ` | ` string ` | Yes | enum: ` ["compact", "studio", "workstation"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` adaptive ` | ` null ` \| ` object ` | Yes |  |  |
+| ` minimum_budget ` | ` string ` | Yes |  | enum: ` ["compact", "studio", "workstation"] ` |
 
 
 #### Output JSON Schema type CpuQualityOptions
@@ -179,10 +179,10 @@ Both quality command projections; each serialized branch retains its existing fi
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` budget ` | ` string ` | Yes | enum: ` ["compact", "studio", "workstation"] ` |
-| ` progressive ` | [` CpuProgressive `](#output-json-schema-type-cpuprogressive) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` budget ` | ` string ` | Yes |  | enum: ` ["compact", "studio", "workstation"] ` |
+| ` progressive ` | [` CpuProgressive `](#output-json-schema-type-cpuprogressive) | Yes |  |  |
 
 
 #### Output JSON Schema type CpuQualityPlan
@@ -191,24 +191,24 @@ Both quality command projections; each serialized branch retains its existing fi
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed_fields ` | ` array ` of (` string `) | Yes |  |
-| ` cpu_context ` | [` CpuQualityContext `](#output-json-schema-type-cpuqualitycontext) | Yes |  |
-| ` cpu_options ` | [` CpuQualityOptions `](#output-json-schema-type-cpuqualityoptions) | Yes |  |
-| ` document_changed ` | ` boolean ` | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string \| null ` | Yes |  |
-| ` omitted ` | ` array ` of (` string `) | Yes |  |
-| ` preserves ` | ` array ` of (` string `) | Yes |  |
-| ` requires_progressive ` | ` boolean ` | Yes |  |
-| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` settings ` | [` QualitySize `](#output-json-schema-type-qualitysize) | Yes |  |
-| ` source ` | ` object ` | Yes |  |
-| ` source_unchanged ` | ` boolean ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` variant ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed_fields ` | ` array ` of (` string `) | Yes |  |  |
+| ` cpu_context ` | [` CpuQualityContext `](#output-json-schema-type-cpuqualitycontext) | Yes |  |  |
+| ` cpu_options ` | [` CpuQualityOptions `](#output-json-schema-type-cpuqualityoptions) | Yes |  |  |
+| ` document_changed ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string \| null ` | Yes |  |  |
+| ` omitted ` | ` array ` of (` string `) | Yes |  |  |
+| ` preserves ` | ` array ` of (` string `) | Yes |  |  |
+| ` requires_progressive ` | ` boolean ` | Yes |  |  |
+| ` revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` settings ` | [` QualitySize `](#output-json-schema-type-qualitysize) | Yes |  |  |
+| ` source ` | ` object ` | Yes |  |  |
+| ` source_unchanged ` | ` boolean ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` variant ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 #### Output JSON Schema type QualityOptions
@@ -217,12 +217,12 @@ Both quality command projections; each serialized branch retains its existing fi
 
 The GPU path tracer's options of a quality budget.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` denoise ` | ` boolean \| null ` | Yes | Whether the profile asks for denoising; \`null\` when it doesn't say. |
-| ` max_depth ` | ` integer ` | Yes | The most bounces a path takes: 1 to 16. minimum: ` 0 `; format: ` "uint32" ` |
-| ` samples ` | ` integer ` | Yes | Samples per pixel: 1 to 4096. minimum: ` 0 `; format: ` "uint32" ` |
-| ` seed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` denoise ` | ` boolean \| null ` | Yes | Whether the profile asks for denoising; \`null\` when it doesn't say. |  |
+| ` max_depth ` | ` integer ` | Yes | The most bounces a path takes: 1 to 16. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` samples ` | ` integer ` | Yes | Samples per pixel: 1 to 4096. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` seed ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type QualityPlan
@@ -231,21 +231,21 @@ The GPU path tracer's options of a quality budget.
 
 What \`render.quality.prepare\` returns: the fixed budget, to give to the render commands.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_changed ` | ` boolean ` | Yes | Always false. |
-| ` gpu_options ` | [` QualityOptions `](#output-json-schema-type-qualityoptions) | Yes | The GPU path tracer's options the budget sets. |
-| ` id ` | ` string ` | Yes | The quality profile. |
-| ` name ` | ` string \| null ` | Yes | Its name. |
-| ` omitted ` | ` array ` of (` string `) | Yes | What the profile asks for that a fixed budget leaves out. |
-| ` preserves ` | ` array ` of (` string `) | Yes | What the budget keeps as the setup has it. |
-| ` revision ` | ` integer ` | Yes | The design's revision when the budget was prepared. minimum: ` 0 `; format: ` "uint64" ` |
-| ` settings ` | [` QualitySize `](#output-json-schema-type-qualitysize) | Yes | The render setup fields the budget sets. |
-| ` source ` | ` object ` | Yes | The quality profile as its catalog holds it, unchanged. |
-| ` source_unchanged ` | ` boolean ` | Yes | Always true: the profile itself isn't changed. |
-| ` status ` | ` string ` | Yes | Always \`fixed\_budget\_projection\_not\_full\_quality\_profile\`. |
-| ` variant ` | ` string ` | Yes | Always \`fixed\_samples\_png\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_changed ` | ` boolean ` | Yes | Always false. |  |
+| ` gpu_options ` | [` QualityOptions `](#output-json-schema-type-qualityoptions) | Yes | The GPU path tracer's options the budget sets. |  |
+| ` id ` | ` string ` | Yes | The quality profile. |  |
+| ` name ` | ` string \| null ` | Yes | Its name. |  |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the profile asks for that a fixed budget leaves out. |  |
+| ` preserves ` | ` array ` of (` string `) | Yes | What the budget keeps as the setup has it. |  |
+| ` revision ` | ` integer ` | Yes | The design's revision when the budget was prepared. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` settings ` | [` QualitySize `](#output-json-schema-type-qualitysize) | Yes | The render setup fields the budget sets. |  |
+| ` source ` | ` object ` | Yes | The quality profile as its catalog holds it, unchanged. |  |
+| ` source_unchanged ` | ` boolean ` | Yes | Always true: the profile itself isn't changed. |  |
+| ` status ` | ` string ` | Yes | Always \`fixed\_budget\_projection\_not\_full\_quality\_profile\`. |  |
+| ` variant ` | ` string ` | Yes | Always \`fixed\_samples\_png\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type QualitySize
@@ -254,10 +254,10 @@ What \`render.quality.prepare\` returns: the fixed budget, to give to the render
 
 The image size of a quality budget (pixels).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` width ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` width ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

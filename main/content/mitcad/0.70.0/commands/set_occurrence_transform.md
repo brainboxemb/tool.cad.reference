@@ -20,12 +20,12 @@ Components and occurrences \> Component commands and queries
 
 Places an occurrence. Result: feature (the position captured on the timeline, or null). Its reference: model\_reference \{"command": "set\_occurrence\_transform"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_occurrence_transform" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` transform ` | ` array ` of (` array ` of (` number `)) \| ` object ` | Yes | Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
-| ` capture ` | ` boolean ` | No | Capture the position as a feature on the timeline; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_occurrence_transform" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` transform ` | ` array ` of (` array ` of (` number `)) \| ` object ` | Yes | Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |  |
+| ` capture ` | ` boolean ` | No | Capture the position as a feature on the timeline | default: ` false ` |
 
 
 ### Structure: ` transform `

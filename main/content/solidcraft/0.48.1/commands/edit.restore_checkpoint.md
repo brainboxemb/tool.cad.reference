@@ -14,10 +14,10 @@
 
 Go back to a checkpoint, undo history included; or, with \`forget\`, drop it without going back. Going back uses it up and every later checkpoint with it: take a new one to go back again. Forgetting drops only this one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` checkpoint ` | [` CheckpointId `](#input-json-schema-type-checkpointid) | Yes | The checkpoint, by the id \`edit.checkpoint\` returned. |
-| ` forget ` | ` boolean \| null ` | No | True to drop the checkpoint without going back; later checkpoints stay. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` checkpoint ` | [` CheckpointId `](#input-json-schema-type-checkpointid) | Yes | The checkpoint, by the id \`edit.checkpoint\` returned. |  |
+| ` forget ` | ` boolean \| null ` | No | True to drop the checkpoint without going back; later checkpoints stay. Default: false. | default: ` null ` |
 
 
 ### Referenced types
@@ -71,12 +71,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`edit.checkpoint\` and \`edit.restore\_checkpoint\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` restored ` | ` boolean \| null ` | No | \`edit.restore\_checkpoint\` only: true when the design went back to it, false when it was dropped (\`forget\`). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` restored ` | ` boolean \| null ` | No | \`edit.restore\_checkpoint\` only: true when the design went back to it, false when it was dropped (\`forget\`). |  |
 
 
 ### Structure: ` param_warnings `

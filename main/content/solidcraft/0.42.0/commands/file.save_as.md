@@ -14,16 +14,16 @@
 
 Write the design to a new file (a design file name, \`.sc\` as a rule) and make that file the design's own. A name that opens as another kind of file (\`.step\`, \`.stl\`, \`.dxf\` and the like) is refused: \`file.export\` writes those. A design with no name of its own, or one borrowed from the file it was saved as before, takes the new file's name. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The design file to write: text, not blank, under 4096 bytes. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` cache ` | ` boolean \| null ` | No | Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it. default: ` null ` |
-| ` compression ` | ` string ` | No | fast or compact. Default: fast. The handler refuses any other word. enum: ` ["fast", "compact"] ` |
-| ` format ` | ` string ` | No | container (\`.sc\`) or json. Default: json for a path ending in \`.json\`, otherwise container. The handler refuses any other word. enum: ` ["container", "json"] ` |
-| ` overwrite ` | ` boolean \| null ` | No | As for \`file.save\`, when \`path\` is the design's own file: replace it even though another program or computer changed it. Default: false. default: ` null ` |
-| ` preview ` | ` boolean \| null ` | No | Keep the display meshes in the file. Default: false. default: ` null ` |
-| ` sign ` | ` boolean \| null ` | No | Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app's own Save (the user chose the key); a script or agent is refused. default: ` null ` |
-| ` signing_key ` | ` string \| null ` | No | The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG's default signing key. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The design file to write: text, not blank, under 4096 bytes. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` cache ` | ` boolean \| null ` | No | Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it. | default: ` null ` |
+| ` compression ` | ` string ` | No | fast or compact. Default: fast. The handler refuses any other word. | enum: ` ["fast", "compact"] ` |
+| ` format ` | ` string ` | No | container (\`.sc\`) or json. Default: json for a path ending in \`.json\`, otherwise container. The handler refuses any other word. | enum: ` ["container", "json"] ` |
+| ` overwrite ` | ` boolean \| null ` | No | As for \`file.save\`, when \`path\` is the design's own file: replace it even though another program or computer changed it. Default: false. | default: ` null ` |
+| ` preview ` | ` boolean \| null ` | No | Keep the display meshes in the file. Default: false. | default: ` null ` |
+| ` sign ` | ` boolean \| null ` | No | Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app's own Save (the user chose the key); a script or agent is refused. | default: ` null ` |
+| ` signing_key ` | ` string \| null ` | No | The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG's default signing key. |  |
 
 
 ### Exact Input JSON Schema
@@ -110,16 +110,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.save\` and \`file.save\_as\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` name ` | ` string ` | Yes | The design's name once saved (a design with no name of its own takes the file's). |
-| ` path ` | ` string ` | Yes | The file written. |
-| ` kept_format ` | ` string \| null ` | No | A file a newer SolidCraft saved: the format number it keeps. |
-| ` not_kept ` | ` array \| null ` | No | A newer file: what could not be kept, one item each, when something could not. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` signature ` | [` SignedSave `](#output-json-schema-type-signedsave) \| ` null ` | No | With \`sign: true\`: who signed the file that was written. |
-| ` warnings ` | ` array \| null ` | No | A newer file: what could not be kept, in sentences, when something could not. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. | minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string ` | Yes | The design's name once saved (a design with no name of its own takes the file's). |  |
+| ` path ` | ` string ` | Yes | The file written. |  |
+| ` kept_format ` | ` string \| null ` | No | A file a newer SolidCraft saved: the format number it keeps. |  |
+| ` not_kept ` | ` array \| null ` | No | A newer file: what could not be kept, one item each, when something could not. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` signature ` | [` SignedSave `](#output-json-schema-type-signedsave) \| ` null ` | No | With \`sign: true\`: who signed the file that was written. |  |
+| ` warnings ` | ` array \| null ` | No | A newer file: what could not be kept, in sentences, when something could not. |  |
 
 
 ### Structure: ` not_kept `
@@ -147,11 +147,11 @@ What \`file.save\` and \`file.save\_as\` return.
 
 What a signed save put in the file.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fingerprint ` | ` string ` | Yes | The fingerprint of the (sub)key that signed, uppercase hex. |
-| ` method ` | ` string ` | Yes | The signature scheme: \`gpg\` for an OpenPGP record made by GnuPG. |
-| ` user_id ` | ` string \| null ` | No | The primary user id of the signing key. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fingerprint ` | ` string ` | Yes | The fingerprint of the (sub)key that signed, uppercase hex. |  |
+| ` method ` | ` string ` | Yes | The signature scheme: \`gpg\` for an OpenPGP record made by GnuPG. |  |
+| ` user_id ` | ` string \| null ` | No | The primary user id of the signing key. |  |
 
 
 ### Exact Output JSON Schema

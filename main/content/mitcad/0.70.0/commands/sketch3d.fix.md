@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Fixes points where they are, or removes their Fix. Its reference: model\_reference \{"command": "sketch3d.fix"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.fix" ` | Yes |  |
-| ` points ` | ` array ` of (` string `) | Yes | The points (p\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` fixed ` | ` boolean ` | No | Fixed; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.fix" ` | Yes |  |  |
+| ` points ` | ` array ` of (` string `) | Yes | The points (p\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` fixed ` | ` boolean ` | No | Fixed | default: ` true ` |
 
 
 ### Structure: ` points `

@@ -14,12 +14,12 @@
 
 Make drawn 3D lines parallel to an axis.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | [` AxisName `](#input-json-schema-type-axisname) | Yes | The axis of the sketch's 3D space (its component's, for a sketch in a component). |
-| ` line ` | ` string \| null ` | No | A drawn 3D line's id. default: ` null ` |
-| ` lines ` | ` array \| null ` | No | Several drawn 3D lines' ids, each made parallel to the axis. default: ` null ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | [` AxisName `](#input-json-schema-type-axisname) | Yes | The axis of the sketch's 3D space (its component's, for a sketch in a component). |  |
+| ` line ` | ` string \| null ` | No | A drawn 3D line's id. | default: ` null ` |
+| ` lines ` | ` array \| null ` | No | Several drawn 3D lines' ids, each made parallel to the axis. | default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` lines `
@@ -106,11 +106,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.along\_axis\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per line (an existing one when the line already had it). |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per line (an existing one when the line already had it). |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

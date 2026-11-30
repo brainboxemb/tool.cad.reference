@@ -14,12 +14,12 @@ Render Frame Guides
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` aspect ` | [` FrameAspect `](#input-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |
-| ` centre_mark ` | ` boolean ` | No |  |
-| ` safe_area ` | ` boolean ` | No |  |
-| ` thirds ` | ` boolean ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` aspect ` | [` FrameAspect `](#input-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |  |
+| ` centre_mark ` | ` boolean ` | No |  |  |
+| ` safe_area ` | ` boolean ` | No |  |  |
+| ` thirds ` | ` boolean ` | No |  |  |
 
 
 ### Referenced types
@@ -74,13 +74,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` aspect ` | [` FrameAspect `](#output-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |
-| ` centre_mark ` | ` boolean ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` safe_area ` | ` boolean ` | No |  |
-| ` thirds ` | ` boolean ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` aspect ` | [` FrameAspect `](#output-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |  |
+| ` centre_mark ` | ` boolean ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` safe_area ` | ` boolean ` | No |  |  |
+| ` thirds ` | ` boolean ` | No |  |  |
 
 
 ### Referenced types

@@ -14,9 +14,9 @@
 
 List the built-in profiles and the standard steel sizes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | [` FamilyParam `](#input-json-schema-type-familyparam) \| ` null ` | No | List only this family's sizes. Default: every family. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | [` FamilyParam `](#input-json-schema-type-familyparam) \| ` null ` | No | List only this family's sizes. Default: every family. |  |
 
 
 ### Structure: ` family `
@@ -78,12 +78,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`frame.profile.list\` returns: the built-in profiles, each SolidCraft's own parametric definition, and the standard steel sizes by name.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kinds ` | ` array ` of ([` ProfileKindInfo `](#output-json-schema-type-profilekindinfo)) | Yes | Every built-in profile kind. |
-| ` sizes ` | ` array ` of ([` SizeFamilyInfo `](#output-json-schema-type-sizefamilyinfo)) | Yes | The standard sizes, family by family (only \`family\`'s when it is given). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kinds ` | ` array ` of ([` ProfileKindInfo `](#output-json-schema-type-profilekindinfo)) | Yes | Every built-in profile kind. |  |
+| ` sizes ` | ` array ` of ([` SizeFamilyInfo `](#output-json-schema-type-sizefamilyinfo)) | Yes | The standard sizes, family by family (only \`family\`'s when it is given). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` kinds `
@@ -106,14 +106,14 @@ What \`frame.profile.list\` returns: the built-in profiles, each SolidCraft's ow
 
 One built-in profile kind.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` example ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | A complete example profile. |
-| ` kind ` | ` string ` | Yes | The kind's id, as \`profile.kind\` takes it. |
-| ` label ` | ` string ` | Yes | The kind's name for people. |
-| ` optional ` | ` array ` of (` string `) | Yes | The dimensions that default when left out. |
-| ` required ` | ` array ` of (` string `) | Yes | The dimensions it needs. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` example ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | A complete example profile. |  |
+| ` kind ` | ` string ` | Yes | The kind's id, as \`profile.kind\` takes it. |  |
+| ` label ` | ` string ` | Yes | The kind's name for people. |  |
+| ` optional ` | ` array ` of (` string `) | Yes | The dimensions that default when left out. |  |
+| ` required ` | ` array ` of (` string `) | Yes | The dimensions it needs. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ProfileOut
@@ -178,15 +178,15 @@ A built-in profile: \{"kind", …its dimensions\}, each in mm but a channel's \`
 
 One family of standard steel sizes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | ` string ` | Yes | The family's letters, which its sizes' names start with (\`RSC\`). |
-| ` kind ` | ` string ` | Yes | The built-in profile kind its sizes are. |
-| ` names ` | ` array ` of (` string `) | Yes | Every size's name, as \`profile.size\` takes it (\`RSC 203x89\`). |
-| ` source ` | ` string ` | Yes | The published table their dimensions were read from. |
-| ` standard ` | ` string ` | Yes | The standard the sizes come from. |
-| ` additional ` | ` array ` of (` string `) | No | The sizes the table adds to the standard's own range. Left out when there are none. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | ` string ` | Yes | The family's letters, which its sizes' names start with (\`RSC\`). |  |
+| ` kind ` | ` string ` | Yes | The built-in profile kind its sizes are. |  |
+| ` names ` | ` array ` of (` string `) | Yes | Every size's name, as \`profile.size\` takes it (\`RSC 203x89\`). |  |
+| ` source ` | ` string ` | Yes | The published table their dimensions were read from. |  |
+| ` standard ` | ` string ` | Yes | The standard the sizes come from. |  |
+| ` additional ` | ` array ` of (` string `) | No | The sizes the table adds to the standard's own range. Left out when there are none. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

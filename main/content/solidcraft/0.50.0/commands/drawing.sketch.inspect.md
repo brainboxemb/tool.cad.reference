@@ -14,9 +14,9 @@ Inspect Sheet Sketch
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketch ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -42,21 +42,21 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes |  |
-| ` curves ` | ` array ` of (` string `) | Yes |  |
-| ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` drawing ` | ` string ` | Yes |  |
-| ` editing ` | ` boolean ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` solved ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry. minimum: ` 0 `; format: ` "uint64" ` |
-| ` view ` | ` string \| null ` | No | The view it belongs to; left out for a sheet's own sketch. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |  |
+| ` dof ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` editing ` | ` boolean ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` solved ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` view ` | ` string \| null ` | No | The view it belongs to; left out for a sheet's own sketch. |  |
 
 
 ### Structure: ` constraints `
@@ -79,12 +79,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` fixed ` | ` boolean ` | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` fixed ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

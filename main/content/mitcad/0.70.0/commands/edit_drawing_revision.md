@@ -20,15 +20,15 @@ Drawing templates and revisions
 
 Changes a revision; what is given changes. Its reference: model\_reference \{"command": "edit\_drawing\_revision"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_drawing_revision" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` author ` | ` string ` | No | Who made it |
-| ` date ` | ` string ` | No | YYYY-MM-DD; today when cleared |
-| ` description ` | ` string ` | No | What changed |
-| ` letter ` | ` string ` | No | Its new letter |
-| ` revision ` | ` string ` | No | The revision edited, by its letter |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_drawing_revision" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` author ` | ` string ` | No | Who made it |  |
+| ` date ` | ` string ` | No | YYYY-MM-DD; today when cleared |  |
+| ` description ` | ` string ` | No | What changed |  |
+| ` letter ` | ` string ` | No | Its new letter |  |
+| ` revision ` | ` string ` | No | The revision edited, by its letter |  |
 
 
 ### Upstream examples (not replay-verified)

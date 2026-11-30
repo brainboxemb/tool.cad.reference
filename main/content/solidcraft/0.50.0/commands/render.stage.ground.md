@@ -14,14 +14,14 @@
 
 Fit one ground panel under the visible product, a little below its lowest point, and save it with a render setup in one undo step. The setup must render with the CPU raytracer or the GPU path tracer. The product's clearance from the panel is checked again on every render.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` gap_mm ` | ` number ` | No | The gap between the product's lowest point and the ground (mm): 0.0001 to 1000. Default: 0.1. default: ` 0.1 `; minimum: ` 0.0001 `; maximum: ` 1000.0 `; format: ` "double" ` |
-| ` margin_fraction ` | ` number ` | No | How far the ground reaches past the product on each side, as a share of the product's largest size: 0 to 10. Default: 0.25. default: ` 0.25 `; minimum: ` 0.0 `; maximum: ` 10.0 `; format: ` "double" ` |
-| ` reflectance_linear ` | ` array ` of (` number `) | No | How much light the ground reflects, as linear red, green and blue: each 0 to 1. Default: 0.18 each. default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup before the ground is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
+| ` gap_mm ` | ` number ` | No | The gap between the product's lowest point and the ground (mm): 0.0001 to 1000. Default: 0.1. | default: ` 0.1 `; minimum: ` 0.0001 `; maximum: ` 1000.0 `; format: ` "double" ` |
+| ` margin_fraction ` | ` number ` | No | How far the ground reaches past the product on each side, as a share of the product's largest size: 0 to 10. Default: 0.25. | default: ` 0.25 `; minimum: ` 0.0 `; maximum: ` 10.0 `; format: ` "double" ` |
+| ` reflectance_linear ` | ` array ` of (` number `) | No | How much light the ground reflects, as linear red, green and blue: each 0 to 1. Default: 0.18 each. | default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. | default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup before the ground is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` reflectance_linear `
@@ -97,19 +97,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clearance ` | ` string ` | Yes | How the product's clearance from the panels is checked. |
-| ` engineering_geometry_unchanged ` | ` boolean ` | Yes | Always true: the design's bodies don't change. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` stage_only ` | ` boolean ` | Yes | Always true: the panels exist only in renders. |
-| ` camera_preserved ` | ` boolean \| null ` | No | A backdrop: always true, the setup's camera stays as it is. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |
-| ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |
-| ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clearance ` | ` string ` | Yes | How the product's clearance from the panels is checked. |  |
+| ` engineering_geometry_unchanged ` | ` boolean ` | Yes | Always true: the design's bodies don't change. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` stage_only ` | ` boolean ` | Yes | Always true: the panels exist only in renders. |  |
+| ` camera_preserved ` | ` boolean \| null ` | No | A backdrop: always true, the setup's camera stays as it is. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |  |
+| ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |  |
+| ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` limitations `

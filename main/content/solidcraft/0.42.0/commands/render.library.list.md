@@ -14,13 +14,13 @@
 
 List a page of one catalog of the built-in render library: each resource's id and name, its family, its source's status, and what the app can do with it. Nothing is changed, read from a file or rendered.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` availability ` | ` string \| null ` | No | Which resources: \`all\`, \`usable\` (the app can use them now), \`specification\` (described, not usable) or \`blocked\`. Physical profiles take only \`all\`, \`usable\` or \`null\`; the other catalogs don't take \`null\`. Default: all. default: ` null `; enum: ` ["all", "usable", "specification", "blocked", null] ` |
-| ` kind ` | ` string ` | No | The catalog. Default: surfaces. default: ` "surfaces" `; enum: ` ["capabilities", "environments", "hdr", "lighting", "materials", "native_scenes", "physical_profiles", "quality", "rigs", "scenes", "selene_appearances", "selene_shots", "surface_manifest", "surfaces"] ` |
-| ` limit ` | ` integer ` | No | The most resources on the page: 1 to 128. Default: 48. default: ` 48 `; minimum: ` 1 `; maximum: ` 128 `; format: ` "uint" ` |
-| ` offset ` | ` integer ` | No | How many matching resources to skip: at most 4096. Default: 0. default: ` 0 `; minimum: ` 0 `; maximum: ` 4096 `; format: ` "uint" ` |
-| ` query ` | ` string ` | No | Text to look for, ignoring case: in a resource's id, name, family, description, domains, process, intended use and tags, or a physical profile's id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource. default: ` "" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` availability ` | ` string \| null ` | No | Which resources: \`all\`, \`usable\` (the app can use them now), \`specification\` (described, not usable) or \`blocked\`. Physical profiles take only \`all\`, \`usable\` or \`null\`; the other catalogs don't take \`null\`. Default: all. | default: ` null `; enum: ` ["all", "usable", "specification", "blocked", null] ` |
+| ` kind ` | ` string ` | No | The catalog. Default: surfaces. | default: ` "surfaces" `; enum: ` ["capabilities", "environments", "hdr", "lighting", "materials", "native_scenes", "physical_profiles", "quality", "rigs", "scenes", "selene_appearances", "selene_shots", "surface_manifest", "surfaces"] ` |
+| ` limit ` | ` integer ` | No | The most resources on the page: 1 to 128. Default: 48. | default: ` 48 `; minimum: ` 1 `; maximum: ` 128 `; format: ` "uint" ` |
+| ` offset ` | ` integer ` | No | How many matching resources to skip: at most 4096. Default: 0. | default: ` 0 `; minimum: ` 0 `; maximum: ` 4096 `; format: ` "uint" ` |
+| ` query ` | ` string ` | No | Text to look for, ignoring case: in a resource's id, name, family, description, domains, process, intended use and tags, or a physical profile's id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource. | default: ` "" ` |
 
 
 ### Exact Input JSON Schema
@@ -150,14 +150,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.list\` returns: a page of one catalog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` items ` | ` array ` of ([` LibraryItem `](#output-json-schema-type-libraryitem)) | Yes | The page's resources. A physical profile's has its own fields. |
-| ` kind ` | ` string ` | Yes | The catalog listed. |
-| ` next_offset ` | ` integer \| null ` | Yes | The \`offset\` of the next page; \`null\` on the last page. minimum: ` 0 `; format: ` "uint" ` |
-| ` offset ` | ` integer ` | Yes | How many matching resources come before this page. minimum: ` 0 `; format: ` "uint" ` |
-| ` total ` | ` integer ` | Yes | How many resources match, on all pages together. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` items ` | ` array ` of ([` LibraryItem `](#output-json-schema-type-libraryitem)) | Yes | The page's resources. A physical profile's has its own fields. |  |
+| ` kind ` | ` string ` | Yes | The catalog listed. |  |
+| ` next_offset ` | ` integer \| null ` | Yes | The \`offset\` of the next page; \`null\` on the last page. | minimum: ` 0 `; format: ` "uint" ` |
+| ` offset ` | ` integer ` | Yes | How many matching resources come before this page. | minimum: ` 0 `; format: ` "uint" ` |
+| ` total ` | ` integer ` | Yes | How many resources match, on all pages together. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` items `
@@ -185,14 +185,14 @@ A resource on a page: of a catalog, or a physical profile.
 
 A physical profile, as a page lists it: a reference material's measured properties to choose from. It is never assigned to a body by itself.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | ` string ` | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes | Its designation. |
-| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` property_count ` | ` integer ` | Yes | How many properties it gives. minimum: ` 0 `; format: ` "uint" ` |
-| ` source_status ` | ` string ` | Yes | Always \`reference\_selection\_required\`: someone has to choose it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | ` string ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | Its designation. |  |
+| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |  |
+| ` property_count ` | ` integer ` | Yes | How many properties it gives. | minimum: ` 0 `; format: ` "uint" ` |
+| ` source_status ` | ` string ` | Yes | Always \`reference\_selection\_required\`: someone has to choose it. |  |
 
 
 #### Output JSON Schema type ResourceSummary
@@ -201,14 +201,14 @@ A physical profile, as a page lists it: a reference material's measured properti
 
 A resource of a catalog, as a page lists it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` domains ` | ` array \| null ` | Yes | The kinds of product it suits; \`null\` when its catalog gives none. |
-| ` family ` | ` string \| null ` | Yes | Its family; \`null\` when its catalog gives none. |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` source_status ` | ` string \| null ` | Yes | The status its source gives it; \`null\` when the source gives none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` domains ` | ` array \| null ` | Yes | The kinds of product it suits; \`null\` when its catalog gives none. |  |
+| ` family ` | ` string \| null ` | Yes | Its family; \`null\` when its catalog gives none. |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |  |
+| ` source_status ` | ` string \| null ` | Yes | The status its source gives it; \`null\` when the source gives none. |  |
 
 
 ### Exact Output JSON Schema

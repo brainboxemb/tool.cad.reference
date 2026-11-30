@@ -14,15 +14,15 @@
 
 Convert an authored lighting rig to the numbers the renderers use, for a subject: its rectangular lights, a sun, and its passive cards as a stage. With \`name\`, also the setup a CPU raytrace would save, and what adopting a sun's indirect lighting needs. Nothing is changed. Rigs whose calibration is unresolved or that use an external sun are refused, and a light brighter than the CPU takes is refused, not scaled.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center_mm ` | ` array ` of (` number `) | Yes | The subject's centre, in mm: each within ±1e12. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` id ` | ` string ` | Yes | The rig (\`RIG-…\`). pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` subject_extent_mm ` | ` number ` | Yes | The subject's largest size, in mm: 0.001 to 1000000. minimum: ` 0.001 `; maximum: ` 1000000.0 `; format: ` "double" ` |
-| ` variant ` | ` string ` | Yes | \`complete\`, or \`emitters\_only\` for a rig with passive cards, which it leaves out. enum: ` ["complete", "emitters_only"] ` |
-| ` enable_indirect ` | ` boolean ` | No | Has no effect when \`name\` is given: the reply's \`cpu.indirect\_adoption\` already shows what \`render.library.studio.apply\` would adopt. Without \`name\`, \`true\` is refused (as is a non-empty \`set\`). Default: false. default: ` false ` |
-| ` name ` | ` string \| null ` | No | The render setup to work out the CPU projection in, saved or new. Without it, only the rig's numbers are returned, and \`set\` and \`enable\_indirect\` are refused. Default: none. |
-| ` set ` | ` object ` | No | Changes to the setup before the rig is projected, as \`render.settings.set\` takes them: an object of at most 15 of the setup's fields. Only with \`name\`; the setup must render with the CPU raytracer. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center_mm ` | ` array ` of (` number `) | Yes | The subject's centre, in mm: each within ±1e12. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` id ` | ` string ` | Yes | The rig (\`RIG-…\`). | pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` subject_extent_mm ` | ` number ` | Yes | The subject's largest size, in mm: 0.001 to 1000000. | minimum: ` 0.001 `; maximum: ` 1000000.0 `; format: ` "double" ` |
+| ` variant ` | ` string ` | Yes | \`complete\`, or \`emitters\_only\` for a rig with passive cards, which it leaves out. | enum: ` ["complete", "emitters_only"] ` |
+| ` enable_indirect ` | ` boolean ` | No | Has no effect when \`name\` is given: the reply's \`cpu.indirect\_adoption\` already shows what \`render.library.studio.apply\` would adopt. Without \`name\`, \`true\` is refused (as is a non-empty \`set\`). Default: false. | default: ` false ` |
+| ` name ` | ` string \| null ` | No | The render setup to work out the CPU projection in, saved or new. Without it, only the rig's numbers are returned, and \`set\` and \`enable\_indirect\` are refused. Default: none. |  |
+| ` set ` | ` object ` | No | Changes to the setup before the rig is projected, as \`render.settings.set\` takes them: an object of at most 15 of the setup's fields. Only with \`name\`; the setup must render with the CPU raytracer. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` center_mm `
@@ -140,19 +140,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU projection.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_changed ` | ` boolean ` | Yes | Always false. |
-| ` lighting ` | ` object ` | Yes | The rig's lights as the renderers take them. |
-| ` projection ` | [` RigProjection `](#output-json-schema-type-rigprojection) | Yes | What the rig was scaled to. |
-| ` requires_geometry_clearance_review ` | ` boolean ` | Yes | Always true: the lights' distance from the subject needs a look. |
-| ` stage ` | ` array ` of (` object `) | Yes | The rig's passive cards as stage panels; empty for \`emitters\_only\` and for a rig without cards. |
-| ` executor ` | ` string ` | No | Always \`cpu-raytrace\`. |
-| ` indirect_adoption ` | [` IndirectAdoption `](#output-json-schema-type-indirectadoption) \| ` null ` | No | What \`enable\_indirect\` adopts; \`null\` when no sun needs it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` requires_indirect ` | ` boolean ` | No | Whether a sun needs indirect lighting the setup lacks. |
-| ` revision ` | ` integer ` | No | The design's revision it was read at: pass it as \`expected\_revision\` to apply. minimum: ` 0 `; format: ` "uint64" ` |
-| ` setup ` | ` object ` | No | The setup the rig would give, not saved. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_changed ` | ` boolean ` | Yes | Always false. |  |
+| ` lighting ` | ` object ` | Yes | The rig's lights as the renderers take them. |  |
+| ` projection ` | [` RigProjection `](#output-json-schema-type-rigprojection) | Yes | What the rig was scaled to. |  |
+| ` requires_geometry_clearance_review ` | ` boolean ` | Yes | Always true: the lights' distance from the subject needs a look. |  |
+| ` stage ` | ` array ` of (` object `) | Yes | The rig's passive cards as stage panels; empty for \`emitters\_only\` and for a rig without cards. |  |
+| ` executor ` | ` string ` | No | Always \`cpu-raytrace\`. |  |
+| ` indirect_adoption ` | [` IndirectAdoption `](#output-json-schema-type-indirectadoption) \| ` null ` | No | What \`enable\_indirect\` adopts; \`null\` when no sun needs it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` requires_indirect ` | ` boolean ` | No | Whether a sun needs indirect lighting the setup lacks. |  |
+| ` revision ` | ` integer ` | No | The design's revision it was read at: pass it as \`expected\_revision\` to apply. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` setup ` | ` object ` | No | The setup the rig would give, not saved. |  |
 
 
 ### Structure: ` indirect_adoption `
@@ -227,12 +227,12 @@ What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU proj
 
 The indirect lighting a CPU sun rig adopts.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path_depth ` | ` integer ` | Yes | Always 8. minimum: ` 0 `; format: ` "uint32" ` |
-| ` primary_samples ` | ` integer ` | Yes | Always 1. minimum: ` 0 `; format: ` "uint32" ` |
-| ` progressive_if_absent ` | [` ProgressiveDefaults `](#output-json-schema-type-progressivedefaults) | Yes | The progressive settings given when the setup has none. |
-| ` shadows ` | ` boolean ` | Yes | Always true. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path_depth ` | ` integer ` | Yes | Always 8. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` primary_samples ` | ` integer ` | Yes | Always 1. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` progressive_if_absent ` | [` ProgressiveDefaults `](#output-json-schema-type-progressivedefaults) | Yes | The progressive settings given when the setup has none. |  |
+| ` shadows ` | ` boolean ` | Yes | Always true. |  |
 
 
 #### Output JSON Schema type ProgressiveDefaults
@@ -241,10 +241,10 @@ The indirect lighting a CPU sun rig adopts.
 
 The progressive sampling a CPU setup gets when it has none.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` samples_per_pixel ` | ` integer ` | Yes | Always 16. minimum: ` 0 `; format: ` "uint32" ` |
-| ` seed ` | ` integer ` | Yes | Always 0. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` samples_per_pixel ` | ` integer ` | Yes | Always 16. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` seed ` | ` integer ` | Yes | Always 0. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type RigProjection
@@ -253,15 +253,15 @@ The progressive sampling a CPU setup gets when it has none.
 
 What a rig was scaled to.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes | The rig. |
-| ` passive_cards_included ` | ` integer ` | Yes | The passive cards in the stage: all of them for \`complete\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` passive_cards_omitted ` | ` integer ` | Yes | The passive cards left out: all of them for \`emitters\_only\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` physical_units ` | ` string ` | Yes | Always says the lengths are world millimetres and the radiance is relative linear sRGB. |
-| ` reference_calibration_not_remeasured ` | ` boolean ` | Yes | Always true: the rig's calibration is as authored. |
-| ` scale ` | ` number ` | Yes | The rig's size in mm divided by 1000. format: ` "double" ` |
-| ` variant ` | ` string ` | Yes | The variant asked for. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | The rig. |  |
+| ` passive_cards_included ` | ` integer ` | Yes | The passive cards in the stage: all of them for \`complete\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` passive_cards_omitted ` | ` integer ` | Yes | The passive cards left out: all of them for \`emitters\_only\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` physical_units ` | ` string ` | Yes | Always says the lengths are world millimetres and the radiance is relative linear sRGB. |  |
+| ` reference_calibration_not_remeasured ` | ` boolean ` | Yes | Always true: the rig's calibration is as authored. |  |
+| ` scale ` | ` number ` | Yes | The rig's size in mm divided by 1000. | format: ` "double" ` |
+| ` variant ` | ` string ` | Yes | The variant asked for. |  |
 
 
 ### Exact Output JSON Schema

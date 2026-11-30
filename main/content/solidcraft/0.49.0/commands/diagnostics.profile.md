@@ -14,12 +14,12 @@
 
 What \`diagnostics.profile\` should do besides reporting.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean \| null ` | No | Start (\`true\`) or stop (\`false\`) recording, after the report is taken. default: ` null ` |
-| ` reset ` | ` boolean \| null ` | No | Forget what was recorded, after the report is taken. default: ` null ` |
-| ` top ` | ` integer \| null ` | No | How many rows to return, the most self time first (default 20; 0: all of them). default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` trace ` | ` string \| null ` | No | Write the recorded spans here as a Chrome trace-event file (chrome://tracing, Perfetto). default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean \| null ` | No | Start (\`true\`) or stop (\`false\`) recording, after the report is taken. | default: ` null ` |
+| ` reset ` | ` boolean \| null ` | No | Forget what was recorded, after the report is taken. | default: ` null ` |
+| ` top ` | ` integer \| null ` | No | How many rows to return, the most self time first (default 20; 0: all of them). | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` trace ` | ` string \| null ` | No | Write the recorded spans here as a Chrome trace-event file (chrome://tracing, Perfetto). | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -76,18 +76,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the profiler recorded: the reply of \`diagnostics.profile\`, and an import's \`profile\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by_category ` | ` array ` of ([` ProfileCategory `](#output-json-schema-type-profilecategory)) | Yes | Self time per category, the most first. |
-| ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |
-| ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. minimum: ` 0 `; format: ` "uint64" ` |
-| ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |
-| ` rows ` | ` array ` of ([` ProfileRow `](#output-json-schema-type-profilerow)) | Yes | The span names with the most self time, the most first. |
-| ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). minimum: ` 0 `; format: ` "uint" ` |
-| ` spans ` | ` integer ` | Yes | Spans recorded. minimum: ` 0 `; format: ` "uint64" ` |
-| ` wall_ms ` | ` number ` | Yes | Wall time the report covers. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` trace ` | ` string \| null ` | No | Where the Chrome trace was written, when \`trace\` asked for one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by_category ` | ` array ` of ([` ProfileCategory `](#output-json-schema-type-profilecategory)) | Yes | Self time per category, the most first. |  |
+| ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |  |
+| ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |  |
+| ` rows ` | ` array ` of ([` ProfileRow `](#output-json-schema-type-profilerow)) | Yes | The span names with the most self time, the most first. |  |
+| ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). | minimum: ` 0 `; format: ` "uint" ` |
+| ` spans ` | ` integer ` | Yes | Spans recorded. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` wall_ms ` | ` number ` | Yes | Wall time the report covers. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` trace ` | ` string \| null ` | No | Where the Chrome trace was written, when \`trace\` asked for one. |  |
 
 
 ### Structure: ` by_category `
@@ -106,12 +106,12 @@ What the profiler recorded: the reply of \`diagnostics.profile\`, and an import'
 
 One category's share of the recorded self time.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` category ` | ` string ` | Yes | \`solidcore\` (the kernel's own calls), \`kernel\`, \`feature\`, \`doc\`, \`command\`, \`import\`, \`io\`. |
-| ` self_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` share ` | ` number ` | Yes | Of all recorded self time, 0–1. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` category ` | ` string ` | Yes | \`solidcore\` (the kernel's own calls), \`kernel\`, \`feature\`, \`doc\`, \`command\`, \`import\`, \`io\`. |  |
+| ` self_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` share ` | ` number ` | Yes | Of all recorded self time, 0–1. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ProfileRow
@@ -120,15 +120,15 @@ One category's share of the recorded self time.
 
 One span name's aggregate.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` category ` | ` string ` | Yes |  |
-| ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` max_ms ` | ` number ` | Yes | Its longest single run. format: ` "double" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` self_ms ` | ` number ` | Yes | Its time less the time of the spans inside it. format: ` "double" ` |
-| ` total_ms ` | ` number ` | Yes | Its time, counting only its outermost occurrence on each thread's stack. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` category ` | ` string ` | Yes |  |  |
+| ` count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` max_ms ` | ` number ` | Yes | Its longest single run. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` self_ms ` | ` number ` | Yes | Its time less the time of the spans inside it. | format: ` "double" ` |
+| ` total_ms ` | ` number ` | Yes | Its time, counting only its outermost occurrence on each thread's stack. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

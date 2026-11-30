@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`document.metadata\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` metadata ` | ` object ` | Yes | The design's metadata object as saved, other tools' keys included. |
-| ` properties ` | ` object ` | Yes | Each of SolidCraft's design properties, by key: its text, or null when it is absent or not text. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` metadata ` | ` object ` | Yes | The design's metadata object as saved, other tools' keys included. |  |
+| ` properties ` | ` object ` | Yes | Each of SolidCraft's design properties, by key: its text, or null when it is absent or not text. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

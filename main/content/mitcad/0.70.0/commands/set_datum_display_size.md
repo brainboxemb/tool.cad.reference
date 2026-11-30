@@ -20,11 +20,11 @@ Commands \> Visibility and display \> Display size of construction planes and ax
 
 How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes. Its reference: model\_reference \{"command": "set\_datum\_display\_size"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_datum_display_size" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The construction plane or axis; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` size ` | ` number \| null ` | No | mm; null or left out: the default size; exclusiveMinimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_datum_display_size" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The construction plane or axis | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` size ` | ` number \| null ` | No | mm; null or left out: the default size | exclusiveMinimum: ` 0 ` |
 
 
 ### Upstream examples (not replay-verified)

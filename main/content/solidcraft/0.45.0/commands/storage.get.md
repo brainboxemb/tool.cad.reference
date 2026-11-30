@@ -14,11 +14,11 @@
 
 Read a plugin's data in the open design. A plugin reads its own and leaves \`plugin\` out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` len ` | ` integer \| null ` | No | The most document bytes to return, 1 to 524288 (512 KiB). Default 524288. default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
-| ` offset ` | ` integer \| null ` | No | Read the serialized main document in parts: supplying \`offset\` or \`len\` returns a DocumentRead instead of StorageData. Byte offset; default 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` len ` | ` integer \| null ` | No | The most document bytes to return, 1 to 524288 (512 KiB). Default 524288. | default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
+| ` offset ` | ` integer \| null ` | No | Read the serialized main document in parts: supplying \`offset\` or \`len\` returns a DocumentRead instead of StorageData. Byte offset; default 0. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -80,11 +80,11 @@ Either the complete plugin data or a bounded read of its serialized main documen
 
 One of a plugin's files in the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` cache ` | ` boolean ` | Yes | A file the plugin can make again, which a save may drop. |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` cache ` | ` boolean ` | Yes | A file the plugin can make again, which a save may drop. |  |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type DocumentRead
@@ -93,12 +93,12 @@ One of a plugin's files in the design.
 
 Part of a plugin's serialized main document, without the file list or metadata.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The whole serialized document's size; 0 when there is none. minimum: ` 0 `; format: ` "uint64" ` |
-| ` data ` | ` string ` | Yes | Raw JSON bytes from \`offset\`, base64; empty past the end or when there is no document. |
-| ` offset ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` plugin ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The whole serialized document's size; 0 when there is none. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` data ` | ` string ` | Yes | Raw JSON bytes from \`offset\`, base64; empty past the end or when there is no document. |  |
+| ` offset ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` plugin ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type StorageData
@@ -107,16 +107,16 @@ Part of a plugin's serialized main document, without the file list or metadata.
 
 A plugin's data in the open design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` blobs ` | ` array ` of ([` BlobInfo `](#output-json-schema-type-blobinfo)) | Yes |  |
-| ` document ` | ` not specified ` | Yes | The main document; \`null\` when there is none. |
-| ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data. minimum: ` 0 `; format: ` "uint32" ` |
-| ` name ` | ` string ` | Yes | The plugin's name as its data records it ("" when unknown). |
-| ` plugin ` | ` string ` | Yes |  |
-| ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |
-| ` read_only ` | ` boolean ` | Yes | Whether the data can't be changed from here: written by a newer version of the plugin. |
-| ` plugin_format ` | ` integer \| null ` | No | The format the running plugin writes, inside a plugin's run. A saved \`format\` lower than this is data to migrate (the plugin's next \`storage.set\` saves it in this format); higher is data from a newer version of the plugin, which this one only reads. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` blobs ` | ` array ` of ([` BlobInfo `](#output-json-schema-type-blobinfo)) | Yes |  |  |
+| ` document ` | ` not specified ` | Yes | The main document; \`null\` when there is none. |  |
+| ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` name ` | ` string ` | Yes | The plugin's name as its data records it ("" when unknown). |  |
+| ` plugin ` | ` string ` | Yes |  |  |
+| ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |  |
+| ` read_only ` | ` boolean ` | Yes | Whether the data can't be changed from here: written by a newer version of the plugin. |  |
+| ` plugin_format ` | ` integer \| null ` | No | The format the running plugin writes, inside a plugin's run. A saved \`format\` lower than this is data to migrate (the plugin's next \`storage.set\` saves it in this format); higher is data from a newer version of the plugin, which this one only reads. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

@@ -14,10 +14,10 @@
 
 \`tab.view.link\`: choose which camera components the visible Model views share.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` TabViewLinkMode `](#input-json-schema-type-tabviewlinkmode) | Yes |  |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` TabViewLinkMode `](#input-json-schema-type-tabviewlinkmode) | Yes |  |  |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Referenced types
@@ -76,11 +76,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 \`tab.view.link\`: choose which camera components the visible Model views share.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` TabViewLinkMode `](#output-json-schema-type-tabviewlinkmode) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` TabViewLinkMode `](#output-json-schema-type-tabviewlinkmode) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Referenced types

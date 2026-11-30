@@ -33,12 +33,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`contact.list\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` all ` | ` boolean ` | Yes | Whether every occurrence takes part, as one set, instead of \`sets\`. |
-| ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
-| ` sets ` | ` array ` of ([` ContactSetInfo `](#output-json-schema-type-contactsetinfo)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` all ` | ` boolean ` | Yes | Whether every occurrence takes part, as one set, instead of \`sets\`. |  |
+| ` enabled ` | ` boolean ` | Yes | Whether contact is on. |  |
+| ` sets ` | ` array ` of ([` ContactSetInfo `](#output-json-schema-type-contactsetinfo)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -57,12 +57,12 @@ What \`contact.list\` returns.
 
 A contact set, as the design saves it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` occurrences ` | ` array ` of (` integer `) | Yes | Its occurrences' ids. |
-| ` suppressed ` | ` boolean ` | No | Present, and true, when the set is suppressed. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | Its occurrences' ids. |  |
+| ` suppressed ` | ` boolean ` | No | Present, and true, when the set is suppressed. |  |
 
 
 ### Exact Output JSON Schema

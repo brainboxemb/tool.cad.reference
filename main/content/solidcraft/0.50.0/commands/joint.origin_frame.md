@@ -14,10 +14,10 @@
 
 Mark a named joint origin as a frame of its own in robot exports (a tool tip, a sensor mount), or stop marking it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` frame ` | ` boolean ` | Yes | Whether robot exports write it. |
-| ` origin ` | ` string ` | Yes | The named joint origin. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` frame ` | ` boolean ` | Yes | Whether robot exports write it. |  |
+| ` origin ` | ` string ` | Yes | The named joint origin. |  |
 
 
 ### Exact Input JSON Schema
@@ -52,12 +52,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.origin\_frame\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` frame ` | ` boolean ` | Yes | Whether robot exports now write it. |
-| ` origin ` | ` string ` | Yes | The joint origin. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` frame ` | ` boolean ` | Yes | Whether robot exports now write it. |  |
+| ` origin ` | ` string ` | Yes | The joint origin. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,33 +20,33 @@ Sketch commands
 
 A text whose glyphs bound profiles. Its reference: model\_reference \{"command": "sketch.add\_text"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.add_text" ` | Yes |  |
-| ` height ` | ` number ` | Yes | Its height, mm |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` align ` | ` string ` | No | Horizontal alignment; enum: ` ["left", "center", "right"] ` |
-| ` angle ` | ` number ` | No | Its angle, radians |
-| ` at ` | ` array ` of (` number `) | No | Where it starts (a text has no point there): \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` bold ` | ` boolean ` | No | Bold; default: ` false ` |
-| ` cap_height ` | ` boolean ` | No | height is the capitals' height; default: ` false ` |
-| ` flip_x ` | ` boolean ` | No | Mirrored across; default: ` false ` |
-| ` flip_y ` | ` boolean ` | No | Mirrored up and down; default: ` false ` |
-| ` font ` | ` string ` | No | An installed font's family |
-| ` font_file ` | ` string ` | No | A font file's path instead of font |
-| ` frame ` | ` array \| object ` | No | Instead of at: three point ids, or \{"corner": \[x, y\], "diagonal": \[x, y\]\} |
-| ` glyphs ` | ` object ` | No | Stored outlines (as the sketch definition's texts) |
-| ` ink_top ` | ` boolean ` | No | Top at the ink; default: ` false ` |
-| ` italic ` | ` boolean ` | No | Italic; default: ` false ` |
-| ` line_spacing ` | ` number ` | No | Line spacing |
-| ` no_kerning ` | ` boolean ` | No | Without kerning; default: ` false ` |
-| ` path ` | ` object ` | No | Along a curve: \{"curve", "above", "fit"\} |
-| ` pen_align ` | ` boolean ` | No | Aligned by the pen; default: ` false ` |
-| ` spacing ` | ` number ` | No | Extra letter spacing |
-| ` text ` | ` string ` | No | The text; may be left out with value |
-| ` valign ` | ` string ` | No | Vertical alignment; enum: ` ["baseline", "bottom", "middle", "top"] ` |
-| ` value ` | ` number \| string ` | No | A text parameter's name or a text expression the text follows: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` wrap ` | ` boolean ` | No | Wrapped in its frame; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.add_text" ` | Yes |  |  |
+| ` height ` | ` number ` | Yes | Its height, mm |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` align ` | ` string ` | No | Horizontal alignment | enum: ` ["left", "center", "right"] ` |
+| ` angle ` | ` number ` | No | Its angle, radians |  |
+| ` at ` | ` array ` of (` number `) | No | Where it starts (a text has no point there): \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` bold ` | ` boolean ` | No | Bold | default: ` false ` |
+| ` cap_height ` | ` boolean ` | No | height is the capitals' height | default: ` false ` |
+| ` flip_x ` | ` boolean ` | No | Mirrored across | default: ` false ` |
+| ` flip_y ` | ` boolean ` | No | Mirrored up and down | default: ` false ` |
+| ` font ` | ` string ` | No | An installed font's family |  |
+| ` font_file ` | ` string ` | No | A font file's path instead of font |  |
+| ` frame ` | ` array \| object ` | No | Instead of at: three point ids, or \{"corner": \[x, y\], "diagonal": \[x, y\]\} |  |
+| ` glyphs ` | ` object ` | No | Stored outlines (as the sketch definition's texts) |  |
+| ` ink_top ` | ` boolean ` | No | Top at the ink | default: ` false ` |
+| ` italic ` | ` boolean ` | No | Italic | default: ` false ` |
+| ` line_spacing ` | ` number ` | No | Line spacing |  |
+| ` no_kerning ` | ` boolean ` | No | Without kerning | default: ` false ` |
+| ` path ` | ` object ` | No | Along a curve: \{"curve", "above", "fit"\} |  |
+| ` pen_align ` | ` boolean ` | No | Aligned by the pen | default: ` false ` |
+| ` spacing ` | ` number ` | No | Extra letter spacing |  |
+| ` text ` | ` string ` | No | The text; may be left out with value |  |
+| ` valign ` | ` string ` | No | Vertical alignment | enum: ` ["baseline", "bottom", "middle", "top"] ` |
+| ` value ` | ` number \| string ` | No | A text parameter's name or a text expression the text follows: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` wrap ` | ` boolean ` | No | Wrapped in its frame | default: ` false ` |
 
 
 ### Structure: ` at `

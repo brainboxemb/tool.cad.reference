@@ -14,19 +14,19 @@
 
 Show or hide what a sketch's palette shows, and read the options. Without any option, only reads them. Changing an option is one undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` grid ` | ` boolean \| null ` | No | Show the grid. |
-| ` show_constraints ` | ` boolean \| null ` | No | Show the constraint marks. |
-| ` show_construction ` | ` boolean \| null ` | No | Show construction geometry. |
-| ` show_dimensions ` | ` boolean \| null ` | No | Show the dimensions. |
-| ` show_points ` | ` boolean \| null ` | No | Show the points. |
-| ` show_profile ` | ` boolean \| null ` | No | Show the profiles (the filled regions). |
-| ` show_projected ` | ` boolean \| null ` | No | Show projected geometry. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
-| ` sketch_3d ` | ` boolean \| null ` | No | Make it a 3D sketch: drawing may leave the sketch plane. |
-| ` slice ` | ` boolean \| null ` | No | Cut away the model in front of the sketch plane while editing. |
-| ` snap ` | ` boolean \| null ` | No | Clicks snap to the grid. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` grid ` | ` boolean \| null ` | No | Show the grid. |  |
+| ` show_constraints ` | ` boolean \| null ` | No | Show the constraint marks. |  |
+| ` show_construction ` | ` boolean \| null ` | No | Show construction geometry. |  |
+| ` show_dimensions ` | ` boolean \| null ` | No | Show the dimensions. |  |
+| ` show_points ` | ` boolean \| null ` | No | Show the points. |  |
+| ` show_profile ` | ` boolean \| null ` | No | Show the profiles (the filled regions). |  |
+| ` show_projected ` | ` boolean \| null ` | No | Show projected geometry. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
+| ` sketch_3d ` | ` boolean \| null ` | No | Make it a 3D sketch: drawing may leave the sketch plane. |  |
+| ` slice ` | ` boolean \| null ` | No | Cut away the model in front of the sketch plane while editing. |  |
+| ` snap ` | ` boolean \| null ` | No | Clicks snap to the grid. |  |
 
 
 ### Structure: ` sketch `
@@ -160,10 +160,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.options\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -178,19 +178,19 @@ What \`sketch.options\` returns.
 
 A sketch's palette options: true is shown (or on).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` grid ` | ` boolean ` | Yes | The grid is shown. |
-| ` show_constraints ` | ` boolean ` | Yes | The constraint marks are shown. |
-| ` show_construction ` | ` boolean ` | Yes | Construction geometry is shown. |
-| ` show_dimensions ` | ` boolean ` | Yes | The dimensions are shown. |
-| ` show_points ` | ` boolean ` | Yes | The points are shown. |
-| ` show_profile ` | ` boolean ` | Yes | The profiles are shown. |
-| ` show_projected ` | ` boolean ` | Yes | Projected geometry is shown. |
-| ` sketch_3d ` | ` boolean ` | Yes | It is a 3D sketch: drawing may leave the sketch plane. |
-| ` slice ` | ` boolean ` | Yes | The model in front of the sketch plane is cut away while editing. |
-| ` snap ` | ` boolean ` | Yes | Clicks snap to the grid. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` grid ` | ` boolean ` | Yes | The grid is shown. |  |
+| ` show_constraints ` | ` boolean ` | Yes | The constraint marks are shown. |  |
+| ` show_construction ` | ` boolean ` | Yes | Construction geometry is shown. |  |
+| ` show_dimensions ` | ` boolean ` | Yes | The dimensions are shown. |  |
+| ` show_points ` | ` boolean ` | Yes | The points are shown. |  |
+| ` show_profile ` | ` boolean ` | Yes | The profiles are shown. |  |
+| ` show_projected ` | ` boolean ` | Yes | Projected geometry is shown. |  |
+| ` sketch_3d ` | ` boolean ` | Yes | It is a 3D sketch: drawing may leave the sketch plane. |  |
+| ` slice ` | ` boolean ` | Yes | The model in front of the sketch plane is cut away while editing. |  |
+| ` snap ` | ` boolean ` | Yes | Clicks snap to the grid. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SketchSolve
@@ -199,13 +199,13 @@ A sketch's palette options: true is shown (or on).
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,12 +14,12 @@
 
 Place points that divide curves into pieces of equal length.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` segments ` | [` Segments `](#input-json-schema-type-segments) | Yes | The pieces each curve is divided into. An open curve gets this many minus one points, a closed one this many. |
-| ` curve ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | A curve to divide, by id. At least one of \`curve\` and \`curves\` must name a curve. |
-| ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Curves to divide, by id; each is divided on its own, at most 200 in all. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` segments ` | [` Segments `](#input-json-schema-type-segments) | Yes | The pieces each curve is divided into. An open curve gets this many minus one points, a closed one this many. |  |
+| ` curve ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | A curve to divide, by id. At least one of \`curve\` and \`curves\` must name a curve. |  |
+| ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Curves to divide, by id; each is divided on its own, at most 200 in all. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` curve `
@@ -160,14 +160,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.point.divide\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints that hold them at their share of the length, one per point. |
-| ` points ` | ` array ` of (` string `) | Yes | The ids of the points added, per curve in order. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints that hold them at their share of the length, one per point. |  |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points added, per curve in order. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -195,14 +195,14 @@ What \`sketch.point.divide\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

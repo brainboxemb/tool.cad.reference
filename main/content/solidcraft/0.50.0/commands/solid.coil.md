@@ -14,30 +14,30 @@
 
 Add a coil: a section swept along a helix. Give two of \`revolutions\` (or \`turns\`), \`height\` and \`pitch\`. The section is either made from \`diameter\` and \`section\_size\`, or taken from \`sketch\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | [` CoilAxis `](#input-json-schema-type-coilaxis) | No | The direction the helix climbs: X, Y, Z or \`\[x, y, z\]\`, each a number or an expression with no unit (\`\["0", "-sin(t)", "-cos(t)"\]\`), which the coil follows as the parameters change (a parameter added as a plain number is a length: divide it by its unit, \`"n / 1 mm"\`); or an axis reference in the same forms as Revolve. Default: Z. |
-| ` base ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | A point on the helix's axis, where it starts. Default: the origin. |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` clockwise ` | ` boolean \| null ` | No | Turn clockwise about the selected axis without changing axial propagation. Default: false. default: ` null ` |
-| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The helix's diameter, greater than zero. Required without \`sketch\`; refused with it. |
-| ` end_cut ` | [` CoilEndCutParam `](#input-json-schema-type-coilendcutparam) \| ` null ` | No | Where the wire ends: in a plane through the axis (axial, the default) or square to the wire. Refused with \`sketch\`. |
-| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The height of the helix along \`axis\`. Not used when \`revolutions\` (or \`turns\`) and \`pitch\` are both given. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` operation ` | [` Operation `](#input-json-schema-type-operation) \| ` null ` | No | How the coil combines with existing bodies. Default: new. |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` pitch ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance along \`axis\` between one turn and the next. |
-| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which profile of \`sketch\` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs \`sketch\`. |
-| ` reversed ` | ` boolean ` | No | Climb in the opposite direction along the axis, independently of \`clockwise\`. Default: false. |
-| ` revolutions ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, greater than zero; it may be fractional. |
-| ` section ` | [` CoilSectionParam `](#input-json-schema-type-coilsectionparam) \| ` null ` | No | Refused with \`sketch\`. |
-| ` section_position ` | [` CoilSectionPositionParam `](#input-json-schema-type-coilsectionpositionparam) \| ` null ` | No | Refused with \`sketch\`. |
-| ` section_size ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The section's diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil's axis. Required without \`sketch\`; refused with it. |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. |
-| ` start_angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Where around the axis the section starts. Default: 0. Refused with \`sketch\`. |
-| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when \`participants\` lists bodies. |
-| ` turns ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, when \`revolutions\` is not given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | [` CoilAxis `](#input-json-schema-type-coilaxis) | No | The direction the helix climbs: X, Y, Z or \`\[x, y, z\]\`, each a number or an expression with no unit (\`\["0", "-sin(t)", "-cos(t)"\]\`), which the coil follows as the parameters change (a parameter added as a plain number is a length: divide it by its unit, \`"n / 1 mm"\`); or an axis reference in the same forms as Revolve. Default: Z. |  |
+| ` base ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | A point on the helix's axis, where it starts. Default: the origin. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` clockwise ` | ` boolean \| null ` | No | Turn clockwise about the selected axis without changing axial propagation. Default: false. | default: ` null ` |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The helix's diameter, greater than zero. Required without \`sketch\`; refused with it. |  |
+| ` end_cut ` | [` CoilEndCutParam `](#input-json-schema-type-coilendcutparam) \| ` null ` | No | Where the wire ends: in a plane through the axis (axial, the default) or square to the wire. Refused with \`sketch\`. |  |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The height of the helix along \`axis\`. Not used when \`revolutions\` (or \`turns\`) and \`pitch\` are both given. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` operation ` | [` Operation `](#input-json-schema-type-operation) \| ` null ` | No | How the coil combines with existing bodies. Default: new. |  |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` pitch ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance along \`axis\` between one turn and the next. |  |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which profile of \`sketch\` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs \`sketch\`. |  |
+| ` reversed ` | ` boolean ` | No | Climb in the opposite direction along the axis, independently of \`clockwise\`. Default: false. |  |
+| ` revolutions ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, greater than zero; it may be fractional. |  |
+| ` section ` | [` CoilSectionParam `](#input-json-schema-type-coilsectionparam) \| ` null ` | No | Refused with \`sketch\`. |  |
+| ` section_position ` | [` CoilSectionPositionParam `](#input-json-schema-type-coilsectionpositionparam) \| ` null ` | No | Refused with \`sketch\`. |  |
+| ` section_size ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The section's diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil's axis. Required without \`sketch\`; refused with it. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. |  |
+| ` start_angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Where around the axis the section starts. Default: 0. Refused with \`sketch\`. |  |
+| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when \`participants\` lists bodies. |  |
+| ` turns ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, when \`revolutions\` is not given. |  |
 
 
 ### Structure: ` body_names `
@@ -1370,19 +1370,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -1418,12 +1418,12 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -1432,12 +1432,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

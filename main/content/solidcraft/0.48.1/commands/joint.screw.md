@@ -14,15 +14,15 @@
 
 Couple a turn to a travel as a screw: one cylindrical joint whose turn drives its travel, or a joint that turns and one that slides, b driven by a. The travel is the pitch for each turn, and b keeps where it is.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` pitch ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | Yes | The travel for each turn: mm, or an expression, or the round face (its radius). |
-| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The driving joint, by id or name: one that turns or one that slides. Read without \`joint\`. |
-| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The driven joint, the other kind from \`a\`. Read without \`joint\`. |
-| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | No | A cylindrical joint, by id or name, whose turn drives its travel. When given, \`a\` and \`b\` are not read. |
-| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. minimum: ` 0 `; format: ` "uint64" ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
-| ` reverse ` | ` boolean \| null ` | No | A left-hand thread. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` pitch ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | Yes | The travel for each turn: mm, or an expression, or the round face (its radius). |  |
+| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The driving joint, by id or name: one that turns or one that slides. Read without \`joint\`. |  |
+| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The driven joint, the other kind from \`a\`. Read without \`joint\`. |  |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | No | A cylindrical joint, by id or name, whose turn drives its travel. When given, \`a\` and \`b\` are not read. |  |
+| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` reverse ` | ` boolean \| null ` | No | A left-hand thread. Default: false. | default: ` null ` |
 
 
 ### Referenced types
@@ -214,16 +214,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the coupling commands return: the solve, then the motion link made and its ratio.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` ratio ` | ` number ` | Yes | The ratio worked out: b's units per a's, per degree (mm per degree, or degrees per mm). format: ` "double" ` |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` ratio ` | ` number ` | Yes | The ratio worked out: b's units per a's, per degree (mm per degree, or degrees per mm). | format: ` "double" ` |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` conflicts `
@@ -254,12 +254,12 @@ What the coupling commands return: the solve, then the motion link made and its 
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -268,11 +268,11 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

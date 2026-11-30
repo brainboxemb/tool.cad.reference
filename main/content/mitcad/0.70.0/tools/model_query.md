@@ -16,10 +16,10 @@ Read a document using one existing JSON model query. model\_reference lists the 
 
 ## MCP inputSchema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open; minLength: ` 1 `; maxLength: ` 256 ` |
-| ` query ` | ` object ` | Yes | One JSON query object \{"query": "\<name\>", ...its fields\}, for example \{"query": "bodies", "properties": true\}; model\_reference lists the queries and gives each one's fields |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open | minLength: ` 1 `; maxLength: ` 256 ` |
+| ` query ` | ` object ` | Yes | One JSON query object \{"query": "\<name\>", ...its fields\}, for example \{"query": "bodies", "properties": true\}; model\_reference lists the queries and gives each one's fields |  |
 
 
 ### Exact MCP inputSchema

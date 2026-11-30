@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.result.view\` and \`render.result.close\` answer with: the view the workspace shows now. The same JSON the handlers built by hand before they built their reply from this type.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` view ` | [` ResultViewName `](#output-json-schema-type-resultviewname) | Yes | The view the workspace shows now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | No | The retained result whose guide mask is shown. Only with \`view: denoise\_mask\`, which is refused when the selected result has no guide mask. The key is absent, never null, without it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | [` ResultViewName `](#output-json-schema-type-resultviewname) | Yes | The view the workspace shows now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | No | The retained result whose guide mask is shown. Only with \`view: denoise\_mask\`, which is refused when the selected result has no guide mask. The key is absent, never null, without it. |  |
 
 
 ### Referenced types
@@ -48,12 +48,12 @@ What \`render.result.view\` and \`render.result.close\` answer with: the view th
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ResultViewName

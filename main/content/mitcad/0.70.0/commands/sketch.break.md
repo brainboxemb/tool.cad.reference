@@ -20,13 +20,13 @@ Sketch commands
 
 Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line's pieces collinear, an arc's equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model\_reference \{"command": "sketch.break"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array \| string ` | Yes | The pick \[x, y\]; with mode point also an existing point id (p\<n\>) that becomes the shared end |
-| ` cmd ` | ` "sketch.break" ` | Yes |  |
-| ` curve ` | ` string ` | Yes | The curve (c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` mode ` | ` string ` | No | crossings (default): at the crossings around the pick; point: at the curve point nearest the pick; enum: ` ["crossings", "point"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| string ` | Yes | The pick \[x, y\]; with mode point also an existing point id (p\<n\>) that becomes the shared end |  |
+| ` cmd ` | ` "sketch.break" ` | Yes |  |  |
+| ` curve ` | ` string ` | Yes | The curve (c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` mode ` | ` string ` | No | crossings (default): at the crossings around the pick; point: at the curve point nearest the pick | enum: ` ["crossings", "point"] ` |
 
 
 ### Upstream examples (not replay-verified)

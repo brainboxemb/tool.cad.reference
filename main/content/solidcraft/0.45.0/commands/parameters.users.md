@@ -14,9 +14,9 @@
 
 List what uses a parameter: other parameters, feature inputs, sketch dimensions, configurations, joints, rules and canvases, and the features it drives. Changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The parameter, by name: a user parameter, a dimension or a feature's named input. minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The parameter, by name: a user parameter, a dimension or a feature's named input. | minLength: ` 1 ` |
 
 
 ### Exact Input JSON Schema
@@ -47,12 +47,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.users\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drives ` | ` array ` of ([` DrivenFeature `](#output-json-schema-type-drivenfeature)) | Yes | The features it drives, directly or through other parameters. |
-| ` name ` | ` string ` | Yes | The parameter's name, spaces at either end dropped. |
-| ` users ` | ` array ` of ([` ParameterUser `](#output-json-schema-type-parameteruser)) | Yes | What uses it directly. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drives ` | ` array ` of ([` DrivenFeature `](#output-json-schema-type-drivenfeature)) | Yes | The features it drives, directly or through other parameters. |  |
+| ` name ` | ` string ` | Yes | The parameter's name, spaces at either end dropped. |  |
+| ` users ` | ` array ` of ([` ParameterUser `](#output-json-schema-type-parameteruser)) | Yes | What uses it directly. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` drives `
@@ -75,10 +75,10 @@ What \`parameters.users\` returns.
 
 A feature a parameter drives.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | The feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type ParameterUser

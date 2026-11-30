@@ -20,13 +20,13 @@ Comments
 
 Replies to a comment; its status stays. Result: reply (its number from 1), and attachments (the images' ids) when it has images. Its reference: model\_reference \{"command": "reply\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reply_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
-| ` text ` | ` string ` | Yes | The reply |
-| ` attachments ` | ` array ` of (` object `) | No | Images to attach: a picture of the place or of the result; comment\_attachment gives one back |
-| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reply_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
+| ` text ` | ` string ` | Yes | The reply |  |
+| ` attachments ` | ` array ` of (` object `) | No | Images to attach: a picture of the place or of the result; comment\_attachment gives one back |  |
+| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |  |
 
 
 ### Structure: ` attachments `

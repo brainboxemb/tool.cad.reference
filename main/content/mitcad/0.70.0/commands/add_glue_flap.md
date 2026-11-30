@@ -20,12 +20,12 @@ Sheet process profiles \> Standard boxes
 
 Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange's profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model\_reference \{"command": "add\_glue\_flap"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_glue_flap" ` | Yes |  |
-| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |
-| ` inset ` | ` number ` | No | How far the flap keeps in from each end of the edge, mm; 0 when left out; minimum: ` 0 ` |
-| ` taper ` | ` number ` | No | How far each end slants in, degrees; 15 when left out; minimum: ` 0 `; maximum: ` 60 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_glue_flap" ` | Yes |  |  |
+| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |  |
+| ` inset ` | ` number ` | No | How far the flap keeps in from each end of the edge, mm; 0 when left out | minimum: ` 0 ` |
+| ` taper ` | ` number ` | No | How far each end slants in, degrees; 15 when left out | minimum: ` 0 `; maximum: ` 60 ` |
 
 
 ### Structure: ` def `

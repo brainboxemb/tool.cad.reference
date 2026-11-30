@@ -14,10 +14,10 @@ Accessibility Analysis
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | ` boolean \| null ` | No |  |
-| ` direction ` | [` AxisDir `](#input-json-schema-type-axisdir) | No | Nonzero direction the tool comes from. Default +Z. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | ` boolean \| null ` | No |  |  |
+| ` direction ` | [` AxisDir `](#input-json-schema-type-axisdir) | No | Nonzero direction the tool comes from. Default +Z. |  |
 
 
 ### Referenced types
@@ -125,10 +125,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` analysis `

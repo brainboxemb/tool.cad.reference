@@ -14,11 +14,11 @@
 
 \`tab.view.open\`: open a view of the shown design and make it the active one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | [` TabViewKind `](#input-json-schema-type-tabviewkind) \| ` null ` | No | What the view shows. Default: the kind of the view that is active now. default: ` null ` |
-| ` reuse ` | ` boolean \| null ` | No | True shows a view that already has this kind and subject instead of opening another. Default: true when a subject is given, else false. default: ` null ` |
-| ` subject ` | ` string \| null ` | No | The sketch or sheet the view shows (its id, at most 256 bytes); none for the other kinds. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | [` TabViewKind `](#input-json-schema-type-tabviewkind) \| ` null ` | No | What the view shows. Default: the kind of the view that is active now. | default: ` null ` |
+| ` reuse ` | ` boolean \| null ` | No | True shows a view that already has this kind and subject instead of opening another. Default: true when a subject is given, else false. | default: ` null ` |
+| ` subject ` | ` string \| null ` | No | The sketch or sheet the view shows (its id, at most 256 bytes); none for the other kinds. | default: ` null ` |
 
 
 ### Structure: ` kind `
@@ -96,18 +96,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the \`tab.view.\*\` commands return. The engine echoes the request it checked (the keys the call gave); the window then fills in \`id\` (the view it opened, closed or now shows) and, for \`tab.view.list\`, \`views\`. The design is not changed and nothing is added to undo.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | ` integer \| null ` | No | The place asked to move from (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |
-| ` id ` | ` integer \| null ` | No | The view acted on: asked for, or (from the window) the one opened, reopened, closed or now shown. minimum: ` 0 `; format: ` "uint64" ` |
-| ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`). minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) \| ` null ` | No | The kind asked for. |
-| ` name ` | ` string \| null ` | No | The name asked for, trimmed (\`tab.view.rename\`). |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` reuse ` | ` boolean \| null ` | No | Whether reuse was asked for (after the default). |
-| ` subject ` | ` string \| null ` | No | The subject asked for. |
-| ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |
-| ` views ` | ` array \| null ` | No | The views of the shown design in tab order (\`tab.view.list\`, from the window). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | ` integer \| null ` | No | The place asked to move from (\`tab.view.move\`). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer \| null ` | No | The view acted on: asked for, or (from the window) the one opened, reopened, closed or now shown. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) \| ` null ` | No | The kind asked for. |  |
+| ` name ` | ` string \| null ` | No | The name asked for, trimmed (\`tab.view.rename\`). |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` reuse ` | ` boolean \| null ` | No | Whether reuse was asked for (after the default). |  |
+| ` subject ` | ` string \| null ` | No | The subject asked for. |  |
+| ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` views ` | ` array \| null ` | No | The views of the shown design in tab order (\`tab.view.list\`, from the window). |  |
 
 
 ### Structure: ` kind `
@@ -131,13 +131,13 @@ What the \`tab.view.\*\` commands return. The engine echoes the request it check
 
 One view in a \`tab.view.list\` reply.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` boolean ` | Yes | Whether it is the view shown. |
-| ` id ` | ` integer ` | Yes | Unique within the design while it is open. minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` subject ` | ` string \| null ` | No | The sketch or sheet it shows, when it shows one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` boolean ` | Yes | Whether it is the view shown. |  |
+| ` id ` | ` integer ` | Yes | Unique within the design while it is open. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` subject ` | ` string \| null ` | No | The sketch or sheet it shows, when it shows one. |  |
 
 
 #### Output JSON Schema type TabViewKind

@@ -20,11 +20,11 @@ Measurement objects
 
 Changes what a measurement shows of its picks. Its reference: model\_reference \{"command": "set\_measurement\_kind"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_measurement_kind" ` | Yes |  |
-| ` kind ` | ` string ` | Yes | What it shows; a dimension stays a dimension, a note a note; enum: ` ["distance", "angle", "offset", "axis_distance", "center_distance", "radius", "diameter", "note", "datum", "frame", "hole_callout", "material", "process_note"] ` |
-| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_measurement_kind" ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes | What it shows; a dimension stays a dimension, a note a note | enum: ` ["distance", "angle", "offset", "axis_distance", "center_distance", "radius", "diameter", "note", "datum", "frame", "hole_callout", "material", "process_note"] ` |
+| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

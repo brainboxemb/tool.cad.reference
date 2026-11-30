@@ -20,10 +20,10 @@ Moving features into components
 
 Moves a base feature's history into the component its bodies are in. Result: component, name, features. Its reference: model\_reference \{"command": "move\_history\_into\_component"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "move_history_into_component" ` | Yes |  |
-| ` feature ` | ` string ` | Yes | The feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "move_history_into_component" ` | Yes |  |  |
+| ` feature ` | ` string ` | Yes | The feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

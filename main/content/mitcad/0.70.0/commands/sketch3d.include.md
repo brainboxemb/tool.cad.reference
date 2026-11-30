@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Makes (or reuses) a source curve's reference curve. Its reference: model\_reference \{"command": "sketch3d.include"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.include" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` source ` | ` string \| object ` | Yes | The source curve: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
-| ` projected ` | ` boolean ` | No | Projected onto the sketch's plane; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.include" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` source ` | ` string \| object ` | Yes | The source curve: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |  |
+| ` projected ` | ` boolean ` | No | Projected onto the sketch's plane | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

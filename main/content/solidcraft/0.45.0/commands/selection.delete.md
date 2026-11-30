@@ -14,15 +14,15 @@
 
 Delete what is selected, in one undo step: sketch entities (while sketching), timeline features and sketches (with the features that depend on them), construction planes and axes, bodies (a Remove feature from here on in the timeline), occurrences and components, canvases, point clouds and joints. \`dry\_run\` reports what would go and what would fail without changing anything. Give something to delete in \`items\` or one of the lists; otherwise the call is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvases ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Canvases and decals to delete, by id or name. Only the first 10000 are read. |
-| ` components ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Components to delete, by id or name (not the design itself). Only the first 10000 are read. |
-| ` dry_run ` | ` boolean \| null ` | No | Only report what would be deleted and what would fail, and change nothing. Default: false. default: ` null ` |
-| ` items ` | [` SelectionItems `](#input-json-schema-type-selectionitems) \| ` null ` | No | What to delete, as selection items: \`\{"type": "feature", "id": 3\}\`, \`\{"type": "body", "name": "Body1"\}\`, \`\{"type": "sketch\_curve", "id": "c1"\}\` and so on. At most 10000. Items that can't be deleted (an origin plane, an edge or vertex, a profile outside the sketch being edited) are named in \`skipped\`. |
-| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) \| ` null ` | No | Joints to delete, by id or name (at most 10000). |
-| ` occurrences ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Occurrences to delete, by id or name. One goes alone while its component has others; the last one takes the component. Only the first 10000 are read. |
-| ` point_clouds ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Point clouds to delete, by id or name. Only the first 10000 are read. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvases ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Canvases and decals to delete, by id or name. Only the first 10000 are read. |  |
+| ` components ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Components to delete, by id or name (not the design itself). Only the first 10000 are read. |  |
+| ` dry_run ` | ` boolean \| null ` | No | Only report what would be deleted and what would fail, and change nothing. Default: false. | default: ` null ` |
+| ` items ` | [` SelectionItems `](#input-json-schema-type-selectionitems) \| ` null ` | No | What to delete, as selection items: \`\{"type": "feature", "id": 3\}\`, \`\{"type": "body", "name": "Body1"\}\`, \`\{"type": "sketch\_curve", "id": "c1"\}\` and so on. At most 10000. Items that can't be deleted (an origin plane, an edge or vertex, a profile outside the sketch being edited) are named in \`skipped\`. |  |
+| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) \| ` null ` | No | Joints to delete, by id or name (at most 10000). |  |
+| ` occurrences ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Occurrences to delete, by id or name. One goes alone while its component has others; the last one takes the component. Only the first 10000 are read. |  |
+| ` point_clouds ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Point clouds to delete, by id or name. Only the first 10000 are read. |  |
 
 
 ### Structure: ` canvases `
@@ -632,14 +632,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`selection.delete\` returns. With \`dry\_run\` it says what would happen.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies still there that got a Remove feature, by name. |
-| ` deleted ` | ` array ` of (` string `) | Yes | The names of the timeline features that went (or would go), the selected ones and those that depended on them. |
-| ` deleted_joints ` | ` array ` of (` integer `) | Yes | The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted. |
-| ` skipped ` | ` array ` of (` string `) | Yes | Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once. |
-| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies still there that got a Remove feature, by name. |  |
+| ` deleted ` | ` array ` of (` string `) | Yes | The names of the timeline features that went (or would go), the selected ones and those that depended on them. |  |
+| ` deleted_joints ` | ` array ` of (` integer `) | Yes | The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted. |  |
+| ` skipped ` | ` array ` of (` string `) | Yes | Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once. |  |
+| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

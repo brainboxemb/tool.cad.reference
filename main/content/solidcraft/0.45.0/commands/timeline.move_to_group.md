@@ -14,12 +14,12 @@
 
 Move features, joints and folders into a timeline folder, or to the top level. They leave the folders they were in, and each folder must still hold one unbroken run of features. Give at least one of \`features\`, \`joints\` and \`groups\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |
-| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |
-| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id. A folder can't go into itself or one of its own folders. Default: none. |
-| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) | No | Joints to move, by id or name. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |  |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |  |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id. A folder can't go into itself or one of its own folders. Default: none. |  |
+| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) | No | Joints to move, by id or name. Default: none. |  |
 
 
 ### Structure: ` group `
@@ -172,13 +172,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.move\_to\_group\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id. |
-| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |
-| ` joints ` | ` array ` of (` integer `) | Yes | The joints moved, by id. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id. |  |
+| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |  |
+| ` joints ` | ` array ` of (` integer `) | Yes | The joints moved, by id. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` features `

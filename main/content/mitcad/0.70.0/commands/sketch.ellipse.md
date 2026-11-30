@@ -20,16 +20,16 @@ Sketch commands
 
 An ellipse, or with start and end an elliptical arc. Its reference: model\_reference \{"command": "sketch.ellipse"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` cmd ` | ` "sketch.ellipse" ` | Yes |  |
-| ` major ` | ` string ` \| ` array ` of (` number \| string `) | Yes | The end of its major axis: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` minor_radius ` | ` number ` | Yes | Its minor radius, mm |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` construction ` | ` boolean ` | No | A construction ellipse; default: ` false ` |
-| ` end ` | ` string ` \| ` array ` of (` number \| string `) | No | An arc's end: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` start ` | ` string ` \| ` array ` of (` number \| string `) | No | An arc's start: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` cmd ` | ` "sketch.ellipse" ` | Yes |  |  |
+| ` major ` | ` string ` \| ` array ` of (` number \| string `) | Yes | The end of its major axis: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` minor_radius ` | ` number ` | Yes | Its minor radius, mm |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` construction ` | ` boolean ` | No | A construction ellipse | default: ` false ` |
+| ` end ` | ` string ` \| ` array ` of (` number \| string `) | No | An arc's end: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` start ` | ` string ` \| ` array ` of (` number \| string `) | No | An arc's start: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
 
 
 ### Structure: ` center `

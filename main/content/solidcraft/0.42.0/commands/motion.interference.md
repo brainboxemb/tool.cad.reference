@@ -14,15 +14,15 @@
 
 Play a motion study on a copy of the design and find the pairs of parts that pass into each other along it, with the steps where they overlap. Contact sets don't stop it. Parts are tested at the samples only: one that passes wholly through another between two samples is missed. The design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` against ` | [` PartList `](#input-json-schema-type-partlist) \| ` null ` | No | The parts that must be missed: each of \`occurrences\` is checked only against these. Default (or \`null\`): none. |
-| ` budget_s ` | ` number \| null ` | No | The seconds the check may take (above 0, at most 86400), looked at between samples, for a mechanism that needs longer than the fixed work budget. Default (or \`null\`): that budget. default: ` null `; maximum: ` 86400.0 `; exclusiveMinimum: ` 0 ` |
-| ` contact_sets ` | ` boolean \| null ` | No | Check the pairs of the design's contact sets instead (not with \`occurrences\`). default: ` null ` |
-| ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each an occurrence's id or name; a pair of bodies is left out when one is under \`a\` and the other under \`b\`. Default: none. |
-| ` occurrences ` | [` PartList `](#input-json-schema-type-partlist) | No | The parts checked against each other (two or more, or one with \`against\`). Default: every occurrence. |
-| ` samples ` | ` number ` | No | How many samples, from 2 to 1000 (rounded). Default: the study's steps + 1. minimum: ` 2.0 `; maximum: ` 1000.0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |  |
+| ` against ` | [` PartList `](#input-json-schema-type-partlist) \| ` null ` | No | The parts that must be missed: each of \`occurrences\` is checked only against these. Default (or \`null\`): none. |  |
+| ` budget_s ` | ` number \| null ` | No | The seconds the check may take (above 0, at most 86400), looked at between samples, for a mechanism that needs longer than the fixed work budget. Default (or \`null\`): that budget. | default: ` null `; maximum: ` 86400.0 `; exclusiveMinimum: ` 0 ` |
+| ` contact_sets ` | ` boolean \| null ` | No | Check the pairs of the design's contact sets instead (not with \`occurrences\`). | default: ` null ` |
+| ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each an occurrence's id or name; a pair of bodies is left out when one is under \`a\` and the other under \`b\`. Default: none. |  |
+| ` occurrences ` | [` PartList `](#input-json-schema-type-partlist) | No | The parts checked against each other (two or more, or one with \`against\`). Default: every occurrence. |  |
+| ` samples ` | ` number ` | No | How many samples, from 2 to 1000 (rounded). Default: the study's steps + 1. | minimum: ` 2.0 `; maximum: ` 1000.0 ` |
 
 
 ### Structure: ` against `
@@ -156,20 +156,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.interference\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | ` boolean ` | Yes | Every sample was checked and no two parts collide. Never true when \`truncated\`. |
-| ` collisions ` | ` array ` of ([` CollidingPair `](#output-json-schema-type-collidingpair)) | Yes | In the order they first collide. |
-| ` pairs ` | ` integer ` | Yes | How many pairs of parts were checked. minimum: ` 0 `; format: ` "uint" ` |
-| ` samples ` | ` integer ` | Yes | How many samples were checked. minimum: ` 0 `; format: ` "uint" ` |
-| ` steps ` | ` integer ` | Yes | Its steps. minimum: ` 0 `; format: ` "uint32" ` |
-| ` stopped_at ` | ` integer \| null ` | Yes | The sample it stopped at, or \`null\` when it played to the end. minimum: ` 0 `; format: ` "uint" ` |
-| ` stopped_by_loop ` | ` object \| null ` | Yes | The joint whose closed loop could no longer close (\`\{joint\}\`), or \`null\`. |
-| ` study ` | ` string ` | Yes | The study's name. |
-| ` truncated ` | ` boolean ` | Yes | The work budget, or \`budget\_s\`, ran out before the last sample. |
-| ` budget_s ` | ` number \| null ` | No | The \`budget\_s\` given. format: ` "double" ` |
-| ` checked_to ` | ` number \| null ` | No | When \`truncated\`: the last step checked. format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | ` boolean ` | Yes | Every sample was checked and no two parts collide. Never true when \`truncated\`. |  |
+| ` collisions ` | ` array ` of ([` CollidingPair `](#output-json-schema-type-collidingpair)) | Yes | In the order they first collide. |  |
+| ` pairs ` | ` integer ` | Yes | How many pairs of parts were checked. | minimum: ` 0 `; format: ` "uint" ` |
+| ` samples ` | ` integer ` | Yes | How many samples were checked. | minimum: ` 0 `; format: ` "uint" ` |
+| ` steps ` | ` integer ` | Yes | Its steps. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` stopped_at ` | ` integer \| null ` | Yes | The sample it stopped at, or \`null\` when it played to the end. | minimum: ` 0 `; format: ` "uint" ` |
+| ` stopped_by_loop ` | ` object \| null ` | Yes | The joint whose closed loop could no longer close (\`\{joint\}\`), or \`null\`. |  |
+| ` study ` | ` string ` | Yes | The study's name. |  |
+| ` truncated ` | ` boolean ` | Yes | The work budget, or \`budget\_s\`, ran out before the last sample. |  |
+| ` budget_s ` | ` number \| null ` | No | The \`budget\_s\` given. | format: ` "double" ` |
+| ` checked_to ` | ` number \| null ` | No | When \`truncated\`: the last step checked. | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` collisions `
@@ -188,17 +188,17 @@ What \`motion.interference\` returns.
 
 One pair of parts that pass into each other along the study.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | The two parts, the older occurrence first. |
-| ` b ` | ` string ` | Yes |  |
-| ` deepest_step ` | ` number \| null ` | Yes | The first step where they share the most volume, or \`null\` with \`not\_measured\`. format: ` "double" ` |
-| ` depth_mm ` | ` number ` | Yes | How far into each other they go at most, in mm: an estimate from points of the bodies' contact meshes, not exact. format: ` "double" ` |
-| ` first_step ` | ` number \| null ` | Yes | The first and last study steps where they overlap. format: ` "double" ` |
-| ` last_step ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` not_measured ` | ` string \| null ` | Yes | Why the volume wasn't worked out at every sample they overlap, or \`null\`. |
-| ` steps ` | ` array ` of (` array ` of (` number `)) | Yes | The step ranges where they overlap, \[from, to\]. |
-| ` volume_mm3 ` | ` number \| null ` | Yes | The most volume they share at a sample, in mm³, worked out exactly from the bodies, or \`null\` with \`not\_measured\` (never an estimate). format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | The two parts, the older occurrence first. |  |
+| ` b ` | ` string ` | Yes |  |  |
+| ` deepest_step ` | ` number \| null ` | Yes | The first step where they share the most volume, or \`null\` with \`not\_measured\`. | format: ` "double" ` |
+| ` depth_mm ` | ` number ` | Yes | How far into each other they go at most, in mm: an estimate from points of the bodies' contact meshes, not exact. | format: ` "double" ` |
+| ` first_step ` | ` number \| null ` | Yes | The first and last study steps where they overlap. | format: ` "double" ` |
+| ` last_step ` | ` number \| null ` | Yes |  | format: ` "double" ` |
+| ` not_measured ` | ` string \| null ` | Yes | Why the volume wasn't worked out at every sample they overlap, or \`null\`. |  |
+| ` steps ` | ` array ` of (` array ` of (` number `)) | Yes | The step ranges where they overlap, \[from, to\]. |  |
+| ` volume_mm3 ` | ` number \| null ` | Yes | The most volume they share at a sample, in mm³, worked out exactly from the bodies, or \`null\` with \`not\_measured\` (never an estimate). | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

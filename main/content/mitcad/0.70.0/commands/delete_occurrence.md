@@ -20,10 +20,10 @@ Components and occurrences \> Component commands and queries
 
 Deletes an occurrence (with its component when it was the last). Result: deleted (features); notices for the cut-scope exclusions it dropped. Its reference: model\_reference \{"command": "delete\_occurrence"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_occurrence" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_occurrence" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
 
 
 ### Upstream examples (not replay-verified)

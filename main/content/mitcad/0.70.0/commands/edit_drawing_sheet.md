@@ -20,19 +20,19 @@ Drawings in the design
 
 Changes a sheet's setup; what is given changes. Result: drawing, sheet. Its reference: model\_reference \{"command": "edit\_drawing\_sheet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_drawing_sheet" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` annotations ` | ` object ` | No | What the sheet works out by itself |
-| ` name ` | ` string ` | No | Its new name |
-| ` orientation ` | ` string ` | No | The sheet's orientation; enum: ` ["landscape", "portrait"] ` |
-| ` projection ` | ` string ` | No | The projection method (ISO 5456-2); enum: ` ["third_angle", "first_angle"] ` |
-| ` sheet ` | ` integer ` | No | The sheet, from 0; the first when left out; minimum: ` 0 ` |
-| ` size ` | ` string ` \| ` object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |
-| ` template ` | ` string \| object \| null ` | No | The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing\_templates query lists it, or "" or null for the simple title block |
-| ` title_block ` | ` object ` | No | The title block's fields: left out, a field stays; "" clears it |
-| ` units ` | ` string ` | No | The sheet's length unit by its symbol (mm, in); "" for the design's |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_drawing_sheet" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` annotations ` | ` object ` | No | What the sheet works out by itself |  |
+| ` name ` | ` string ` | No | Its new name |  |
+| ` orientation ` | ` string ` | No | The sheet's orientation | enum: ` ["landscape", "portrait"] ` |
+| ` projection ` | ` string ` | No | The projection method (ISO 5456-2) | enum: ` ["third_angle", "first_angle"] ` |
+| ` sheet ` | ` integer ` | No | The sheet, from 0; the first when left out | minimum: ` 0 ` |
+| ` size ` | ` string ` \| ` object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |  |
+| ` template ` | ` string \| object \| null ` | No | The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing\_templates query lists it, or "" or null for the simple title block |  |
+| ` title_block ` | ` object ` | No | The title block's fields: left out, a field stays; "" clears it |  |
+| ` units ` | ` string ` | No | The sheet's length unit by its symbol (mm, in); "" for the design's |  |
 
 
 ### Structure: ` annotations `

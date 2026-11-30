@@ -14,10 +14,10 @@
 
 Move a native view window to a numbered display.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` display ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` display ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -54,11 +54,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Move a native view window to a numbered display.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` display ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` display ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

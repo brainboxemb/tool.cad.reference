@@ -14,13 +14,13 @@
 
 Move placements, timeline features and bodies into a component in one undo step, all or nothing. Placements move first and take what they hold, then features, which take the bodies they made, then the bodies still elsewhere (a body transfer, which leaves its features behind). Anything already in the component is left alone.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array \| null ` | No | The bodies to move, by name. default: ` null ` |
-| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |
-| ` component_path ` | ` array \| null ` | No | The placement of that component to place them by, as occurrence ids from the top. default: ` null ` |
-| ` features ` | ` array \| null ` | No | The features to move, by id or name. |
-| ` occurrences ` | ` array \| null ` | No | The placements to move. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array \| null ` | No | The bodies to move, by name. | default: ` null ` |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |  |
+| ` component_path ` | ` array \| null ` | No | The placement of that component to place them by, as occurrence ids from the top. | default: ` null ` |
+| ` features ` | ` array \| null ` | No | The features to move, by id or name. |  |
+| ` occurrences ` | ` array \| null ` | No | The placements to move. |  |
 
 
 ### Structure: ` bodies `
@@ -165,13 +165,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.reparent\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that were transferred on their own. |
-| ` component ` | ` integer ` | Yes | The component they went to. minimum: ` 0 `; format: ` "uint64" ` |
-| ` features ` | ` array ` of (` string `) | Yes | The names of the features that moved. |
-| ` occurrences ` | ` array ` of (` integer `) | Yes | The occurrence ids that moved. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that were transferred on their own. |  |
+| ` component ` | ` integer ` | Yes | The component they went to. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` features ` | ` array ` of (` string `) | Yes | The names of the features that moved. |  |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | The occurrence ids that moved. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

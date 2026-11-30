@@ -14,9 +14,9 @@
 
 Show or hide the navigation bar. A window setting the app keeps, not saved with the design; the same optional flag as the other viewport toggles, under the key this command uses.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` visible ` | ` boolean ` | No | True shows the bar, false hides it; omitted toggles it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` visible ` | ` boolean ` | No | True shows the bar, false hides it; omitted toggles it. |  |
 
 
 ### Exact Input JSON Schema
@@ -43,11 +43,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.navigation\_bar\` answers: the flag it was given, and nothing when the call asked for a toggle.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` visible ` | ` boolean \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` visible ` | ` boolean \| null ` | No |  |  |
 
 
 ### Structure: ` param_warnings `

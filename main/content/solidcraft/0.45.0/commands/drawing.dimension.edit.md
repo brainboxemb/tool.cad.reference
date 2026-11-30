@@ -14,10 +14,10 @@
 
 What \`drawing.dimension.edit\` takes: the dimension, and what to change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimension ` | [` DrawingDimensionId `](#input-json-schema-type-drawingdimensionid) | Yes |  |
-| ` set ` | [` DimensionSet `](#input-json-schema-type-dimensionset) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimension ` | [` DrawingDimensionId `](#input-json-schema-type-drawingdimensionid) | Yes |  |  |
+| ` set ` | [` DimensionSet `](#input-json-schema-type-dimensionset) | Yes |  |  |
 
 
 ### Referenced types
@@ -28,18 +28,18 @@ What \`drawing.dimension.edit\` takes: the dimension, and what to change.
 
 What \`drawing.dimension.edit\` changes, each only when given. What a dimension measures isn't one of them: to measure something else, add a new one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` decimals ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
-| ` diameter ` | ` boolean ` | No | A radial dimension's: its diameter, or its radius. |
-| ` direction ` | ` not specified ` | No | A linear, length or chain dimension's. |
-| ` line_through_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A drag: a point the dimension line passes through, as \`text\_to\_mm\`. It sets \`offset\_mm\`, or a radial one's \`text\`, which turns with its leader. |
-| ` offset_mm ` | ` number ` | No | format: ` "double" ` |
-| ` other_side ` | ` boolean ` | No | An angle's: π minus the smaller angle. |
-| ` override_text ` | ` string \| null ` | No | Text shown instead of the number, or \`null\` to show the number again. |
-| ` reading ` | ` string ` | No |  |
-| ` text ` | ` any ` | No |  |
-| ` text_to_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A drag: where the text's centre goes, in paper mm from the sheet's lower-left corner. It sets \`offset\_mm\` and \`text\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` decimals ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` diameter ` | ` boolean ` | No | A radial dimension's: its diameter, or its radius. |  |
+| ` direction ` | ` not specified ` | No | A linear, length or chain dimension's. |  |
+| ` line_through_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A drag: a point the dimension line passes through, as \`text\_to\_mm\`. It sets \`offset\_mm\`, or a radial one's \`text\`, which turns with its leader. |  |
+| ` offset_mm ` | ` number ` | No |  | format: ` "double" ` |
+| ` other_side ` | ` boolean ` | No | An angle's: π minus the smaller angle. |  |
+| ` override_text ` | ` string \| null ` | No | Text shown instead of the number, or \`null\` to show the number again. |  |
+| ` reading ` | ` string ` | No |  |  |
+| ` text ` | ` any ` | No |  |  |
+| ` text_to_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A drag: where the text's centre goes, in paper mm from the sheet's lower-left corner. It sets \`offset\_mm\` and \`text\`. |  |
 
 
 #### Input JSON Schema type DrawingDimensionId
@@ -179,11 +179,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.dimension.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
-| ` dimension ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |  |
+| ` dimension ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` changed `

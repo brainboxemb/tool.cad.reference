@@ -20,11 +20,11 @@ Comments
 
 Removes an image from a comment or one of its replies; its id is not given again. Its reference: model\_reference \{"command": "remove\_comment\_attachment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "remove_comment_attachment" ` | Yes |  |
-| ` comment ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
-| ` id ` | ` string ` | Yes | The image (A2), as the comments query lists it; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "remove_comment_attachment" ` | Yes |  |  |
+| ` comment ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
+| ` id ` | ` string ` | Yes | The image (A2), as the comments query lists it | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

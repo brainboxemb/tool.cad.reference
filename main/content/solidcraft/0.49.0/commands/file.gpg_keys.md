@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 \`file.gpg\_keys\`'s reply: the GnuPG keys a save can sign with.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` available ` | ` boolean ` | Yes | Whether GnuPG was found on this computer. |
-| ` keys ` | ` array ` of ([` GpgKeyInfo `](#output-json-schema-type-gpgkeyinfo)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` available ` | ` boolean ` | Yes | Whether GnuPG was found on this computer. |  |
+| ` keys ` | ` array ` of ([` GpgKeyInfo `](#output-json-schema-type-gpgkeyinfo)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` keys `
@@ -52,13 +52,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One GnuPG secret key, as \`file.gpg\_keys\` lists it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fingerprint ` | ` string ` | Yes | The primary key's fingerprint, uppercase hex. |
-| ` key_id ` | ` string ` | Yes | The primary key's long key id. |
-| ` on_card ` | ` boolean ` | Yes | The secret key lives on an OpenPGP smartcard. |
-| ` user_id ` | ` string ` | Yes | The primary user id. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fingerprint ` | ` string ` | Yes | The primary key's fingerprint, uppercase hex. |  |
+| ` key_id ` | ` string ` | Yes | The primary key's long key id. |  |
+| ` on_card ` | ` boolean ` | Yes | The secret key lives on an OpenPGP smartcard. |  |
+| ` user_id ` | ` string ` | Yes | The primary user id. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

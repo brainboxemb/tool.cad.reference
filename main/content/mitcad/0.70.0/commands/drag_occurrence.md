@@ -20,12 +20,12 @@ Joints \> Commands and queries
 
 Drags an occurrence as far as its joints let it. Result: what moved and the joints' values. Its reference: model\_reference \{"command": "drag\_occurrence"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "drag_occurrence" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: a path from the root ("O1/O3", "Hinge:1/Arm:1") or a uid or name |
-| ` target ` | ` array ` of (` number `) | Yes | Where the point is dragged to: \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array ` of (` number `) | No | The point dragged, on the occurrence; its origin when left out: \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "drag_occurrence" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: a path from the root ("O1/O3", "Hinge:1/Arm:1") or a uid or name |  |
+| ` target ` | ` array ` of (` number `) | Yes | Where the point is dragged to: \[x, y, z\] in mm | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | No | The point dragged, on the occurrence; its origin when left out: \[x, y, z\] in mm | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` point `

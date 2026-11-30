@@ -14,11 +14,11 @@
 
 Rename a body, or several bodies with one name (numbered after the first); the features that use them follow. A placed copy's name means the body it shows. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other body may have it. |
-| ` bodies ` | [` BodyNames `](#input-json-schema-type-bodynames) | No | Several bodies renamed together, in place of \`body\` (#12341). |
-| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other body may have it. |  |
+| ` bodies ` | [` BodyNames `](#input-json-schema-type-bodynames) | No | Several bodies renamed together, in place of \`body\` (#12341). |  |
+| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | No |  |  |
 
 
 ### Referenced types
@@ -110,12 +110,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`body.rename\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name before (the body a placed copy's name shows); with \`bodies\`, the first one's. |
-| ` name ` | ` string ` | Yes | Its name now, without surrounding spaces. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` renamed ` | ` array ` of ([` RenamedBody `](#output-json-schema-type-renamedbody)) | No | With \`bodies\`: each body's name before and after, in the order given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name before (the body a placed copy's name shows); with \`bodies\`, the first one's. |  |
+| ` name ` | ` string ` | Yes | Its name now, without surrounding spaces. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` renamed ` | ` array ` of ([` RenamedBody `](#output-json-schema-type-renamedbody)) | No | With \`bodies\`: each body's name before and after, in the order given. |  |
 
 
 ### Structure: ` param_warnings `
@@ -134,10 +134,10 @@ What \`body.rename\` returns.
 
 One body \`body.rename\` renamed with \`bodies\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | Its name before. |
-| ` name ` | ` string ` | Yes | Its name now. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | Its name before. |  |
+| ` name ` | ` string ` | Yes | Its name now. |  |
 
 
 ### Exact Output JSON Schema

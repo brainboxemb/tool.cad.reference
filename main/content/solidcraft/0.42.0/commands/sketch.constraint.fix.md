@@ -14,12 +14,12 @@
 
 Fix points and curves where they are, or release them (a curve keeps its radius too; the origin and projected geometry are left as they are; a point placed by parameter expressions is released where they come to now, as plain numbers).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | Points and curves (ids): one, or a list of up to 10000. \`entity\` or \`entities\` must name at least one. |
-| ` entity ` | ` string \| null ` | No | One point or curve (an id). Goes first among \`entities\`. default: ` null ` |
-| ` fixed ` | ` boolean \| null ` | No | \`true\` fixes them all, \`false\` releases them all. Default: fix them, unless all are fixed already, then release them. default: ` null ` |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | Points and curves (ids): one, or a list of up to 10000. \`entity\` or \`entities\` must name at least one. |  |
+| ` entity ` | ` string \| null ` | No | One point or curve (an id). Goes first among \`entities\`. | default: ` null ` |
+| ` fixed ` | ` boolean \| null ` | No | \`true\` fixes them all, \`false\` releases them all. Default: fix them, unless all are fixed already, then release them. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` entities `
@@ -152,11 +152,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.fix\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` result ` | [` FixOutcome `](#output-json-schema-type-fixoutcome) | Yes | What the call did. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` result ` | [` FixOutcome `](#output-json-schema-type-fixoutcome) | Yes | What the call did. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -171,10 +171,10 @@ What \`sketch.constraint.fix\` returns.
 
 What a Fix call did to the entities.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many points and curves changed; those already as asked, the origin and projected geometry are not counted. A point placed by parameter expressions is released as plain numbers at its current place. minimum: ` 0 `; format: ` "uint" ` |
-| ` fixed ` | ` boolean ` | Yes | Whether they are fixed now (\`false\`: released). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` integer ` | Yes | How many points and curves changed; those already as asked, the origin and projected geometry are not counted. A point placed by parameter expressions is released as plain numbers at its current place. | minimum: ` 0 `; format: ` "uint" ` |
+| ` fixed ` | ` boolean ` | Yes | Whether they are fixed now (\`false\`: released). |  |
 
 
 ### Exact Output JSON Schema

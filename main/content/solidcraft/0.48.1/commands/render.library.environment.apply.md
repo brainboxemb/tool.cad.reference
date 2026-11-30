@@ -14,15 +14,15 @@
 
 Save a built-in HDR environment (a library \`HDR-…\`) in a CPU raytrace or GPU path setup, in one undo step. The image's original bytes are checked against their hash and kept in the design, so it reopens without the library. The setup's existing environment is replaced only with \`replace\_environment\`. An HDR that carries the sun cannot be used beside an analytic sun.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes | The HDR, as \`render.library.list\` gives its id (\`HDR-…\`). pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` name ` | ` string ` | Yes | The render setup, saved or new: trimmed, 1 to 128 bytes, without control characters. |
-| ` intensity ` | ` number ` | No | The environment's brightness, linear: 0 to 64 for a CPU setup, 0 to 100 for a GPU one. Default: 1. default: ` 1.0 `; minimum: ` 0.0 `; maximum: ` 100.0 `; format: ` "double" ` |
-| ` replace_environment ` | ` boolean ` | No | Replace an environment the setup already has: an HDR, a sky or a constant one. Without it, such a setup is refused. Default: false. default: ` false ` |
-| ` rotation_rad ` | ` number ` | No | The image's rotation as authored, in radians: finite, within ±1000000. The reply gives the rotation the renderers use, which has the image's origin offset by π. Default: 0. default: ` 0.0 `; minimum: ` -1000000.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
-| ` samples ` | ` integer ` | No | A CPU setup's samples per lighting estimate: 1, 4, 16 or 64. A GPU setup reads it and ignores it. Default: 16. default: ` 16 `; minimum: ` 0 `; format: ` "uint32" ` |
-| ` set ` | ` object ` | No | Changes to the setup before the HDR is added, as \`render.settings.set\` takes them: an object of at most 15 of the setup's fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | The HDR, as \`render.library.list\` gives its id (\`HDR-…\`). | pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` name ` | ` string ` | Yes | The render setup, saved or new: trimmed, 1 to 128 bytes, without control characters. |  |
+| ` intensity ` | ` number ` | No | The environment's brightness, linear: 0 to 64 for a CPU setup, 0 to 100 for a GPU one. Default: 1. | default: ` 1.0 `; minimum: ` 0.0 `; maximum: ` 100.0 `; format: ` "double" ` |
+| ` replace_environment ` | ` boolean ` | No | Replace an environment the setup already has: an HDR, a sky or a constant one. Without it, such a setup is refused. Default: false. | default: ` false ` |
+| ` rotation_rad ` | ` number ` | No | The image's rotation as authored, in radians: finite, within ±1000000. The reply gives the rotation the renderers use, which has the image's origin offset by π. Default: 0. | default: ` 0.0 `; minimum: ` -1000000.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
+| ` samples ` | ` integer ` | No | A CPU setup's samples per lighting estimate: 1, 4, 16 or 64. A GPU setup reads it and ignores it. Default: 16. | default: ` 16 `; minimum: ` 0 `; format: ` "uint32" ` |
+| ` set ` | ` object ` | No | Changes to the setup before the HDR is added, as \`render.settings.set\` takes them: an object of at most 15 of the setup's fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -128,19 +128,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.environment.apply\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` author_rotation_rad ` | ` number ` | Yes | The rotation as given, in radians. format: ` "double" ` |
-| ` id ` | ` string ` | Yes | The HDR's id. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` native_rotation_rad ` | ` number ` | Yes | The rotation the setup keeps: the authored one plus \`orientation\_offset\_rad\`, within 0 to 2π. format: ` "double" ` |
-| ` orientation_offset_rad ` | ` number ` | Yes | Always π: where the image's origin sits in the renderers. format: ` "double" ` |
-| ` resource ` | ` string ` | Yes | The image's SHA-256 in hex, the id the design keeps its bytes under. |
-| ` self_contained ` | ` boolean ` | Yes | Always true: the design keeps the image's bytes. |
-| ` setup ` | ` object ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` source_sha256 ` | ` string ` | Yes | The SHA-256 the library records for the image, in hex: the same as \`resource\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` author_rotation_rad ` | ` number ` | Yes | The rotation as given, in radians. | format: ` "double" ` |
+| ` id ` | ` string ` | Yes | The HDR's id. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` native_rotation_rad ` | ` number ` | Yes | The rotation the setup keeps: the authored one plus \`orientation\_offset\_rad\`, within 0 to 2π. | format: ` "double" ` |
+| ` orientation_offset_rad ` | ` number ` | Yes | Always π: where the image's origin sits in the renderers. | format: ` "double" ` |
+| ` resource ` | ` string ` | Yes | The image's SHA-256 in hex, the id the design keeps its bytes under. |  |
+| ` self_contained ` | ` boolean ` | Yes | Always true: the design keeps the image's bytes. |  |
+| ` setup ` | ` object ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` source_sha256 ` | ` string ` | Yes | The SHA-256 the library records for the image, in hex: the same as \`resource\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

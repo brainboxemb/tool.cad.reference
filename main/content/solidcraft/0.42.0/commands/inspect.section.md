@@ -14,14 +14,14 @@ Section Analysis
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | World coordinate on a named plane's normal axis; mutually exclusive with offset. |
-| ` clear ` | ` boolean \| null ` | No |  |
-| ` flip ` | ` boolean \| null ` | No |  |
-| ` hatch ` | ` boolean \| null ` | No |  |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Signed distance along the original plane normal, in design units or an expression. |
-| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | Required unless clearing. XY/XZ/YZ, construction name/id, or \{origin?,normal\}. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | World coordinate on a named plane's normal axis; mutually exclusive with offset. |  |
+| ` clear ` | ` boolean \| null ` | No |  |  |
+| ` flip ` | ` boolean \| null ` | No |  |  |
+| ` hatch ` | ` boolean \| null ` | No |  |  |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Signed distance along the original plane normal, in design units or an expression. |  |
+| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | Required unless clearing. XY/XZ/YZ, construction name/id, or \{origin?,normal\}. |  |
 
 
 ### Structure: ` at `
@@ -245,10 +245,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` section ` | [` Section `](#output-json-schema-type-section) \| ` null ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` section ` | [` Section `](#output-json-schema-type-section) \| ` null ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `
@@ -268,13 +268,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` hatch ` | ` boolean ` | Yes |  |
-| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` at ` | ` number \| null ` | No | format: ` "double" ` |
-| ` axis ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` hatch ` | ` boolean ` | Yes |  |  |
+| ` normal ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` number \| null ` | No |  | format: ` "double" ` |
+| ` axis ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

@@ -20,9 +20,9 @@ Center of Mass
 
 Deletes the Center of Mass marker. Its reference: model\_reference \{"command": "delete\_center\_of\_mass"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_center_of_mass" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_center_of_mass" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,11 +14,11 @@
 
 Let one occurrence count as another bill of materials type in every bill of materials, in place of its component's, or as its component again. An occurrence inside a subassembly belongs to its definition, so the type holds wherever the subassembly is placed. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bom_type ` | ` string ` \| ` null ` | Yes | The type it counts as, or \`same\_as\_component\` (or null) for its component's. |
-| ` occurrence ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The occurrence: its id, or its name. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | Its placement, checked when given: the occurrence ids from the design down to it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bom_type ` | ` string ` \| ` null ` | Yes | The type it counts as, or \`same\_as\_component\` (or null) for its component's. |  |
+| ` occurrence ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The occurrence: its id, or its name. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | Its placement, checked when given: the occurrence ids from the design down to it. |  |
 
 
 ### Structure: ` bom_type `
@@ -113,14 +113,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`occurrence.bom\_type\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bom_type ` | ` string ` | Yes | Its own type now, or \`same\_as\_component\`. |
-| ` changed ` | ` boolean ` | Yes | Whether this call changed it (an undo step). |
-| ` effective ` | ` string ` | Yes | The type it counts as: its own, else its component's. |
-| ` occurrence ` | ` integer ` | Yes | The occurrence's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bom_type ` | ` string ` | Yes | Its own type now, or \`same\_as\_component\`. |  |
+| ` changed ` | ` boolean ` | Yes | Whether this call changed it (an undo step). |  |
+| ` effective ` | ` string ` | Yes | The type it counts as: its own, else its component's. |  |
+| ` occurrence ` | ` integer ` | Yes | The occurrence's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

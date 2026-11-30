@@ -20,11 +20,11 @@ Sketch commands
 
 Removes duplicate and overlapping projected curves. Its reference: model\_reference \{"command": "sketch.clean\_up\_projections"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.clean_up_projections" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` merge ` | ` boolean ` | No | Also lines on or overlapping a collinear one; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.clean_up_projections" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` merge ` | ` boolean ` | No | Also lines on or overlapping a collinear one | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

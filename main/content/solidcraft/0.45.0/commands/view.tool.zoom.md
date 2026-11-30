@@ -14,9 +14,9 @@
 
 Latch or release the viewport's Zoom tool. With no flag, the UI toggles it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` on ` | ` boolean ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` on ` | ` boolean ` | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -42,9 +42,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Latch or release the viewport's Zoom tool. With no flag, the UI toggles it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` on ` | ` boolean ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` on ` | ` boolean ` | No |  |  |
 
 
 ### Exact Output JSON Schema

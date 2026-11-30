@@ -20,11 +20,11 @@ Comments
 
 Changes a comment's text. Result: changed. Its reference: model\_reference \{"command": "edit\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
-| ` text ` | ` string ` | Yes | Its new text |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
+| ` text ` | ` string ` | Yes | Its new text |  |
 
 
 ### Upstream examples (not replay-verified)

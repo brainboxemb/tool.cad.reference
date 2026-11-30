@@ -20,12 +20,12 @@ Material properties
 
 Adds a material of each of several entries of the bundled material dataset, one undo step; a name there already is skipped. Result: added, skipped. Its reference: model\_reference \{"command": "create\_dataset\_materials"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "create_dataset_materials" ` | Yes |  |
-| ` entries ` | ` array ` of (` string `) | Yes | The entries' ids (wood/walnut, panel/plywood\_pine); minItems: ` 1 ` |
-| ` library ` | ` string ` | No | user or project: into that library; the design when left out; enum: ` ["user", "project"] ` |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "create_dataset_materials" ` | Yes |  |  |
+| ` entries ` | ` array ` of (` string `) | Yes | The entries' ids (wood/walnut, panel/plywood\_pine) | minItems: ` 1 ` |
+| ` library ` | ` string ` | No | user or project: into that library; the design when left out | enum: ` ["user", "project"] ` |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
 
 
 ### Structure: ` entries `

@@ -14,9 +14,9 @@
 
 Give a component the next colour of the Component Colors palette (\`component.cycle\_color\`). The colour is shared by every instance of the component and is separate from its appearances.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |  |
 
 
 ### Referenced types
@@ -64,11 +64,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.cycle\_color\` returns: the component it changed and the colour it has now.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` array ` of (` integer `) | Yes | Its identification colour now, as red, green and blue. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` array ` of (` integer `) | Yes | Its identification colour now, as red, green and blue. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` color `

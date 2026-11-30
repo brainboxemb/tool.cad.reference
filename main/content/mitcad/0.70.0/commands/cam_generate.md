@@ -20,10 +20,10 @@ CAM: setups, operations and machines
 
 Computes the toolpaths of a setup (every setup when left out) and records each operation's fingerprint. Result: setups (each with its operations' state, cut\_length, duration, moves and error, and the machine check's findings). Its reference: model\_reference \{"command": "cam\_generate"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_generate" ` | Yes |  |
-| ` setup ` | ` integer \| string ` | No | The setup; every setup when left out: its id (a number) or its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_generate" ` | Yes |  |  |
+| ` setup ` | ` integer \| string ` | No | The setup; every setup when left out: its id (a number) or its name |  |
 
 
 ### Upstream examples (not replay-verified)

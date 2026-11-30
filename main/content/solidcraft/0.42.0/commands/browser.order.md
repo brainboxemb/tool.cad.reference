@@ -14,11 +14,11 @@
 
 Set the display order of a Browser folder. An item that sits in a group belongs to the group's list only. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` folder ` | [` OrderFolder `](#input-json-schema-type-orderfolder) | Yes |  |
-| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` order ` | [` OrderEntries `](#input-json-schema-type-orderentries) | No | The display order: item keys (strings) and top-level group ids (numbers); for \`components\`, the ids of the components placed in it. Empty or left out: the folder goes back to its default order. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` folder ` | [` OrderFolder `](#input-json-schema-type-orderfolder) | Yes |  |  |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` order ` | [` OrderEntries `](#input-json-schema-type-orderentries) | No | The display order: item keys (strings) and top-level group ids (numbers); for \`components\`, the ids of the components placed in it. Empty or left out: the folder goes back to its default order. |  |
 
 
 ### Referenced types
@@ -111,9 +111,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.order\` returns: nothing but the warnings.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Removes relations, dimensions, curves and points. Its reference: model\_reference \{"command": "sketch3d.remove"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.remove" ` | Yes |  |
-| ` items ` | ` array ` of (` string `) | Yes | p\<n\>, c\<n\>, k\<n\> |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` dependents ` | ` boolean ` | No | Also what uses a listed point; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.remove" ` | Yes |  |  |
+| ` items ` | ` array ` of (` string `) | Yes | p\<n\>, c\<n\>, k\<n\> |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` dependents ` | ` boolean ` | No | Also what uses a listed point | default: ` false ` |
 
 
 ### Structure: ` items `

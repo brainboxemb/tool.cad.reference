@@ -14,10 +14,10 @@
 
 Work out a built-in profile's section: its area, centroid and second moments, about axes through the centroid, parallel to the profile's x and y.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | Yes | The profile, as \`frame.profile.list\` describes the kinds. |
-| ` density ` | [` Density `](#input-json-schema-type-density) \| ` null ` | No | The material's density, which adds \`mass\_per\_m\`. Default: none, and no \`mass\_per\_m\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | Yes | The profile, as \`frame.profile.list\` describes the kinds. |  |
+| ` density ` | [` Density `](#input-json-schema-type-density) \| ` null ` | No | The material's density, which adds \`mass\_per\_m\`. Default: none, and no \`mass\_per\_m\`. |  |
 
 
 ### Structure: ` density `
@@ -700,20 +700,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`frame.profile.properties\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | The section's area, mm². format: ` "double" ` |
-| ` centroid ` | ` array ` of (` number `) | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` height ` | ` number ` | Yes | The bounding box's height, mm. format: ` "double" ` |
-| ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴. format: ` "double" ` |
-| ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴. format: ` "double" ` |
-| ` iyy ` | ` number ` | Yes | ∫ x² dA about the centroid: bending about the y axis, mm⁴. format: ` "double" ` |
-| ` profile ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | The profile with every default filled in. |
-| ` width ` | ` number ` | Yes | The bounding box's width, mm. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` mass_per_m ` | ` number \| null ` | No | With a \`density\`: the mass of a metre of the profile, kg/m. format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` size ` | ` string \| null ` | No | The standard size it is, by name, when it was given as one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area ` | ` number ` | Yes | The section's area, mm². | format: ` "double" ` |
+| ` centroid ` | ` array ` of (` number `) | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` height ` | ` number ` | Yes | The bounding box's height, mm. | format: ` "double" ` |
+| ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴. | format: ` "double" ` |
+| ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴. | format: ` "double" ` |
+| ` iyy ` | ` number ` | Yes | ∫ x² dA about the centroid: bending about the y axis, mm⁴. | format: ` "double" ` |
+| ` profile ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | The profile with every default filled in. |  |
+| ` width ` | ` number ` | Yes | The bounding box's width, mm. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` mass_per_m ` | ` number \| null ` | No | With a \`density\`: the mass of a metre of the profile, kg/m. | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` size ` | ` string \| null ` | No | The standard size it is, by name, when it was given as one. |  |
 
 
 ### Structure: ` centroid `

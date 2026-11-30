@@ -14,24 +14,24 @@
 
 Add a snap fit: a cantilever arm standing on a face with a catch at its tip, which clips into another part. It joins the body it stands on, or makes a body of its own. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` catch_depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the catch sticks out of the arm, at least 0.01 mm. |
-| ` catch_length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The catch's length along the arm, at the arm's tip: at least 0.01 mm and shorter than \`length\`. |
-| ` hook ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The direction the catch sticks out of the arm: across \`direction\`, not zero. |
-| ` length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The arm's length out of the face, at least 0.01 mm. |
-| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point in mm on the face the feature stands on: \[x, y, z\] or \{"x", "y", "z"\}. |
-| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The arm's thickness, along \`hook\`, at least 0.01 mm. |
-| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The arm's width, across \`hook\`, at least 0.01 mm. |
-| ` base_height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far the arm's base reaches below the face, into the wall, at least 0.01 mm. Default: none, the arm starts at the face. |
-| ` body ` | ` string \| null ` | No | The body it stands on, by name. Default: the body at \`position\`. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` direction ` | [` Point3 `](#input-json-schema-type-point3) | No | The direction the feature stands out of the face, not zero. Default: square out of the face at \`position\`, which must then be planar. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` new_body ` | ` boolean \| null ` | No | True: the snap fit is a body of its own instead of joining the body. Default: false. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` catch_depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the catch sticks out of the arm, at least 0.01 mm. |  |
+| ` catch_length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The catch's length along the arm, at the arm's tip: at least 0.01 mm and shorter than \`length\`. |  |
+| ` hook ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The direction the catch sticks out of the arm: across \`direction\`, not zero. |  |
+| ` length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The arm's length out of the face, at least 0.01 mm. |  |
+| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point in mm on the face the feature stands on: \[x, y, z\] or \{"x", "y", "z"\}. |  |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The arm's thickness, along \`hook\`, at least 0.01 mm. |  |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The arm's width, across \`hook\`, at least 0.01 mm. |  |
+| ` base_height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far the arm's base reaches below the face, into the wall, at least 0.01 mm. Default: none, the arm starts at the face. |  |
+| ` body ` | ` string \| null ` | No | The body it stands on, by name. Default: the body at \`position\`. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` direction ` | [` Point3 `](#input-json-schema-type-point3) | No | The direction the feature stands out of the face, not zero. Default: square out of the face at \`position\`, which must then be planar. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` new_body ` | ` boolean \| null ` | No | True: the snap fit is a body of its own instead of joining the body. Default: false. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |  |
 
 
 ### Structure: ` base_height `
@@ -313,19 +313,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -361,12 +361,12 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -375,12 +375,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

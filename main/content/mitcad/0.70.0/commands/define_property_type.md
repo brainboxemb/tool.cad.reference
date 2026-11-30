@@ -20,15 +20,15 @@ Properties
 
 Defines an own property type. Result: name. Its reference: model\_reference \{"command": "define\_property\_type"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` base ` | ` string ` | Yes | The standard type it is based on; enum: ` ["text", "integer", "number", "length", "area", "volume", "mass", "angle", "boolean", "date"] ` |
-| ` cmd ` | ` "define_property_type" ` | Yes |  |
-| ` name ` | ` string ` | Yes | Its name: not a standard type's |
-| ` default ` | ` number \| string \| boolean ` | No | Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own ("1.2 m", "500 g") |
-| ` description ` | ` string ` | No | Its description; default: ` "" ` |
-| ` unit ` | ` string ` | No | A quantity's shown unit (m, deg, g); a number's label |
-| ` values ` | ` array ` of (` number \| string \| boolean `) | No | The allowed values; a property of the type is then a choice |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` base ` | ` string ` | Yes | The standard type it is based on | enum: ` ["text", "integer", "number", "length", "area", "volume", "mass", "angle", "boolean", "date"] ` |
+| ` cmd ` | ` "define_property_type" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | Its name: not a standard type's |  |
+| ` default ` | ` number \| string \| boolean ` | No | Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own ("1.2 m", "500 g") |  |
+| ` description ` | ` string ` | No | Its description | default: ` "" ` |
+| ` unit ` | ` string ` | No | A quantity's shown unit (m, deg, g); a number's label |  |
+| ` values ` | ` array ` of (` number \| string \| boolean `) | No | The allowed values; a property of the type is then a choice |  |
 
 
 ### Structure: ` values `

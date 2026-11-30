@@ -20,12 +20,12 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Deletes cage faces; the cage opens there. Result: removed\_faces, removed\_vertices. Its reference: model\_reference \{"command": "form.delete\_faces"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "form.delete_faces" ` | Yes |  |
-| ` faces ` | ` array ` of (` integer `) | Yes | The faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "form.delete_faces" ` | Yes |  |  |
+| ` faces ` | ` array ` of (` integer `) | Yes | The faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
 
 
 ### Structure: ` faces `

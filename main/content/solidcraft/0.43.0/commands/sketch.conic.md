@@ -14,14 +14,14 @@
 
 Draw a conic curve from its two ends and the apex where the tangents there meet.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` apex ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The apex, where the tangents at both ends meet: a point, not the start or end. |
-| ` end ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The conic's end: a point, not the start. |
-| ` start ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The conic's start: a point. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
-| ` rho ` | [` Rho `](#input-json-schema-type-rho) \| ` null ` | No | How full the curve is. Default: 0.5 (a parabola). |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` apex ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The apex, where the tangents at both ends meet: a point, not the start or end. |  |
+| ` end ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The conic's end: a point, not the start. |  |
+| ` start ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The conic's start: a point. |  |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. | default: ` null ` |
+| ` rho ` | [` Rho `](#input-json-schema-type-rho) \| ` null ` | No | How full the curve is. Default: 0.5 (a parabola). |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` rho `
@@ -351,13 +351,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

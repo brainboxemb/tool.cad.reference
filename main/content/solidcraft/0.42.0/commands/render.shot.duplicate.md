@@ -14,11 +14,11 @@
 
 Duplicate, rename or remove a saved render shot (a named render setup) in one undo step. The resources it uses, the camera in the view, captured render results and the design's engineering data stay as they are.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The saved shot's exact name. |
-| ` new_name ` | ` string \| null ` | No | The name for the copy or the renamed shot: 1 to 128 bytes, without spaces at either end or control characters, and not in use. A name in use is refused, never replaced. Duplicate and rename need it; remove refuses it. A design holds at most 32 shots. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The saved shot's exact name. |  |
+| ` new_name ` | ` string \| null ` | No | The name for the copy or the renamed shot: 1 to 128 bytes, without spaces at either end or control characters, and not in use. A name in use is refused, never replaced. Duplicate and rename need it; remove refuses it. A design holds at most 32 shots. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -63,16 +63,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.shot.duplicate\`, \`render.shot.rename\` and \`render.shot.remove\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` camera_navigation_unchanged ` | ` boolean ` | Yes | Always true: the camera in the view doesn't move. |
-| ` captured_jobs_unchanged ` | ` boolean ` | Yes | Always true: captured render results are kept. |
-| ` engineering_properties_unchanged ` | ` boolean ` | Yes | Always true: the design's engineering data doesn't change. |
-| ` name ` | ` string \| null ` | Yes | The copy's or the renamed shot's name; \`null\` after a removal. |
-| ` operation ` | [` ShotOperation `](#output-json-schema-type-shotoperation) | Yes |  |
-| ` resources_preserved ` | ` boolean ` | Yes | Always true: the resources the shot uses are kept. |
-| ` source ` | ` string ` | Yes | The shot's name before the change. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` camera_navigation_unchanged ` | ` boolean ` | Yes | Always true: the camera in the view doesn't move. |  |
+| ` captured_jobs_unchanged ` | ` boolean ` | Yes | Always true: captured render results are kept. |  |
+| ` engineering_properties_unchanged ` | ` boolean ` | Yes | Always true: the design's engineering data doesn't change. |  |
+| ` name ` | ` string \| null ` | Yes | The copy's or the renamed shot's name; \`null\` after a removal. |  |
+| ` operation ` | [` ShotOperation `](#output-json-schema-type-shotoperation) | Yes |  |  |
+| ` resources_preserved ` | ` boolean ` | Yes | Always true: the resources the shot uses are kept. |  |
+| ` source ` | ` string ` | Yes | The shot's name before the change. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,14 +14,14 @@
 
 Add a user parameter: a named number with a unit, or a named text. Features, sketches and other parameters can use it by name. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The new parameter's name: a letter or \`\_\`, then letters, digits or \`\_\`; not a unit's, function's or constant's name, nor another parameter's. minLength: ` 1 ` |
-| ` comment ` | ` string \| null ` | No | A note to show with it. default: ` null ` |
-| ` expression ` | ` number \| string \| null ` | No | The value: a number, or an expression as text (\`25 mm\`, \`W / 2\`). For a text parameter, its text; quotes round it are optional. default: ` null ` |
-| ` favorite ` | ` boolean \| null ` | No | List it with the favourites, first. Default: false. default: ` null ` |
-| ` unit ` | ` string \| null ` | No | The unit: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (no unit) or \`text\` (a text parameter, whose expression is its text). Default: the expression's own unit, a length in the design's units. default: ` null ` |
-| ` value ` | ` number \| string \| null ` | No | Another name for \`expression\`, read when \`expression\` isn't a number or text. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The new parameter's name: a letter or \`\_\`, then letters, digits or \`\_\`; not a unit's, function's or constant's name, nor another parameter's. | minLength: ` 1 ` |
+| ` comment ` | ` string \| null ` | No | A note to show with it. | default: ` null ` |
+| ` expression ` | ` number \| string \| null ` | No | The value: a number, or an expression as text (\`25 mm\`, \`W / 2\`). For a text parameter, its text; quotes round it are optional. | default: ` null ` |
+| ` favorite ` | ` boolean \| null ` | No | List it with the favourites, first. Default: false. | default: ` null ` |
+| ` unit ` | ` string \| null ` | No | The unit: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (no unit) or \`text\` (a text parameter, whose expression is its text). Default: the expression's own unit, a length in the design's units. | default: ` null ` |
+| ` value ` | ` number \| string \| null ` | No | Another name for \`expression\`, read when \`expression\` isn't a number or text. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -122,11 +122,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.add\` returns: the new parameter.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

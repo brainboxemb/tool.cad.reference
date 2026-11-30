@@ -20,11 +20,11 @@ Commands \> Visibility and display \> Transparent bodies and occurrences
 
 Draws a body see-through or opaque. Its reference: model\_reference \{"command": "set\_body\_transparent"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_body_transparent" ` | Yes |  |
-| ` transparent ` | ` boolean ` | Yes | See-through or opaque |
-| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_body_transparent" ` | Yes |  |  |
+| ` transparent ` | ` boolean ` | Yes | See-through or opaque |  |
+| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

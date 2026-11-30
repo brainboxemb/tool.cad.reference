@@ -14,11 +14,11 @@
 
 What \`drawing.image.add\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` file ` | ` string ` | Yes | The PNG or JPEG file to read. Its bytes are saved in the design and its path isn't. |
-| ` rect_mm ` | ` array ` of (` number `) | Yes | Where it sits, \`\[x0, y0, x1, y1\]\` in millimetres from the sheet's lower-left corner. minItems: ` 4 `; maxItems: ` 4 ` |
-| ` sheet ` | ` string ` | Yes | The sheet it goes on, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` file ` | ` string ` | Yes | The PNG or JPEG file to read. Its bytes are saved in the design and its path isn't. |  |
+| ` rect_mm ` | ` array ` of (` number `) | Yes | Where it sits, \`\[x0, y0, x1, y1\]\` in millimetres from the sheet's lower-left corner. | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` sheet ` | ` string ` | Yes | The sheet it goes on, by id or name. |  |
 
 
 ### Structure: ` rect_mm `
@@ -68,13 +68,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.image.add\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` format ` | ` string ` | Yes | \`png\` or \`jpeg\`. |
-| ` image ` | ` string ` | Yes | The placement's id. |
-| ` pixels ` | ` array ` of (` integer `) | Yes | Its width and height in pixels. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` format ` | ` string ` | Yes | \`png\` or \`jpeg\`. |  |
+| ` image ` | ` string ` | Yes | The placement's id. |  |
+| ` pixels ` | ` array ` of (` integer `) | Yes | Its width and height in pixels. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

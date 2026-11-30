@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Moves a feature to another timeline position; refused when it would come before what it depends on. Its reference: model\_reference \{"command": "reorder\_feature"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reorder_feature" ` | Yes |  |
-| ` index ` | ` integer ` | Yes | Its new position (the number of features before it); minimum: ` 0 ` |
-| ` uid ` | ` string ` | Yes | The feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reorder_feature" ` | Yes |  |  |
+| ` index ` | ` integer ` | Yes | Its new position (the number of features before it) | minimum: ` 0 ` |
+| ` uid ` | ` string ` | Yes | The feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

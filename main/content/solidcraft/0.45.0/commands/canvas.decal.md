@@ -14,21 +14,21 @@
 
 Put an image on a planar face of the model, like a sticker, kept in the design and written to a URDF export as a textured visual of its component's link. Give the image as \`path\` or as base64 \`data\`; PNG, JPEG and SVG are taken, up to 16 MiB, an SVG drawn into a PNG. The image goes into the active component. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` face ` | [` DecalFace `](#input-json-schema-type-decalface) | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |
-| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. default: ` null `; format: ` "double" ` |
-| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point. |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the face's plane, in mm. Default: \`at\`, or the picked point. |
-| ` data ` | ` string \| null ` | No | The image itself, a PNG, JPEG or SVG, as base64. Wins over \`path\`. default: ` null ` |
-| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. default: ` null ` |
-| ` frame ` | [` FrameParam `](#input-json-schema-type-frameparam) \| ` null ` | No | Tie the image to a construction rectangle drawn exactly around it, as \`canvas.frame\_sketch\` does: in the sketch being edited (the face must be on its plane), else in a new sketch. \`"auto"\`: framed in the sketch being edited only when the face is on its plane, else a free image. Default: false. |
-| ` name ` | ` string \| null ` | No | Its name. Default: "Decal" and the first number no canvas's name has. default: ` null ` |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the face's plane this far along its normal (mm or a length expression). |
-| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 1. default: ` null `; format: ` "double" ` |
-| ` path ` | ` string \| null ` | No | A PNG, JPEG or SVG file to read (not blank, under 4096 characters). Used when \`data\` is not given. default: ` null ` |
-| ` resolution ` | ` number \| null ` | No | For an SVG image: the longest side of the PNG it is drawn into, in pixels, 1 to 4096. Default: 1024. A PNG or JPEG is kept as it is. default: ` null `; format: ` "double" ` |
-| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` face ` | [` DecalFace `](#input-json-schema-type-decalface) | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |  |
+| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. | default: ` null `; format: ` "double" ` |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point. |  |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the face's plane, in mm. Default: \`at\`, or the picked point. |  |
+| ` data ` | ` string \| null ` | No | The image itself, a PNG, JPEG or SVG, as base64. Wins over \`path\`. | default: ` null ` |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. | default: ` null ` |
+| ` frame ` | [` FrameParam `](#input-json-schema-type-frameparam) \| ` null ` | No | Tie the image to a construction rectangle drawn exactly around it, as \`canvas.frame\_sketch\` does: in the sketch being edited (the face must be on its plane), else in a new sketch. \`"auto"\`: framed in the sketch being edited only when the face is on its plane, else a free image. Default: false. |  |
+| ` name ` | ` string \| null ` | No | Its name. Default: "Decal" and the first number no canvas's name has. | default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the face's plane this far along its normal (mm or a length expression). |  |
+| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 1. | default: ` null `; format: ` "double" ` |
+| ` path ` | ` string \| null ` | No | A PNG, JPEG or SVG file to read (not blank, under 4096 characters). Used when \`data\` is not given. | default: ` null ` |
+| ` resolution ` | ` number \| null ` | No | For an SVG image: the longest side of the PNG it is drawn into, in pixels, 1 to 4096. Default: 1024. A PNG or JPEG is kept as it is. | default: ` null `; format: ` "double" ` |
+| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |  |
 
 
 ### Structure: ` at `
@@ -441,13 +441,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.insert\` and \`canvas.decal\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The new canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` frame ` | [` CanvasFrame `](#output-json-schema-type-canvasframe) \| ` null ` | No | With \`frame\`: the rectangle the image follows. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The new canvas's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` frame ` | [` CanvasFrame `](#output-json-schema-type-canvasframe) \| ` null ` | No | With \`frame\`: the rectangle the image follows. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` frame `
@@ -471,13 +471,13 @@ What \`canvas.insert\` and \`canvas.decal\` return.
 
 The construction rectangle a framed image follows.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |
-| ` bottom_right ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes | That sketch's name. |
-| ` sketch ` | ` integer ` | Yes | The sketch holding it, by feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` top_left ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |  |
+| ` bottom_right ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | That sketch's name. |  |
+| ` sketch ` | ` integer ` | Yes | The sketch holding it, by feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` top_left ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

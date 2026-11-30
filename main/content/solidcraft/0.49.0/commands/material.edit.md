@@ -14,16 +14,16 @@
 
 Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | The material, one this design defines; built-in materials can't be changed. |
-| ` appearance ` | ` string \| null ` | No | The new look, a library appearance by name. Not with \`color\`. default: ` null ` |
-| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The look's colour, \`"#rrggbb"\` or \[r, g, b\] (0–255), not with \`appearance\`. \`null\` clears the material's look, so its bodies show the default. |
-| ` density_g_cm3 ` | [` Density `](#input-json-schema-type-density) | No | Its new density. |
-| ` name ` | ` string \| null ` | No | Its new name, as for \`material.create\`. default: ` null ` |
-| ` opacity ` | [` Opacity `](#input-json-schema-type-opacity) | No | The new look's opacity: needs \`appearance\` or \`color\`. |
-| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The look's opaque PBR response; it needs \`appearance\` or \`color\`, and an opaque look. \`null\` selects scalar shading. Left out, a library appearance keeps its own response. |
-| ` physical_card ` | ` object ` \| ` null ` | No | A validated physical material card in SI units (see docs/physical-material-cards.md). The card's density never changes the assigned density. \`null\`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | The material, one this design defines; built-in materials can't be changed. |  |
+| ` appearance ` | ` string \| null ` | No | The new look, a library appearance by name. Not with \`color\`. | default: ` null ` |
+| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The look's colour, \`"#rrggbb"\` or \[r, g, b\] (0–255), not with \`appearance\`. \`null\` clears the material's look, so its bodies show the default. |  |
+| ` density_g_cm3 ` | [` Density `](#input-json-schema-type-density) | No | Its new density. |  |
+| ` name ` | ` string \| null ` | No | Its new name, as for \`material.create\`. | default: ` null ` |
+| ` opacity ` | [` Opacity `](#input-json-schema-type-opacity) | No | The new look's opacity: needs \`appearance\` or \`color\`. |  |
+| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The look's opaque PBR response; it needs \`appearance\` or \`color\`, and an opaque look. \`null\` selects scalar shading. Left out, a library appearance keeps its own response. |  |
+| ` physical_card ` | ` object ` \| ` null ` | No | A validated physical material card in SI units (see docs/physical-material-cards.md). The card's density never changes the assigned density. \`null\`: no card (an edit clears it). Left out: none for a new material; an edit keeps the current one. | default: ` null ` |
 
 
 ### Structure: ` color `
@@ -80,11 +80,11 @@ A material, by name (letter case doesn't matter).
 
 An opaque PBR response.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | minimum: ` 1 `; maximum: ` 3 ` |
-| ` metallic ` | ` number ` | Yes | minimum: ` 0 `; maximum: ` 1 ` |
-| ` roughness ` | ` number ` | Yes | minimum: ` 0.045 `; maximum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | minimum: ` 1 `; maximum: ` 3 ` |
+| ` metallic ` | ` number ` | Yes |  | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | Yes |  | minimum: ` 0.045 `; maximum: ` 1 ` |
 
 
 ### Exact Input JSON Schema
@@ -237,18 +237,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`material.create\` and \`material.edit\` return: the material as the design now defines it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The default look; \`null\` when it has none. |
-| ` density_g_cm3 ` | ` number ` | Yes | The assigned density (g/cm³), the one masses use. format: ` "double" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` user ` | ` boolean ` | Yes | Always true: a material this design defines. |
-| ` bodies ` | ` array \| null ` | No | After an edit: the bodies the material is assigned to. |
-| ` density_comparison ` | [` DensityComparison `](#output-json-schema-type-densitycomparison) \| ` null ` | No | How the card's measured density compares with the assigned one, when the card gives one. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` physical_card ` | ` not specified ` | No | Its physical card, when it has one. |
-| ` physical_validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) \| ` null ` | No | The card's check, when it has a card. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The default look; \`null\` when it has none. |  |
+| ` density_g_cm3 ` | ` number ` | Yes | The assigned density (g/cm³), the one masses use. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` user ` | ` boolean ` | Yes | Always true: a material this design defines. |  |
+| ` bodies ` | ` array \| null ` | No | After an edit: the bodies the material is assigned to. |  |
+| ` density_comparison ` | [` DensityComparison `](#output-json-schema-type-densitycomparison) \| ` null ` | No | How the card's measured density compares with the assigned one, when the card gives one. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` physical_card ` | ` not specified ` | No | Its physical card, when it has one. |  |
+| ` physical_validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) \| ` null ` | No | The card's check, when it has a card. |  |
 
 
 ### Structure: ` appearance `
@@ -282,11 +282,11 @@ What \`material.create\` and \`material.edit\` return: the material as the desig
 
 The isotropic moduli a card's numbers imply.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bulk_pa ` | ` number ` | Yes | format: ` "double" ` |
-| ` shear_pa ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bulk_pa ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` shear_pa ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type CardValidation
@@ -295,17 +295,17 @@ The isotropic moduli a card's numbers imply.
 
 What checking a card found.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
-| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
-| ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |
-| ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
-| ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |  |
+| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |  |
+| ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |  |
+| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |  |
+| ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |  |
+| ` schema_version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |  |
+| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type DensityComparison
@@ -314,14 +314,14 @@ What checking a card found.
 
 A card's measured density against the material's assigned one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` assigned_density_kg_m3 ` | ` number ` | Yes | format: ` "double" ` |
-| ` card_density_kg_m3 ` | ` number ` | Yes | format: ` "double" ` |
-| ` matches_within_relative_tolerance ` | ` boolean ` | Yes | Whether they agree within \`relative\_tolerance\`. |
-| ` relative_difference ` | ` number ` | Yes | Their difference as a share of the larger. format: ` "double" ` |
-| ` relative_tolerance ` | ` number ` | Yes | Always 1e-9. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` assigned_density_kg_m3 ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` card_density_kg_m3 ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` matches_within_relative_tolerance ` | ` boolean ` | Yes | Whether they agree within \`relative\_tolerance\`. |  |
+| ` relative_difference ` | ` number ` | Yes | Their difference as a share of the larger. | format: ` "double" ` |
+| ` relative_tolerance ` | ` number ` | Yes | Always 1e-9. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LookReply
@@ -330,13 +330,13 @@ A card's measured density against the material's assigned one.
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -345,12 +345,12 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

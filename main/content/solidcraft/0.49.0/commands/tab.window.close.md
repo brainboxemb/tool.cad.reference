@@ -14,9 +14,9 @@
 
 A request naming a window of the active design. The main window has id 0.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` window ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -58,10 +58,10 @@ The checked request from the engine or the returned views from its host.
 
 The views a closed window returned to the main window, in strip order.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` returned ` | ` array ` of (` integer `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` returned ` | ` array ` of (` integer `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type TabWindowIdParams
@@ -70,10 +70,10 @@ The views a closed window returned to the main window, in strip order.
 
 A request naming a window of the active design. The main window has id 0.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` window ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

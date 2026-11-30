@@ -14,16 +14,16 @@
 
 Update one or more of a pop-out's options.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` card_headers ` | [` CardHeaders `](#input-json-schema-type-cardheaders) \| ` null ` | No |  |
-| ` interface_size ` | [` InterfaceSize `](#input-json-schema-type-interfacesize) \| ` null ` | No |  |
-| ` keep_on_top ` | ` boolean \| null ` | No |  |
-| ` panels ` | ` boolean \| null ` | No |  |
-| ` ribbon ` | ` boolean \| null ` | No |  |
-| ` ribbon_auto_hide ` | ` boolean \| null ` | No |  |
-| ` top_bar ` | [` TopBar `](#input-json-schema-type-topbar) \| ` null ` | No |  |
-| ` window ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` card_headers ` | [` CardHeaders `](#input-json-schema-type-cardheaders) \| ` null ` | No |  |  |
+| ` interface_size ` | [` InterfaceSize `](#input-json-schema-type-interfacesize) \| ` null ` | No |  |  |
+| ` keep_on_top ` | ` boolean \| null ` | No |  |  |
+| ` panels ` | ` boolean \| null ` | No |  |  |
+| ` ribbon ` | ` boolean \| null ` | No |  |  |
+| ` ribbon_auto_hide ` | ` boolean \| null ` | No |  |  |
+| ` top_bar ` | [` TopBar `](#input-json-schema-type-topbar) \| ` null ` | No |  |  |
+| ` window ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Structure: ` card_headers `
@@ -205,17 +205,17 @@ Logical interface size as a percentage of the workspace scale. enum: ` [90, 100,
 
 Update one or more of a pop-out's options.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` card_headers ` | [` CardHeaders `](#output-json-schema-type-cardheaders) \| ` null ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` interface_size ` | [` InterfaceSize `](#output-json-schema-type-interfacesize) \| ` null ` | No |  |
-| ` keep_on_top ` | ` boolean \| null ` | No |  |
-| ` panels ` | ` boolean \| null ` | No |  |
-| ` ribbon ` | ` boolean \| null ` | No |  |
-| ` ribbon_auto_hide ` | ` boolean \| null ` | No |  |
-| ` top_bar ` | [` TopBar `](#output-json-schema-type-topbar) \| ` null ` | No |  |
-| ` window ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` card_headers ` | [` CardHeaders `](#output-json-schema-type-cardheaders) \| ` null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` interface_size ` | [` InterfaceSize `](#output-json-schema-type-interfacesize) \| ` null ` | No |  |  |
+| ` keep_on_top ` | ` boolean \| null ` | No |  |  |
+| ` panels ` | ` boolean \| null ` | No |  |  |
+| ` ribbon ` | ` boolean \| null ` | No |  |  |
+| ` ribbon_auto_hide ` | ` boolean \| null ` | No |  |  |
+| ` top_bar ` | [` TopBar `](#output-json-schema-type-topbar) \| ` null ` | No |  |  |
+| ` window ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 #### Output JSON Schema type TopBar
@@ -231,16 +231,16 @@ enum: ` ["always", "edge"] `
 
 A missing value in an older remembered arrangement gets the classic pop-out behaviour.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` card_headers ` | [` CardHeaders `](#output-json-schema-type-cardheaders) | Yes | default: ` "always" ` |
-| ` interface_size ` | [` InterfaceSize `](#output-json-schema-type-interfacesize) | Yes | default: ` 100 ` |
-| ` keep_on_top ` | ` boolean ` | Yes | default: ` false ` |
-| ` panels ` | ` boolean ` | Yes | default: ` false ` |
-| ` ribbon ` | ` boolean ` | Yes | default: ` false ` |
-| ` ribbon_auto_hide ` | ` boolean ` | Yes | default: ` true ` |
-| ` top_bar ` | [` TopBar `](#output-json-schema-type-topbar) | Yes | default: ` "always" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` card_headers ` | [` CardHeaders `](#output-json-schema-type-cardheaders) | Yes |  | default: ` "always" ` |
+| ` interface_size ` | [` InterfaceSize `](#output-json-schema-type-interfacesize) | Yes |  | default: ` 100 ` |
+| ` keep_on_top ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` panels ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` ribbon ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` ribbon_auto_hide ` | ` boolean ` | Yes |  | default: ` true ` |
+| ` top_bar ` | [` TopBar `](#output-json-schema-type-topbar) | Yes |  | default: ` "always" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

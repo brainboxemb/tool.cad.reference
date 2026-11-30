@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The result of \`note.list\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` notes ` | ` array ` of ([` NoteItem `](#output-json-schema-type-noteitem)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` notes ` | ` array ` of ([` NoteItem `](#output-json-schema-type-noteitem)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` notes `
@@ -51,13 +51,13 @@ The result of \`note.list\`.
 
 One note as \`note.list\` returns it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` anchor ` | ` array ` of (` number `) | Yes | The anchor point \`\[x, y, z\]\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` hidden ` | ` boolean ` | Yes |  |
-| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` text ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` anchor ` | ` array ` of (` number `) | Yes | The anchor point \`\[x, y, z\]\` (mm). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` hidden ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` text ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

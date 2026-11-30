@@ -14,13 +14,13 @@
 
 Copy one library entry, at an exact revision, into this design in one undo step: an appearance onto bodies, faces or components, or a physical material (assigned to bodies).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entry ` | ` string ` | Yes | The entry's qualified id, as \`library.inspect\` lists it (at most 129 bytes). |
-| ` path ` | ` string ` | Yes | The library file. |
-| ` revision ` | ` string ` | Yes | The entry's revision, as \`library.inspect\` lists it: the SHA-256 of its content, 64 hex digits. An entry whose content has changed since is refused. |
-| ` name ` | ` string \| null ` | No | For a physical material: the name to give it in this design (1 to 128 bytes). Default: the entry's name. A material of that name already in the design is reused if it is the same, and refused if it differs. An appearance entry refuses it. |
-| ` targets ` | [` LibraryTargets `](#input-json-schema-type-librarytargets) | No | What to copy it onto. An appearance needs at least one target; a physical material takes bodies only, and with none it is only added to the design. default: ` {"bodies": [], "components": [], "faces": []} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entry ` | ` string ` | Yes | The entry's qualified id, as \`library.inspect\` lists it (at most 129 bytes). |  |
+| ` path ` | ` string ` | Yes | The library file. |  |
+| ` revision ` | ` string ` | Yes | The entry's revision, as \`library.inspect\` lists it: the SHA-256 of its content, 64 hex digits. An entry whose content has changed since is refused. |  |
+| ` name ` | ` string \| null ` | No | For a physical material: the name to give it in this design (1 to 128 bytes). Default: the entry's name. A material of that name already in the design is reused if it is the same, and refused if it differs. An appearance entry refuses it. |  |
+| ` targets ` | [` LibraryTargets `](#input-json-schema-type-librarytargets) | No | What to copy it onto. An appearance needs at least one target; a physical material takes bodies only, and with none it is only added to the design. | default: ` {"bodies": [], "components": [], "faces": []} ` |
 
 
 ### Referenced types
@@ -31,10 +31,10 @@ Copy one library entry, at an exact revision, into this design in one undo step:
 
 A face, by its body and a point on it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name. |
-| ` point ` | ` array ` of (` number `) | Yes | A point on the face. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name. |  |
+| ` point ` | ` array ` of (` number `) | Yes | A point on the face. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Input JSON Schema type LibraryTargets
@@ -43,11 +43,11 @@ A face, by its body and a point on it.
 
 What a library entry is copied onto: at most 1024 targets in all.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | No | Bodies, by name. default: ` [] ` |
-| ` components ` | ` array ` of (` string `) | No | Components, by name. default: ` [] ` |
-| ` faces ` | ` array ` of ([` LibraryFace `](#input-json-schema-type-libraryface)) | No | Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size). default: ` [] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | No | Bodies, by name. | default: ` [] ` |
+| ` components ` | ` array ` of (` string `) | No | Components, by name. | default: ` [] ` |
+| ` faces ` | ` array ` of ([` LibraryFace `](#input-json-schema-type-libraryface)) | No | Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size). | default: ` [] ` |
 
 
 ### Exact Input JSON Schema
@@ -161,14 +161,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`library.apply\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` copied ` | ` boolean ` | Yes | Always true: the entry's values were copied into the design, which keeps no link to the file. |
-| ` entry ` | ` string ` | Yes | The entry copied. |
-| ` result ` | ` object ` \| ` object ` | Yes | What was done with it. |
-| ` revision ` | ` string ` | Yes | Its revision. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` copied ` | ` boolean ` | Yes | Always true: the entry's values were copied into the design, which keeps no link to the file. |  |
+| ` entry ` | ` string ` | Yes | The entry copied. |  |
+| ` result ` | ` object ` \| ` object ` | Yes | What was done with it. |  |
+| ` revision ` | ` string ` | Yes | Its revision. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

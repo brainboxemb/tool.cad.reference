@@ -14,13 +14,13 @@
 
 Change a contact set: its occurrences, its name, or whether it's suppressed; or delete it. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` set ` | ` number \| string ` | Yes | The contact set, by id (a number) or name. |
-| ` delete ` | ` boolean \| null ` | No | Delete the set instead; the other keys are then not used. Default: false. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The set's new name; blank text keeps the name. default: ` null ` |
-| ` occurrences ` | [` OccurrenceKeys `](#input-json-schema-type-occurrencekeys) | No | The set's new occurrences, replacing them all. |
-| ` suppressed ` | ` boolean \| null ` | No | Suppress the set (it stops nothing) or not. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` set ` | ` number \| string ` | Yes | The contact set, by id (a number) or name. |  |
+| ` delete ` | ` boolean \| null ` | No | Delete the set instead; the other keys are then not used. Default: false. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The set's new name; blank text keeps the name. | default: ` null ` |
+| ` occurrences ` | [` OccurrenceKeys `](#input-json-schema-type-occurrencekeys) | No | The set's new occurrences, replacing them all. |  |
+| ` suppressed ` | ` boolean \| null ` | No | Suppress the set (it stops nothing) or not. | default: ` null ` |
 
 
 ### Referenced types
@@ -105,10 +105,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`contact.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

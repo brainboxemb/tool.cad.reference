@@ -14,15 +14,15 @@
 
 Draw a rectangle from the middle of one edge and a corner of the opposite edge (#4798). The edge can run in any direction; the middle stays at the middle of its edge.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` anchor ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The middle of the first edge. An existing point's id, or a snap such as \`"mid:l1"\` (the middle of line \`l1\`, whose direction the edge then takes unless \`direction\` or \`line\` is given). |
-| ` corner ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A corner of the opposite edge, in mm. Its distance from the first edge is the width; its offset along the first edge is half the edge's length. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
-| ` direction ` | [` Point2 `](#input-json-schema-type-point2) | No | The direction the first edge runs, \`\[dx, dy\]\`, any length but not zero. Wins over \`line\`. |
-| ` line ` | ` string \| null ` | No | A line the first edge runs parallel to, by id. Used when \`direction\` is not given. One of \`direction\`, \`line\` or a \`"mid:\<line\>"\` anchor is needed. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` anchor ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The middle of the first edge. An existing point's id, or a snap such as \`"mid:l1"\` (the middle of line \`l1\`, whose direction the edge then takes unless \`direction\` or \`line\` is given). |  |
+| ` corner ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A corner of the opposite edge, in mm. Its distance from the first edge is the width; its offset along the first edge is half the edge's length. |  |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. | default: ` null ` |
+| ` direction ` | [` Point2 `](#input-json-schema-type-point2) | No | The direction the first edge runs, \`\[dx, dy\]\`, any length but not zero. Wins over \`line\`. |  |
+| ` line ` | ` string \| null ` | No | A line the first edge runs parallel to, by id. Used when \`direction\` is not given. One of \`direction\`, \`line\` or a \`"mid:\<line\>"\` anchor is needed. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -338,16 +338,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.rectangle.edge\_center\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: horizontal and vertical sides (perpendicular and parallel ones for a turned rectangle), the anchor held at the middle of the first edge, and a coincident for a corner that landed on an existing point. |
-| ` corners ` | [` EdgeCenterRectCorners `](#output-json-schema-type-edgecenterrectcorners) | Yes | The corners, named from the first edge. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides: the first edge, then on round the rectangle. |
-| ` sides ` | [` EdgeCenterRectSides `](#output-json-schema-type-edgecenterrectsides) | Yes | The sides, named from the first edge. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: horizontal and vertical sides (perpendicular and parallel ones for a turned rectangle), the anchor held at the middle of the first edge, and a coincident for a corner that landed on an existing point. |  |
+| ` corners ` | [` EdgeCenterRectCorners `](#output-json-schema-type-edgecenterrectcorners) | Yes | The corners, named from the first edge. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides: the first edge, then on round the rectangle. |  |
+| ` sides ` | [` EdgeCenterRectSides `](#output-json-schema-type-edgecenterrectsides) | Yes | The sides, named from the first edge. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -375,14 +375,14 @@ What \`sketch.rectangle.edge\_center\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 #### Output JSON Schema type EdgeCenterRectCorners
@@ -391,13 +391,13 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 An edge-centre rectangle's corners, as point ids, named from the first edge.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` anchor_end ` | ` string \| null ` | Yes | The first edge's end. |
-| ` anchor_start ` | ` string \| null ` | Yes | The first edge's start. |
-| ` far_end ` | ` string \| null ` | Yes | The end of the opposite edge across from \`anchor\_end\`. |
-| ` far_start ` | ` string \| null ` | Yes | The end of the opposite edge across from \`anchor\_start\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` anchor_end ` | ` string \| null ` | Yes | The first edge's end. |  |
+| ` anchor_start ` | ` string \| null ` | Yes | The first edge's start. |  |
+| ` far_end ` | ` string \| null ` | Yes | The end of the opposite edge across from \`anchor\_end\`. |  |
+| ` far_start ` | ` string \| null ` | Yes | The end of the opposite edge across from \`anchor\_start\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type EdgeCenterRectSides
@@ -406,13 +406,13 @@ An edge-centre rectangle's corners, as point ids, named from the first edge.
 
 An edge-centre rectangle's sides, as line ids. It may be turned at any angle, so they are named from the first edge, not by place.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` anchor ` | ` string \| null ` | Yes | The first edge, whose middle is the anchor. |
-| ` far ` | ` string \| null ` | Yes | The edge opposite the first. |
-| ` side_a ` | ` string \| null ` | Yes | The side from the first edge's end to the opposite edge. |
-| ` side_b ` | ` string \| null ` | Yes | The side from the opposite edge back to the first edge's start. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` anchor ` | ` string \| null ` | Yes | The first edge, whose middle is the anchor. |  |
+| ` far ` | ` string \| null ` | Yes | The edge opposite the first. |  |
+| ` side_a ` | ` string \| null ` | Yes | The side from the first edge's end to the opposite edge. |  |
+| ` side_b ` | ` string \| null ` | Yes | The side from the opposite edge back to the first edge's start. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

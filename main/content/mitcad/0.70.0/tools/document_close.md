@@ -16,10 +16,10 @@ Close a document. Unsaved changes prevent closing unless discard is explicitly t
 
 ## MCP inputSchema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open; minLength: ` 1 `; maxLength: ` 256 ` |
-| ` discard ` | ` boolean ` | No | Explicitly discard unsaved changes; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open | minLength: ` 1 `; maxLength: ` 256 ` |
+| ` discard ` | ` boolean ` | No | Explicitly discard unsaved changes | default: ` false ` |
 
 
 ### Exact MCP inputSchema

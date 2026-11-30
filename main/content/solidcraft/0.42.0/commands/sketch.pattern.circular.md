@@ -14,16 +14,16 @@
 
 Make copies of sketch curves and points evenly round a centre, as an associative pattern: the copies follow the originals, and the pattern keeps its own constraints. The quantity includes the original. With \`pattern\`, edit the pattern that id names instead of making a new one: keys left out keep their values, surviving instance ids are kept, and the pattern's type cannot change. A changed \`entities\` list rebuilds every copy with fresh ids. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` alignment ` | ` string ` | No | Where the original stands among the copies: \`left\`, \`center\` or \`right\`. Center balances the copies round it. Default: right. enum: ` ["left", "center", "right"] ` |
-| ` angle ` | ` number ` \| ` string ` | No | The total angle, in degrees: a number or an expression, nonzero and at most 360 in size. A full turn spaces the copies angle/count apart; a partial one angle/(count-1). Default: 360. |
-| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | The centre: a point \[x, y\] in mm (it makes a point you can constrain) or an existing point's id. Left out only with \`pattern\`. |
-| ` count ` | ` number ` \| ` string ` | No | How many, the original included: a whole number from 2 to 500 or a unitless expression (kept as an expression). Left out only with \`pattern\`. |
-| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | No | The curves and points to copy, by id (one id is taken as a list of one). Left out only with \`pattern\`. |
-| ` pattern ` | ` string \| null ` | No | The id of an existing circular pattern to edit instead of making a new one. default: ` null ` |
-| ` reversed ` | ` boolean ` | No | Flip the direction, and the extra side for an even total with \`center\`. Default: false. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` alignment ` | ` string ` | No | Where the original stands among the copies: \`left\`, \`center\` or \`right\`. Center balances the copies round it. Default: right. | enum: ` ["left", "center", "right"] ` |
+| ` angle ` | ` number ` \| ` string ` | No | The total angle, in degrees: a number or an expression, nonzero and at most 360 in size. A full turn spaces the copies angle/count apart; a partial one angle/(count-1). Default: 360. |  |
+| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | The centre: a point \[x, y\] in mm (it makes a point you can constrain) or an existing point's id. Left out only with \`pattern\`. |  |
+| ` count ` | ` number ` \| ` string ` | No | How many, the original included: a whole number from 2 to 500 or a unitless expression (kept as an expression). Left out only with \`pattern\`. |  |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | No | The curves and points to copy, by id (one id is taken as a list of one). Left out only with \`pattern\`. |  |
+| ` pattern ` | ` string \| null ` | No | The id of an existing circular pattern to edit instead of making a new one. | default: ` null ` |
+| ` reversed ` | ` boolean ` | No | Flip the direction, and the extra side for an even total with \`center\`. Default: false. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` angle `
@@ -257,15 +257,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the \`sketch.pattern.\*\` commands return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` string \| null ` | Yes | A circular pattern's centre point id; \`null\` for a rectangular one. |
-| ` constraints ` | ` array ` of (` string `) | Yes | The constraints of every instance. |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves of every instance. |
-| ` pattern ` | ` string ` | Yes | The pattern's id: give it as \`pattern\` to edit it. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` string \| null ` | Yes | A circular pattern's centre point id; \`null\` for a rectangular one. |  |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints of every instance. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves of every instance. |  |
+| ` pattern ` | ` string ` | Yes | The pattern's id: give it as \`pattern\` to edit it. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -293,13 +293,13 @@ What the \`sketch.pattern.\*\` commands return.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

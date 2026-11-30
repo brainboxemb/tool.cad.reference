@@ -20,12 +20,12 @@ Convert to Features
 
 Convert to Features: a derived part becomes features of its own. Result: check, component, features (uid, name), history, bodies, rewritten. Its reference: model\_reference \{"command": "convert\_derived\_part"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "convert_derived_part" ` | Yes |  |
-| ` check ` | ` boolean ` | No | Only check: nothing changes, the answer says what it would make (or the refusal why not); default: ` false ` |
-| ` component ` | ` string ` | No | Instead of feature: the part's component (C2), its derived part; pattern: ` "^C[0-9]+$" ` |
-| ` feature ` | ` string ` | No | The derived\_part feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "convert_derived_part" ` | Yes |  |  |
+| ` check ` | ` boolean ` | No | Only check: nothing changes, the answer says what it would make (or the refusal why not) | default: ` false ` |
+| ` component ` | ` string ` | No | Instead of feature: the part's component (C2), its derived part | pattern: ` "^C[0-9]+$" ` |
+| ` feature ` | ` string ` | No | The derived\_part feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

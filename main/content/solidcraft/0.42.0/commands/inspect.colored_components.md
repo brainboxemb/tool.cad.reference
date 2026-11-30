@@ -14,9 +14,9 @@
 
 Show or hide the temporary component colours (\`inspect.colored\_components\`): the one flag the command reads, as its handler reads it (\`cmd/inspect.rs\`'s \`colored\_components\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | No | True shows the colours, false hides them; left out, the command toggles them. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | No | True shows the colours, false hides them; left out, the command toggles them. |  |
 
 
 ### Exact Input JSON Schema
@@ -43,10 +43,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.colored\_components\` returns: whether the colours are shown now.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | Whether the temporary component colours are shown. They are a view setting: never saved with the design, and no appearance is changed. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | Whether the temporary component colours are shown. They are a view setting: never saved with the design, and no appearance is changed. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

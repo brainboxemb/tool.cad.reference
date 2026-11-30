@@ -20,9 +20,9 @@ Hanging cables
 
 Locks the hanging item where it rests: an ordinary Flex item again, one undo step. Result: flex, nodes, length, warnings and deviation (mm, the farthest the chain is from the route through the nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_lock"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.hang_lock" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.hang_lock" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

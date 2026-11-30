@@ -20,12 +20,12 @@ Reorient Design
 
 Reorient Design: turns the whole design about an origin axis, or so that an origin plane's frame becomes XY's. Result: turn, matrix, features, moves, occurrences, views, analyses, lights. Its reference: model\_reference \{"command": "reorient\_design"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reorient_design" ` | Yes |  |
-| ` axis ` | ` string ` | No | The axis, with degrees; enum: ` ["x", "y", "z"] ` |
-| ` degrees ` | ` integer ` | No | Counter-clockwise looking against the axis (-90 is 270); enum: ` [90, 180, 270, -90] ` |
-| ` plane ` | ` string ` | No | Instead of an axis: the origin plane whose frame becomes XY's; enum: ` ["xz", "yz", "xy"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reorient_design" ` | Yes |  |  |
+| ` axis ` | ` string ` | No | The axis, with degrees | enum: ` ["x", "y", "z"] ` |
+| ` degrees ` | ` integer ` | No | Counter-clockwise looking against the axis (-90 is 270) | enum: ` [90, 180, 270, -90] ` |
+| ` plane ` | ` string ` | No | Instead of an axis: the origin plane whose frame becomes XY's | enum: ` ["xz", "yz", "xy"] ` |
 
 
 ### Upstream examples (not replay-verified)

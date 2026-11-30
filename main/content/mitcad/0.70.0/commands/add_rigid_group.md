@@ -20,12 +20,12 @@ Joints \> Commands and queries
 
 Adds a rigid group: occurrences that move as one. Result: uid, name. Its reference: model\_reference \{"command": "add\_rigid\_group"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_rigid_group" ` | Yes |  |
-| ` occurrences ` | ` array ` of (` string `) | Yes | The occurrences (uids or names), placed in the group's component |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` name ` | ` string ` | No | Its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_rigid_group" ` | Yes |  |  |
+| ` occurrences ` | ` array ` of (` string `) | Yes | The occurrences (uids or names), placed in the group's component |  |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` name ` | ` string ` | No | Its name |  |
 
 
 ### Structure: ` occurrences `

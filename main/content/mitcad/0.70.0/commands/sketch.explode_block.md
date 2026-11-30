@@ -20,11 +20,11 @@ Sketch blocks
 
 Explode Block: an instance of a sketch block becomes plain sketch geometry with its block's constraints and dimensions; it no longer follows the block. Its reference: model\_reference \{"command": "sketch.explode\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.explode_block" ` | Yes |  |
-| ` instance ` | ` string ` | Yes | The instance (k\<n\>, the sketch query's blocks); pattern: ` "^k[0-9]+$" ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.explode_block" ` | Yes |  |  |
+| ` instance ` | ` string ` | Yes | The instance (k\<n\>, the sketch query's blocks) | pattern: ` "^k[0-9]+$" ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

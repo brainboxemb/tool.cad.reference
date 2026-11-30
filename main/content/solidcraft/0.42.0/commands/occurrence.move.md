@@ -14,22 +14,22 @@
 
 Move an occurrence: by \`translate\`, or turned by \`angle\` about \`axis\` through \`origin\`, or by a rigid \`matrix\` instead of those. Nested occurrences' definitions stay shared. A grounded occurrence refuses unless \`move\_grounded\` is true. When joints hold it to something fixed and put it back, the reply says so (\`reverted\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |
-| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. Not with \`matrix\`. |
-| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | The axis to turn about, not zero when \`angle\` is. Default: Z. Not with \`matrix\`. |
-| ` base_transform ` | [` BaseTransform `](#input-json-schema-type-basetransform) | No | The transform the move starts from, in place of the occurrence's current one (what a drag in the Browser passes). |
-| ` capture ` | ` boolean \| null ` | No | \`true\` makes the move the occurrence's placement now; \`false\` keeps it pending until \`component.capture\_position\`. Default: \`true\`. default: ` null ` |
-| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | A rigid move instead of \`translate\`, \`axis\`, \`angle\` and \`origin\`: a rotation and a translation. One that is a rotation only up to \`tolerance\` is made exact; a scale, shear or mirror is refused. |
-| ` move_grounded ` | ` boolean \| null ` | No | \`true\` moves a grounded occurrence, which stays grounded. Default: \`false\`, which refuses. default: ` null ` |
-| ` origin ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the turn is about, in mm. Default: the origin. Not with \`matrix\`. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. Needed with \`space: world\` for a placement inside a component placed more than once. |
-| ` space ` | [` MoveSpace `](#input-json-schema-type-movespace) | No | The frame of the move: \`local\` is the parent's (the placement's own), \`world\` is world coordinates. Default: \`local\`. |
-| ` to ` | [` MoveTo `](#input-json-schema-type-moveto) \| ` null ` | No | Absolute placement (#12150): where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\_matrix\` or \`base\_transform\`. |
-| ` to_matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | Absolute placement as a rigid matrix, in the form \`matrix\` takes: where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\` or \`base\_transform\`. |
-| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\` or \`to\_matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with those. |
-| ` translate ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Move by this much, in mm. Default: no move. Not with \`matrix\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |  |
+| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. Not with \`matrix\`. |  |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | The axis to turn about, not zero when \`angle\` is. Default: Z. Not with \`matrix\`. |  |
+| ` base_transform ` | [` BaseTransform `](#input-json-schema-type-basetransform) | No | The transform the move starts from, in place of the occurrence's current one (what a drag in the Browser passes). |  |
+| ` capture ` | ` boolean \| null ` | No | \`true\` makes the move the occurrence's placement now; \`false\` keeps it pending until \`component.capture\_position\`. Default: \`true\`. | default: ` null ` |
+| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | A rigid move instead of \`translate\`, \`axis\`, \`angle\` and \`origin\`: a rotation and a translation. One that is a rotation only up to \`tolerance\` is made exact; a scale, shear or mirror is refused. |  |
+| ` move_grounded ` | ` boolean \| null ` | No | \`true\` moves a grounded occurrence, which stays grounded. Default: \`false\`, which refuses. | default: ` null ` |
+| ` origin ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the turn is about, in mm. Default: the origin. Not with \`matrix\`. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. Needed with \`space: world\` for a placement inside a component placed more than once. |  |
+| ` space ` | [` MoveSpace `](#input-json-schema-type-movespace) | No | The frame of the move: \`local\` is the parent's (the placement's own), \`world\` is world coordinates. Default: \`local\`. |  |
+| ` to ` | [` MoveTo `](#input-json-schema-type-moveto) \| ` null ` | No | Absolute placement (#12150): where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\_matrix\` or \`base\_transform\`. |  |
+| ` to_matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | Absolute placement as a rigid matrix, in the form \`matrix\` takes: where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\` or \`base\_transform\`. |  |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\` or \`to\_matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with those. |  |
+| ` translate ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Move by this much, in mm. Default: no move. Not with \`matrix\`. |  |
 
 
 ### Structure: ` to `
@@ -103,11 +103,11 @@ Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`. enum:
 
 \`occurrence.move\`'s \`to\`: a placement as a position and a turn about an axis through it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | Where the occurrence's origin goes, in mm. |
-| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) \| ` null ` | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. |
-| ` axis ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The axis of its turn from the frame's axes. Default: Z. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | Where the occurrence's origin goes, in mm. |  |
+| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) \| ` null ` | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. |  |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The axis of its turn from the frame's axes. Default: Z. |  |
 
 
 #### Input JSON Schema type OccurrencePath
@@ -603,14 +603,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`occurrence.move\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` pending ` | ` boolean ` | Yes | Whether the move is pending, not captured. |
-| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent now, as a 4×4 matrix (its pending one with \`capture: false\`). minItems: ` 4 `; maxItems: ` 4 ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` reverted ` | ` boolean ` | No | Present, and \`true\`, when joints hold the occurrence to something fixed and put it back: \`transform\` is where it is. |
-| ` warning ` | ` string \| null ` | No | With \`reverted\`: the joint that holds it and what to change instead. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` pending ` | ` boolean ` | Yes | Whether the move is pending, not captured. |  |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent now, as a 4×4 matrix (its pending one with \`capture: false\`). | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` reverted ` | ` boolean ` | No | Present, and \`true\`, when joints hold the occurrence to something fixed and put it back: \`transform\` is where it is. |  |
+| ` warning ` | ` string \| null ` | No | With \`reverted\`: the joint that holds it and what to change instead. |  |
 
 
 ### Structure: ` param_warnings `

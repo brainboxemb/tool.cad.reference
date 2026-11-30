@@ -14,9 +14,9 @@
 
 Choose what a click on the model picks while no dialog or tool takes the pick: faces, edges and vertices; the face's whole body; the feature that made it; the innermost placement or the top-level component holding it; or sketch geometry only. A window setting: the design, its history and the selection are untouched.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | ` string ` | Yes | The selection mode. enum: ` ["faces", "bodies", "features", "parts", "components", "sketch"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | ` string ` | Yes | The selection mode. | enum: ` ["faces", "bodies", "features", "parts", "components", "sketch"] ` |
 
 
 ### Exact Input JSON Schema
@@ -54,11 +54,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.mode\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | ` string ` | Yes | The selection mode now on. enum: ` ["faces", "bodies", "features", "parts", "components", "sketch"] ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | ` string ` | Yes | The selection mode now on. | enum: ` ["faces", "bodies", "features", "parts", "components", "sketch"] ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,10 +20,10 @@ CAM: setups, operations and machines
 
 Puts a machine with its tool library into the design, replacing the machine of its id. Result: machine (its id). Its reference: model\_reference \{"command": "cam\_machine\_put"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_machine_put" ` | Yes |  |
-| ` machine ` | ` object ` | Yes | The machine: id (letters, digits, \_ and -), machine \{name, controller (grbl, grblhal, reprapfirmware, millenniumos, mach3, mach4, linuxcnc), travel \{min, max\} (mm, machine coordinates), spindle \{min\_rpm, max\_rpm, spin\_up\_seconds, nose\_diameter, nose\_length\}, max\_feed, rapid\_feed (mm/min), zones, tool\_changer, park\}, tools \{tools\} (model\_reference \{"section": "CAM: setups, operations and machines"\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_machine_put" ` | Yes |  |  |
+| ` machine ` | ` object ` | Yes | The machine: id (letters, digits, \_ and -), machine \{name, controller (grbl, grblhal, reprapfirmware, millenniumos, mach3, mach4, linuxcnc), travel \{min, max\} (mm, machine coordinates), spindle \{min\_rpm, max\_rpm, spin\_up\_seconds, nose\_diameter, nose\_length\}, max\_feed, rapid\_feed (mm/min), zones, tool\_changer, park\}, tools \{tools\} (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |
 
 
 ### Structure: ` machine `

@@ -20,14 +20,14 @@ Sketch commands
 
 Changes an offset's distance, side or corners. Its reference: model\_reference \{"command": "sketch.edit\_offset"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.edit_offset" ` | Yes |  |
-| ` offset ` | ` string ` | Yes | The offset (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` corners ` | ` string ` | No | Its corners; left out: as they are; enum: ` ["sharp", "round"] ` |
-| ` distance ` | ` number \| string ` | No | Its distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` flip ` | ` boolean ` | No | To the other side; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.edit_offset" ` | Yes |  |  |
+| ` offset ` | ` string ` | Yes | The offset (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` corners ` | ` string ` | No | Its corners; left out: as they are | enum: ` ["sharp", "round"] ` |
+| ` distance ` | ` number \| string ` | No | Its distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` flip ` | ` boolean ` | No | To the other side | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

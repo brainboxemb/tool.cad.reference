@@ -20,12 +20,12 @@ Materials
 
 Deletes the design's material (or, with library, that library's item). Result: bodies and components that named it (with library: path, kept, removed). Its reference: model\_reference \{"command": "delete\_material"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_material" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The material |
-| ` library ` | ` string ` | No | user or project: that library's item is deleted; enum: ` ["user", "project"] ` |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_material" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The material |  |
+| ` library ` | ` string ` | No | user or project: that library's item is deleted | enum: ` ["user", "project"] ` |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
 
 
 ### Upstream examples (not replay-verified)

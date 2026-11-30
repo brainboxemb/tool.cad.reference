@@ -20,12 +20,12 @@ Sketch commands
 
 A new point. Its reference: model\_reference \{"command": "sketch.add\_point"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number \| string `) | Yes | Where: \[x, y\]; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cmd ` | ` "sketch.add_point" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` fixed ` | ` boolean ` | No | Fixed where it is; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number \| string `) | Yes | Where: \[x, y\]; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cmd ` | ` "sketch.add_point" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` fixed ` | ` boolean ` | No | Fixed where it is | default: ` false ` |
 
 
 ### Structure: ` at `

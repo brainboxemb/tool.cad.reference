@@ -20,18 +20,18 @@ Cut sheets
 
 Adds a cut sheet to a component's Drawings folder (the root's when left out): its material's size and the parts it starts with, laid out. Result: drawing, name, component, parts (their ids), warnings. Its reference: model\_reference \{"command": "add\_cut\_sheet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_cut_sheet" ` | Yes |  |
-| ` bodies ` | ` array ` of (` string \| object `) | No | The bodies it starts with as parts: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |
-| ` component ` | ` string ` | No | The component (uid or name) |
-| ` count ` | ` integer ` | No | How many of each; minimum: ` 1 `; maximum: ` 1000 ` |
-| ` flat ` | ` boolean ` | No | Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face; default: ` false ` |
-| ` height ` | ` number ` | No | The material's height, mm (default 300) |
-| ` kerf ` | ` number ` | No | The cutting beam's width, mm (0 to 10): the export moves outer outlines out and holes in by half of it |
-| ` name ` | ` string ` | No | Its name; default the next free one |
-| ` nest ` | ` boolean ` | No | The parts placed by simple automatic nesting; default: ` false ` |
-| ` width ` | ` number ` | No | The material's width, mm (default 600) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_cut_sheet" ` | Yes |  |  |
+| ` bodies ` | ` array ` of (` string \| object `) | No | The bodies it starts with as parts: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |  |
+| ` component ` | ` string ` | No | The component (uid or name) |  |
+| ` count ` | ` integer ` | No | How many of each | minimum: ` 1 `; maximum: ` 1000 ` |
+| ` flat ` | ` boolean ` | No | Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face | default: ` false ` |
+| ` height ` | ` number ` | No | The material's height, mm (default 300) |  |
+| ` kerf ` | ` number ` | No | The cutting beam's width, mm (0 to 10): the export moves outer outlines out and holes in by half of it |  |
+| ` name ` | ` string ` | No | Its name; default the next free one |  |
+| ` nest ` | ` boolean ` | No | The parts placed by simple automatic nesting | default: ` false ` |
+| ` width ` | ` number ` | No | The material's width, mm (default 600) |  |
 
 
 ### Structure: ` bodies `

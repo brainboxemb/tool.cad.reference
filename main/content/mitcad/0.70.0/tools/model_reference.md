@@ -16,16 +16,16 @@ Look up the model API reference: commands, queries, feature definitions, values 
 
 ## MCP inputSchema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | No | A command's name (its cmd), e.g. "add\_feature" or "sketch.add\_line": its entry, and its JSON Schema where one exists; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` extended ` | ` boolean ` | No | With section or feature: the whole text instead of the brief one (nested details, every example, the subsections' texts); with query or command: its entry and what other sections of the reference say of it; default: ` false ` |
-| ` feature ` | ` string ` | No | A feature type (a definition's type), e.g. "extrude" or "construction\_plane"; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` guide ` | ` string ` | No | A guide on how to model well here: "index" (the topics, with when to read each) or a topic's id, e.g. "principles", or "bug-reporting" for a report of an unexpected result; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` offset ` | ` integer ` | No | Where a truncated answer continues: its next\_offset; minimum: ` 0 ` |
-| ` query ` | ` string ` | No | A query's name, e.g. "bodies" or "faces"; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` search ` | ` string ` | No | A text to find in any case, e.g. "bbox"; minLength: ` 2 `; maxLength: ` 1024 ` |
-| ` section ` | ` string ` | No | A section's heading, or a name its heading lists, e.g. "Values", "split\_body" or "Sketch commands"; minLength: ` 1 `; maxLength: ` 1024 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | No | A command's name (its cmd), e.g. "add\_feature" or "sketch.add\_line": its entry, and its JSON Schema where one exists | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` extended ` | ` boolean ` | No | With section or feature: the whole text instead of the brief one (nested details, every example, the subsections' texts); with query or command: its entry and what other sections of the reference say of it | default: ` false ` |
+| ` feature ` | ` string ` | No | A feature type (a definition's type), e.g. "extrude" or "construction\_plane" | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` guide ` | ` string ` | No | A guide on how to model well here: "index" (the topics, with when to read each) or a topic's id, e.g. "principles", or "bug-reporting" for a report of an unexpected result | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` offset ` | ` integer ` | No | Where a truncated answer continues: its next\_offset | minimum: ` 0 ` |
+| ` query ` | ` string ` | No | A query's name, e.g. "bodies" or "faces" | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` search ` | ` string ` | No | A text to find in any case, e.g. "bbox" | minLength: ` 2 `; maxLength: ` 1024 ` |
+| ` section ` | ` string ` | No | A section's heading, or a name its heading lists, e.g. "Values", "split\_body" or "Sketch commands" | minLength: ` 1 `; maxLength: ` 1024 ` |
 
 
 ### Exact MCP inputSchema

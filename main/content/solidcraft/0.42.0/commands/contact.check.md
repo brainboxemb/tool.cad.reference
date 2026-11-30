@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`contact.check\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collisions ` | ` array ` of ([` ContactCollision `](#output-json-schema-type-contactcollision)) | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collisions ` | ` array ` of ([` ContactCollision `](#output-json-schema-type-contactcollision)) | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` collisions `
@@ -55,11 +55,11 @@ What \`contact.check\` returns.
 
 Two occurrences whose bodies pass through each other.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | The occurrences' names. |
-| ` b ` | ` string ` | Yes |  |
-| ` depth_mm ` | ` number ` | Yes | How deep (mm). format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | The occurrences' names. |  |
+| ` b ` | ` string ` | Yes |  |  |
+| ` depth_mm ` | ` number ` | Yes | How deep (mm). | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

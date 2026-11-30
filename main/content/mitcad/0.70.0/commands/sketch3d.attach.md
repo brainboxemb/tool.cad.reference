@@ -20,13 +20,13 @@ Commands · headless MCP
 
 Attaches a point to a source point, or puts it on a source curve or face. Its reference: model\_reference \{"command": "sketch3d.attach"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.attach" ` | Yes |  |
-| ` point ` | ` string ` | Yes | The point (p\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` source ` | ` string \| object ` | Yes | The source: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
-| ` projected ` | ` boolean ` | No | The source projected onto the sketch's plane instead of in true 3D; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.attach" ` | Yes |  |  |
+| ` point ` | ` string ` | Yes | The point (p\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` source ` | ` string \| object ` | Yes | The source: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |  |
+| ` projected ` | ` boolean ` | No | The source projected onto the sketch's plane instead of in true 3D | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

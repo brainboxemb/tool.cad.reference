@@ -20,11 +20,11 @@ Find Repeated Parts
 
 Find Repeated Parts: a base feature's copies of one body become occurrences of one component. Result: components (component, name, feature, body, occurrences, copies each), kept. Its reference: model\_reference \{"command": "find\_repeated\_parts"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "find_repeated_parts" ` | Yes |  |
-| ` feature ` | ` string ` | Yes | The base feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` tolerance ` | ` number ` | No | How far copies may differ, mm; default the design's join tolerance, else 0.01 mm |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "find_repeated_parts" ` | Yes |  |  |
+| ` feature ` | ` string ` | Yes | The base feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` tolerance ` | ` number ` | No | How far copies may differ, mm; default the design's join tolerance, else 0.01 mm |  |
 
 
 ### Upstream examples (not replay-verified)

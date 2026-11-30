@@ -14,21 +14,21 @@
 
 Cut a body into pieces along a plane, a face of another body (its surface extended), or a straight sketch line (along the sketch's normal). Each piece becomes a body.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body to split, by name. |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` line ` | ` string \| null ` | No | With \`sketch\`: a straight line's id; the body is split by the plane through it along the sketch's normal, which follows the line when the sketch changes. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` plane ` | [` Plane `](#input-json-schema-type-plane) \| ` null ` | No | The plane to split across. Read when none of \`tool\`, \`sketch\` and \`line\` is given; then it is required. |
-| ` sketch ` | [` SketchFeatureId `](#input-json-schema-type-sketchfeatureid) \| ` null ` | No | With \`line\`: the sketch, by feature id (not its name), whose line splits the body. |
-| ` tool ` | [` ToolFace `](#input-json-schema-type-toolface) \| ` null ` | No | A face of a body to split along, its surface extended. Read when neither \`sketch\` nor \`line\` is given. |
-| ` tool_bodies ` | ` array \| null ` | No | With \`tool\_sheet\` \`body\`: more surface bodies, by name, that cut with the tool's body, each whole and exactly as it is. Each cuts the pieces it crosses through and must cut one. default: ` null ` |
-| ` tool_faces ` | ` array \| null ` | No | With \`tool\_sheet\` \`faces\`: a point on each other face of the tool body that cuts. |
-| ` tool_plane ` | ` boolean \| null ` | No | With \`tool\`: use only the face's infinite plane, which follows the face. The face must remain planar. Default: false, use its extended surface and its sheet. default: ` null ` |
-| ` tool_sheet ` | [` ToolSheet `](#input-json-schema-type-toolsheet) \| ` null ` | No | With \`tool\`: what of the tool body cuts. \`extended\` (the default): the face's surface extended. \`faces\`: the \`tool\` face and the faces at \`tool\_faces\`, exactly as they are, not extended. \`body\`: every face of the tool's surface body, exactly as it is. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body to split, by name. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` line ` | ` string \| null ` | No | With \`sketch\`: a straight line's id; the body is split by the plane through it along the sketch's normal, which follows the line when the sketch changes. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` plane ` | [` Plane `](#input-json-schema-type-plane) \| ` null ` | No | The plane to split across. Read when none of \`tool\`, \`sketch\` and \`line\` is given; then it is required. |  |
+| ` sketch ` | [` SketchFeatureId `](#input-json-schema-type-sketchfeatureid) \| ` null ` | No | With \`line\`: the sketch, by feature id (not its name), whose line splits the body. |  |
+| ` tool ` | [` ToolFace `](#input-json-schema-type-toolface) \| ` null ` | No | A face of a body to split along, its surface extended. Read when neither \`sketch\` nor \`line\` is given. |  |
+| ` tool_bodies ` | ` array \| null ` | No | With \`tool\_sheet\` \`body\`: more surface bodies, by name, that cut with the tool's body, each whole and exactly as it is. Each cuts the pieces it crosses through and must cut one. | default: ` null ` |
+| ` tool_faces ` | ` array \| null ` | No | With \`tool\_sheet\` \`faces\`: a point on each other face of the tool body that cuts. |  |
+| ` tool_plane ` | ` boolean \| null ` | No | With \`tool\`: use only the face's infinite plane, which follows the face. The face must remain planar. Default: false, use its extended surface and its sheet. | default: ` null ` |
+| ` tool_sheet ` | [` ToolSheet `](#input-json-schema-type-toolsheet) \| ` null ` | No | With \`tool\`: what of the tool body cuts. \`extended\` (the default): the face's surface extended. \`faces\`: the \`tool\` face and the faces at \`tool\_faces\`, exactly as they are, not extended. \`body\`: every face of the tool's surface body, exactly as it is. |  |
 
 
 ### Structure: ` body_names `
@@ -145,10 +145,10 @@ A name, or a list of names.
 
 A face of a body, its surface extended: the body's name and a point in mm on the face.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` point ` | [` Point3 `](#input-json-schema-type-point3) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` point ` | [` Point3 `](#input-json-schema-type-point3) | Yes |  |  |
 
 
 #### Input JSON Schema type ToolSheet
@@ -501,19 +501,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -549,12 +549,12 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -563,12 +563,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

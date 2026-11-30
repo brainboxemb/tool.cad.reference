@@ -30,11 +30,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` grants ` | ` array ` of ([` StoredGrant `](#output-json-schema-type-storedgrant)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` grants ` | ` array ` of ([` StoredGrant `](#output-json-schema-type-storedgrant)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` grants `
@@ -53,13 +53,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A named folder resolved by the app after user approval, never a guest-supplied root.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` folder ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` read ` | ` boolean ` | Yes |  |
-| ` write ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` folder ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` read ` | ` boolean ` | Yes |  |  |
+| ` write ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type GrantStatus
@@ -79,17 +79,17 @@ Whether a stored approval still applies to the installed plugin.
 
 What the user approved for one plugin.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command_groups ` | ` array ` of (` string `) | Yes |  |
-| ` folders ` | ` array ` of ([` FileGrant `](#output-json-schema-type-filegrant)) | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` package_hash ` | ` string \| null ` | Yes | The exact manifest and component approved (\`approval\` of \`plugin.install\`); none for a record from before approvals were bound to a package, which needs approval again. |
-| ` status ` | [` GrantStatus `](#output-json-schema-type-grantstatus) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fuel ` | ` integer \| null ` | No | Fuel approved above Max plugin fuel for this exact package, up to \`MAX\_APPROVED\_FUEL\`. minimum: ` 0 `; format: ` "uint64" ` |
-| ` input_folder ` | ` boolean ` | No | Whether an importer may read the files beside the one it opens. |
-| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB approved above the app's ceiling for plugins. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command_groups ` | ` array ` of (` string `) | Yes |  |  |
+| ` folders ` | ` array ` of ([` FileGrant `](#output-json-schema-type-filegrant)) | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` package_hash ` | ` string \| null ` | Yes | The exact manifest and component approved (\`approval\` of \`plugin.install\`); none for a record from before approvals were bound to a package, which needs approval again. |  |
+| ` status ` | [` GrantStatus `](#output-json-schema-type-grantstatus) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fuel ` | ` integer \| null ` | No | Fuel approved above Max plugin fuel for this exact package, up to \`MAX\_APPROVED\_FUEL\`. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` input_folder ` | ` boolean ` | No | Whether an importer may read the files beside the one it opens. |  |
+| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB approved above the app's ceiling for plugins. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Output JSON Schema

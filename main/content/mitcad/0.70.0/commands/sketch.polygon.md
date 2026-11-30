@@ -20,15 +20,15 @@ Sketch commands
 
 A regular polygon of joined lines on a construction circle. Its reference: model\_reference \{"command": "sketch.polygon"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` cmd ` | ` "sketch.polygon" ` | Yes |  |
-| ` sides ` | ` integer ` | Yes | Its number of sides; minimum: ` 3 `; maximum: ` 256 ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` vertex ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its first corner (inscribed), or a side's middle (circumscribed: a position of numbers): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` construction ` | ` boolean ` | No | Construction lines; default: ` false ` |
-| ` inscribed ` | ` boolean ` | No | Inscribed (vertex is a corner) or circumscribed; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` cmd ` | ` "sketch.polygon" ` | Yes |  |  |
+| ` sides ` | ` integer ` | Yes | Its number of sides | minimum: ` 3 `; maximum: ` 256 ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` vertex ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its first corner (inscribed), or a side's middle (circumscribed: a position of numbers): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` construction ` | ` boolean ` | No | Construction lines | default: ` false ` |
+| ` inscribed ` | ` boolean ` | No | Inscribed (vertex is a corner) or circumscribed | default: ` true ` |
 
 
 ### Structure: ` center `

@@ -20,11 +20,11 @@ Commands \> Visibility and display \> Acknowledged warnings
 
 Marks features' warnings as seen (the timeline's acknowledged), or shows them again; lapses when a warning changes. Failed features are refused. Its reference: model\_reference \{"command": "acknowledge\_warnings"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "acknowledge_warnings" ` | Yes |  |
-| ` uids ` | ` array ` of (` string `) | Yes | The features with warnings (uids) |
-| ` acknowledged ` | ` boolean ` | No | Acknowledged; false shows them again; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "acknowledge_warnings" ` | Yes |  |  |
+| ` uids ` | ` array ` of (` string `) | Yes | The features with warnings (uids) |  |
+| ` acknowledged ` | ` boolean ` | No | Acknowledged; false shows them again | default: ` true ` |
 
 
 ### Structure: ` uids `

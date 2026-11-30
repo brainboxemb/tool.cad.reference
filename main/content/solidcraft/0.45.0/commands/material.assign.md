@@ -14,10 +14,10 @@
 
 Give bodies a physical material (a built-in one, or one made with \`material.create\`), which their mass and density come from. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies, by name: one or a list, at least one, each an existing body. |
-| ` material ` | ` string ` | Yes | The material's name (Steel, Aluminum, ABS Plastic, …, or one made with \`material.create\`; \`material.list\` lists them). Letter case and spaces at either end don't matter. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies, by name: one or a list, at least one, each an existing body. |  |
+| ` material ` | ` string ` | Yes | The material's name (Steel, Aluminum, ABS Plastic, …, or one made with \`material.create\`; \`material.list\` lists them). Letter case and spaces at either end don't matter. |  |
 
 
 ### Structure: ` bodies `
@@ -70,11 +70,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`material.assign\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that got the material. |
-| ` material ` | ` string ` | Yes | The material's name as the design has it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that got the material. |  |
+| ` material ` | ` string ` | Yes | The material's name as the design has it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

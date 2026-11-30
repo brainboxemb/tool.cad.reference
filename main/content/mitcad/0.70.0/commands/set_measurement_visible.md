@@ -20,11 +20,11 @@ Measurement objects
 
 Shows or hides a measurement (its light bulb). Its reference: model\_reference \{"command": "set\_measurement\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_measurement_visible" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
-| ` visible ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_measurement_visible" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
+| ` visible ` | ` boolean ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

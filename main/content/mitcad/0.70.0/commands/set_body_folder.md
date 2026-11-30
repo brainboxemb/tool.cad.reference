@@ -20,11 +20,11 @@ Folders of the Bodies folder
 
 Puts a body in a folder of its component's Bodies folder, or back in the Bodies folder itself. Its reference: model\_reference \{"command": "set\_body\_folder"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_body_folder" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` folder ` | ` string \| null ` | No | The folder's name; null or left out: the Bodies folder itself |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_body_folder" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` folder ` | ` string \| null ` | No | The folder's name; null or left out: the Bodies folder itself |  |
 
 
 ### Upstream examples (not replay-verified)

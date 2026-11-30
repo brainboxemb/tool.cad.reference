@@ -17,6 +17,8 @@ Native headless MCP reference. Metadata does not verify geometry behavior or GUI
 
 [Upstream license](../../../mitcad/0.70.0/LICENSE)
 
+[Recorded upstream source (806a4210)](https://github.com/mitcad/Mitcad/tree/806a4210126ab977ba678708dd476496ddbd2968)
+
 ## Commands (345)
 
 - [acknowledge\_warnings](commands/acknowledge_warnings.md)

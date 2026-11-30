@@ -14,11 +14,11 @@
 
 Make lines infinite lines (construction geometry drawn across the whole view through the line's two points), or ordinary lines again.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The lines, by id. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` value ` | ` boolean \| null ` | No | True makes them infinite, false ordinary lines. Default: each line switches. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The lines, by id. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` value ` | ` boolean \| null ` | No | True makes them infinite, false ordinary lines. Default: each line switches. | default: ` null ` |
 
 
 ### Structure: ` sketch `
@@ -123,12 +123,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.centerline\` and \`sketch.infinite\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many lines were changed. minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` integer ` | Yes | How many lines were changed. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

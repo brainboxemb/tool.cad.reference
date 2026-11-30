@@ -20,10 +20,10 @@ Tables
 
 Deletes a table; refused while a parameter or a configuration row uses it. Its reference: model\_reference \{"command": "delete\_table"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_table" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The table |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_table" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The table |  |
 
 
 ### Upstream examples (not replay-verified)

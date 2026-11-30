@@ -20,10 +20,10 @@ Drawings in the design
 
 Deletes a drawing (or a cut sheet). Result: drawing. Its reference: model\_reference \{"command": "delete\_drawing"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_drawing" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_drawing" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
 
 
 ### Upstream examples (not replay-verified)

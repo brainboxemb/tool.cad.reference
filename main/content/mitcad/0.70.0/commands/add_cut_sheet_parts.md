@@ -20,16 +20,16 @@ Cut sheets
 
 Adds bodies as parts of a cut sheet, each count times. Result: parts (their ids), warnings. Its reference: model\_reference \{"command": "add\_cut\_sheet\_parts"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string \| object `) | Yes | The bodies: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |
-| ` cmd ` | ` "add_cut_sheet_parts" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |
-| ` at ` | ` array ` of (` number `) | No | Where the first one's middle goes; a free place when left out: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` count ` | ` integer ` | No | How many of each; minimum: ` 1 `; maximum: ` 1000 ` |
-| ` face ` | ` string ` | No | The planar face they are seen along, by its topological name (one body only); the largest when left out |
-| ` flat ` | ` boolean ` | No | Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face; default: ` false ` |
-| ` marks ` | ` array ` of (` object `) | No | Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string \| object `) | Yes | The bodies: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |  |
+| ` cmd ` | ` "add_cut_sheet_parts" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |  |
+| ` at ` | ` array ` of (` number `) | No | Where the first one's middle goes; a free place when left out: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` count ` | ` integer ` | No | How many of each | minimum: ` 1 `; maximum: ` 1000 ` |
+| ` face ` | ` string ` | No | The planar face they are seen along, by its topological name (one body only); the largest when left out |  |
+| ` flat ` | ` boolean ` | No | Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face | default: ` false ` |
+| ` marks ` | ` array ` of (` object `) | No | Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along |  |
 
 
 ### Structure: ` at `

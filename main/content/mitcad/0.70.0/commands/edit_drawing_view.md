@@ -20,33 +20,33 @@ Drawings in the design
 
 Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model\_reference \{"command": "edit\_drawing\_view"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_drawing_view" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
-| ` add_break ` | ` object ` | No | A break: two sheet points whose coordinates along direction bound the band taken out |
-| ` aligned ` | ` boolean ` | No | Kept in line with its parent |
-| ` breaks ` | ` array ` of (` object `) | No | The breaks, all of them (an empty list removes them) |
-| ` center ` | ` array ` of (` number `) | No | A detail's circle: its centre: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` center_marks ` | ` boolean ` | No | Centre marks and centre lines worked out from the model |
-| ` direction ` | ` string \| object ` | No | A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso\_top\_left, iso\_bottom\_right, iso\_bottom\_left), \{"toward\_eye": \[x, y, z\], "x\_axis": \[x, y, z\]\} or \{"toward\_eye", "up"\} (a camera's); the front when left out |
-| ` flip ` | ` boolean ` | No | A section seen the other way; default: ` false ` |
-| ` hatch ` | ` boolean ` | No | A section's cut faces hatched |
-| ` label ` | ` string ` | No | Its label; "" for the default |
-| ` label_move ` | ` array ` of (` number `) | No | Its label moved by this on the sheet (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` label_offset ` | ` array ` of (` number `) | No | Where its label goes from under the middle of its box, sheet mm; \[0, 0\] puts it back: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` letter ` | ` string ` | No | A section's or a detail's letter |
-| ` model_annotations ` | ` boolean ` | No | The model's annotations it sees square on |
-| ` move ` | ` array ` of (` number `) | No | Moved by this (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` place ` | ` array ` of (` number `) | No | Its anchor's new place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` radius ` | ` number ` | No | A detail's circle: its radius on the sheet, mm |
-| ` retrieved_dimensions ` | ` boolean ` | No | The sketch dimensions it sees square on |
-| ` rotation ` | ` number ` | No | How far it is turned on the sheet, degrees counter-clockwise |
-| ` scale ` | ` string \| number ` | No | "1:2", "2:1" or a positive number; "parent" for its parent's; "fit" for one that fits the sheet (a base view's) |
-| ` side ` | ` string ` | No | A projected view's side of its parent; enum: ` ["right", "left", "above", "below", "above_right", "above_left", "below_right", "below_left"] ` |
-| ` style ` | ` object ` | No | How the view is drawn |
-| ` subject ` | ` object ` | No | What a base view shows: \{"type": "design"\} (the bodies shown now), \{"type": "occurrence", "occurrence": "O1/O4"\} or \{"type": "bodies", "bodies": \[\{"body": "F2.b0", "occurrence": "O1"\}\]\} |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_drawing_view" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them) | minimum: ` 1 ` |
+| ` add_break ` | ` object ` | No | A break: two sheet points whose coordinates along direction bound the band taken out |  |
+| ` aligned ` | ` boolean ` | No | Kept in line with its parent |  |
+| ` breaks ` | ` array ` of (` object `) | No | The breaks, all of them (an empty list removes them) |  |
+| ` center ` | ` array ` of (` number `) | No | A detail's circle: its centre: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` center_marks ` | ` boolean ` | No | Centre marks and centre lines worked out from the model |  |
+| ` direction ` | ` string \| object ` | No | A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso\_top\_left, iso\_bottom\_right, iso\_bottom\_left), \{"toward\_eye": \[x, y, z\], "x\_axis": \[x, y, z\]\} or \{"toward\_eye", "up"\} (a camera's); the front when left out |  |
+| ` flip ` | ` boolean ` | No | A section seen the other way | default: ` false ` |
+| ` hatch ` | ` boolean ` | No | A section's cut faces hatched |  |
+| ` label ` | ` string ` | No | Its label; "" for the default |  |
+| ` label_move ` | ` array ` of (` number `) | No | Its label moved by this on the sheet (a drag): \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` label_offset ` | ` array ` of (` number `) | No | Where its label goes from under the middle of its box, sheet mm; \[0, 0\] puts it back: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` letter ` | ` string ` | No | A section's or a detail's letter |  |
+| ` model_annotations ` | ` boolean ` | No | The model's annotations it sees square on |  |
+| ` move ` | ` array ` of (` number `) | No | Moved by this (a drag): \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` place ` | ` array ` of (` number `) | No | Its anchor's new place: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` radius ` | ` number ` | No | A detail's circle: its radius on the sheet, mm |  |
+| ` retrieved_dimensions ` | ` boolean ` | No | The sketch dimensions it sees square on |  |
+| ` rotation ` | ` number ` | No | How far it is turned on the sheet, degrees counter-clockwise |  |
+| ` scale ` | ` string \| number ` | No | "1:2", "2:1" or a positive number; "parent" for its parent's; "fit" for one that fits the sheet (a base view's) |  |
+| ` side ` | ` string ` | No | A projected view's side of its parent | enum: ` ["right", "left", "above", "below", "above_right", "above_left", "below_right", "below_left"] ` |
+| ` style ` | ` object ` | No | How the view is drawn |  |
+| ` subject ` | ` object ` | No | What a base view shows: \{"type": "design"\} (the bodies shown now), \{"type": "occurrence", "occurrence": "O1/O4"\} or \{"type": "bodies", "bodies": \[\{"body": "F2.b0", "occurrence": "O1"\}\]\} |  |
 
 
 ### Structure: ` add_break `

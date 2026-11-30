@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Validated reset request; the connected app applies it to its toolbar preferences.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` reset ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` reset ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

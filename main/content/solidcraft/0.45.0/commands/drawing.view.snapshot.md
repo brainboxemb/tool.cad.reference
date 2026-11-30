@@ -14,25 +14,25 @@
 
 What \`drawing.view.snapshot\` takes: the view's settings, the page it fits on, and where its centre goes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` chord_mm ` | [` ViewChord `](#input-json-schema-type-viewchord) | No |  |
-| ` decimals ` | ` integer ` | No | The decimals of the labels, 0 to 6 (2 when not given). minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
-| ` hide ` | ` array ` of (` array ` of (` integer `)) | No | Occurrence paths left out of this view, with everything under them (none when not given). default: ` [] ` |
-| ` max_error_mm ` | ` number ` | No | The accuracy the lines must certify, in paper millimetres: a check, never a setting. When not given, the reply says what they achieved. format: ` "double" ` |
-| ` measure ` | ` array ` of ([` MeasureParam `](#input-json-schema-type-measureparam)) | No | Values to read on the view, as it shows them, with their labels: at most 100. |
-| ` position_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | Where the view's centre goes on the sheet, in paper millimetres from its lower-left corner (the sheet's centre when not given). |
-| ` reference_hides_model ` | ` boolean ` | No | Whether reference parts hide the model's lines behind them (false when not given). default: ` false ` |
-| ` reference_shown_percent ` | ` number ` | No | How far the view's boundary grows from the model's box towards the box that also holds its reference parts, each side on its own: 0 to 100 (0 when not given). default: ` 0.0 `; format: ` "double" ` |
-| ` reference_style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | No |  |
-| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) | No |  |
-| ` scene ` | ` boolean ` | No | Whether the reply carries the view's lines as a paper scene of the sheet (\`scene\`), the strokes the sheet writers draw (false when not given). default: ` false ` |
-| ` sheet ` | [` SnapshotSheet `](#input-json-schema-type-snapshotsheet) | No | default: ` {"dpi": 300.0, "orientation": "landscape", "size": {"standard": "a3"}} ` |
-| ` source ` | [` SourceParam `](#input-json-schema-type-sourceparam) | No | The occurrence subtrees the view draws (every body the design places when not given). |
-| ` tangent_edges ` | [` TangentEdges `](#input-json-schema-type-tangentedges) | No |  |
-| ` units ` | ` string ` | No | The length unit of the labels, \`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\` (the design's when not given). |
-| ` view ` | [` DrawingView `](#input-json-schema-type-drawingview) | No |  |
-| ` visual_style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` chord_mm ` | [` ViewChord `](#input-json-schema-type-viewchord) | No |  |  |
+| ` decimals ` | ` integer ` | No | The decimals of the labels, 0 to 6 (2 when not given). | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` hide ` | ` array ` of (` array ` of (` integer `)) | No | Occurrence paths left out of this view, with everything under them (none when not given). | default: ` [] ` |
+| ` max_error_mm ` | ` number ` | No | The accuracy the lines must certify, in paper millimetres: a check, never a setting. When not given, the reply says what they achieved. | format: ` "double" ` |
+| ` measure ` | ` array ` of ([` MeasureParam `](#input-json-schema-type-measureparam)) | No | Values to read on the view, as it shows them, with their labels: at most 100. |  |
+| ` position_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | Where the view's centre goes on the sheet, in paper millimetres from its lower-left corner (the sheet's centre when not given). |  |
+| ` reference_hides_model ` | ` boolean ` | No | Whether reference parts hide the model's lines behind them (false when not given). | default: ` false ` |
+| ` reference_shown_percent ` | ` number ` | No | How far the view's boundary grows from the model's box towards the box that also holds its reference parts, each side on its own: 0 to 100 (0 when not given). | default: ` 0.0 `; format: ` "double" ` |
+| ` reference_style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | No |  |  |
+| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) | No |  |  |
+| ` scene ` | ` boolean ` | No | Whether the reply carries the view's lines as a paper scene of the sheet (\`scene\`), the strokes the sheet writers draw (false when not given). | default: ` false ` |
+| ` sheet ` | [` SnapshotSheet `](#input-json-schema-type-snapshotsheet) | No |  | default: ` {"dpi": 300.0, "orientation": "landscape", "size": {"standard": "a3"}} ` |
+| ` source ` | [` SourceParam `](#input-json-schema-type-sourceparam) | No | The occurrence subtrees the view draws (every body the design places when not given). |  |
+| ` tangent_edges ` | [` TangentEdges `](#input-json-schema-type-tangentedges) | No |  |  |
+| ` units ` | ` string ` | No | The length unit of the labels, \`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\` (the design's when not given). |  |
+| ` view ` | [` DrawingView `](#input-json-schema-type-drawingview) | No |  |  |
+| ` visual_style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | No |  |  |
 
 
 ### Structure: ` hide `
@@ -150,11 +150,11 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 The page the view fits and centres on (A3 landscape at 300 dpi when not given).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dpi ` | ` number ` | No | minimum: ` 25.0 `; maximum: ` 2400.0 ` |
-| ` orientation ` | ` string ` | No | enum: ` ["landscape", "portrait"] ` |
-| ` size ` | ` object ` \| ` object ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dpi ` | ` number ` | No |  | minimum: ` 25.0 `; maximum: ` 2400.0 ` |
+| ` orientation ` | ` string ` | No |  | enum: ` ["landscape", "portrait"] ` |
+| ` size ` | ` object ` \| ` object ` | No |  |  |
 
 
 #### Input JSON Schema type SourceParam
@@ -163,9 +163,9 @@ The page the view fits and centres on (A3 landscape at 300 dpi when not given).
 
 What a view draws: occurrence paths from the design's root, each the subtree it places, with \`\[\]\` for the design's own bodies.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes |  |  |
 
 
 #### Input JSON Schema type TangentEdges
@@ -732,25 +732,25 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.view.snapshot\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes | The view's box on the sheet: \`position\_mm\` at its centre, the extents at the scale. |
-| ` extents ` | [` ExtentsResult `](#output-json-schema-type-extentsresult) | Yes |  |
-| ` lines ` | ` array ` of ([` LineResult `](#output-json-schema-type-lineresult)) | Yes | Each placed source's lines, in placement order, then edges before silhouettes. |
-| ` position_mm ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` reference_style ` | ` string ` | Yes |  |
-| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes |  |
-| ` sheet ` | [` SnapshotSheet `](#output-json-schema-type-snapshotsheet) | Yes | The sheet the view is placed on, its defaults filled in. |
-| ` source ` | [` SourceResult `](#output-json-schema-type-sourceresult) | Yes |  |
-| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) | Yes |  |
-| ` status ` | [` LinesStatusResult `](#output-json-schema-type-linesstatusresult) | Yes |  |
-| ` threads ` | ` array ` of ([` ThreadResult `](#output-json-schema-type-threadresult)) | Yes | Each cosmetic thread's lines, in placement order: drawn by ISO 6410's convention where the view drew the thread's crest, and seen where that crest is seen. |
-| ` view ` | [` ViewResult `](#output-json-schema-type-viewresult) | Yes |  |
-| ` visual_style ` | ` string ` | Yes |  |
-| ` measurements ` | ` array ` of ([` MeasurementResult `](#output-json-schema-type-measurementresult)) | No | What \`measure\` asked for, in its order. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` picture ` | [` PictureResult `](#output-json-schema-type-pictureresult) \| ` null ` | No | The view's picture, when something in it is shaded. |
-| ` scene ` | [` ViewPaperScene `](#output-json-schema-type-viewpaperscene) \| ` null ` | No | With \`scene: true\`: the lines as a paper scene of the sheet. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes | The view's box on the sheet: \`position\_mm\` at its centre, the extents at the scale. |  |
+| ` extents ` | [` ExtentsResult `](#output-json-schema-type-extentsresult) | Yes |  |  |
+| ` lines ` | ` array ` of ([` LineResult `](#output-json-schema-type-lineresult)) | Yes | Each placed source's lines, in placement order, then edges before silhouettes. |  |
+| ` position_mm ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` reference_style ` | ` string ` | Yes |  |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes |  |  |
+| ` sheet ` | [` SnapshotSheet `](#output-json-schema-type-snapshotsheet) | Yes | The sheet the view is placed on, its defaults filled in. |  |
+| ` source ` | [` SourceResult `](#output-json-schema-type-sourceresult) | Yes |  |  |
+| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) | Yes |  |  |
+| ` status ` | [` LinesStatusResult `](#output-json-schema-type-linesstatusresult) | Yes |  |  |
+| ` threads ` | ` array ` of ([` ThreadResult `](#output-json-schema-type-threadresult)) | Yes | Each cosmetic thread's lines, in placement order: drawn by ISO 6410's convention where the view drew the thread's crest, and seen where that crest is seen. |  |
+| ` view ` | [` ViewResult `](#output-json-schema-type-viewresult) | Yes |  |  |
+| ` visual_style ` | ` string ` | Yes |  |  |
+| ` measurements ` | ` array ` of ([` MeasurementResult `](#output-json-schema-type-measurementresult)) | No | What \`measure\` asked for, in its order. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` picture ` | [` PictureResult `](#output-json-schema-type-pictureresult) \| ` null ` | No | The view's picture, when something in it is shaded. |  |
+| ` scene ` | [` ViewPaperScene `](#output-json-schema-type-viewpaperscene) \| ` null ` | No | With \`scene: true\`: the lines as a paper scene of the sheet. |  |
 
 
 ### Structure: ` lines `
@@ -791,10 +791,10 @@ What \`drawing.view.snapshot\` returns.
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type CurveAccuracy
@@ -818,13 +818,13 @@ A box on the sheet, in paper millimetres.
 
 A view's extents on its own plane, in model millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error_mm ` | ` number ` | Yes | How far the display mesh may lie inside a curved face: the largest display tolerance. format: ` "double" ` |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` provenance ` | ` string ` | Yes | \`display\_mesh\` or \`flat\_pattern\`; with a placeholder, why: \`past\_walk\_limit\`, \`no\_bodies\`, \`not\_placed\`, \`nothing\_chosen\` or \`no\_flat\`. |
-| ` status ` | ` string ` | Yes | \`approximate\`: measured on the display mesh; \`exact\`: a flat pattern view's flat; \`placeholder\`: nothing to measure, so the box is the placeholder's. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error_mm ` | ` number ` | Yes | How far the display mesh may lie inside a curved face: the largest display tolerance. | format: ` "double" ` |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` provenance ` | ` string ` | Yes | \`display\_mesh\` or \`flat\_pattern\`; with a placeholder, why: \`past\_walk\_limit\`, \`no\_bodies\`, \`not\_placed\`, \`nothing\_chosen\` or \`no\_flat\`. |  |
+| ` status ` | ` string ` | Yes | \`approximate\`: measured on the display mesh; \`exact\`: a flat pattern view's flat; \`placeholder\`: nothing to measure, so the box is the placeholder's. |  |
 
 
 #### Output JSON Schema type LineResult
@@ -833,13 +833,13 @@ A view's extents on its own plane, in model millimetres.
 
 One source's lines in a view: a placed body's edge or silhouette.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | Its body's name in its definition. |
-| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |
-| ` pieces ` | ` array ` of ([` PieceResult `](#output-json-schema-type-pieceresult)) | Yes |  |
-| ` reference ` | ` boolean ` | Yes | Whether the body is a reference part: an occurrence on its path counts as reference. |
-| ` source ` | [` LineSourceResult `](#output-json-schema-type-linesourceresult) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | Its body's name in its definition. |  |
+| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |  |
+| ` pieces ` | ` array ` of ([` PieceResult `](#output-json-schema-type-pieceresult)) | Yes |  |  |
+| ` reference ` | ` boolean ` | Yes | Whether the body is a reference part: an occurrence on its path counts as reference. |  |
+| ` source ` | [` LineSourceResult `](#output-json-schema-type-linesourceresult) | Yes |  |  |
 
 
 #### Output JSON Schema type LineSourceResult
@@ -862,15 +862,15 @@ What drew a line: an edge of the body (as \`model.edges\` numbers them), or a si
 
 What working out the lines cost, as the view DXF reports it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` occlusion_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` prepare_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` projection_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` segments ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` shared_meshes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` occlusion_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` prepare_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` projection_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` segments ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` shared_meshes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type LinesStatusResult
@@ -879,14 +879,14 @@ What working out the lines cost, as the view DXF reports it.
 
 What a view's lines are and how they were made.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` chord_mm ` | ` number ` | Yes | The chord asked for on paper, and of the meshes in model millimetres. format: ` "double" ` |
-| ` covered_pieces ` | ` integer ` | Yes | Pieces drawn where another source lay too. minimum: ` 0 `; format: ` "uint" ` |
-| ` lines ` | ` string ` | Yes | \`exact\` when no piece is sampled (analytic, or within a proven bound), else \`approximate\`. |
-| ` model_chord_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` provenance ` | ` string ` | Yes | \`hidden\_lines\` (every body drawn from its exact curves and surfaces), \`mesh\_projection\` (every body from its mesh) or \`hidden\_lines\_and\_mesh\_projection\`. |
-| ` uncertain_pieces ` | ` integer ` | Yes | Exact pieces whose visibility couldn't be told, drawn as visible (none from the meshes). minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` chord_mm ` | ` number ` | Yes | The chord asked for on paper, and of the meshes in model millimetres. | format: ` "double" ` |
+| ` covered_pieces ` | ` integer ` | Yes | Pieces drawn where another source lay too. | minimum: ` 0 `; format: ` "uint" ` |
+| ` lines ` | ` string ` | Yes | \`exact\` when no piece is sampled (analytic, or within a proven bound), else \`approximate\`. |  |
+| ` model_chord_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` provenance ` | ` string ` | Yes | \`hidden\_lines\` (every body drawn from its exact curves and surfaces), \`mesh\_projection\` (every body from its mesh) or \`hidden\_lines\_and\_mesh\_projection\`. |  |
+| ` uncertain_pieces ` | ` integer ` | Yes | Exact pieces whose visibility couldn't be told, drawn as visible (none from the meshes). | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type MeasurementResult
@@ -895,16 +895,16 @@ What a view's lines are and how they were made.
 
 A value read on a view.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` foreshortened ` | ` boolean ` | Yes | A measured line isn't parallel to the view's plane, so the model's value differs. |
-| ` kind ` | ` string ` | Yes | \`linear\`, \`aligned\`, \`angle\` or \`radius\`. |
-| ` label ` | ` string ` | Yes |  |
-| ` meaning ` | ` string ` | Yes | Always \`projected\`: as the view shows it. |
-| ` status ` | ` string ` | Yes | \`exact\`, or \`approximate\` for an edge found again only by its pieces. |
-| ` paper_mm ` | ` number \| null ` | No | That length on paper, at the view's scale. format: ` "double" ` |
-| ` value_mm ` | ` number \| null ` | No | A length, in model millimetres. format: ` "double" ` |
-| ` value_rad ` | ` number \| null ` | No | An angle, in radians. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` foreshortened ` | ` boolean ` | Yes | A measured line isn't parallel to the view's plane, so the model's value differs. |  |
+| ` kind ` | ` string ` | Yes | \`linear\`, \`aligned\`, \`angle\` or \`radius\`. |  |
+| ` label ` | ` string ` | Yes |  |  |
+| ` meaning ` | ` string ` | Yes | Always \`projected\`: as the view shows it. |  |
+| ` status ` | ` string ` | Yes | \`exact\`, or \`approximate\` for an edge found again only by its pieces. |  |
+| ` paper_mm ` | ` number \| null ` | No | That length on paper, at the view's scale. | format: ` "double" ` |
+| ` value_mm ` | ` number \| null ` | No | A length, in model millimetres. | format: ` "double" ` |
+| ` value_rad ` | ` number \| null ` | No | An angle, in radians. | format: ` "double" ` |
 
 
 #### Output JSON Schema type PaperSegment
@@ -933,11 +933,11 @@ A value read on a view.
 
 A view's picture: the pixel grid of its boundary at the sheet's dpi, rounded outward.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dpi ` | ` number ` | Yes | format: ` "double" ` |
-| ` pixels ` | ` array ` of (` integer `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` rect_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dpi ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` pixels ` | ` array ` of (` integer `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` rect_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
 
 
 #### Output JSON Schema type PieceResult
@@ -946,11 +946,11 @@ A view's picture: the pixel grid of its boundary at the sheet's dpi, rounded out
 
 A run of a line at one visibility, on the sheet.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` accuracy ` | [` CurveAccuracy `](#output-json-schema-type-curveaccuracy) | Yes |  |
-| ` path ` | ` array ` of ([` PaperSegment `](#output-json-schema-type-papersegment)) | Yes |  |
-| ` visibility ` | ` string ` | Yes | \`visible\` or \`hidden\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` accuracy ` | [` CurveAccuracy `](#output-json-schema-type-curveaccuracy) | Yes |  |  |
+| ` path ` | ` array ` of ([` PaperSegment `](#output-json-schema-type-papersegment)) | Yes |  |  |
+| ` visibility ` | ` string ` | Yes | \`visible\` or \`hidden\`. |  |
 
 
 #### Output JSON Schema type ScaleResult
@@ -959,11 +959,11 @@ A run of a line at one visibility, on the sheet.
 
 The scale the view was drawn at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` factor ` | ` number ` | Yes | format: ` "double" ` |
-| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |
-| ` text ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |  |
+| ` text ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type SnapshotSheet
@@ -972,11 +972,11 @@ The scale the view was drawn at.
 
 The page the view fits and centres on (A3 landscape at 300 dpi when not given).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dpi ` | ` number ` | No | minimum: ` 25.0 `; maximum: ` 2400.0 ` |
-| ` orientation ` | ` string ` | No | enum: ` ["landscape", "portrait"] ` |
-| ` size ` | ` object ` \| ` object ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dpi ` | ` number ` | No |  | minimum: ` 25.0 `; maximum: ` 2400.0 ` |
+| ` orientation ` | ` string ` | No |  | enum: ` ["landscape", "portrait"] ` |
+| ` size ` | ` object ` \| ` object ` | No |  |  |
 
 
 #### Output JSON Schema type SourceResult
@@ -985,10 +985,10 @@ The page the view fits and centres on (A3 landscape at 300 dpi when not given).
 
 What the view was drawn from.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` timeline_at_end ` | ` boolean ` | Yes | Whether the timeline marker is at the end; otherwise the view shows the rolled-back model. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` timeline_at_end ` | ` boolean ` | Yes | Whether the timeline marker is at the end; otherwise the view shows the rolled-back model. |  |
 
 
 #### Output JSON Schema type ThreadPieceResult
@@ -997,11 +997,11 @@ What the view was drawn from.
 
 A run of a thread line at one visibility, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` array ` of ([` PaperSegment `](#output-json-schema-type-papersegment)) | Yes |  |
-| ` stroke ` | ` string ` | Yes | \`root\`: the root diameter's line, drawn thin (a three-quarter arc seen end on); \`limit\`: the line across where the thread stops inside its face. |
-| ` visibility ` | ` string ` | Yes | \`visible\` or \`hidden\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` array ` of ([` PaperSegment `](#output-json-schema-type-papersegment)) | Yes |  |  |
+| ` stroke ` | ` string ` | Yes | \`root\`: the root diameter's line, drawn thin (a three-quarter arc seen end on); \`limit\`: the line across where the thread stops inside its face. |  |
+| ` visibility ` | ` string ` | Yes | \`visible\` or \`hidden\`. |  |
 
 
 #### Output JSON Schema type ThreadResult
@@ -1010,12 +1010,12 @@ A run of a thread line at one visibility, in paper millimetres.
 
 One cosmetic thread's lines in a view.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | Its body's name in its definition. |
-| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |
-| ` pieces ` | ` array ` of ([` ThreadPieceResult `](#output-json-schema-type-threadpieceresult)) | Yes |  |
-| ` reference ` | ` boolean ` | Yes | Whether the body is a reference part. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | Its body's name in its definition. |  |
+| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |  |
+| ` pieces ` | ` array ` of ([` ThreadPieceResult `](#output-json-schema-type-threadpieceresult)) | Yes |  |  |
+| ` reference ` | ` boolean ` | Yes | Whether the body is a reference part. |  |
 
 
 #### Output JSON Schema type ViewPaperScene
@@ -1024,10 +1024,10 @@ One cosmetic thread's lines in a view.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` groups ` | ` array ` of (` object `) | Yes |  |
-| ` size_mm ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` groups ` | ` array ` of (` object `) | Yes |  |  |
+| ` size_mm ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type ViewResult
@@ -1036,13 +1036,13 @@ One cosmetic thread's lines in a view.
 
 The view's basis as resolved: its name when it has one, the line of sight and the paper axes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` direction ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` named ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` direction ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` named ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

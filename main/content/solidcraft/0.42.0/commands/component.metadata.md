@@ -14,9 +14,9 @@
 
 Read the part properties of a component, or of the design itself (\`0\` or \`root\`): part number, description, revision, bill of materials type, the \`metadata\` object as saved and the free properties.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` number \| string ` | Yes | The component, by id or name (0 or "root": the design itself). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` number \| string ` | Yes | The component, by id or name (0 or "root": the design itself). |  |
 
 
 ### Exact Input JSON Schema
@@ -49,17 +49,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.metadata\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id (0: the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` description ` | ` string \| null ` | Yes | The description, or null when it has none. |
-| ` metadata ` | ` object ` | Yes | The metadata object as saved, other tools' keys included. |
-| ` name ` | ` string ` | Yes | Its name (the design's name for 0). |
-| ` part_number ` | ` string \| null ` | Yes | The part number, or null when it has none. |
-| ` properties ` | ` object ` | Yes | The free properties, \`\{name: text\}\`. Empty for the design. |
-| ` revision ` | ` string \| null ` | Yes | The revision, or null when it has none. |
-| ` bom_type ` | ` string \| null ` | No | \`normal\`, \`phantom\`, \`reference\`, \`purchased\` or \`inseparable\`. Not given for the design. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id (0: the design). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` description ` | ` string \| null ` | Yes | The description, or null when it has none. |  |
+| ` metadata ` | ` object ` | Yes | The metadata object as saved, other tools' keys included. |  |
+| ` name ` | ` string ` | Yes | Its name (the design's name for 0). |  |
+| ` part_number ` | ` string \| null ` | Yes | The part number, or null when it has none. |  |
+| ` properties ` | ` object ` | Yes | The free properties, \`\{name: text\}\`. Empty for the design. |  |
+| ` revision ` | ` string \| null ` | Yes | The revision, or null when it has none. |  |
+| ` bom_type ` | ` string \| null ` | No | \`normal\`, \`phantom\`, \`reference\`, \`purchased\` or \`inseparable\`. Not given for the design. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

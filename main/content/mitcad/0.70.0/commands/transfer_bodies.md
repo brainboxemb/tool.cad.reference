@@ -20,13 +20,13 @@ Body transfers
 
 Body Transfer: moves bodies into an existing component on the timeline. Result: uid, name (the transfer feature), component, component\_name, bodies. The transfer\_bodies query lists the components they can go into. Its reference: model\_reference \{"command": "transfer\_bodies"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |
-| ` cmd ` | ` "transfer_bodies" ` | Yes |  |
-| ` destination ` | ` object ` | Yes | The component they go into |
-| ` name ` | ` string ` | No | The transfer feature's name |
-| ` source_occurrence ` | ` string ` | No | Where they are seen; default the first path to their component: occurrence ids from the root, "O1/O4"; "" the root itself |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |  |
+| ` cmd ` | ` "transfer_bodies" ` | Yes |  |  |
+| ` destination ` | ` object ` | Yes | The component they go into |  |
+| ` name ` | ` string ` | No | The transfer feature's name |  |
+| ` source_occurrence ` | ` string ` | No | Where they are seen; default the first path to their component: occurrence ids from the root, "O1/O4"; "" the root itself |  |
 
 
 ### Structure: ` bodies `

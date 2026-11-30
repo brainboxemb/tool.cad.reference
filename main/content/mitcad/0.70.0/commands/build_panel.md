@@ -20,15 +20,15 @@ BUILD: profile assemblies \> Commands
 
 Places a panel on a face or a slot frame of the frame's profiles. Result: component, occurrence, bound, fits, adds. model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_panel"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` object ` | Yes | Where it goes: a face or a slot frame of one of the frame's profiles; the fields are in the reference's Placement |
-| ` cmd ` | ` "build_panel" ` | Yes |  |
-| ` part ` | ` object ` | Yes | The panel: \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |
-| ` faces ` | ` array ` of (` object `) | No | A sheet on a face: more faces it covers, each \{"occurrence", "geometry"\} |
-| ` name ` | ` string ` | No | Its name |
-| ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |
-| ` thickness ` | ` number \| string ` | No | Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` object ` | Yes | Where it goes: a face or a slot frame of one of the frame's profiles; the fields are in the reference's Placement |  |
+| ` cmd ` | ` "build_panel" ` | Yes |  |  |
+| ` part ` | ` object ` | Yes | The panel: \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |  |
+| ` faces ` | ` array ` of (` object `) | No | A sheet on a face: more faces it covers, each \{"occurrence", "geometry"\} |  |
+| ` name ` | ` string ` | No | Its name |  |
+| ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |  |
+| ` thickness ` | ` number \| string ` | No | Its thickness, for a part whose thickness is a parameter: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Structure: ` at `

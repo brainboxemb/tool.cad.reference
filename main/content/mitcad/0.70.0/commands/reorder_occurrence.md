@@ -20,12 +20,12 @@ The order of occurrences among their siblings
 
 Moves an occurrence (with \`with\`, several of the same parent, in that order) to a place among the occurrences of its parent: the order the browser and the queries list them in, kept in the design. Nothing is recomputed; placements, joints and the timeline stay. Refused: an index past the end, a parent linked from another file. Result: index. Its reference: model\_reference \{"command": "reorder\_occurrence"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reorder_occurrence" ` | Yes |  |
-| ` index ` | ` integer ` | Yes | Its new place among its parent's occurrences, counted without those moved (0: first); minimum: ` 0 ` |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` with ` | ` array ` of (` string `) | No | Other occurrences of the same parent that go after it, in this order; default: ` [] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reorder_occurrence" ` | Yes |  |  |
+| ` index ` | ` integer ` | Yes | Its new place among its parent's occurrences, counted without those moved (0: first) | minimum: ` 0 ` |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` with ` | ` array ` of (` string `) | No | Other occurrences of the same parent that go after it, in this order | default: ` [] ` |
 
 
 ### Structure: ` with `

@@ -14,19 +14,19 @@
 
 Insert a STEP, IGES, FreeCAD or Rhino file into the design as an Import base feature, in a new component named after the file and placed in the active component. An assembly's products become nested components held as one rigid group until \`component.unlock\`, and a part the file places more than once becomes one component with an occurrence per placement. With \`flatten\`, every solid is a body of the import's own component instead, with no subcomponents or joints.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The file to insert: \`.step\`, \`.stp\`, \`.igs\`, \`.iges\`, \`.fcstd\` or \`.3dm\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` envelope ` | [` EnvelopeParam `](#input-json-schema-type-envelopeparam) \| ` null ` | No | \`box\` also adds the import's envelope: a Bounding Solid around every body it placed (its subcomponents' at any depth), in the import's component and axes, named \`\<component\> Envelope\` and hidden. It moves with the import; \`inspect.clearance\` and \`inspect.interference\` check it instead of the parts with \`envelopes: true\`. Default: none. |
-| ` flatten ` | ` boolean \| null ` | No | true brings every solid in as a body of the import's own component: no components below it, no occurrences and no joints, a part the file places several times one body per placement where the file places it. Each body's name is prefixed with the outermost named part holding it (\`R63: Terminal\`), a placeholder name (empty, a bare number, or an exporter's \`… STEP translator …\`) giving way to its nearest named product's. Default: false (the file's assembly structure is kept). |
-| ` folder ` | ` boolean \| null ` | No | true puts an assembly's import (one with subcomponents) into a new history folder named \`Group #N\`. Default: false. |
-| ` history ` | [` HistoryParam `](#input-json-schema-type-historyparam) \| ` null ` | No | For a FreeCAD file: its sketches and features rebuilt as SolidCraft features (the default), or only its solids as one Import feature. |
-| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) \| ` null ` | No | Where the import goes in the active component, as a rigid move applied after \`up\`: a row-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as \`occurrence.move\` takes it; its translation column may be length expressions that name parameters, which the import then follows (#8192). The reply gives the placement it made as \`transform\`. |
-| ` name ` | ` string \| null ` | No | The Import feature's name, and the new component's. Default (also when blank): the root product's name in the file, else the file's. default: ` null ` |
-| ` names ` | [` NamesParam `](#input-json-schema-type-namesparam) \| ` null ` | No | What the file's bodies are named after: \`auto\` (the default), \`solid\`, \`product\` or \`instance\`. |
-| ` reader ` | [` ReaderParam `](#input-json-schema-type-readerparam) \| ` null ` | No | For a STEP (\`.step\`, \`.stp\`), IGES (\`.igs\`, \`.iges\`), FreeCAD or Rhino file (ignored for other files): which reader reads it, \`solidcraft\` (the default) or \`cadmpeg\`. |
-| ` tolerance ` | ` not specified ` | No | With \`matrix\` only: the largest accepted \|RᵀR − I\| per entry, above 0 and at most 0.001. Default: 1e-9. Read nowhere else, and \`matrix::rigid\` is the one that refuses both. |
-| ` up ` | [` UpParam `](#input-json-schema-type-upparam) \| ` null ` | No | Which way is up in the file: \`z\` (its axes are kept, the default) or \`y\` (the file has Y up, so the import's component is turned a quarter turn about X and its Y becomes Z). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The file to insert: \`.step\`, \`.stp\`, \`.igs\`, \`.iges\`, \`.fcstd\` or \`.3dm\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` envelope ` | [` EnvelopeParam `](#input-json-schema-type-envelopeparam) \| ` null ` | No | \`box\` also adds the import's envelope: a Bounding Solid around every body it placed (its subcomponents' at any depth), in the import's component and axes, named \`\<component\> Envelope\` and hidden. It moves with the import; \`inspect.clearance\` and \`inspect.interference\` check it instead of the parts with \`envelopes: true\`. Default: none. |  |
+| ` flatten ` | ` boolean \| null ` | No | true brings every solid in as a body of the import's own component: no components below it, no occurrences and no joints, a part the file places several times one body per placement where the file places it. Each body's name is prefixed with the outermost named part holding it (\`R63: Terminal\`), a placeholder name (empty, a bare number, or an exporter's \`… STEP translator …\`) giving way to its nearest named product's. Default: false (the file's assembly structure is kept). |  |
+| ` folder ` | ` boolean \| null ` | No | true puts an assembly's import (one with subcomponents) into a new history folder named \`Group #N\`. Default: false. |  |
+| ` history ` | [` HistoryParam `](#input-json-schema-type-historyparam) \| ` null ` | No | For a FreeCAD file: its sketches and features rebuilt as SolidCraft features (the default), or only its solids as one Import feature. |  |
+| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) \| ` null ` | No | Where the import goes in the active component, as a rigid move applied after \`up\`: a row-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as \`occurrence.move\` takes it; its translation column may be length expressions that name parameters, which the import then follows (#8192). The reply gives the placement it made as \`transform\`. |  |
+| ` name ` | ` string \| null ` | No | The Import feature's name, and the new component's. Default (also when blank): the root product's name in the file, else the file's. | default: ` null ` |
+| ` names ` | [` NamesParam `](#input-json-schema-type-namesparam) \| ` null ` | No | What the file's bodies are named after: \`auto\` (the default), \`solid\`, \`product\` or \`instance\`. |  |
+| ` reader ` | [` ReaderParam `](#input-json-schema-type-readerparam) \| ` null ` | No | For a STEP (\`.step\`, \`.stp\`), IGES (\`.igs\`, \`.iges\`), FreeCAD or Rhino file (ignored for other files): which reader reads it, \`solidcraft\` (the default) or \`cadmpeg\`. |  |
+| ` tolerance ` | ` not specified ` | No | With \`matrix\` only: the largest accepted \|RᵀR − I\| per entry, above 0 and at most 0.001. Default: 1e-9. Read nowhere else, and \`matrix::rigid\` is the one that refuses both. |  |
+| ` up ` | [` UpParam `](#input-json-schema-type-upparam) \| ` null ` | No | Which way is up in the file: \`z\` (its axes are kept, the default) or \`y\` (the file has Y up, so the import's component is turned a quarter turn about X and its Y becomes Z). |  |
 
 
 ### Structure: ` envelope `
@@ -576,32 +576,32 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.insert\_step\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies the import made, by name. |
-| ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` component_name ` | ` string ` | Yes | The new component's name. |
-| ` content_sha256 ` | ` string ` | Yes | The SHA-256 of the file's exact bytes, as lower-case hex. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The same names as \`bodies\`. |
-| ` feature ` | ` integer ` | Yes | The Import feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The feature's name. |
-| ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` string ` | Yes | The file, as given. |
-| ` system ` | ` string ` | Yes | The program the file's header names as writing it. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the file reader noticed and put right. |
-| ` envelope ` | ` string \| null ` | No | With \`envelope\`: the envelope body's name. |
-| ` exporter ` | ` string \| null ` | No | The exporter the file names, and which way up its files are known to be (\`y\` or \`z\`). Only for a program whose files are known to need standing up. |
-| ` exporter_up ` | ` string \| null ` | No |  |
-| ` features_added ` | ` array \| null ` | No | FreeCAD only, with \`history: features\`: the ids of the features the rebuild added. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` group ` | ` integer \| null ` | No | With \`folder: true\`: the history folder the import's feature went into. Only for an assembly's import. minimum: ` 0 `; format: ` "uint64" ` |
-| ` history ` | ` string \| null ` | No | A FreeCAD file only: \`"features"\` when its sketches and features were rebuilt; absent when its solids came in as one Import feature. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` profile ` | [` ProfileReport `](#output-json-schema-type-profilereport) \| ` null ` | No | While the profiler records: the import's share of what it recorded, as \`diagnostics.profile\` reports it. |
-| ` rigid_members ` | ` integer \| null ` | No | How many occurrences its rigid group holds together. Only when \`subcomponents\` is given. minimum: ` 0 `; format: ` "uint" ` |
-| ` stand_up ` | ` integer \| null ` | No | With \`up: y\`: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
-| ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (an assembly's parts and sub-assemblies). Only when there are some. minimum: ` 0 `; format: ` "uint" ` |
-| ` transform ` | ` array \| null ` | No | With \`matrix\`: the import's placement in the active component after the move, as the design stores a placement: 4 rows of 4 numbers, its translation in the last row. minItems: ` 4 `; maxItems: ` 4 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies the import made, by name. |  |
+| ` component ` | ` integer ` | Yes | The new component's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` component_name ` | ` string ` | Yes | The new component's name. |  |
+| ` content_sha256 ` | ` string ` | Yes | The SHA-256 of the file's exact bytes, as lower-case hex. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The same names as \`bodies\`. |  |
+| ` feature ` | ` integer ` | Yes | The Import feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The feature's name. |  |
+| ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` string ` | Yes | The file, as given. |  |
+| ` system ` | ` string ` | Yes | The program the file's header names as writing it. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the file reader noticed and put right. |  |
+| ` envelope ` | ` string \| null ` | No | With \`envelope\`: the envelope body's name. |  |
+| ` exporter ` | ` string \| null ` | No | The exporter the file names, and which way up its files are known to be (\`y\` or \`z\`). Only for a program whose files are known to need standing up. |  |
+| ` exporter_up ` | ` string \| null ` | No |  |  |
+| ` features_added ` | ` array \| null ` | No | FreeCAD only, with \`history: features\`: the ids of the features the rebuild added. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` group ` | ` integer \| null ` | No | With \`folder: true\`: the history folder the import's feature went into. Only for an assembly's import. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` history ` | ` string \| null ` | No | A FreeCAD file only: \`"features"\` when its sketches and features were rebuilt; absent when its solids came in as one Import feature. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` profile ` | [` ProfileReport `](#output-json-schema-type-profilereport) \| ` null ` | No | While the profiler records: the import's share of what it recorded, as \`diagnostics.profile\` reports it. |  |
+| ` rigid_members ` | ` integer \| null ` | No | How many occurrences its rigid group holds together. Only when \`subcomponents\` is given. | minimum: ` 0 `; format: ` "uint" ` |
+| ` stand_up ` | ` integer \| null ` | No | With \`up: y\`: the occurrence that was turned. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (an assembly's parts and sub-assemblies). Only when there are some. | minimum: ` 0 `; format: ` "uint" ` |
+| ` transform ` | ` array \| null ` | No | With \`matrix\`: the import's placement in the active component after the move, as the design stores a placement: 4 rows of 4 numbers, its translation in the last row. | minItems: ` 4 `; maxItems: ` 4 ` |
 
 
 ### Structure: ` bodies `
@@ -642,12 +642,12 @@ What \`file.insert\_step\` returns.
 
 One category's share of the recorded self time.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` category ` | ` string ` | Yes | \`solidcore\` (the kernel's own calls), \`kernel\`, \`feature\`, \`doc\`, \`command\`, \`import\`, \`io\`. |
-| ` self_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` share ` | ` number ` | Yes | Of all recorded self time, 0–1. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` category ` | ` string ` | Yes | \`solidcore\` (the kernel's own calls), \`kernel\`, \`feature\`, \`doc\`, \`command\`, \`import\`, \`io\`. |  |
+| ` self_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` share ` | ` number ` | Yes | Of all recorded self time, 0–1. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ProfileReport
@@ -656,18 +656,18 @@ One category's share of the recorded self time.
 
 What the profiler recorded: the reply of \`diagnostics.profile\`, and an import's \`profile\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by_category ` | ` array ` of ([` ProfileCategory `](#output-json-schema-type-profilecategory)) | Yes | Self time per category, the most first. |
-| ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |
-| ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. minimum: ` 0 `; format: ` "uint64" ` |
-| ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |
-| ` rows ` | ` array ` of ([` ProfileRow `](#output-json-schema-type-profilerow)) | Yes | The span names with the most self time, the most first. |
-| ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). minimum: ` 0 `; format: ` "uint" ` |
-| ` spans ` | ` integer ` | Yes | Spans recorded. minimum: ` 0 `; format: ` "uint64" ` |
-| ` wall_ms ` | ` number ` | Yes | Wall time the report covers. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` trace ` | ` string \| null ` | No | Where the Chrome trace was written, when \`trace\` asked for one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by_category ` | ` array ` of ([` ProfileCategory `](#output-json-schema-type-profilecategory)) | Yes | Self time per category, the most first. |  |
+| ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |  |
+| ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |  |
+| ` rows ` | ` array ` of ([` ProfileRow `](#output-json-schema-type-profilerow)) | Yes | The span names with the most self time, the most first. |  |
+| ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). | minimum: ` 0 `; format: ` "uint" ` |
+| ` spans ` | ` integer ` | Yes | Spans recorded. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` wall_ms ` | ` number ` | Yes | Wall time the report covers. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` trace ` | ` string \| null ` | No | Where the Chrome trace was written, when \`trace\` asked for one. |  |
 
 
 #### Output JSON Schema type ProfileRow
@@ -676,15 +676,15 @@ What the profiler recorded: the reply of \`diagnostics.profile\`, and an import'
 
 One span name's aggregate.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` category ` | ` string ` | Yes |  |
-| ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` max_ms ` | ` number ` | Yes | Its longest single run. format: ` "double" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` self_ms ` | ` number ` | Yes | Its time less the time of the spans inside it. format: ` "double" ` |
-| ` total_ms ` | ` number ` | Yes | Its time, counting only its outermost occurrence on each thread's stack. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` category ` | ` string ` | Yes |  |  |
+| ` count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` max_ms ` | ` number ` | Yes | Its longest single run. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` self_ms ` | ` number ` | Yes | Its time less the time of the spans inside it. | format: ` "double" ` |
+| ` total_ms ` | ` number ` | Yes | Its time, counting only its outermost occurrence on each thread's stack. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

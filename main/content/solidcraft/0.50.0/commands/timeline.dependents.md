@@ -14,9 +14,9 @@
 
 What would go with a feature if it were deleted, and which later features would fail without it. Nothing is changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |  |
 
 
 ### Referenced types
@@ -65,12 +65,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.dependents\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted_with_it ` | ` array ` of (` string `) | Yes | The names of the other features that deleting it would delete too. |
-| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that work now and would fail without it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted_with_it ` | ` array ` of (` string `) | Yes | The names of the other features that deleting it would delete too. |  |
+| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that work now and would fail without it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` deleted_with_it `

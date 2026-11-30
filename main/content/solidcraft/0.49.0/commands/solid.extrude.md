@@ -14,41 +14,41 @@
 
 Extrude sketch profiles (or a planar body face) into a solid.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | With \`face\`, among placed instances: the body whose placement \`face\` is read in (read by the engine's frame mapping, before the command runs). Default: \`face\_body\`, else the body nearest the point. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` convention ` | [` ExtrudeConvention `](#input-json-schema-type-extrudeconvention) | No | How a symmetric distance is read. Default: total\_distance. |
-| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | With \`thin\`: the curves the wall follows. Default: every drawn curve of the sketch. |
-| ` direction ` | [` Direction `](#input-json-schema-type-direction) \| ` null ` | No | Which way to extrude. Default: positive. |
-| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far: the length one way; with \`direction: symmetric\`, the total thickness (per side with \`convention: legacy\_per\_side\`); with \`distance2\`, the first side's length. Required unless \`through\_all\` or \`to\` is given. |
-| ` distance2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Two Sides: a second distance on the side \`direction\` leaves free; the first side may be \`through\_all\` or \`to\`. With \`direction: negative\` the first side goes against the normal and \`distance2\` along it. A negative distance only turns its own side over. |
-| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick. default: ` null ` |
-| ` extent ` | [` ExtentKeyword `](#input-json-schema-type-extentkeyword) \| ` null ` | No | \`"through\_all"\`, the same as \`through\_all: true\`. |
-| ` face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar body face to extrude instead of a sketch profile. |
-| ` face_body ` | ` string \| null ` | No | The body whose face to use, where faces of several bodies meet at \`face\` (or \`faces\`). default: ` null ` |
-| ` faces ` | [` Faces `](#input-json-schema-type-faces) | No | Several coplanar faces of one body to extrude together, by a point on each. Not with \`face\`, \`sketch\` or \`profiles\`. |
-| ` fixed ` | ` boolean \| null ` | No | With \`face\` or \`faces\`: start on the face's plane as a fixed plane, which won't follow later changes to the face (for a face whose history can't keep an attachment, such as a converted mesh's). default: ` null ` |
-| ` from ` | [` Point3 `](#input-json-schema-type-point3) | No | Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` operation ` | [` ExtrudeOperation `](#input-json-schema-type-extrudeoperation) \| ` null ` | No | How the extrusion combines with existing bodies. Default: new. |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part; overrides the default scope. |
-| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's profiles to extrude. Default: all of them. Ignored when \`face\` is given; not allowed with \`thin\`. |
-| ` side ` | [` ThinSide `](#input-json-schema-type-thinside) \| ` null ` | No | With \`thin\`: which side of the curves the wall lies on. Default: center. |
-| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when \`face\` is given. |
-| ` start_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Start this far from the sketch plane, along its normal. |
-| ` symmetric_offset ` | ` boolean \| null ` | No | When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: ` null ` |
-| ` taper ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). |
-| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default for a join from a body's face: that body. |
-| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`thin\`: the wall's thickness. |
-| ` thickness2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`thin\` and \`side: two\_sides\`: the thickness outside. |
-| ` thin ` | ` boolean ` | No | A thin wall along sketch curves instead of solid profiles. |
-| ` through_all ` | ` boolean \| null ` | No | Extrude through everything in the way. default: ` null ` |
-| ` to ` | [` Point3 `](#input-json-schema-type-point3) | No | Extrude up to this face, vertex or point (To Object). |
-| ` to_body_apart ` | ` boolean ` | No | On a Join To Object, leave the body the \`to\` pick is on as its own body, so the join changes only the bodies in \`targets\`. Needs a Join with \`to\`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. |
-| ` to_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far past \`to\` to go. |
-| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | With \`face\`, among placed instances: the body whose placement \`face\` is read in (read by the engine's frame mapping, before the command runs). Default: \`face\_body\`, else the body nearest the point. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` convention ` | [` ExtrudeConvention `](#input-json-schema-type-extrudeconvention) | No | How a symmetric distance is read. Default: total\_distance. |  |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | With \`thin\`: the curves the wall follows. Default: every drawn curve of the sketch. |  |
+| ` direction ` | [` Direction `](#input-json-schema-type-direction) \| ` null ` | No | Which way to extrude. Default: positive. |  |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far: the length one way; with \`direction: symmetric\`, the total thickness (per side with \`convention: legacy\_per\_side\`); with \`distance2\`, the first side's length. Required unless \`through\_all\` or \`to\` is given. |  |
+| ` distance2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Two Sides: a second distance on the side \`direction\` leaves free; the first side may be \`through\_all\` or \`to\`. With \`direction: negative\` the first side goes against the normal and \`distance2\` along it. A negative distance only turns its own side over. |  |
+| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick. | default: ` null ` |
+| ` extent ` | [` ExtentKeyword `](#input-json-schema-type-extentkeyword) \| ` null ` | No | \`"through\_all"\`, the same as \`through\_all: true\`. |  |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar body face to extrude instead of a sketch profile. |  |
+| ` face_body ` | ` string \| null ` | No | The body whose face to use, where faces of several bodies meet at \`face\` (or \`faces\`). | default: ` null ` |
+| ` faces ` | [` Faces `](#input-json-schema-type-faces) | No | Several coplanar faces of one body to extrude together, by a point on each. Not with \`face\`, \`sketch\` or \`profiles\`. |  |
+| ` fixed ` | ` boolean \| null ` | No | With \`face\` or \`faces\`: start on the face's plane as a fixed plane, which won't follow later changes to the face (for a face whose history can't keep an attachment, such as a converted mesh's). | default: ` null ` |
+| ` from ` | [` Point3 `](#input-json-schema-type-point3) | No | Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` operation ` | [` ExtrudeOperation `](#input-json-schema-type-extrudeoperation) \| ` null ` | No | How the extrusion combines with existing bodies. Default: new. |  |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part; overrides the default scope. |  |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's profiles to extrude. Default: all of them. Ignored when \`face\` is given; not allowed with \`thin\`. |  |
+| ` side ` | [` ThinSide `](#input-json-schema-type-thinside) \| ` null ` | No | With \`thin\`: which side of the curves the wall lies on. Default: center. |  |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when \`face\` is given. |  |
+| ` start_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Start this far from the sketch plane, along its normal. |  |
+| ` symmetric_offset ` | ` boolean \| null ` | No | When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. | default: ` null ` |
+| ` taper ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). |  |
+| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default for a join from a body's face: that body. |  |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`thin\`: the wall's thickness. |  |
+| ` thickness2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`thin\` and \`side: two\_sides\`: the thickness outside. |  |
+| ` thin ` | ` boolean ` | No | A thin wall along sketch curves instead of solid profiles. |  |
+| ` through_all ` | ` boolean \| null ` | No | Extrude through everything in the way. | default: ` null ` |
+| ` to ` | [` Point3 `](#input-json-schema-type-point3) | No | Extrude up to this face, vertex or point (To Object). |  |
+| ` to_body_apart ` | ` boolean ` | No | On a Join To Object, leave the body the \`to\` pick is on as its own body, so the join changes only the bodies in \`targets\`. Needs a Join with \`to\`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. |  |
+| ` to_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far past \`to\` to go. |  |
+| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |  |
 
 
 ### Structure: ` body_names `
@@ -993,19 +993,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -1041,12 +1041,12 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -1055,12 +1055,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

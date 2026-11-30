@@ -20,13 +20,13 @@ Sketch blocks
 
 Insert Block: an instance of one of the design's sketch blocks, a rigid copy that follows every edit of the block, placed and turned by constraints and dimensions on its points and curves (its base point, its direction line). Result: the editing commands' fields, block, name, instance (k\<n\>). Its reference: model\_reference \{"command": "sketch.insert\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` block ` | ` string ` | Yes | The block, by its name or its number |
-| ` cmd ` | ` "sketch.insert_block" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle ` | ` number ` | No | Its turn from the sketch's x axis, radians (0 when left out) |
-| ` at ` | ` string ` \| ` array ` of (` number `) | No | Where its base point goes; the origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` block ` | ` string ` | Yes | The block, by its name or its number |  |
+| ` cmd ` | ` "sketch.insert_block" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle ` | ` number ` | No | Its turn from the sketch's x axis, radians (0 when left out) |  |
+| ` at ` | ` string ` \| ` array ` of (` number `) | No | Where its base point goes; the origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |  |
 
 
 ### Structure: ` at `

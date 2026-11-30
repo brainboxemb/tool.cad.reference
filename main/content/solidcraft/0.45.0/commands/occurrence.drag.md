@@ -14,13 +14,13 @@
 
 Drag a placement by \`point - at\`, in world coordinates, and capture its position: the grabbed point \`at\` goes to \`point\`. Any chain of joints it is in that is joined to nothing grounded moves with it; other pending moves stay pending; shared definitions move in all their placements. Grounded parts and parts that joints hold to something fixed are refused (\`joint.reach\` moves those).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The grabbed point on the placement, in world coordinates (mm). |
-| ` point ` | [` Point3 `](#input-json-schema-type-point3) | Yes | Where that point goes, in world coordinates (mm). |
-| ` continuous ` | ` boolean \| null ` | No | Reply \`continuous\`, for a drag that goes on over several calls (the viewport's). It changes nothing else. Default: \`false\`. default: ` null ` |
-| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement, by id or name. Without it, \`path\` names the placement. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The placement's exact path, as occurrence ids from the top of the design (1 to 64); with \`occurrence\` it must end in it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The grabbed point on the placement, in world coordinates (mm). |  |
+| ` point ` | [` Point3 `](#input-json-schema-type-point3) | Yes | Where that point goes, in world coordinates (mm). |  |
+| ` continuous ` | ` boolean \| null ` | No | Reply \`continuous\`, for a drag that goes on over several calls (the viewport's). It changes nothing else. Default: \`false\`. | default: ` null ` |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement, by id or name. Without it, \`path\` names the placement. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The placement's exact path, as occurrence ids from the top of the design (1 to 64); with \`occurrence\` it must end in it. |  |
 
 
 ### Referenced types
@@ -173,14 +173,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`occurrence.drag\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` continuous ` | ` boolean ` | Yes | What the call gave as \`continuous\`. |
-| ` moved ` | ` array ` of (` integer `) | Yes | The occurrences moved: it first, then those a chain of joints carries with it. |
-| ` occurrence ` | ` integer ` | Yes | The placement dragged, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array ` of (` integer `) | Yes | Its exact path. |
-| ` translate ` | ` array ` of (` number `) | Yes | How far they moved, \`point - at\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` continuous ` | ` boolean ` | Yes | What the call gave as \`continuous\`. |  |
+| ` moved ` | ` array ` of (` integer `) | Yes | The occurrences moved: it first, then those a chain of joints carries with it. |  |
+| ` occurrence ` | ` integer ` | Yes | The placement dragged, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` array ` of (` integer `) | Yes | Its exact path. |  |
+| ` translate ` | ` array ` of (` number `) | Yes | How far they moved, \`point - at\` (mm). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` moved `

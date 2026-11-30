@@ -14,15 +14,15 @@
 
 Paste New: an independent copy of a component, with its nested components, features, bodies, materials, styles, joints and motion, placed at the source placement's transform (pending moves included) moved by \`translate\`. Unlike \`occurrence.copy\`, the copy shares nothing with the original. A body reassigned from outside becomes base geometry; links kept to outside things and joints omitted at the boundary are listed in \`notices\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to copy, by id or name (not the design). |
-| ` in_place ` | ` boolean \| null ` | No | \`false\`: the copy has the source transform within its parent. \`true\`: it sits where the source placement is in the world, and \`translate\` is along the world axes. Default: \`false\`. default: ` null ` |
-| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The source placement, by id or name; it must place \`component\`. Default: the component's first placement. |
-| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copy goes in, by id or name. Default: the source placement's parent. It may not be the component or one inside it. |
-| ` parent_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | With \`in\_place: true\`: the placement of \`parent\` to place the copy by, as occurrence ids from the top (up to 64; none is the design). Read only with \`in\_place: true\`. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The source placement's exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied. |
-| ` translate ` | [` Point3 `](#input-json-schema-type-point3) | No | Move the copy by this much, in mm (up to 1e9). Default: no move. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to copy, by id or name (not the design). |  |
+| ` in_place ` | ` boolean \| null ` | No | \`false\`: the copy has the source transform within its parent. \`true\`: it sits where the source placement is in the world, and \`translate\` is along the world axes. Default: \`false\`. | default: ` null ` |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The source placement, by id or name; it must place \`component\`. Default: the component's first placement. |  |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copy goes in, by id or name. Default: the source placement's parent. It may not be the component or one inside it. |  |
+| ` parent_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | With \`in\_place: true\`: the placement of \`parent\` to place the copy by, as occurrence ids from the top (up to 64; none is the design). Read only with \`in\_place: true\`. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The source placement's exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied. |  |
+| ` translate ` | [` Point3 `](#input-json-schema-type-point3) | No | Move the copy by this much, in mm (up to 1e9). Default: no move. |  |
 
 
 ### Referenced types
@@ -202,17 +202,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.paste\_new\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies the copy has. minimum: ` 0 `; format: ` "uint" ` |
-| ` component ` | ` integer ` | Yes | The copy of the component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` components ` | ` integer ` | Yes | How many components were made: the copy and what is inside it. minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` array ` of (` integer `) | Yes | The new features, by id. |
-| ` frozen_bodies ` | ` array ` of (` string `) | Yes | The bodies copied as frozen geometry (their features stay with the original). |
-| ` notices ` | ` array ` of (` string `) | Yes | What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary. |
-| ` occurrence ` | ` integer ` | Yes | Its placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes | How many bodies the copy has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` component ` | ` integer ` | Yes | The copy of the component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` components ` | ` integer ` | Yes | How many components were made: the copy and what is inside it. | minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` array ` of (` integer `) | Yes | The new features, by id. |  |
+| ` frozen_bodies ` | ` array ` of (` string `) | Yes | The bodies copied as frozen geometry (their features stay with the original). |  |
+| ` notices ` | ` array ` of (` string `) | Yes | What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary. |  |
+| ` occurrence ` | ` integer ` | Yes | Its placement, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` features `

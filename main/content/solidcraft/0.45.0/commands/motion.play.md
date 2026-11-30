@@ -14,11 +14,11 @@
 
 Play a motion study: set its joints to the study's values at one step (contact sets stop them where parts would pass through each other), and report where the parts went. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` step ` | ` number ` | Yes | The step to play to: 0 to the study's \`steps\` (a number outside is taken to the nearer end; a fraction falls between two steps). |
-| ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` quiet ` | ` boolean \| null ` | No | True: \`positions\` lists only the occurrences that moved. Default: false, every occurrence. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` step ` | ` number ` | Yes | The step to play to: 0 to the study's \`steps\` (a number outside is taken to the nearer end; a fraction falls between two steps). |  |
+| ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |  |
+| ` quiet ` | ` boolean \| null ` | No | True: \`positions\` lists only the occurrences that moved. Default: false, every occurrence. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -64,16 +64,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.play\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` integer ` | Yes | How many of the joints' conditions the solver couldn't meet. minimum: ` 0 `; format: ` "uint" ` |
-| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
-| ` positions ` | ` array ` of ([` PartPose `](#output-json-schema-type-partpose)) | Yes | Where the occurrences are now: every one, or with \`quiet\` only those that moved. |
-| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped them, or \`null\`. |
-| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |
-| ` unmoved ` | ` array ` of ([` UnmovedJoint `](#output-json-schema-type-unmovedjoint)) | Yes | The keyed joints that can move nothing, such as a chain joined to nothing grounded. |
-| ` values ` | ` array ` of ([` DrivenJoint `](#output-json-schema-type-drivenjoint)) | Yes | Each joint driven, with its values. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` integer ` | Yes | How many of the joints' conditions the solver couldn't meet. | minimum: ` 0 `; format: ` "uint" ` |
+| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |  |
+| ` positions ` | ` array ` of ([` PartPose `](#output-json-schema-type-partpose)) | Yes | Where the occurrences are now: every one, or with \`quiet\` only those that moved. |  |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped them, or \`null\`. |  |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |  |
+| ` unmoved ` | ` array ` of ([` UnmovedJoint `](#output-json-schema-type-unmovedjoint)) | Yes | The keyed joints that can move nothing, such as a chain joined to nothing grounded. |  |
+| ` values ` | ` array ` of ([` DrivenJoint `](#output-json-schema-type-drivenjoint)) | Yes | Each joint driven, with its values. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -110,11 +110,11 @@ What \`motion.play\` returns.
 
 Where contact stopped the joints: two parts touched.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | The two parts, by name. |
-| ` b ` | ` string ` | Yes |  |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | The two parts, by name. |  |
+| ` b ` | ` string ` | Yes |  |  |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. | format: ` "double" ` |
 
 
 #### Output JSON Schema type DrivenJoint
@@ -123,10 +123,10 @@ Where contact stopped the joints: two parts touched.
 
 A joint's values after it was driven.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` values ` | ` array \| null ` | Yes | Its values, or \`null\` when the joint is gone. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` values ` | ` array \| null ` | Yes | Its values, or \`null\` when the joint is gone. |  |
 
 
 #### Output JSON Schema type LoopStop
@@ -135,10 +135,10 @@ A joint's values after it was driven.
 
 Where a closed loop of joints could no longer close.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
-| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. | format: ` "double" ` |
+| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |  |
 
 
 #### Output JSON Schema type NamedJointValue
@@ -147,12 +147,12 @@ Where a closed loop of joints could no longer close.
 
 One value of a joint, as \`joint.list\` gives it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` limits ` | ` array \| null ` | Yes | The value's limits, \[lowest, highest\], or \`null\` when it has none. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` name ` | ` string ` | Yes | Which value (\`angle\`, \`distance\`, …). |
-| ` unit ` | ` string ` | Yes | \`deg\` or \`mm\`. |
-| ` value ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` limits ` | ` array \| null ` | Yes | The value's limits, \[lowest, highest\], or \`null\` when it has none. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | Which value (\`angle\`, \`distance\`, …). |  |
+| ` unit ` | ` string ` | Yes | \`deg\` or \`mm\`. |  |
+| ` value ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 #### Output JSON Schema type PartPose
@@ -161,10 +161,10 @@ One value of a joint, as \`joint.list\` gives it.
 
 Where an occurrence is placed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` string ` | Yes | The occurrence, by name. |
-| ` pose ` | [` Pose `](#output-json-schema-type-pose) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` string ` | Yes | The occurrence, by name. |  |
+| ` pose ` | [` Pose `](#output-json-schema-type-pose) | Yes |  |  |
 
 
 #### Output JSON Schema type Pose
@@ -173,12 +173,12 @@ Where an occurrence is placed.
 
 A placement: its origin and axes, in world coordinates (mm).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type UnmovedJoint
@@ -187,11 +187,11 @@ A placement: its origin and axes, in world coordinates (mm).
 
 A keyed joint that can move nothing, and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string \| null ` | Yes | Its name, or \`null\` when the joint is gone. |
-| ` reason ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string \| null ` | Yes | Its name, or \`null\` when the joint is gone. |  |
+| ` reason ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

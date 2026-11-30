@@ -14,9 +14,9 @@
 
 \`view.graphics\_preset\`: one preset for ambient occlusion, tessellation and supersampling. Quality: ambient occlusion on, Fine, adaptive 2x supersampling. Performance: no ambient occlusion, Normal, no supersampling. MSAA stays independent. A display setting the app keeps; the design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` preset ` | [` GraphicsPreset `](#input-json-schema-type-graphicspreset) | Yes | \`performance\` or \`quality\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` preset ` | [` GraphicsPreset `](#input-json-schema-type-graphicspreset) | Yes | \`performance\` or \`quality\`. |  |
 
 
 ### Referenced types
@@ -65,14 +65,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.graphics\_preset\` returns: the preset and the settings it stands for.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` display_quality ` | [` PresetQuality `](#output-json-schema-type-presetquality) | Yes |  |
-| ` enabled ` | ` boolean ` | Yes | Ambient occlusion on or off. |
-| ` preset ` | [` GraphicsPreset `](#output-json-schema-type-graphicspreset) | Yes |  |
-| ` supersampling ` | ` number ` | Yes | The supersampling factor: 2 for Quality, 1 for Performance. format: ` "double" ` |
-| ` supersampling_adaptive ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` display_quality ` | [` PresetQuality `](#output-json-schema-type-presetquality) | Yes |  |  |
+| ` enabled ` | ` boolean ` | Yes | Ambient occlusion on or off. |  |
+| ` preset ` | [` GraphicsPreset `](#output-json-schema-type-graphicspreset) | Yes |  |  |
+| ` supersampling ` | ` number ` | Yes | The supersampling factor: 2 for Quality, 1 for Performance. | format: ` "double" ` |
+| ` supersampling_adaptive ` | ` boolean ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

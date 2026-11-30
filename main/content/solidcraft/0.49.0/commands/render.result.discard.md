@@ -14,9 +14,9 @@
 
 Select or discard a retained result without editing a design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. | minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -49,10 +49,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Select or discard a retained result without editing a design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. | minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,10 +14,10 @@
 
 Set the size a construction plane is drawn at. Display only: the plane itself does not change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` plane ` | ` string ` | Yes | The construction plane, by name. |
-| ` extent ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` in mm, in the plane's own x and y about its origin (x1 \> x0, y1 \> y0, within 10 km), or null: back to a size that follows the zoom. minItems: ` 4 `; maxItems: ` 4 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` plane ` | ` string ` | Yes | The construction plane, by name. |  |
+| ` extent ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` in mm, in the plane's own x and y about its origin (x1 \> x0, y1 \> y0, within 10 km), or null: back to a size that follows the zoom. | minItems: ` 4 `; maxItems: ` 4 ` |
 
 
 ### Structure: ` extent `
@@ -64,12 +64,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.plane\_size\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` extent ` | ` array \| null ` | Yes | Its drawn rectangle now; null: a square that follows the zoom. minItems: ` 4 `; maxItems: ` 4 ` |
-| ` plane ` | ` string ` | Yes | The plane, by name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` extent ` | ` array \| null ` | Yes | Its drawn rectangle now; null: a square that follows the zoom. | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` plane ` | ` string ` | Yes | The plane, by name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` extent `

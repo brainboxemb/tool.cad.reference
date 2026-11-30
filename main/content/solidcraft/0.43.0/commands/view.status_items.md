@@ -31,9 +31,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` items ` | ` array ` of ([` StatusItem `](#output-json-schema-type-statusitem)) | Yes | Oldest active slot first; replacing an analysis retains its position. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` items ` | ` array ` of ([` StatusItem `](#output-json-schema-type-statusitem)) | Yes | Oldest active slot first; replacing an analysis retains its position. |  |
 
 
 ### Structure: ` items `
@@ -48,10 +48,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 An executable request that ends this effect, through the same command as other clients.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes |  |
-| ` params ` | [` StatusClearParams `](#output-json-schema-type-statusclearparams) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes |  |  |
+| ` params ` | [` StatusClearParams `](#output-json-schema-type-statusclearparams) | Yes |  |  |
 
 
 #### Output JSON Schema type StatusClearParams
@@ -60,9 +60,9 @@ An executable request that ends this effect, through the same command as other c
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | ` boolean ` | Yes |  |  |
 
 
 #### Output JSON Schema type StatusId
@@ -80,14 +80,14 @@ Stable identity of an effect slot, retained when its analysis is replaced.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clear ` | [` StatusClear `](#output-json-schema-type-statusclear) | Yes |  |
-| ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |
-| ` has_key ` | ` boolean ` | Yes |  |
-| ` id ` | [` StatusId `](#output-json-schema-type-statusid) | Yes |  |
-| ` kind ` | [` StatusKind `](#output-json-schema-type-statuskind) | Yes |  |
-| ` setting ` | [` StatusSetting `](#output-json-schema-type-statussetting) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clear ` | [` StatusClear `](#output-json-schema-type-statusclear) | Yes |  |  |
+| ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |  |
+| ` has_key ` | ` boolean ` | Yes |  |  |
+| ` id ` | [` StatusId `](#output-json-schema-type-statusid) | Yes |  |  |
+| ` kind ` | [` StatusKind `](#output-json-schema-type-statuskind) | Yes |  |  |
+| ` setting ` | [` StatusSetting `](#output-json-schema-type-statussetting) | Yes |  |  |
 
 
 #### Output JSON Schema type StatusKind

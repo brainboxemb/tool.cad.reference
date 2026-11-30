@@ -33,13 +33,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.graph\` returns: the dependency graph of the parameters.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cycles ` | ` array ` of (` string `) | Yes | The names whose expressions refer to themselves, directly or through others. |
-| ` edges ` | ` array ` of (` array ` of (` string `)) | Yes | \`\[user, used\]\`: the first's expression uses the second; a user may be \`Feature:\<name\>\`. |
-| ` errors ` | ` object ` | Yes | The parameters that can't be worked out, with why, by name. |
-| ` nodes ` | ` array ` of (` string `) | Yes | Every parameter name: the user's, the dimensions' and the feature inputs'. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cycles ` | ` array ` of (` string `) | Yes | The names whose expressions refer to themselves, directly or through others. |  |
+| ` edges ` | ` array ` of (` array ` of (` string `)) | Yes | \`\[user, used\]\`: the first's expression uses the second; a user may be \`Feature:\<name\>\`. |  |
+| ` errors ` | ` object ` | Yes | The parameters that can't be worked out, with why, by name. |  |
+| ` nodes ` | ` array ` of (` string `) | Yes | Every parameter name: the user's, the dimensions' and the feature inputs'. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` cycles `

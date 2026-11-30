@@ -14,9 +14,9 @@
 
 Check an engineering material card: its numbers' consistency, the isotropic moduli they imply, and the conditions and sources still to review. Read-only: nothing is assigned or saved, and there is no analysis solver.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |  |
 
 
 ### Exact Input JSON Schema
@@ -46,12 +46,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`material.properties.validate\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` valid ` | ` boolean ` | Yes | Always true: a card that isn't valid is refused. |
-| ` validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` valid ` | ` boolean ` | Yes | Always true: a card that isn't valid is refused. |  |
+| ` validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -66,11 +66,11 @@ What \`material.properties.validate\` returns.
 
 The isotropic moduli a card's numbers imply.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bulk_pa ` | ` number ` | Yes | format: ` "double" ` |
-| ` shear_pa ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bulk_pa ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` shear_pa ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type CardValidation
@@ -79,17 +79,17 @@ The isotropic moduli a card's numbers imply.
 
 What checking a card found.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
-| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
-| ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |
-| ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
-| ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |  |
+| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |  |
+| ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |  |
+| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |  |
+| ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |  |
+| ` schema_version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |  |
+| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

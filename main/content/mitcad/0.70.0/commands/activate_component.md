@@ -20,11 +20,11 @@ Components and occurrences \> Component commands and queries
 
 Makes a component the active one, which new features go into. Result: component; with opening also previous. Its reference: model\_reference \{"command": "activate\_component"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "activate_component" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |
-| ` opening ` | ` boolean ` | No | As the document opens: no undo step, no new revision, nothing recomputed; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "activate_component" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |  |
+| ` opening ` | ` boolean ` | No | As the document opens: no undo step, no new revision, nothing recomputed | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

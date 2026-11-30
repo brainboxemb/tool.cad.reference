@@ -14,13 +14,13 @@
 
 Show or hide links. Hidden links aren't drawn or picked; they still bound profiles, keep their constraints and follow their sources. Give \`link\`, \`links\` or \`entities\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |
-| ` link ` | ` string \| null ` | No | One link, by id. default: ` null ` |
-| ` links ` | [` IdList `](#input-json-schema-type-idlist) | No | Links, by id. |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited. |
-| ` visible ` | ` boolean \| null ` | No | Shown (true) or hidden (false). Default: shown if any of them is hidden, else hidden. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |  |
+| ` link ` | ` string \| null ` | No | One link, by id. | default: ` null ` |
+| ` links ` | [` IdList `](#input-json-schema-type-idlist) | No | Links, by id. |  |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited. |  |
+| ` visible ` | ` boolean \| null ` | No | Shown (true) or hidden (false). Default: shown if any of them is hidden, else hidden. | default: ` null ` |
 
 
 ### Structure: ` sketch `
@@ -116,13 +116,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.link\_visibility\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` links ` | ` array ` of (` string `) | Yes | The links shown or hidden. |
-| ` sketch ` | [` SolveInfo `](#output-json-schema-type-solveinfo) \| ` null ` | Yes | The sketch's solve after the edit, or \`null\` when it wasn't solved. |
-| ` visible ` | ` boolean ` | Yes | Whether they are shown now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` links ` | ` array ` of (` string `) | Yes | The links shown or hidden. |  |
+| ` sketch ` | [` SolveInfo `](#output-json-schema-type-solveinfo) \| ` null ` | Yes | The sketch's solve after the edit, or \`null\` when it wasn't solved. |  |
+| ` visible ` | ` boolean ` | Yes | Whether they are shown now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` links `
@@ -146,11 +146,11 @@ What \`sketch.link\_visibility\` returns.
 
 A solve's outcome after the edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | The sketch solved, keeping its shape's orientation. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Degrees of freedom left. | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | The sketch solved, keeping its shape's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

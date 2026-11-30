@@ -20,11 +20,11 @@ Commands · headless MCP
 
 Adds a 3D sketch at the timeline marker. Result: uid, name. Its reference: model\_reference \{"command": "sketch3d.create"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.create" ` | Yes |  |
-| ` name ` | ` string ` | No | Its name; default the next 3DSketch\<n\> |
-| ` support ` | ` string \| object ` | No | What its frame follows: xy (the default), xz, yz, a construction plane "F5" or a planar face \{"face", "body"\} |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.create" ` | Yes |  |  |
+| ` name ` | ` string ` | No | Its name; default the next 3DSketch\<n\> |  |
+| ` support ` | ` string \| object ` | No | What its frame follows: xy (the default), xz, yz, a construction plane "F5" or a planar face \{"face", "body"\} |  |
 
 
 ### Upstream examples (not replay-verified)

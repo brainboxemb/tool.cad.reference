@@ -14,9 +14,9 @@
 
 Check that crash reports work, by crashing on purpose. Only when the SOLIDCRAFT\_CRASH\_TEST environment variable is set.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` CrashTestMode `](#input-json-schema-type-crashtestmode) | Yes | What to break. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` CrashTestMode `](#input-json-schema-type-crashtestmode) | Yes | What to break. |  |
 
 
 ### Referenced types
@@ -92,9 +92,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`diagnostics.crash\_test\` would return. It never succeeds: it ends in an internal error that is caught and reported (\`panic\`, \`kernel\`, \`worker\`, \`worker\_raw\`), or it ends the app (\`abort\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

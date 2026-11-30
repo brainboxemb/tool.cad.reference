@@ -20,18 +20,18 @@ Sketch commands
 
 Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model\_reference \{"command": "sketch.move"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.move" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` by ` | ` array ` of (` number `) | No | An offset \[dx, dy\] in mm (numbers: a move is read once and cannot follow parameters); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` copy ` | ` boolean ` | No | Copies instead of moving; default: ` false ` |
-| ` entities ` | ` array ` of (` string `) | No | The points and curves (p\<n\>, c\<n\>); entities, texts or both |
-| ` from ` | ` string ` \| ` array ` of (` number `) | No | Point to Point: from: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
-| ` hold ` | ` array ` of (` object `) | No | Constraints added after the move where it was dropped; a moved entity stands for its copy |
-| ` rotate ` | ` object ` | No | A rotation \{"center": a point input of numbers or an existing point (left out: the entities' middle), "angle": radians\} |
-| ` texts ` | ` array ` of (` string `) | No | The texts and QR codes (t\<n\>) moved or copied with them; one in a frame moves its frame, one on a path is refused |
-| ` to ` | ` string ` \| ` array ` of (` number `) | No | Point to Point: to: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.move" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` by ` | ` array ` of (` number `) | No | An offset \[dx, dy\] in mm (numbers: a move is read once and cannot follow parameters) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` copy ` | ` boolean ` | No | Copies instead of moving | default: ` false ` |
+| ` entities ` | ` array ` of (` string `) | No | The points and curves (p\<n\>, c\<n\>); entities, texts or both |  |
+| ` from ` | ` string ` \| ` array ` of (` number `) | No | Point to Point: from: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |  |
+| ` hold ` | ` array ` of (` object `) | No | Constraints added after the move where it was dropped; a moved entity stands for its copy |  |
+| ` rotate ` | ` object ` | No | A rotation \{"center": a point input of numbers or an existing point (left out: the entities' middle), "angle": radians\} |  |
+| ` texts ` | ` array ` of (` string `) | No | The texts and QR codes (t\<n\>) moved or copied with them; one in a frame moves its frame, one on a path is refused |  |
+| ` to ` | ` string ` \| ` array ` of (` number `) | No | Point to Point: to: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |  |
 
 
 ### Structure: ` by `

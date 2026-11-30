@@ -14,10 +14,10 @@
 
 End a drag made of \`sketch.drag\` frames with \`live: true\`: add the constraint it let go on (not kept if it over-constrains the sketch), then evaluate the whole model once. Returns the constraint's result and the sketch's solved state and degrees of freedom. It reads only the design, not the evaluated model.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | [` DragConstraint `](#input-json-schema-type-dragconstraint) \| ` null ` | No | The constraint to add, \`\{command, params\}\`. Default: none. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | [` DragConstraint `](#input-json-schema-type-dragconstraint) \| ` null ` | No | The constraint to add, \`\{command, params\}\`. Default: none. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
 
 
 ### Structure: ` constraint `
@@ -38,10 +38,10 @@ End a drag made of \`sketch.drag\` frames with \`live: true\`: add the constrain
 
 The constraint the drag let go on: a \`sketch.constraint.\*\` command and its parameters. It is added when it does not over-constrain the sketch.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | A sketch.constraint.\* command id. pattern: ` "^sketch\\.constraint\\." ` |
-| ` params ` | ` not specified ` | No | The command's parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | A sketch.constraint.\* command id. | pattern: ` "^sketch\\.constraint\\." ` |
+| ` params ` | ` not specified ` | No | The command's parameters. |  |
 
 
 #### Input JSON Schema type SketchTarget
@@ -126,11 +126,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.drag\_end\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` not specified ` | Yes | What the constraint command returned; \`\{"error": message\}\` when it could not be added (it is not kept); null when no constraint was given. |
-| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` not specified ` | Yes | What the constraint command returned; \`\{"error": message\}\` when it could not be added (it is not kept); null when no constraint was given. |  |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -150,10 +150,10 @@ What \`sketch.drag\_end\` returns.
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left. | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
 
 
 ### Exact Output JSON Schema

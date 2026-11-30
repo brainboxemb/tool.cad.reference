@@ -14,10 +14,10 @@
 
 Set a parameter's comment, a note shown with it. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` comment ` | ` string ` | Yes | The comment; empty text clears it. |
-| ` name ` | ` string ` | Yes | The parameter, by name. minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` comment ` | ` string ` | Yes | The comment; empty text clears it. |  |
+| ` name ` | ` string ` | Yes | The parameter, by name. | minLength: ` 1 ` |
 
 
 ### Exact Input JSON Schema
@@ -53,12 +53,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.comment\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` comment ` | ` string ` | Yes | The comment as given. |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` comment ` | ` string ` | Yes | The comment as given. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

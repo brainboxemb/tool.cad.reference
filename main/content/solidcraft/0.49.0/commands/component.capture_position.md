@@ -33,12 +33,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.capture\_position\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. minimum: ` 0 `; format: ` "uint" ` |
-| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. | minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

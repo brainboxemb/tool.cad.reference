@@ -14,11 +14,11 @@
 
 Classify world-space points against an exact body at its modelling tolerance.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name (1–512 UTF-8 bytes), including a placed copy's name for an occurrence. minLength: ` 1 `; maxLength: ` 512 ` |
-| ` points ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | Yes | One to 256 world-space points in mm. Coordinates must be finite and below 1e9 in size. minItems: ` 1 `; maxItems: ` 256 ` |
-| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) | No | A face name from model.faces or a point on the face, in world coordinates. Default: the first face in model.faces order containing each boundary point. Selects the normal's face for every \`on\` point; inside/outside classes remain body-wide. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name (1–512 UTF-8 bytes), including a placed copy's name for an occurrence. | minLength: ` 1 `; maxLength: ` 512 ` |
+| ` points ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | Yes | One to 256 world-space points in mm. Coordinates must be finite and below 1e9 in size. | minItems: ` 1 `; maxItems: ` 256 ` |
+| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) | No | A face name from model.faces or a point on the face, in world coordinates. Default: the first face in model.faces order containing each boundary point. Selects the normal's face for every \`on\` point; inside/outside classes remain body-wide. |  |
 
 
 ### Structure: ` points `
@@ -160,12 +160,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Exact point classes, in input order.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's world-space name. |
-| ` results ` | ` array ` of ([` ClassifiedPoint `](#output-json-schema-type-classifiedpoint)) | Yes | One answer per input point. A cavity is outside the material. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's world-space name. |  |
+| ` results ` | ` array ` of ([` ClassifiedPoint `](#output-json-schema-type-classifiedpoint)) | Yes | One answer per input point. A cavity is outside the material. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

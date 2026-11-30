@@ -14,10 +14,10 @@
 
 Turn linked sketch geometry into normal sketch geometry, by its link or by any of its curves and points. Give \`link\` or \`entities\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` EntityIds `](#input-json-schema-type-entityids) \| ` null ` | No | The ids of linked curves or points: each one's whole link is broken. Default: none. |
-| ` link ` | ` string \| null ` | No | A link's id (\`j1\`). Text only; anything else is read as left out. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` EntityIds `](#input-json-schema-type-entityids) \| ` null ` | No | The ids of linked curves or points: each one's whole link is broken. Default: none. |  |
+| ` link ` | ` string \| null ` | No | A link's id (\`j1\`). Text only; anything else is read as left out. | default: ` null ` |
 
 
 ### Structure: ` entities `
@@ -105,12 +105,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.break\_link\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` broken ` | ` array ` of (` string `) | Yes | The ids of the links that were broken. |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` broken ` | ` array ` of (` string `) | Yes | The ids of the links that were broken. |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` broken `

@@ -20,11 +20,11 @@ Components and occurrences \> Component commands and queries
 
 Makes an occurrence flexible (its component's joints move in its parent for it alone) or rigid. Result: flexible. Its reference: model\_reference \{"command": "set\_occurrence\_flexible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_occurrence_flexible" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` flexible ` | ` boolean ` | No | true flexible, false rigid; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_occurrence_flexible" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` flexible ` | ` boolean ` | No | true flexible, false rigid | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

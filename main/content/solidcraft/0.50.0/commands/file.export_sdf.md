@@ -14,15 +14,15 @@
 
 Export the design as a Gazebo model folder (docs/sdf.md): \`model.config\`, \`model.sdf\`, an STL mesh for each body and, for each shown decal, its image and a textured COLLADA quad, which \`model.sdf\` names as the visual's mesh and its albedo map.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The model folder to write, made if missing; a \`.sdf\` ending is dropped. Files of the model already in it are replaced, other files are left alone. |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. |
-| ` chord ` | ` number \| null ` | No | Instead of \`quality\`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with \`quality\`. Default: none, \`quality\` decides. default: ` null `; minimum: ` 0.001 `; maximum: ` 1000.0 ` |
-| ` model_uris ` | ` boolean \| null ` | No | True names each file as \`model://\<name\>/\<file\>\`; false relative to \`model.sdf\`. Default: false. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The model's name. Default: the folder's name. default: ` null ` |
-| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the meshes follow curved faces. Default: standard. |
-| ` static ` | ` boolean \| null ` | No | True: scenery Gazebo never moves. False: the link has the bodies' mass and inertia. Default: true. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The model folder to write, made if missing; a \`.sdf\` ending is dropped. Files of the model already in it are replaced, other files are left alone. |  |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. |  |
+| ` chord ` | ` number \| null ` | No | Instead of \`quality\`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with \`quality\`. Default: none, \`quality\` decides. | default: ` null `; minimum: ` 0.001 `; maximum: ` 1000.0 ` |
+| ` model_uris ` | ` boolean \| null ` | No | True names each file as \`model://\<name\>/\<file\>\`; false relative to \`model.sdf\`. Default: false. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The model's name. Default: the folder's name. | default: ` null ` |
+| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the meshes follow curved faces. Default: standard. |  |
+| ` static ` | ` boolean \| null ` | No | True: scenery Gazebo never moves. False: the link has the bodies' mass and inertia. Default: true. | default: ` null ` |
 
 
 ### Structure: ` bodies `
@@ -177,17 +177,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.export\_sdf\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. minimum: ` 0 `; format: ` "uint" ` |
-| ` decals ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
-| ` format ` | ` string ` | Yes | Always Sdf. |
-| ` name ` | ` string ` | Yes | The model's name. |
-| ` path ` | ` string ` | Yes | The model folder written. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. | minimum: ` 0 `; format: ` "uint" ` |
+| ` decals ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |  |
+| ` format ` | ` string ` | Yes | Always Sdf. |  |
+| ` name ` | ` string ` | Yes | The model's name. |  |
+| ` path ` | ` string ` | Yes | The model folder written. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` files `

@@ -14,15 +14,15 @@
 
 Draw a line through two or more points, or a closed polyline.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` points ` | [` LinePoints `](#input-json-schema-type-linepoints) | Yes | The points to run through, in order: one segment between each two. A point that is an existing point's id (or \`\{ref\}\`) shares that point, so the line starts or ends there. |
-| ` closed ` | ` boolean \| null ` | No | Close the line with a segment from the last point back to the first. Default: false. default: ` null ` |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
-| ` ids ` | [` DrawIds `](#input-json-schema-type-drawids) \| ` null ` | No | Ids for the segments, in order. Default: ids of the sketch's own. |
-| ` infer ` | ` boolean \| null ` | No | Add a horizontal or vertical constraint to a segment that is drawn exactly so, and a tangent to the arc or a perpendicular to the line that it starts from. Default: false. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` points ` | [` LinePoints `](#input-json-schema-type-linepoints) | Yes | The points to run through, in order: one segment between each two. A point that is an existing point's id (or \`\{ref\}\`) shares that point, so the line starts or ends there. |  |
+| ` closed ` | ` boolean \| null ` | No | Close the line with a segment from the last point back to the first. Default: false. | default: ` null ` |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. | default: ` null ` |
+| ` ids ` | [` DrawIds `](#input-json-schema-type-drawids) \| ` null ` | No | Ids for the segments, in order. Default: ids of the sketch's own. |  |
+| ` infer ` | ` boolean \| null ` | No | Add a horizontal or vertical constraint to a segment that is drawn exactly so, and a tangent to the arc or a perpendicular to the line that it starts from. Default: false. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` ids `
@@ -395,13 +395,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a drawing command returns for a line, a circle, an arc or a slot.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -429,13 +429,13 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

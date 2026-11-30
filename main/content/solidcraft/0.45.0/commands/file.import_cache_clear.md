@@ -30,9 +30,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` removed ` | ` integer ` | Yes | Number of cached imports removed. Open designs and stand-up answers are retained. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` removed ` | ` integer ` | Yes | Number of cached imports removed. Open designs and stand-up answers are retained. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Output JSON Schema

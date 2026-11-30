@@ -20,25 +20,25 @@ Commands \> Appearances
 
 Changes the given parameters of a document appearance (id). Its reference: model\_reference \{"command": "edit\_appearance"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_appearance" ` | Yes |  |
-| ` base_color ` | ` array ` of (` number `) | No | The base colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` based_on ` | ` string ` | No | create\_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) |
-| ` class ` | ` string \| null ` | No | Its class; null or other: none; enum: ` ["metal", "plastic", "fdm_plastic", "resin", "wood", "other", null] ` |
-| ` coat ` | ` number ` | No | Clear coat, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` coat_roughness ` | ` number ` | No | The clear coat's roughness, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` emission ` | ` number ` | No | Emitted light, 0 to 1000; minimum: ` 0 `; maximum: ` 1000 ` |
-| ` emission_color ` | ` array ` of (` number `) | No | The emitted light's colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` id ` | ` string ` | No | create: its id (letters, digits, \_ and -; the next free custom\<n\> when left out); edit: the appearance changed (needed: the API refuses an edit without it); pattern: ` "^[A-Za-z0-9_-]+$" ` |
-| ` ior ` | ` number ` | No | The index of refraction, 1 to 5; minimum: ` 1 `; maximum: ` 5 ` |
-| ` metalness ` | ` number ` | No | Metalness, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` name ` | ` string ` | No | Its name (Appearance\<n\> when left out) |
-| ` opacity ` | ` number ` | No | Opacity, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` roughness ` | ` number ` | No | Roughness, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` specular ` | ` number ` | No | Specular, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` texture ` | ` object \| null ` | No | The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size \[width, height\] in mm (default \[100, 100\]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion: each \{path or data, channel, factor\}) and source |
-| ` transmission ` | ` number ` | No | Transmission (see-through like glass), 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_appearance" ` | Yes |  |  |
+| ` base_color ` | ` array ` of (` number `) | No | The base colour: sRGB \[r, g, b\], each in \[0, 1\] | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` based_on ` | ` string ` | No | create\_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) |  |
+| ` class ` | ` string \| null ` | No | Its class; null or other: none | enum: ` ["metal", "plastic", "fdm_plastic", "resin", "wood", "other", null] ` |
+| ` coat ` | ` number ` | No | Clear coat, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` coat_roughness ` | ` number ` | No | The clear coat's roughness, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` emission ` | ` number ` | No | Emitted light, 0 to 1000 | minimum: ` 0 `; maximum: ` 1000 ` |
+| ` emission_color ` | ` array ` of (` number `) | No | The emitted light's colour: sRGB \[r, g, b\], each in \[0, 1\] | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` id ` | ` string ` | No | create: its id (letters, digits, \_ and -; the next free custom\<n\> when left out); edit: the appearance changed (needed: the API refuses an edit without it) | pattern: ` "^[A-Za-z0-9_-]+$" ` |
+| ` ior ` | ` number ` | No | The index of refraction, 1 to 5 | minimum: ` 1 `; maximum: ` 5 ` |
+| ` metalness ` | ` number ` | No | Metalness, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` name ` | ` string ` | No | Its name (Appearance\<n\> when left out) |  |
+| ` opacity ` | ` number ` | No | Opacity, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | No | Roughness, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` specular ` | ` number ` | No | Specular, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` texture ` | ` object \| null ` | No | The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size \[width, height\] in mm (default \[100, 100\]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion: each \{path or data, channel, factor\}) and source |  |
+| ` transmission ` | ` number ` | No | Transmission (see-through like glass), 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
 
 
 ### Structure: ` base_color `

@@ -14,11 +14,11 @@
 
 Remove one body's optical binding from a saved render setup, in one undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The saved render setup. |
-| ` target ` | ` object ` | Yes | A body, by the identity a render setup keeps for it, as the setup's \`surfaces\` or \`optics\` list gives it. A component and its occurrence path are both 0 and empty for a body outside components. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The saved render setup. |  |
+| ` target ` | ` object ` | Yes | A body, by the identity a render setup keeps for it, as the setup's \`surfaces\` or \`optics\` list gives it. A component and its occurrence path are both 0 and empty for a body outside components. |  |
 
 
 ### Structure: ` target `
@@ -99,12 +99,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.optics.unbind\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` removed ` | ` boolean ` | Yes | Whether the body had optics to remove; \`false\` leaves the setup as it was. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` removed ` | ` boolean ` | Yes | Whether the body had optics to remove; \`false\` leaves the setup as it was. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

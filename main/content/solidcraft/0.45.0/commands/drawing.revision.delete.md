@@ -14,9 +14,9 @@
 
 What \`drawing.revision.delete\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` row ` | [` RevisionRowId `](#input-json-schema-type-revisionrowid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` row ` | [` RevisionRowId `](#input-json-schema-type-revisionrowid) | Yes |  |  |
 
 
 ### Referenced types
@@ -61,19 +61,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the revision commands return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` next ` | ` string \| null ` | Yes | The revision the next row gets, or none when nothing follows the highest. |
-| ` rows ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | Yes | Every row, the oldest first: the newest is the drawing's revision. |
-| ` changed ` | ` array ` of (` string `) | No | What an edit changed. |
-| ` issued ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | No | The issued history, the oldest first: each copy as it read when issued. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` row ` | ` string \| null ` | No | The row added, changed or deleted. |
-| ` tag ` | ` string \| null ` | No | The tag added, changed or deleted. |
-| ` tags ` | ` array ` of ([` TagResult `](#output-json-schema-type-tagresult)) | No | Every revision tag on the drawing's sheets. |
-| ` tags_lost ` | ` array ` of (` string `) | No | The tags a deleted row leaves showing the revision they had, marked lost. |
-| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
-| ` warnings ` | ` array ` of (` string `) | No | A revision in letters with a letter the lettering skips, kept as typed. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` next ` | ` string \| null ` | Yes | The revision the next row gets, or none when nothing follows the highest. |  |
+| ` rows ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | Yes | Every row, the oldest first: the newest is the drawing's revision. |  |
+| ` changed ` | ` array ` of (` string `) | No | What an edit changed. |  |
+| ` issued ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | No | The issued history, the oldest first: each copy as it read when issued. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` row ` | ` string \| null ` | No | The row added, changed or deleted. |  |
+| ` tag ` | ` string \| null ` | No | The tag added, changed or deleted. |  |
+| ` tags ` | ` array ` of ([` TagResult `](#output-json-schema-type-tagresult)) | No | Every revision tag on the drawing's sheets. |  |
+| ` tags_lost ` | ` array ` of (` string `) | No | The tags a deleted row leaves showing the revision they had, marked lost. |  |
+| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |  |
+| ` warnings ` | ` array ` of (` string `) | No | A revision in letters with a letter the lettering skips, kept as typed. |  |
 
 
 ### Structure: ` changed `
@@ -117,16 +117,16 @@ What the revision commands return.
 
 One row, as the revision table shows it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` checker ` | ` string ` | Yes |  |
-| ` date ` | ` string ` | Yes |  |
-| ` description ` | ` string ` | Yes |  |
-| ` designer ` | ` string ` | Yes |  |
-| ` hidden ` | ` boolean ` | Yes |  |
-| ` revision ` | ` string ` | Yes |  |
-| ` row ` | ` string ` | Yes |  |
-| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` checker ` | ` string ` | Yes |  |  |
+| ` date ` | ` string ` | Yes |  |  |
+| ` description ` | ` string ` | Yes |  |  |
+| ` designer ` | ` string ` | Yes |  |  |
+| ` hidden ` | ` boolean ` | Yes |  |  |
+| ` revision ` | ` string ` | Yes |  |  |
+| ` row ` | ` string ` | Yes |  |  |
+| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |  |
 
 
 #### Output JSON Schema type TagResult
@@ -135,15 +135,15 @@ One row, as the revision table shows it.
 
 One revision tag.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` lost ` | ` boolean ` | Yes | Its row was deleted. |
-| ` row ` | ` string ` | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` shows ` | ` string ` | Yes | What it shows: its row's revision, its own text, or, its row deleted, the revision it had. |
-| ` size_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` tag ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` lost ` | ` boolean ` | Yes | Its row was deleted. |  |
+| ` row ` | ` string ` | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` shows ` | ` string ` | Yes | What it shows: its row's revision, its own text, or, its row deleted, the revision it had. |  |
+| ` size_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` tag ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type VersionResult
@@ -152,10 +152,10 @@ One revision tag.
 
 The design a revision was issued from: both parts opaque text from the version history.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` change ` | ` string ` | Yes |  |
-| ` path ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` change ` | ` string ` | Yes |  |  |
+| ` path ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

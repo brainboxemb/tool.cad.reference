@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.links\` returns: every linked component and whether its file is there.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` links ` | ` array ` of ([` LinkInfo `](#output-json-schema-type-linkinfo)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` links ` | ` array ` of ([` LinkInfo `](#output-json-schema-type-linkinfo)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` links `
@@ -106,15 +106,15 @@ One linked component. A file that is looked for has \`found\` and \`changed\`, a
 
 The reader a linked file comes through, as \`component.links\` lists it: what Update Links asks to read the file again.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` format ` | ` string ` | Yes | \`step\` for the built-in STEP reader, else an importer plugin's \`plugin.entry\`. |
-| ` available ` | ` boolean \| null ` | No | Plugin only: whether the plugin is installed and on, so Update Links can read the file again. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` installed_version ` | ` string \| null ` | No | Plugin only: the version installed now, when it differs from \`version\` or the plugin is off. |
-| ` needs ` | ` string \| null ` | No | Plugin only, when it is not available: which plugin and version the link needs, and why it can't be used. The component keeps the bodies it has. |
-| ` plugin ` | ` string \| null ` | No | The importer plugin's id; left out for a built-in reader. |
-| ` version ` | ` string \| null ` | No | The version of the plugin that read the file last; left out for a built-in reader. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` format ` | ` string ` | Yes | \`step\` for the built-in STEP reader, else an importer plugin's \`plugin.entry\`. |  |
+| ` available ` | ` boolean \| null ` | No | Plugin only: whether the plugin is installed and on, so Update Links can read the file again. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` installed_version ` | ` string \| null ` | No | Plugin only: the version installed now, when it differs from \`version\` or the plugin is off. |  |
+| ` needs ` | ` string \| null ` | No | Plugin only, when it is not available: which plugin and version the link needs, and why it can't be used. The component keeps the bodies it has. |  |
+| ` plugin ` | ` string \| null ` | No | The importer plugin's id; left out for a built-in reader. |  |
+| ` version ` | ` string \| null ` | No | The version of the plugin that read the file last; left out for a built-in reader. |  |
 
 
 #### Output JSON Schema type LinkState

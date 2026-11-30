@@ -14,20 +14,20 @@
 
 Edit a point cloud: its name, whether it is drawn, the size of its points, how they are coloured and which of them are shown. A key left out keeps what the cloud has; the points themselves change only with \`units\`, which scales them, and \`matrix\`, which moves them.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |
-| ` color ` | [` CloudColor `](#input-json-schema-type-cloudcolor) \| ` null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
-| ` color_by ` | [` CloudColorBy `](#input-json-schema-type-cloudcolorby) \| ` null ` | No | How the points are coloured. |
-| ` color_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
-| ` filters ` | [` CloudFilters `](#input-json-schema-type-cloudfilters) | No | Which elements are shown: only what every filter keeps. \`null\` removes the cloud's filters. |
-| ` height_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The same as \`color\_range\`, which is read first when both are given. |
-| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) \| ` null ` | No | Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as \`occurrence.move\` takes it. \`null\` leaves the placement as it is. |
-| ` name ` | ` string \| null ` | No | Its new name. Another cloud may not already have it. default: ` null ` |
-| ` point_size ` | [` CloudPointSize `](#input-json-schema-type-cloudpointsize) \| ` null ` | No | The size of a point on screen, in pixels. |
-| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with it. |
-| ` units ` | [` CloudUnits `](#input-json-schema-type-cloudunits) \| ` null ` | No | The file's length unit: the points are scaled from the unit they were read as to this one. |
-| ` visible ` | ` boolean \| null ` | No | Whether it is drawn. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |  |
+| ` color ` | [` CloudColor `](#input-json-schema-type-cloudcolor) \| ` null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |  |
+| ` color_by ` | [` CloudColorBy `](#input-json-schema-type-cloudcolorby) \| ` null ` | No | How the points are coloured. |  |
+| ` color_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The range the colour ramp runs between. \`null\` works the range out. |  |
+| ` filters ` | [` CloudFilters `](#input-json-schema-type-cloudfilters) | No | Which elements are shown: only what every filter keeps. \`null\` removes the cloud's filters. |  |
+| ` height_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The same as \`color\_range\`, which is read first when both are given. |  |
+| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) \| ` null ` | No | Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as \`occurrence.move\` takes it. \`null\` leaves the placement as it is. |  |
+| ` name ` | ` string \| null ` | No | Its new name. Another cloud may not already have it. | default: ` null ` |
+| ` point_size ` | [` CloudPointSize `](#input-json-schema-type-cloudpointsize) \| ` null ` | No | The size of a point on screen, in pixels. |  |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with it. |  |
+| ` units ` | [` CloudUnits `](#input-json-schema-type-cloudunits) \| ` null ` | No | The file's length unit: the points are scaled from the unit they were read as to this one. |  |
+| ` visible ` | ` boolean \| null ` | No | Whether it is drawn. | default: ` null ` |
 
 
 ### Structure: ` color `
@@ -153,9 +153,9 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
 
 A filter on one of a point cloud's properties.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` property ` | ` string ` | Yes | The property it filters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` property ` | ` string ` | Yes | The property it filters. |  |
 
 
 ### Exact Input JSON Schema
@@ -447,11 +447,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`pointcloud.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cloud ` | ` integer ` | Yes | The cloud that was edited, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cloud ` | ` integer ` | Yes | The cloud that was edited, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

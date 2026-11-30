@@ -20,13 +20,13 @@ Commands · headless MCP
 
 Pulls points and spline end tangents toward targets as far as the relations allow. Its reference: model\_reference \{"command": "sketch3d.drag"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.drag" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` points ` | ` array ` of (` object `) | No | Points and their targets |
-| ` preview ` | ` boolean ` | No | Only say where they would go; default: ` false ` |
-| ` tangents ` | ` array ` of (` object `) | No | End tangents and their targets |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.drag" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` points ` | ` array ` of (` object `) | No | Points and their targets |  |
+| ` preview ` | ` boolean ` | No | Only say where they would go | default: ` false ` |
+| ` tangents ` | ` array ` of (` object `) | No | End tangents and their targets |  |
 
 
 ### Structure: ` points `

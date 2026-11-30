@@ -20,11 +20,11 @@ Annotations
 
 Deletes an annotation (name) or several (names). Its reference: model\_reference \{"command": "delete\_annotation"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_annotation" ` | Yes |  |
-| ` name ` | ` string ` | No | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
-| ` names ` | ` array ` of (` string `) | No | Several annotations by their names |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_annotation" ` | Yes |  |  |
+| ` name ` | ` string ` | No | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
+| ` names ` | ` array ` of (` string `) | No | Several annotations by their names |  |
 
 
 ### Structure: ` names `

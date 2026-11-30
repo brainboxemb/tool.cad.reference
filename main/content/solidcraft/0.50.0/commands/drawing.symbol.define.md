@@ -14,10 +14,10 @@
 
 What \`drawing.symbol.define\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | Its own among the drawing's symbols. |
-| ` pieces ` | [` DrawingSymbolPieces `](#input-json-schema-type-drawingsymbolpieces) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | Its own among the drawing's symbols. |  |
+| ` pieces ` | [` DrawingSymbolPieces `](#input-json-schema-type-drawingsymbolpieces) | Yes |  |  |
 
 
 ### Referenced types
@@ -70,13 +70,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A symbol as the drawing has it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` prompts ` | ` array ` of (` string `) | Yes | The keys its texts prompt for, sorted: what a placement answers. |
-| ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
-| ` symbol ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` prompts ` | ` array ` of (` string `) | Yes | The keys its texts prompt for, sorted: what a placement answers. |  |
+| ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |  |
+| ` symbol ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

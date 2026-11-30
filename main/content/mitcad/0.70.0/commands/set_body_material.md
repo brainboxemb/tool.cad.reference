@@ -20,16 +20,16 @@ Commands \> Visibility and display
 
 Sets a body's material, from the design or a library, with its appearance or keeping the body's. Its reference: model\_reference \{"command": "set\_body\_material"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_body_material" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The body; pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` appearance ` | ` string ` | No | replace: the material's appearance becomes the body's; keep: the body keeps its own; left out: replace unless set by hand; enum: ` ["replace", "keep"] ` |
-| ` appearance_id ` | ` string ` | No | Instead of appearance: one of the material's appearances for the body (one it does not offer yet joins its list) |
-| ` expression ` | ` string ` | No | Instead of material: an expression whose text names it, which it then follows (model\_reference \{"section": "Bindings: values from expressions"\}); "" removes it |
-| ` library ` | ` string ` | No | The material is that library's item, copied into the design (or its copy reused) in the same undo step; enum: ` ["base", "user", "project"] ` |
-| ` material ` | ` string \| null ` | No | A built-in or design material's id (with library: that library's item); null: its component's default |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_body_material" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The body | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` appearance ` | ` string ` | No | replace: the material's appearance becomes the body's; keep: the body keeps its own; left out: replace unless set by hand | enum: ` ["replace", "keep"] ` |
+| ` appearance_id ` | ` string ` | No | Instead of appearance: one of the material's appearances for the body (one it does not offer yet joins its list) |  |
+| ` expression ` | ` string ` | No | Instead of material: an expression whose text names it, which it then follows (model\_reference \{"section": "Bindings: values from expressions"\}); "" removes it |  |
+| ` library ` | ` string ` | No | The material is that library's item, copied into the design (or its copy reused) in the same undo step | enum: ` ["base", "user", "project"] ` |
+| ` material ` | ` string \| null ` | No | A built-in or design material's id (with library: that library's item); null: its component's default |  |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
 
 
 ### Upstream examples (not replay-verified)

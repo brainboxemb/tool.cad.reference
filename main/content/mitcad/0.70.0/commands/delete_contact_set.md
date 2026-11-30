@@ -20,10 +20,10 @@ Motion studies and contact sets
 
 Deletes a contact set. Its reference: model\_reference \{"command": "delete\_contact\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_contact_set" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The contact set by its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_contact_set" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The contact set by its name |  |
 
 
 ### Upstream examples (not replay-verified)

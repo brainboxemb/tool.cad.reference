@@ -14,15 +14,15 @@
 
 Add a column to the configuration table, or delete one: give exactly one of \`param\`, \`feature\`, \`material\`, \`appearance\`, \`component\_appearance\` and \`face\_appearance\`. An added column is filled in every row with the design's current value; the rows are checked against the table's rules afterwards. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | ` string ` | No | A body, by name: its look in each row. |
-| ` component_appearance ` | [` ComponentKey `](#input-json-schema-type-componentkey) | No | A component, by name or id, or an occurrence by name (its component): its look in each row. |
-| ` delete ` | ` boolean \| null ` | No | Delete the column instead of adding it. Default: false. default: ` null ` |
-| ` face_appearance ` | ` not specified ` \| ` not specified ` \| ` string ` | No | A face, whose look each row sets; to delete its column (with \`delete\`), the column's key as \`config.table\` lists it. |
-| ` feature ` | ` string ` | No | A feature, by name: whether each row suppresses it. |
-| ` material ` | ` string ` | No | A body, by name: its material in each row. |
-| ` param ` | ` string ` | No | A parameter, by name: its value in each row. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | ` string ` | No | A body, by name: its look in each row. |  |
+| ` component_appearance ` | [` ComponentKey `](#input-json-schema-type-componentkey) | No | A component, by name or id, or an occurrence by name (its component): its look in each row. |  |
+| ` delete ` | ` boolean \| null ` | No | Delete the column instead of adding it. Default: false. | default: ` null ` |
+| ` face_appearance ` | ` not specified ` \| ` not specified ` \| ` string ` | No | A face, whose look each row sets; to delete its column (with \`delete\`), the column's key as \`config.table\` lists it. |  |
+| ` feature ` | ` string ` | No | A feature, by name: whether each row suppresses it. |  |
+| ` material ` | ` string ` | No | A body, by name: its material in each row. |  |
+| ` param ` | ` string ` | No | A parameter, by name: its value in each row. |  |
 
 
 ### Structure: ` face_appearance `
@@ -182,18 +182,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`config.table\` and \`config.rules\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
-| ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |
-| ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
-| ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
-| ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |  |
+| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |  |
+| ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |  |
+| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |  |
+| ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |  |
+| ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |  |
+| ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |  |
+| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` columns `
@@ -228,12 +228,12 @@ What \`config.table\` and \`config.rules\` return.
 
 One row of the table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` values ` | ` object ` | Yes | Its cell for each column, by column key. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ConfigTarget
@@ -242,12 +242,12 @@ One row of the table.
 
 One column of the table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string ` | Yes |  |
-| ` label ` | ` string ` | Yes | What to show for it, such as \`Component: Bracket\`. |
-| ` target ` | ` not specified ` | Yes | What it drives, as the design file saves it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string ` | Yes |  |  |
+| ` label ` | ` string ` | Yes | What to show for it, such as \`Component: Bracket\`. |  |
+| ` target ` | ` not specified ` | Yes | What it drives, as the design file saves it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

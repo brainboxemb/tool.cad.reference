@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Renames a parameter; the expressions that use it follow. Its reference: model\_reference \{"command": "rename\_parameter"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_parameter" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The parameter by its name; minLength: ` 1 ` |
-| ` new_name ` | ` string ` | Yes | Its new name: not a unit, function or constant; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_parameter" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The parameter by its name | minLength: ` 1 ` |
+| ` new_name ` | ` string ` | Yes | Its new name: not a unit, function or constant | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

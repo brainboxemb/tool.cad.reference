@@ -14,13 +14,13 @@
 
 Draw a slot from the two ends of its whole length and its width.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` p0 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The outer end of one round end, on the slot's axis, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
-| ` p1 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The outer end of the other round end. The distance from \`p0\` must be more than \`width\`. |
-| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The width of the slot, in mm. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` p0 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The outer end of one round end, on the slot's axis, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |  |
+| ` p1 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The outer end of the other round end. The distance from \`p0\` must be more than \`width\`. |  |
+| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The width of the slot, in mm. |  |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -168,15 +168,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a straight slot returns, including its construction centre and middle point.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` centre_line ` | ` string \| null ` | Yes |  |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |
-| ` middle ` | ` string \| null ` | Yes |  |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` centre_line ` | ` string \| null ` | Yes |  |  |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |  |
+| ` middle ` | ` string \| null ` | Yes |  |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -204,13 +204,13 @@ What a straight slot returns, including its construction centre and middle point
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

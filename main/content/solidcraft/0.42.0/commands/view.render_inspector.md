@@ -14,9 +14,9 @@
 
 Show or hide one of the Render window's two panels: the Inspector (\`view.render\_inspector\`) or the Shots strip (\`view.shots\_strip\`). Both read the one flag the same way, so one contract describes both calls. Unlike the viewport toggles below, neither command has a toggle form: the flag is required, and the schema says so.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` visible ` | ` boolean ` | Yes | True shows the panel, false hides it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` visible ` | ` boolean ` | Yes | True shows the panel, false hides it. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,10 +46,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the two Render window panels answer: the flag they were given. The window applies it; it is per-document UI state and never saved with the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` visible ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` visible ` | ` boolean ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

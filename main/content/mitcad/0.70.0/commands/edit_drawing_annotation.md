@@ -20,31 +20,31 @@ Annotations on drawing views
 
 Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model\_reference \{"command": "edit\_drawing\_annotation"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` annotation ` | ` integer ` | Yes | The annotation by its id |
-| ` cmd ` | ` "edit_drawing_annotation" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` along ` | ` string ` | No | A linear dimension's direction; enum: ` ["horizontal", "vertical", "aligned"] ` |
-| ` at ` | ` array ` of (` number `) | No | Its dimension line or text through this point; a text note's new place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finish ` | ` object \| null ` | No | A surface finish symbol; null removes it |
-| ` format ` | ` object ` | No | What of its value's format changes (model\_reference \{"section": "Annotations on drawing views"\}) |
-| ` frame ` | ` object ` | No | A feature control frame (model\_reference \{"section": "Annotations on drawing views"\}) |
-| ` height ` | ` number \| null ` | No | Its letters' height, mm (null: the drawing's); null sets it back to its default |
-| ` letter ` | ` string ` | No | A datum label's letter |
-| ` line_offset ` | ` number \| null ` | No | Its dimension line's offset, mm; null sets it back to its default |
-| ` move ` | ` array ` of (` number `) | No | Its line or text moved by this (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` pattern ` | ` string ` | No | A line's or an arc's pattern; enum: ` ["continuous", "dashed", "chain", "phantom"] ` |
-| ` pen ` | ` string ` | No | A line's or an arc's pen by its older name; enum: ` ["thin", "thick", "extra_thick", "hidden", "chain"] ` |
-| ` picks ` | ` array ` of (` object \| array `) | No | What it is attached to: picks of model topology seen in the view (\{"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...\}, as the drawing\_pick query answers), or sheet points \[x, y\] (mm) where the nearest pick of the view is found |
-| ` points ` | ` array ` of (` array ` of (` number `)) | No | A line's or an arc's points, as when it was added |
-| ` slide ` | ` array ` of (` number `) | No | A datum label's triangle or a frame's arrow dragged by this: its tip slides along its pick: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` table ` | ` object ` | No | A hole table's or a parts list's settings (model\_reference \{"section": "Tables on drawing views"\}) |
-| ` terminator ` | ` string \| null ` | No | A datum label's terminator; null: by its pick; enum: ` ["triangle", "dot", null] ` |
-| ` text ` | ` string ` | No | Its words |
-| ` text_offset ` | ` array \| null ` | No | Its text's offset \[x, y\], mm; null sets it back |
-| ` tolerance ` | ` object \| null ` | No | Its tolerance; null removes it (model\_reference \{"section": "Annotations on drawing views"\}) |
-| ` width ` | ` string ` | No | A line's or an arc's width; enum: ` ["thin", "thick", "extra_thick"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` annotation ` | ` integer ` | Yes | The annotation by its id |  |
+| ` cmd ` | ` "edit_drawing_annotation" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` along ` | ` string ` | No | A linear dimension's direction | enum: ` ["horizontal", "vertical", "aligned"] ` |
+| ` at ` | ` array ` of (` number `) | No | Its dimension line or text through this point; a text note's new place: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finish ` | ` object \| null ` | No | A surface finish symbol; null removes it |  |
+| ` format ` | ` object ` | No | What of its value's format changes (model\_reference \{"section": "Annotations on drawing views"\}) |  |
+| ` frame ` | ` object ` | No | A feature control frame (model\_reference \{"section": "Annotations on drawing views"\}) |  |
+| ` height ` | ` number \| null ` | No | Its letters' height, mm (null: the drawing's); null sets it back to its default |  |
+| ` letter ` | ` string ` | No | A datum label's letter |  |
+| ` line_offset ` | ` number \| null ` | No | Its dimension line's offset, mm; null sets it back to its default |  |
+| ` move ` | ` array ` of (` number `) | No | Its line or text moved by this (a drag): \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` pattern ` | ` string ` | No | A line's or an arc's pattern | enum: ` ["continuous", "dashed", "chain", "phantom"] ` |
+| ` pen ` | ` string ` | No | A line's or an arc's pen by its older name | enum: ` ["thin", "thick", "extra_thick", "hidden", "chain"] ` |
+| ` picks ` | ` array ` of (` object \| array `) | No | What it is attached to: picks of model topology seen in the view (\{"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...\}, as the drawing\_pick query answers), or sheet points \[x, y\] (mm) where the nearest pick of the view is found |  |
+| ` points ` | ` array ` of (` array ` of (` number `)) | No | A line's or an arc's points, as when it was added |  |
+| ` slide ` | ` array ` of (` number `) | No | A datum label's triangle or a frame's arrow dragged by this: its tip slides along its pick: \[x, y\] in sheet mm | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` table ` | ` object ` | No | A hole table's or a parts list's settings (model\_reference \{"section": "Tables on drawing views"\}) |  |
+| ` terminator ` | ` string \| null ` | No | A datum label's terminator; null: by its pick | enum: ` ["triangle", "dot", null] ` |
+| ` text ` | ` string ` | No | Its words |  |
+| ` text_offset ` | ` array \| null ` | No | Its text's offset \[x, y\], mm; null sets it back |  |
+| ` tolerance ` | ` object \| null ` | No | Its tolerance; null removes it (model\_reference \{"section": "Annotations on drawing views"\}) |  |
+| ` width ` | ` string ` | No | A line's or an arc's width | enum: ` ["thin", "thick", "extra_thick"] ` |
 
 
 ### Structure: ` at `

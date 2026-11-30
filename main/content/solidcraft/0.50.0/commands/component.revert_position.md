@@ -14,9 +14,9 @@
 
 Drop pending occurrence moves, putting the occurrences back where they were captured. Without \`occurrences\`, the joints also go back to the values Capture Position saved, clamped to their limits. One undo step, not a history step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrences ` | [` OccurrenceIds `](#input-json-schema-type-occurrenceids) | No | The occurrences to put back, by id. Default: every one with a pending move. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrences ` | [` OccurrenceIds `](#input-json-schema-type-occurrenceids) | No | The occurrences to put back, by id. Default: every one with a pending move. |  |
 
 
 ### Referenced types
@@ -66,12 +66,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.revert\_position\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joints ` | ` integer ` | Yes | How many joints went back to the values Capture Position saved (clamped to their limits). Only when every occurrence is reverted (no \`occurrences\`). minimum: ` 0 `; format: ` "uint" ` |
-| ` reverted ` | ` integer ` | Yes | How many pending moves were dropped. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joints ` | ` integer ` | Yes | How many joints went back to the values Capture Position saved (clamped to their limits). Only when every occurrence is reverted (no \`occurrences\`). | minimum: ` 0 `; format: ` "uint" ` |
+| ` reverted ` | ` integer ` | Yes | How many pending moves were dropped. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

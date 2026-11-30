@@ -14,12 +14,12 @@
 
 Open a file with an installed importer plugin, as a new, unsaved design. Never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to import; subject to the caller's file scope. |
-| ` format ` | ` string \| null ` | No | The importer, as \`plugin\_id.entry\` (see \`plugin.list\`'s \`importers\`). Default: the one that claims the file's extension. default: ` null ` |
-| ` named ` | ` boolean ` | No | Called as the importer's tool: a missing grant comes back naming the plugin, the grant and how to approve it. default: ` false ` |
-| ` options ` | ` not specified ` | No | The importer's declared options. Default: its defaults. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to import; subject to the caller's file scope. |  |
+| ` format ` | ` string \| null ` | No | The importer, as \`plugin\_id.entry\` (see \`plugin.list\`'s \`importers\`). Default: the one that claims the file's extension. | default: ` null ` |
+| ` named ` | ` boolean ` | No | Called as the importer's tool: a missing grant comes back naming the plugin, the grant and how to approve it. | default: ` false ` |
+| ` options ` | ` not specified ` | No | The importer's declared options. Default: its defaults. | default: ` {} ` |
 
 
 ### Referenced types
@@ -84,18 +84,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What an importer made: the new design, and what it could not carry over.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` errors ` | ` integer ` | Yes | How many of them failed to evaluate. minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` integer ` | Yes | How many features the design has. minimum: ` 0 `; format: ` "uint" ` |
-| ` format ` | ` string ` | Yes | The importer that read it, as \`plugin\_id.entry\`. |
-| ` loss_report ` | [` LossReport `](#output-json-schema-type-lossreport) | Yes | What could not be carried over: a summary and one item per loss. |
-| ` name ` | ` string ` | Yes | The new design's name. |
-| ` path ` | ` string ` | Yes | The file imported. |
-| ` plugin ` | ` string ` | Yes | That importer plugin's name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes | How many bodies it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` errors ` | ` integer ` | Yes | How many of them failed to evaluate. | minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` integer ` | Yes | How many features the design has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` format ` | ` string ` | Yes | The importer that read it, as \`plugin\_id.entry\`. |  |
+| ` loss_report ` | [` LossReport `](#output-json-schema-type-lossreport) | Yes | What could not be carried over: a summary and one item per loss. |  |
+| ` name ` | ` string ` | Yes | The new design's name. |  |
+| ` path ` | ` string ` | Yes | The file imported. |  |
+| ` plugin ` | ` string ` | Yes | That importer plugin's name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `
@@ -110,14 +110,14 @@ What an importer made: the new design, and what it could not carry over.
 
 One thing an importer could not carry over as it was.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` message ` | ` string ` | Yes |  |
-| ` severity ` | [` LossSeverity `](#output-json-schema-type-lossseverity) | Yes |  |
-| ` subject ` | ` string ` | Yes | What it is about: a feature, body or part name. May be empty. default: ` "" ` |
-| ` code ` | ` string ` | No | The importer's stable code for this kind of loss, for bug reports. Shown under Details. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` title ` | ` string ` | No | What kind of loss it is, in the user's words, the same for every item of that kind ("Parts of the file kept as they are"): the host shows one line per title with its count. May be empty; the item then stands on its own. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` message ` | ` string ` | Yes |  |  |
+| ` severity ` | [` LossSeverity `](#output-json-schema-type-lossseverity) | Yes |  |  |
+| ` subject ` | ` string ` | Yes | What it is about: a feature, body or part name. May be empty. | default: ` "" ` |
+| ` code ` | ` string ` | No | The importer's stable code for this kind of loss, for bug reports. Shown under Details. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` title ` | ` string ` | No | What kind of loss it is, in the user's words, the same for every item of that kind ("Parts of the file kept as they are"): the host shows one line per title with its count. May be empty; the item then stands on its own. |  |
 
 
 #### Output JSON Schema type LossReport
@@ -126,12 +126,12 @@ One thing an importer could not carry over as it was.
 
 What an importer returns besides the design: what it could not carry over. The host shows the summary and items to the user; \`details\` is the importer's own data, kept for programs.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` items ` | ` array ` of ([` LossItem `](#output-json-schema-type-lossitem)) | Yes | default: ` [] ` |
-| ` summary ` | ` string ` | Yes | default: ` "" ` |
-| ` details ` | ` any ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` items ` | ` array ` of ([` LossItem `](#output-json-schema-type-lossitem)) | Yes |  | default: ` [] ` |
+| ` summary ` | ` string ` | Yes |  | default: ` "" ` |
+| ` details ` | ` any ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LossSeverity

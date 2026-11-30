@@ -20,11 +20,11 @@ Image references
 
 Shows or hides an image reference. Its reference: model\_reference \{"command": "set\_image\_reference\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_image_reference_visible" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The image reference by its name (Image1); minLength: ` 1 ` |
-| ` visible ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_image_reference_visible" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The image reference by its name (Image1) | minLength: ` 1 ` |
+| ` visible ` | ` boolean ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

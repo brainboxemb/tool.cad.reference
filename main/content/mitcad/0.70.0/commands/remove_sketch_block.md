@@ -20,10 +20,10 @@ Sketch blocks
 
 Deletes a sketch block; refused while it has instances in sketches or in other blocks. Its reference: model\_reference \{"command": "remove\_sketch\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` block ` | ` string ` | Yes | The block, by its name or its number |
-| ` cmd ` | ` "remove_sketch_block" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` block ` | ` string ` | Yes | The block, by its name or its number |  |
+| ` cmd ` | ` "remove_sketch_block" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,13 +14,13 @@
 
 Draw a slot from its centre and the centre of one end arc; the other end is the mirror image. Four tangent constraints and an equal one hold it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The slot's centre, \[x, y\] in mm. |
-| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre of one end arc, \[x, y\] in mm; the other end is its mirror image through \`center\`. |
-| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The slot's width, in mm. |
-| ` connect ` | ` boolean \| null ` | No | Join the new points to the existing points they land on. Default: true. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The slot's centre, \[x, y\] in mm. |  |
+| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre of one end arc, \[x, y\] in mm; the other end is its mirror image through \`center\`. |  |
+| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The slot's width, in mm. |  |
+| ` connect ` | ` boolean \| null ` | No | Join the new points to the existing points they land on. Default: true. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -168,15 +168,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a straight slot returns, including its construction centre and middle point.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` centre_line ` | ` string \| null ` | Yes |  |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |
-| ` middle ` | ` string \| null ` | Yes |  |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` centre_line ` | ` string \| null ` | Yes |  |  |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |  |
+| ` middle ` | ` string \| null ` | Yes |  |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -204,13 +204,13 @@ What a straight slot returns, including its construction centre and middle point
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

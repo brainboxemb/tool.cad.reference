@@ -20,12 +20,12 @@ Print plates
 
 Renames a print plate and sets or takes away its own print process values. Its reference: model\_reference \{"command": "edit\_print\_plate"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_print_plate" ` | Yes |  |
-| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name; minLength: ` 1 ` |
-| ` name ` | ` string ` | No | Its new name; minLength: ` 1 ` |
-| ` values ` | ` object ` | No | Print Process values by their keys in the key map's JSON form (spiral\_vase, layer\_height, perimeter\_generator; model\_reference \{"query": "print\_keys"\}); a key's null takes its value away |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_print_plate" ` | Yes |  |  |
+| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name | minLength: ` 1 ` |
+| ` name ` | ` string ` | No | Its new name | minLength: ` 1 ` |
+| ` values ` | ` object ` | No | Print Process values by their keys in the key map's JSON form (spiral\_vase, layer\_height, perimeter\_generator; model\_reference \{"query": "print\_keys"\}); a key's null takes its value away |  |
 
 
 ### Upstream examples (not replay-verified)

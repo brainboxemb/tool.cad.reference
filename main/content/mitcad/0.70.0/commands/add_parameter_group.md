@@ -20,10 +20,10 @@ Commands \> Timeline and parameters
 
 Makes a group of user parameters, with the parent groups it lacks; a group may hold no parameter. Result: group (its path). Its reference: model\_reference \{"command": "add\_parameter\_group"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_parameter_group" ` | Yes |  |
-| ` group ` | ` string ` | Yes | Its path, nested with / (Cabinet/Doors); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_parameter_group" ` | Yes |  |  |
+| ` group ` | ` string ` | Yes | Its path, nested with / (Cabinet/Doors) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

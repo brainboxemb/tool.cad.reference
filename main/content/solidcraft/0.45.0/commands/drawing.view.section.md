@@ -14,11 +14,11 @@
 
 What \`drawing.view.section\` takes: its parent, the cutting line drawn across the parent, and where it sits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` line ` | [` CuttingLineParam `](#input-json-schema-type-cuttinglineparam) | Yes |  |
-| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
-| ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | Where it sits: a point (when not given, where the projected view looking its way would sit, lined up with its parent, a gap past the parent's boundary). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` line ` | [` CuttingLineParam `](#input-json-schema-type-cuttinglineparam) | Yes |  |  |
+| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
+| ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | Where it sits: a point (when not given, where the projected view looking its way would sit, lined up with its parent, a gap past the parent's boundary). |  |
 
 
 ### Referenced types
@@ -36,11 +36,11 @@ The side of the line, walked from its first point, its arrows point to: the side
 
 A section view's cutting line, as the drawing saves it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` arrows ` | [` ArrowSide `](#input-json-schema-type-arrowside) | Yes |  |
-| ` kind ` | [` SectionKind `](#input-json-schema-type-sectionkind) | Yes |  |
-| ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | Yes | 2 to 32 points on the parent view's plane, in model millimetres from its origin: full 2, half and aligned 3, offset an even number from 4. minItems: ` 2 `; maxItems: ` 32 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` arrows ` | [` ArrowSide `](#input-json-schema-type-arrowside) | Yes |  |  |
+| ` kind ` | [` SectionKind `](#input-json-schema-type-sectionkind) | Yes |  |  |
+| ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | Yes | 2 to 32 points on the parent view's plane, in model millimetres from its origin: full 2, half and aligned 3, offset an even number from 4. | minItems: ` 2 `; maxItems: ` 32 ` |
 
 
 #### Input JSON Schema type DrawingViewId
@@ -239,15 +239,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary\`, \`drawing.view.flat\` and \`drawing.view.section\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
-| ` sheet ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes | The new view. |
-| ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
-| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes | The new view. |  |
+| ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` outside `
@@ -266,10 +266,10 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult
@@ -278,11 +278,11 @@ A box on the sheet, in paper millimetres.
 
 A view whose boundary leaves its sheet's drawing space, and where it sits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |  |
 
 
 #### Output JSON Schema type ScaleResult
@@ -291,11 +291,11 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 The scale the view was drawn at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` factor ` | ` number ` | Yes | format: ` "double" ` |
-| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |
-| ` text ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |  |
+| ` text ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

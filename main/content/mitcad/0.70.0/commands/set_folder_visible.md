@@ -20,12 +20,12 @@ The eyes of a component's folders
 
 The eye of a component's Bodies, Sketches or Construction folder, or of the root's Annotations folder: a hidden folder hides all it holds. Its reference: model\_reference \{"command": "set\_folder\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_folder_visible" ` | Yes |  |
-| ` folder ` | ` string ` | Yes | The folder; enum: ` ["bodies", "sketches", "construction", "annotations"] ` |
-| ` visible ` | ` boolean ` | Yes | Shown or hidden |
-| ` component ` | ` string ` | No | The component by uid or name; the root's when left out (the only one with annotations) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_folder_visible" ` | Yes |  |  |
+| ` folder ` | ` string ` | Yes | The folder | enum: ` ["bodies", "sketches", "construction", "annotations"] ` |
+| ` visible ` | ` boolean ` | Yes | Shown or hidden |  |
+| ` component ` | ` string ` | No | The component by uid or name; the root's when left out (the only one with annotations) |  |
 
 
 ### Upstream examples (not replay-verified)

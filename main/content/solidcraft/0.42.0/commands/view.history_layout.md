@@ -14,11 +14,11 @@
 
 \`view.history\_layout\`: the history's width, dock and whether it is collapsed; each given key is checked and echoed, and a key left out stays as it is. A display preference the app keeps; the design is not changed and it never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collapsed ` | ` boolean ` | No | True collapses the history, false opens it. |
-| ` dock ` | [` HistoryDock `](#input-json-schema-type-historydock) | No | Where the history sits. |
-| ` width ` | ` number ` | No | The history's width, 1 to 1000000. minimum: ` 1.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collapsed ` | ` boolean ` | No | True collapses the history, false opens it. |  |
+| ` dock ` | [` HistoryDock `](#input-json-schema-type-historydock) | No | Where the history sits. |  |
+| ` width ` | ` number ` | No | The history's width, 1 to 1000000. | minimum: ` 1.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
 
 
 ### Referenced types
@@ -87,12 +87,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.history\_layout\` returns: the keys given, checked.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collapsed ` | ` boolean \| null ` | No |  |
-| ` dock ` | [` HistoryDock `](#output-json-schema-type-historydock) \| ` null ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` width ` | ` number \| null ` | No | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collapsed ` | ` boolean \| null ` | No |  |  |
+| ` dock ` | [` HistoryDock `](#output-json-schema-type-historydock) \| ` null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` width ` | ` number \| null ` | No |  | format: ` "double" ` |
 
 
 ### Structure: ` dock `

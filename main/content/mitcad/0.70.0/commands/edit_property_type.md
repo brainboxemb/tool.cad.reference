@@ -20,16 +20,16 @@ Properties
 
 Changes an own property type. Result: name. Its reference: model\_reference \{"command": "edit\_property\_type"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_property_type" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The type |
-| ` base ` | ` string ` | No | Its base type, only while no property uses it; enum: ` ["text", "integer", "number", "length", "area", "volume", "mass", "angle", "boolean", "date"] ` |
-| ` default ` | ` number \| string \| boolean \| null ` | No | Its default; null removes it |
-| ` description ` | ` string ` | No | Its description |
-| ` new_name ` | ` string ` | No | Its new name; its properties follow |
-| ` unit ` | ` string \| null ` | No | Its unit; null removes it |
-| ` values ` | ` array ` of (` number \| string \| boolean `) | No | The allowed values; each property's value must stay allowed |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_property_type" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The type |  |
+| ` base ` | ` string ` | No | Its base type, only while no property uses it | enum: ` ["text", "integer", "number", "length", "area", "volume", "mass", "angle", "boolean", "date"] ` |
+| ` default ` | ` number \| string \| boolean \| null ` | No | Its default; null removes it |  |
+| ` description ` | ` string ` | No | Its description |  |
+| ` new_name ` | ` string ` | No | Its new name; its properties follow |  |
+| ` unit ` | ` string \| null ` | No | Its unit; null removes it |  |
+| ` values ` | ` array ` of (` number \| string \| boolean `) | No | The allowed values; each property's value must stay allowed |  |
 
 
 ### Structure: ` values `

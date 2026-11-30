@@ -14,10 +14,10 @@
 
 What \`drawing.balloon.edit\` takes: the balloon, and what to change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` balloon ` | [` DrawingBalloonId `](#input-json-schema-type-drawingballoonid) | Yes |  |
-| ` set ` | [` BalloonSet `](#input-json-schema-type-balloonset) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` balloon ` | [` DrawingBalloonId `](#input-json-schema-type-drawingballoonid) | Yes |  |  |
+| ` set ` | [` BalloonSet `](#input-json-schema-type-balloonset) | Yes |  |  |
 
 
 ### Referenced types
@@ -28,10 +28,10 @@ What \`drawing.balloon.edit\` takes: the balloon, and what to change.
 
 What \`drawing.balloon.edit\` changes, each only when given. What a balloon points at isn't one of them: to number another part, add a new one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | No | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` parts_list ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) \| ` null ` | No | The parts list it reads, or \`null\` to read its sheet's only one, else the drawing's. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | No |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parts_list ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) \| ` null ` | No | The parts list it reads, or \`null\` to read its sheet's only one, else the drawing's. |  |
 
 
 #### Input JSON Schema type DrawingBalloonId
@@ -117,11 +117,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.balloon.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` balloon ` | ` string ` | Yes |  |
-| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` balloon ` | ` string ` | Yes |  |  |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` changed `

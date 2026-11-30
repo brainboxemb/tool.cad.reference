@@ -20,18 +20,18 @@ BUILD: profile assemblies \> Commands
 
 Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_connect"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "build_connect" ` | Yes |  |
-| ` count ` | ` integer ` | No | How many screws or nails (default 2); minimum: ` 0 ` |
-| ` end ` | ` object ` | No | A post base's member end |
-| ` fasteners ` | ` boolean ` | No | Its fasteners too; default: ` true ` |
-| ` joint ` | ` object ` | No | Joinery instead of a part |
-| ` junction ` | ` string ` | No | A junction (an id from the build\_junctions query); a post base names end instead |
-| ` machining ` | ` boolean ` | No | The holes it needs; default: ` true ` |
-| ` name ` | ` string ` | No | Its name |
-| ` part ` | ` object ` | No | The connector or wood fastener; left out with joint: \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |
-| ` side ` | ` string ` | No | An angle bracket's side of member a; enum: ` ["x+", "x-", "y+", "y-"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "build_connect" ` | Yes |  |  |
+| ` count ` | ` integer ` | No | How many screws or nails (default 2) | minimum: ` 0 ` |
+| ` end ` | ` object ` | No | A post base's member end |  |
+| ` fasteners ` | ` boolean ` | No | Its fasteners too | default: ` true ` |
+| ` joint ` | ` object ` | No | Joinery instead of a part |  |
+| ` junction ` | ` string ` | No | A junction (an id from the build\_junctions query); a post base names end instead |  |
+| ` machining ` | ` boolean ` | No | The holes it needs | default: ` true ` |
+| ` name ` | ` string ` | No | Its name |  |
+| ` part ` | ` object ` | No | The connector or wood fastener; left out with joint: \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |  |
+| ` side ` | ` string ` | No | An angle bracket's side of member a | enum: ` ["x+", "x-", "y+", "y-"] ` |
 
 
 ### Structure: ` joint `

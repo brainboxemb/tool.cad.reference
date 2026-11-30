@@ -20,14 +20,14 @@ Sheet Unfold, Refold and Flat Pattern \> Flat Pattern
 
 Creates or changes a sheet-metal body's Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model\_reference \{"command": "set\_flat\_pattern"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The sheet-metal body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` cmd ` | ` "set_flat_pattern" ` | Yes |  |
-| ` reference_side ` | ` string ` | No | The material side the drawing looks at; back mirrors it; default: ` "front" `; enum: ` ["front", "back"] ` |
-| ` shown ` | ` boolean ` | No | The view shows the developed solid in place of the body |
-| ` stationary ` | ` object ` | No | The panel that stays fixed and gives the 2D frame (as the sheet query names panels) |
-| ` x_axis ` | ` object ` | No | The 2D x axis: the fixed panel's own material x axis |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The sheet-metal body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` cmd ` | ` "set_flat_pattern" ` | Yes |  |  |
+| ` reference_side ` | ` string ` | No | The material side the drawing looks at; back mirrors it | default: ` "front" `; enum: ` ["front", "back"] ` |
+| ` shown ` | ` boolean ` | No | The view shows the developed solid in place of the body |  |
+| ` stationary ` | ` object ` | No | The panel that stays fixed and gives the 2D frame (as the sheet query names panels) |  |
+| ` x_axis ` | ` object ` | No | The 2D x axis: the fixed panel's own material x axis |  |
 
 
 ### Structure: ` stationary `

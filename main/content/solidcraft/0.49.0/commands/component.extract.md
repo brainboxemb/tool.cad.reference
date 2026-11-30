@@ -14,10 +14,10 @@
 
 Move a component's history, subcomponents and their joints into a design file of its own and link the component to that file, as \`component.insert\_design\` would have made it. The component must not be linked already. Anything that crosses the component's boundary is refused. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to extract, by id or name. |
-| ` path ` | ` string ` | Yes | The design file to write, a \`.sc\`. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to extract, by id or name. |  |
+| ` path ` | ` string ` | Yes | The design file to write, a \`.sc\`. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 
 
 ### Referenced types
@@ -72,18 +72,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.extract\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The component's bodies, by name. |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` copies ` | ` array ` of ([` CopyInfo `](#output-json-schema-type-copyinfo)) | Yes | Components that build the same bodies (see \`component.replace\_with\_link\`). |
-| ` feature ` | ` integer ` | Yes | The Import feature that now holds its bodies, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` file ` | ` string ` | Yes | The file written. |
-| ` notices ` | ` array ` of (` string `) | Yes | What stays behind in this design. |
-| ` path ` | ` string ` | Yes | The file as the link stores it. |
-| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The component's bodies, by name. |  |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` copies ` | ` array ` of ([` CopyInfo `](#output-json-schema-type-copyinfo)) | Yes | Components that build the same bodies (see \`component.replace\_with\_link\`). |  |
+| ` feature ` | ` integer ` | Yes | The Import feature that now holds its bodies, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` file ` | ` string ` | Yes | The file written. |  |
+| ` notices ` | ` array ` of (` string `) | Yes | What stays behind in this design. |  |
+| ` path ` | ` string ` | Yes | The file as the link stores it. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -114,11 +114,11 @@ What \`component.extract\` returns.
 
 A component, by id and name.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string \| null ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string \| null ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

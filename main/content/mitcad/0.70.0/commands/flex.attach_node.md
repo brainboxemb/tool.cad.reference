@@ -20,15 +20,15 @@ Flex \> Commands
 
 Attaches a node to a face, an edge, a point or a port instead, or makes it free in space where it is; give one of on, port and free. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.attach\_node"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.attach_node" ` | Yes |  |
-| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` node ` | ` string ` | Yes | The node (n\<k\>); minLength: ` 1 ` |
-| ` at ` | ` array ` of (` number `) | No | Where on the new face or edge; left out: where the node is now, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` free ` | ` boolean ` | No | true: the node is free in space where it is; default: ` false ` |
-| ` on ` | ` object ` | No | What the node is attached to, a reference: a face (\{"body", "face"\}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component |
-| ` port ` | ` object ` | No | The cap face of a Pipe or another Flex item (\{"body", "face"\} with a face \<F\>:start or \<F\>:end; the end\_ports query lists them), at the first or the last node only; with occurrence and context for geometry of another component |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.attach_node" ` | Yes |  |  |
+| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` node ` | ` string ` | Yes | The node (n\<k\>) | minLength: ` 1 ` |
+| ` at ` | ` array ` of (` number `) | No | Where on the new face or edge; left out: where the node is now, \[x, y, z\] in mm | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` free ` | ` boolean ` | No | true: the node is free in space where it is | default: ` false ` |
+| ` on ` | ` object ` | No | What the node is attached to, a reference: a face (\{"body", "face"\}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component |  |
+| ` port ` | ` object ` | No | The cap face of a Pipe or another Flex item (\{"body", "face"\} with a face \<F\>:start or \<F\>:end; the end\_ports query lists them), at the first or the last node only; with occurrence and context for geometry of another component |  |
 
 
 ### Structure: ` at `

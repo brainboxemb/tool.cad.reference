@@ -20,16 +20,16 @@ Commands \> Timeline and parameters
 
 Adds a feature at the timeline marker (or after/index) and recomputes. Result: uid, name, parameters created. Its reference: model\_reference \{"command": "add\_feature"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_feature" ` | Yes |  |
-| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |
-| ` after ` | ` string ` | No | Inserted just after this feature instead of at the marker; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` fit_faces ` | ` boolean ` | No | A thread whose faces do not fit it gets them fitted in the same undo step; default: ` false ` |
-| ` index ` | ` integer ` | No | Inserted at this timeline position (the number of features before it) instead of at the marker; minimum: ` 0 ` |
-| ` name ` | ` string ` | No | The feature's name; default the type's next name (Extrude1) |
-| ` shared ` | ` string ` | No | With fit\_faces: change a named parameter used elsewhere too (parameter) or give the dimension its own value (own); enum: ` ["parameter", "own"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_feature" ` | Yes |  |  |
+| ` def ` | ` object ` | Yes | A feature definition: its type and that type's fields. model\_reference \{"feature": "\<type\>"\} gives a type's fields and an example definition. |  |
+| ` after ` | ` string ` | No | Inserted just after this feature instead of at the marker | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` fit_faces ` | ` boolean ` | No | A thread whose faces do not fit it gets them fitted in the same undo step | default: ` false ` |
+| ` index ` | ` integer ` | No | Inserted at this timeline position (the number of features before it) instead of at the marker | minimum: ` 0 ` |
+| ` name ` | ` string ` | No | The feature's name; default the type's next name (Extrude1) |  |
+| ` shared ` | ` string ` | No | With fit\_faces: change a named parameter used elsewhere too (parameter) or give the dimension its own value (own) | enum: ` ["parameter", "own"] ` |
 
 
 ### Structure: ` def `

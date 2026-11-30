@@ -14,9 +14,9 @@
 
 Delete a component with its subcomponents, placements and features. Refused for the design itself, and for a tree that supplies a body transfer recorded outside it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |  |
 
 
 ### Referenced types
@@ -64,11 +64,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` array ` of (` integer `) | Yes | The components removed, by id: it and everything inside it. |
-| ` features ` | ` array ` of (` integer `) | Yes | The features that were inside them, by id. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` array ` of (` integer `) | Yes | The components removed, by id: it and everything inside it. |  |
+| ` features ` | ` array ` of (` integer `) | Yes | The features that were inside them, by id. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` deleted `

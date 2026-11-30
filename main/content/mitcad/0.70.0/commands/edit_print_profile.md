@@ -20,20 +20,20 @@ Print profiles
 
 Changes the given fields of the design's profile (or, with library, that library's item). Result: \{\} (with library: version, path). Its reference: model\_reference \{"command": "edit\_print\_profile"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_print_profile" ` | Yes |  |
-| ` based_on ` | ` string ` \| ` object ` | No | create\_print\_profile only: the profile whose fields it starts from: a design profile's id, or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |
-| ` choose ` | ` boolean ` | No | create\_print\_profile in the design: the design (the root) chooses it in the same undo step |
-| ` id ` | ` string ` | No | create: its id (from its name, else printer\<n\> or process\<n\>, when left out); edit: the profile changed (needed: the API refuses an edit without it) |
-| ` kind ` | ` string ` | No | create\_print\_profile: what it sets (when not based on one); with library: which of the library's two items of the id; enum: ` ["printer", "process"] ` |
-| ` library ` | ` string ` | No | user or project: the command works on that library's item instead of the design's profile; enum: ` ["user", "project"] ` |
-| ` name ` | ` string ` | No | Its name (Printer \<n\> or Process \<n\> when left out on create) |
-| ` origin ` | ` object \| null ` | No | The library item it was copied from, \{library, id, version, declined\} (null: none) |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
-| ` slicer ` | ` object ` | No | A slicer's own keys by slicer id (\{"\<slicer\>": \{"\<key\>": value\}\}); a key's null removes it |
-| ` values ` | ` object ` | No | Print Printer or Print Process values by key in the key map's JSON form (layer\_height; model\_reference \{"query": "print\_keys"\}); in edit\_print\_profile a key's null removes it |
-| ` version ` | ` integer \| null ` | No | The library version it was copied at (null: none); minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_print_profile" ` | Yes |  |  |
+| ` based_on ` | ` string ` \| ` object ` | No | create\_print\_profile only: the profile whose fields it starts from: a design profile's id, or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |  |
+| ` choose ` | ` boolean ` | No | create\_print\_profile in the design: the design (the root) chooses it in the same undo step |  |
+| ` id ` | ` string ` | No | create: its id (from its name, else printer\<n\> or process\<n\>, when left out); edit: the profile changed (needed: the API refuses an edit without it) |  |
+| ` kind ` | ` string ` | No | create\_print\_profile: what it sets (when not based on one); with library: which of the library's two items of the id | enum: ` ["printer", "process"] ` |
+| ` library ` | ` string ` | No | user or project: the command works on that library's item instead of the design's profile | enum: ` ["user", "project"] ` |
+| ` name ` | ` string ` | No | Its name (Printer \<n\> or Process \<n\> when left out on create) |  |
+| ` origin ` | ` object \| null ` | No | The library item it was copied from, \{library, id, version, declined\} (null: none) |  |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
+| ` slicer ` | ` object ` | No | A slicer's own keys by slicer id (\{"\<slicer\>": \{"\<key\>": value\}\}); a key's null removes it |  |
+| ` values ` | ` object ` | No | Print Printer or Print Process values by key in the key map's JSON form (layer\_height; model\_reference \{"query": "print\_keys"\}); in edit\_print\_profile a key's null removes it |  |
+| ` version ` | ` integer \| null ` | No | The library version it was copied at (null: none) | minimum: ` 0 ` |
 
 
 ### Structure: ` based_on `

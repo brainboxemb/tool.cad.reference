@@ -14,13 +14,13 @@
 
 Make two points, two lines or two circles or arcs mirror images about a line or a sketch axis (\`line\`), or about a point (\`point\`): each pair then joined by a construction line that the point is the middle of.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The first point or curve (lines mirror their ends, circles and arcs their centres). It stays; the second moves onto its mirror image. |
-| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The second point or curve, as \`a\`. |
-| ` line ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The symmetry line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`). A point's id (or \`origin\`) instead makes the symmetry about that point. Read when \`point\` is not given. |
-| ` point ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The point the symmetry is about. When the key is given (\`null\` too), \`line\` is ignored. |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The first point or curve (lines mirror their ends, circles and arcs their centres). It stays; the second moves onto its mirror image. |  |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The second point or curve, as \`a\`. |  |
+| ` line ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The symmetry line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`). A point's id (or \`origin\`) instead makes the symmetry about that point. Read when \`point\` is not given. |  |
+| ` point ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The point the symmetry is about. When the key is given (\`null\` too), \`line\` is ignored. |  |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -217,12 +217,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.symmetry\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added: one Symmetric for two points, two for two lines, a Symmetric and an Equal for two circles or arcs; about a point, one Midpoint constraint for each pair, on a new construction line (reported in \`created\`). |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added: one Symmetric for two points, two for two lines, a Symmetric and an Equal for two circles or arcs; about a point, one Midpoint constraint for each pair, on a new construction line (reported in \`created\`). |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

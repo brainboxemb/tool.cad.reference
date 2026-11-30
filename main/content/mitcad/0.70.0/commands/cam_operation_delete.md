@@ -20,10 +20,10 @@ CAM: setups, operations and machines
 
 Deletes a CAM operation. Its reference: model\_reference \{"command": "cam\_operation\_delete"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_operation_delete" ` | Yes |  |
-| ` operation ` | ` integer ` | Yes | The operation's id; minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_operation_delete" ` | Yes |  |  |
+| ` operation ` | ` integer ` | Yes | The operation's id | minimum: ` 0 ` |
 
 
 ### Upstream examples (not replay-verified)

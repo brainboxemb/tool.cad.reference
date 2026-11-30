@@ -14,17 +14,17 @@
 
 Add a joint between two occurrences that stay where they are: its frame is a joint origin (\`at\`, default b's origin), and the joint starts with the origins coinciding as they are. An origin on a or b is kept on its face or hole there, so the joint follows it as the design changes. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence a, by id or name; it stays where it is. |
-| ` b ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence b, by id or name; it stays where it is. |
-| ` type ` | [` JointType `](#input-json-schema-type-jointtype) | Yes | The joint's type, as joint.create takes it. |
-| ` at ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | No | The joint's frame: a joint origin, as joint.create takes one. Default: b's origin. |
-| ` limits ` | [` JointLimits `](#input-json-schema-type-jointlimits) \| ` null ` | No | The limits of each value: \[min, max\] pairs, with null for a value without limits. Default: none. |
-| ` name ` | ` string \| null ` | No | The joint's name. Default: its type, \`Joint\` and the first number no joint's name has. Blank text gives the default. default: ` null ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
-| ` value ` | ` not specified ` | No | Like \`values\`: only whether it is given matters. default: ` null ` |
-| ` values ` | ` not specified ` | No | Not a value of this joint, which starts at zero: only whether \`values\` is given matters. Given, a relation type is not started from where its parts are. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence a, by id or name; it stays where it is. |  |
+| ` b ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence b, by id or name; it stays where it is. |  |
+| ` type ` | [` JointType `](#input-json-schema-type-jointtype) | Yes | The joint's type, as joint.create takes it. |  |
+| ` at ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | No | The joint's frame: a joint origin, as joint.create takes one. Default: b's origin. |  |
+| ` limits ` | [` JointLimits `](#input-json-schema-type-jointlimits) \| ` null ` | No | The limits of each value: \[min, max\] pairs, with null for a value without limits. Default: none. |  |
+| ` name ` | ` string \| null ` | No | The joint's name. Default: its type, \`Joint\` and the first number no joint's name has. Blank text gives the default. | default: ` null ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` value ` | ` not specified ` | No | Like \`values\`: only whether it is given matters. | default: ` null ` |
+| ` values ` | ` not specified ` | No | Not a value of this joint, which starts at zero: only whether \`values\` is given matters. Given, a relation type is not started from where its parts are. | default: ` null ` |
 
 
 ### Structure: ` limits `
@@ -1026,17 +1026,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` joint ` | ` integer ` | Yes | The new joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` joint ` | ` integer ` | Yes | The new joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |  |
 
 
 ### Structure: ` conflicts `
@@ -1071,12 +1071,12 @@ What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint 
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -1085,11 +1085,11 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

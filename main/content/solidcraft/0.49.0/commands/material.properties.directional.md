@@ -14,10 +14,10 @@
 
 The Young modulus of an engineering material card in one direction, in the card's own material axes. Read-only: no load case or structural solver.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |
-| ` direction ` | ` array ` of (` number `) | Yes | A direction in the card's material axes: three numbers, not all zero. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |  |
+| ` direction ` | ` array ` of (` number `) | Yes | A direction in the card's material axes: three numbers, not all zero. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` direction `
@@ -61,14 +61,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`material.properties.directional\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axes ` | [` CardAxes `](#output-json-schema-type-cardaxes) \| ` null ` | Yes | The card's material axes, when it has directional properties. |
-| ` direction ` | ` array ` of (` number `) | Yes | The direction, made a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) | Yes |  |
-| ` young_modulus_pa ` | ` number ` | Yes | The Young modulus in that direction (Pa). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axes ` | [` CardAxes `](#output-json-schema-type-cardaxes) \| ` null ` | Yes | The card's material axes, when it has directional properties. |  |
+| ` direction ` | ` array ` of (` number `) | Yes | The direction, made a unit vector. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) | Yes |  |  |
+| ` young_modulus_pa ` | ` number ` | Yes | The Young modulus in that direction (Pa). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` axes `
@@ -101,11 +101,11 @@ A card's material axes.
 
 The isotropic moduli a card's numbers imply.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bulk_pa ` | ` number ` | Yes | format: ` "double" ` |
-| ` shear_pa ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bulk_pa ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` shear_pa ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type CardValidation
@@ -114,17 +114,17 @@ The isotropic moduli a card's numbers imply.
 
 What checking a card found.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
-| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
-| ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |
-| ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
-| ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |  |
+| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |  |
+| ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |  |
+| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |  |
+| ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |  |
+| ` schema_version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |  |
+| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

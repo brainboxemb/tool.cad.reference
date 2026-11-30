@@ -20,12 +20,12 @@ View › Show of the whole design
 
 View \> Show of the whole design: shows or hides every origin, construction feature or sketch whatever their own light bulbs say; a kind left out stays as it is. Its reference: model\_reference \{"command": "set\_view\_show"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_view_show" ` | Yes |  |
-| ` construction ` | ` boolean ` | No | Construction planes, axes and points |
-| ` origins ` | ` boolean ` | No | The design's origin and the joint origins |
-| ` sketches ` | ` boolean ` | No | Sketches |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_view_show" ` | Yes |  |  |
+| ` construction ` | ` boolean ` | No | Construction planes, axes and points |  |
+| ` origins ` | ` boolean ` | No | The design's origin and the joint origins |  |
+| ` sketches ` | ` boolean ` | No | Sketches |  |
 
 
 ### Upstream examples (not replay-verified)

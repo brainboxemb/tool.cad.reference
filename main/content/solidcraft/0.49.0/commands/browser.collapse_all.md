@@ -14,10 +14,10 @@
 
 Open every row of the Browser below a row (\`browser.expand\_all\`) or close them, the row itself staying open (\`browser.collapse\_all\`). Display only: not saved with the design and not an undo step. Give \`path\` or \`component\`, not both; neither takes the whole tree.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` FoldComponent `](#input-json-schema-type-foldcomponent) | No | A component's own folders; 0 is the whole tree. |
-| ` path ` | [` FoldPath `](#input-json-schema-type-foldpath) | No | A placement and its descendants, by occurrence ids (1 to 64). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` FoldComponent `](#input-json-schema-type-foldcomponent) | No | A component's own folders; 0 is the whole tree. |  |
+| ` path ` | [` FoldPath `](#input-json-schema-type-foldpath) | No | A placement and its descendants, by occurrence ids (1 to 64). |  |
 
 
 ### Referenced types
@@ -82,13 +82,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.expand\_all\` and \`browser.collapse\_all\` return: which Browser rows start open and which closed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` closed_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start closed (Origin, Named Views, Features…), sorted. |
-| ` open ` | ` boolean ` | Yes | True after \`browser.expand\_all\`, false after \`browser.collapse\_all\`. |
-| ` open_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start open, sorted. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` closed_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start closed (Origin, Named Views, Features…), sorted. |  |
+| ` open ` | ` boolean ` | Yes | True after \`browser.expand\_all\`, false after \`browser.collapse\_all\`. |  |
+| ` open_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start open, sorted. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` closed_by_default `

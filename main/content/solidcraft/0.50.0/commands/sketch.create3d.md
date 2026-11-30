@@ -14,10 +14,10 @@
 
 Start a 3D sketch with no plane to choose: a new sketch with 3D Sketch on, opened for editing, so \`sketch.line3d\`, \`sketch.spline3d\`, \`sketch.arc3d\` and \`sketch.point3d\` draw in it at once. The sketch rests on the XY origin plane of the active component, and its curves may leave that plane. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered. default: ` null ` |
-| ` view ` | ` integer \| null ` | No | Open Model view to edit in; defaults to the focused or most recent Model view. default: ` null `; minimum: ` 1 `; maximum: ` 9007199254740992 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered. | default: ` null ` |
+| ` view ` | ` integer \| null ` | No | Open Model view to edit in; defaults to the focused or most recent Model view. | default: ` null `; minimum: ` 1 `; maximum: ` 9007199254740992 `; format: ` "uint64" ` |
 
 
 ### Exact Input JSON Schema
@@ -59,13 +59,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.create3d\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` sketching_view ` | ` integer ` | Yes | The Model view owning this sketch edit. Runtime identity, not a design feature. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketching_view ` | ` integer ` | Yes | The Model view owning this sketch edit. Runtime identity, not a design feature. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

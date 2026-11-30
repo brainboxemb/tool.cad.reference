@@ -14,16 +14,16 @@
 
 Change a constraint (a joint made with \`assembly.constraint.create\`) in place: its rule, gap, angle, facing, name or suppression. A new rule must fit the references the constraint has; the gap carries over. The change goes through joint.edit: the values start again where the parts are.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The constraint, by id or name. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | An angle rule's angle: an angle, or an expression. Needed to change to angle. |
-| ` flip ` | ` boolean \| null ` | No | True turns b over: from the new rule's way after a type change, else from how it faces now. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The constraint's new name, at most 128 characters once surrounding spaces are cut (the constraint's own name is taken whatever its length). Blank text changes nothing. default: ` null ` |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The gap: a length, or an expression the constraint follows. Default: the gap it has. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply. default: ` null ` |
-| ` suppressed ` | ` boolean \| null ` | No | Suppress the constraint (true) or bring it back (false). default: ` null ` |
-| ` type ` | [` ConstraintType `](#input-json-schema-type-constrainttype) \| ` null ` | No | The new rule, as assembly.constraint.create takes it. Default: the rule it has. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The constraint, by id or name. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | An angle rule's angle: an angle, or an expression. Needed to change to angle. |  |
+| ` flip ` | ` boolean \| null ` | No | True turns b over: from the new rule's way after a type change, else from how it faces now. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The constraint's new name, at most 128 characters once surrounding spaces are cut (the constraint's own name is taken whatever its length). Blank text changes nothing. | default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The gap: a length, or an expression the constraint follows. Default: the gap it has. |  |
+| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply. | default: ` null ` |
+| ` suppressed ` | ` boolean \| null ` | No | Suppress the constraint (true) or bring it back (false). | default: ` null ` |
+| ` type ` | [` ConstraintType `](#input-json-schema-type-constrainttype) \| ` null ` | No | The new rule, as assembly.constraint.create takes it. Default: the rule it has. |  |
 
 
 ### Structure: ` angle `
@@ -213,14 +213,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.edit\` returns: the joints that disagree with the solved placement, and those the solve could not apply. Unless \`quiet\`, also each occurrence's degrees of freedom and the occurrences fixed in place.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |
-| ` dof ` | ` array \| null ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |  |
+| ` dof ` | ` array \| null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` conflicts `
@@ -251,12 +251,12 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -265,11 +265,11 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

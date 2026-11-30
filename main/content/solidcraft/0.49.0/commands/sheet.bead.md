@@ -14,25 +14,25 @@
 
 Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet's thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face). |
-| ` depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | From the face the bead stands out of to its crown on that side, more than 0. |
-| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | Across, between the flanks' virtual sharps on the face it stands out of, more than 0. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The flanks' angle to the face, between 0 and 90 deg. Give it or \`crown\_width\`, not both. Default: 45 deg. |
-| ` base_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The inner radius of the bends at the base. Default: the rule's bend radius. |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the one sheet with a planar panel the first centreline lies on. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` crown_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The inner radius of the bends at the crown. Default: the rule's bend radius. |
-| ` crown_width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Across the crown, between the flanks' virtual sharps there: sets the angle instead. |
-| ` end_length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Along the centreline, how long each end's ramp is between its virtual sharps. Default: 3 × the depth. |
-| ` flip ` | ` boolean \| null ` | No | The bead stands out of the other face of the sheet. Default: false (out of the face the sketch is on). default: ` null ` |
-| ` margin ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How near the bead may come to edges, cut-outs, bends and other beads before the feature warns. Default: 3 × the thickness. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` shape ` | ` string \| null ` | No | The cross-section: trapezoid (the only one so far). Default: trapezoid. default: ` null ` |
-| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch holding the centrelines, by id or name: on a face of a planar panel of the sheet. Default: the active sketch, else the last one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face). |  |
+| ` depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | From the face the bead stands out of to its crown on that side, more than 0. |  |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | Across, between the flanks' virtual sharps on the face it stands out of, more than 0. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The flanks' angle to the face, between 0 and 90 deg. Give it or \`crown\_width\`, not both. Default: 45 deg. |  |
+| ` base_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The inner radius of the bends at the base. Default: the rule's bend radius. |  |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the one sheet with a planar panel the first centreline lies on. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` crown_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The inner radius of the bends at the crown. Default: the rule's bend radius. |  |
+| ` crown_width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Across the crown, between the flanks' virtual sharps there: sets the angle instead. |  |
+| ` end_length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Along the centreline, how long each end's ramp is between its virtual sharps. Default: 3 × the depth. |  |
+| ` flip ` | ` boolean \| null ` | No | The bead stands out of the other face of the sheet. Default: false (out of the face the sketch is on). | default: ` null ` |
+| ` margin ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How near the bead may come to edges, cut-outs, bends and other beads before the feature warns. Default: 3 × the thickness. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` shape ` | ` string \| null ` | No | The cross-section: trapezoid (the only one so far). Default: trapezoid. | default: ` null ` |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch holding the centrelines, by id or name: on a face of a planar panel of the sheet. Default: the active sketch, else the last one. |  |
 
 
 ### Structure: ` angle `
@@ -337,19 +337,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -385,12 +385,12 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -399,12 +399,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

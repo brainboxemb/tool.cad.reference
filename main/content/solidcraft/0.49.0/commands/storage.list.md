@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The plugins that keep data in the open design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` plugins ` | ` array ` of ([` StoredPlugin `](#output-json-schema-type-storedplugin)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` plugins ` | ` array ` of ([` StoredPlugin `](#output-json-schema-type-storedplugin)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` plugins `
@@ -63,17 +63,17 @@ Whether the plugin that keeps some data can change it here.
 
 One plugin's data in the open design, and whether that plugin can change it here.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The bytes it keeps, its main document and files together. minimum: ` 0 `; format: ` "uint64" ` |
-| ` format ` | ` integer ` | Yes | The data's format number as saved; 0 when unknown. minimum: ` 0 `; format: ` "uint32" ` |
-| ` name ` | ` string ` | Yes | The plugin's name: the installed plugin's, else the one its data records, else its id. |
-| ` plugin ` | ` string ` | Yes |  |
-| ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |
-| ` read_only ` | ` boolean ` | Yes | Whether the data is only kept, not changed, here (every status but ready and migrate). |
-| ` status ` | [` DataStatus `](#output-json-schema-type-datastatus) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` installed_version ` | ` string \| null ` | No | The installed plugin's version, when it is installed. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The bytes it keeps, its main document and files together. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` format ` | ` integer ` | Yes | The data's format number as saved; 0 when unknown. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` name ` | ` string ` | Yes | The plugin's name: the installed plugin's, else the one its data records, else its id. |  |
+| ` plugin ` | ` string ` | Yes |  |  |
+| ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |  |
+| ` read_only ` | ` boolean ` | Yes | Whether the data is only kept, not changed, here (every status but ready and migrate). |  |
+| ` status ` | [` DataStatus `](#output-json-schema-type-datastatus) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` installed_version ` | ` string \| null ` | No | The installed plugin's version, when it is installed. |  |
 
 
 ### Exact Output JSON Schema

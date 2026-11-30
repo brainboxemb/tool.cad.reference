@@ -20,18 +20,18 @@ Joints \> Commands and queries
 
 Joins two occurrences where they are; an origin sets the frame of the free motions. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_as\_built\_joint"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | The first occurrence: a path from the joint's component, uids or names |
-| ` b ` | ` string ` | Yes | The second occurrence |
-| ` cmd ` | ` "add_as_built_joint" ` | Yes |  |
-| ` kind ` | ` string ` | Yes | The joint's kind: its free motions; enum: ` ["rigid", "revolute", "slider", "cylindrical", "pin_slot", "planar", "ball"] ` |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` limits ` | ` object ` | No | The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"): \{"min", "max", "rest"\} each, all optional |
-| ` name ` | ` string ` | No | Its name |
-| ` origin ` | ` object ` | No | The frame of the free motions |
-| ` position ` | ` object ` | No | The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") |
-| ` slide_axis ` | ` string ` | No | A slider's axis in the joint's frame; default: ` "z" `; enum: ` ["x", "y", "z"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | The first occurrence: a path from the joint's component, uids or names |  |
+| ` b ` | ` string ` | Yes | The second occurrence |  |
+| ` cmd ` | ` "add_as_built_joint" ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes | The joint's kind: its free motions | enum: ` ["rigid", "revolute", "slider", "cylindrical", "pin_slot", "planar", "ball"] ` |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` limits ` | ` object ` | No | The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"): \{"min", "max", "rest"\} each, all optional |  |
+| ` name ` | ` string ` | No | Its name |  |
+| ` origin ` | ` object ` | No | The frame of the free motions |  |
+| ` position ` | ` object ` | No | The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") |  |
+| ` slide_axis ` | ` string ` | No | A slider's axis in the joint's frame | default: ` "z" `; enum: ` ["x", "y", "z"] ` |
 
 
 ### Structure: ` origin `

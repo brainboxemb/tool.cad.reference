@@ -20,12 +20,12 @@ Assembly constraints
 
 Adds a constraint set: rows that hold occurrences against each other. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_constraint\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_constraint_set" ` | Yes |  |
-| ` rows ` | ` array ` of (` object `) | Yes | minItems: ` 1 ` |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` name ` | ` string ` | No | Its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_constraint_set" ` | Yes |  |  |
+| ` rows ` | ` array ` of (` object `) | Yes |  | minItems: ` 1 ` |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` name ` | ` string ` | No | Its name |  |
 
 
 ### Structure: ` rows `

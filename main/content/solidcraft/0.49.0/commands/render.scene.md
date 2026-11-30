@@ -33,13 +33,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.scene\` returns: the product scene, without modelling overlays or mesh data.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of ([` SceneBody `](#output-json-schema-type-scenebody)) | Yes |  |
-| ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) \| ` null ` | Yes | The bounds of every body, or \`null\` when there is none. |
-| ` overlays ` | ` boolean ` | Yes | Always false: modelling overlays (sketches, planes, handles) are never in the scene. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of ([` SceneBody `](#output-json-schema-type-scenebody)) | Yes |  |  |
+| ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) \| ` null ` | Yes | The bounds of every body, or \`null\` when there is none. |  |
+| ` overlays ` | ` boolean ` | Yes | Always false: modelling overlays (sketches, planes, handles) are never in the scene. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -63,11 +63,11 @@ What \`render.scene\` returns: the product scene, without modelling overlays or 
 
 An axis-aligned box, in world millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SceneBody
@@ -76,17 +76,17 @@ An axis-aligned box, in world millimetres.
 
 One body the renderer would draw.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) | Yes |  |
-| ` color ` | ` array ` of (` integer `) | Yes | Its colour, \[r, g, b\] from 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` face_appearances ` | ` integer ` | Yes | How many of its faces have an appearance of their own. minimum: ` 0 `; format: ` "uint" ` |
-| ` name ` | ` string ` | Yes | Its name: \`body\_name\` in those commands. |
-| ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid. format: ` "double" ` |
-| ` ordinal ` | ` integer ` | Yes | Its place in the capture order: \`body\_index\` in the surface and optics commands. minimum: ` 0 `; format: ` "uint" ` |
-| ` stable_target ` | ` not specified ` | Yes | The stable definition, feature, component or occurrence target the saved bindings use for it, or \`null\` when it has none. |
-| ` triangles ` | ` integer ` | Yes | How many triangles its render mesh has. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) | Yes |  |  |
+| ` color ` | ` array ` of (` integer `) | Yes | Its colour, \[r, g, b\] from 0 to 255. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` face_appearances ` | ` integer ` | Yes | How many of its faces have an appearance of their own. | minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string ` | Yes | Its name: \`body\_name\` in those commands. |  |
+| ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid. | format: ` "double" ` |
+| ` ordinal ` | ` integer ` | Yes | Its place in the capture order: \`body\_index\` in the surface and optics commands. | minimum: ` 0 `; format: ` "uint" ` |
+| ` stable_target ` | ` not specified ` | Yes | The stable definition, feature, component or occurrence target the saved bindings use for it, or \`null\` when it has none. |  |
+| ` triangles ` | ` integer ` | Yes | How many triangles its render mesh has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

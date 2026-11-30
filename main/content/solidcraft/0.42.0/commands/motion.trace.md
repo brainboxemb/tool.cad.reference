@@ -14,16 +14,16 @@
 
 Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` number \| string ` \| ` array ` of (` integer `) | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
-| ` point ` | ` array ` of (` number `) \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
-| ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion starts at. |
-| ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | No | The joint to drive, with \`from\` and \`to\`. |
-| ` samples ` | ` number ` | No | How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study's steps + 1, or 100 for a joint. minimum: ` 2 `; maximum: ` 500.0 ` |
-| ` study ` | ` number \| string ` | No | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` to ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion ends at. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` number \| string ` \| ` array ` of (` integer `) | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |  |
+| ` point ` | ` array ` of (` number `) \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |  |
+| ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion starts at. |  |
+| ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | No | The joint to drive, with \`from\` and \`to\`. |  |
+| ` samples ` | ` number ` | No | How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study's steps + 1, or 100 for a joint. | minimum: ` 2 `; maximum: ` 500.0 ` |
+| ` study ` | ` number \| string ` | No | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |  |
+| ` to ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion ends at. |  |
 
 
 ### Structure: ` occurrence `
@@ -191,15 +191,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.trace\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` string ` | Yes | The traced occurrence, by name ("root" for the root). |
-| ` points ` | ` array ` of (` array ` of (` number `)) | Yes | The point's world positions, one per sample, in mm. |
-| ` samples ` | ` integer ` | Yes | How many samples were taken. minimum: ` 0 `; format: ` "uint" ` |
-| ` stopped_at ` | ` integer \| null ` | Yes | The sample where the motion stopped short, or \`null\`: the trace ends there. minimum: ` 0 `; format: ` "uint" ` |
-| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |
-| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped the joints, or \`null\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` string ` | Yes | The traced occurrence, by name ("root" for the root). |  |
+| ` points ` | ` array ` of (` array ` of (` number `)) | Yes | The point's world positions, one per sample, in mm. |  |
+| ` samples ` | ` integer ` | Yes | How many samples were taken. | minimum: ` 0 `; format: ` "uint" ` |
+| ` stopped_at ` | ` integer \| null ` | Yes | The sample where the motion stopped short, or \`null\`: the trace ends there. | minimum: ` 0 `; format: ` "uint" ` |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |  |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped the joints, or \`null\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -229,11 +229,11 @@ What \`motion.trace\` returns.
 
 Where contact stopped the joints: two parts touched.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | The two parts, by name. |
-| ` b ` | ` string ` | Yes |  |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | The two parts, by name. |  |
+| ` b ` | ` string ` | Yes |  |  |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. | format: ` "double" ` |
 
 
 #### Output JSON Schema type LoopStop
@@ -242,10 +242,10 @@ Where contact stopped the joints: two parts touched.
 
 Where a closed loop of joints could no longer close.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
-| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. | format: ` "double" ` |
+| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |  |
 
 
 ### Exact Output JSON Schema

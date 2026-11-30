@@ -20,11 +20,11 @@ Measurement objects
 
 Sets a measurement's colour. Its reference: model\_reference \{"command": "set\_measurement\_color"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_measurement_color" ` | Yes |  |
-| ` color ` | ` string ` | Yes | #rrggbb, or auto (the automatic colour) |
-| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_measurement_color" ` | Yes |  |  |
+| ` color ` | ` string ` | Yes | #rrggbb, or auto (the automatic colour) |  |
+| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,13 +20,13 @@ Motion studies and contact sets
 
 Renames a motion study, changes its steps or replaces its keys. Result: name. Its reference: model\_reference \{"command": "edit\_motion\_study"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_motion_study" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The motion study by its name |
-| ` keys ` | ` array ` of (` object `) | No | Its keys, replacing all |
-| ` new_name ` | ` string ` | No | Its new name |
-| ` steps ` | ` integer ` | No | Its number of steps; minimum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_motion_study" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The motion study by its name |  |
+| ` keys ` | ` array ` of (` object `) | No | Its keys, replacing all |  |
+| ` new_name ` | ` string ` | No | Its new name |  |
+| ` steps ` | ` integer ` | No | Its number of steps | minimum: ` 1 ` |
 
 
 ### Structure: ` keys `

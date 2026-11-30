@@ -14,9 +14,9 @@
 
 Keep the Section Analysis on show as a named one of the design (\`inspect.section.save\`). One undo step. A saved section of the same name is replaced.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The name, 1 to 128 characters once surrounding spaces are cut. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The name, 1 to 128 characters once surrounding spaces are cut. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,12 +46,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.section.save\` and \`inspect.section.rename\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` planes ` | ` integer ` | Yes | How many planes it holds, hidden ones included. minimum: ` 0 `; format: ` "uint" ` |
-| ` section ` | ` string ` | Yes | The name the section is kept under. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` planes ` | ` integer ` | Yes | How many planes it holds, hidden ones included. | minimum: ` 0 `; format: ` "uint" ` |
+| ` section ` | ` string ` | Yes | The name the section is kept under. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `

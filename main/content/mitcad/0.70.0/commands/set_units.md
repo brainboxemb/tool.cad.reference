@@ -20,10 +20,10 @@ Commands \> Timeline and parameters
 
 Sets the design's length unit. Result: changed (the parameters whose values changed). Its reference: model\_reference \{"command": "set\_units"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_units" ` | Yes |  |
-| ` length ` | ` string ` | Yes | A length unit: mm, cm, m, in, ft; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_units" ` | Yes |  |  |
+| ` length ` | ` string ` | Yes | A length unit: mm, cm, m, in, ft | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

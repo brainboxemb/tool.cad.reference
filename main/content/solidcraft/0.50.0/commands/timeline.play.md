@@ -14,9 +14,9 @@ Play History
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` PlaybackAction `](#input-json-schema-type-playbackaction) | No | Omit to toggle; explicit play/stop requests are idempotent. default: ` "toggle" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` PlaybackAction `](#input-json-schema-type-playbackaction) | No | Omit to toggle; explicit play/stop requests are idempotent. | default: ` "toggle" ` |
 
 
 ### Referenced types
@@ -61,10 +61,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` PlaybackAction `](#output-json-schema-type-playbackaction) | Yes | Validated display request. A connected UI applies it; a headless engine has no clock. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` PlaybackAction `](#output-json-schema-type-playbackaction) | Yes | Validated display request. A connected UI applies it; a headless engine has no clock. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Referenced types

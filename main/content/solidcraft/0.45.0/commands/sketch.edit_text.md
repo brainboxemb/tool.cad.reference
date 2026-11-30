@@ -14,26 +14,26 @@
 
 Change texts: one by \`link\` (or \`entity\`, one of its curves) with the keys to change, or several at once by \`edits\`, the design rebuilt once, all or nothing. What is left out stays; a number replaces an expression, and so does moving the text. With \`edits\`, the other keys of the call (but \`live\`) are not read.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` align ` | ` string ` | No | The lines against \`at\`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]\|[Cc][Ee][Nn][Tt][Ee][Rr]\|[Cc][Ee][Nn][Tt][Rr][Ee]\|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" ` |
-| ` angle ` | ` number ` \| ` string ` | No | The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a \`path\`. |
-| ` at ` | ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| [` Point2 `](#input-json-schema-type-point2) | No | The baseline start, \[x, y\] in mm, or \{x, y\}; in \`\[x, y\]\` each is a number or an expression over the design's parameters as a string (\`"plate\_width / 2"\`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a \`path\`. |
-| ` bold ` | ` boolean ` | No | An installed family's bold face. Default: false. When editing, kept when left out. |
-| ` edits ` | ` array ` of ([` TextEdit `](#input-json-schema-type-textedit)) | No | Several texts changed together: each is \`link\` or \`entity\` with the keys to change. minItems: ` 1 `; maxItems: ` 1000 ` |
-| ` entity ` | ` string ` | No | One of the text's curves, by id, when there is no \`link\`. |
-| ` font ` | ` string ` | No | An installed font's family or full name, or a .ttf or .otf file path (\`~\` and \`%VAR%\` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out. |
-| ` height ` | ` number ` \| ` string ` | No | The capital height in mm (above 0, below 100 000), a number or an expression over the design's parameters. Default: 5. When editing, kept when left out. |
-| ` italic ` | ` boolean ` | No | An installed family's italic face (without one, the text is slanted). Default: false. When editing, kept when left out. |
-| ` letter_spacing ` | ` number ` | No | Extra space between letters, in mm. Default: 0. When editing, kept when left out. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` line_spacing ` | ` number ` | No | The line distance as a multiple of the font's (above 0). Default: 1. When editing, kept when left out. exclusiveMinimum: ` 0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` link ` | ` string ` | No | The text's link id (the \`link\` the text's reply names). |
-| ` live ` | ` boolean ` | No | One frame of an interactive change: the sketch is solved and shown, the features after it stay as they were until \`sketch.drag\_end\`. A call with \`live: true\` is not checked against this schema yet. |
-| ` path ` | ` string ` | No | A curve id of the sketch the baseline follows; empty: none. \`at\` and \`angle\` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out. |
-| ` reverse ` | ` boolean ` | No | Run the text the other way along its \`path\`. Default: false. When editing, kept when left out. |
-| ` sketch ` | ` integer \| string ` | No | Only for the reply's \`created\`, which compares this sketch (default: the one being edited); the text always goes into the sketch being edited. |
-| ` text ` | ` string ` | No | The words, at most 4096 characters, \`\\n\` breaking lines; not blank. Not with \`text\_expression\`. When editing, kept when left out. maxLength: ` 1000 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` text_expression ` | ` string ` | No | The words built from text parameters (\`parameters.add\` with unit text), number parameters and quoted texts joined by \`+\` (\`"Label + '-L'"\`, \`"'W' + Width"\`; \`number(Width, 2)\` is a number with 2 decimals). The text keeps it and follows the parameters; the reply's \`exprs\` returns it as \`text\`. Not with \`text\`. When editing, typed words replace it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` align ` | ` string ` | No | The lines against \`at\`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. | pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]\|[Cc][Ee][Nn][Tt][Ee][Rr]\|[Cc][Ee][Nn][Tt][Rr][Ee]\|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" ` |
+| ` angle ` | ` number ` \| ` string ` | No | The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a \`path\`. |  |
+| ` at ` | ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| [` Point2 `](#input-json-schema-type-point2) | No | The baseline start, \[x, y\] in mm, or \{x, y\}; in \`\[x, y\]\` each is a number or an expression over the design's parameters as a string (\`"plate\_width / 2"\`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a \`path\`. |  |
+| ` bold ` | ` boolean ` | No | An installed family's bold face. Default: false. When editing, kept when left out. |  |
+| ` edits ` | ` array ` of ([` TextEdit `](#input-json-schema-type-textedit)) | No | Several texts changed together: each is \`link\` or \`entity\` with the keys to change. | minItems: ` 1 `; maxItems: ` 1000 ` |
+| ` entity ` | ` string ` | No | One of the text's curves, by id, when there is no \`link\`. |  |
+| ` font ` | ` string ` | No | An installed font's family or full name, or a .ttf or .otf file path (\`~\` and \`%VAR%\` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out. |  |
+| ` height ` | ` number ` \| ` string ` | No | The capital height in mm (above 0, below 100 000), a number or an expression over the design's parameters. Default: 5. When editing, kept when left out. |  |
+| ` italic ` | ` boolean ` | No | An installed family's italic face (without one, the text is slanted). Default: false. When editing, kept when left out. |  |
+| ` letter_spacing ` | ` number ` | No | Extra space between letters, in mm. Default: 0. When editing, kept when left out. | exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` line_spacing ` | ` number ` | No | The line distance as a multiple of the font's (above 0). Default: 1. When editing, kept when left out. | exclusiveMinimum: ` 0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` link ` | ` string ` | No | The text's link id (the \`link\` the text's reply names). |  |
+| ` live ` | ` boolean ` | No | One frame of an interactive change: the sketch is solved and shown, the features after it stay as they were until \`sketch.drag\_end\`. A call with \`live: true\` is not checked against this schema yet. |  |
+| ` path ` | ` string ` | No | A curve id of the sketch the baseline follows; empty: none. \`at\` and \`angle\` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out. |  |
+| ` reverse ` | ` boolean ` | No | Run the text the other way along its \`path\`. Default: false. When editing, kept when left out. |  |
+| ` sketch ` | ` integer \| string ` | No | Only for the reply's \`created\`, which compares this sketch (default: the one being edited); the text always goes into the sketch being edited. |  |
+| ` text ` | ` string ` | No | The words, at most 4096 characters, \`\\n\` breaking lines; not blank. Not with \`text\_expression\`. When editing, kept when left out. | maxLength: ` 1000 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` text_expression ` | ` string ` | No | The words built from text parameters (\`parameters.add\` with unit text), number parameters and quoted texts joined by \`+\` (\`"Label + '-L'"\`, \`"'W' + Width"\`; \`number(Width, 2)\` is a number with 2 decimals). The text keeps it and follows the parameters; the reply's \`exprs\` returns it as \`text\`. Not with \`text\`. When editing, typed words replace it. |  |
 
 
 ### Structure: ` angle `
@@ -85,23 +85,23 @@ A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
 One text's change: the text by \`link\` or \`entity\`, and the keys to change; the rest is kept.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` align ` | ` string ` | No | The lines against \`at\`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]\|[Cc][Ee][Nn][Tt][Ee][Rr]\|[Cc][Ee][Nn][Tt][Rr][Ee]\|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" ` |
-| ` angle ` | ` number ` \| ` string ` | No | The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a \`path\`. |
-| ` at ` | ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| [` Point2 `](#input-json-schema-type-point2) | No | The baseline start, \[x, y\] in mm, or \{x, y\}; in \`\[x, y\]\` each is a number or an expression over the design's parameters as a string (\`"plate\_width / 2"\`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a \`path\`. |
-| ` bold ` | ` boolean ` | No | An installed family's bold face. Default: false. When editing, kept when left out. |
-| ` entity ` | ` string ` | No | One of the text's curves, by id, when there is no \`link\`. |
-| ` font ` | ` string ` | No | An installed font's family or full name, or a .ttf or .otf file path (\`~\` and \`%VAR%\` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out. |
-| ` height ` | ` number ` \| ` string ` | No | The capital height in mm (above 0, below 100 000), a number or an expression over the design's parameters. Default: 5. When editing, kept when left out. |
-| ` italic ` | ` boolean ` | No | An installed family's italic face (without one, the text is slanted). Default: false. When editing, kept when left out. |
-| ` letter_spacing ` | ` number ` | No | Extra space between letters, in mm. Default: 0. When editing, kept when left out. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` line_spacing ` | ` number ` | No | The line distance as a multiple of the font's (above 0). Default: 1. When editing, kept when left out. exclusiveMinimum: ` 0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` link ` | ` string ` | No | The text's link id (the \`link\` the text's reply names). |
-| ` path ` | ` string ` | No | A curve id of the sketch the baseline follows; empty: none. \`at\` and \`angle\` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out. |
-| ` reverse ` | ` boolean ` | No | Run the text the other way along its \`path\`. Default: false. When editing, kept when left out. |
-| ` text ` | ` string ` | No | The words, at most 4096 characters, \`\\n\` breaking lines; not blank. Not with \`text\_expression\`. When editing, kept when left out. maxLength: ` 1000 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` text_expression ` | ` string ` | No | The words built from text parameters (\`parameters.add\` with unit text), number parameters and quoted texts joined by \`+\` (\`"Label + '-L'"\`, \`"'W' + Width"\`; \`number(Width, 2)\` is a number with 2 decimals). The text keeps it and follows the parameters; the reply's \`exprs\` returns it as \`text\`. Not with \`text\`. When editing, typed words replace it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` align ` | ` string ` | No | The lines against \`at\`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. | pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]\|[Cc][Ee][Nn][Tt][Ee][Rr]\|[Cc][Ee][Nn][Tt][Rr][Ee]\|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" ` |
+| ` angle ` | ` number ` \| ` string ` | No | The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a \`path\`. |  |
+| ` at ` | ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| [` Point2 `](#input-json-schema-type-point2) | No | The baseline start, \[x, y\] in mm, or \{x, y\}; in \`\[x, y\]\` each is a number or an expression over the design's parameters as a string (\`"plate\_width / 2"\`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a \`path\`. |  |
+| ` bold ` | ` boolean ` | No | An installed family's bold face. Default: false. When editing, kept when left out. |  |
+| ` entity ` | ` string ` | No | One of the text's curves, by id, when there is no \`link\`. |  |
+| ` font ` | ` string ` | No | An installed font's family or full name, or a .ttf or .otf file path (\`~\` and \`%VAR%\` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out. |  |
+| ` height ` | ` number ` \| ` string ` | No | The capital height in mm (above 0, below 100 000), a number or an expression over the design's parameters. Default: 5. When editing, kept when left out. |  |
+| ` italic ` | ` boolean ` | No | An installed family's italic face (without one, the text is slanted). Default: false. When editing, kept when left out. |  |
+| ` letter_spacing ` | ` number ` | No | Extra space between letters, in mm. Default: 0. When editing, kept when left out. | exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` line_spacing ` | ` number ` | No | The line distance as a multiple of the font's (above 0). Default: 1. When editing, kept when left out. | exclusiveMinimum: ` 0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` link ` | ` string ` | No | The text's link id (the \`link\` the text's reply names). |  |
+| ` path ` | ` string ` | No | A curve id of the sketch the baseline follows; empty: none. \`at\` and \`angle\` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out. |  |
+| ` reverse ` | ` boolean ` | No | Run the text the other way along its \`path\`. Default: false. When editing, kept when left out. |  |
+| ` text ` | ` string ` | No | The words, at most 4096 characters, \`\\n\` breaking lines; not blank. Not with \`text\_expression\`. When editing, kept when left out. | maxLength: ` 1000 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` text_expression ` | ` string ` | No | The words built from text parameters (\`parameters.add\` with unit text), number parameters and quoted texts joined by \`+\` (\`"Label + '-L'"\`, \`"'W' + Width"\`; \`number(Width, 2)\` is a number with 2 decimals). The text keeps it and follows the parameters; the reply's \`exprs\` returns it as \`text\`. Not with \`text\`. When editing, typed words replace it. |  |
 
 
 ### Exact Input JSON Schema
@@ -450,12 +450,12 @@ What \`sketch.edit\_text\` returns: one text's result, or each edit's.
 
 One text made or changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of its curves. |
-| ` guide ` | ` string \| null ` | Yes | The curve the text follows that became construction, a guide the letters stand on; null when none did. |
-| ` link ` | ` string ` | Yes | The text's link id. |
-| ` exprs ` | [` TextExpressions `](#output-json-schema-type-textexpressions) \| ` null ` | No | The expressions the text keeps; absent when it keeps none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of its curves. |  |
+| ` guide ` | ` string \| null ` | Yes | The curve the text follows that became construction, a guide the letters stand on; null when none did. |  |
+| ` link ` | ` string ` | Yes | The text's link id. |  |
+| ` exprs ` | [` TextExpressions `](#output-json-schema-type-textexpressions) \| ` null ` | No | The expressions the text keeps; absent when it keeps none. |  |
 
 
 #### Output JSON Schema type TextEditsResult
@@ -464,11 +464,11 @@ One text made or changed.
 
 What \`sketch.edit\_text\` returns for \`edits\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edits ` | ` array ` of ([` TextChange `](#output-json-schema-type-textchange)) | Yes | Each edit's result, in order. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edits ` | ` array ` of ([` TextChange `](#output-json-schema-type-textchange)) | Yes | Each edit's result, in order. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type TextExpressions
@@ -477,13 +477,13 @@ What \`sketch.edit\_text\` returns for \`edits\`.
 
 The expressions behind a text's numbers and words.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle ` | ` string \| null ` | No | The angle. |
-| ` height ` | ` string \| null ` | No | The height. |
-| ` text ` | ` string \| null ` | No | The words (\`text\_expression\`). |
-| ` x ` | ` string \| null ` | No | \`at\`'s x. |
-| ` y ` | ` string \| null ` | No | \`at\`'s y. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle ` | ` string \| null ` | No | The angle. |  |
+| ` height ` | ` string \| null ` | No | The height. |  |
+| ` text ` | ` string \| null ` | No | The words (\`text\_expression\`). |  |
+| ` x ` | ` string \| null ` | No | \`at\`'s x. |  |
+| ` y ` | ` string \| null ` | No | \`at\`'s y. |  |
 
 
 #### Output JSON Schema type TextResult
@@ -492,14 +492,14 @@ The expressions behind a text's numbers and words.
 
 What \`sketch.text\` returns, and \`sketch.edit\_text\` for one text.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of its curves. |
-| ` guide ` | ` string \| null ` | Yes | The curve the text follows that became construction, a guide the letters stand on; null when none did. |
-| ` link ` | ` string ` | Yes | The text's link id. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` exprs ` | [` TextExpressions `](#output-json-schema-type-textexpressions) \| ` null ` | No | The expressions the text keeps; absent when it keeps none. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of its curves. |  |
+| ` guide ` | ` string \| null ` | Yes | The curve the text follows that became construction, a guide the letters stand on; null when none did. |  |
+| ` link ` | ` string ` | Yes | The text's link id. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` exprs ` | [` TextExpressions `](#output-json-schema-type-textexpressions) \| ` null ` | No | The expressions the text keeps; absent when it keeps none. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Exact Output JSON Schema

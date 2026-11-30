@@ -20,11 +20,11 @@ Commands \> Analyses
 
 Shows an analysis (hiding the others) or hides it. Its reference: model\_reference \{"command": "set\_analysis\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_analysis_visible" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The analysis by its name; minLength: ` 1 ` |
-| ` visible ` | ` boolean ` | Yes | Shown or hidden |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_analysis_visible" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The analysis by its name | minLength: ` 1 ` |
+| ` visible ` | ` boolean ` | Yes | Shown or hidden |  |
 
 
 ### Upstream examples (not replay-verified)

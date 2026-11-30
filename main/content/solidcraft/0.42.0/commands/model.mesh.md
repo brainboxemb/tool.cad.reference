@@ -14,10 +14,10 @@
 
 Read a body's evaluated triangle mesh in its owning component's coordinates (millimetres).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` tolerance ` | ` number ` | No | Chord tolerance in mm. Default: 0.05; must be finite and positive. default: ` 0.05 `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` tolerance ` | ` number ` | No | Chord tolerance in mm. Default: 0.05; must be finite and positive. | default: ` 0.05 `; format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -50,14 +50,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` component ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` frame ` | ` string ` | Yes |  |
-| ` positions ` | ` array ` of (` array ` of (` number `)) | Yes |  |
-| ` triangles ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` component ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` frame ` | ` string ` | Yes |  |  |
+| ` positions ` | ` array ` of (` array ` of (` number `)) | Yes |  |  |
+| ` triangles ` | ` array ` of (` array ` of (` integer `)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `

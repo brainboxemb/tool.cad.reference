@@ -20,13 +20,13 @@ Sketch commands
 
 Offsets a chain of joined curves, or a closed curve, to its right (a closed curve: positive is out). Its reference: model\_reference \{"command": "sketch.offset"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.offset" ` | Yes |  |
-| ` curves ` | ` array ` of (` string `) | Yes | The chain (c\<n\>) |
-| ` distance ` | ` number \| string ` | Yes | The distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` corners ` | ` string ` | No | The outer corners; default: ` "sharp" `; enum: ` ["sharp", "round"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.offset" ` | Yes |  |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The chain (c\<n\>) |  |
+| ` distance ` | ` number \| string ` | Yes | The distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` corners ` | ` string ` | No | The outer corners | default: ` "sharp" `; enum: ` ["sharp", "round"] ` |
 
 
 ### Structure: ` curves `

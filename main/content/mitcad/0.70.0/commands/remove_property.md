@@ -20,12 +20,12 @@ Properties
 
 Removes a stored property; an occurrence's component value shows again. Its reference: model\_reference \{"command": "remove\_property"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "remove_property" ` | Yes |  |
-| ` key ` | ` string ` | Yes | The key |
-| ` owner ` | ` string ` | Yes | The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0); minLength: ` 1 ` |
-| ` set ` | ` string ` | Yes | The property set |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "remove_property" ` | Yes |  |  |
+| ` key ` | ` string ` | Yes | The key |  |
+| ` owner ` | ` string ` | Yes | The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0) | minLength: ` 1 ` |
+| ` set ` | ` string ` | Yes | The property set |  |
 
 
 ### Upstream examples (not replay-verified)

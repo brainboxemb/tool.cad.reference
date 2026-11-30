@@ -20,11 +20,11 @@ Filament changes at print heights
 
 Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model\_reference \{"command": "set\_filament\_changes"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changes ` | ` array ` of (` object `) | Yes | The whole schedule; \[\] takes it away |
-| ` cmd ` | ` "set_filament_changes" ` | Yes |  |
-| ` plate ` | ` string ` | No | A print plate by id or name; the design's own schedule when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changes ` | ` array ` of (` object `) | Yes | The whole schedule; \[\] takes it away |  |
+| ` cmd ` | ` "set_filament_changes" ` | Yes |  |  |
+| ` plate ` | ` string ` | No | A print plate by id or name; the design's own schedule when left out |  |
 
 
 ### Structure: ` changes `

@@ -14,11 +14,11 @@
 
 Paste what was copied into a sketch, with its constraints and dimensions, in one undo step. The pasted geometry is selected. Without \`at\` or \`translate\`, it goes a step away from the original in its own sketch (further each time), and at the same coordinates in another.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | The sketch point the copy's centre goes to. Takes the place of \`translate\`. |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch to paste into (default: the one being edited). |
-| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | How far to move the copy from where it was (mm). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | The sketch point the copy's centre goes to. Takes the place of \`translate\`. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch to paste into (default: the one being edited). |  |
+| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | How far to move the copy from where it was (mm). |  |
 
 
 ### Structure: ` sketch `
@@ -129,14 +129,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.paste\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The new constraints' and dimensions' ids. |
-| ` curves ` | ` array ` of (` string `) | Yes | The new curves' ids. |
-| ` points ` | ` array ` of (` string `) | Yes | The new lone points' ids. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` translate ` | ` array ` of (` number `) | Yes | How far the copy was moved from where it was (mm). minItems: ` 2 `; maxItems: ` 2 ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The new constraints' and dimensions' ids. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The new curves' ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | The new lone points' ids. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` translate ` | ` array ` of (` number `) | Yes | How far the copy was moved from where it was (mm). | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

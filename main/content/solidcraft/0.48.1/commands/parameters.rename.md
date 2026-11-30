@@ -14,10 +14,10 @@
 
 Rename a parameter, a user parameter or a feature's named input. The expressions, feature inputs and dimensions that use it follow. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The parameter, by name. minLength: ` 1 ` |
-| ` new_name ` | ` string ` | Yes | Its new name, as for a new parameter. Spaces at either end are dropped. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The parameter, by name. | minLength: ` 1 ` |
+| ` new_name ` | ` string ` | Yes | Its new name, as for a new parameter. Spaces at either end are dropped. |  |
 
 
 ### Exact Input JSON Schema
@@ -53,13 +53,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.rename\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | ` string ` | Yes | The old name. |
-| ` references_updated ` | ` integer ` | Yes | How many expressions, feature inputs and dimensions were changed to use the new name. minimum: ` 0 `; format: ` "uint" ` |
-| ` to ` | ` string ` | Yes | The new name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | ` string ` | Yes | The old name. |  |
+| ` references_updated ` | ` integer ` | Yes | How many expressions, feature inputs and dimensions were changed to use the new name. | minimum: ` 0 `; format: ` "uint" ` |
+| ` to ` | ` string ` | Yes | The new name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

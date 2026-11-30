@@ -14,11 +14,11 @@
 
 Remove one body's surface binding from a render setup, in one undo step. The design's geometry, and any render device, aren't needed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` target ` | ` object ` | Yes | A body, by the identity a render setup keeps for it, as the setup's \`surfaces\` or \`optics\` list gives it. A component and its occurrence path are both 0 and empty for a body outside components. |
-| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` target ` | ` object ` | Yes | A body, by the identity a render setup keeps for it, as the setup's \`surfaces\` or \`optics\` list gives it. A component and its occurrence path are both 0 and empty for a body outside components. |  |
+| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -132,13 +132,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.surface.bind\` and \`render.library.surface.unbind\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` geometry_and_physical_materials_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and physical materials don't change. |
-| ` mapping_space ` | ` string ` | Yes | Always \`definition\_local\_mm\`: the maps are placed in the body's own millimetres. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` geometry_and_physical_materials_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and physical materials don't change. |  |
+| ` mapping_space ` | ` string ` | Yes | Always \`definition\_local\_mm\`: the maps are placed in the body's own millimetres. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

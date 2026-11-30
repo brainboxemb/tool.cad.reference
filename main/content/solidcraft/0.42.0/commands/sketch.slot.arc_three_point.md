@@ -14,13 +14,13 @@
 
 Draw a slot along an arc through three points on its centre arc. Returns \`centre\_arc\`: the construction arc along the slot's middle.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's end, \[x, y\] in mm. |
-| ` start ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's start, \[x, y\] in mm. |
-| ` through ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point the centre arc passes through, \[x, y\] in mm. |
-| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The slot's width, in mm. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's end, \[x, y\] in mm. |  |
+| ` start ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's start, \[x, y\] in mm. |  |
+| ` through ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point the centre arc passes through, \[x, y\] in mm. |  |
+| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The slot's width, in mm. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -165,15 +165,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |  |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

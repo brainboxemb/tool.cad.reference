@@ -20,10 +20,10 @@ Moving features into components
 
 Allows components beside modelled bodies in the root (a hybrid assembly) without asking again, or asks again. Its reference: model\_reference \{"command": "set\_hybrid\_assembly"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_hybrid_assembly" ` | Yes |  |
-| ` allowed ` | ` boolean ` | No | Allowed; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_hybrid_assembly" ` | Yes |  |  |
+| ` allowed ` | ` boolean ` | No | Allowed | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

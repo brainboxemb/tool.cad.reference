@@ -14,21 +14,21 @@
 
 Drive one value of a joint from \`from\` toward \`to\` on a copy of the design, and stop at the first contact between the parts checked (bisected to \`refine\`), where a closed loop can't close, or at a limit. Closed loops follow; contact sets don't stop it. The design is not changed unless \`apply\` is true.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | Yes | Where the sweep starts. |
-| ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | Yes |  |
-| ` to ` | [` JointValue `](#input-json-schema-type-jointvalue) | Yes | Where the sweep heads. |
-| ` against ` | ` array \| null ` | No | The parts that stay: each of \`occurrences\` is checked only against these. |
-| ` apply ` | ` boolean \| null ` | No | Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: ` null ` |
-| ` budget_s ` | ` number \| null ` | No | Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, \`stopped\_by\` \`budget\`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: ` null `; maximum: ` 86400.0 `; exclusiveMinimum: ` 0 ` |
-| ` contact_sets ` | ` boolean \| null ` | No | Check the pairs of the design's contact sets instead (not with \`occurrences\`). default: ` null ` |
-| ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each an occurrence's id or name; a pair of bodies is left out when one is under \`a\` and the other under \`b\`. Default: none. |
-| ` index ` | ` integer \| null ` | No | Which value (0 for a revolute's angle). Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrences ` | ` array ` of ([` PartRef `](#input-json-schema-type-partref)) | No | The parts checked against each other. Default: every occurrence. |
-| ` refine ` | ` number \| null ` | No | mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: ` null `; maximum: ` 1000.0 `; exclusiveMinimum: ` 0 ` |
-| ` report_gaps ` | ` boolean \| null ` | No | Report the nearest gap at every sample, and the nearest each part came to another (\`min\_gap\`). Default: false. default: ` null ` |
-| ` step ` | ` number \| null ` | No | Between samples, in the value's unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: ` null `; maximum: ` 1000000000.0 `; exclusiveMinimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | Yes | Where the sweep starts. |  |
+| ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | Yes |  |  |
+| ` to ` | [` JointValue `](#input-json-schema-type-jointvalue) | Yes | Where the sweep heads. |  |
+| ` against ` | ` array \| null ` | No | The parts that stay: each of \`occurrences\` is checked only against these. |  |
+| ` apply ` | ` boolean \| null ` | No | Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. | default: ` null ` |
+| ` budget_s ` | ` number \| null ` | No | Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, \`stopped\_by\` \`budget\`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. | default: ` null `; maximum: ` 86400.0 `; exclusiveMinimum: ` 0 ` |
+| ` contact_sets ` | ` boolean \| null ` | No | Check the pairs of the design's contact sets instead (not with \`occurrences\`). | default: ` null ` |
+| ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each an occurrence's id or name; a pair of bodies is left out when one is under \`a\` and the other under \`b\`. Default: none. |  |
+| ` index ` | ` integer \| null ` | No | Which value (0 for a revolute's angle). Default: 0. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrences ` | ` array ` of ([` PartRef `](#input-json-schema-type-partref)) | No | The parts checked against each other. Default: every occurrence. |  |
+| ` refine ` | ` number \| null ` | No | mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. | default: ` null `; maximum: ` 1000.0 `; exclusiveMinimum: ` 0 ` |
+| ` report_gaps ` | ` boolean \| null ` | No | Report the nearest gap at every sample, and the nearest each part came to another (\`min\_gap\`). Default: false. | default: ` null ` |
+| ` step ` | ` number \| null ` | No | Between samples, in the value's unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. | default: ` null `; maximum: ` 1000000000.0 `; exclusiveMinimum: ` 0 ` |
 
 
 ### Structure: ` against `
@@ -224,30 +224,30 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.sweep\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` applied ` | ` boolean ` | Yes | Whether the design was left where the sweep stopped (\`apply\`, and it moved). |
-| ` budget_exceeded ` | ` boolean ` | Yes | Whether a budget ran out before the sweep was done. |
-| ` budget_ran_out ` | ` string \| null ` | Yes | Which: \`time\`, \`samples\`, \`bisections\` (the contact is reported but not refined to \`refine\`), \`intersections\` or \`work\`; \`null\`: none. |
-| ` budget_s ` | ` number \| null ` | Yes | The time budget asked for, in seconds, or \`null\`. format: ` "double" ` |
-| ` from ` | ` number ` | Yes | format: ` "double" ` |
-| ` gap_method ` | ` string ` | Yes | \`mesh\`: distances between the parts' tessellations. |
-| ` gap_tolerance_mm ` | ` number ` | Yes | How far those can be off: 0 when every face is flat. format: ` "double" ` |
-| ` index ` | ` integer ` | Yes | Which value was swept. minimum: ` 0 `; format: ` "uint" ` |
-| ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` pairs ` | ` integer ` | Yes | How many pairs of parts were checked. minimum: ` 0 `; format: ` "uint" ` |
-| ` refine_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` samples ` | ` array ` of ([` SweepSample `](#output-json-schema-type-sweepsample)) | Yes | The values tested, \`from\` excluded, before the bisection. |
-| ` stopped_at ` | ` number \| null ` | Yes | The last value clear of contact, or where a loop, limit or budget stopped it; \`null\`: it reached \`to\`. format: ` "double" ` |
-| ` stopped_by ` | [` Stop `](#output-json-schema-type-stop) \| ` null ` | Yes | What stopped it (two parts touching, a loop, a limit or a budget), or \`null\`. |
-| ` to ` | ` number ` | Yes | format: ` "double" ` |
-| ` touching_at_start ` | ` array ` of (` array ` of (` string `)) | Yes | Pairs of parts touching at \`from\`, such as parts joined face to face: they stop it only once they pass into each other deeper than they start. |
-| ` touching_parts ` | ` array ` of (` array ` of ([` PartPlace `](#output-json-schema-type-partplace))) | Yes | Where the bodies of each of \`touching\_at\_start\` sit, in the same order. |
-| ` unit ` | ` string ` | Yes | \`deg\` for an angle, \`mm\` for a distance: the unit of \`from\`, \`to\`, \`stopped\_at\` and the samples. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` min_gap ` | ` object \| null ` | No | With \`report\_gaps\` only: by part name, the nearest it came to another. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` applied ` | ` boolean ` | Yes | Whether the design was left where the sweep stopped (\`apply\`, and it moved). |  |
+| ` budget_exceeded ` | ` boolean ` | Yes | Whether a budget ran out before the sweep was done. |  |
+| ` budget_ran_out ` | ` string \| null ` | Yes | Which: \`time\`, \`samples\`, \`bisections\` (the contact is reported but not refined to \`refine\`), \`intersections\` or \`work\`; \`null\`: none. |  |
+| ` budget_s ` | ` number \| null ` | Yes | The time budget asked for, in seconds, or \`null\`. | format: ` "double" ` |
+| ` from ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` gap_method ` | ` string ` | Yes | \`mesh\`: distances between the parts' tessellations. |  |
+| ` gap_tolerance_mm ` | ` number ` | Yes | How far those can be off: 0 when every face is flat. | format: ` "double" ` |
+| ` index ` | ` integer ` | Yes | Which value was swept. | minimum: ` 0 `; format: ` "uint" ` |
+| ` joint ` | ` integer ` | Yes | The joint's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` pairs ` | ` integer ` | Yes | How many pairs of parts were checked. | minimum: ` 0 `; format: ` "uint" ` |
+| ` refine_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` samples ` | ` array ` of ([` SweepSample `](#output-json-schema-type-sweepsample)) | Yes | The values tested, \`from\` excluded, before the bisection. |  |
+| ` stopped_at ` | ` number \| null ` | Yes | The last value clear of contact, or where a loop, limit or budget stopped it; \`null\`: it reached \`to\`. | format: ` "double" ` |
+| ` stopped_by ` | [` Stop `](#output-json-schema-type-stop) \| ` null ` | Yes | What stopped it (two parts touching, a loop, a limit or a budget), or \`null\`. |  |
+| ` to ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` touching_at_start ` | ` array ` of (` array ` of (` string `)) | Yes | Pairs of parts touching at \`from\`, such as parts joined face to face: they stop it only once they pass into each other deeper than they start. |  |
+| ` touching_parts ` | ` array ` of (` array ` of ([` PartPlace `](#output-json-schema-type-partplace))) | Yes | Where the bodies of each of \`touching\_at\_start\` sit, in the same order. |  |
+| ` unit ` | ` string ` | Yes | \`deg\` for an angle, \`mm\` for a distance: the unit of \`from\`, \`to\`, \`stopped\_at\` and the samples. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` min_gap ` | ` object \| null ` | No | With \`report\_gaps\` only: by part name, the nearest it came to another. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -281,12 +281,12 @@ What \`joint.sweep\` returns.
 
 The nearest one part came to another along the sweep.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at_value ` | ` number ` | Yes | The joint value where it was, in \`unit\`. format: ` "double" ` |
-| ` mm ` | ` number ` | Yes | The gap, in mm. format: ` "double" ` |
-| ` to ` | ` string ` | Yes | The other part. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at_value ` | ` number ` | Yes | The joint value where it was, in \`unit\`. | format: ` "double" ` |
+| ` mm ` | ` number ` | Yes | The gap, in mm. | format: ` "double" ` |
+| ` to ` | ` string ` | Yes | The other part. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PartPlace
@@ -295,12 +295,12 @@ The nearest one part came to another along the sweep.
 
 Where a body of a reported pair sits in the assembly: in an assembly of copies, which copy.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |
-| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |
-| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |  |
+| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |  |
+| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Stop
@@ -325,13 +325,13 @@ What stopped one side of a sweep.
 
 One sample of the sweep.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` value ` | ` number ` | Yes | The joint value, in \`unit\`. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` min_gap_mm ` | ` number \| null ` | No | The smallest gap between two parts checked, in mm, or \`null\` when no two come near. format: ` "double" ` |
-| ` pair ` | ` array \| null ` | No | The two parts with that gap, or \`null\`. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` parts ` | ` array \| null ` | No | Where those two parts' bodies sit in the assembly, or \`null\`. minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` value ` | ` number ` | Yes | The joint value, in \`unit\`. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` min_gap_mm ` | ` number \| null ` | No | The smallest gap between two parts checked, in mm, or \`null\` when no two come near. | format: ` "double" ` |
+| ` pair ` | ` array \| null ` | No | The two parts with that gap, or \`null\`. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parts ` | ` array \| null ` | No | Where those two parts' bodies sit in the assembly, or \`null\`. | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type Why

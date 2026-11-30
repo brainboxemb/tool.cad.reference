@@ -14,9 +14,9 @@
 
 Check a plugin package without running it: what Install and a call would check.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | A package folder (\`plugin.json\` and its component; its \`tests\` folder is left out) or a plugin \`.zip\`; subject to the caller's file scope. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | A package folder (\`plugin.json\` and its component; its \`tests\` folder is left out) or a plugin \`.zip\`; subject to the caller's file scope. |  |
 
 
 ### Exact Input JSON Schema
@@ -44,18 +44,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |
-| ` path ` | ` string ` | Yes |  |
-| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |
-| ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |
-| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |
-| ` id ` | ` string \| null ` | No |  |
-| ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |
-| ` name ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` version ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |  |
+| ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |  |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |  |
+| ` id ` | ` string \| null ` | No |  |  |
+| ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |  |
+| ` name ` | ` string \| null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` version ` | ` string \| null ` | No |  |  |
 
 
 ### Structure: ` entries `
@@ -78,12 +78,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One thing wrong with a package, and how to fix it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` field ` | ` string ` | Yes | The manifest field (\`runtime.limits.fuel\`), \`plugin.json\`, \`package\` or \`component\`. |
-| ` fix ` | ` string ` | Yes | What to change. |
-| ` problem ` | ` string ` | Yes | What is wrong, as the app says it when it refuses the package. |
-| ` severity ` | [` Severity `](#output-json-schema-type-severity) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` field ` | ` string ` | Yes | The manifest field (\`runtime.limits.fuel\`), \`plugin.json\`, \`package\` or \`component\`. |  |
+| ` fix ` | ` string ` | Yes | What to change. |  |
+| ` problem ` | ` string ` | Yes | What is wrong, as the app says it when it refuses the package. |  |
+| ` severity ` | [` Severity `](#output-json-schema-type-severity) | Yes |  |  |
 
 
 #### Output JSON Schema type Effect
@@ -102,14 +102,14 @@ One thing wrong with a package, and how to fix it.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |
-| ` input_schema ` | ` any ` | Yes |  |
-| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |  |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |  |
+| ` input_schema ` | ` any ` | Yes |  |  |
+| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |  |
 
 
 #### Output JSON Schema type EntryKind

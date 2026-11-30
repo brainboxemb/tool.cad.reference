@@ -20,11 +20,11 @@ Tables as CSV
 
 Creates a table from CSV text, or replaces it whole. Result: what it did (as the table\_csv\_preview query), moves. Its reference: model\_reference \{"command": "import\_table\_csv"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "import_table_csv" ` | Yes |  |
-| ` csv ` | ` string ` | Yes | The CSV text: a header of column names with their units in brackets (Size \[Text\],d \[mm\]), then a row per line |
-| ` name ` | ` string ` | Yes | The table |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "import_table_csv" ` | Yes |  |  |
+| ` csv ` | ` string ` | Yes | The CSV text: a header of column names with their units in brackets (Size \[Text\],d \[mm\]), then a row per line |  |
+| ` name ` | ` string ` | Yes | The table |  |
 
 
 ### Upstream examples (not replay-verified)

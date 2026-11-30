@@ -14,13 +14,13 @@
 
 Set the view navigator at the view's corner: its type, and for the custom one the body it draws, its texture and the controls around it. The navigator is the app's, kept with the preferences and settings profiles, never in the design; without an app the call only checks its parameters. Never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` arrows ` | ` boolean \| null ` | No | The orbit and roll arrows around the custom navigator. Default: unchanged. |
-| ` body ` | ` string \| null ` | No | A body of the open design for the custom navigator to draw; the app keeps a snapshot of it, so it stays when the design closes. \`null\`: no body (the signed axes again). A body over 10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused. Default: unchanged. |
-| ` home ` | ` boolean \| null ` | No | The Home button beside the custom navigator. Default: unchanged. |
-| ` style ` | [` NavigatorStyle `](#input-json-schema-type-navigatorstyle) \| ` null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |
-| ` texture ` | [` NavigatorTexture `](#input-json-schema-type-navigatortexture) \| ` null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` arrows ` | ` boolean \| null ` | No | The orbit and roll arrows around the custom navigator. Default: unchanged. |  |
+| ` body ` | ` string \| null ` | No | A body of the open design for the custom navigator to draw; the app keeps a snapshot of it, so it stays when the design closes. \`null\`: no body (the signed axes again). A body over 10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused. Default: unchanged. |  |
+| ` home ` | ` boolean \| null ` | No | The Home button beside the custom navigator. Default: unchanged. |  |
+| ` style ` | [` NavigatorStyle `](#input-json-schema-type-navigatorstyle) \| ` null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |  |
+| ` texture ` | [` NavigatorTexture `](#input-json-schema-type-navigatortexture) \| ` null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |  |
 
 
 ### Structure: ` style `
@@ -130,14 +130,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Set the view navigator at the view's corner: its type, and for the custom one the body it draws, its texture and the controls around it. The navigator is the app's, kept with the preferences and settings profiles, never in the design; without an app the call only checks its parameters. Never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` arrows ` | ` boolean \| null ` | No | The orbit and roll arrows around the custom navigator. Default: unchanged. |
-| ` body ` | ` string \| null ` | No | A body of the open design for the custom navigator to draw; the app keeps a snapshot of it, so it stays when the design closes. \`null\`: no body (the signed axes again). A body over 10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused. Default: unchanged. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` home ` | ` boolean \| null ` | No | The Home button beside the custom navigator. Default: unchanged. |
-| ` style ` | [` NavigatorStyle `](#output-json-schema-type-navigatorstyle) \| ` null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |
-| ` texture ` | [` NavigatorTexture `](#output-json-schema-type-navigatortexture) \| ` null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` arrows ` | ` boolean \| null ` | No | The orbit and roll arrows around the custom navigator. Default: unchanged. |  |
+| ` body ` | ` string \| null ` | No | A body of the open design for the custom navigator to draw; the app keeps a snapshot of it, so it stays when the design closes. \`null\`: no body (the signed axes again). A body over 10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused. Default: unchanged. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` home ` | ` boolean \| null ` | No | The Home button beside the custom navigator. Default: unchanged. |  |
+| ` style ` | [` NavigatorStyle `](#output-json-schema-type-navigatorstyle) \| ` null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |  |
+| ` texture ` | [` NavigatorTexture `](#output-json-schema-type-navigatortexture) \| ` null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |  |
 
 
 ### Structure: ` style `

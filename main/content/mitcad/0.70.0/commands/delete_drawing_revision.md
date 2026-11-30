@@ -20,11 +20,11 @@ Drawing templates and revisions
 
 Deletes a revision. Its reference: model\_reference \{"command": "delete\_drawing\_revision"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_drawing_revision" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` revision ` | ` string ` | Yes | The revision by its letter |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_drawing_revision" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` revision ` | ` string ` | Yes | The revision by its letter |  |
 
 
 ### Upstream examples (not replay-verified)

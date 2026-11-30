@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Renames a body. Its reference: model\_reference \{"command": "rename\_body"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_body" ` | Yes |  |
-| ` name ` | ` string ` | Yes | Its new name; minLength: ` 1 ` |
-| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0); pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_body" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | Its new name | minLength: ` 1 ` |
+| ` uid ` | ` string ` | Yes | The body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

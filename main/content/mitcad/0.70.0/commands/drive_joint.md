@@ -20,12 +20,12 @@ Joints \> Commands and queries
 
 Drives a joint's free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model\_reference \{"command": "drive\_joint"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "drive_joint" ` | Yes |  |
-| ` joint ` | ` string ` | Yes | A joint by its uid or name |
-| ` values ` | ` object ` | Yes | The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"); null takes a motion's value away |
-| ` occurrence ` | ` string ` | No | A flexible occurrence: the joint of its component driven for it alone |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "drive_joint" ` | Yes |  |  |
+| ` joint ` | ` string ` | Yes | A joint by its uid or name |  |
+| ` values ` | ` object ` | Yes | The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"); null takes a motion's value away |  |
+| ` occurrence ` | ` string ` | No | A flexible occurrence: the joint of its component driven for it alone |  |
 
 
 ### Upstream examples (not replay-verified)

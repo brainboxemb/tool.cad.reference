@@ -14,9 +14,9 @@
 
 Look at a board's files before inserting them: which file is which layer, and what the job file says. Nothing changes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | A zip, a folder, or any file in the board's folder. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | A zip, a folder, or any file in the board's folder. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,14 +46,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.gerber\_files\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` files ` | ` array ` of ([` SetFileInfo `](#output-json-schema-type-setfileinfo)) | Yes | The Gerber and Excellon files found; other files are left out. |
-| ` name ` | ` string ` | Yes | The board's default name: the zip's or the folder's. |
-| ` source ` | ` string ` | Yes | The zip or folder read. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What was noticed, such as two files for one layer. |
-| ` finish ` | ` string \| null ` | No | The finish the job file gives, when it is one the import draws (\`hasl\` or \`enig\`). |
-| ` thickness ` | ` number \| null ` | No | The board's thickness the job file gives, in mm. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` files ` | ` array ` of ([` SetFileInfo `](#output-json-schema-type-setfileinfo)) | Yes | The Gerber and Excellon files found; other files are left out. |  |
+| ` name ` | ` string ` | Yes | The board's default name: the zip's or the folder's. |  |
+| ` source ` | ` string ` | Yes | The zip or folder read. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What was noticed, such as two files for one layer. |  |
+| ` finish ` | ` string \| null ` | No | The finish the job file gives, when it is one the import draws (\`hasl\` or \`enig\`). |  |
+| ` thickness ` | ` number \| null ` | No | The board's thickness the job file gives, in mm. | format: ` "double" ` |
 
 
 ### Structure: ` files `
@@ -72,10 +72,10 @@ What \`file.gerber\_files\` returns.
 
 One Gerber or Excellon file of a board's set.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | Its name in the set (a path inside a zip), as \`file.insert\_gerber\` takes it. |
-| ` role ` | ` string ` | Yes | \`outline\`, \`drill\`, \`top\_copper\`, \`bottom\_copper\`, \`top\_mask\`, \`bottom\_mask\`, \`top\_silk\`, \`bottom\_silk\`, or \`other\` (not used: paste, inner copper, drawings...). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | Its name in the set (a path inside a zip), as \`file.insert\_gerber\` takes it. |  |
+| ` role ` | ` string ` | Yes | \`outline\`, \`drill\`, \`top\_copper\`, \`bottom\_copper\`, \`top\_mask\`, \`bottom\_mask\`, \`top\_silk\`, \`bottom\_silk\`, or \`other\` (not used: paste, inner copper, drawings...). |  |
 
 
 ### Exact Output JSON Schema

@@ -14,12 +14,12 @@
 
 Move several features together to one place in the timeline, as one block that keeps the order the features have there. Refused when a feature that worked would fail, unless \`allow\_errors\` is true.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | [` FeatureListNonEmpty `](#input-json-schema-type-featurelistnonempty) | Yes | The features to move, by id or name: at least one. |
-| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |
-| ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |
-| ` allow_errors ` | ` boolean \| null ` | No | True: make the move even when it breaks features that worked; they are listed in \`broken\`. Default: false, the move is refused. \`null\` is read as absent. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | [` FeatureListNonEmpty `](#input-json-schema-type-featurelistnonempty) | Yes | The features to move, by id or name: at least one. |  |
+| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |  |
+| ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |  |
+| ` allow_errors ` | ` boolean \| null ` | No | True: make the move even when it breaks features that worked; they are listed in \`broken\`. Default: false, the move is refused. \`null\` is read as absent. |  |
 
 
 ### Referenced types
@@ -116,12 +116,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.reorder\_many\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have. |
-| ` position ` | ` integer ` | Yes | The slot asked for, at most the number of features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
-| ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have. |  |
+| ` position ` | ` integer ` | Yes | The slot asked for, at most the number of features the timeline holds. | minimum: ` 0 `; format: ` "uint" ` |
+| ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` broken `
@@ -144,10 +144,10 @@ What \`timeline.reorder\_many\` returns.
 
 A feature a move broke, which worked before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes | Why it fails now. |
-| ` feature ` | ` string ` | Yes | The feature's name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it fails now. |  |
+| ` feature ` | ` string ` | Yes | The feature's name. |  |
 
 
 ### Exact Output JSON Schema

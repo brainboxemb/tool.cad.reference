@@ -20,15 +20,15 @@ Flex \> Commands
 
 Adds a node to a Flex item, at an end or between two nodes. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.add\_node"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | Where the node goes, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` cmd ` | ` "flex.add_node" ` | Yes |  |
-| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` on ` | ` object ` | No | What the node is attached to, a reference: a face (\{"body", "face"\}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component |
-| ` place ` | ` string ` \| ` object ` | No | Where it goes in the order: "end" (after the last node), "start" (before the first) or \{"after": "\<node\>"\} (between that node and the next); default: ` "end" ` |
-| ` port ` | ` object ` | No | The cap face of a Pipe or another Flex item (\{"body", "face"\} with a face \<F\>:start or \<F\>:end; the end\_ports query lists them), at the first or the last node only; with occurrence and context for geometry of another component |
-| ` twist ` | ` number ` | No | Radians the section is turned about the route at the node; default: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes | Where the node goes, \[x, y, z\] in mm | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` cmd ` | ` "flex.add_node" ` | Yes |  |  |
+| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` on ` | ` object ` | No | What the node is attached to, a reference: a face (\{"body", "face"\}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component |  |
+| ` place ` | ` string ` \| ` object ` | No | Where it goes in the order: "end" (after the last node), "start" (before the first) or \{"after": "\<node\>"\} (between that node and the next) | default: ` "end" ` |
+| ` port ` | ` object ` | No | The cap face of a Pipe or another Flex item (\{"body", "face"\} with a face \<F\>:start or \<F\>:end; the end\_ports query lists them), at the first or the last node only; with occurrence and context for geometry of another component |  |
+| ` twist ` | ` number ` | No | Radians the section is turned about the route at the node | default: ` 0 ` |
 
 
 ### Structure: ` at `

@@ -20,16 +20,16 @@ Sketch commands
 
 A line. Result: made (the line), inputs (the point at each point input). Its reference: model\_reference \{"command": "sketch.add\_line"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.add_line" ` | Yes |  |
-| ` end ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its end: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | Its middle (midpoint): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` centerline ` | ` boolean ` | No | A centre line; default: ` false ` |
-| ` construction ` | ` boolean ` | No | A construction line; default: ` false ` |
-| ` mode ` | ` string ` | No | two\_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side); enum: ` ["two_point", "midpoint"] ` |
-| ` start ` | ` string ` \| ` array ` of (` number \| string `) | No | Its start (two\_point): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.add_line" ` | Yes |  |  |
+| ` end ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its end: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | Its middle (midpoint): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` centerline ` | ` boolean ` | No | A centre line | default: ` false ` |
+| ` construction ` | ` boolean ` | No | A construction line | default: ` false ` |
+| ` mode ` | ` string ` | No | two\_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side) | enum: ` ["two_point", "midpoint"] ` |
+| ` start ` | ` string ` \| ` array ` of (` number \| string `) | No | Its start (two\_point): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
 
 
 ### Structure: ` center `

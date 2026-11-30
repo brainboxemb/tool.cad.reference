@@ -14,14 +14,14 @@
 
 Tie a point to the middle of a line or of an arc (halfway along the arc, not the middle of its chord), or make two lines' middles meet (the first stays, the second moves), by \`point\` and \`line\` or by \`a\` and \`b\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | A point or a line or arc, in pick order (a point and a line or arc either way round, or two lines). When \`a\` or \`b\` is given (\`null\` too), \`point\` and \`line\` are ignored. |
-| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The other one, as \`a\`. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. default: ` null ` |
-| ` line ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The line or arc it goes to the middle of. Read when neither \`a\` nor \`b\` is given. |
-| ` point ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The point. Read when neither \`a\` nor \`b\` is given. |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | A point or a line or arc, in pick order (a point and a line or arc either way round, or two lines). When \`a\` or \`b\` is given (\`null\` too), \`point\` and \`line\` are ignored. |  |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The other one, as \`a\`. |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. | default: ` null ` |
+| ` line ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The line or arc it goes to the middle of. Read when neither \`a\` nor \`b\` is given. |  |
+| ` point ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The point. Read when neither \`a\` nor \`b\` is given. |  |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -224,14 +224,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The new constraint's id. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
 
 
 ### Structure: ` determined_by `

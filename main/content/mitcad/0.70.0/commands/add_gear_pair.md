@@ -20,13 +20,13 @@ Placement by picked geometry \> Gear Pair
 
 Adds two gears in one undo step, the second meshing with the first; when either is refused, neither. Result: uids, names. Its reference: model\_reference \{"command": "add\_gear\_pair"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_gear_pair" ` | Yes |  |
-| ` first ` | ` object ` | Yes | A gear definition as add\_feature's def takes it, without type (model\_reference \{"feature": "gear"\}), usually with its at placement |
-| ` second ` | ` object ` | Yes | A gear definition as add\_feature's def takes it, without type (model\_reference \{"feature": "gear"\}), usually with its at placement |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` names ` | ` array ` of (` string `) | No | The two features' names \[first, second\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_gear_pair" ` | Yes |  |  |
+| ` first ` | ` object ` | Yes | A gear definition as add\_feature's def takes it, without type (model\_reference \{"feature": "gear"\}), usually with its at placement |  |
+| ` second ` | ` object ` | Yes | A gear definition as add\_feature's def takes it, without type (model\_reference \{"feature": "gear"\}), usually with its at placement |  |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` names ` | ` array ` of (` string `) | No | The two features' names \[first, second\] | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` names `

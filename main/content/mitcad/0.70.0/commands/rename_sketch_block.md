@@ -20,11 +20,11 @@ Sketch blocks
 
 Renames a sketch block; a name another block has is refused. Its reference: model\_reference \{"command": "rename\_sketch\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` block ` | ` string ` | Yes | The block, by its name or its number |
-| ` cmd ` | ` "rename_sketch_block" ` | Yes |  |
-| ` name ` | ` string ` | Yes | Its new name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` block ` | ` string ` | Yes | The block, by its name or its number |  |
+| ` cmd ` | ` "rename_sketch_block" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | Its new name |  |
 
 
 ### Upstream examples (not replay-verified)

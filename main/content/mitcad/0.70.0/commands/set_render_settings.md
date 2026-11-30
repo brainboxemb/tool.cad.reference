@@ -20,14 +20,14 @@ Commands \> Render settings
 
 Changes the given fields of the render settings, per section. Result: changed. Its reference: model\_reference \{"command": "set\_render\_settings"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_render_settings" ` | Yes |  |
-| ` background ` | ` object ` | No | What the render shows behind the bodies; the fields given change, null gives a field its default |
-| ` environment ` | ` object ` | No | The light around the design; the fields given change, null gives a field its default |
-| ` film ` | ` object ` | No | The exposure; the fields given change, null gives a field its default |
-| ` ground ` | ` object ` | No | The ground under the design; the fields given change, null gives a field its default |
-| ` output ` | ` object ` | No | The image; the fields given change, null gives a field its default |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_render_settings" ` | Yes |  |  |
+| ` background ` | ` object ` | No | What the render shows behind the bodies; the fields given change, null gives a field its default |  |
+| ` environment ` | ` object ` | No | The light around the design; the fields given change, null gives a field its default |  |
+| ` film ` | ` object ` | No | The exposure; the fields given change, null gives a field its default |  |
+| ` ground ` | ` object ` | No | The ground under the design; the fields given change, null gives a field its default |  |
+| ` output ` | ` object ` | No | The image; the fields given change, null gives a field its default |  |
 
 
 ### Structure: ` background `

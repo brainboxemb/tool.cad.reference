@@ -20,15 +20,15 @@ Drawing templates and revisions
 
 Adds a revision to a drawing's revision table. Its reference: model\_reference \{"command": "add\_drawing\_revision"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_drawing_revision" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` author ` | ` string ` | No | Who made it |
-| ` date ` | ` string ` | No | YYYY-MM-DD; today when left out |
-| ` description ` | ` string ` | No | What changed |
-| ` letter ` | ` string ` | No | Its letter; the next one when left out |
-| ` revision ` | ` string ` | No | Not given for a new revision (refused) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_drawing_revision" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` author ` | ` string ` | No | Who made it |  |
+| ` date ` | ` string ` | No | YYYY-MM-DD; today when left out |  |
+| ` description ` | ` string ` | No | What changed |  |
+| ` letter ` | ` string ` | No | Its letter; the next one when left out |  |
+| ` revision ` | ` string ` | No | Not given for a new revision (refused) |  |
 
 
 ### Upstream examples (not replay-verified)

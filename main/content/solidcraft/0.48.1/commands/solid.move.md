@@ -14,22 +14,22 @@
 
 Move or copy bodies, rotating about an origin before translating, in world coordinates.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` about ` | [` GeoRef `](#input-json-schema-type-georef) | No | The edge or round face of the model the turn was picked on, \`\{edge\|face: \[x,y,z\], body?\}\`: the move keeps turning about it where it is, when an earlier step moves the body (#17974). \`axis\` and \`origin\` give the line where it is now and the turn's sense. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) | No | Angle expression; default zero. |
-| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | Non-zero rotation direction in world coordinates. Default: world Z when \`origin\` is given, else the moved body's component's Z, which is world Z for bodies at the root. |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) | No | Bodies to move or copy. May be omitted when copying only components. |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` copy ` | ` boolean ` | No | Keep the source bodies and transform new copies; default false. |
-| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | Rigid matrix instead of translate, origin, axis and angle. Scales, shears and mirrors are refused. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | No | Component occurrence paths, root first, to copy independently. Requires \`copy: true\`. |
-| ` origin ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Rotation pivot in world coordinates. Default: the moved body's component's origin, which is the world origin for bodies at the root. Coordinates are lengths. |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With matrix: positive rotation tolerance, at most 1e-3; default 1e-9. default: ` null ` |
-| ` translate ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Translation after rotation; default zero. Coordinates are lengths. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` about ` | [` GeoRef `](#input-json-schema-type-georef) | No | The edge or round face of the model the turn was picked on, \`\{edge\|face: \[x,y,z\], body?\}\`: the move keeps turning about it where it is, when an earlier step moves the body (#17974). \`axis\` and \`origin\` give the line where it is now and the turn's sense. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) | No | Angle expression; default zero. |  |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | Non-zero rotation direction in world coordinates. Default: world Z when \`origin\` is given, else the moved body's component's Z, which is world Z for bodies at the root. |  |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) | No | Bodies to move or copy. May be omitted when copying only components. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` copy ` | ` boolean ` | No | Keep the source bodies and transform new copies; default false. |  |
+| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | Rigid matrix instead of translate, origin, axis and angle. Scales, shears and mirrors are refused. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | No | Component occurrence paths, root first, to copy independently. Requires \`copy: true\`. |  |
+| ` origin ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Rotation pivot in world coordinates. Default: the moved body's component's origin, which is the world origin for bodies at the root. Coordinates are lengths. |  |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With matrix: positive rotation tolerance, at most 1e-3; default 1e-9. | default: ` null ` |
+| ` translate ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Translation after rotation; default zero. Coordinates are lengths. |  |
 
 
 ### Structure: ` body_names `
@@ -807,12 +807,12 @@ Body features, component copies, or repeated placements moved together.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FeatureResult
@@ -821,19 +821,19 @@ Something a feature's result tells the user without stopping them, with an actio
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -842,12 +842,12 @@ What a feature command returns.
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

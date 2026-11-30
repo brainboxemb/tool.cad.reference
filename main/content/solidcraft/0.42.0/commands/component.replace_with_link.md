@@ -14,12 +14,12 @@
 
 Make components that are not linked, and build the same bodies as a linked component, more placements of it: each one's history goes and its placements become placements of the linked component. One is refused when its bodies are not the same as the link's. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One component to replace, by id or name. |
-| ` components ` | [` ReplaceTargets `](#input-json-schema-type-replacetargets) | No | Components to replace, by id or name; used with \`component\`. |
-| ` path ` | ` string ` | No | Without \`with\`: a design file (\`.sc\`). The component linked to it here, or else a new linked component. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` with ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The linked component to place instead, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One component to replace, by id or name. |  |
+| ` components ` | [` ReplaceTargets `](#input-json-schema-type-replacetargets) | No | Components to replace, by id or name; used with \`component\`. |  |
+| ` path ` | ` string ` | No | Without \`with\`: a design file (\`.sc\`). The component linked to it here, or else a new linked component. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` with ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The linked component to place instead, by id or name. |  |
 
 
 ### Referenced types
@@ -123,13 +123,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.replace\_with\_link\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The linked component that now has the placements, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` replaced ` | ` array ` of (` string `) | Yes | The components that went, by name. |
-| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The linked component that now has the placements, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` replaced ` | ` array ` of (` string `) | Yes | The components that went, by name. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

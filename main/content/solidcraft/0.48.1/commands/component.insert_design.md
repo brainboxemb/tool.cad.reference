@@ -14,20 +14,20 @@
 
 Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so \`component.update\_links\` can read it again. One undo step. With \`reuse\`, a design already linked gets another placement instead of another link.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The design (\`.sc\`) to link, by file path. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians (a number) or an angle expression such as "90 deg". Default: 0. Not with \`matrix\` or \`to\_matrix\`. |
-| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | The axis to turn about. Default: \[0, 0, 1\]. Not with \`matrix\` or \`to\_matrix\`. |
-| ` configuration ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | Source configuration row, by name or stable id. Omitted or null follows the source's saved state. The link stores the resolved id, so renaming the row keeps the selection. |
-| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`to\_matrix\`. |
-| ` name ` | ` string \| null ` | No | The component's name. Default: the design's name. default: ` null ` |
-| ` origin ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the turn is about, in mm. Default: \[0, 0, 0\]. Not with \`matrix\` or \`to\_matrix\`. |
-| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |
-| ` reuse ` | ` boolean \| null ` | No | Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: ` null ` |
-| ` to_matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`matrix\`. |
-| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\` or \`to\_matrix\`: largest accepted \|RᵀR − I\| per entry (default 1e-9, at most 1e-3). |
-| ` translate ` | [` Translation `](#input-json-schema-type-translation) \| ` null ` | No | Where to place it, in mm from the parent's origin. Default: \[0, 0, 0\], also with \`reuse\`. Not with \`matrix\` or \`to\_matrix\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The design (\`.sc\`) to link, by file path. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians (a number) or an angle expression such as "90 deg". Default: 0. Not with \`matrix\` or \`to\_matrix\`. |  |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | The axis to turn about. Default: \[0, 0, 1\]. Not with \`matrix\` or \`to\_matrix\`. |  |
+| ` configuration ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | Source configuration row, by name or stable id. Omitted or null follows the source's saved state. The link stores the resolved id, so renaming the row keeps the selection. |  |
+| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`to\_matrix\`. |  |
+| ` name ` | ` string \| null ` | No | The component's name. Default: the design's name. | default: ` null ` |
+| ` origin ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the turn is about, in mm. Default: \[0, 0, 0\]. Not with \`matrix\` or \`to\_matrix\`. |  |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |  |
+| ` reuse ` | ` boolean \| null ` | No | Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. | default: ` null ` |
+| ` to_matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`matrix\`. |  |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\` or \`to\_matrix\`: largest accepted \|RᵀR − I\| per entry (default 1e-9, at most 1e-3). |  |
+| ` translate ` | [` Translation `](#input-json-schema-type-translation) \| ` null ` | No | Where to place it, in mm from the parent's origin. Default: \[0, 0, 0\], also with \`reuse\`. Not with \`matrix\` or \`to\_matrix\`. |  |
 
 
 ### Structure: ` configuration `
@@ -586,10 +586,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.insert\_design\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

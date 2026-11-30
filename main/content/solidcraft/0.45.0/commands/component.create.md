@@ -14,15 +14,15 @@
 
 Make a new component, in the active component unless \`parent\` says another, and make it the active one unless \`activate\` is false. The design's first part is grounded; the others are not. Bodies are not moved here (\`component.move\_bodies\`, \`component.from\_bodies\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` activate ` | ` boolean \| null ` | No | Make it the active component. Default: \`true\`. default: ` null ` |
-| ` bom_quantity ` | ` string \| null ` | No | What one placement means in a bill of materials, as an expression (\`component.metadata.set\`'s \`bom\_quantity\`). Default: one. default: ` null ` |
-| ` grounded ` | ` boolean ` | No | Ground its placement. Default: \`true\` for the design's first part, \`false\` otherwise. |
-| ` name ` | ` string \| null ` | No | The new component's name. Default: a name made from the design's naming. default: ` null ` |
-| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |
-| ` parent_path ` | [` ParentPath `](#input-json-schema-type-parentpath) | No | The exact placement of the parent to place it by, as occurrence ids from the top of the design (up to 63; none is the design itself). It must belong to the parent. Default: the active placement when the parent is the active component, else the parent's first. |
-| ` virtual ` | ` boolean \| null ` | No | A component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active, and nothing can be put in it. Only \`true\`. Default: not virtual. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` activate ` | ` boolean \| null ` | No | Make it the active component. Default: \`true\`. | default: ` null ` |
+| ` bom_quantity ` | ` string \| null ` | No | What one placement means in a bill of materials, as an expression (\`component.metadata.set\`'s \`bom\_quantity\`). Default: one. | default: ` null ` |
+| ` grounded ` | ` boolean ` | No | Ground its placement. Default: \`true\` for the design's first part, \`false\` otherwise. |  |
+| ` name ` | ` string \| null ` | No | The new component's name. Default: a name made from the design's naming. | default: ` null ` |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |  |
+| ` parent_path ` | [` ParentPath `](#input-json-schema-type-parentpath) | No | The exact placement of the parent to place it by, as occurrence ids from the top of the design (up to 63; none is the design itself). It must belong to the parent. Default: the active placement when the parent is the active component, else the parent's first. |  |
+| ` virtual ` | ` boolean \| null ` | No | A component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active, and nothing can be put in it. Only \`true\`. Default: not virtual. | default: ` null ` |
 
 
 ### Referenced types
@@ -125,14 +125,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.create\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The new component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` grounded ` | ` boolean ` | Yes | Whether its placement is grounded. |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` occurrence ` | ` integer \| null ` | Yes | Its placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` parent ` | ` integer ` | Yes | The component it is in, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The new component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` grounded ` | ` boolean ` | Yes | Whether its placement is grounded. |  |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` occurrence ` | ` integer \| null ` | Yes | Its placement, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` parent ` | ` integer ` | Yes | The component it is in, by id (0 is the design). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

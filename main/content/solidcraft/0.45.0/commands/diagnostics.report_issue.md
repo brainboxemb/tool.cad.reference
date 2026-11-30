@@ -14,18 +14,18 @@
 
 File a problem report on tickets.solidcraft.io for the person using SolidCraft, as the report dialog would: the app gathers system info, the failed operation, the log and a screenshot, sends them as a draft and opens it in the person's browser to review and file. Ask the person first. Their design and crash dumps are never sent on an agent's word: asking for them shows the report dialog for the person to tick them.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` title ` | ` string ` | Yes | A short title for the problem. |
-| ` app ` | ` string \| null ` | No | The app the ticket is for, by slug. Default: solidcraft. default: ` null ` |
-| ` crash ` | ` boolean \| null ` | No | Ask to attach the latest crash report. Default: false. Only the person can agree to it. default: ` null ` |
-| ` description ` | ` string \| null ` | No | What happened and what was expected (Markdown). default: ` null ` |
-| ` design ` | ` boolean \| null ` | No | Ask to attach the design file. Default: false. Only the person can agree to it, in the report dialog. default: ` null ` |
-| ` log ` | ` boolean \| null ` | No | Attach the last lines of the log. Default: true. default: ` null ` |
-| ` repro ` | ` boolean \| null ` | No | Attach the failed operation's details (the command, its parameters and error). Default: true. default: ` null ` |
-| ` screenshot ` | ` boolean \| null ` | No | Attach a screenshot of the window. Default: true. default: ` null ` |
-| ` system ` | ` boolean \| null ` | No | Attach system info (version, commit, OS, GPU). Default: true. default: ` null ` |
-| ` type ` | [` ReportKind `](#input-json-schema-type-reportkind) \| ` null ` | No | bug (default), feature or question. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` title ` | ` string ` | Yes | A short title for the problem. |  |
+| ` app ` | ` string \| null ` | No | The app the ticket is for, by slug. Default: solidcraft. | default: ` null ` |
+| ` crash ` | ` boolean \| null ` | No | Ask to attach the latest crash report. Default: false. Only the person can agree to it. | default: ` null ` |
+| ` description ` | ` string \| null ` | No | What happened and what was expected (Markdown). | default: ` null ` |
+| ` design ` | ` boolean \| null ` | No | Ask to attach the design file. Default: false. Only the person can agree to it, in the report dialog. | default: ` null ` |
+| ` log ` | ` boolean \| null ` | No | Attach the last lines of the log. Default: true. | default: ` null ` |
+| ` repro ` | ` boolean \| null ` | No | Attach the failed operation's details (the command, its parameters and error). Default: true. | default: ` null ` |
+| ` screenshot ` | ` boolean \| null ` | No | Attach a screenshot of the window. Default: true. | default: ` null ` |
+| ` system ` | ` boolean \| null ` | No | Attach system info (version, commit, OS, GPU). Default: true. | default: ` null ` |
+| ` type ` | [` ReportKind `](#input-json-schema-type-reportkind) \| ` null ` | No | bug (default), feature or question. | default: ` null ` |
 
 
 ### Structure: ` type `
@@ -156,15 +156,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Where a report is.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` report ` | ` string ` | Yes | The report's id, for \`diagnostics.report\_issue\_status\`. |
-| ` status ` | ` string ` | Yes | pending (the app is gathering it), awaiting\_user (the report dialog is open for the person to agree to the design or crash report), sending, opened (the draft is open in the person's browser to file), filed, queued (offline: it waits), failed. |
-| ` dropped ` | ` array ` of (` string `) | No | Attachments asked for and not sent, and why. |
-| ` message ` | ` string \| null ` | No | What to tell the person. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` ticket ` | ` integer \| null ` | No | The ticket's number, once filed. minimum: ` 0 `; format: ` "uint64" ` |
-| ` url ` | ` string \| null ` | No | The draft's page (opened) or the ticket's (filed). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` report ` | ` string ` | Yes | The report's id, for \`diagnostics.report\_issue\_status\`. |  |
+| ` status ` | ` string ` | Yes | pending (the app is gathering it), awaiting\_user (the report dialog is open for the person to agree to the design or crash report), sending, opened (the draft is open in the person's browser to file), filed, queued (offline: it waits), failed. |  |
+| ` dropped ` | ` array ` of (` string `) | No | Attachments asked for and not sent, and why. |  |
+| ` message ` | ` string \| null ` | No | What to tell the person. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` ticket ` | ` integer \| null ` | No | The ticket's number, once filed. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` url ` | ` string \| null ` | No | The draft's page (opened) or the ticket's (filed). |  |
 
 
 ### Structure: ` dropped `

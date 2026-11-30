@@ -14,12 +14,12 @@
 
 Extend a line or arc to the nearest curve in its way (\`curve\` and \`at\`), or grow two lines or arcs until they meet and join them there (\`curves\`). A line with nothing in its way runs on to the reach the preview shows; an arc grows along its circle and closes into a whole circle when nothing stops it. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | [` ExtendAt `](#input-json-schema-type-extendat) | No | With \`curve\`: a point near the end to extend. With \`curves\`: one point per curve, the end to grow (default: the end of each nearest the meeting point). |
-| ` curve ` | ` string ` | No | The curve to extend, by id. Not with \`curves\`. |
-| ` curves ` | ` array ` of (` string `) | No | Two lines or arcs of the sketch to grow until they meet, 2 ids, joined where they meet. Not with \`curve\`. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | [` ExtendAt `](#input-json-schema-type-extendat) | No | With \`curve\`: a point near the end to extend. With \`curves\`: one point per curve, the end to grow (default: the end of each nearest the meeting point). |  |
+| ` curve ` | ` string ` | No | The curve to extend, by id. Not with \`curves\`. |  |
+| ` curves ` | ` array ` of (` string `) | No | Two lines or arcs of the sketch to grow until they meet, 2 ids, joined where they meet. Not with \`curve\`. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` curves `
@@ -195,12 +195,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.extend\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` moved ` | ` string ` | Yes | What moved or was made: the id of the point the line's end moved to or the new curve's id for one curve; the meeting point's id for two. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` moved ` | ` string ` | Yes | What moved or was made: the id of the point the line's end moved to or the new curve's id for one curve; the meeting point's id for two. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

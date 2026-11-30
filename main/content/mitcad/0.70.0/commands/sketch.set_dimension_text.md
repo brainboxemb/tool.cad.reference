@@ -20,12 +20,12 @@ Sketch commands
 
 Where a dimension's value is shown. Its reference: model\_reference \{"command": "sketch.set\_dimension\_text"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.set_dimension_text" ` | Yes |  |
-| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` text ` | ` array ` of (` number `) | Yes | Where: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.set_dimension_text" ` | Yes |  |  |
+| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` text ` | ` array ` of (` number `) | Yes | Where: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` text `

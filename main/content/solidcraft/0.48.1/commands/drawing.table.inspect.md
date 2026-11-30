@@ -14,9 +14,9 @@
 
 What \`drawing.table.inspect\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` table ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` table ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | Yes |  |  |
 
 
 ### Referenced types
@@ -61,18 +61,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.table.inspect\` returns: where a table sits and what it shows, or why it can't draw.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` listed ` | ` integer ` | Yes | The rows it lists before its filter. minimum: ` 0 `; format: ` "uint" ` |
-| ` sheet ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes | \`ok\`, or \`failed\` with why. |
-| ` table ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` outline_mm ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
-| ` overrides ` | ` array ` of ([` InspectOverride `](#output-json-schema-type-inspectoverride)) | No |  |
-| ` rows ` | ` array ` of ([` InspectRow `](#output-json-schema-type-inspectrow)) | No | The rows it shows, in their order. |
-| ` warnings ` | ` array ` of ([` InspectWarning `](#output-json-schema-type-inspectwarning)) | No |  |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` listed ` | ` integer ` | Yes | The rows it lists before its filter. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes | \`ok\`, or \`failed\` with why. |  |
+| ` table ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` outline_mm ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` on the sheet. | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` overrides ` | ` array ` of ([` InspectOverride `](#output-json-schema-type-inspectoverride)) | No |  |  |
+| ` rows ` | ` array ` of ([` InspectRow `](#output-json-schema-type-inspectrow)) | No | The rows it shows, in their order. |  |
+| ` warnings ` | ` array ` of ([` InspectWarning `](#output-json-schema-type-inspectwarning)) | No |  |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 ### Structure: ` outline_mm `
@@ -99,13 +99,13 @@ What \`drawing.table.inspect\` returns: where a table sits and what it shows, or
 
 One cell an override shows in place of its value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` column ` | ` string ` | Yes |  |
-| ` replaced ` | ` string ` | Yes |  |
-| ` row ` | ` string ` | Yes |  |
-| ` text ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` column ` | ` string ` | Yes |  |  |
+| ` replaced ` | ` string ` | Yes |  |  |
+| ` row ` | ` string ` | Yes |  |  |
+| ` text ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type InspectRow
@@ -114,12 +114,12 @@ One cell an override shows in place of its value.
 
 One row of a table placed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string ` | Yes | What an override names it by. |
-| ` rect_mm ` | ` array ` of (` number `) | Yes | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
-| ` balloons ` | ` integer \| null ` | No | How many balloons point at it: a parts list's only. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string ` | Yes | What an override names it by. |  |
+| ` rect_mm ` | ` array ` of (` number `) | Yes | \`\[x0, y0, x1, y1\]\` on the sheet. | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` balloons ` | ` integer \| null ` | No | How many balloons point at it: a parts list's only. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type InspectWarning
@@ -128,12 +128,12 @@ One row of a table placed.
 
 One cell whose text doesn't fit its column.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` column ` | ` string ` | Yes |  |
-| ` warning ` | ` string ` | Yes | \`width\`: a word wider than the column; \`height\`: more lines than the row holds; \`chars\`: more characters than the fit allows. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` row ` | ` string \| null ` | No | Its row's key; none in the heading. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` column ` | ` string ` | Yes |  |  |
+| ` warning ` | ` string ` | Yes | \`width\`: a word wider than the column; \`height\`: more lines than the row holds; \`chars\`: more characters than the fit allows. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` row ` | ` string \| null ` | No | Its row's key; none in the heading. |  |
 
 
 ### Exact Output JSON Schema

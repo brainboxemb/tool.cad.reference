@@ -14,11 +14,11 @@
 
 Make a component the active one: new sketches and features go into it, authored in its frame. With \`occurrence\` (and \`path\`), the placement that shared geometry is authored through. A change of what is active, not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to make active, by id or name (0 or \`"root"\` for the design). |
-| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement the component is authored in, by id or name, for a component placed more than once. Needed when \`path\` is given. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`, and a placement of the component. Default: the occurrence's first placement. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to make active, by id or name (0 or \`"root"\` for the design). |  |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement the component is authored in, by id or name, for a component placed more than once. Needed when \`path\` is given. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`, and a placement of the component. Default: the occurrence's first placement. |  |
 
 
 ### Referenced types
@@ -112,10 +112,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.activate\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` integer ` | Yes | The active component now, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` integer ` | Yes | The active component now, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

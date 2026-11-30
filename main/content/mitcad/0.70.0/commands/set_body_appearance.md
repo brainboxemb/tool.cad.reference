@@ -20,12 +20,12 @@ Commands \> Visibility and display
 
 Sets a body's appearance (an appearance outside its material's list joins it). Its reference: model\_reference \{"command": "set\_body\_appearance"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_body_appearance" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The body; pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
-| ` appearance ` | ` string \| null ` | No | An appearance of the library or the document by id; null or left out: the default look |
-| ` expression ` | ` string ` | No | Instead of appearance: an expression whose text names it, which it then follows (model\_reference \{"section": "Bindings: values from expressions"\}); "" removes it |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_body_appearance" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The body | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
+| ` appearance ` | ` string \| null ` | No | An appearance of the library or the document by id; null or left out: the default look |  |
+| ` expression ` | ` string ` | No | Instead of appearance: an expression whose text names it, which it then follows (model\_reference \{"section": "Bindings: values from expressions"\}); "" removes it |  |
 
 
 ### Upstream examples (not replay-verified)

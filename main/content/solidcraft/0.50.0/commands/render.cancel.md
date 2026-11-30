@@ -14,9 +14,9 @@
 
 Cancel Render (\`render.cancel\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The job to cancel. Without it, or with \`null\`: the shot queue's job, and its waiting shots are dropped. A job that has already finished is left as it is. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The job to cancel. Without it, or with \`null\`: the shot queue's job, and its waiting shots are dropped. A job that has already finished is left as it is. |  |
 
 
 ### Structure: ` job `
@@ -32,11 +32,11 @@ Cancel Render (\`render.cancel\`).
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
 
 
 ### Exact Input JSON Schema
@@ -110,19 +110,19 @@ What \`render.cancel\` returns: the job's status once asked to stop (a job that 
 
 A finished image.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |
-| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |
-| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |
-| ` executor ` | ` string ` | Yes |  |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |
-| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` integer ` | Yes | Its size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |  |
+| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |  |
+| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |  |
+| ` executor ` | ` string ` | Yes |  |  |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |  |
+| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |  |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` integer ` | Yes | Its size, in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JobFailure
@@ -131,11 +131,11 @@ A finished image.
 
 Why a job failed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` code ` | ` string ` | Yes | The kind of failure, in snake\_case: \`invalid\_request\`, \`limit\_exceeded\`, \`cancelled\`, \`not\_completed\` and others. |
-| ` message ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` code ` | ` string ` | Yes | The kind of failure, in snake\_case: \`invalid\_request\`, \`limit\_exceeded\`, \`cancelled\`, \`not\_completed\` and others. |  |
+| ` message ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JobPhase
@@ -151,12 +151,12 @@ Where a job is. It has finished once \`cancelled\`, \`completed\` (its image is 
 
 A job's progress.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` done ` | ` integer ` | Yes | The work done, of \`total\`, in the job's own units (passes or tiles). minimum: ` 0 `; format: ` "uint64" ` |
-| ` phase ` | [` JobPhase `](#output-json-schema-type-jobphase) | Yes |  |
-| ` total ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` done ` | ` integer ` | Yes | The work done, of \`total\`, in the job's own units (passes or tiles). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` phase ` | [` JobPhase `](#output-json-schema-type-jobphase) | Yes |  |  |
+| ` total ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JobState
@@ -165,20 +165,20 @@ A job's progress.
 
 A render job's status: what Render Progress gives for a job, and what Cancel Render and Regrade Linear Master return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | [` JobFailure `](#output-json-schema-type-jobfailure) \| ` null ` | Yes | Why it failed, or \`null\`. |
-| ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | Yes | Its finished image, or \`null\` until it completes. |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |
-| ` options ` | ` object ` | Yes | Its options, as the render crate gives them. |
-| ` preview_retention_skips ` | ` integer ` | Yes | Preview passes left out because both preview images were still in use. The final image is complete all the same. minimum: ` 0 `; format: ` "uint32" ` |
-| ` progress ` | [` JobProgress `](#output-json-schema-type-jobprogress) | Yes |  |
-| ` request ` | ` object ` | Yes | The image request it runs, as the render crate gives it. |
-| ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
-| ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | [` JobFailure `](#output-json-schema-type-jobfailure) \| ` null ` | Yes | Why it failed, or \`null\`. |  |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | Yes | Its finished image, or \`null\` until it completes. |  |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |  |
+| ` options ` | ` object ` | Yes | Its options, as the render crate gives them. |  |
+| ` preview_retention_skips ` | ` integer ` | Yes | Preview passes left out because both preview images were still in use. The final image is complete all the same. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` progress ` | [` JobProgress `](#output-json-schema-type-jobprogress) | Yes |  |  |
+| ` request ` | ` object ` | Yes | The image request it runs, as the render crate gives it. |  |
+| ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |  |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type PreparationCancelled
@@ -187,13 +187,13 @@ A render job's status: what Render Progress gives for a job, and what Cancel Ren
 
 Cancel Render while the shot queue is still preparing its first job, before it has one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cancel_requested ` | ` boolean ` | Yes | Always true: the preparation was asked to stop. |
-| ` preparing ` | ` boolean ` | Yes | Always true. |
-| ` queue ` | [` RenderQueueState `](#output-json-schema-type-renderqueuestate) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cancel_requested ` | ` boolean ` | Yes | Always true: the preparation was asked to stop. |  |
+| ` preparing ` | ` boolean ` | Yes | Always true. |  |
+| ` queue ` | [` RenderQueueState `](#output-json-schema-type-renderqueuestate) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type RenderJob
@@ -202,12 +202,12 @@ Cancel Render while the shot queue is still preparing its first job, before it h
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type RenderQueueState
@@ -216,15 +216,15 @@ A render job, exactly as \`render.start\` returned it. It belongs to the open de
 
 The shot queue (\`render.batch\`), as Render Progress and Cancel Render report it. Its schema is part of their replies (\`schema::render\_jobs\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string \| null ` | Yes | Why the queue stopped, or \`null\`. |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) \| ` null ` | Yes | The queue's current job, or \`null\`. |
-| ` running ` | ` integer ` | Yes | How many of this design's jobs are still running. minimum: ` 0 `; format: ` "uint" ` |
-| ` shot ` | ` string \| null ` | Yes | The name of the shot that job renders, or \`null\`. |
-| ` waiting ` | ` integer ` | Yes | How many shots wait for their turn. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` preparing ` | ` boolean ` | No | A real native preparation claim, separate from an invented running job. Present, and true, only while the queue prepares a shot that has no job yet. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string \| null ` | Yes | Why the queue stopped, or \`null\`. |  |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) \| ` null ` | Yes | The queue's current job, or \`null\`. |  |
+| ` running ` | ` integer ` | Yes | How many of this design's jobs are still running. | minimum: ` 0 `; format: ` "uint" ` |
+| ` shot ` | ` string \| null ` | Yes | The name of the shot that job renders, or \`null\`. |  |
+| ` waiting ` | ` integer ` | Yes | How many shots wait for their turn. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` preparing ` | ` boolean ` | No | A real native preparation claim, separate from an invented running job. Present, and true, only while the queue prepares a shot that has no job yet. |  |
 
 
 ### Exact Output JSON Schema

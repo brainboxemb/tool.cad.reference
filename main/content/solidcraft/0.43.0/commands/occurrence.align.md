@@ -14,21 +14,21 @@
 
 Align one or more component occurrence placements in world coordinates without modifying shared component geometry.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` capture ` | ` boolean ` | No | Capture the aligned position immediately (default: \`true\`); \`false\` leaves it pending. |
-| ` flip ` | ` boolean ` | No | Flip face/plane normal alignment so normals point the same way instead of meeting opposite. |
-| ` from ` | [` AlignPick `](#input-json-schema-type-alignpick) | No | Source point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |
-| ` from_face ` | [` Point3 `](#input-json-schema-type-point3) | No | Point on a planar source face in world coordinates (turns to meet \`to\_face\` or \`to\_plane\`). |
-| ` from_plane ` | [` AlignPlane `](#input-json-schema-type-alignplane) | No | Source plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |
-| ` move_grounded ` | ` boolean ` | No | Allow aligning a grounded occurrence while keeping it grounded (default: \`false\`). |
-| ` occurrence ` | [` IdOrName `](#input-json-schema-type-idorname) | No | A single occurrence to align, by id or name (optionally disambiguated by \`path\`). |
-| ` occurrences ` | [` OccurrenceList `](#input-json-schema-type-occurrencelist) | No | One or more occurrences to align together, by id or name. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | Exact placement path \`\[occ\_id, ...\]\` of a single occurrence. |
-| ` paths ` | [` OccurrencePaths `](#input-json-schema-type-occurrencepaths) | No | Exact placement paths \`\[\[occ\_id, ...\], ...\]\` of one or more occurrences to align together. |
-| ` to ` | [` AlignPick `](#input-json-schema-type-alignpick) | No | Destination point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |
-| ` to_face ` | [` Point3 `](#input-json-schema-type-point3) | No | Point on a planar destination face in world coordinates. |
-| ` to_plane ` | [` AlignPlane `](#input-json-schema-type-alignplane) | No | Destination plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` capture ` | ` boolean ` | No | Capture the aligned position immediately (default: \`true\`); \`false\` leaves it pending. |  |
+| ` flip ` | ` boolean ` | No | Flip face/plane normal alignment so normals point the same way instead of meeting opposite. |  |
+| ` from ` | [` AlignPick `](#input-json-schema-type-alignpick) | No | Source point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |  |
+| ` from_face ` | [` Point3 `](#input-json-schema-type-point3) | No | Point on a planar source face in world coordinates (turns to meet \`to\_face\` or \`to\_plane\`). |  |
+| ` from_plane ` | [` AlignPlane `](#input-json-schema-type-alignplane) | No | Source plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |  |
+| ` move_grounded ` | ` boolean ` | No | Allow aligning a grounded occurrence while keeping it grounded (default: \`false\`). |  |
+| ` occurrence ` | [` IdOrName `](#input-json-schema-type-idorname) | No | A single occurrence to align, by id or name (optionally disambiguated by \`path\`). |  |
+| ` occurrences ` | [` OccurrenceList `](#input-json-schema-type-occurrencelist) | No | One or more occurrences to align together, by id or name. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | Exact placement path \`\[occ\_id, ...\]\` of a single occurrence. |  |
+| ` paths ` | [` OccurrencePaths `](#input-json-schema-type-occurrencepaths) | No | Exact placement paths \`\[\[occ\_id, ...\], ...\]\` of one or more occurrences to align together. |  |
+| ` to ` | [` AlignPick `](#input-json-schema-type-alignpick) | No | Destination point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |  |
+| ` to_face ` | [` Point3 `](#input-json-schema-type-point3) | No | Point on a planar destination face in world coordinates. |  |
+| ` to_plane ` | [` AlignPlane `](#input-json-schema-type-alignplane) | No | Destination plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |  |
 
 
 ### Referenced types
@@ -414,14 +414,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Result of \`occurrence.align\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrences ` | ` array ` of (` integer `) | Yes | Occurrence ids whose placements were updated, in order. |
-| ` paths ` | ` array ` of (` array ` of (` integer `)) | Yes | Exact placement paths aligned, in order. |
-| ` pending ` | ` boolean ` | Yes | True when \`capture: false\` kept the aligned positions as pending moves. |
-| ` world_transform ` | ` array ` of (` array ` of (` number `)) | Yes | World-space rigid transform applied (column-major 4×4 matrix). minItems: ` 4 `; maxItems: ` 4 ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` shared ` | ` array ` of (` array ` of (` integer `)) | No | Aligned paths that sit inside a component placed more than once: they moved in every placement of it. Left out when there are none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | Occurrence ids whose placements were updated, in order. |  |
+| ` paths ` | ` array ` of (` array ` of (` integer `)) | Yes | Exact placement paths aligned, in order. |  |
+| ` pending ` | ` boolean ` | Yes | True when \`capture: false\` kept the aligned positions as pending moves. |  |
+| ` world_transform ` | ` array ` of (` array ` of (` number `)) | Yes | World-space rigid transform applied (column-major 4×4 matrix). | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` shared ` | ` array ` of (` array ` of (` integer `)) | No | Aligned paths that sit inside a component placed more than once: they moved in every placement of it. Left out when there are none. |  |
 
 
 ### Structure: ` occurrences `

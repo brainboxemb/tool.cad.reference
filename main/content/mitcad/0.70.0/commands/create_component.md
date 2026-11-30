@@ -20,13 +20,13 @@ Components and occurrences \> Component commands and queries
 
 Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed\_in, instead\_of and placement\_warning when it went beside an active component that takes no components. Its reference: model\_reference \{"command": "create\_component"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "create_component" ` | Yes |  |
-| ` activate ` | ` boolean ` | No | Activate the new component; default: ` true ` |
-| ` name ` | ` string ` | No | Its name; default the next Component\<n\> |
-| ` policy ` | ` string \| object ` | No | Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach\_to\_others, attachments\_from\_others, first\_sketch\_attaches, first\_sketch\_attachments\_from\_others, reference\_others, references\_from\_others; the general defaults when left out |
-| ` transform ` | ` array ` of (` array ` of (` number `)) \| ` object ` | No | Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "create_component" ` | Yes |  |  |
+| ` activate ` | ` boolean ` | No | Activate the new component | default: ` true ` |
+| ` name ` | ` string ` | No | Its name; default the next Component\<n\> |  |
+| ` policy ` | ` string \| object ` | No | Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach\_to\_others, attachments\_from\_others, first\_sketch\_attaches, first\_sketch\_attachments\_from\_others, reference\_others, references\_from\_others; the general defaults when left out |  |
+| ` transform ` | ` array ` of (` array ` of (` number `)) \| ` object ` | No | Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |  |
 
 
 ### Structure: ` transform `

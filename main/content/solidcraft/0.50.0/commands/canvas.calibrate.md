@@ -14,12 +14,12 @@
 
 Scale a canvas so that two points on it are a known distance apart: the image is scaled about the first point. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\]: the one the image is scaled about. |
-| ` b ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Another point on the plane, in mm, \[x, y\], not the same as \`a\`. |
-| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
-| ` distance ` | [` Distance `](#input-json-schema-type-distance) | Yes | What the distance from \`a\` to \`b\` really is, in mm (above 0). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\]: the one the image is scaled about. |  |
+| ` b ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Another point on the plane, in mm, \[x, y\], not the same as \`a\`. |  |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |  |
+| ` distance ` | [` Distance `](#input-json-schema-type-distance) | Yes | What the distance from \`a\` to \`b\` really is, in mm (above 0). |  |
 
 
 ### Referenced types
@@ -141,12 +141,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.calibrate\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` number ` | Yes | Its width now, in mm. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The canvas's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` number ` | Yes | Its width now, in mm. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,11 +14,11 @@
 
 Export a sheet's bend table: a row per bend, in mm and degrees, with the rule and the bend's centre line in flat coordinates. A bend that cut-outs split has a row for each piece.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. default: ` null ` |
-| ` format ` | [` BendTableFormat `](#input-json-schema-type-bendtableformat) \| ` null ` | No | csv (a header and a row per bend, quoted body and rule names, CRLF line ends) or json (the flat pattern that \`sheet.flat\_pattern\` returns, as text). Default: csv. |
-| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file; the reply holds the table's text. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. | default: ` null ` |
+| ` format ` | [` BendTableFormat `](#input-json-schema-type-bendtableformat) \| ` null ` | No | csv (a header and a row per bend, quoted body and rule names, CRLF line ends) or json (the flat pattern that \`sheet.flat\_pattern\` returns, as text). Default: csv. |  |
+| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file; the reply holds the table's text. | default: ` null ` |
 
 
 ### Structure: ` format `

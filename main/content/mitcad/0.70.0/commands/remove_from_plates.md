@@ -20,10 +20,10 @@ Print plates
 
 Takes plate items (bodies and occurrences) off their print plates, back to the first plate; a target that is no item is refused (hide a body to keep it off the plates). Its reference: model\_reference \{"command": "remove\_from\_plates"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "remove_from_plates" ` | Yes |  |
-| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes | minItems: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "remove_from_plates" ` | Yes |  |  |
+| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes |  | minItems: ` 1 ` |
 
 
 ### Structure: ` items `

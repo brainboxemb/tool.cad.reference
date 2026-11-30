@@ -14,16 +14,16 @@ Run Plugin
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |
-| ` entry ` | ` string ` | Yes |  |
-| ` path ` | ` string ` | Yes |  |
-| ` expected_design ` | [` DesignToken `](#input-json-schema-type-designtoken) \| ` null ` | No | Refuse an edit unless this is still the design state the caller computed against. default: ` null ` |
-| ` form_guard ` | [` FormGuard `](#input-json-schema-type-formguard) \| ` null ` | No | Populated forms require explicit acknowledgement of this document revision. default: ` null ` |
-| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import. default: ` false ` |
-| ` params ` | ` not specified ` | No | default: ` {} ` |
-| ` ui_event ` | [` UiEvent `](#input-json-schema-type-uievent) \| ` null ` | No | Explicit panel action notification, separate from the entry's ordinary arguments. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |  |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` expected_design ` | [` DesignToken `](#input-json-schema-type-designtoken) \| ` null ` | No | Refuse an edit unless this is still the design state the caller computed against. | default: ` null ` |
+| ` form_guard ` | [` FormGuard `](#input-json-schema-type-formguard) \| ` null ` | No | Populated forms require explicit acknowledgement of this document revision. | default: ` null ` |
+| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import. | default: ` false ` |
+| ` params ` | ` not specified ` | No |  | default: ` {} ` |
+| ` ui_event ` | [` UiEvent `](#input-json-schema-type-uievent) \| ` null ` | No | Explicit panel action notification, separate from the entry's ordinary arguments. | default: ` null ` |
 
 
 ### Structure: ` expected_design `
@@ -49,10 +49,10 @@ Run Plugin
 
 An open document session and its committed history state, kept outside authored document data. Saving preserves a token; committed edits, undo and redo each produce a fresh revision. Opening or importing a document creates a fresh identity, including reopening the same file. Both strings are opaque and must only be compared for equality within their open session.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_id ` | ` string ` | Yes | minLength: ` 1 `; maxLength: ` 128 ` |
-| ` revision ` | ` string ` | Yes | minLength: ` 1 `; maxLength: ` 128 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_id ` | ` string ` | Yes |  | minLength: ` 1 `; maxLength: ` 128 ` |
+| ` revision ` | ` string ` | Yes |  | minLength: ` 1 `; maxLength: ` 128 ` |
 
 
 #### Input JSON Schema type EventKind
@@ -68,10 +68,10 @@ enum: ` ["press", "select", "edit", "change", "enter", "exit"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_id ` | ` string ` | Yes |  |
-| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_id ` | ` string ` | Yes |  |  |
+| ` revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Input JSON Schema type UiEvent
@@ -80,13 +80,13 @@ enum: ` ["press", "select", "edit", "change", "enter", "exit"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` event ` | [` EventKind `](#input-json-schema-type-eventkind) | Yes |  |
-| ` panel ` | ` string ` | Yes |  |
-| ` path ` | ` string ` | Yes |  |
-| ` row ` | ` string \| null ` | No | An opaque row id, separate from the slash path; it may itself contain slashes. |
-| ` value ` | [` UiValue `](#input-json-schema-type-uivalue) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` event ` | [` EventKind `](#input-json-schema-type-eventkind) | Yes |  |  |
+| ` panel ` | ` string ` | Yes |  |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` row ` | ` string \| null ` | No | An opaque row id, separate from the slash path; it may itself contain slashes. |  |
+| ` value ` | [` UiValue `](#input-json-schema-type-uivalue) \| ` null ` | No |  |  |
 
 
 #### Input JSON Schema type UiValue
@@ -344,15 +344,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` result ` | ` any ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |
-| ` forms ` | ` array ` of ([` FormRequest `](#output-json-schema-type-formrequest)) | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
-| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` result ` | ` any ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |  |
+| ` forms ` | ` array ` of ([` FormRequest `](#output-json-schema-type-formrequest)) | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |  |
+| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |  |
 
 
 ### Structure: ` form_validation `
@@ -399,12 +399,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entry ` | ` string ` | Yes |  |
-| ` params ` | ` any ` | Yes |  |
-| ` plugin ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` params ` | ` any ` | Yes |  |  |
+| ` plugin ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FormValidation
@@ -413,12 +413,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` boolean ` | Yes |  |
-| ` errors ` | ` object ` | Yes |  |
-| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` boolean ` | Yes |  |  |
+| ` errors ` | ` object ` | Yes |  |  |
+| ` revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PluginView

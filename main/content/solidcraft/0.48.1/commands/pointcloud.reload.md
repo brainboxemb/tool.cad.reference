@@ -14,9 +14,9 @@
 
 Read a point cloud's file again from where it was inserted. The points, colours, segments, triangles and properties are replaced; the name, placement, units, point size and colouring are kept, and so are the filters on properties the file still has. The file is read under the limit the cloud was inserted with, so a file that grew is thinned only past that limit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |  |
 
 
 ### Referenced types
@@ -64,14 +64,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`pointcloud.reload\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cloud ` | ` integer ` | Yes | The cloud's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` points ` | ` integer ` | Yes | How many points it has now. minimum: ` 0 `; format: ` "uint" ` |
-| ` segments ` | ` integer ` | Yes | How many segments it has now. minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles ` | ` integer ` | Yes | How many triangles it has now. minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cloud ` | ` integer ` | Yes | The cloud's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` points ` | ` integer ` | Yes | How many points it has now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` segments ` | ` integer ` | Yes | How many segments it has now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles it has now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` warnings `

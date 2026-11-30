@@ -14,9 +14,9 @@
 
 Check the open drawing, or one of its sheets. Read-only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string ` | No | The sheet, by id or name (default: every sheet). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string ` | No | The sheet, by id or name (default: every sheet). |  |
 
 
 ### Exact Input JSON Schema
@@ -43,14 +43,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.check\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` counts ` | ` array ` of ([` KindCount `](#output-json-schema-type-kindcount)) | Yes | Each kind found, with how many, in the schema's order. |
-| ` coverage ` | ` array ` of ([` Coverage `](#output-json-schema-type-coverage)) | Yes | Each feature of the design, in timeline order. Not findings: a script reads the two apart. |
-| ` coverage_counts ` | ` array ` of ([` StateCount `](#output-json-schema-type-statecount)) | Yes | Each state found, with how many, in the schema's order. |
-| ` findings ` | ` array ` of ([` Finding `](#output-json-schema-type-finding)) | Yes | In sheet order, then by the record each names. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` sheet ` | ` string \| null ` | No | The sheet checked, by id, when the request named one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` counts ` | ` array ` of ([` KindCount `](#output-json-schema-type-kindcount)) | Yes | Each kind found, with how many, in the schema's order. |  |
+| ` coverage ` | ` array ` of ([` Coverage `](#output-json-schema-type-coverage)) | Yes | Each feature of the design, in timeline order. Not findings: a script reads the two apart. |  |
+| ` coverage_counts ` | ` array ` of ([` StateCount `](#output-json-schema-type-statecount)) | Yes | Each state found, with how many, in the schema's order. |  |
+| ` findings ` | ` array ` of ([` Finding `](#output-json-schema-type-finding)) | Yes | In sheet order, then by the record each names. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` sheet ` | ` string \| null ` | No | The sheet checked, by id, when the request named one. |  |
 
 
 ### Structure: ` counts `
@@ -91,10 +91,10 @@ What kind of record a finding names.
 
 The record a finding names.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` kind ` | [` CheckedKind `](#output-json-schema-type-checkedkind) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` kind ` | [` CheckedKind `](#output-json-schema-type-checkedkind) | Yes |  |  |
 
 
 #### Output JSON Schema type Coverage
@@ -103,13 +103,13 @@ The record a finding names.
 
 One feature of the design, and whether the drawing dimensions or notes it. This is coverage: a dimension or a note points at it, not that it is fully dimensioned.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name in the timeline. |
-| ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |
-| ` by ` | ` array ` of ([` CheckedObject `](#output-json-schema-type-checkedobject)) | No | The dimensions and notes that point at a face it made. |
-| ` why ` | ` string \| null ` | No | Why it is unknown or not applicable, in words. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name in the timeline. |  |
+| ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |  |
+| ` by ` | ` array ` of ([` CheckedObject `](#output-json-schema-type-checkedobject)) | No | The dimensions and notes that point at a face it made. |  |
+| ` why ` | ` string \| null ` | No | Why it is unknown or not applicable, in words. |  |
 
 
 #### Output JSON Schema type CoverageState
@@ -129,15 +129,15 @@ Whether the drawing dimensions or notes a feature. A closed list, as \[\`Finding
 
 One thing that makes the drawing wrong or incomplete.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | [` FindingKind `](#output-json-schema-type-findingkind) | Yes |  |
-| ` object ` | [` CheckedObject `](#output-json-schema-type-checkedobject) | Yes |  |
-| ` sheet ` | ` string ` | Yes | The sheet it is on, by id. |
-| ` why ` | ` string ` | Yes | Why, in words. |
-| ` cell ` | ` string \| null ` | No | A title block finding's cell, by name. |
-| ` field ` | ` string \| null ` | No | An empty field, as \`source.key\` (\`component.part\_number\`). |
-| ` item ` | ` string \| null ` | No | A parts list row, by item (\`1.2\`). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | [` FindingKind `](#output-json-schema-type-findingkind) | Yes |  |  |
+| ` object ` | [` CheckedObject `](#output-json-schema-type-checkedobject) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes | The sheet it is on, by id. |  |
+| ` why ` | ` string ` | Yes | Why, in words. |  |
+| ` cell ` | ` string \| null ` | No | A title block finding's cell, by name. |  |
+| ` field ` | ` string \| null ` | No | An empty field, as \`source.key\` (\`component.part\_number\`). |  |
+| ` item ` | ` string \| null ` | No | A parts list row, by item (\`1.2\`). |  |
 
 
 #### Output JSON Schema type FindingKind
@@ -164,10 +164,10 @@ What a finding is. A closed list: a new kind is a change of this schema, so a sc
 
 How many findings there are of one kind.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` kind ` | [` FindingKind `](#output-json-schema-type-findingkind) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` kind ` | [` FindingKind `](#output-json-schema-type-findingkind) | Yes |  |  |
 
 
 #### Output JSON Schema type StateCount
@@ -176,10 +176,10 @@ How many findings there are of one kind.
 
 How many features are in one state.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |  |
 
 
 ### Exact Output JSON Schema

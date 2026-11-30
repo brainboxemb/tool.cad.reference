@@ -14,12 +14,12 @@
 
 Hold 3D points on a plane.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` plane ` | [` PlaneTarget `](#input-json-schema-type-planetarget) | Yes | The plane: an origin plane of the sketch's 3D space, a construction plane, or a planar model face. |
-| ` point ` | ` string \| null ` | No | A 3D point ref: \`\<curve\>.start\`, \`.end\`, \`.through\`, \`.\<n\>\`, or a 3D point's id. default: ` null ` |
-| ` points ` | ` array \| null ` | No | Several 3D point refs, each held on the plane. default: ` null ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` plane ` | [` PlaneTarget `](#input-json-schema-type-planetarget) | Yes | The plane: an origin plane of the sketch's 3D space, a construction plane, or a planar model face. |  |
+| ` point ` | ` string \| null ` | No | A 3D point ref: \`\<curve\>.start\`, \`.end\`, \`.through\`, \`.\<n\>\`, or a 3D point's id. | default: ` null ` |
+| ` points ` | ` array \| null ` | No | Several 3D point refs, each held on the plane. | default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` points `
@@ -135,12 +135,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.on\_plane\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per point (an existing one when the point already had it). |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per point (an existing one when the point already had it). |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

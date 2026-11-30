@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Moves the timeline marker: the features from position on are rolled back. Its reference: model\_reference \{"command": "set\_marker"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_marker" ` | Yes |  |
-| ` position ` | ` integer ` | Yes | The number of features before the marker; minimum: ` 0 ` |
-| ` temporary ` | ` boolean ` | No | For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_marker" ` | Yes |  |  |
+| ` position ` | ` integer ` | Yes | The number of features before the marker | minimum: ` 0 ` |
+| ` temporary ` | ` boolean ` | No | For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

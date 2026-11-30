@@ -14,9 +14,9 @@
 
 Join occurrences so that they move together, as they are: a rigid joint, made as built, from the first occurrence to each of the others. One undo step for each joint.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrences ` | [` OccurrenceList `](#input-json-schema-type-occurrencelist) | Yes | The occurrences, each by id or name: 2 to 1000. The first is the one the others are joined to. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrences ` | [` OccurrenceList `](#input-json-schema-type-occurrencelist) | Yes | The occurrences, each by id or name: 2 to 1000. The first is the one the others are joined to. |  |
 
 
 ### Referenced types
@@ -81,10 +81,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.rigid\_group\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joints ` | ` array ` of (` integer `) | Yes | The rigid joints made, by id: one for each occurrence after the first. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joints ` | ` array ` of (` integer `) | Yes | The rigid joints made, by id: one for each occurrence after the first. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` joints `

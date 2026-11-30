@@ -20,13 +20,13 @@ Configurations and tables
 
 One configuration row per key of a table's column, setting an option to it. Result: rows, added, updated, created, moves. Its reference: model\_reference \{"command": "generate\_configuration\_rows"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "generate_configuration_rows" ` | Yes |  |
-| ` column ` | ` string ` | Yes | Its column of keys |
-| ` option ` | ` string ` | Yes | The option (a user parameter) the rows set |
-| ` table ` | ` string ` | Yes | The table |
-| ` columns ` | ` array ` of (` string `) | No | Other columns of the table as the closed table's parameter columns |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "generate_configuration_rows" ` | Yes |  |  |
+| ` column ` | ` string ` | Yes | Its column of keys |  |
+| ` option ` | ` string ` | Yes | The option (a user parameter) the rows set |  |
+| ` table ` | ` string ` | Yes | The table |  |
+| ` columns ` | ` array ` of (` string `) | No | Other columns of the table as the closed table's parameter columns |  |
 
 
 ### Structure: ` columns `

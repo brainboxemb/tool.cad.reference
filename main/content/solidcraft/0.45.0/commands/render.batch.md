@@ -14,9 +14,9 @@ Render All Shots
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` request ` | ` object \| null ` | No | Optional render.start request. Its setup is shared, with each saved shot's camera. Without a request, use the first saved shot's setup (name order). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` request ` | ` object \| null ` | No | Optional render.start request. Its setup is shared, with each saved shot's camera. Without a request, use the first saved shot's setup (name order). |  |
 
 
 ### Exact Input JSON Schema
@@ -44,9 +44,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` queued ` | ` integer ` | Yes | Total accepted shots, including the first active job. At most 32. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` queued ` | ` integer ` | Yes | Total accepted shots, including the first active job. At most 32. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

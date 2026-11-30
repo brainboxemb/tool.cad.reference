@@ -14,10 +14,10 @@
 
 Keep the camera as a named view of the design. One undo step. A view of the same name is replaced.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` camera ` | [` ViewCamera `](#input-json-schema-type-viewcamera) | Yes | The camera to keep: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?\}\`, finite, with a distance above 0. |
-| ` name ` | [` SavedViewName `](#input-json-schema-type-savedviewname) \| ` null ` | No | The view's name, at most 128 bytes once surrounding spaces are cut. Default: "Named View" and the first number no view's name has. A value that is not text is reported, though the handler would read it as left out. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` camera ` | [` ViewCamera `](#input-json-schema-type-viewcamera) | Yes | The camera to keep: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?\}\`, finite, with a distance above 0. |  |
+| ` name ` | [` SavedViewName `](#input-json-schema-type-savedviewname) \| ` null ` | No | The view's name, at most 128 bytes once surrounding spaces are cut. Default: "Named View" and the first number no view's name has. A value that is not text is reported, though the handler would read it as left out. |  |
 
 
 ### Structure: ` name `
@@ -40,13 +40,13 @@ A name of at most 128 bytes once surrounding spaces are cut.
 
 An orbit camera. Angles are in radians, about the up axis.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
-| ` pitch ` | ` number ` | Yes | Elevation of the eye above the ground plane. |
-| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. | exclusiveMinimum: ` 0 ` |
+| ` pitch ` | ` number ` | Yes | Elevation of the eye above the ground plane. |  |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |  |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. | default: ` 0.0 ` |
 
 
 ### Exact Input JSON Schema
@@ -132,10 +132,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.save\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` view ` | ` string ` | Yes | The name the view was kept under. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | ` string ` | Yes | The name the view was kept under. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.set\_home\` and \`view.reset\_home\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` home ` | [` ViewEntry `](#output-json-schema-type-viewentry) \| ` null ` | Yes | The camera Home goes to now; none: the iso view framing the model. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` home ` | [` ViewEntry `](#output-json-schema-type-viewentry) \| ` null ` | Yes | The camera Home goes to now; none: the iso view framing the model. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` home `
@@ -57,17 +57,17 @@ What \`view.set\_home\` and \`view.reset\_home\` return.
 
 A named view, as \`view.list\` gives it. Only its schema is described here: the reply carries the design's own \[\`solidcraft\_doc::NamedView\`\] values.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. format: ` "double" ` |
-| ` fov ` | ` number ` | Yes | Vertical field of view in radians; 0 is orthographic. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The view's name. |
-| ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians. format: ` "double" ` |
-| ` roll ` | ` number ` | Yes | Rotation about the view direction in radians. format: ` "double" ` |
-| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` up ` | ` string ` | Yes | World axis pointing up, serialized as "z" or "y". |
-| ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. | format: ` "double" ` |
+| ` fov ` | ` number ` | Yes | Vertical field of view in radians; 0 is orthographic. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The view's name. |  |
+| ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians. | format: ` "double" ` |
+| ` roll ` | ` number ` | Yes | Rotation about the view direction in radians. | format: ` "double" ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` up ` | ` string ` | Yes | World axis pointing up, serialized as "z" or "y". |  |
+| ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

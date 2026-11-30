@@ -14,12 +14,12 @@
 
 Move bodies into another component, keeping them where they are in the world. All or nothing, one undo step; refused while the timeline is rolled back.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` DefinitionBodies `](#input-json-schema-type-definitionbodies) | Yes | The bodies, by name. |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |
-| ` component_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | The placement of that component to place them by, as occurrence ids from the top (up to 64). A component placed more than once gets them in every instance. Default: its only placement, else the active one. |
-| ` from_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | The placement of their component they move from, as occurrence ids from the top (up to 64). Default: its only placement, else its first, where its bodies have their own names. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` DefinitionBodies `](#input-json-schema-type-definitionbodies) | Yes | The bodies, by name. |  |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |  |
+| ` component_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | The placement of that component to place them by, as occurrence ids from the top (up to 64). A component placed more than once gets them in every instance. Default: its only placement, else the active one. |  |
+| ` from_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | The placement of their component they move from, as occurrence ids from the top (up to 64). Default: its only placement, else its first, where its bodies have their own names. |  |
 
 
 ### Referenced types
@@ -116,12 +116,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.move\_bodies\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved. |
-| ` component ` | ` integer ` | Yes | The component they went to, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` features ` | ` array ` of (` integer `) | Yes | The Body Transfer features that moved them, by id, in the order of \`bodies\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved. |  |
+| ` component ` | ` integer ` | Yes | The component they went to, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` features ` | ` array ` of (` integer `) | Yes | The Body Transfer features that moved them, by id, in the order of \`bodies\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

@@ -20,17 +20,17 @@ Motion links
 
 Adds a motion link: one joint's motion follows another's. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_motion\_link"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` object ` | Yes | The leading motion |
-| ` b ` | ` object ` | Yes | The following motion |
-| ` cmd ` | ` "add_motion_link" ` | Yes |  |
-| ` coupling ` | ` object ` | Yes | How b follows a, by its type: ratio \{ratio\}, gear \{ra, rb, internal\}, rack\_pinion \{radius\}, screw \{lead\} (a size is a value or round geometry \{occurrence, geometry\}), cam \{profile, follower, tip\}; model\_reference \{"section": "Motion links"\} |
-| ` as_built ` | ` boolean ` | No | Without an offset: keep the joints where they are (the default for every coupling but a cam) |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` name ` | ` string ` | No | Its name |
-| ` offset ` | ` number \| string ` | No | b's value where a's is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` reverse ` | ` boolean ` | No | Reverses the following motion; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` object ` | Yes | The leading motion |  |
+| ` b ` | ` object ` | Yes | The following motion |  |
+| ` cmd ` | ` "add_motion_link" ` | Yes |  |  |
+| ` coupling ` | ` object ` | Yes | How b follows a, by its type: ratio \{ratio\}, gear \{ra, rb, internal\}, rack\_pinion \{radius\}, screw \{lead\} (a size is a value or round geometry \{occurrence, geometry\}), cam \{profile, follower, tip\}; model\_reference \{"section": "Motion links"\} |  |
+| ` as_built ` | ` boolean ` | No | Without an offset: keep the joints where they are (the default for every coupling but a cam) |  |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` name ` | ` string ` | No | Its name |  |
+| ` offset ` | ` number \| string ` | No | b's value where a's is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` reverse ` | ` boolean ` | No | Reverses the following motion | default: ` false ` |
 
 
 ### Structure: ` a `

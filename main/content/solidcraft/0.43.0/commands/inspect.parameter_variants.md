@@ -14,9 +14,9 @@
 
 Compare independent sets of parameter values without editing the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` variants ` | ` array ` of ([` ParameterVariant `](#input-json-schema-type-parametervariant)) | Yes | Candidates to evaluate, in order, each starting from the open design. minItems: ` 1 `; maxItems: ` 12 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` variants ` | ` array ` of ([` ParameterVariant `](#input-json-schema-type-parametervariant)) | Yes | Candidates to evaluate, in order, each starting from the open design. | minItems: ` 1 `; maxItems: ` 12 ` |
 
 
 ### Structure: ` variants `
@@ -31,10 +31,10 @@ Compare independent sets of parameter values without editing the design.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | A unique nonblank label, at most 80 bytes. minLength: ` 1 `; maxLength: ` 80 ` |
-| ` set ` | ` object ` | Yes | One to 16 existing parameters. Expressions are evaluated together. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | A unique nonblank label, at most 80 bytes. | minLength: ` 1 `; maxLength: ` 80 ` |
+| ` set ` | ` object ` | Yes | One to 16 existing parameters. Expressions are evaluated together. |  |
 
 
 #### Input JSON Schema type VariantValue
@@ -117,10 +117,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` baseline ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) | Yes |  |
-| ` results ` | ` array ` of ([` VariantResult `](#output-json-schema-type-variantresult)) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` baseline ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) | Yes |  |  |
+| ` results ` | ` array ` of ([` VariantResult `](#output-json-schema-type-variantresult)) | Yes |  |  |
 
 
 ### Structure: ` results `
@@ -135,11 +135,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A feature that fails at this value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes |  |
-| ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes |  |  |
+| ` feature ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type FeatureWarned
@@ -148,11 +148,11 @@ A feature that fails at this value.
 
 A feature that warns at this value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` warning ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` warning ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type JointFlipped
@@ -161,12 +161,12 @@ A feature that warns at this value.
 
 A joint origin whose z axis turned over.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` degrees ` | ` number ` | Yes | How far it turned, to 0.1°. format: ` "double" ` |
-| ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` degrees ` | ` number ` | Yes | How far it turned, to 0.1°. | format: ` "double" ` |
+| ` joint ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) | Yes |  |  |
 
 
 #### Output JSON Schema type JointLost
@@ -175,12 +175,12 @@ A joint origin whose z axis turned over.
 
 A joint that loses an origin (\`origin\`), or that the joint solve can no longer apply (no \`origin\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` why ` | ` string ` | Yes |  |
-| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` why ` | ` string ` | Yes |  |  |
+| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) \| ` null ` | No |  |  |
 
 
 #### Output JSON Schema type JointSide
@@ -196,12 +196,12 @@ Which origin of a joint. enum: ` ["a", "b"] `
 
 A sketch whose solve fails or folds at this value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` failing ` | ` array ` of (` string `) | Yes | The constraints its solve can't meet. |
-| ` folded ` | ` array ` of (` string `) | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |
-| ` name ` | ` string ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` failing ` | ` array ` of (` string `) | Yes | The constraints its solve can't meet. |  |
+| ` folded ` | ` array ` of (` string `) | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type SketchFlipped
@@ -210,11 +210,11 @@ A sketch whose solve fails or folds at this value.
 
 A sketch whose plane turned over.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` degrees ` | ` number ` | Yes | How far its normal turned, to 0.1°. format: ` "double" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` degrees ` | ` number ` | Yes | How far its normal turned, to 0.1°. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type SweepChanges
@@ -223,14 +223,14 @@ A sketch whose plane turned over.
 
 What changed at one value against the design as it is.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` failed ` | ` array ` of ([` FeatureFailed `](#output-json-schema-type-featurefailed)) | Yes | Features that build now and fail at this value. |
-| ` joints_flipped ` | ` array ` of ([` JointFlipped `](#output-json-schema-type-jointflipped)) | Yes | Joints with an origin whose z axis turned more than 90° on its own part. |
-| ` joints_lost ` | ` array ` of ([` JointLost `](#output-json-schema-type-jointlost)) | Yes | Joints that lose an origin, or that the joint solve can no longer apply. |
-| ` sketches_failed ` | ` array ` of ([` SketchFailed `](#output-json-schema-type-sketchfailed)) | Yes | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |
-| ` sketches_flipped ` | ` array ` of ([` SketchFlipped `](#output-json-schema-type-sketchflipped)) | Yes | Sketches whose plane's normal turned more than 90°. |
-| ` warned ` | ` array ` of ([` FeatureWarned `](#output-json-schema-type-featurewarned)) | Yes | Features that warn at this value, with a warning they don't have now. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` failed ` | ` array ` of ([` FeatureFailed `](#output-json-schema-type-featurefailed)) | Yes | Features that build now and fail at this value. |  |
+| ` joints_flipped ` | ` array ` of ([` JointFlipped `](#output-json-schema-type-jointflipped)) | Yes | Joints with an origin whose z axis turned more than 90° on its own part. |  |
+| ` joints_lost ` | ` array ` of ([` JointLost `](#output-json-schema-type-jointlost)) | Yes | Joints that lose an origin, or that the joint solve can no longer apply. |  |
+| ` sketches_failed ` | ` array ` of ([` SketchFailed `](#output-json-schema-type-sketchfailed)) | Yes | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |  |
+| ` sketches_flipped ` | ` array ` of ([` SketchFlipped `](#output-json-schema-type-sketchflipped)) | Yes | Sketches whose plane's normal turned more than 90°. |  |
+| ` warned ` | ` array ` of ([` FeatureWarned `](#output-json-schema-type-featurewarned)) | Yes | Features that warn at this value, with a warning they don't have now. |  |
 
 
 #### Output JSON Schema type VariantMetrics
@@ -239,13 +239,13 @@ What changed at one value against the design as it is.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` mass_g ` | ` number ` | Yes | format: ` "double" ` |
-| ` open_bodies_skipped ` | ` integer ` | Yes | Open bodies are not included in volume or mass. minimum: ` 0 `; format: ` "uint64" ` |
-| ` unmeasured_bodies ` | ` integer ` | Yes | Bodies the measurement could not evaluate are not included in the totals. minimum: ` 0 `; format: ` "uint" ` |
-| ` volume_mm3 ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` mass_g ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` open_bodies_skipped ` | ` integer ` | Yes | Open bodies are not included in volume or mass. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` unmeasured_bodies ` | ` integer ` | Yes | Bodies the measurement could not evaluate are not included in the totals. | minimum: ` 0 `; format: ` "uint" ` |
+| ` volume_mm3 ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 #### Output JSON Schema type VariantResult
@@ -254,14 +254,14 @@ What changed at one value against the design as it is.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` ms ` | ` number ` | Yes | The time spent rebuilding, in ms. format: ` "double" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` ok ` | ` boolean ` | Yes | Whether the candidate rebuilt, was measurable and introduced no regressions. |
-| ` diagnostics ` | [` SweepChanges `](#output-json-schema-type-sweepchanges) \| ` null ` | No |  |
-| ` error ` | ` string \| null ` | No |  |
-| ` metrics ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` ms ` | ` number ` | Yes | The time spent rebuilding, in ms. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` ok ` | ` boolean ` | Yes | Whether the candidate rebuilt, was measurable and introduced no regressions. |  |
+| ` diagnostics ` | [` SweepChanges `](#output-json-schema-type-sweepchanges) \| ` null ` | No |  |  |
+| ` error ` | ` string \| null ` | No |  |  |
+| ` metrics ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) \| ` null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

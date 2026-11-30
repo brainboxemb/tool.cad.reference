@@ -20,11 +20,11 @@ Commands · headless MCP
 
 Adds a relation. Result: made. Its reference: model\_reference \{"command": "sketch3d.add\_constraint"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.add_constraint" ` | Yes |  |
-| ` constraint ` | ` object ` | Yes | A relation as in the definition, without id: coincident, fix, attach, align, point\_on, midpoint, tangent, equal, normal\_align, on\_sketch\_plane, parallel, perpendicular, symmetric, concentric, curvature, on\_plane; model\_reference \{"command": "sketch3d.add\_constraint"\} gives their fields |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.add_constraint" ` | Yes |  |  |
+| ` constraint ` | ` object ` | Yes | A relation as in the definition, without id: coincident, fix, attach, align, point\_on, midpoint, tangent, equal, normal\_align, on\_sketch\_plane, parallel, perpendicular, symmetric, concentric, curvature, on\_plane; model\_reference \{"command": "sketch3d.add\_constraint"\} gives their fields |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` constraint `

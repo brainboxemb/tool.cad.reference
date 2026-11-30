@@ -14,9 +14,9 @@
 
 List the installed, enabled plugins' entries as tools for agents (\`plugin.tools\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | Only this tool (\`\<plugin\>.\<entry\>\`), with its \`approval\`. Without it every tool is listed, without approvals, and no component is read. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string \| null ` | No | Only this tool (\`\<plugin\>.\<entry\>\`), with its \`approval\`. Without it every tool is listed, without approvals, and no component is read. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -45,10 +45,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` tools ` | ` array ` of ([` PluginTool `](#output-json-schema-type-plugintool)) | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` tools ` | ` array ` of ([` PluginTool `](#output-json-schema-type-plugintool)) | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `
@@ -77,19 +77,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One installed plugin entry as a tool. Every text field except \`name\`, \`plugin\` and \`entry\` comes from the plugin's own manifest: plugin text, not SolidCraft's.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` description ` | ` string ` | Yes |  |
-| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` entry ` | ` string ` | Yes |  |
-| ` input_schema ` | ` not specified ` | Yes | The tool's arguments: a command entry's declared inputs, strict (no undeclared field); an importer's \`\{path, options\}\`, \`options\` its declared options. |
-| ` kind ` | [` PluginToolKind `](#output-json-schema-type-plugintoolkind) | Yes |  |
-| ` name ` | ` string ` | Yes | \`\<plugin\>.\<entry\>\`: the tool's name and, for a command entry, the command it runs. |
-| ` plugin ` | ` string ` | Yes | The plugin's id. |
-| ` plugin_name ` | ` string ` | Yes | The plugin's name, version and description, from its manifest. |
-| ` plugin_version ` | ` string ` | Yes |  |
-| ` approval ` | ` string \| null ` | No | A command entry's package hash, which its \`\<plugin\>.\<entry\>\` call passes as \`approval\`; given when the tool is asked for by \`name\`. |
-| ` extensions ` | ` array ` of (` string `) | No | The extensions an importer opens, lowercase, without the dot; empty for a command. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` description ` | ` string ` | Yes |  |  |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |  |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` input_schema ` | ` not specified ` | Yes | The tool's arguments: a command entry's declared inputs, strict (no undeclared field); an importer's \`\{path, options\}\`, \`options\` its declared options. |  |
+| ` kind ` | [` PluginToolKind `](#output-json-schema-type-plugintoolkind) | Yes |  |  |
+| ` name ` | ` string ` | Yes | \`\<plugin\>.\<entry\>\`: the tool's name and, for a command entry, the command it runs. |  |
+| ` plugin ` | ` string ` | Yes | The plugin's id. |  |
+| ` plugin_name ` | ` string ` | Yes | The plugin's name, version and description, from its manifest. |  |
+| ` plugin_version ` | ` string ` | Yes |  |  |
+| ` approval ` | ` string \| null ` | No | A command entry's package hash, which its \`\<plugin\>.\<entry\>\` call passes as \`approval\`; given when the tool is asked for by \`name\`. |  |
+| ` extensions ` | ` array ` of (` string `) | No | The extensions an importer opens, lowercase, without the dot; empty for a command. |  |
 
 
 #### Output JSON Schema type PluginToolKind

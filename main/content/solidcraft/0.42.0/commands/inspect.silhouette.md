@@ -14,12 +14,12 @@
 
 A tightly framed, view-aligned union of the projected body meshes, as a run-length mask. Changes nothing in the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` BodyNames `](#input-json-schema-type-bodynames) | No | The world bodies to outline, by name; a named hidden body is included. Default: the visible bodies. |
-| ` camera ` | [` SilhouetteCamera `](#input-json-schema-type-silhouettecamera) | No | A camera to look from, in mm and radians; \`fov\` 0 means parallel. Not with \`view\`. |
-| ` rows ` | ` integer ` | No | The mask's height in pixels, clamped to 16..1024. Default: 240. default: ` 240 ` |
-| ` view ` | ` string ` | No | A standard view to look from. Not with \`camera\`. Default: front. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` BodyNames `](#input-json-schema-type-bodynames) | No | The world bodies to outline, by name; a named hidden body is included. Default: the visible bodies. |  |
+| ` camera ` | [` SilhouetteCamera `](#input-json-schema-type-silhouettecamera) | No | A camera to look from, in mm and radians; \`fov\` 0 means parallel. Not with \`view\`. |  |
+| ` rows ` | ` integer ` | No | The mask's height in pixels, clamped to 16..1024. Default: 240. | default: ` 240 ` |
+| ` view ` | ` string ` | No | A standard view to look from. Not with \`camera\`. Default: front. |  |
 
 
 ### Referenced types
@@ -40,13 +40,13 @@ One body name, or a list of up to 10000.
 
 An orbit camera, in mm and radians. Other keys are ignored.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
-| ` pitch ` | ` number ` | Yes | Elevation above the ground plane. |
-| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` yaw ` | ` number ` | Yes | Turn about the vertical axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is parallel. Default: 0. default: ` 0.0 `; minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. | exclusiveMinimum: ` 0 ` |
+| ` pitch ` | ` number ` | Yes | Elevation above the ground plane. |  |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` yaw ` | ` number ` | Yes | Turn about the vertical axis; 0 looks along +Y, from the front. |  |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is parallel. Default: 0. | default: ` 0.0 `; minimum: ` 0 ` |
 
 
 ### Exact Input JSON Schema
@@ -149,19 +149,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.silhouette\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies are in the outline. minimum: ` 0 `; format: ` "uint" ` |
-| ` box_mm ` | ` array ` of (` array ` of (` number `)) | Yes | The view-plane box the mask frames, in mm: \`\[\[u\_min, v\_min\], \[u\_max, v\_max\]\]\`, u along \`right\` and v along \`up\`. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` height ` | ` integer ` | Yes | The mask's height in pixels. minimum: ` 0 `; format: ` "uint" ` |
-| ` mask ` | ` array ` of (` array ` of (` array ` of (` integer `))) | Yes | One entry per pixel row, top first: the filled runs of that row as \`\[start, end)\` pixel columns. |
-| ` mm_per_px ` | ` number ` | Yes | The size of a pixel in the view plane, in mm. format: ` "double" ` |
-| ` projection ` | [` SilhouetteProjection `](#output-json-schema-type-silhouetteprojection) | Yes |  |
-| ` right ` | ` array ` of (` number `) | Yes | The world direction of the mask's x axis. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` triangles ` | ` integer ` | Yes | How many triangles they have. minimum: ` 0 `; format: ` "uint" ` |
-| ` up ` | ` array ` of (` number `) | Yes | The world direction of the mask's rows going up. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` width ` | ` integer ` | Yes | The mask's width in pixels. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes | How many bodies are in the outline. | minimum: ` 0 `; format: ` "uint" ` |
+| ` box_mm ` | ` array ` of (` array ` of (` number `)) | Yes | The view-plane box the mask frames, in mm: \`\[\[u\_min, v\_min\], \[u\_max, v\_max\]\]\`, u along \`right\` and v along \`up\`. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` height ` | ` integer ` | Yes | The mask's height in pixels. | minimum: ` 0 `; format: ` "uint" ` |
+| ` mask ` | ` array ` of (` array ` of (` array ` of (` integer `))) | Yes | One entry per pixel row, top first: the filled runs of that row as \`\[start, end)\` pixel columns. |  |
+| ` mm_per_px ` | ` number ` | Yes | The size of a pixel in the view plane, in mm. | format: ` "double" ` |
+| ` projection ` | [` SilhouetteProjection `](#output-json-schema-type-silhouetteprojection) | Yes |  |  |
+| ` right ` | ` array ` of (` number `) | Yes | The world direction of the mask's x axis. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles they have. | minimum: ` 0 `; format: ` "uint" ` |
+| ` up ` | ` array ` of (` number `) | Yes | The world direction of the mask's rows going up. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` width ` | ` integer ` | Yes | The mask's width in pixels. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` box_mm `

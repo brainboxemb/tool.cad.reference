@@ -20,21 +20,21 @@ Commands \> Timeline and parameters
 
 Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model\_reference \{"command": "set\_parameter"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_parameter" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The parameter; minLength: ` 1 ` |
-| ` comment ` | ` string ` | No | Its comment |
-| ` expression ` | ` string ` | No | Instead of value: an expression |
-| ` favorite ` | ` boolean ` | No | A favourite |
-| ` group ` | ` string ` | No | A user parameter's group: a path nested with / (Cabinet/Doors), made when it does not exist; "" takes it out of its group |
-| ` max ` | ` number \| string \| null ` | No | The greatest value (a value or an expression; null or "" removes it; model\_reference \{"section": "Parameter limits"\}) |
-| ` min ` | ` number \| string \| null ` | No | The least value (a value or an expression; null or "" removes it; model\_reference \{"section": "Parameter limits"\}) |
-| ` step ` | ` number \| string \| null ` | No | The step between allowed values (a value or an expression; null or "" removes it; model\_reference \{"section": "Parameter limits"\}) |
-| ` strict ` | ` boolean ` | No | Refuse values outside the limits instead of warning |
-| ` unit ` | ` string ` | No | Its unit |
-| ` value ` | ` number \| string ` | No | Its new value, written in the parameter's unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` values ` | ` array \| null ` | No | The allowed values; null or \[\] removes them |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_parameter" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The parameter | minLength: ` 1 ` |
+| ` comment ` | ` string ` | No | Its comment |  |
+| ` expression ` | ` string ` | No | Instead of value: an expression |  |
+| ` favorite ` | ` boolean ` | No | A favourite |  |
+| ` group ` | ` string ` | No | A user parameter's group: a path nested with / (Cabinet/Doors), made when it does not exist; "" takes it out of its group |  |
+| ` max ` | ` number \| string \| null ` | No | The greatest value (a value or an expression; null or "" removes it; model\_reference \{"section": "Parameter limits"\}) |  |
+| ` min ` | ` number \| string \| null ` | No | The least value (a value or an expression; null or "" removes it; model\_reference \{"section": "Parameter limits"\}) |  |
+| ` step ` | ` number \| string \| null ` | No | The step between allowed values (a value or an expression; null or "" removes it; model\_reference \{"section": "Parameter limits"\}) |  |
+| ` strict ` | ` boolean ` | No | Refuse values outside the limits instead of warning |  |
+| ` unit ` | ` string ` | No | Its unit |  |
+| ` value ` | ` number \| string ` | No | Its new value, written in the parameter's unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` values ` | ` array \| null ` | No | The allowed values; null or \[\] removes them |  |
 
 
 ### Upstream examples (not replay-verified)

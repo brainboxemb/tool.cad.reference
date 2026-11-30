@@ -14,10 +14,10 @@
 
 Rename a component, or the design itself (id 0). Placements still named after it follow.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name (0 or \`"root"\` for the design). |
-| ` name ` | [` ComponentName `](#input-json-schema-type-componentname) | Yes | The new name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name (0 or \`"root"\` for the design). |  |
+| ` name ` | [` ComponentName `](#input-json-schema-type-componentname) | Yes | The new name. |  |
 
 
 ### Referenced types
@@ -82,11 +82,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.rename\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name now, trimmed. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name now, trimmed. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

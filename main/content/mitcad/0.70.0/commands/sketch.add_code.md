@@ -20,16 +20,16 @@ Sketch commands
 
 A QR code of a text. Its reference: model\_reference \{"command": "sketch.add\_code"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.add_code" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` text ` | ` string ` | Yes | The content |
-| ` angle ` | ` number ` | No | Its angle, radians |
-| ` at ` | ` array ` of (` number `) | No | Its lower left corner; default \[0, 0\]: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` ecc ` | ` string ` | No | The error correction level; default: ` "M" `; enum: ` ["L", "M", "Q", "H"] ` |
-| ` kind ` | ` string ` | No | The code; enum: ` ["qr"] ` |
-| ` module ` | ` number ` | No | A module's size, mm; default: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.add_code" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` text ` | ` string ` | Yes | The content |  |
+| ` angle ` | ` number ` | No | Its angle, radians |  |
+| ` at ` | ` array ` of (` number `) | No | Its lower left corner; default \[0, 0\]: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` ecc ` | ` string ` | No | The error correction level | default: ` "M" `; enum: ` ["L", "M", "Q", "H"] ` |
+| ` kind ` | ` string ` | No | The code | enum: ` ["qr"] ` |
+| ` module ` | ` number ` | No | A module's size, mm | default: ` 1 ` |
 
 
 ### Structure: ` at `

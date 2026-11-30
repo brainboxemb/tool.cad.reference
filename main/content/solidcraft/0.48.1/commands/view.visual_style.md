@@ -14,9 +14,9 @@
 
 \`view.visual\_style\`: how the model is drawn in the viewport. A display setting the window applies; the design and the camera are not changed, and it never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | Yes | \`shaded\_with\_edges\`, \`shaded\`, \`wireframe\` or \`shaded\_with\_hidden\_edges\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | Yes | \`shaded\_with\_edges\`, \`shaded\`, \`wireframe\` or \`shaded\_with\_hidden\_edges\`. |  |
 
 
 ### Referenced types
@@ -67,12 +67,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.visual\_style\` returns: the style asked for and the index the window uses for it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | 0 for \`shaded\_with\_edges\`, 1 for \`shaded\`, 2 for \`wireframe\`, 3 for \`shaded\_with\_hidden\_edges\`. minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
-| ` style ` | [` VisualStyle `](#output-json-schema-type-visualstyle) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes | 0 for \`shaded\_with\_edges\`, 1 for \`shaded\`, 2 for \`wireframe\`, 3 for \`shaded\_with\_hidden\_edges\`. | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` style ` | [` VisualStyle `](#output-json-schema-type-visualstyle) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

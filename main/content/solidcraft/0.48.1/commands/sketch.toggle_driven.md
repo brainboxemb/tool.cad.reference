@@ -14,11 +14,11 @@
 
 Make a dimension driven (it measures, and is no longer a parameter) or driving again (it gets a parameter holding its current value).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | [` DimensionId `](#input-json-schema-type-dimensionid) \| ` null ` | Yes | The dimension's constraint id. |
-| ` driven ` | ` boolean \| null ` | No | \`true\` for driven, \`false\` for driving. Default: the other one from now. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | [` DimensionId `](#input-json-schema-type-dimensionid) \| ` null ` | Yes | The dimension's constraint id. |  |
+| ` driven ` | ` boolean \| null ` | No | \`true\` for driven, \`false\` for driving. Default: the other one from now. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` constraint `
@@ -120,14 +120,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.toggle\_driven\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The dimension's constraint id (unchanged). |
-| ` driven ` | ` boolean ` | Yes | Whether it is driven now. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The dimension's constraint id (unchanged). |  |
+| ` driven ` | ` boolean ` | Yes | Whether it is driven now. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

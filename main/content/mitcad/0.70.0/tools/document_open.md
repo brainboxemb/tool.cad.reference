@@ -16,9 +16,9 @@ Open a MitCad project within the configured workspace and return its document ha
 
 ## MCP inputSchema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | Path within the configured workspace; minLength: ` 1 `; maxLength: ` 4096 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | Path within the configured workspace | minLength: ` 1 `; maxLength: ` 4096 ` |
 
 
 ### Exact MCP inputSchema

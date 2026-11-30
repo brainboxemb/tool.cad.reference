@@ -14,12 +14,12 @@
 
 Select the edges round a set of faces (#18098), read from the body's exact topology, not from its mesh: the edges that bound exactly one face of the set. \`body\` and \`faces\` name the set; \`body\` alone means the whole body, whose boundary is its free edges (an open surface's rim; a closed solid has none). Without either, the selected faces, or else the last selected body. The boundary comes in closed loops, walked round the faces (two loops that only meet at a vertex are two). On a face set only the outer loops are selected unless \`holes\` is true: a loop is a hole when all its edges come from the faces' inner loops (a hole in a plate, the edge of an island the set leaves out), from the topology, not from geometry. Both rims of a tube are kept. A body's free edges are all selected. With \`add\`, an edge already selected stays as it was picked. A mesh body has no edge topology and is refused. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add the edges to the current selection instead of replacing it. Default: false. |
-| ` body ` | ` string \| null ` | No | The name of a body in the design. Default: the body of the selected faces, or the last selected body. |
-| ` faces ` | ` array \| null ` | No | Face indices of that body; needs \`body\`. Default with \`body\`: every face, so its free edges. |
-| ` holes ` | ` boolean \| null ` | No | Also select the loops round holes and islands of a face set. Default: false. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` boolean \| null ` | No | Add the edges to the current selection instead of replacing it. Default: false. |  |
+| ` body ` | ` string \| null ` | No | The name of a body in the design. Default: the body of the selected faces, or the last selected body. |  |
+| ` faces ` | ` array \| null ` | No | Face indices of that body; needs \`body\`. Default with \`body\`: every face, so its free edges. |  |
+| ` holes ` | ` boolean \| null ` | No | Also select the loops round holes and islands of a face set. Default: false. |  |
 
 
 ### Structure: ` faces `
@@ -79,15 +79,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.boundary\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body whose edges were selected. |
-| ` edges ` | ` array ` of (` integer `) | Yes | The selected edges, loop by loop. |
-| ` holes_left ` | ` integer ` | Yes | How many loops were left out as holes (0 with \`holes: true\`). minimum: ` 0 `; format: ` "uint" ` |
-| ` loops ` | ` integer ` | Yes | How many closed loops were selected. minimum: ` 0 `; format: ` "uint" ` |
-| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body whose edges were selected. |  |
+| ` edges ` | ` array ` of (` integer `) | Yes | The selected edges, loop by loop. |  |
+| ` holes_left ` | ` integer ` | Yes | How many loops were left out as holes (0 with \`holes: true\`). | minimum: ` 0 `; format: ` "uint" ` |
+| ` loops ` | ` integer ` | Yes | How many closed loops were selected. | minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` edges `

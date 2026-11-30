@@ -20,18 +20,18 @@ Flex \> Commands
 
 Sets what a Flex item is: the item written whole or a Flex type's copy (a built-in type by its id: the flex\_types query lists them), its section from a sketch, its own bend radii and its fixed length; give the fields that change. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\} (Flex types). Its reference: model\_reference \{"command": "flex.set\_item"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.set_item" ` | Yes |  |
-| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` bend_radius ` | ` number \| string \| null ` | No | The item's own bend radius in place of its type's: a number in mm or text read as an expression (a parameter's name); null takes it away |
-| ` bend_radius_edge ` | ` number \| string \| null ` | No | The item's own bend radius over its edge (a section that is not round): a number in mm or text read as an expression (a parameter's name); null takes it away |
-| ` fixed_length ` | ` number \| string \| null ` | No | The item's fixed length: its slack hangs toward gravity, or the flex query reports it: a number in mm or text read as an expression (a parameter's name); null takes it away |
-| ` item ` | ` object ` | No | The whole item, as in the flex definition: name, section (\{"type": "round", "diameter"\}, \{"type": "rectangular", "width", "height", "corner\_radius"\} or \{"type": "outline", "loops"\}), wall, bend\_radius, bend\_radius\_edge, max\_twist, appearance, material, mass\_per\_length, origin; not with type |
-| ` library ` | ` string ` | No | The library of type: built\_in when left out; user or project read a library's folder, which MCP refuses |
-| ` profile ` | ` object \| null ` | No | A closed region of a sketch before the item as its section, \{"sketch": "F\<n\>", "region": "r\{...\}"\}; null: the item's own section again |
-| ` project ` | ` string ` | No | The project's folder, for a type of the project's library |
-| ` type ` | ` string ` | No | Instead of item: the id of a Flex type copied into the item (hose-10, cable-6, flat-cable-12, ...) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.set_item" ` | Yes |  |  |
+| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` bend_radius ` | ` number \| string \| null ` | No | The item's own bend radius in place of its type's: a number in mm or text read as an expression (a parameter's name); null takes it away |  |
+| ` bend_radius_edge ` | ` number \| string \| null ` | No | The item's own bend radius over its edge (a section that is not round): a number in mm or text read as an expression (a parameter's name); null takes it away |  |
+| ` fixed_length ` | ` number \| string \| null ` | No | The item's fixed length: its slack hangs toward gravity, or the flex query reports it: a number in mm or text read as an expression (a parameter's name); null takes it away |  |
+| ` item ` | ` object ` | No | The whole item, as in the flex definition: name, section (\{"type": "round", "diameter"\}, \{"type": "rectangular", "width", "height", "corner\_radius"\} or \{"type": "outline", "loops"\}), wall, bend\_radius, bend\_radius\_edge, max\_twist, appearance, material, mass\_per\_length, origin; not with type |  |
+| ` library ` | ` string ` | No | The library of type: built\_in when left out; user or project read a library's folder, which MCP refuses |  |
+| ` profile ` | ` object \| null ` | No | A closed region of a sketch before the item as its section, \{"sketch": "F\<n\>", "region": "r\{...\}"\}; null: the item's own section again |  |
+| ` project ` | ` string ` | No | The project's folder, for a type of the project's library |  |
+| ` type ` | ` string ` | No | Instead of item: the id of a Flex type copied into the item (hose-10, cable-6, flat-cable-12, ...) |  |
 
 
 ### Structure: ` profile `

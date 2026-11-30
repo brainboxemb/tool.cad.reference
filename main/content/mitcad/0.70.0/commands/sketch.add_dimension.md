@@ -20,15 +20,15 @@ Sketch commands
 
 Adds a dimension, driving (with a parameter) or driven. Its reference: model\_reference \{"command": "sketch.add\_dimension"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.add_dimension" ` | Yes |  |
-| ` dimension ` | ` object ` | Yes | What the dimension measures, as in the sketch definition, without id, value and driven; model\_reference \{"feature": "sketch"\} gives each type's fields |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` driven ` | ` boolean ` | No | Only measures; default: ` false ` |
-| ` scale_sketch ` | ` boolean ` | No | The first driving dimension scales the sketch to itself; default: ` false ` |
-| ` text ` | ` array ` of (` number `) | No | Where its value is shown: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` value ` | ` number \| string ` | No | Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.add_dimension" ` | Yes |  |  |
+| ` dimension ` | ` object ` | Yes | What the dimension measures, as in the sketch definition, without id, value and driven; model\_reference \{"feature": "sketch"\} gives each type's fields |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` driven ` | ` boolean ` | No | Only measures | default: ` false ` |
+| ` scale_sketch ` | ` boolean ` | No | The first driving dimension scales the sketch to itself | default: ` false ` |
+| ` text ` | ` array ` of (` number `) | No | Where its value is shown: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` value ` | ` number \| string ` | No | Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Structure: ` dimension `
