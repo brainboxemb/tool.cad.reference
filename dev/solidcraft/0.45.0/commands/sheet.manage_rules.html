@@ -38,7 +38,7 @@ Required refers to presence in the current object, not whether the value may be 
 	<meta itemprop="name" content="sheet.manage_rules">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Create or edit a sheet metal rule, activate it, or delete it. Expressions may use design parameters; `Thickness` inside a rule’s other expressions is that rule’s thickness. The handler evaluates dimensions and ranges against the design after checking the contract.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
-	<meta itemprop="wordCount" content="2460">
+	<meta itemprop="wordCount" content="2481">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.manage_rules">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Create or edit a sheet metal rule, activate it, or delete it. Expressions may use design parameters; `Thickness` inside a rule’s other expressions is that rule’s thickness. The handler evaluates dimensions and ranges against the design after checking the contract.
@@ -851,43 +851,88 @@ Required refers to presence in the current object, not whether the value may be 
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A successful rule edit or deletion, preserving the existing reply alternatives.</p>
-<ul>
-<li><code>anyOf 1</code> — <code>object</code>
-<ul>
-<li><code>errors</code> — <code>array</code> of (<a href="#output-json-schema-type-rulefeatureerror"><code>RuleFeatureError</code></a>
-) (required in this object)
-<ul>
-<li><code>Array item</code> — <a href="#output-json-schema-type-rulefeatureerror"><code>RuleFeatureError</code></a>
-</li>
-</ul>
-</li>
-<li><code>notes</code> — <code>array</code> of (<code>string</code>): What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material&rsquo;s published minimum.
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>)
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-<li><code>rule</code> — <a href="#output-json-schema-type-rulereply"><code>RuleReply</code></a>
- (required in this object)</li>
-<li><code>values</code> — <a href="#output-json-schema-type-rulevaluesreply"><code>RuleValuesReply</code></a>
- (required in this object)</li>
-</ul>
-</li>
-<li><code>anyOf 2</code> — <code>object</code>
-<ul>
-<li><code>deleted</code> — <code>string</code> (required in this object)</li>
-<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>)
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<p>This schema is composed with <code>anyOf</code>. Each object variant is shown separately; the exact JSON Schema below remains authoritative.</p>
+<h3 data-hextra-search-id="anyof-variant-1">anyOf variant 1<span class="hx:absolute hx:-mt-20" id="anyof-variant-1"></span>
+    <a href="#anyof-variant-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>errors</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-rulefeatureerror"><code>RuleFeatureError</code></a>
+)</td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>rule</code></td>
+					<td><a href="#output-json-schema-type-rulereply"><code>RuleReply</code></a>
+</td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><a href="#output-json-schema-type-rulevaluesreply"><code>RuleValuesReply</code></a>
+</td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>notes</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material&rsquo;s published minimum.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="anyof-variant-2">anyOf variant 2<span class="hx:absolute hx:-mt-20" id="anyof-variant-2"></span>
+    <a href="#anyof-variant-2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>deleted</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
 <h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
     <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-rulefeatureerror">Output JSON Schema type RuleFeatureError<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-rulefeatureerror"></span>
     <a href="#output-json-schema-type-rulefeatureerror" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>

@@ -35,7 +35,7 @@ Input JSON Schema
 
 	<meta itemprop="name" content="plastic.manage_rules">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make or edit a plastic rule, make it the active rule (the one for bodies without a rule of their own), or delete it. A new rule starts from `from`; an existing one keeps the values not given. Each value is a number or an expression, and may use the design’s parameters; in a rule’s other values, `Thickness` is that rule’s thickness.">
-	<meta itemprop="wordCount" content="2105">
+	<meta itemprop="wordCount" content="2138">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="plastic.manage_rules">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make or edit a plastic rule, make it the active rule (the one for bodies without a rule of their own), or delete it. A new rule starts from `from`; an existing one keeps the values not given. Each value is a number or an expression, and may use the design’s parameters; in a rule’s other values, `Thickness` is that rule’s thickness.">
@@ -833,32 +833,86 @@ Input JSON Schema
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `plastic.manage_rules` returns: the rule made or edited, with the active rule, or the rule deleted.</p>
-<ul>
-<li><code>anyOf 1</code> — <code>object</code>
-<ul>
-<li><code>active</code> — <code>string \| null</code> (required in this object): The active rule, if any.</li>
-<li><code>finished_sketch</code> — <code>string</code>: Name of the sketch finished before this edit started.</li>
-<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-<li><code>rule</code> — <a href="#output-json-schema-type-ruleinfo"><code>RuleInfo</code></a>
- (required in this object)</li>
-</ul>
-</li>
-<li><code>anyOf 2</code> — <code>object</code>
-<ul>
-<li><code>deleted</code> — <code>string</code> (required in this object)</li>
-<li><code>finished_sketch</code> — <code>string</code>: Name of the sketch finished before this edit started.</li>
-<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<p>This schema is composed with <code>anyOf</code>. Each object variant is shown separately; the exact JSON Schema below remains authoritative.</p>
+<h3 data-hextra-search-id="anyof-variant-1">anyOf variant 1<span class="hx:absolute hx:-mt-20" id="anyof-variant-1"></span>
+    <a href="#anyof-variant-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>active</code></td>
+					<td><code>string | null</code></td>
+					<td>Yes</td>
+					<td>The active rule, if any.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>rule</code></td>
+					<td><a href="#output-json-schema-type-ruleinfo"><code>RuleInfo</code></a>
+</td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="anyof-variant-2">anyOf variant 2<span class="hx:absolute hx:-mt-20" id="anyof-variant-2"></span>
+    <a href="#anyof-variant-2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>deleted</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
 <h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
     <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-ruleexpressions">Output JSON Schema type RuleExpressions<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-ruleexpressions"></span>
     <a href="#output-json-schema-type-ruleexpressions" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
