@@ -10,6 +10,7 @@ Independent versioned engineering reference for SolidCraft and Mitcad. Raw evide
 - [Development plan](docs/plan.md)
 - [Research format](docs/research.md)
 - [Agent reference access](docs/agent-reference.md)
+- [Candidate capture and review](docs/capture.md)
 
 Python 3.10+; install the owned local Python packages. Install with `python -m pip install -r requirements.txt`. Docker is needed only for live backend capture or verification. Run from the repository root:
 
@@ -23,15 +24,20 @@ python -m cad_reference diff reference/solidcraft/versions/0.49.0/commands.json 
 
 Open build/reference/README.md for generated navigation. A build creates a fresh output directory and refuses to overwrite a non-empty one. CI runs tests and uploads the complete generated reference as an artifact. On main/dev pushes that change build inputs, the tested output is also published to the shared `build` branch, under [main/](https://github.com/brainboxemb/tool.cad.reference/tree/build/main) and [dev/](https://github.com/brainboxemb/tool.cad.reference/tree/build/dev) respectively. Each scope records SOURCE_COMMIT.txt; PRs never publish. A separate Pages workflow assembles both scopes into one `gh-pages` tree. Raw version snapshots are browsable directly on GitHub, including their original command catalogs.
 
-## New SolidCraft release
+## New backend release
 
-Capture from an exact released runtime image, recording the upstream commit and runtime release. Example syntax (substitute real pins):
+Use the [candidate capture procedure](docs/capture.md) for SolidCraft and Mitcad.
+Select an exact released runtime and upstream commit. The entrypoint resolves
+the immutable image digest, independently verifies native evidence, and
+stages a reviewable candidate outside accepted snapshots.
 
 ```sh
-python -m cad_reference capture --image IMAGE --version X.Y.Z --upstream-commit COMMIT --runtime-release RELEASE --out reference/solidcraft/versions/X.Y.Z
+python -m cad_reference.candidate --help
 ```
 
-Use `python -m cad_reference --help` for verification, targeted describe capture and comparison. Never overwrite accepted evidence. Commit new snapshots through a PR; CI generates adjacent-version differences automatically. Registry changes do not prove behavioral or binary compatibility.
+Accept a new version only through a separate snapshot PR. Existing evidence
+must not be overwritten. CI generates adjacent-version differences
+automatically; metadata changes do not prove behavioral compatibility.
 
 No Forge dependency at runtime. Forge retains its existing copies until a separate consumer migration has been tested.
 
