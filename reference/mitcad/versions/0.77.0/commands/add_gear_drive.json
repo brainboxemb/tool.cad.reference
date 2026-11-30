@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "add_gear_drive",
+    "path": "Gear Drive",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a gear drive in one undo step: a component of its own holding each moving member (gears, a planetary set's carrier) as a component on a revolute joint (a rack on a slider, the fixed member on a rigid joint), with motion links that keep the teeth in mesh. Result: component, occurrence, name, members, joints, links, input (the joint to drive), contact_set, made, values. Its reference: model_reference {\"command\": \"add_gear_drive\"}.",
+      "examples": [
+        {
+          "cmd": "add_gear_drive",
+          "drive": {
+            "face_width": 8,
+            "module": 1,
+            "planet_teeth": 30,
+            "planets": 3,
+            "sun_teeth": 18,
+            "type": "planetary"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_gear_drive"
+        },
+        "drive": {
+          "description": "The drive: type (planetary, gear_train, rack_pinion, bevel_pair), module (mm), face_width (mm), optional pressure_angle and helix_angle (radians) and backlash (mm), contact_set; a planetary set's sun_teeth, planet_teeth, planets, fixed (ring, sun or carrier), sun_bore, planet_bore, rim, carrier_thickness; a gear train's teeth (in order) with compound, stage_gap and bore; a rack and pinion's pinion_teeth, rack_teeth, rack_height and bore; a bevel pair's teeth (two) and shaft_angle. model_reference {\"section\": \"Gear Drive\"}",
+          "type": "object"
+        },
+        "name": {
+          "description": "The drive's component; default after its type",
+          "type": "string"
+        },
+        "transform": {
+          "description": "Where the drive goes in the active component, as create_component takes it",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "drive"
+      ],
+      "title": "add_gear_drive",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Gear Drive",
+    "sections": [],
+    "text": "Gear Drive\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_gear_drive` | `drive` (above), `name` (the drive's component; after its type without it, `Planetary Drive`, `Gear Train`, `Rack and Pinion`, `Bevel Pair`), `transform` (its placement in the active component, as `create_component`'s) | `component`, `occurrence`, `name`, `feature` (the first gear), `members` (`name`, `component`, `occurrence`, `feature`), `joints` and `links` (`name`, `uid`), `input` (the joint to drive: the sun's with the ring fixed or the carrier fixed, the ring's with the sun fixed, the first shaft's, the pinion's, the first bevel gear's), `contact_set`, `made`, `values` (as `gear_drive_values`); one undo step `Add Gear Drive` |\n\n## Gear Drive\n\n```json\n{\"cmd\": \"add_gear_drive\", \"drive\": {\"type\": \"planetary\", \"module\": 1, \"face_width\": 8,\n \"sun_teeth\": 18, \"planet_teeth\": 30, \"planets\": 3, \"fixed\": \"ring\", \"planet_bore\": 6}}\n{\"cmd\": \"add_gear_drive\", \"drive\": {\"type\": \"gear_train\", \"module\": 2, \"face_width\": 10,\n \"teeth\": [20, 40, 15, 45], \"compound\": true, \"bore\": 8}, \"name\": \"Reducer\"}\n{\"cmd\": \"add_gear_drive\", \"drive\": {\"type\": \"rack_pinion\", \"module\": 2, \"face_width\": 10,\n \"pinion_teeth\": 20, \"rack_teeth\": 30}}\n{\"cmd\": \"add_gear_drive\", \"drive\": {\"type\": \"bevel_pair\", \"module\": 2, \"face_width\": 8, \"teeth\": [20, 30]}}\n```\n\nThe definition (`drive`): lengths in mm, angles in radians, tooth\ncounts whole numbers.\n",
+    "truncated": false
+  }
+]

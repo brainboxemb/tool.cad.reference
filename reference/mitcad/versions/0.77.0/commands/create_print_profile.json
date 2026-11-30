@@ -1,0 +1,122 @@
+[
+  {
+    "brief": false,
+    "command": "create_print_profile",
+    "path": "Print profiles",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a printer or process profile to the design (or, with library, to that library). Result: id (with library also library, version, path). Its reference: model_reference {\"command\": \"create_print_profile\"}.",
+      "examples": [
+        {
+          "cmd": "create_print_profile",
+          "kind": "process",
+          "name": "Fine",
+          "values": {
+            "layer_height": 0.12
+          }
+        }
+      ],
+      "properties": {
+        "based_on": {
+          "description": "create_print_profile only: the profile whose fields it starts from: a design profile's id, or a library's item {\"library\": \"base\" | \"user\" | \"project\", \"id\"} (Duplicate)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "library": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "library",
+                "id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "choose": {
+          "description": "create_print_profile in the design: the design (the root) chooses it in the same undo step",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "create_print_profile"
+        },
+        "id": {
+          "description": "create: its id (from its name, else printer<n> or process<n>, when left out); edit: the profile changed (needed: the API refuses an edit without it)",
+          "type": "string"
+        },
+        "kind": {
+          "description": "create_print_profile: what it sets (when not based on one); with library: which of the library's two items of the id",
+          "enum": [
+            "printer",
+            "process"
+          ],
+          "type": "string"
+        },
+        "library": {
+          "description": "user or project: the command works on that library's item instead of the design's profile",
+          "enum": [
+            "user",
+            "project"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name (Printer <n> or Process <n> when left out on create)",
+          "type": "string"
+        },
+        "origin": {
+          "description": "The library item it was copied from, {library, id, version, declined} (null: none)",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "The project's folder, when the design is in one (the project library's place)",
+          "type": "string"
+        },
+        "slicer": {
+          "description": "A slicer's own keys by slicer id ({\"<slicer>\": {\"<key>\": value}}); a key's null removes it",
+          "type": "object"
+        },
+        "values": {
+          "description": "Print Printer or Print Process values by key in the key map's JSON form (layer_height; model_reference {\"query\": \"print_keys\"}); in edit_print_profile a key's null removes it",
+          "type": "object"
+        },
+        "version": {
+          "description": "The library version it was copied at (null: none)",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "create_print_profile",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Print profiles",
+    "sections": [],
+    "text": "Print profiles\n\n| Command | Fields | Result |\n|---|---|---|\n| `create_print_profile` | `kind`, `id` (the name's when left out, `bench-printer`; else `printer1`, `process1`, ...), `name` (`Printer 1`, `Process 1`, then `Printer 2`, ... when left out: one pattern for every kind, mitcad#655, never `New …`, mitcad#828; a copy `<its source's name> (copy)`, `(copy 2)`, ...; free among the design's and the libraries' names), `values`, `slicer`, `based_on` (a design profile whose fields it starts from, by id, or a library's item `{library, id}`: Duplicate), `version`, `origin`, `project`, `choose` (true: the design, the root, chooses it in the same undo step, mitcad#655); with `library` see *Items where they live* ([Print profiles](#print-profiles)) | `id`; undo step `Create Profile Bench printer`. Refused: keys of another set, values not of their key, a name another profile of the kind has |\n\nPrint profiles\n\n| Command | Fields | Result |\n|---|---|---|\n| `create_material`, `create_print_profile` with `library` | `library` (`user` or `project`), `project`, `based_on` (an id, or `{library, id}`), `id`, `name`, the item's fields (a profile's `kind` when not based on one); not `version`, `origin` | `id`, `library`, `version` (1), `path`; the file's undo step |\n\n## Print profiles\n\n- **Made in a library.** `create_material` and `create_print_profile`\n  with `library` (`user` or `project`) write a new item file (version 1)\n  and change nothing in the design: from `based_on` (an item of the\n  design, a built-in material, or a library's item `{library, id}`:\n  Duplicate) or empty (a material of 1 g/cm³; a profile needs its\n  `kind`). The name is `<name> (copy)` (then `(copy 2)`, ...,\n  mitcad#828) after the item it is based on, else `Material 1`,\n  `Printer 1`, `Process 1` (then `… 2`), free among the\n  libraries' and the design's names; the id is the name's (`acme-petg-copy`)\n  when not given, free among the libraries' items. A material's\n  appearance that is not one of MitCad's goes with it into the file. The\n  file is an undo step of its own (`Create Material Material 1`): undo\n  removes it. The print managers (mitcad#704, mitcad#1135,\n  `app/COMMANDS.md`) make them in the library the user chooses with these\n  commands, on the open design's model or, with no design open, on an\n  empty design of their own, so that the empty window does not change.\n",
+    "truncated": false
+  }
+]

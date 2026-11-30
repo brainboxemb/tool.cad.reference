@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sketch.chain",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The curves joined end to end to a curve, as a double-click selects them. The design is not\nchanged.",
+      "properties": {
+        "curve": {
+          "description": "The curve, by id.",
+          "type": "string"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "title": "ChainParams",
+      "type": "object"
+    },
+    "label": "Chain",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.chain` returns.",
+      "properties": {
+        "curves": {
+          "description": "The chain's curves, by id, the given one included.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "curves"
+      ],
+      "title": "ChainResult",
+      "type": "object"
+    },
+    "params": "curve: id: the curves joined to it end to end (what a double-click selects)"
+  }
+]

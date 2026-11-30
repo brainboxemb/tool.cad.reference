@@ -1,0 +1,41 @@
+[
+  {
+    "id": "drawing.update",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Lets the drawing open draw from the model as it is now. It takes nothing.",
+      "title": "DrawingUpdateParams",
+      "type": "object"
+    },
+    "label": "Update Drawing",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.update` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "waiting": {
+          "description": "How many views wait to be drawn on the sheet page. For a deferred drawing a command that reads\ntheir sheet draws them too; an automatic drawing's scenes and exports draw from the model at\nonce and leave this as it is.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "waiting"
+      ],
+      "title": "DrawingUpdateResult",
+      "type": "object"
+    },
+    "params": "\u2192 {waiting}: a deferred drawing's views may draw from the model as it is now, until that moves on; waiting: how many are out of date until they are drawn. Nothing is drawn here: the sheet page draws them, and for a deferred drawing so do drawing.scene and an export of their sheet. A drawing that isn't deferred follows the model already: its scenes and exports draw from the model at once, and waiting counts only what the sheet page hasn't drawn yet."
+  }
+]

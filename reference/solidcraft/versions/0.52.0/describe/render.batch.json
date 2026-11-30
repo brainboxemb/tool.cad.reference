@@ -1,0 +1,43 @@
+[
+  {
+    "id": "render.batch",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "additionalProperties": true,
+          "description": "Optional render.start request. Its setup is shared, with each saved shot's camera.\nWithout a request, use the first saved shot's setup (name order).",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "title": "BatchParams",
+      "type": "object"
+    },
+    "label": "Render All Shots",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "queued": {
+          "description": "Total accepted shots, including the first active job. At most 32.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "queued"
+      ],
+      "title": "BatchResult",
+      "type": "object"
+    },
+    "params": "request?: render.start parameters, shared across all saved shots except camera. Default: first saved setup in name order. Captures up to 32 shot cameras and queues sequentially through render.start; returns {queued:n}. Refuses active renders, no shots or stale geometry. render.status (also with {}) and the UI tick advance the queue; Cancel on the active job drops waiting shots. No design/history/revision change."
+  }
+]

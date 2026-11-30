@@ -1,0 +1,97 @@
+[
+  {
+    "id": "component.from_bodies",
+    "input": {
+      "$defs": {
+        "DefinitionBodies": {
+          "description": "1 to 1000 different body names.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make one new component per body, in the active component and named after the body, and move\neach body into its component, keeping it where it is in the world. All or nothing, one undo\nstep; refused while the timeline is rolled back.",
+      "properties": {
+        "bodies": {
+          "$ref": "#/$defs/DefinitionBodies",
+          "description": "The bodies, by name."
+        }
+      },
+      "required": [
+        "bodies"
+      ],
+      "title": "FromBodiesParams",
+      "type": "object"
+    },
+    "label": "Create Components from Bodies",
+    "output": {
+      "$defs": {
+        "BodyComponent": {
+          "description": "One component `component.from_bodies` made.",
+          "properties": {
+            "body": {
+              "description": "The body it holds, by name.",
+              "type": "string"
+            },
+            "component": {
+              "description": "The new component, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "feature": {
+              "description": "The Body Transfer feature that moved the body, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "component",
+            "body",
+            "feature"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `component.from_bodies` returns.",
+      "properties": {
+        "components": {
+          "description": "The new components, in the order of `bodies`.",
+          "items": {
+            "$ref": "#/$defs/BodyComponent"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "components"
+      ],
+      "title": "FromBodiesResult",
+      "type": "object"
+    },
+    "params": "bodies: [names] \u2192 one new component per body, named after it"
+  }
+]
