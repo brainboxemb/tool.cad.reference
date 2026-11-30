@@ -20,9 +20,9 @@ BUILD: profile assemblies \> Commands
 
 Places again by the current rule the slot connectors and fasteners the first placing rule placed, and sets right the fasteners held by a mount frame the wrong way round. Result: upgraded, count. model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_upgrade"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "build_upgrade" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "build_upgrade" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

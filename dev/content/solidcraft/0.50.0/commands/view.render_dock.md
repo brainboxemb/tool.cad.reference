@@ -14,10 +14,10 @@ Move Render Dock
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` panel ` | [` RenderPanel `](#input-json-schema-type-renderpanel) | Yes |  |
-| ` side ` | [` DockSide `](#input-json-schema-type-dockside) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` panel ` | [` RenderPanel `](#input-json-schema-type-renderpanel) | Yes |  |  |
+| ` side ` | [` DockSide `](#input-json-schema-type-dockside) | Yes |  |  |
 
 
 ### Referenced types
@@ -79,11 +79,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` panel ` | [` RenderPanel `](#output-json-schema-type-renderpanel) | Yes |  |
-| ` side ` | [` DockSide `](#output-json-schema-type-dockside) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` panel ` | [` RenderPanel `](#output-json-schema-type-renderpanel) | Yes |  |  |
+| ` side ` | [` DockSide `](#output-json-schema-type-dockside) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Referenced types

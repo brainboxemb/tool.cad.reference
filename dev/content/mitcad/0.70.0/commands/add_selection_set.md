@@ -20,11 +20,11 @@ Selection sets
 
 Adds a named selection set: links to bodies, components and features (sketches, construction geometry, joints) that leave them where they are. Changes no geometry, timeline or bill of materials. A name another set has is refused. Result: name, members (the count). Its reference: model\_reference \{"command": "add\_selection\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_selection_set" ` | Yes |  |
-| ` members ` | ` array ` of (` object `) | No | Its members, each once |
-| ` name ` | ` string ` | No | Its name; the next free SelectionSet\<n\> when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_selection_set" ` | Yes |  |  |
+| ` members ` | ` array ` of (` object `) | No | Its members, each once |  |
+| ` name ` | ` string ` | No | Its name; the next free SelectionSet\<n\> when left out |  |
 
 
 ### Structure: ` members `

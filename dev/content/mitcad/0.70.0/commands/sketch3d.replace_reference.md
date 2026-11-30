@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Points an attachment or a reference curve at another source of its kind. Its reference: model\_reference \{"command": "sketch3d.replace\_reference"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.replace_reference" ` | Yes |  |
-| ` item ` | ` string ` | Yes | An attachment (k\<n\>) or a reference curve (c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` source ` | ` string \| object ` | Yes | The new source: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.replace_reference" ` | Yes |  |  |
+| ` item ` | ` string ` | Yes | An attachment (k\<n\>) or a reference curve (c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` source ` | ` string \| object ` | Yes | The new source: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |  |
 
 
 ### Upstream examples (not replay-verified)

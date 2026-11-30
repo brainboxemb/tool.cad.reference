@@ -20,13 +20,13 @@ Selection sets
 
 Changes a selection set's members: members replaces them all, then add adds those not in it yet and remove takes those out. Result: name, members (the count). Its reference: model\_reference \{"command": "set\_selection\_set\_members"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_selection_set_members" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The set |
-| ` add ` | ` array ` of (` object `) | No | Members to add |
-| ` members ` | ` array ` of (` object `) | No | All its members; left out: those it has |
-| ` remove ` | ` array ` of (` object `) | No | Members to take out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_selection_set_members" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The set |  |
+| ` add ` | ` array ` of (` object `) | No | Members to add |  |
+| ` members ` | ` array ` of (` object `) | No | All its members; left out: those it has |  |
+| ` remove ` | ` array ` of (` object `) | No | Members to take out |  |
 
 
 ### Structure: ` add `

@@ -20,10 +20,10 @@ CAM: setups, operations and machines
 
 Adds a CAM setup: one clamping of the stock. Result: setup (its id). Its reference: model\_reference \{"command": "cam\_setup\_add"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_setup_add" ` | Yes |  |
-| ` setup ` | ` object ` | No | The setup's fields; left out: every default; each field optional, those given are set (model\_reference \{"section": "CAM: setups, operations and machines"\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_setup_add" ` | Yes |  |  |
+| ` setup ` | ` object ` | No | The setup's fields; left out: every default; each field optional, those given are set (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |
 
 
 ### Structure: ` setup `

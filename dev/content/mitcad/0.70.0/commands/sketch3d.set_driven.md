@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Makes a dimension driven or driving. Its reference: model\_reference \{"command": "sketch3d.set\_driven"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.set_driven" ` | Yes |  |
-| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` driven ` | ` boolean ` | No | Driven (true) or driving; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.set_driven" ` | Yes |  |  |
+| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` driven ` | ` boolean ` | No | Driven (true) or driving | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

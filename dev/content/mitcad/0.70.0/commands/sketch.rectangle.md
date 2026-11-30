@@ -20,18 +20,18 @@ Sketch commands
 
 Four joined lines, counter-clockwise; with radius four arcs too. Result: made (the lines, then the arcs). Its reference: model\_reference \{"command": "sketch.rectangle"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.rectangle" ` | Yes |  |
-| ` mode ` | ` string ` | Yes | two\_point (a, b: opposite corners), three\_point (side a-b, c on the opposite side) or center (center, corner); enum: ` ["two_point", "three_point", "center"] ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` a ` | ` string ` \| ` array ` of (` number \| string `) | No | A corner: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` b ` | ` string ` \| ` array ` of (` number \| string `) | No | A corner: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` c ` | ` array ` of (` number `) | No | three\_point: a place on the opposite side: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: the centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` construction ` | ` boolean ` | No | Construction lines; default: ` false ` |
-| ` corner ` | ` string ` \| ` array ` of (` number \| string `) | No | center: a corner: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` radius ` | ` number \| string ` | No | Rounded corners of this radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.rectangle" ` | Yes |  |  |
+| ` mode ` | ` string ` | Yes | two\_point (a, b: opposite corners), three\_point (side a-b, c on the opposite side) or center (center, corner) | enum: ` ["two_point", "three_point", "center"] ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` a ` | ` string ` \| ` array ` of (` number \| string `) | No | A corner: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` b ` | ` string ` \| ` array ` of (` number \| string `) | No | A corner: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` c ` | ` array ` of (` number `) | No | three\_point: a place on the opposite side: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: the centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` construction ` | ` boolean ` | No | Construction lines | default: ` false ` |
+| ` corner ` | ` string ` \| ` array ` of (` number \| string `) | No | center: a corner: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` radius ` | ` number \| string ` | No | Rounded corners of this radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Structure: ` a `

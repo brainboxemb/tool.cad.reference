@@ -14,15 +14,15 @@
 
 Draw a regular polygon whose sides touch a circle round its centre.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
-| ` angle ` | ` number \| null ` | No | The direction of the middle of the first side from the centre, in degrees counter-clockwise from the sketch's x axis. Default: 90 (straight up). |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` diameter ` | ` number \| null ` | No | Twice the distance from the centre to the middle of each side (the width across flats), in mm. Used when \`radius\` is not. |
-| ` radius ` | ` number \| null ` | No | The distance from the centre to the middle of each side, in mm. Positive. Wins over \`diameter\`. Give one of the two. |
-| ` sides ` | ` number \| null ` | No | The number of sides: a whole number from 3 to 200. Default: 6. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |  |
+| ` angle ` | ` number \| null ` | No | The direction of the middle of the first side from the centre, in degrees counter-clockwise from the sketch's x axis. Default: 90 (straight up). |  |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` diameter ` | ` number \| null ` | No | Twice the distance from the centre to the middle of each side (the width across flats), in mm. Used when \`radius\` is not. |  |
+| ` radius ` | ` number \| null ` | No | The distance from the centre to the middle of each side, in mm. Positive. Wins over \`diameter\`. Give one of the two. |  |
+| ` sides ` | ` number \| null ` | No | The number of sides: a whole number from 3 to 200. Default: 6. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -175,14 +175,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the polygon commands return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: equal sides, the corners on their construction circle (and, round a circumscribed polygon, its tangent side), a coincident for a corner that landed on an existing point. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the sides, in order round the polygon. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` support_circle ` | ` string ` | Yes | The id of the construction circle that holds the polygon to its centre: through the corners of an inscribed or edge polygon, touching the sides of a circumscribed one. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: equal sides, the corners on their construction circle (and, round a circumscribed polygon, its tangent side), a coincident for a corner that landed on an existing point. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the sides, in order round the polygon. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` support_circle ` | ` string ` | Yes | The id of the construction circle that holds the polygon to its centre: through the corners of an inscribed or edge polygon, touching the sides of a circumscribed one. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -210,13 +210,13 @@ What the polygon commands return.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

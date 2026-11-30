@@ -14,19 +14,19 @@
 
 Add a field of round perforations over a whole flat sheet, or inside a sketch's outline: holes in the flat pattern, the DXF (layer PERFORATION) and the measured volume, not cut into the solid. \`participants\` changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The holes' diameter, more than 0. |
-| ` pitch ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The distance between hole centres, more than the diameter. |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the newest sheet. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` margin ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far the holes stay clear of the sheet's edges, cut-outs and bends, and of the outline, at least 0. Default: the diameter. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` pattern ` | [` PerforationPattern `](#input-json-schema-type-perforationpattern) \| ` null ` | No | How the holes are laid out. Default: staggered. |
-| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the outline sketch's profiles bound the field. Needs \`sketch\`. Default: all of them. |
-| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The field's outline: a sketch, by id or name, on a face of the sheet (or on the flat sheet while it is unfolded). Holes go only inside its closed profiles, out of their inner loops, on a grid from the outline's lower-left corner; on a folded sheet only in the panels the sketch lies on. Default: the whole sheet. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The holes' diameter, more than 0. |  |
+| ` pitch ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The distance between hole centres, more than the diameter. |  |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the newest sheet. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` margin ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far the holes stay clear of the sheet's edges, cut-outs and bends, and of the outline, at least 0. Default: the diameter. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` pattern ` | [` PerforationPattern `](#input-json-schema-type-perforationpattern) \| ` null ` | No | How the holes are laid out. Default: staggered. |  |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the outline sketch's profiles bound the field. Needs \`sketch\`. Default: all of them. |  |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The field's outline: a sketch, by id or name, on a face of the sheet (or on the flat sheet while it is unfolded). Holes go only inside its closed profiles, out of their inner loops, on a grid from the outline's lower-left corner; on a folded sheet only in the panels the sketch lies on. Default: the whole sheet. |  |
 
 
 ### Structure: ` body_names `
@@ -526,18 +526,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -573,11 +573,11 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -586,11 +586,11 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 ### Exact Output JSON Schema

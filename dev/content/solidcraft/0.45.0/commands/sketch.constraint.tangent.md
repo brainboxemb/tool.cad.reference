@@ -14,12 +14,12 @@
 
 Make two curves, a curve and a sketch axis, or a curve's end point and another curve, tangent. Two different curves are needed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | A curve's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`), or a model edge, or the end point of a line or an arc (such as \`l1.end\`): that end then lies on the other curve, and its curve is tangent there (\`constraints\` lists both). |
-| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The other curve or end point, as \`a\`. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. default: ` null ` |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | A curve's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`), or a model edge, or the end point of a line or an arc (such as \`l1.end\`): that end then lies on the other curve, and its curve is tangent there (\`constraints\` lists both). |  |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The other curve or end point, as \`a\`. |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -204,9 +204,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.tangent\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -221,12 +221,12 @@ What \`sketch.constraint.tangent\` returns.
 
 What a command that adds one constraint returns: the constraint, the sketch's solve and, when the sketch already determined the constraint, what determines it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The new constraint's id. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
 
 
 ### Exact Output JSON Schema

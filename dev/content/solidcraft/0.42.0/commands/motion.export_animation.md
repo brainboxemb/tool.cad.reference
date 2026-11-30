@@ -14,23 +14,23 @@
 
 Draw a motion as an animation, frame by frame with the headless renderer: a motion study played (\`study\`), one joint driven from \`from\` to \`to\` (\`joint\`), or an exploded view coming apart (\`view\`, and back together with \`back\`). Written as an animated GIF, or as a folder of PNG frames. The design is not changed, nor its placements.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | A .gif file, or a folder for the PNG frames (frame-0001.png, frame-0002.png, …), made where missing; frames of an earlier export there are removed first. Not one .png file. At most 4096 bytes (the schema counts characters), with no control characters. minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` axes ` | ` boolean ` | No | Draw the origin's axes. Default: true. default: ` true ` |
-| ` back ` | ` boolean ` | No | With \`view\`: true comes back together too, exploded at the middle frame of an odd count. Default: false. default: ` false ` |
-| ` camera ` | ` object ` | No | The camera the frames are drawn from: fields of ui.camera's reply. Fields left out keep the default view: view.apply's camera, or the home view framing the model (for an exploded view, both assembled and exploded). Angles in radians. |
-| ` fps ` | ` number ` | No | A GIF's frames per second, 1…50. A GIF counts in hundredths of a second, so the reply's \`fps\` is the rate it plays at. Default: 20. default: ` 20 `; minimum: ` 1 `; maximum: ` 50 ` |
-| ` from ` | ` not specified ` | No | With \`joint\`: the value the motion starts at, a number (degrees for an angle, mm for a distance, between -1e9 and 1e9) or an expression such as "width / 2" or "30 deg". Not read without a joint. |
-| ` grid ` | ` boolean ` | No | Draw the ground grid. Default: true. default: ` true ` |
-| ` height ` | ` number ` | No | The frames' height in pixels, 16…4096 (rounded). Default: 500. default: ` 500 `; minimum: ` 16 `; maximum: ` 4096 ` |
-| ` index ` | ` not specified ` | No | With \`joint\`: which of its values to drive, below its value count. Default: 0. Not read without a joint. |
-| ` joint ` | ` number \| string ` | No | A joint, by id (a number) or name, driven from \`from\` to \`to\`; a rigid joint doesn't move. Instead of \`view\` or \`study\`. |
-| ` samples ` | ` number ` | No | How many frames, 2…1000, with at most 2^26 pixels in all for a GIF and 2^30 for PNG frames, so fewer for big frames (4 at 4096 × 4096 for a GIF). Default: the study's steps + 1, 100 for a joint, 41 for an exploded view (81 with \`back\`). minimum: ` 2 `; maximum: ` 1000 ` |
-| ` study ` | ` number \| string ` | No | A motion study, by id (a number) or name, played from start to end. A number is looked up as an id first, text as a name first. Instead of \`view\` or \`joint\`. |
-| ` to ` | ` not specified ` | No | With \`joint\`: the value the motion ends at, a number (degrees for an angle, mm for a distance, between -1e9 and 1e9) or an expression such as "width / 2" or "30 deg". Not read without a joint. |
-| ` view ` | ` number \| string ` | No | An exploded view, by id (a number) or name: the parts coming apart from where they are assembled. Instead of \`study\` or \`joint\`. |
-| ` width ` | ` number ` | No | The frames' width in pixels, 16…4096 (rounded). Default: 800. default: ` 800 `; minimum: ` 16 `; maximum: ` 4096 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | A .gif file, or a folder for the PNG frames (frame-0001.png, frame-0002.png, …), made where missing; frames of an earlier export there are removed first. Not one .png file. At most 4096 bytes (the schema counts characters), with no control characters. | minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` axes ` | ` boolean ` | No | Draw the origin's axes. Default: true. | default: ` true ` |
+| ` back ` | ` boolean ` | No | With \`view\`: true comes back together too, exploded at the middle frame of an odd count. Default: false. | default: ` false ` |
+| ` camera ` | ` object ` | No | The camera the frames are drawn from: fields of ui.camera's reply. Fields left out keep the default view: view.apply's camera, or the home view framing the model (for an exploded view, both assembled and exploded). Angles in radians. |  |
+| ` fps ` | ` number ` | No | A GIF's frames per second, 1…50. A GIF counts in hundredths of a second, so the reply's \`fps\` is the rate it plays at. Default: 20. | default: ` 20 `; minimum: ` 1 `; maximum: ` 50 ` |
+| ` from ` | ` not specified ` | No | With \`joint\`: the value the motion starts at, a number (degrees for an angle, mm for a distance, between -1e9 and 1e9) or an expression such as "width / 2" or "30 deg". Not read without a joint. |  |
+| ` grid ` | ` boolean ` | No | Draw the ground grid. Default: true. | default: ` true ` |
+| ` height ` | ` number ` | No | The frames' height in pixels, 16…4096 (rounded). Default: 500. | default: ` 500 `; minimum: ` 16 `; maximum: ` 4096 ` |
+| ` index ` | ` not specified ` | No | With \`joint\`: which of its values to drive, below its value count. Default: 0. Not read without a joint. |  |
+| ` joint ` | ` number \| string ` | No | A joint, by id (a number) or name, driven from \`from\` to \`to\`; a rigid joint doesn't move. Instead of \`view\` or \`study\`. |  |
+| ` samples ` | ` number ` | No | How many frames, 2…1000, with at most 2^26 pixels in all for a GIF and 2^30 for PNG frames, so fewer for big frames (4 at 4096 × 4096 for a GIF). Default: the study's steps + 1, 100 for a joint, 41 for an exploded view (81 with \`back\`). | minimum: ` 2 `; maximum: ` 1000 ` |
+| ` study ` | ` number \| string ` | No | A motion study, by id (a number) or name, played from start to end. A number is looked up as an id first, text as a name first. Instead of \`view\` or \`joint\`. |  |
+| ` to ` | ` not specified ` | No | With \`joint\`: the value the motion ends at, a number (degrees for an angle, mm for a distance, between -1e9 and 1e9) or an expression such as "width / 2" or "30 deg". Not read without a joint. |  |
+| ` view ` | ` number \| string ` | No | An exploded view, by id (a number) or name: the parts coming apart from where they are assembled. Instead of \`study\` or \`joint\`. |  |
+| ` width ` | ` number ` | No | The frames' width in pixels, 16…4096 (rounded). Default: 800. | default: ` 800 `; minimum: ` 16 `; maximum: ` 4096 ` |
 
 
 ### Structure: ` camera `
@@ -251,21 +251,21 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.export\_animation\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The bytes written: the GIF's, or all the PNG frames'. minimum: ` 0 `; format: ` "uint" ` |
-| ` format ` | ` string ` | Yes | \`gif\` for an animated GIF, \`png\` for a folder of PNG frames. |
-| ` frames ` | ` integer ` | Yes | How many frames were drawn. minimum: ` 0 `; format: ` "uint" ` |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` path ` | ` string ` | Yes | The file or the folder written, as given. |
-| ` renderer ` | ` string ` | Yes | What drew the frames: \`cpu\` for the CPU rasterizer. |
-| ` stopped_at ` | ` integer \| null ` | Yes | The sample it stopped at, or \`null\` when it played to the end. minimum: ` 0 `; format: ` "uint" ` |
-| ` stopped_by_contact ` | ` object \| null ` | Yes | Where two parts in a contact set touched and stopped the motion, or \`null\`. |
-| ` stopped_by_loop ` | ` object \| null ` | Yes | The joint whose closed loop could no longer close (\`\{joint\}\`), or \`null\`. |
-| ` width ` | ` integer ` | Yes | The frame size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
-| ` fps ` | ` number \| null ` | No | A GIF's frames per second: the rate it plays at, which a GIF counts in hundredths of a second. Absent for PNG frames. format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warning ` | ` string \| null ` | No | What frames drawn by the CPU rasterizer lack. Absent otherwise. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The bytes written: the GIF's, or all the PNG frames'. | minimum: ` 0 `; format: ` "uint" ` |
+| ` format ` | ` string ` | Yes | \`gif\` for an animated GIF, \`png\` for a folder of PNG frames. |  |
+| ` frames ` | ` integer ` | Yes | How many frames were drawn. | minimum: ` 0 `; format: ` "uint" ` |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` path ` | ` string ` | Yes | The file or the folder written, as given. |  |
+| ` renderer ` | ` string ` | Yes | What drew the frames: \`cpu\` for the CPU rasterizer. |  |
+| ` stopped_at ` | ` integer \| null ` | Yes | The sample it stopped at, or \`null\` when it played to the end. | minimum: ` 0 `; format: ` "uint" ` |
+| ` stopped_by_contact ` | ` object \| null ` | Yes | Where two parts in a contact set touched and stopped the motion, or \`null\`. |  |
+| ` stopped_by_loop ` | ` object \| null ` | Yes | The joint whose closed loop could no longer close (\`\{joint\}\`), or \`null\`. |  |
+| ` width ` | ` integer ` | Yes | The frame size, in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` fps ` | ` number \| null ` | No | A GIF's frames per second: the rate it plays at, which a GIF counts in hundredths of a second. Absent for PNG frames. | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warning ` | ` string \| null ` | No | What frames drawn by the CPU rasterizer lack. Absent otherwise. |  |
 
 
 ### Structure: ` param_warnings `

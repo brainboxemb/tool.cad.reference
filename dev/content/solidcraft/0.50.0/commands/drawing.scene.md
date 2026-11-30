@@ -14,9 +14,9 @@
 
 Draw one sheet of the open drawing. Read-only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,23 +46,23 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.scene\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimensions ` | ` array ` of ([` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)) | Yes | Each dimension of a view on the sheet, by view and id. |
-| ` fills ` | ` array ` of ([` SheetSceneFill `](#output-json-schema-type-sheetscenefill)) | Yes | Each authored fill, separately from the owning sketches and views. |
-| ` objects ` | ` array ` of ([` SheetObjectResult `](#output-json-schema-type-sheetobjectresult)) | Yes | The sheet's border, then each view on it, then each dimension, note, balloon, table and sketch drawn, in paint order: each that is on paper. What draws nothing and has no boundary isn't one. |
-| ` scene ` | [` SheetPaperScene `](#output-json-schema-type-sheetpaperscene) | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketches ` | ` array ` of ([` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)) | Yes | Each sheet sketch on the sheet, in id order. |
-| ` tables ` | ` array ` of ([` SheetSceneTable `](#output-json-schema-type-sheetscenetable)) | Yes | Each table on the sheet, by id. |
-| ` views ` | ` array ` of ([` SheetSceneView `](#output-json-schema-type-sheetsceneview)) | Yes | Each view on the sheet, in id order. |
-| ` annotation_failures ` | ` array ` of ([` SheetAnnotationFailure `](#output-json-schema-type-sheetannotationfailure)) | No | Centre annotations omitted and why. |
-| ` balloons ` | ` array ` of ([` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)) | No | Each balloon of a view on the sheet, by view and id. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notes ` | ` array ` of ([` SheetSceneNote `](#output-json-schema-type-sheetscenenote)) | No | Each note of a view on the sheet, by view and id, then each note on the sheet, by id. |
-| ` out_of_date ` | ` array ` of (` string `) | No | The views, dimensions, notes, balloons and sketches a deferred drawing shows as they last were. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` tags ` | ` array ` of ([` SheetSceneTag `](#output-json-schema-type-sheetscenetag)) | No | Each revision tag on the sheet, in the drawing's order. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimensions ` | ` array ` of ([` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)) | Yes | Each dimension of a view on the sheet, by view and id. |  |
+| ` fills ` | ` array ` of ([` SheetSceneFill `](#output-json-schema-type-sheetscenefill)) | Yes | Each authored fill, separately from the owning sketches and views. |  |
+| ` objects ` | ` array ` of ([` SheetObjectResult `](#output-json-schema-type-sheetobjectresult)) | Yes | The sheet's border, then each view on it, then each dimension, note, balloon, table and sketch drawn, in paint order: each that is on paper. What draws nothing and has no boundary isn't one. |  |
+| ` scene ` | [` SheetPaperScene `](#output-json-schema-type-sheetpaperscene) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketches ` | ` array ` of ([` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)) | Yes | Each sheet sketch on the sheet, in id order. |  |
+| ` tables ` | ` array ` of ([` SheetSceneTable `](#output-json-schema-type-sheetscenetable)) | Yes | Each table on the sheet, by id. |  |
+| ` views ` | ` array ` of ([` SheetSceneView `](#output-json-schema-type-sheetsceneview)) | Yes | Each view on the sheet, in id order. |  |
+| ` annotation_failures ` | ` array ` of ([` SheetAnnotationFailure `](#output-json-schema-type-sheetannotationfailure)) | No | Centre annotations omitted and why. |  |
+| ` balloons ` | ` array ` of ([` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)) | No | Each balloon of a view on the sheet, by view and id. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notes ` | ` array ` of ([` SheetSceneNote `](#output-json-schema-type-sheetscenenote)) | No | Each note of a view on the sheet, by view and id, then each note on the sheet, by id. |  |
+| ` out_of_date ` | ` array ` of (` string `) | No | The views, dimensions, notes, balloons and sketches a deferred drawing shows as they last were. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` tags ` | ` array ` of ([` SheetSceneTag `](#output-json-schema-type-sheetscenetag)) | No | Each revision tag on the sheet, in the drawing's order. |  |
 
 
 ### Structure: ` annotation_failures `
@@ -121,11 +121,11 @@ What \`drawing.scene\` returns.
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LinesStatsResult
@@ -134,16 +134,16 @@ A box on the sheet, in paper millimetres.
 
 What working out the lines cost, as the view DXF reports it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` occlusion_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` prepare_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` projection_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` segments ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` shared_meshes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` occlusion_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` prepare_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` projection_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` segments ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` shared_meshes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PaperSegment
@@ -174,13 +174,13 @@ What working out the lines cost, as the view DXF reports it.
 
 A centre annotation omitted from the scene and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | ` string ` | Yes |  |
-| ` object ` | ` string ` | Yes |  |
-| ` reason ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` string ` | Yes |  |  |
+| ` object ` | ` string ` | Yes |  |  |
+| ` reason ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SheetObjectResult
@@ -189,13 +189,13 @@ A centre annotation omitted from the scene and why.
 
 Where one object of the scene sits on paper: the box round what it draws, along its lines' paths (with no lines, its boundary), and a view's boundary.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bounds_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` kind ` | ` string ` | Yes |  |
-| ` object ` | ` string ` | Yes |  |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) \| ` null ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bounds_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` kind ` | ` string ` | Yes |  |  |
+| ` object ` | ` string ` | Yes |  |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) \| ` null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SheetPaperScene
@@ -204,12 +204,12 @@ Where one object of the scene sits on paper: the box round what it draws, along 
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` groups ` | ` array ` of (` object `) | Yes |  |
-| ` size_mm ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fonts ` | ` array ` of (` object `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` groups ` | ` array ` of (` object `) | Yes |  |  |
+| ` size_mm ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fonts ` | ` array ` of (` object `) | No |  |  |
 
 
 #### Output JSON Schema type SheetPaperSegment
@@ -254,16 +254,16 @@ Where one object of the scene sits on paper: the box round what it draws, along 
 
 One balloon of a view on the sheet: where the edge its arrow ends on stands with the model, in \`drawing.dimension.inspect\`'s words; what it reads of its parts list, in \`drawing.balloon.inspect\`'s words, and its number when it has one; and whether it is in the scene, with why not, or what of it is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` balloon ` | ` string ` | Yes |  |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` row_status ` | ` string ` | Yes | \`ok\`, \`no\_list\`, \`not\_found\`, \`reference\`, \`no\_row\` or \`unread\` (its list's design can't be read). |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` item ` | ` string \| null ` | No |  |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` balloon ` | ` string ` | Yes |  |  |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` row_status ` | ` string ` | Yes | \`ok\`, \`no\_list\`, \`not\_found\`, \`reference\`, \`no\_row\` or \`unread\` (its list's design can't be read). |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` item ` | ` string \| null ` | No |  |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneDimension
@@ -272,14 +272,14 @@ One balloon of a view on the sheet: where the edge its arrow ends on stands with
 
 One dimension of a view on the sheet: where it stands with the model, in \`drawing.dimension.inspect\`'s words, and whether its lines are in the scene, with why not.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimension ` | ` string ` | Yes |  |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimension ` | ` string ` | Yes |  |  |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneFill
@@ -288,13 +288,13 @@ One dimension of a view on the sheet: where it stands with the model, in \`drawi
 
 A fill retains its saved last region when its exact boundary is lost. Failed expansion draws nothing. Both conditions prevent export.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fill ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes | enum: ` ["drawn", "lost_boundary", "failed"] ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fill ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  | enum: ` ["drawn", "lost_boundary", "failed"] ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneHatch
@@ -303,14 +303,14 @@ A fill retains its saved last region when its exact boundary is lost. Failed exp
 
 One body's hatching in a section view: its lines' angle on paper (45 or 135 degrees) and spacing, or painted solid when its cut faces are too thin to hatch.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_deg ` | ` number ` | Yes | format: ` "double" ` |
-| ` body ` | ` string ` | Yes |  |
-| ` filled ` | ` boolean ` | Yes |  |
-| ` spacing_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` strokes ` | ` integer ` | Yes | How many hatch lines it drew: none when it is filled. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_deg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` body ` | ` string ` | Yes |  |  |
+| ` filled ` | ` boolean ` | Yes |  |  |
+| ` spacing_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` strokes ` | ` integer ` | Yes | How many hatch lines it drew: none when it is filled. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SheetSceneLabel
@@ -319,11 +319,11 @@ One body's hatching in a section view: its lines' angle on paper (45 or 135 degr
 
 A view's label on the sheet: whether it is in the scene, with why not, or why its text is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneNote
@@ -332,14 +332,14 @@ A view's label on the sheet: whether it is in the scene, with why not, or why it
 
 One note of the sheet: on a view (or what it shows) or on the sheet itself; where what it points at stands with the model, in \`drawing.dimension.inspect\`'s words (ok when it points at nothing); and whether it is in the scene, with why not, or what of it is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` note ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` view ` | ` string \| null ` | No | The view it moves with; none for a note on the sheet. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` note ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` view ` | ` string \| null ` | No | The view it moves with; none for a note on the sheet. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneSketch
@@ -348,12 +348,12 @@ One note of the sheet: on a view (or what it shows) or on the sheet itself; wher
 
 One sheet sketch, in id order. \`drawn\` admits exact scene geometry; a selected writer can still refuse that geometry. A failed sketch draws nothing and reports why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketch ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes | enum: ` ["drawn", "failed"] ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  | enum: ` ["drawn", "failed"] ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneTable
@@ -362,13 +362,13 @@ One sheet sketch, in id order. \`drawn\` admits exact scene geometry; a selected
 
 One table on the sheet: \`ok\`, or \`failed\` when it can't be read or laid out, and whether its lines are in the scene, with why not. The rest of the sheet still draws.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` table ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` table ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneTag
@@ -377,12 +377,12 @@ One table on the sheet: \`ok\`, or \`failed\` when it can't be read or laid out,
 
 One revision tag on the sheet: whether it is in the scene, with why not, or why its text is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` tag ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` tag ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneView
@@ -391,15 +391,15 @@ One revision tag on the sheet: whether it is in the scene, with why not, or why 
 
 One view on the sheet: \`drawn\`, \`placeholder\` (nothing to measure, so no lines) or \`failed\`, with why. A drawn view can say why too, as a note does: its position names joints that are gone.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` hatches ` | ` array ` of ([` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)) | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |
-| ` label ` | [` SheetSceneLabel `](#output-json-schema-type-sheetscenelabel) \| ` null ` | No | Its label, when it draws one (a view placed apart from its projection place). |
-| ` reason ` | ` string \| null ` | No |  |
-| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) \| ` null ` | No | What working out its lines cost, when they were. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` hatches ` | ` array ` of ([` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)) | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |  |
+| ` label ` | [` SheetSceneLabel `](#output-json-schema-type-sheetscenelabel) \| ` null ` | No | Its label, when it draws one (a view placed apart from its projection place). |  |
+| ` reason ` | ` string \| null ` | No |  |  |
+| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) \| ` null ` | No | What working out its lines cost, when they were. |  |
 
 
 ### Exact Output JSON Schema

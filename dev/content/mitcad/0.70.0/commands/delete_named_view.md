@@ -20,10 +20,10 @@ Commands \> Named views
 
 Deletes a named view. Its reference: model\_reference \{"command": "delete\_named\_view"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_named_view" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The named view by its name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_named_view" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The named view by its name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

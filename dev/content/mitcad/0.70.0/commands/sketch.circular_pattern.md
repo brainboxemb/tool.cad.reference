@@ -20,14 +20,14 @@ Sketch commands
 
 Copies turned about a centre. Result: constraints (the pattern's id). Its reference: model\_reference \{"command": "sketch.circular\_pattern"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | The centre: an existing point, or a new point (fixed when its coordinates are numbers, held by dimensions when one is an expression): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` cmd ` | ` "sketch.circular_pattern" ` | Yes |  |
-| ` count ` | ` integer ` | Yes | Instances, the originals included; minimum: ` 2 `; maximum: ` 1000 ` |
-| ` entities ` | ` array ` of (` string `) | Yes | The originals (p\<n\>, c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle ` | ` number \| string ` | No | The angle; default a full turn: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | The centre: an existing point, or a new point (fixed when its coordinates are numbers, held by dimensions when one is an expression): an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` cmd ` | ` "sketch.circular_pattern" ` | Yes |  |  |
+| ` count ` | ` integer ` | Yes | Instances, the originals included | minimum: ` 2 `; maximum: ` 1000 ` |
+| ` entities ` | ` array ` of (` string `) | Yes | The originals (p\<n\>, c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle ` | ` number \| string ` | No | The angle; default a full turn: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Structure: ` center `

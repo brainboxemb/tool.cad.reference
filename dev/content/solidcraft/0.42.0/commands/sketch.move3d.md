@@ -14,13 +14,13 @@
 
 Move one fit point of a drawn 3D curve or point, to a world point or by a world offset. The points joined to it move too. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` wire ` | ` string ` | Yes | The drawn 3D curve or point to move, by id. |
-| ` by ` | [` Point3 `](#input-json-schema-type-point3) | No | How far the fit point moves, as a world offset \[dx, dy, dz\] in mm. Used when \`to\` is not given. |
-| ` index ` | ` integer ` | No | Which fit point of the curve (0 is the first), below 500. Default: 0. minimum: ` 0 `; maximum: ` 499 ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch the curve is in: its feature id or its name. Default: the one being edited. |
-| ` to ` | [` Point3 `](#input-json-schema-type-point3) | No | Where the fit point goes, as a world point \[x, y, z\] in mm. Wins over \`by\`. The schema requires \`to\` or \`by\`; the handler refuses a call with neither. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` wire ` | ` string ` | Yes | The drawn 3D curve or point to move, by id. |  |
+| ` by ` | [` Point3 `](#input-json-schema-type-point3) | No | How far the fit point moves, as a world offset \[dx, dy, dz\] in mm. Used when \`to\` is not given. |  |
+| ` index ` | ` integer ` | No | Which fit point of the curve (0 is the first), below 500. Default: 0. | minimum: ` 0 `; maximum: ` 499 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch the curve is in: its feature id or its name. Default: the one being edited. |  |
+| ` to ` | [` Point3 `](#input-json-schema-type-point3) | No | Where the fit point goes, as a world point \[x, y, z\] in mm. Wins over \`by\`. The schema requires \`to\` or \`by\`; the handler refuses a call with neither. |  |
 
 
 ### Structure: ` sketch `
@@ -170,11 +170,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.move3d\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` moved ` | ` integer ` | Yes | How many fit points moved: the one asked for and the points joined to it. minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` moved ` | ` integer ` | Yes | How many fit points moved: the one asked for and the points joined to it. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

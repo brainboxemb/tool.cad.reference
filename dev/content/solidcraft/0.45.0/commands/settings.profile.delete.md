@@ -14,9 +14,9 @@
 
 \`settings.profile.delete\`: remove a profile.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to remove. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to remove. |  |
 
 
 ### Referenced types
@@ -61,10 +61,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`settings.profile.delete\` returns: the echo. The app answers with \`deleted\` instead, as its \`params\` text says.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

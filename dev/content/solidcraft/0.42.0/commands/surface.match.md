@@ -14,15 +14,15 @@
 
 Rebuild one face of a surface body so that its boundary nearest a picked edge chain of another body lies on that chain and repeats that body's shape there up to \`order\`, while the opposite boundary keeps its place. The body keeps its name: a match changes it rather than making one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The surface body whose face is rebuilt, by name. |
-| ` edges ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | Yes | Points on one edge chain of the target: the rebuilt boundary takes its place. minItems: ` 1 `; maxItems: ` 10000 ` |
-| ` target ` | ` string ` | Yes | The body the seam must meet, by name. |
-| ` faces ` | ` array \| null ` | No | Points on the face to rebuild, at most 64 (default: the body's first face). maxItems: ` 64 ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` order ` | ` string ` | No | How closely the seam follows the target: \`g1\` (tangent), \`g2\` (curvature, the default) or \`g3\`, in any case. pattern: ` "^[gG][123]$" ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, which every feature records; each an existing body or \`\*\`. A match changes only \`body\`, whatever this lists. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The surface body whose face is rebuilt, by name. |  |
+| ` edges ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | Yes | Points on one edge chain of the target: the rebuilt boundary takes its place. | minItems: ` 1 `; maxItems: ` 10000 ` |
+| ` target ` | ` string ` | Yes | The body the seam must meet, by name. |  |
+| ` faces ` | ` array \| null ` | No | Points on the face to rebuild, at most 64 (default: the body's first face). | maxItems: ` 64 ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` order ` | ` string ` | No | How closely the seam follows the target: \`g1\` (tangent), \`g2\` (curvature, the default) or \`g3\`, in any case. | pattern: ` "^[gG][123]$" ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, which every feature records; each an existing body or \`\*\`. A match changes only \`body\`, whatever this lists. |  |
 
 
 ### Structure: ` edges `
@@ -197,18 +197,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -244,11 +244,11 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -257,11 +257,11 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 ### Exact Output JSON Schema

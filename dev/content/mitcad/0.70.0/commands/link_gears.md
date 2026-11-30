@@ -20,11 +20,11 @@ Gears
 
 Links a gear with the gear it meshes with: the motion link of their joints worked out from the gears. Result: as add\_motion\_link. Its reference: model\_reference \{"command": "link\_gears"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "link_gears" ` | Yes |  |
-| ` gear ` | ` string ` | Yes | The gear feature that meshes with another; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` name ` | ` string ` | No | The link's name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "link_gears" ` | Yes |  |  |
+| ` gear ` | ` string ` | Yes | The gear feature that meshes with another | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` name ` | ` string ` | No | The link's name |  |
 
 
 ### Upstream examples (not replay-verified)

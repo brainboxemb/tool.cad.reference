@@ -14,17 +14,17 @@
 
 Export a sheet's flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bend_lines ` | ` boolean \| null ` | No | The bend lines on layers BEND\_UP and BEND\_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: ` null ` |
-| ` bend_notes ` | ` boolean \| null ` | No | A note beside each bend line on layer BEND\_NOTES, \`B1 UP 90° R1\`. Default: false. default: ` null ` |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. Not with \`per\_body\`. default: ` null ` |
-| ` curves ` | [` DxfCurves `](#input-json-schema-type-dxfcurves) \| ` null ` | No | exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. |
-| ` layers ` | [` DxfLayers `](#input-json-schema-type-dxflayers) \| ` null ` | No | roles: the layer for each role. single: every entity on layer 0. Default: roles. |
-| ` note_height ` | [` DxfNoteHeight `](#input-json-schema-type-dxfnoteheight) \| ` null ` | No | How high those notes' letters are, in mm. Default: 3; only a call with \`bend\_notes\` uses it, but a value out of range is refused either way. |
-| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file, and the reply holds the DXF text. With \`per\_body\`, one file per sheet body, \`\<path\>-\<body\>.dxf\`. default: ` null ` |
-| ` per_body ` | ` boolean \| null ` | No | A file for every sheet body, or their DXF texts when there is no \`path\`. Not with \`body\`. Default: false. default: ` null ` |
-| ` text ` | [` DxfText `](#input-json-schema-type-dxftext) \| ` null ` | No | cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bend_lines ` | ` boolean \| null ` | No | The bend lines on layers BEND\_UP and BEND\_DOWN. Default: true; false leaves them out, for a cutter that would cut them. | default: ` null ` |
+| ` bend_notes ` | ` boolean \| null ` | No | A note beside each bend line on layer BEND\_NOTES, \`B1 UP 90° R1\`. Default: false. | default: ` null ` |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. Not with \`per\_body\`. | default: ` null ` |
+| ` curves ` | [` DxfCurves `](#input-json-schema-type-dxfcurves) \| ` null ` | No | exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. |  |
+| ` layers ` | [` DxfLayers `](#input-json-schema-type-dxflayers) \| ` null ` | No | roles: the layer for each role. single: every entity on layer 0. Default: roles. |  |
+| ` note_height ` | [` DxfNoteHeight `](#input-json-schema-type-dxfnoteheight) \| ` null ` | No | How high those notes' letters are, in mm. Default: 3; only a call with \`bend\_notes\` uses it, but a value out of range is refused either way. |  |
+| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file, and the reply holds the DXF text. With \`per\_body\`, one file per sheet body, \`\<path\>-\<body\>.dxf\`. | default: ` null ` |
+| ` per_body ` | ` boolean \| null ` | No | A file for every sheet body, or their DXF texts when there is no \`path\`. Not with \`body\`. Default: false. | default: ` null ` |
+| ` text ` | [` DxfText `](#input-json-schema-type-dxftext) \| ` null ` | No | cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. |  |
 
 
 ### Structure: ` curves `
@@ -228,12 +228,12 @@ What \`sheet.export\_dxf\` returns: the file it wrote, the DXF text, or one of e
 
 One sheet's DXF in a \`per\_body\` reply: the file it wrote, or its text when there is no path.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bends ` | ` integer ` | Yes | How many bend lines this drawing has. minimum: ` 0 `; format: ` "uint" ` |
-| ` body ` | ` string ` | Yes | The sheet metal body this drawing is for. |
-| ` dxf ` | ` string \| null ` | No | The DXF text. Left out when it went to a file. |
-| ` path ` | ` string \| null ` | No | The file this drawing went to. Left out when there is no \`path\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bends ` | ` integer ` | Yes | How many bend lines this drawing has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` body ` | ` string ` | Yes | The sheet metal body this drawing is for. |  |
+| ` dxf ` | ` string \| null ` | No | The DXF text. Left out when it went to a file. |  |
+| ` path ` | ` string \| null ` | No | The file this drawing went to. Left out when there is no \`path\`. |  |
 
 
 ### Exact Output JSON Schema

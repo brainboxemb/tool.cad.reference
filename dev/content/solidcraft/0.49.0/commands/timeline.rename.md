@@ -14,10 +14,10 @@
 
 Rename a feature; references to it (a sketch used by an extrude, a body name in a later feature) follow. A construction plane's name may not be an origin plane's.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
-| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name. Another feature may not have it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |  |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name. Another feature may not have it. |  |
 
 
 ### Referenced types
@@ -83,12 +83,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.rename\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name now, without the whitespace around it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | ` integer ` | Yes | The feature, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name now, without the whitespace around it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

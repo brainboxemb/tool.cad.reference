@@ -14,20 +14,20 @@
 
 Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (\`driven: true\`). The kind follows from the entities, \`type\` and where \`text\_at\` is. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` DimensionEntities `](#input-json-schema-type-dimensionentities) | Yes | The entities to dimension, one or two. |
-| ` driven ` | ` boolean ` | No | True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. |
-| ` half_axes ` | ` boolean ` | No | For an ellipse with type auto: true gives the half-axis \`text\_at\` picks, false the minor radius wherever \`text\_at\` is. Default: true. |
-| ` if_redundant ` | ` string ` | No | \`driven\` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has \`redundant\` and \`determined\_by\`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. |
-| ` orientation ` | ` string ` | No | With type auto or distance: \`horizontal\` or \`vertical\` measures along that axis, as type does. Any other text is ignored. |
-| ` previous_axis ` | ` string ` | No | For an ellipse with type auto: \`major\` or \`minor\`, the half-axis an earlier placement chose, kept while \`text\_at\` is near the boundary between them (any case; other text is ignored). |
-| ` scale_about_origin ` | ` boolean ` | No | Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. |
-| ` scale_sketch ` | ` boolean ` | No | When this is the sketch's first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply's \`scaled\` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) | No | The sketch (default: the one being edited). |
-| ` text_at ` | [` Point2 `](#input-json-schema-type-point2) | No | Where the dimension's text goes, in sketch coordinates \[x, y\] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle's sector, an ellipse's half-axis). |
-| ` type ` | ` string ` | No | What to measure, in any case: auto (the default: from the entities and where \`text\_at\` is), distance, horizontal (or distance\_x), vertical (or distance\_y), length, radius, diameter, major or minor (an ellipse's half-axis), angle, sweep (an arc's angle), arc\_length (arclength), overall\_length (a slot's overall length), offset. Other text is no known type: the entities' default measure (a length or a radius), with no choice by \`text\_at\`. |
-| ` value ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | The dimension's value: a number (in the design's units, or degrees for an angle) or an expression such as \`"width / 2"\` or \`"50 mm"\`; or \`name = expression\` (also \`#name = expression\`), which adds the user parameter \`name\` and dimensions with it (refused when the name is taken or reserved; the reply's \`defined\` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` DimensionEntities `](#input-json-schema-type-dimensionentities) | Yes | The entities to dimension, one or two. |  |
+| ` driven ` | ` boolean ` | No | True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. |  |
+| ` half_axes ` | ` boolean ` | No | For an ellipse with type auto: true gives the half-axis \`text\_at\` picks, false the minor radius wherever \`text\_at\` is. Default: true. |  |
+| ` if_redundant ` | ` string ` | No | \`driven\` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has \`redundant\` and \`determined\_by\`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. |  |
+| ` orientation ` | ` string ` | No | With type auto or distance: \`horizontal\` or \`vertical\` measures along that axis, as type does. Any other text is ignored. |  |
+| ` previous_axis ` | ` string ` | No | For an ellipse with type auto: \`major\` or \`minor\`, the half-axis an earlier placement chose, kept while \`text\_at\` is near the boundary between them (any case; other text is ignored). |  |
+| ` scale_about_origin ` | ` boolean ` | No | Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. |  |
+| ` scale_sketch ` | ` boolean ` | No | When this is the sketch's first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply's \`scaled\` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) | No | The sketch (default: the one being edited). |  |
+| ` text_at ` | [` Point2 `](#input-json-schema-type-point2) | No | Where the dimension's text goes, in sketch coordinates \[x, y\] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle's sector, an ellipse's half-axis). |  |
+| ` type ` | ` string ` | No | What to measure, in any case: auto (the default: from the entities and where \`text\_at\` is), distance, horizontal (or distance\_x), vertical (or distance\_y), length, radius, diameter, major or minor (an ellipse's half-axis), angle, sweep (an arc's angle), arc\_length (arclength), overall\_length (a slot's overall length), offset. Other text is no known type: the entities' default measure (a length or a radius), with no choice by \`text\_at\`. |  |
+| ` value ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | The dimension's value: a number (in the design's units, or degrees for an angle) or an expression such as \`"width / 2"\` or \`"50 mm"\`; or \`name = expression\` (also \`#name = expression\`), which adds the user parameter \`name\` and dimensions with it (refused when the name is taken or reserved; the reply's \`defined\` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). |  |
 
 
 ### Referenced types
@@ -317,23 +317,23 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.dimension\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` measured ` | ` number ` | Yes | What the dimension measures on the solved sketch, in \`unit\`. format: ` "double" ` |
-| ` param ` | ` string \| null ` | Yes | The parameter that holds the dimension's value (\`d1\`, or the name a \`name = expression\` value defined); null for a driven dimension, which has none. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` type ` | ` string ` | Yes | What the dimension is: \`LinearDimension\`, \`RadialDimension\`, \`DiameterDimension\`, \`AngularDimension\`, \`ArcLengthDimension\` or \`LinearDiameterDimension\`; for a 3D sketch's dimension (#10608), \`length\`, \`distance\`, \`distance\_x\`, \`distance\_y\`, \`distance\_z\`, \`angle\` or \`radius\`. |
-| ` unit ` | ` string ` | Yes | \`mm\` for a length or \`deg\` for an angle. |
-| ` axis ` | ` string \| null ` | No | For an ellipse: the half-axis the dimension measures, \`major\` or \`minor\`. |
-| ` constraint ` | ` string \| null ` | No | For a 3D sketch's dimension (#10608): its constraint id. |
-| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
-| ` defined ` | ` string \| null ` | No | The user parameter a \`name = expression\` value added. |
-| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` driven ` | ` boolean \| null ` | No | \`true\` for a driven (reference) dimension, as asked or placed instead of a redundant one. Absent for a driving one. |
-| ` expression ` | ` string \| null ` | No | The parameter's expression, as the design stores it, in the design's units (a driving dimension only). |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` redundant ` | ` boolean \| null ` | No | \`true\` when the sketch already determined the dimension and \`if\_redundant\` was \`driven\`: it was placed as a driven dimension. |
-| ` scaled ` | ` number \| null ` | No | The factor the whole sketch was scaled by (\`scale\_sketch\`), when it was. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` measured ` | ` number ` | Yes | What the dimension measures on the solved sketch, in \`unit\`. | format: ` "double" ` |
+| ` param ` | ` string \| null ` | Yes | The parameter that holds the dimension's value (\`d1\`, or the name a \`name = expression\` value defined); null for a driven dimension, which has none. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` type ` | ` string ` | Yes | What the dimension is: \`LinearDimension\`, \`RadialDimension\`, \`DiameterDimension\`, \`AngularDimension\`, \`ArcLengthDimension\` or \`LinearDiameterDimension\`; for a 3D sketch's dimension (#10608), \`length\`, \`distance\`, \`distance\_x\`, \`distance\_y\`, \`distance\_z\`, \`angle\` or \`radius\`. |  |
+| ` unit ` | ` string ` | Yes | \`mm\` for a length or \`deg\` for an angle. |  |
+| ` axis ` | ` string \| null ` | No | For an ellipse: the half-axis the dimension measures, \`major\` or \`minor\`. |  |
+| ` constraint ` | ` string \| null ` | No | For a 3D sketch's dimension (#10608): its constraint id. |  |
+| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |  |
+| ` defined ` | ` string \| null ` | No | The user parameter a \`name = expression\` value added. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` driven ` | ` boolean \| null ` | No | \`true\` for a driven (reference) dimension, as asked or placed instead of a redundant one. Absent for a driving one. |  |
+| ` expression ` | ` string \| null ` | No | The parameter's expression, as the design stores it, in the design's units (a driving dimension only). |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when the sketch already determined the dimension and \`if\_redundant\` was \`driven\`: it was placed as a driven dimension. |  |
+| ` scaled ` | ` number \| null ` | No | The factor the whole sketch was scaled by (\`scale\_sketch\`), when it was. | format: ` "double" ` |
 
 
 ### Structure: ` determined_by `

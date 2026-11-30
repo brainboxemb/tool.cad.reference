@@ -20,11 +20,11 @@ Drawings in the design
 
 Deletes a view with the views that come from it (on a cut sheet: a part). Result: drawing, deleted (the views' ids). Its reference: model\_reference \{"command": "delete\_drawing\_view"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_drawing_view" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_drawing_view" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them) | minimum: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

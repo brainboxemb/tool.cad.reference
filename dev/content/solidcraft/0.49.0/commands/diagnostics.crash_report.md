@@ -14,9 +14,9 @@
 
 Read one crash report: the whole report as it was saved, with the paths of its files.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes | The report's id, as \`diagnostics.crash\_reports\` lists it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | The report's id, as \`diagnostics.crash\_reports\` lists it. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,33 +46,33 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A crash report as saved, with where its files are. A report from an earlier release may lack some fields, and a report can carry more.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` app ` | ` not specified ` | No | The app's version, commit and build date. |
-| ` backtrace ` | ` not specified ` | No | The stack, one frame \`symbol (file:line)\` each. |
-| ` base ` | ` not specified ` | No | What the replay starts from. |
-| ` command ` | ` not specified ` | No | The command running when it happened, with its parameters, if one was. |
-| ` count ` | ` integer ` | No | How many times it happened. minimum: ` 0 ` |
-| ` design_path ` | ` string ` | No | Where the report's design is on this computer; only when it has one. |
-| ` files ` | ` not specified ` | No | The files saved with the report, by what they are. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` first_seen ` | ` not specified ` | No | When it was first recorded (UTC). An unclean exit is recorded at a later launch. |
-| ` id ` | ` string ` | No | The report's id. |
-| ` kind ` | ` string ` | No | command\_panic, panic, kernel\_panic\_recovered or unclean\_exit. |
-| ` last_seen ` | ` not specified ` | No | When it was last recorded (UTC). |
-| ` location ` | ` not specified ` | No | Where in the code it happened. |
-| ` message ` | ` not specified ` | No | The internal error's message. |
-| ` minidump_path ` | ` string ` | No | Where the report's minidump is on this computer; only when it has one. |
-| ` notes ` | ` not specified ` | No | What the report could not record, and why. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` path ` | ` string ` | No | The report's folder on this computer. |
-| ` recent_commands ` | ` not specified ` | No | The commands run before it. |
-| ` replay_path ` | ` string ` | No | Where the report's replay (\`solidcraft-cli run \<replay\_path\> --in \<design\_path\>\`) is on this computer; only when it has one. |
-| ` reproduce ` | ` not specified ` | No | The command line that replays the crash, when it can be. |
-| ` session ` | ` not specified ` | No | How long the app had been running. |
-| ` signature ` | ` not specified ` | No | What tells this crash apart from others, so a repeat counts against the same report. |
-| ` system ` | ` not specified ` | No | The operating system, architecture and graphics environment. |
-| ` thread ` | ` not specified ` | No | The thread it happened on. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` app ` | ` not specified ` | No | The app's version, commit and build date. |  |
+| ` backtrace ` | ` not specified ` | No | The stack, one frame \`symbol (file:line)\` each. |  |
+| ` base ` | ` not specified ` | No | What the replay starts from. |  |
+| ` command ` | ` not specified ` | No | The command running when it happened, with its parameters, if one was. |  |
+| ` count ` | ` integer ` | No | How many times it happened. | minimum: ` 0 ` |
+| ` design_path ` | ` string ` | No | Where the report's design is on this computer; only when it has one. |  |
+| ` files ` | ` not specified ` | No | The files saved with the report, by what they are. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` first_seen ` | ` not specified ` | No | When it was first recorded (UTC). An unclean exit is recorded at a later launch. |  |
+| ` id ` | ` string ` | No | The report's id. |  |
+| ` kind ` | ` string ` | No | command\_panic, panic, kernel\_panic\_recovered or unclean\_exit. |  |
+| ` last_seen ` | ` not specified ` | No | When it was last recorded (UTC). |  |
+| ` location ` | ` not specified ` | No | Where in the code it happened. |  |
+| ` message ` | ` not specified ` | No | The internal error's message. |  |
+| ` minidump_path ` | ` string ` | No | Where the report's minidump is on this computer; only when it has one. |  |
+| ` notes ` | ` not specified ` | No | What the report could not record, and why. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` path ` | ` string ` | No | The report's folder on this computer. |  |
+| ` recent_commands ` | ` not specified ` | No | The commands run before it. |  |
+| ` replay_path ` | ` string ` | No | Where the report's replay (\`solidcraft-cli run \<replay\_path\> --in \<design\_path\>\`) is on this computer; only when it has one. |  |
+| ` reproduce ` | ` not specified ` | No | The command line that replays the crash, when it can be. |  |
+| ` session ` | ` not specified ` | No | How long the app had been running. |  |
+| ` signature ` | ` not specified ` | No | What tells this crash apart from others, so a repeat counts against the same report. |  |
+| ` system ` | ` not specified ` | No | The operating system, architecture and graphics environment. |  |
+| ` thread ` | ` not specified ` | No | The thread it happened on. |  |
 
 
 ### Structure: ` param_warnings `

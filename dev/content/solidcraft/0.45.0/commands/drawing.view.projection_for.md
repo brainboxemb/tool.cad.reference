@@ -14,10 +14,10 @@
 
 What \`drawing.view.projection\_for\` takes: the parent, and a point by its offset from the parent's centre.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` offset_mm ` | ` array ` of (` number `) | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` offset_mm ` | ` array ` of (` number `) | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
 
 
 ### Structure: ` offset_mm `
@@ -77,15 +77,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.view.projection\_for\` returns: the view \`drawing.view.projected\` would make there.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | ` string ` | Yes | \`orthographic\` (a projected view, lined up), \`pictorial\` (an isometric view, placed apart) or \`none\`. |
-| ` lined_up ` | ` boolean ` | Yes | Whether it would be lined up with its parent. |
-| ` projection ` | ` string ` | Yes | The drawing's projection, \`first\` or \`third\`. |
-| ` direction ` | [` ViewResult `](#output-json-schema-type-viewresult) \| ` null ` | No | Which way it would look, as \`drawing.view.inspect\` gives it. |
-| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) \| ` null ` | No | The scale it would draw at: its parent's. |
-| ` side ` | ` string \| null ` | No | Where it would sit, as \`drawing.view.projected\`'s \`side\` takes it. |
-| ` why ` | ` string \| null ` | No | For \`none\`: on the parent's centre, or why no view is made from the parent. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` string ` | Yes | \`orthographic\` (a projected view, lined up), \`pictorial\` (an isometric view, placed apart) or \`none\`. |  |
+| ` lined_up ` | ` boolean ` | Yes | Whether it would be lined up with its parent. |  |
+| ` projection ` | ` string ` | Yes | The drawing's projection, \`first\` or \`third\`. |  |
+| ` direction ` | [` ViewResult `](#output-json-schema-type-viewresult) \| ` null ` | No | Which way it would look, as \`drawing.view.inspect\` gives it. |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) \| ` null ` | No | The scale it would draw at: its parent's. |  |
+| ` side ` | ` string \| null ` | No | Where it would sit, as \`drawing.view.projected\`'s \`side\` takes it. |  |
+| ` why ` | ` string \| null ` | No | For \`none\`: on the parent's centre, or why no view is made from the parent. |  |
 
 
 ### Structure: ` direction `
@@ -106,11 +106,11 @@ What \`drawing.view.projection\_for\` returns: the view \`drawing.view.projected
 
 The scale the view was drawn at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` factor ` | ` number ` | Yes | format: ` "double" ` |
-| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |
-| ` text ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |  |
+| ` text ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type ViewResult
@@ -119,13 +119,13 @@ The scale the view was drawn at.
 
 The view's basis as resolved: its name when it has one, the line of sight and the paper axes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` direction ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` named ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` direction ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` named ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

@@ -20,25 +20,25 @@ Options of inserted components
 
 Places a part: a profile on a side or an end of another, a mate on a frame, or the first part on a plane, point or face. Result: component, occurrence, name, features, joint, bound, adds, warnings, place. model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_place"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "build_place" ` | Yes |  |
-| ` part ` | ` object ` | Yes | The part: \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |
-| ` along ` | ` object ` | No | A member along a straight edge, lying on a face beside it, or along one sketch line; the reference's Members along an edge |
-| ` at ` | ` object ` | No | Where it goes; the fields are in the reference's Placement |
-| ` flip ` | ` boolean ` | No | The other end first; default: ` false ` |
-| ` grade ` | ` string ` | No | The part's own grade (a timber member's) |
-| ` length ` | ` number \| string \| object ` | No | Its length; left out: the source's default: a value, or \{"bind": \{"occurrence", "geometry"\}, "mode": "face"/"centre"/"through", "add"\}, or to a picked face \{"mode": "to\_face", "face": \{"occurrence", "geometry"\}, "offset"\}, or in parallel the target's \{"match": "target"\} |
-| ` lie ` | ` object ` | No | How a member by two points lies about its axis |
-| ` limits ` | ` object ` | No | A part that slides on another (a carriage on its rail): its travel limits |
-| ` lines ` | ` object ` | No | One member along each picked sketch line (\{"curves": \[sketch lines or sketches\], "chain", "align", "corners": "mitre" (default), "butt" or "none"\}), the joints' conditions kept with them; the reference's Along sketch lines |
-| ` mitre ` | ` object ` | No | A mitre at the corner: \{"angle", "cut": "new"/"existing"/"shared"/"none"\} |
-| ` name ` | ` string ` | No | Its name |
-| ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |
-| ` rotate ` | ` number \| string ` | No | Its turn about its axis: 0, 90, 180 or 270 deg: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` spacing ` | ` object ` | No | The member repeated as a spacing set; the reference's Spacing sets |
-| ` tilt ` | ` number \| string ` | No | On a side: the lean along the host, -80 to 80 deg, positive towards its end B: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` to ` | ` object ` | No | A member by two points: where it ends (at.point its start); the reference's Members by two points |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "build_place" ` | Yes |  |  |
+| ` part ` | ` object ` | Yes | The part: \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |  |
+| ` along ` | ` object ` | No | A member along a straight edge, lying on a face beside it, or along one sketch line; the reference's Members along an edge |  |
+| ` at ` | ` object ` | No | Where it goes; the fields are in the reference's Placement |  |
+| ` flip ` | ` boolean ` | No | The other end first | default: ` false ` |
+| ` grade ` | ` string ` | No | The part's own grade (a timber member's) |  |
+| ` length ` | ` number \| string \| object ` | No | Its length; left out: the source's default: a value, or \{"bind": \{"occurrence", "geometry"\}, "mode": "face"/"centre"/"through", "add"\}, or to a picked face \{"mode": "to\_face", "face": \{"occurrence", "geometry"\}, "offset"\}, or in parallel the target's \{"match": "target"\} |  |
+| ` lie ` | ` object ` | No | How a member by two points lies about its axis |  |
+| ` limits ` | ` object ` | No | A part that slides on another (a carriage on its rail): its travel limits |  |
+| ` lines ` | ` object ` | No | One member along each picked sketch line (\{"curves": \[sketch lines or sketches\], "chain", "align", "corners": "mitre" (default), "butt" or "none"\}), the joints' conditions kept with them; the reference's Along sketch lines |  |
+| ` mitre ` | ` object ` | No | A mitre at the corner: \{"angle", "cut": "new"/"existing"/"shared"/"none"\} |  |
+| ` name ` | ` string ` | No | Its name |  |
+| ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |  |
+| ` rotate ` | ` number \| string ` | No | Its turn about its axis: 0, 90, 180 or 270 deg: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` spacing ` | ` object ` | No | The member repeated as a spacing set; the reference's Spacing sets |  |
+| ` tilt ` | ` number \| string ` | No | On a side: the lean along the host, -80 to 80 deg, positive towards its end B: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` to ` | ` object ` | No | A member by two points: where it ends (at.point its start); the reference's Members by two points |  |
 
 
 ### Structure: ` at `

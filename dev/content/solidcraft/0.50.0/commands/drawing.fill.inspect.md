@@ -14,9 +14,9 @@ Inspect Sheet Fill
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fill ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fill ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -42,11 +42,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawing ` | ` string ` | Yes |  |
-| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` fills `
@@ -61,11 +61,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
-| ` outer ` | ` array ` of (` string `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Paint
@@ -89,16 +89,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary ` | [` Boundary `](#output-json-schema-type-boundary) | Yes |  |
-| ` fill ` | ` string ` | Yes |  |
-| ` paint ` | [` Paint `](#output-json-schema-type-paint) | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` status ` | [` Status `](#output-json-schema-type-status) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary ` | [` Boundary `](#output-json-schema-type-boundary) | Yes |  |  |
+| ` fill ` | ` string ` | Yes |  |  |
+| ` paint ` | [` Paint `](#output-json-schema-type-paint) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` status ` | [` Status `](#output-json-schema-type-status) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type Status

@@ -14,11 +14,11 @@
 
 Rebuild a feature in place from its command and parameters, keeping its place in the timeline, its name and its folder. The feature's type can't change. Only the commands that make features are taken. When the edited feature fails to build, the call returns that error and the design is left as it was.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | [` CommandId `](#input-json-schema-type-commandid) | Yes | The command that makes the feature, as \`timeline.inspect\` and the timeline name it. |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
-| ` params ` | [` CommandParams `](#input-json-schema-type-commandparams) \| ` null ` | No | That command's parameters. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | [` CommandId `](#input-json-schema-type-commandid) | Yes | The command that makes the feature, as \`timeline.inspect\` and the timeline name it. |  |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |  |
+| ` params ` | [` CommandParams `](#input-json-schema-type-commandparams) \| ` null ` | No | That command's parameters. Default: none. |  |
 
 
 ### Structure: ` params `
@@ -110,16 +110,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.redefine\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt. minimum: ` 0 `; format: ` "uint" ` |
-| ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt. minimum: ` 0 `; format: ` "uint" ` |
-| ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so the edit is not built yet. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` note ` | ` string \| null ` | No | With \`rolled\_back\`: that the feature is not built, and what to do about it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warning ` | ` string \| null ` | No | What the feature's command noticed building it. Absent when there is nothing. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | ` integer ` | Yes | The feature, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt. | minimum: ` 0 `; format: ` "uint" ` |
+| ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt. | minimum: ` 0 `; format: ` "uint" ` |
+| ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so the edit is not built yet. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` note ` | ` string \| null ` | No | With \`rolled\_back\`: that the feature is not built, and what to do about it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warning ` | ` string \| null ` | No | What the feature's command noticed building it. Absent when there is nothing. |  |
 
 
 ### Structure: ` param_warnings `

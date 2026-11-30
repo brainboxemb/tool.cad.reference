@@ -14,12 +14,12 @@
 
 Simulate the assembly's moving rigid groups as rigid bodies under gravity, through its joints and motion links, from where they are now and at rest. Read-only: the design does not move.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` duration ` | ` number ` | Yes | Simulated time, s (\> 0, at most 3600). format: ` "double" ` |
-| ` gravity ` | ` array \| null ` | No | Gravity, mm/s² (default \[0, 0, −9806.65\]: standard gravity along −Z). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` output_interval ` | ` number \| null ` | No | Time between the samples returned, s (default: duration / 100, at least the step). format: ` "double" ` |
-| ` step ` | ` number \| null ` | No | Integration step, s (default 0.001). format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` duration ` | ` number ` | Yes | Simulated time, s (\> 0, at most 3600). | format: ` "double" ` |
+| ` gravity ` | ` array \| null ` | No | Gravity, mm/s² (default \[0, 0, −9806.65\]: standard gravity along −Z). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` output_interval ` | ` number \| null ` | No | Time between the samples returned, s (default: duration / 100, at least the step). | format: ` "double" ` |
+| ` step ` | ` number \| null ` | No | Integration step, s (default 0.001). | format: ` "double" ` |
 
 
 ### Structure: ` gravity `
@@ -83,18 +83,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.simulate\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` groups ` | ` array ` of ([` SimulatedGroup `](#output-json-schema-type-simulatedgroup)) | Yes |  |
-| ` joints ` | ` array ` of (` integer `) | Yes | The joints simulated (between two rigid groups, one at least moving), by id. |
-| ` links ` | ` array ` of (` integer `) | Yes | The motion links simulated, by index. |
-| ` max_constraint_error ` | ` number ` | Yes | Maximum absolute constraint-equation residual at output samples. Translation equations use mm. Angular links use radians, and axis alignment equations use dimensionless residuals. format: ` "double" ` |
-| ` redundant_equations ` | ` integer ` | Yes | Joint equations that repeat others (a planar linkage of revolutes). minimum: ` 0 `; format: ` "uint" ` |
-| ` samples ` | ` array ` of ([` SimulationSample `](#output-json-schema-type-simulationsample)) | Yes |  |
-| ` steps ` | ` integer ` | Yes | Integration steps taken. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` groups ` | ` array ` of ([` SimulatedGroup `](#output-json-schema-type-simulatedgroup)) | Yes |  |  |
+| ` joints ` | ` array ` of (` integer `) | Yes | The joints simulated (between two rigid groups, one at least moving), by id. |  |
+| ` links ` | ` array ` of (` integer `) | Yes | The motion links simulated, by index. |  |
+| ` max_constraint_error ` | ` number ` | Yes | Maximum absolute constraint-equation residual at output samples. Translation equations use mm. Angular links use radians, and axis alignment equations use dimensionless residuals. | format: ` "double" ` |
+| ` redundant_equations ` | ` integer ` | Yes | Joint equations that repeat others (a planar linkage of revolutes). | minimum: ` 0 `; format: ` "uint" ` |
+| ` samples ` | ` array ` of ([` SimulationSample `](#output-json-schema-type-simulationsample)) | Yes |  |  |
+| ` steps ` | ` integer ` | Yes | Integration steps taken. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` groups `
@@ -129,14 +129,14 @@ What \`motion.simulate\` returns.
 
 A rigid group's frame at one time (world, mm): its origin and unit axes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JointValues
@@ -145,11 +145,11 @@ A rigid group's frame at one time (world, mm): its origin and unit axes.
 
 A joint's values at one time, in the units \`joint.list\` gives (degrees and mm).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` values ` | ` array ` of (` number `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` values ` | ` array ` of (` number `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SimulatedGroup
@@ -158,12 +158,12 @@ A joint's values at one time, in the units \`joint.list\` gives (degrees and mm)
 
 A moving rigid group of the run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` mass_kg ` | ` number ` | Yes | format: ` "double" ` |
-| ` occurrences ` | ` array ` of (` integer `) | Yes | Its occurrences (as \`assembly.mass\_properties\` lists them). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` mass_kg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | Its occurrences (as \`assembly.mass\_properties\` lists them). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SimulationEnergy
@@ -172,11 +172,11 @@ A moving rigid group of the run.
 
 Energies at one time, J.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kinetic ` | ` number ` | Yes | format: ` "double" ` |
-| ` potential ` | ` number ` | Yes | Gravity's potential energy, zero at the world origin. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kinetic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` potential ` | ` number ` | Yes | Gravity's potential energy, zero at the world origin. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SimulationSample
@@ -185,13 +185,13 @@ Energies at one time, J.
 
 The assembly at one time.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` energy ` | [` SimulationEnergy `](#output-json-schema-type-simulationenergy) | Yes |  |
-| ` groups ` | ` array ` of ([` GroupPose `](#output-json-schema-type-grouppose)) | Yes | Every moving rigid group's frame. |
-| ` joints ` | ` array ` of ([` JointValues `](#output-json-schema-type-jointvalues)) | Yes |  |
-| ` time ` | ` number ` | Yes | s. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` energy ` | [` SimulationEnergy `](#output-json-schema-type-simulationenergy) | Yes |  |  |
+| ` groups ` | ` array ` of ([` GroupPose `](#output-json-schema-type-grouppose)) | Yes | Every moving rigid group's frame. |  |
+| ` joints ` | ` array ` of ([` JointValues `](#output-json-schema-type-jointvalues)) | Yes |  |  |
+| ` time ` | ` number ` | Yes | s. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

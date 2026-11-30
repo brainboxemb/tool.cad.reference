@@ -20,11 +20,11 @@ Show Dimensions of a sketch
 
 Show Dimensions of a sketch: its dimensions drawn while it is shown and not edited. Its reference: model\_reference \{"command": "set\_sketch\_dimensions\_shown"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_sketch_dimensions_shown" ` | Yes |  |
-| ` shown ` | ` boolean ` | Yes | Drawn or not |
-| ` sketch ` | ` string ` | Yes | The sketch; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_sketch_dimensions_shown" ` | Yes |  |  |
+| ` shown ` | ` boolean ` | Yes | Drawn or not |  |
+| ` sketch ` | ` string ` | Yes | The sketch | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Upstream examples (not replay-verified)

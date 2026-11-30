@@ -14,10 +14,10 @@
 
 Give each sheet of the drawing open the paper, drawing border and title block of a template's sheet, moving nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` template ` | ` string ` | Yes | A built-in's name, as \`drawing.template.list\` lists it, or a .json or .scdwg template file (\`drawing.template.save\`). Its sheet in each sheet's place is applied, its last for the sheets past its own. |
-| ` dry_run ` | ` boolean ` | No | True to answer what would change without changing anything. Default: false. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` template ` | ` string ` | Yes | A built-in's name, as \`drawing.template.list\` lists it, or a .json or .scdwg template file (\`drawing.template.save\`). Its sheet in each sheet's place is applied, its last for the sheets past its own. |  |
+| ` dry_run ` | ` boolean ` | No | True to answer what would change without changing anything. Default: false. |  |
 
 
 ### Exact Input JSON Schema
@@ -51,13 +51,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.template.apply\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of ([` SheetTemplateChange `](#output-json-schema-type-sheettemplatechange)) | Yes | Each sheet that changes, in order. |
-| ` dry_run ` | ` boolean ` | Yes | Whether the call only answered, changing nothing. |
-| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | Yes | The views on a restyled sheet that fall outside its drawing space or over its title block. None is moved. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of ([` SheetTemplateChange `](#output-json-schema-type-sheettemplatechange)) | Yes | Each sheet that changes, in order. |  |
+| ` dry_run ` | ` boolean ` | Yes | Whether the call only answered, changing nothing. |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | Yes | The views on a restyled sheet that fall outside its drawing space or over its title block. None is moved. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` changed `
@@ -80,11 +80,11 @@ What \`drawing.template.apply\` returns.
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OutsideResult
@@ -93,12 +93,12 @@ A box on the sheet, in paper millimetres.
 
 A view whose boundary leaves its sheet's drawing space, and where it sits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |  |
 
 
 #### Output JSON Schema type SheetTemplateChange
@@ -107,14 +107,14 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 A sheet a template changes, and what of it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` border ` | ` boolean ` | Yes | It takes the template sheet's drawing border. |
-| ` lost ` | ` array ` of (` string `) | Yes | The cells whose typed text is dropped: the new block has no text cell of their name. |
-| ` paper ` | ` boolean ` | Yes | It takes the template sheet's paper. |
-| ` sheet ` | ` string ` | Yes |  |
-| ` title_block ` | ` boolean ` | Yes | It takes the template sheet's title block. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` border ` | ` boolean ` | Yes | It takes the template sheet's drawing border. |  |
+| ` lost ` | ` array ` of (` string `) | Yes | The cells whose typed text is dropped: the new block has no text cell of their name. |  |
+| ` paper ` | ` boolean ` | Yes | It takes the template sheet's paper. |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` title_block ` | ` boolean ` | Yes | It takes the template sheet's title block. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,10 +14,10 @@
 
 Copy sketch curves and points, with the constraints and dimensions among them, to the sketch clipboard. The design is unchanged.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Curve or point ids (default: the selected sketch geometry). |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch they are in (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Curve or point ids (default: the selected sketch geometry). |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch they are in (default: the one being edited). |  |
 
 
 ### Structure: ` entities `
@@ -115,14 +115,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.copy\` and \`sketch.cut\` return: what is on the clipboard.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` array ` of (` number `) | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` constraints ` | ` integer ` | Yes | How many constraints and dimensions among them came along. minimum: ` 0 `; format: ` "uint" ` |
-| ` curves ` | ` integer ` | Yes | How many curves, those of copied text included. minimum: ` 0 `; format: ` "uint" ` |
-| ` points ` | ` integer ` | Yes | How many points that belong to no copied curve. minimum: ` 0 `; format: ` "uint" ` |
-| ` texts ` | ` integer ` | Yes | How many texts. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` array ` of (` number `) | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` constraints ` | ` integer ` | Yes | How many constraints and dimensions among them came along. | minimum: ` 0 `; format: ` "uint" ` |
+| ` curves ` | ` integer ` | Yes | How many curves, those of copied text included. | minimum: ` 0 `; format: ` "uint" ` |
+| ` points ` | ` integer ` | Yes | How many points that belong to no copied curve. | minimum: ` 0 `; format: ` "uint" ` |
+| ` texts ` | ` integer ` | Yes | How many texts. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` center `

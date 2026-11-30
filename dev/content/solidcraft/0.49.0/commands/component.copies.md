@@ -14,9 +14,9 @@
 
 Find the components, not linked, whose own history builds the same bodies as a linked component. The design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The linked component, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The linked component, by id or name. |  |
 
 
 ### Referenced types
@@ -64,11 +64,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.copies\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` copies ` | ` array ` of ([` CopyInfo `](#output-json-schema-type-copyinfo)) | Yes | The components that build the same bodies, not linked. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` copies ` | ` array ` of ([` CopyInfo `](#output-json-schema-type-copyinfo)) | Yes | The components that build the same bodies, not linked. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` copies `
@@ -87,11 +87,11 @@ What \`component.copies\` returns.
 
 A component, by id and name.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string \| null ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string \| null ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

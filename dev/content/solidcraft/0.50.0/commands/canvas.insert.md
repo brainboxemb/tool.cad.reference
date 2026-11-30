@@ -14,20 +14,20 @@
 
 Place an image on a plane as a reference to trace, kept in the design. Give the image file as \`path\`; PNG, JPEG and SVG are taken, up to 16 MiB, an SVG drawn into a PNG. The image goes into the active component. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string \| null ` | Yes | The PNG, JPEG or SVG file to read (not blank, under 4096 characters). default: ` null ` |
-| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. default: ` null `; format: ` "double" ` |
-| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point when \`plane\` is a picked face, else the plane's origin. |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the plane, in mm. Default: \`at\`; else the picked point when \`plane\` is a picked face; else the plane's origin. |
-| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. default: ` null ` |
-| ` frame ` | [` FrameParam `](#input-json-schema-type-frameparam) \| ` null ` | No | Tie the image to a construction rectangle drawn exactly around it, as \`canvas.frame\_sketch\` does: in the sketch being edited (the image must lie on its plane), else in a new sketch. Dimensions and constraints on that rectangle then place, turn and size the image. \`"auto"\`: framed in the sketch being edited only when the image lies on its plane, else a free image (as the image tools place it). Default: false. |
-| ` name ` | ` string \| null ` | No | Its name. Default: "Canvas" and the first number no canvas's name has. default: ` null ` |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the plane this far along its normal (mm or a length expression). |
-| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5. default: ` null `; format: ` "double" ` |
-| ` plane ` | [` CanvasPlane `](#input-json-schema-type-canvasplane) | No | The plane the image lies on. Default: XY. A picked face is read as \`sketch.create\` reads one. |
-| ` resolution ` | ` number \| null ` | No | For an SVG image: the longest side of the PNG it is drawn into, in pixels, 1 to 4096. Default: 1024. A PNG or JPEG is kept as it is. default: ` null `; format: ` "double" ` |
-| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string \| null ` | Yes | The PNG, JPEG or SVG file to read (not blank, under 4096 characters). | default: ` null ` |
+| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. | default: ` null `; format: ` "double" ` |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point when \`plane\` is a picked face, else the plane's origin. |  |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the plane, in mm. Default: \`at\`; else the picked point when \`plane\` is a picked face; else the plane's origin. |  |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. | default: ` null ` |
+| ` frame ` | [` FrameParam `](#input-json-schema-type-frameparam) \| ` null ` | No | Tie the image to a construction rectangle drawn exactly around it, as \`canvas.frame\_sketch\` does: in the sketch being edited (the image must lie on its plane), else in a new sketch. Dimensions and constraints on that rectangle then place, turn and size the image. \`"auto"\`: framed in the sketch being edited only when the image lies on its plane, else a free image (as the image tools place it). Default: false. |  |
+| ` name ` | ` string \| null ` | No | Its name. Default: "Canvas" and the first number no canvas's name has. | default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the plane this far along its normal (mm or a length expression). |  |
+| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5. | default: ` null `; format: ` "double" ` |
+| ` plane ` | [` CanvasPlane `](#input-json-schema-type-canvasplane) | No | The plane the image lies on. Default: XY. A picked face is read as \`sketch.create\` reads one. |  |
+| ` resolution ` | ` number \| null ` | No | For an SVG image: the longest side of the PNG it is drawn into, in pixels, 1 to 4096. Default: 1024. A PNG or JPEG is kept as it is. | default: ` null `; format: ` "double" ` |
+| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |  |
 
 
 ### Structure: ` at `
@@ -462,14 +462,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.insert\` and \`canvas.decal\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The new canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` frame ` | [` CanvasFrame `](#output-json-schema-type-canvasframe) \| ` null ` | No | With \`frame\`: the rectangle the image follows. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The new canvas's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` frame ` | [` CanvasFrame `](#output-json-schema-type-canvasframe) \| ` null ` | No | With \`frame\`: the rectangle the image follows. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` frame `
@@ -493,14 +493,14 @@ What \`canvas.insert\` and \`canvas.decal\` return.
 
 The construction rectangle a framed image follows.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |
-| ` bottom_right ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes | That sketch's name. |
-| ` sketch ` | ` integer ` | Yes | The sketch holding it, by feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` top_left ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |  |
+| ` bottom_right ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | That sketch's name. |  |
+| ` sketch ` | ` integer ` | Yes | The sketch holding it, by feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` top_left ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

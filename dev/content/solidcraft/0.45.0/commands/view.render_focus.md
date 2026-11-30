@@ -14,9 +14,9 @@ Render Focus View
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` on ` | ` boolean ` | Yes | Hide the Render docks while retaining their layout and the current camera. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` on ` | ` boolean ` | Yes | Hide the Render docks while retaining their layout and the current camera. |  |
 
 
 ### Exact Input JSON Schema
@@ -43,9 +43,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` on ` | ` boolean ` | Yes | Hide the Render docks while retaining their layout and the current camera. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` on ` | ` boolean ` | Yes | Hide the Render docks while retaining their layout and the current camera. |  |
 
 
 ### Exact Output JSON Schema

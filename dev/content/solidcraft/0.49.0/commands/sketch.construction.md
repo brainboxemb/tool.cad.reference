@@ -14,12 +14,12 @@
 
 Switch curves and points between normal and construction. The selection switches together (a slot or polygon as a whole): to construction unless all of it already is. Projected curves may switch too. A centerline that becomes construction stops being a centerline, and a normal line is a finite one. A construction point is reference geometry that features reading a sketch's points (a Hole from the whole sketch) leave out. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) \| ` null ` | No | The curves, by id. |
-| ` points ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) \| ` null ` | No | The points, by id (\`p3\`, \`l1.end\`). |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
-| ` value ` | ` boolean \| null ` | No | True makes them construction, false makes them normal. Default: construction unless all of them already are. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) \| ` null ` | No | The curves, by id. |  |
+| ` points ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) \| ` null ` | No | The points, by id (\`p3\`, \`l1.end\`). |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
+| ` value ` | ` boolean \| null ` | No | True makes them construction, false makes them normal. Default: construction unless all of them already are. |  |
 
 
 ### Structure: ` curves `
@@ -160,13 +160,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.construction\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many curves changed. minimum: ` 0 `; format: ` "uint" ` |
-| ` construction ` | ` boolean ` | Yes | Whether they are construction now. |
-| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` integer ` | Yes | How many curves changed. | minimum: ` 0 `; format: ` "uint" ` |
+| ` construction ` | ` boolean ` | Yes | Whether they are construction now. |  |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -186,13 +186,13 @@ What \`sketch.construction\` returns.
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,25 +14,25 @@
 
 Create or edit a sheet metal rule, activate it, or delete it. Expressions may use design parameters; \`Thickness\` inside a rule's other expressions is that rule's thickness. The handler evaluates dimensions and ranges against the design after checking the contract.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | [` SheetRuleName `](#input-json-schema-type-sheetrulename) | Yes | The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active rule's fields; an existing rule keeps fields not given here. |
-| ` active ` | ` boolean \| null ` | No | Make this the active rule. Default: true if there is no saved active rule, otherwise false. False leaves the active choice unchanged; ignored when deleting. |
-| ` angle_display ` | [` SheetAngleDisplay `](#input-json-schema-type-sheetangledisplay) \| ` null ` | No | How DXF bend notes show angles: bend or included, ignoring case and surrounding blanks. Ignored when deleting. |
-| ` bend_method ` | ` string \| null ` | No | With \`gauge\`, the bend method the K-factor estimate is for: air (default), bottoming or coining. Ignored otherwise. |
-| ` bend_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Inner bend radius, nonnegative. Ignored when deleting. |
-| ` bend_relief_shape ` | [` BendReliefShape `](#input-json-schema-type-bendreliefshape) \| ` null ` | No | Bend relief shape: rectangular (default), obround or tear. Ignored when deleting. |
-| ` corner_relief ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Corner relief size across. Ignored when deleting. |
-| ` corner_relief_shape ` | [` ReliefShape `](#input-json-schema-type-reliefshape) \| ` null ` | No | Corner relief shape. Ignored when deleting. |
-| ` delete ` | ` boolean \| null ` | No | Delete the named saved rule instead of editing it. Default: false. Deleting the active rule clears that choice; listing then uses the first remaining rule, else built-in steel. |
-| ` gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Gap between meeting flanges. Ignored when deleting. |
-| ` gauge ` | ` string \| null ` | No | A gauge or metric thickness of \`material\` in the standard library (\`16\`, \`16 ga\`, \`1.5 mm\`): the rule takes its thickness and keeps its own bend radius; its K-factor is the bend model's estimate, unless \`k\_factor\` is given. Needs \`material\`. Ignored when deleting. |
-| ` hem_gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Inner radius of flat hems. Ignored when deleting. |
-| ` k_factor ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | Neutral-axis fraction, from 0 to 1. Ignored when deleting. |
-| ` material ` | ` string \| null ` | No | The material the rule is for: a label of at most 128 characters on one line, saved with the rule; empty clears it. With \`gauge\`, a material of the standard library (\`sheet.rule\_library\`). Ignored when deleting. |
-| ` relief_depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Bend relief depth. Ignored when deleting. |
-| ` relief_width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Bend relief width. Ignored when deleting. |
-| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Thickness, more than 0 and less than 10000 mm. Ignored when deleting. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` SheetRuleName `](#input-json-schema-type-sheetrulename) | Yes | The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active rule's fields; an existing rule keeps fields not given here. |  |
+| ` active ` | ` boolean \| null ` | No | Make this the active rule. Default: true if there is no saved active rule, otherwise false. False leaves the active choice unchanged; ignored when deleting. |  |
+| ` angle_display ` | [` SheetAngleDisplay `](#input-json-schema-type-sheetangledisplay) \| ` null ` | No | How DXF bend notes show angles: bend or included, ignoring case and surrounding blanks. Ignored when deleting. |  |
+| ` bend_method ` | ` string \| null ` | No | With \`gauge\`, the bend method the K-factor estimate is for: air (default), bottoming or coining. Ignored otherwise. |  |
+| ` bend_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Inner bend radius, nonnegative. Ignored when deleting. |  |
+| ` bend_relief_shape ` | [` BendReliefShape `](#input-json-schema-type-bendreliefshape) \| ` null ` | No | Bend relief shape: rectangular (default), obround or tear. Ignored when deleting. |  |
+| ` corner_relief ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Corner relief size across. Ignored when deleting. |  |
+| ` corner_relief_shape ` | [` ReliefShape `](#input-json-schema-type-reliefshape) \| ` null ` | No | Corner relief shape. Ignored when deleting. |  |
+| ` delete ` | ` boolean \| null ` | No | Delete the named saved rule instead of editing it. Default: false. Deleting the active rule clears that choice; listing then uses the first remaining rule, else built-in steel. |  |
+| ` gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Gap between meeting flanges. Ignored when deleting. |  |
+| ` gauge ` | ` string \| null ` | No | A gauge or metric thickness of \`material\` in the standard library (\`16\`, \`16 ga\`, \`1.5 mm\`): the rule takes its thickness and keeps its own bend radius; its K-factor is the bend model's estimate, unless \`k\_factor\` is given. Needs \`material\`. Ignored when deleting. |  |
+| ` hem_gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Inner radius of flat hems. Ignored when deleting. |  |
+| ` k_factor ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | Neutral-axis fraction, from 0 to 1. Ignored when deleting. |  |
+| ` material ` | ` string \| null ` | No | The material the rule is for: a label of at most 128 characters on one line, saved with the rule; empty clears it. With \`gauge\`, a material of the standard library (\`sheet.rule\_library\`). Ignored when deleting. |  |
+| ` relief_depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Bend relief depth. Ignored when deleting. |  |
+| ` relief_width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Bend relief width. Ignored when deleting. |  |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Thickness, more than 0 and less than 10000 mm. Ignored when deleting. |  |
 
 
 ### Structure: ` angle_display `
@@ -398,11 +398,11 @@ A successful rule edit or deletion, preserving the existing reply alternatives.
 
 A feature that failed to rebuild after a rule was edited.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes |  |
-| ` feature ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes |  |  |
+| ` feature ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type RuleReply
@@ -411,22 +411,22 @@ A feature that failed to rebuild after a rule was edited.
 
 A saved rule's expressions, including the default bend-angle display which the saved design omits. These are expressions, not evaluated values.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_display ` | ` string ` | Yes |  |
-| ` bend_radius ` | ` string ` | Yes |  |
-| ` bend_relief_shape ` | ` string ` | Yes |  |
-| ` corner_relief ` | ` string ` | Yes |  |
-| ` corner_relief_shape ` | ` string ` | Yes |  |
-| ` gap ` | ` string ` | Yes |  |
-| ` hem_gap ` | ` string ` | Yes |  |
-| ` k_factor ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` relief_depth ` | ` string ` | Yes |  |
-| ` relief_width ` | ` string ` | Yes |  |
-| ` thickness ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` material ` | ` string ` | No | The material the rule is for; left out when none is set. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |  |
+| ` bend_radius ` | ` string ` | Yes |  |  |
+| ` bend_relief_shape ` | ` string ` | Yes |  |  |
+| ` corner_relief ` | ` string ` | Yes |  |  |
+| ` corner_relief_shape ` | ` string ` | Yes |  |  |
+| ` gap ` | ` string ` | Yes |  |  |
+| ` hem_gap ` | ` string ` | Yes |  |  |
+| ` k_factor ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` relief_depth ` | ` string ` | Yes |  |  |
+| ` relief_width ` | ` string ` | Yes |  |  |
+| ` thickness ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` material ` | ` string ` | No | The material the rule is for; left out when none is set. |  |
 
 
 #### Output JSON Schema type RuleValuesReply
@@ -435,20 +435,20 @@ A saved rule's expressions, including the default bend-angle display which the s
 
 Evaluated rule values: lengths in millimetres, dimensionless K-factor and canonical choices.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_display ` | ` string ` | Yes |  |
-| ` bend_radius ` | ` number ` | Yes | format: ` "double" ` |
-| ` bend_relief_shape ` | ` string ` | Yes |  |
-| ` corner_relief ` | ` number ` | Yes | format: ` "double" ` |
-| ` corner_relief_shape ` | ` string ` | Yes |  |
-| ` gap ` | ` number ` | Yes | format: ` "double" ` |
-| ` hem_gap ` | ` number ` | Yes | format: ` "double" ` |
-| ` k_factor ` | ` number ` | Yes | format: ` "double" ` |
-| ` relief_depth ` | ` number ` | Yes | format: ` "double" ` |
-| ` relief_width ` | ` number ` | Yes | format: ` "double" ` |
-| ` thickness ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |  |
+| ` bend_radius ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` bend_relief_shape ` | ` string ` | Yes |  |  |
+| ` corner_relief ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` corner_relief_shape ` | ` string ` | Yes |  |  |
+| ` gap ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` hem_gap ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` k_factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` relief_depth ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` relief_width ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,12 +14,12 @@
 
 Draw a control point spline: a cubic one (\`sketch.spline.control\_point\`) or one of degree 5 (\`sketch.spline.control\_point\_5\`), shaped by its control points.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` points ` | [` SplinePoints `](#input-json-schema-type-splinepoints) | Yes | The control points. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
-| ` periodic ` | [` Periodic `](#input-json-schema-type-periodic) | No | Close the control polygon into a loop. Default: false. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` points ` | [` SplinePoints `](#input-json-schema-type-splinepoints) | Yes | The control points. |  |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. | default: ` null ` |
+| ` periodic ` | [` Periodic `](#input-json-schema-type-periodic) | No | Close the control polygon into a loop. Default: false. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -342,14 +342,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

@@ -20,15 +20,15 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Moves cage vertices, edges and faces by an offset. Result: moved (the stored vertices that moved); undo step Move in \<Form\>. Its reference: model\_reference \{"command": "form.move"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by ` | ` array ` of (` number `) | Yes | The offset \[x, y, z\], mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` cmd ` | ` "form.move" ` | Yes |  |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` edges ` | ` array ` of (` array ` of (` integer `)) | No | Edges |
-| ` faces ` | ` array ` of (` integer `) | No | Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
-| ` vertices ` | ` array ` of (` integer `) | No | Vertices: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by ` | ` array ` of (` number `) | Yes | The offset \[x, y, z\], mm | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` cmd ` | ` "form.move" ` | Yes |  |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` edges ` | ` array ` of (` array ` of (` integer `)) | No | Edges |  |
+| ` faces ` | ` array ` of (` integer `) | No | Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |  |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
+| ` vertices ` | ` array ` of (` integer `) | No | Vertices: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |  |
 
 
 ### Structure: ` by `

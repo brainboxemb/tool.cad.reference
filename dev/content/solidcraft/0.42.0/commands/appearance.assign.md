@@ -14,17 +14,17 @@
 
 Give bodies, faces or components a look, or clear theirs: a library appearance or a starter recipe by \`appearance\`, or a \`color\`. With neither (or \`color: null\`) the targets' own looks are cleared, so a face follows its body, a body its component and a component its material. One undo step; no dialogs.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. A recipe that needs refraction (the glass ones) is refused. default: ` null ` |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |
-| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there. default: ` null ` |
-| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. \`null\` (without \`appearance\`) clears the targets' looks. |
-| ` components ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |
-| ` faces ` | [` FaceSpots `](#input-json-schema-type-facespots) \| ` null ` | No | Faces, by a point on each, at most 10000. |
-| ` name ` | [` LookLabel `](#input-json-schema-type-looklabel) \| ` null ` | No | A label for a copied look: needs \`color\`, not with \`appearance\`. |
-| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. With \`color\` alone it must be within 0–1; with \`appearance\` it is clamped there. default: ` null `; format: ` "double" ` |
-| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). Left out, a recipe keeps its own; \`null\` clears it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. A recipe that needs refraction (the glass ones) is refused. | default: ` null ` |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |  |
+| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there. | default: ` null ` |
+| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. \`null\` (without \`appearance\`) clears the targets' looks. |  |
+| ` components ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |  |
+| ` faces ` | [` FaceSpots `](#input-json-schema-type-facespots) \| ` null ` | No | Faces, by a point on each, at most 10000. |  |
+| ` name ` | [` LookLabel `](#input-json-schema-type-looklabel) \| ` null ` | No | A label for a copied look: needs \`color\`, not with \`appearance\`. |  |
+| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. With \`color\` alone it must be within 0–1; with \`appearance\` it is clamped there. | default: ` null `; format: ` "double" ` |
+| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). Left out, a recipe keeps its own; \`null\` clears it. |  |
 
 
 ### Structure: ` bodies `
@@ -94,11 +94,11 @@ A label for a copied look, without control characters. minLength: ` 1 `; maxLeng
 
 An opaque PBR response.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | minimum: ` 1 `; maximum: ` 3 ` |
-| ` metallic ` | ` number ` | Yes | minimum: ` 0 `; maximum: ` 1 ` |
-| ` roughness ` | ` number ` | Yes | minimum: ` 0.045 `; maximum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | minimum: ` 1 `; maximum: ` 3 ` |
+| ` metallic ` | ` number ` | Yes |  | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | Yes |  | minimum: ` 0.045 `; maximum: ` 1 ` |
 
 
 #### Input JSON Schema type Point3
@@ -370,13 +370,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`appearance.assign\` returns: the targets, and the look they got (\`null\`: cleared).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |
-| ` bodies ` | ` array ` of (` string `) | Yes |  |
-| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |
-| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |  |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |  |
+| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |  |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` appearance `
@@ -408,10 +408,10 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 
 A face with a look of its own: its body and the point on it the look was given at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type LookReply
@@ -420,12 +420,12 @@ A face with a look of its own: its body and the point on it the look was given a
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -434,11 +434,11 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

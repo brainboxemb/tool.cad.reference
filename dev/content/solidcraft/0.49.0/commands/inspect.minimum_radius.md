@@ -14,12 +14,12 @@
 
 The smallest radius of curvature of each sketch curve, edge or face, and where it is. With none of \`curves\`, \`edges\` and \`faces\`: every face of every body.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Sketch curve ids (the first 1000 are used). |
-| ` edges ` | ` array \| null ` | No | minItems: ` 0 ` |
-| ` faces ` | ` array \| null ` | No | minItems: ` 0 ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch the curves are in (default: the one being edited). Read only with \`curves\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Sketch curve ids (the first 1000 are used). |  |
+| ` edges ` | ` array \| null ` | No |  | minItems: ` 0 ` |
+| ` faces ` | ` array \| null ` | No |  | minItems: ` 0 ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch the curves are in (default: the one being edited). Read only with \`curves\`. |  |
 
 
 ### Structure: ` curves `
@@ -198,13 +198,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.minimum\_radius\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where that is; \`null\` with it. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` items ` | ` array ` of ([` RadiusItem `](#output-json-schema-type-radiusitem)) | Yes | Each curve, edge or face looked at. |
-| ` min_radius ` | ` number \| null ` | Yes | The smallest of them all (mm); \`null\` when everything is straight or flat. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where that is; \`null\` with it. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` items ` | ` array ` of ([` RadiusItem `](#output-json-schema-type-radiusitem)) | Yes | Each curve, edge or face looked at. |  |
+| ` min_radius ` | ` number \| null ` | Yes | The smallest of them all (mm); \`null\` when everything is straight or flat. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` at `
@@ -227,12 +227,12 @@ What \`inspect.minimum\_radius\` returns.
 
 One curve, edge or face's smallest radius of curvature.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` item ` | ` string ` | Yes | A sketch curve's id, \`edge@x,y,z\`, \`face@x,y,z\` (the point given) or \`\<body\>:face\<n\>\`. |
-| ` min_radius ` | ` number \| null ` | Yes | Its smallest radius of curvature (mm); \`null\` when it is straight or flat. format: ` "double" ` |
-| ` at ` | ` array \| null ` | No | Where that is; only with a radius. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` item ` | ` string ` | Yes | A sketch curve's id, \`edge@x,y,z\`, \`face@x,y,z\` (the point given) or \`\<body\>:face\<n\>\`. |  |
+| ` min_radius ` | ` number \| null ` | Yes | Its smallest radius of curvature (mm); \`null\` when it is straight or flat. | format: ` "double" ` |
+| ` at ` | ` array \| null ` | No | Where that is; only with a radius. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

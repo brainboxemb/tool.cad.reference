@@ -33,17 +33,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`config.table\` and \`config.rules\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
-| ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |
-| ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
-| ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
-| ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |  |
+| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |  |
+| ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |  |
+| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |  |
+| ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |  |
+| ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |  |
+| ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |  |
+| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` columns `
@@ -78,11 +78,11 @@ What \`config.table\` and \`config.rules\` return.
 
 One row of the table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` values ` | ` object ` | Yes | Its cell for each column, by column key. |  |
 
 
 #### Output JSON Schema type ConfigTarget
@@ -91,11 +91,11 @@ One row of the table.
 
 One column of the table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string ` | Yes |  |
-| ` label ` | ` string ` | Yes | What to show for it, such as \`Component: Bracket\`. |
-| ` target ` | ` not specified ` | Yes | What it drives, as the design file saves it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string ` | Yes |  |  |
+| ` label ` | ` string ` | Yes | What to show for it, such as \`Component: Bracket\`. |  |
+| ` target ` | ` not specified ` | Yes | What it drives, as the design file saves it. |  |
 
 
 ### Exact Output JSON Schema

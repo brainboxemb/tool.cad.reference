@@ -14,9 +14,9 @@
 
 \`view.tool\`: latch one of the viewport's camera tools, or \`none\` to release the one that is latched. A display setting the window applies; the design and the camera are not changed, and it never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` tool ` | [` NavigationTool `](#input-json-schema-type-navigationtool) | Yes | \`orbit\`, \`pan\`, \`zoom\` or \`none\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` tool ` | [` NavigationTool `](#input-json-schema-type-navigationtool) | Yes | \`orbit\`, \`pan\`, \`zoom\` or \`none\`. |  |
 
 
 ### Referenced types
@@ -77,10 +77,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.tool\` returns: the tool the window latches.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` tool ` | [` NavigationTool `](#output-json-schema-type-navigationtool) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` tool ` | [` NavigationTool `](#output-json-schema-type-navigationtool) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

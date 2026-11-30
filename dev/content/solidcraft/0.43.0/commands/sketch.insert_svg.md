@@ -14,22 +14,22 @@
 
 Insert an SVG drawing into a sketch as curves: the active sketch, or a new one when none is being edited. Give the drawing as \`path\` or as \`text\`. It can be sized, turned and placed. Text in the drawing becomes sketch text. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` align ` | [` DrawingAlign `](#input-json-schema-type-drawingalign) \| ` null ` | No | What \`at\` places: the file's origin ("origin") or the drawing's middle ("center", which it then also turns and scales about). Default: origin. |
-| ` angle ` | [` AngleDegrees `](#input-json-schema-type-angledegrees) | No | A turn in degrees, about the drawing's origin (with \`align\` "center": about its middle). Default: 0. |
-| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | An offset, in mm, \[x, y\]. Default: \[0, 0\]. With \`align\` "origin" it is where the file's origin goes; with "center", where the drawing's middle goes. |
-| ` fixed ` | ` boolean \| null ` | No | \`true\` puts a Fix constraint on every point the drawing adds (as \`sketch.constraint.fix\` does), so it stays where it is put; a circle's or ellipse's radius stays free, and text and the points the sketch already had are not touched. Default: false. default: ` null ` |
-| ` height ` | ` not specified ` | No | The drawing's height in mm after sizing, before rotation; the aspect ratio is kept. Wins over \`scale\`; ignored when \`width\` is given. The drawing must have a height. |
-| ` name ` | ` not specified ` | No | Read only when no sketch is being edited: the new sketch's name. Ignored (and not checked) while a sketch is being edited. |
-| ` path ` | ` not specified ` | No | The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |
-| ` plane ` | ` not specified ` | No | Read only when no sketch is being edited: the plane of the new sketch, as \`sketch.create\` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. |
-| ` scale ` | ` not specified ` | No | A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither \`width\` nor \`height\` is given. |
-| ` size_from ` | [` DrawingSizeFrom `](#input-json-schema-type-drawingsizefrom) \| ` null ` | No | What \`width\`, \`height\` and the middle of \`align\` "center" refer to: the bounds of the drawn geometry ("geometry") or the SVG sheet ("viewbox": its viewBox, else its width and height). Default: geometry. "viewbox" is for SVG drawings that have a sheet; a DXF has none. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). |
-| ` text ` | [` DrawingText `](#input-json-schema-type-drawingtext) \| ` null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |
-| ` tolerance ` | ` number \| null ` | No | The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: ` null `; format: ` "double" ` |
-| ` width ` | [` PositiveMm `](#input-json-schema-type-positivemm) | No | The drawing's width in mm after sizing, before rotation; the aspect ratio is kept. Wins over \`height\` and \`scale\`. The drawing must have a width. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` align ` | [` DrawingAlign `](#input-json-schema-type-drawingalign) \| ` null ` | No | What \`at\` places: the file's origin ("origin") or the drawing's middle ("center", which it then also turns and scales about). Default: origin. |  |
+| ` angle ` | [` AngleDegrees `](#input-json-schema-type-angledegrees) | No | A turn in degrees, about the drawing's origin (with \`align\` "center": about its middle). Default: 0. |  |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | An offset, in mm, \[x, y\]. Default: \[0, 0\]. With \`align\` "origin" it is where the file's origin goes; with "center", where the drawing's middle goes. |  |
+| ` fixed ` | ` boolean \| null ` | No | \`true\` puts a Fix constraint on every point the drawing adds (as \`sketch.constraint.fix\` does), so it stays where it is put; a circle's or ellipse's radius stays free, and text and the points the sketch already had are not touched. Default: false. | default: ` null ` |
+| ` height ` | ` not specified ` | No | The drawing's height in mm after sizing, before rotation; the aspect ratio is kept. Wins over \`scale\`; ignored when \`width\` is given. The drawing must have a height. |  |
+| ` name ` | ` not specified ` | No | Read only when no sketch is being edited: the new sketch's name. Ignored (and not checked) while a sketch is being edited. |  |
+| ` path ` | ` not specified ` | No | The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |  |
+| ` plane ` | ` not specified ` | No | Read only when no sketch is being edited: the plane of the new sketch, as \`sketch.create\` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. |  |
+| ` scale ` | ` not specified ` | No | A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither \`width\` nor \`height\` is given. |  |
+| ` size_from ` | [` DrawingSizeFrom `](#input-json-schema-type-drawingsizefrom) \| ` null ` | No | What \`width\`, \`height\` and the middle of \`align\` "center" refer to: the bounds of the drawn geometry ("geometry") or the SVG sheet ("viewbox": its viewBox, else its width and height). Default: geometry. "viewbox" is for SVG drawings that have a sheet; a DXF has none. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). |  |
+| ` text ` | [` DrawingText `](#input-json-schema-type-drawingtext) \| ` null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |  |
+| ` tolerance ` | ` number \| null ` | No | The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. | default: ` null `; format: ` "double" ` |
+| ` width ` | [` PositiveMm `](#input-json-schema-type-positivemm) | No | The drawing's width in mm after sizing, before rotation; the aspect ratio is kept. Wins over \`height\` and \`scale\`. The drawing must have a width. |  |
 
 
 ### Structure: ` align `
@@ -371,16 +371,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` created_sketch ` | ` integer \| null ` | Yes | The new sketch's id when no sketch was being edited and one was made; else null. minimum: ` 0 `; format: ` "uint64" ` |
-| ` curves ` | ` integer ` | Yes | How many curves were added. minimum: ` 0 `; format: ` "uint" ` |
-| ` info ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve afterwards; null when it was not solved. |
-| ` sketch ` | ` integer ` | Yes | The sketch the drawing went into, by feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` texts ` | ` integer ` | Yes | How many sketch texts were added. minimum: ` 0 `; format: ` "uint" ` |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` fixed ` | ` integer \| null ` | No | With \`fixed: true\`: how many points got a Fix constraint. Left out otherwise. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` created_sketch ` | ` integer \| null ` | Yes | The new sketch's id when no sketch was being edited and one was made; else null. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` curves ` | ` integer ` | Yes | How many curves were added. | minimum: ` 0 `; format: ` "uint" ` |
+| ` info ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve afterwards; null when it was not solved. |  |
+| ` sketch ` | ` integer ` | Yes | The sketch the drawing went into, by feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` texts ` | ` integer ` | Yes | How many sketch texts were added. | minimum: ` 0 `; format: ` "uint" ` |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` fixed ` | ` integer \| null ` | No | With \`fixed: true\`: how many points got a Fix constraint. Left out otherwise. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` created `
@@ -405,13 +405,13 @@ What \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` return.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 #### Output JSON Schema type SketchSolve
@@ -420,10 +420,10 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 A sketch's solve, as the sketch commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0 = fully constrained). minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the solve kept the sketch's orientation. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0 = fully constrained). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the solve kept the sketch's orientation. |  |
 
 
 ### Exact Output JSON Schema

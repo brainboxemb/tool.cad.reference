@@ -20,11 +20,11 @@ Print plates
 
 Puts bodies and occurrences on a print plate; an item on another plate moves. Result: moved (each item that left another plate, with from and to) and warnings. Its reference: model\_reference \{"command": "place\_on\_plate"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "place_on_plate" ` | Yes |  |
-| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes | minItems: ` 1 ` |
-| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "place_on_plate" ` | Yes |  |  |
+| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes |  | minItems: ` 1 ` |
+| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name | minLength: ` 1 ` |
 
 
 ### Structure: ` items `

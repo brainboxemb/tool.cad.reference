@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Moves user parameters into a group in one undo step (the group made when it does not exist), or out of their groups with "". Result: group. Its reference: model\_reference \{"command": "set\_parameter\_group"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_parameter_group" ` | Yes |  |
-| ` names ` | ` array ` of (` string `) | Yes | The user parameters; minItems: ` 1 ` |
-| ` group ` | ` string ` | No | The group's path; empty for none; default: ` "" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_parameter_group" ` | Yes |  |  |
+| ` names ` | ` array ` of (` string `) | Yes | The user parameters | minItems: ` 1 ` |
+| ` group ` | ` string ` | No | The group's path; empty for none | default: ` "" ` |
 
 
 ### Structure: ` names `

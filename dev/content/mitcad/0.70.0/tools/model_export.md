@@ -16,35 +16,35 @@ Export geometry to a new file inside the workspace. Defaults are metric. Files: 
 
 ## MCP inputSchema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open; minLength: ` 1 `; maxLength: ` 256 ` |
-| ` format ` | ` string ` | Yes | enum: ` ["step", "iges", "brep", "stl", "obj", "3mf", "usdz", "dxf", "pdf", "svg"] ` |
-| ` path ` | ` string ` | Yes | Path within the configured workspace; minLength: ` 1 `; maxLength: ` 4096 ` |
-| ` animation ` | ` object ` | No | USDZ: a mechanism's motion as time-sampled placements of the occurrences and bodies; the meshes and materials are written once and the design does not change. Either tracks (poses given, one per frame) or study (a saved motion study's placements). model\_reference \{"section": "Animated USDZ"\} |
-| ` auto_orient ` | ` boolean ` | No | On the print bed: a piece without a usable print bed face turned onto the face the automatic orientation finds; default: ` true ` |
-| ` bed_face ` | ` object \| array ` | No | On the print bed: the print bed face that turns the piece it is in, \{"body": "F2.b0", "occurrence": "Arm:1"\} (occurrence "" or left out for the design itself), or a list of them, one per piece |
-| ` bodies ` | ` array ` of (` string `) | No | Optional body identities, for example F7.b0 |
-| ` center ` | ` boolean ` | No | On the print bed: each piece's middle over the plate's centre; a 3MF with a dialect without on\_bed: the whole build's middle over it (false keeps the design's X and Y); default: ` true ` |
-| ` construction ` | ` boolean ` | No | With sketch: also write its construction curves and center lines, on the layer construction (left out by default); default: ` false ` |
-| ` cut_sheet ` | ` string ` | No | A cut sheet kept in the design (its id like D2, or its name) written as DXF or SVG: its parts' outlines at 1:1 on the layers CUT\_OUTER and CUT\_INNER; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` dialect ` | ` string ` | No | 3MF: the slicer whose print settings go with the bodies (model\_reference \{"section": "Print profiles"\}); enum: ` ["bambu_studio", "orcaslicer", "qidi_studio", "prusaslicer", "cura"] ` |
-| ` drawing ` | ` object ` | No | Drawing options (export\_drawing without cmd, path and bodies), for example \{"sheet": "A3", "views": \["front", "top", "right", "iso"\], "hidden\_lines": true\} |
-| ` drop ` | ` boolean ` | No | On the print bed: each piece's lowest point on the bed; default: ` true ` |
-| ` flat_pattern ` | ` string ` | No | Sheet-metal body identity for a Flat Pattern DXF, for example F3.b0; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` labels ` | ` boolean ` | No | With cut\_sheet: each part's name as text on the layer LABEL; default: ` false ` |
-| ` occurrence ` | ` string ` | No | Only the placements by this occurrence ("O1/O4" or "Arm:1/Pin:2"); maxLength: ` 1024 ` |
-| ` occurrences ` | ` object ` | No | 3MF: per body (uid or name), the occurrences whose placements are written, e.g. \{"F2.b0": \["Nuts:1"\]\} ("" the design itself; \[\] all of them) |
-| ` on_bed ` | ` boolean ` | No | 3MF, STL, OBJ: the bodies on the print bed by their print bed faces, centred on the plate (implied by plates and plate); default: ` false ` |
-| ` overwrite ` | ` boolean ` | No | Explicitly allow replacement of existing files: path, and the other files the export writes (an OBJ's .mtl, a drawing's further sheets, file\_per\_plate's plate files); default: ` false ` |
-| ` plate ` | ` string ` | No | 3MF: one print plate (its id like plate2, or its name) alone, in path, on the print bed; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` plates ` | ` string ` | No | 3MF: the design's print plates instead of bodies, on the print bed: one\_file every plate in path (Bambu Studio, OrcaSlicer, QIDI Studio, PrusaSlicer 2.9+), file\_per\_plate a file per plate beside path, '\<name\> - \<plate name\>.3mf' (Cura, older PrusaSlicer); no bodies, occurrence, occurrences, whole or bed\_face with it (model\_reference \{"section": "Print plates"\}); enum: ` ["one_file", "file_per_plate"] ` |
-| ` points ` | ` boolean ` | No | With sketch: also write its free-standing points (not curve ends or centres) as POINT entities on the layer POINTS, for example hole marks; false leaves them out; default: ` true ` |
-| ` print_colors ` | ` boolean ` | No | USDZ: each placement in the colours of the filaments it prints with by height (the filament changes, set\_filament\_changes), as model\_render's print\_colors draws it, in place of the appearances; a 3MF for a slicer gets the changes themselves with dialect; default: ` false ` |
-| ` refinement ` | ` string \| object ` | No | STL, OBJ, 3MF, USDZ: the mesh's tolerances, a preset (low, medium the default, high) or \{"deviation": mm, "angle": radians\} with optional face\_triangles (a face's most triangles, 0 none) and max\_edge (mm, a triangle's longest edge, 0 none); deviation or angle left out is medium's (0.03 mm, 15 degrees), e.g. \{"deviation": 0.03, "angle": 0.052\} for a small printed part; minLength: ` 1 `; maxLength: ` 16 ` |
-| ` sketch ` | ` string ` | No | Sketch feature identity for DXF, for example F2; minLength: ` 1 `; maxLength: ` 1024 ` |
-| ` spacing ` | ` number ` | No | On the print bed: mm between neighbouring pieces beyond their brims (model\_reference \{"section": "Spacing beyond the brims"\}); default: ` 5 `; minimum: ` 0 `; maximum: ` 1000 ` |
-| ` whole ` | ` array ` of (` string `) | No | 3MF on the print bed: occurrences sent whole, each one object as assembled |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document ` | ` string ` | Yes | Explicit document handle returned by document\_create or document\_open | minLength: ` 1 `; maxLength: ` 256 ` |
+| ` format ` | ` string ` | Yes |  | enum: ` ["step", "iges", "brep", "stl", "obj", "3mf", "usdz", "dxf", "pdf", "svg"] ` |
+| ` path ` | ` string ` | Yes | Path within the configured workspace | minLength: ` 1 `; maxLength: ` 4096 ` |
+| ` animation ` | ` object ` | No | USDZ: a mechanism's motion as time-sampled placements of the occurrences and bodies; the meshes and materials are written once and the design does not change. Either tracks (poses given, one per frame) or study (a saved motion study's placements). model\_reference \{"section": "Animated USDZ"\} |  |
+| ` auto_orient ` | ` boolean ` | No | On the print bed: a piece without a usable print bed face turned onto the face the automatic orientation finds | default: ` true ` |
+| ` bed_face ` | ` object \| array ` | No | On the print bed: the print bed face that turns the piece it is in, \{"body": "F2.b0", "occurrence": "Arm:1"\} (occurrence "" or left out for the design itself), or a list of them, one per piece |  |
+| ` bodies ` | ` array ` of (` string `) | No | Optional body identities, for example F7.b0 |  |
+| ` center ` | ` boolean ` | No | On the print bed: each piece's middle over the plate's centre; a 3MF with a dialect without on\_bed: the whole build's middle over it (false keeps the design's X and Y) | default: ` true ` |
+| ` construction ` | ` boolean ` | No | With sketch: also write its construction curves and center lines, on the layer construction (left out by default) | default: ` false ` |
+| ` cut_sheet ` | ` string ` | No | A cut sheet kept in the design (its id like D2, or its name) written as DXF or SVG: its parts' outlines at 1:1 on the layers CUT\_OUTER and CUT\_INNER | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` dialect ` | ` string ` | No | 3MF: the slicer whose print settings go with the bodies (model\_reference \{"section": "Print profiles"\}) | enum: ` ["bambu_studio", "orcaslicer", "qidi_studio", "prusaslicer", "cura"] ` |
+| ` drawing ` | ` object ` | No | Drawing options (export\_drawing without cmd, path and bodies), for example \{"sheet": "A3", "views": \["front", "top", "right", "iso"\], "hidden\_lines": true\} |  |
+| ` drop ` | ` boolean ` | No | On the print bed: each piece's lowest point on the bed | default: ` true ` |
+| ` flat_pattern ` | ` string ` | No | Sheet-metal body identity for a Flat Pattern DXF, for example F3.b0 | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` labels ` | ` boolean ` | No | With cut\_sheet: each part's name as text on the layer LABEL | default: ` false ` |
+| ` occurrence ` | ` string ` | No | Only the placements by this occurrence ("O1/O4" or "Arm:1/Pin:2") | maxLength: ` 1024 ` |
+| ` occurrences ` | ` object ` | No | 3MF: per body (uid or name), the occurrences whose placements are written, e.g. \{"F2.b0": \["Nuts:1"\]\} ("" the design itself; \[\] all of them) |  |
+| ` on_bed ` | ` boolean ` | No | 3MF, STL, OBJ: the bodies on the print bed by their print bed faces, centred on the plate (implied by plates and plate) | default: ` false ` |
+| ` overwrite ` | ` boolean ` | No | Explicitly allow replacement of existing files: path, and the other files the export writes (an OBJ's .mtl, a drawing's further sheets, file\_per\_plate's plate files) | default: ` false ` |
+| ` plate ` | ` string ` | No | 3MF: one print plate (its id like plate2, or its name) alone, in path, on the print bed | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` plates ` | ` string ` | No | 3MF: the design's print plates instead of bodies, on the print bed: one\_file every plate in path (Bambu Studio, OrcaSlicer, QIDI Studio, PrusaSlicer 2.9+), file\_per\_plate a file per plate beside path, '\<name\> - \<plate name\>.3mf' (Cura, older PrusaSlicer); no bodies, occurrence, occurrences, whole or bed\_face with it (model\_reference \{"section": "Print plates"\}) | enum: ` ["one_file", "file_per_plate"] ` |
+| ` points ` | ` boolean ` | No | With sketch: also write its free-standing points (not curve ends or centres) as POINT entities on the layer POINTS, for example hole marks; false leaves them out | default: ` true ` |
+| ` print_colors ` | ` boolean ` | No | USDZ: each placement in the colours of the filaments it prints with by height (the filament changes, set\_filament\_changes), as model\_render's print\_colors draws it, in place of the appearances; a 3MF for a slicer gets the changes themselves with dialect | default: ` false ` |
+| ` refinement ` | ` string \| object ` | No | STL, OBJ, 3MF, USDZ: the mesh's tolerances, a preset (low, medium the default, high) or \{"deviation": mm, "angle": radians\} with optional face\_triangles (a face's most triangles, 0 none) and max\_edge (mm, a triangle's longest edge, 0 none); deviation or angle left out is medium's (0.03 mm, 15 degrees), e.g. \{"deviation": 0.03, "angle": 0.052\} for a small printed part | minLength: ` 1 `; maxLength: ` 16 ` |
+| ` sketch ` | ` string ` | No | Sketch feature identity for DXF, for example F2 | minLength: ` 1 `; maxLength: ` 1024 ` |
+| ` spacing ` | ` number ` | No | On the print bed: mm between neighbouring pieces beyond their brims (model\_reference \{"section": "Spacing beyond the brims"\}) | default: ` 5 `; minimum: ` 0 `; maximum: ` 1000 ` |
+| ` whole ` | ` array ` of (` string `) | No | 3MF on the print bed: occurrences sent whole, each one object as assembled |  |
 
 
 ### Structure: ` animation `

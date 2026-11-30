@@ -14,17 +14,17 @@
 
 Change a canvas or decal: its place, size, angle, opacity, mirroring, visibility or name. Keys left out stay as they are. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
-| ` angle ` | ` number \| null ` | No | Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored). default: ` null `; format: ` "double" ` |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The image's new centre on its plane, in mm. |
-| ` flip ` | ` boolean \| null ` | No | Mirror it left to right, or not. default: ` null ` |
-| ` locked ` | ` boolean \| null ` | No | Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change. default: ` null ` |
-| ` name ` | ` string \| null ` | No | Its new name; blank text keeps the name. default: ` null ` |
-| ` opacity ` | ` number \| null ` | No | Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). default: ` null `; format: ` "double" ` |
-| ` visible ` | ` boolean \| null ` | No | Show it or hide it. default: ` null ` |
-| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | Its new width, in mm (above 0, below 1e7); its height follows the image. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |  |
+| ` angle ` | ` number \| null ` | No | Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored). | default: ` null `; format: ` "double" ` |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The image's new centre on its plane, in mm. |  |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right, or not. | default: ` null ` |
+| ` locked ` | ` boolean \| null ` | No | Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | Its new name; blank text keeps the name. | default: ` null ` |
+| ` opacity ` | ` number \| null ` | No | Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). | default: ` null `; format: ` "double" ` |
+| ` visible ` | ` boolean \| null ` | No | Show it or hide it. | default: ` null ` |
+| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | Its new width, in mm (above 0, below 1e7); its height follows the image. |  |
 
 
 ### Structure: ` center `
@@ -213,10 +213,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The canvas's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

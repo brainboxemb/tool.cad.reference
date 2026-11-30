@@ -20,11 +20,11 @@ Commands \> Analyses
 
 Adds a section, print or draft analysis, shown (the others hidden); no geometry changes. Result: name. Its reference: model\_reference \{"command": "add\_analysis"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_analysis" ` | Yes |  |
-| ` def ` | ` object ` \| ` object ` \| ` object ` | Yes | What the analysis is, by its type: section, print or draft |
-| ` name ` | ` string ` | No | Its name; the next free Section\<n\>, Print\<n\> or Draft\<n\> when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_analysis" ` | Yes |  |  |
+| ` def ` | ` object ` \| ` object ` \| ` object ` | Yes | What the analysis is, by its type: section, print or draft |  |
+| ` name ` | ` string ` | No | Its name; the next free Section\<n\>, Print\<n\> or Draft\<n\> when left out |  |
 
 
 ### Structure: ` def `

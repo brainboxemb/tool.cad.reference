@@ -14,14 +14,14 @@
 
 Round one or several corners of a sketch with an arc of one radius, tangent to both curves. The corner is two lines, or a line and an arc, or two arcs, that meet at a point. Two lines that share no end are first brought to where they meet (the nearer end of a line that stops short moves there, and a line that runs past is cut there, losing its shorter piece). With several corners the first arc carries the radius dimension and the rest are equal to it. A corner that dimensions or constraints measure to stays as a virtual sharp corner on both curves' extensions. An ellipse's axis line is never a side of a corner. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The radius: a number in mm or a length expression, above 0. |
-| ` a ` | ` string ` | No | One of the two curves that meet at the corner (used when \`point\` is not text). Two lines that share no end are first brought to where they meet. |
-| ` b ` | ` string ` | No | The other curve of the corner (see \`a\`). |
-| ` point ` | ` string \| null ` | No | A corner's point reference (\`l1.end\`): the point two curves share. Used when \`points\` is not a list; it takes the place of \`a\` and \`b\` when it is text. |
-| ` points ` | ` array \| null ` | No | Several corners in one go, 1 to 500, all cut alike: each a point reference or \`\{a, b\}\` (an object with \`point\`, \`a\` or \`b\`). When it is a list, \`point\`, \`a\` and \`b\` are not used. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The radius: a number in mm or a length expression, above 0. |  |
+| ` a ` | ` string ` | No | One of the two curves that meet at the corner (used when \`point\` is not text). Two lines that share no end are first brought to where they meet. |  |
+| ` b ` | ` string ` | No | The other curve of the corner (see \`a\`). |  |
+| ` point ` | ` string \| null ` | No | A corner's point reference (\`l1.end\`): the point two curves share. Used when \`points\` is not a list; it takes the place of \`a\` and \`b\` when it is text. |  |
+| ` points ` | ` array \| null ` | No | Several corners in one go, 1 to 500, all cut alike: each a point reference or \`\{a, b\}\` (an object with \`point\`, \`a\` or \`b\`). When it is a list, \`point\`, \`a\` and \`b\` are not used. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` points `
@@ -211,18 +211,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.fillet\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added: the tangencies, and the radius dimension on the first arc with the others equal to it. |
-| ` curves ` | ` array ` of (` string `) | Yes | The arcs made, one per corner, in order. |
-| ` moved_to_virtual_corner ` | ` array ` of (` string `) | Yes | The constraints and dimensions that moved to a virtual corner. |
-| ` param ` | ` string \| null ` | Yes | The parameter that holds the radius. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` virtual_corners ` | ` array ` of (` string `) | Yes | The points of corners kept as virtual sharp corners. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` expression ` | ` string \| null ` | No | A sheet sketch keeps its radius expression without making a model parameter. |
-| ` offset_released ` | ` array ` of (` string `) | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added: the tangencies, and the radius dimension on the first arc with the others equal to it. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The arcs made, one per corner, in order. |  |
+| ` moved_to_virtual_corner ` | ` array ` of (` string `) | Yes | The constraints and dimensions that moved to a virtual corner. |  |
+| ` param ` | ` string \| null ` | Yes | The parameter that holds the radius. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` virtual_corners ` | ` array ` of (` string `) | Yes | The points of corners kept as virtual sharp corners. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` expression ` | ` string \| null ` | No | A sheet sketch keeps its radius expression without making a model parameter. |  |
+| ` offset_released ` | ` array ` of (` string `) | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -262,13 +262,13 @@ What \`sketch.fillet\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

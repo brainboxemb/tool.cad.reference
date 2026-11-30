@@ -14,9 +14,9 @@
 
 \`appearance.copy\` takes one parameter, the \`appearance.chain\` target whose look goes into the session's look clipboard. Unlike \`appearance.pick\_up\`, which asks the UI to sample one, this call has no form without a target.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look to copy. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look to copy. |  |
 
 
 ### Referenced types
@@ -126,10 +126,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a copy request answers: the look that went into the clipboard, which is what \`appearance.paste\` then applies. The clipboard is transient session state: nothing is saved with the design and no dialog opens.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes | The look that was copied. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes | The look that was copied. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -144,12 +144,12 @@ What a copy request answers: the look that went into the clipboard, which is wha
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -158,11 +158,11 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

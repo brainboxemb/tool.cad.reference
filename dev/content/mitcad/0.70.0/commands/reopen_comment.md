@@ -20,12 +20,12 @@ Comments
 
 Opens a comment again, with an optional reply saying why. Its reference: model\_reference \{"command": "reopen\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reopen_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
-| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |
-| ` text ` | ` string ` | No | A reply saying why |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reopen_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
+| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |  |
+| ` text ` | ` string ` | No | A reply saying why |  |
 
 
 ### Upstream examples (not replay-verified)

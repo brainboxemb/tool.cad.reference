@@ -14,11 +14,11 @@
 
 Install a plugin from a \`.zip\`: \`plugin.json\` and its component at the top or in one folder.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The \`.zip\` to install; subject to the caller's file scope. |
-| ` dry_run ` | ` boolean ` | No | Check the \`.zip\` and describe the plugin; write nothing. default: ` false ` |
-| ` replace ` | ` boolean ` | No | Replace an installed plugin with the same id. Without it, that is refused. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The \`.zip\` to install; subject to the caller's file scope. |  |
+| ` dry_run ` | ` boolean ` | No | Check the \`.zip\` and describe the plugin; write nothing. | default: ` false ` |
+| ` replace ` | ` boolean ` | No | Replace an installed plugin with the same id. Without it, that is refused. | default: ` false ` |
 
 
 ### Exact Input JSON Schema
@@ -56,20 +56,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` capabilities ` | ` array ` of (` string `) | Yes | Host capabilities it needs, as \`name@major.minor\`. |
-| ` commands ` | ` array ` of (` string `) | Yes | App commands it calls. |
-| ` description ` | ` string ` | Yes |  |
-| ` entries ` | ` array ` of (` string `) | Yes | Its entries, as namespaced commands (\`id.entry\`). |
-| ` folder ` | ` string ` | Yes | Its folder. |
-| ` id ` | ` string ` | Yes |  |
-| ` installed ` | ` boolean ` | Yes | Whether it was written (false for a dry run). |
-| ` name ` | ` string ` | Yes |  |
-| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | What it asks for: command groups, named folders, the clock. |
-| ` version ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` replaces ` | ` string \| null ` | No | The installed plugin of the same id, \`name version\`, when there is one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` capabilities ` | ` array ` of (` string `) | Yes | Host capabilities it needs, as \`name@major.minor\`. |  |
+| ` commands ` | ` array ` of (` string `) | Yes | App commands it calls. |  |
+| ` description ` | ` string ` | Yes |  |  |
+| ` entries ` | ` array ` of (` string `) | Yes | Its entries, as namespaced commands (\`id.entry\`). |  |
+| ` folder ` | ` string ` | Yes | Its folder. |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` installed ` | ` boolean ` | Yes | Whether it was written (false for a dry run). |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | What it asks for: command groups, named folders, the clock. |  |
+| ` version ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` replaces ` | ` string \| null ` | No | The installed plugin of the same id, \`name version\`, when there is one. |  |
 
 
 ### Structure: ` capabilities `
@@ -96,11 +96,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` read ` | ` boolean ` | Yes | default: ` false ` |
-| ` write ` | ` boolean ` | Yes | default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` read ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` write ` | ` boolean ` | Yes |  | default: ` false ` |
 
 
 #### Output JSON Schema type Permissions
@@ -109,12 +109,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
-| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
-| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clock ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. | default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes |  | default: ` [] ` |
+| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. | default: ` false ` |
 
 
 ### Exact Output JSON Schema

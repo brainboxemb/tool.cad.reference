@@ -14,11 +14,11 @@ Edit Plugin Operation
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entry ` | ` string ` | Yes |  |
-| ` plugin ` | ` string ` | Yes |  |
-| ` params ` | ` not specified ` | No | default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` plugin ` | ` string ` | Yes |  |  |
+| ` params ` | ` not specified ` | No |  | default: ` {} ` |
 
 
 ### Exact Input JSON Schema
@@ -51,15 +51,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` result ` | ` any ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |
-| ` forms ` | ` array ` of ([` FormRequest `](#output-json-schema-type-formrequest)) | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
-| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` result ` | ` any ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |  |
+| ` forms ` | ` array ` of ([` FormRequest `](#output-json-schema-type-formrequest)) | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |  |
+| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |  |
 
 
 ### Structure: ` form_validation `
@@ -106,12 +106,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entry ` | ` string ` | Yes |  |
-| ` params ` | ` any ` | Yes |  |
-| ` plugin ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` params ` | ` any ` | Yes |  |  |
+| ` plugin ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FormValidation
@@ -120,12 +120,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` boolean ` | Yes |  |
-| ` errors ` | ` object ` | Yes |  |
-| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` boolean ` | Yes |  |  |
+| ` errors ` | ` object ` | Yes |  |  |
+| ` revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PluginView

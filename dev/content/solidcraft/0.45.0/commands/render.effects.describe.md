@@ -33,16 +33,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.effects.describe\` returns: the creative looks and photographic defaults.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` flare_source ` | ` string ` | Yes | Where lens flare takes its light from. |
-| ` limitations ` | ` array ` of (` string `) | Yes |  |
-| ` looks ` | ` array ` of (` object `) | Yes | One layer for each kind of look, with its default settings. |
-| ` maximum_look_layers ` | ` integer ` | Yes | The most look layers one job stacks. minimum: ` 0 `; format: ` "uint32" ` |
-| ` photographic_default ` | ` object ` | Yes | The photographic presentation's default settings. |
-| ` preserves ` | ` array ` of (` string `) | Yes | What finishing never changes. |
-| ` storage ` | ` string ` | Yes | Where a render job keeps its finishing. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` flare_source ` | ` string ` | Yes | Where lens flare takes its light from. |  |
+| ` limitations ` | ` array ` of (` string `) | Yes |  |  |
+| ` looks ` | ` array ` of (` object `) | Yes | One layer for each kind of look, with its default settings. |  |
+| ` maximum_look_layers ` | ` integer ` | Yes | The most look layers one job stacks. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` photographic_default ` | ` object ` | Yes | The photographic presentation's default settings. |  |
+| ` preserves ` | ` array ` of (` string `) | Yes | What finishing never changes. |  |
+| ` storage ` | ` string ` | Yes | Where a render job keeps its finishing. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` limitations `

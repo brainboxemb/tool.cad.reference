@@ -20,11 +20,11 @@ Flex \> Commands
 
 Deletes a node; the route goes straight from the node before to the node after. Refused when two nodes would not be left. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.delete\_node"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.delete_node" ` | Yes |  |
-| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` node ` | ` string ` | Yes | The node (n\<k\>); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.delete_node" ` | Yes |  |  |
+| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` node ` | ` string ` | Yes | The node (n\<k\>) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,10 +14,10 @@
 
 Expose an editable control point spline’s polygon as construction segments.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Referenced types
@@ -69,14 +69,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

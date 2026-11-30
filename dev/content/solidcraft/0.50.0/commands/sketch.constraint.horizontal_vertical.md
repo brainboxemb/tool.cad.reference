@@ -14,13 +14,13 @@
 
 Make a line horizontal or vertical, or two points level (same height) or plumb (one above the other), by \`line\` or by \`points\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. default: ` null ` |
-| ` line ` | ` string ` | No | A line's id. Read when \`points\` is not a list; ignored when it is. |
-| ` mode ` | ` string \| null ` | No | \`horizontal\` or \`vertical\` (in any case). Default, and for any other text: horizontal when the line or the two points are further apart across than up, else vertical. default: ` null ` |
-| ` points ` | ` array ` of ([` AlignPoint `](#input-json-schema-type-alignpoint)) | No | Exactly two points: ids, or a line's middle as \`\{midpoint: line\_id\}\`. When it is a list, \`line\` is ignored; anything else is ignored, as if the key were left out. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. | default: ` null ` |
+| ` line ` | ` string ` | No | A line's id. Read when \`points\` is not a list; ignored when it is. |  |
+| ` mode ` | ` string \| null ` | No | \`horizontal\` or \`vertical\` (in any case). Default, and for any other text: horizontal when the line or the two points are further apart across than up, else vertical. | default: ` null ` |
+| ` points ` | ` array ` of ([` AlignPoint `](#input-json-schema-type-alignpoint)) | No | Exactly two points: ids, or a line's middle as \`\{midpoint: line\_id\}\`. When it is a list, \`line\` is ignored; anything else is ignored, as if the key were left out. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` points `
@@ -158,14 +158,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The new constraint's id. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
 
 
 ### Structure: ` determined_by `

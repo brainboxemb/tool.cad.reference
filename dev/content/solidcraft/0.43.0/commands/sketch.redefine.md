@@ -14,13 +14,13 @@
 
 Move a sketch to another plane, keeping its geometry and its dimension names: an origin or construction plane, an explicit plane, or a planar face of the model. A face it follows is refused where the sketch's own geometry would depend on later features. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` plane ` | [` CanvasPlane `](#input-json-schema-type-canvasplane) | Yes | The new plane, as \`sketch.create\` takes it. A picked face is read as it reads one. |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) | Yes | The sketch to move, by feature id or name. |
-| ` author_path ` | [` AuthorPath `](#input-json-schema-type-authorpath) | No | The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the sketch's saved one, else the active occurrence, else the component's only placement; a component sketch in a design with several placements needs it. |
-| ` frame ` | [` PlaneFrame `](#input-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane \`\{origin, x\_dir, y\_dir\}\`: whether it is in the world's or the component's own coordinates. Default: world. A named plane or a face takes none. default: ` null ` |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the plane this far along its normal (mm or a length expression). Default: 0. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` plane ` | [` CanvasPlane `](#input-json-schema-type-canvasplane) | Yes | The new plane, as \`sketch.create\` takes it. A picked face is read as it reads one. |  |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) | Yes | The sketch to move, by feature id or name. |  |
+| ` author_path ` | [` AuthorPath `](#input-json-schema-type-authorpath) | No | The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the sketch's saved one, else the active occurrence, else the component's only placement; a component sketch in a design with several placements needs it. |  |
+| ` frame ` | [` PlaneFrame `](#input-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane \`\{origin, x\_dir, y\_dir\}\`: whether it is in the world's or the component's own coordinates. Default: world. A named plane or a face takes none. | default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the plane this far along its normal (mm or a length expression). Default: 0. |  |
 
 
 ### Structure: ` frame `
@@ -317,14 +317,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.redefine\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` attachment ` | [` RedefineAttachment `](#output-json-schema-type-redefineattachment) \| ` null ` | Yes | How it is attached now. |
-| ` sketch ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` created ` | ` not specified ` | No | What the session reports for every sketch command: the ids of the points, curves, constraints and dimensions the sketch gained, \`\{points, curves, constraints, dimensions\}\`. The handler leaves it out; the session adds it. |
-| ` frame ` | [` PlaneFrame `](#output-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane: the coordinates it was read in. |
-| ` note ` | ` string \| null ` | No | For a world plane put into a component that is moved or turned: how it was stored. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` attachment ` | [` RedefineAttachment `](#output-json-schema-type-redefineattachment) \| ` null ` | Yes | How it is attached now. |  |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` created ` | ` not specified ` | No | What the session reports for every sketch command: the ids of the points, curves, constraints and dimensions the sketch gained, \`\{points, curves, constraints, dimensions\}\`. The handler leaves it out; the session adds it. |  |
+| ` frame ` | [` PlaneFrame `](#output-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane: the coordinates it was read in. |  |
+| ` note ` | ` string \| null ` | No | For a world plane put into a component that is moved or turned: how it was stored. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` attachment `

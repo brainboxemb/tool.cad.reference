@@ -20,19 +20,19 @@ Sketch commands
 
 Moves the sketch to another plane or face and places it there. Its reference: model\_reference \{"command": "sketch.redefine\_plane"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.redefine_plane" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle ` | ` number \| string ` | No | The turn on the plane; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` context ` | ` string ` | No | As in sketch.create |
-| ` flip ` | ` boolean ` | No | Flipped |
-| ` occurrence ` | ` string ` | No | As in sketch.create |
-| ` offset ` | ` number \| string ` | No | The offset from the plane; left out: kept, a plain zero: none: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` plane ` | ` string \| object ` | No | The new plane, as sketch.create takes it; the sketch's own when left out |
-| ` upright ` | ` boolean ` | No | On a new plane: the frame that shows the design upright; default: ` false ` |
-| ` x ` | ` number \| string ` | No | The place along x; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` y ` | ` number \| string ` | No | The place along y; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.redefine_plane" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle ` | ` number \| string ` | No | The turn on the plane; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` context ` | ` string ` | No | As in sketch.create |  |
+| ` flip ` | ` boolean ` | No | Flipped |  |
+| ` occurrence ` | ` string ` | No | As in sketch.create |  |
+| ` offset ` | ` number \| string ` | No | The offset from the plane; left out: kept, a plain zero: none: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` plane ` | ` string \| object ` | No | The new plane, as sketch.create takes it; the sketch's own when left out |  |
+| ` upright ` | ` boolean ` | No | On a new plane: the frame that shows the design upright | default: ` false ` |
+| ` x ` | ` number \| string ` | No | The place along x; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` y ` | ` number \| string ` | No | The place along y; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Upstream examples (not replay-verified)

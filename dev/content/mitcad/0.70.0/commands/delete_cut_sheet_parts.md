@@ -20,11 +20,11 @@ Cut sheets
 
 Deletes parts of a cut sheet. Its reference: model\_reference \{"command": "delete\_cut\_sheet\_parts"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_cut_sheet_parts" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |
-| ` parts ` | ` array ` of (` integer `) | Yes | The parts by their ids; minItems: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_cut_sheet_parts" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |  |
+| ` parts ` | ` array ` of (` integer `) | Yes | The parts by their ids | minItems: ` 1 ` |
 
 
 ### Structure: ` parts `

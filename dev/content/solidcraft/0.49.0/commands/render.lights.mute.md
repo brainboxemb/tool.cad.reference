@@ -14,10 +14,10 @@ Mute Light
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` mute ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` mute ` | ` boolean ` | Yes |  |  |
 
 
 ### Exact Input JSON Schema
@@ -47,11 +47,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` mute ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` mute ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,10 +14,10 @@ Remove Plugin
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` remove_user_data ` | ` boolean ` | No | Remove this plugin's per-user settings too. Omitted or false keeps them. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` remove_user_data ` | ` boolean ` | No | Remove this plugin's per-user settings too. Omitted or false keeps them. | default: ` false ` |
 
 
 ### Exact Input JSON Schema
@@ -48,12 +48,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` removed ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` removed ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `

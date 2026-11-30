@@ -14,11 +14,11 @@
 
 Point a link of the sketch being edited at a new source. Its curves and points keep their ids, and the constraints on them, where the new geometry has the same shape.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` link ` | [` RepairLinkId `](#input-json-schema-type-repairlinkid) | Yes | The link to repair. |
-| ` ref ` | ` not specified ` | Yes | The new source, as one entry of \`sketch.project\`'s \`refs\` takes it (\`\{edge: \[x,y,z\], body?, path?\}\`, \`\{face: …\}\`, \`\{vertex: …\}\`, \`\{body\}\`, \`\{sketch, curve\}\`, …); \`path\` names the exact occurrence placement by occurrence ids. |
-| ` body ` | ` string \| null ` | No | The body whose placement a pick is read in (read by the engine's frame mapping, before the command runs). Usually given inside \`ref\` instead. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` link ` | [` RepairLinkId `](#input-json-schema-type-repairlinkid) | Yes | The link to repair. |  |
+| ` ref ` | ` not specified ` | Yes | The new source, as one entry of \`sketch.project\`'s \`refs\` takes it (\`\{edge: \[x,y,z\], body?, path?\}\`, \`\{face: …\}\`, \`\{vertex: …\}\`, \`\{body\}\`, \`\{sketch, curve\}\`, …); \`path\` names the exact occurrence placement by occurrence ids. |  |
+| ` body ` | ` string \| null ` | No | The body whose placement a pick is read in (read by the engine's frame mapping, before the command runs). Usually given inside \`ref\` instead. | default: ` null ` |
 
 
 ### Referenced types
@@ -75,15 +75,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.repair\_link\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | Its curves' ids now. |
-| ` dropped_constraints ` | ` array ` of (` string `) | Yes | The constraints removed with geometry the new source doesn't have. |
-| ` link ` | ` string ` | Yes | The link's id. |
-| ` points ` | ` array ` of (` string `) | Yes | Its points' ids now. |
-| ` rebuilt ` | ` boolean ` | Yes | The new geometry has another shape, so the link's curves were made again. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | Its curves' ids now. |  |
+| ` dropped_constraints ` | ` array ` of (` string `) | Yes | The constraints removed with geometry the new source doesn't have. |  |
+| ` link ` | ` string ` | Yes | The link's id. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Its points' ids now. |  |
+| ` rebuilt ` | ` boolean ` | Yes | The new geometry has another shape, so the link's curves were made again. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

@@ -20,9 +20,9 @@ Center of Mass
 
 Adds the Center of Mass marker under Origin. Its reference: model\_reference \{"command": "add\_center\_of\_mass"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_center_of_mass" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_center_of_mass" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

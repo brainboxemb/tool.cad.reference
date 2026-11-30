@@ -14,14 +14,14 @@
 
 Drag a sketch point or curve from where it was grabbed to a position: points and the material point grabbed on a line move toward it within the design constraints, and when exact placement is impossible, bounded feasible steps minimize the cursor distance. Splines slide by \`to\` minus \`from\`; a circle or arc grabbed on its edge takes the radius to \`to\`. Long moves keep the solution branch, and arcs cannot sweep through their starts. With \`live: true\` (one frame of a drag; such calls are not checked against this schema yet), later features stay stale until \`sketch.drag\_end\`, and \`dof\` stays from before the drag.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entity ` | ` string ` | Yes | The point or curve to drag, by id. |
-| ` to ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where it is dragged to, in sketch coordinates (mm). |
-| ` from ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where it was grabbed, in sketch coordinates (mm). Default: \`to\`. |
-| ` live ` | ` boolean \| null ` | No | One frame of an interactive drag: the sketch is solved and shown, and the features after it stay as they were until \`sketch.drag\_end\`. Default: false. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
-| ` with ` | [` DragWith `](#input-json-schema-type-dragwith) \| ` null ` | No | Other points and curves that move with the entity, as one translation (circles keep their radii). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entity ` | ` string ` | Yes | The point or curve to drag, by id. |  |
+| ` to ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where it is dragged to, in sketch coordinates (mm). |  |
+| ` from ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where it was grabbed, in sketch coordinates (mm). Default: \`to\`. |  |
+| ` live ` | ` boolean \| null ` | No | One frame of an interactive drag: the sketch is solved and shown, and the features after it stay as they were until \`sketch.drag\_end\`. Default: false. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
+| ` with ` | [` DragWith `](#input-json-schema-type-dragwith) \| ` null ` | No | Other points and curves that move with the entity, as one translation (circles keep their radii). |  |
 
 
 ### Structure: ` from `
@@ -197,14 +197,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.drag\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | Where the grabbed position is now, for the next frame: \[x, y\]. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` reached ` | ` number ` | Yes | How far the drag got: progress projected onto the requested move, 0 to 1. format: ` "double" ` |
-| ` retry ` | ` boolean ` | Yes | Whether work stopped at its budget after making progress: another frame can continue. |
-| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes | Where the grabbed position is now, for the next frame: \[x, y\]. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` reached ` | ` number ` | Yes | How far the drag got: progress projected onto the requested move, 0 to 1. | format: ` "double" ` |
+| ` retry ` | ` boolean ` | Yes | Whether work stopped at its budget after making progress: another frame can continue. |  |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` at `
@@ -228,13 +228,13 @@ What \`sketch.drag\` returns.
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |  |
 
 
 ### Exact Output JSON Schema

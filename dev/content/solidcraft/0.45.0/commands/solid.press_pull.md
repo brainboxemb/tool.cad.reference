@@ -14,13 +14,13 @@
 
 Press Pull a face or round edges. A flat face moves along its normal: a positive distance joins material outward, a negative one cuts inward. A curved face offsets. A fillet's or chamfer's face changes that feature's size by the distance. Edges are rounded with the distance as the radius. \`edges\` is read before \`face\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | Yes | How far the face moves, positive outward; the radius for \`edges\`. |
-| ` body ` | ` string \| null ` | No | The body the face or edges are on. Default: found from the points. default: ` null ` |
-| ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) \| ` null ` | No | The edges to round: a point on each, or \`\{body, index\}\`. |
-| ` face ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point on the face to move. |
-| ` face_body ` | ` string \| null ` | No | The body the flat face is on, when \`body\` is omitted. Disambiguates touching faces. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | Yes | How far the face moves, positive outward; the radius for \`edges\`. |  |
+| ` body ` | ` string \| null ` | No | The body the face or edges are on. Default: found from the points. | default: ` null ` |
+| ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) \| ` null ` | No | The edges to round: a point on each, or \`\{body, index\}\`. |  |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point on the face to move. |  |
+| ` face_body ` | ` string \| null ` | No | The body the flat face is on, when \`body\` is omitted. Disambiguates touching faces. | default: ` null ` |
 
 
 ### Structure: ` distance `
@@ -281,10 +281,10 @@ What \`solid.press\_pull\` returns.
 
 The radius \`fit: reduce\` gave one edge.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edge ` | ` array ` of (` number `) | Yes | A point on the edge. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` radius ` | ` number ` | Yes | The radius it was rounded at. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edge ` | ` array ` of (` number `) | Yes | A point on the edge. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` radius ` | ` number ` | Yes | The radius it was rounded at. | format: ` "double" ` |
 
 
 #### Output JSON Schema type FeatureNotice
@@ -293,11 +293,11 @@ The radius \`fit: reduce\` gave one edge.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type FilletResult
@@ -306,20 +306,20 @@ Something a feature's result tells the user without stopping them, with an actio
 
 What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: reduce\` used.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` radii_applied ` | ` array \| null ` | No | With \`fit: reduce\` where it reduced the radius: each edge's radius. |
-| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` radii_applied ` | ` array \| null ` | No | With \`fit: reduce\` where it reduced the radius: each edge's radius. |  |
+| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used. | format: ` "double" ` |
 
 
 #### Output JSON Schema type NoticeAction
@@ -328,11 +328,11 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 #### Output JSON Schema type PressPullEdit
@@ -341,14 +341,14 @@ A command a notice offers to run.
 
 A fillet's or chamfer's face was pressed or pulled: the feature it belongs to changed size.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edited ` | ` string ` | Yes | The edited feature's name. |
-| ` feature ` | ` integer ` | Yes | The edited feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` recomputed ` | ` integer \| null ` | Yes | How many features were evaluated again. minimum: ` 0 `; format: ` "uint" ` |
-| ` restored ` | ` integer \| null ` | Yes | How many features were restored from earlier results. minimum: ` 0 `; format: ` "uint" ` |
-| ` distance ` | ` string \| null ` | No | A chamfer's new distance, as an expression. |
-| ` radius ` | ` string \| null ` | No | A fillet's new radius, as an expression. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edited ` | ` string ` | Yes | The edited feature's name. |  |
+| ` feature ` | ` integer ` | Yes | The edited feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` recomputed ` | ` integer \| null ` | Yes | How many features were evaluated again. | minimum: ` 0 `; format: ` "uint" ` |
+| ` restored ` | ` integer \| null ` | Yes | How many features were restored from earlier results. | minimum: ` 0 `; format: ` "uint" ` |
+| ` distance ` | ` string \| null ` | No | A chamfer's new distance, as an expression. |  |
+| ` radius ` | ` string \| null ` | No | A fillet's new radius, as an expression. |  |
 
 
 ### Exact Output JSON Schema

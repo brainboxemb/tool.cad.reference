@@ -20,11 +20,11 @@ Components and occurrences \> Component commands and queries
 
 Grounds an occurrence where it is (joints and drags do not move it), or frees it. Its reference: model\_reference \{"command": "ground\_occurrence"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "ground_occurrence" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` grounded ` | ` boolean ` | No | true grounds it, false frees it; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "ground_occurrence" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` grounded ` | ` boolean ` | No | true grounds it, false frees it | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

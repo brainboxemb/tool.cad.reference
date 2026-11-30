@@ -14,12 +14,12 @@
 
 Write one of the calling plugin's files: one undoable edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` data ` | ` string ` | Yes | The bytes, base64. |
-| ` name ` | ` string ` | Yes | A relative path of plain names (letters, digits, \`.\`, \`\_\`, \`-\`; none starting with \`.\`). |
-| ` append ` | ` boolean ` | No | Add the bytes to the end of the file instead of replacing it, to write a large file in parts. default: ` false ` |
-| ` cache ` | ` boolean ` | No | A file the plugin can make again (a cached toolpath): a save may drop it. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` data ` | ` string ` | Yes | The bytes, base64. |  |
+| ` name ` | ` string ` | Yes | A relative path of plain names (letters, digits, \`.\`, \`\_\`, \`-\`; none starting with \`.\`). |  |
+| ` append ` | ` boolean ` | No | Add the bytes to the end of the file instead of replacing it, to write a large file in parts. | default: ` false ` |
+| ` cache ` | ` boolean ` | No | A file the plugin can make again (a cached toolpath): a save may drop it. | default: ` false ` |
 
 
 ### Exact Input JSON Schema
@@ -64,11 +64,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`storage.put\_blob\` left.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The file's size now. minimum: ` 0 `; format: ` "uint64" ` |
-| ` cache ` | ` boolean ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The file's size now. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` cache ` | ` boolean ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

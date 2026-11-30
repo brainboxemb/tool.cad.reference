@@ -14,9 +14,9 @@
 
 Check a plugin package without running it: what Install and a call would check.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | A package folder (\`plugin.json\` and its component; its \`tests\` folder is left out) or a plugin \`.zip\`; subject to the caller's file scope. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | A package folder (\`plugin.json\` and its component; its \`tests\` folder is left out) or a plugin \`.zip\`; subject to the caller's file scope. |  |
 
 
 ### Exact Input JSON Schema
@@ -44,23 +44,23 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |
-| ` path ` | ` string ` | Yes |  |
-| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |
-| ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |
-| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |
-| ` extensions ` | ` object ` | No | Optional metadata reserved for future hosts; never grants permissions. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` granted_capabilities ` | ` array ` of (` string `) | No | Required capabilities and the optional capabilities this host supports; grants no permissions. |
-| ` id ` | ` string \| null ` | No |  |
-| ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |
-| ` min_host_version ` | ` string \| null ` | No | Oldest SolidCraft version it supports, when declared. |
-| ` name ` | ` string \| null ` | No |  |
-| ` optional_capabilities ` | ` array ` of (` string `) | No | Capabilities it uses when available, as \`name@major.minor\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` version ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |  |
+| ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |  |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |  |
+| ` extensions ` | ` object ` | No | Optional metadata reserved for future hosts; never grants permissions. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` granted_capabilities ` | ` array ` of (` string `) | No | Required capabilities and the optional capabilities this host supports; grants no permissions. |  |
+| ` id ` | ` string \| null ` | No |  |  |
+| ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |  |
+| ` min_host_version ` | ` string \| null ` | No | Oldest SolidCraft version it supports, when declared. |  |
+| ` name ` | ` string \| null ` | No |  |  |
+| ` optional_capabilities ` | ` array ` of (` string `) | No | Capabilities it uses when available, as \`name@major.minor\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` version ` | ` string \| null ` | No |  |  |
 
 
 ### Structure: ` entries `
@@ -91,13 +91,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 One thing wrong with a package, and how to fix it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` field ` | ` string ` | Yes | The manifest field (\`runtime.limits.fuel\`), \`plugin.json\`, \`package\` or \`component\`. |
-| ` fix ` | ` string ` | Yes | What to change. |
-| ` problem ` | ` string ` | Yes | What is wrong, as the app says it when it refuses the package. |
-| ` severity ` | [` Severity `](#output-json-schema-type-severity) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` field ` | ` string ` | Yes | The manifest field (\`runtime.limits.fuel\`), \`plugin.json\`, \`package\` or \`component\`. |  |
+| ` fix ` | ` string ` | Yes | What to change. |  |
+| ` problem ` | ` string ` | Yes | What is wrong, as the app says it when it refuses the package. |  |
+| ` severity ` | [` Severity `](#output-json-schema-type-severity) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Effect
@@ -116,21 +116,21 @@ One thing wrong with a package, and how to fix it.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dialog_hook ` | ` boolean ` | Yes | Opt in to the read-only dialog-provider export (dialog@0.1). |
-| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
-| ` input_schema ` | ` not specified ` | Yes | The entry's options, as an object schema. A format slot's options are drawn as a form before the import or export. |
-| ` job ` | ` boolean ` | Yes | A long job: it runs for up to \[\`JOB\_DEADLINE\_SECONDS\`\] instead of the runtime's \`deadline\_ms\`, and shows its progress in the app's operations. |
-| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
-| ` file_first ` | ` boolean ` | No | Importers only: File \> Open, a drop and the importer's menu entry choose the file first and then show the options, so they can match it. Absent or false shows the options first. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` input_property_order ` | ` object ` | No | Property names in declaration order, keyed by the object schema's JSON Pointer (the empty string for the root). Host metadata keeps that order across entry round trips; ordinary JSON maps remain sorted. Missing keys use the dialog's usual field order. |
-| ` label ` | ` string ` | No | A format slot's name in the app's Open and Export lists ("Sample mesh"). Empty: the plugin's name. |
-| ` needs_plugin_data ` | ` boolean ` | No | Export slots only: the export also reads the design's own data of this plugin (RFC 0015 §5). Accepted now; the data is passed once per-design plugin data lands. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dialog_hook ` | ` boolean ` | Yes | Opt in to the read-only dialog-provider export (dialog@0.1). |  |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |  |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |  |
+| ` input_schema ` | ` not specified ` | Yes | The entry's options, as an object schema. A format slot's options are drawn as a form before the import or export. |  |
+| ` job ` | ` boolean ` | Yes | A long job: it runs for up to \[\`JOB\_DEADLINE\_SECONDS\`\] instead of the runtime's \`deadline\_ms\`, and shows its progress in the app's operations. |  |
+| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |  |
+| ` file_first ` | ` boolean ` | No | Importers only: File \> Open, a drop and the importer's menu entry choose the file first and then show the options, so they can match it. Absent or false shows the options first. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` input_property_order ` | ` object ` | No | Property names in declaration order, keyed by the object schema's JSON Pointer (the empty string for the root). Host metadata keeps that order across entry round trips; ordinary JSON maps remain sorted. Missing keys use the dialog's usual field order. |  |
+| ` label ` | ` string ` | No | A format slot's name in the app's Open and Export lists ("Sample mesh"). Empty: the plugin's name. |  |
+| ` needs_plugin_data ` | ` boolean ` | No | Export slots only: the export also reads the design's own data of this plugin (RFC 0015 §5). Accepted now; the data is passed once per-design plugin data lands. |  |
 
 
 #### Output JSON Schema type EntryKind

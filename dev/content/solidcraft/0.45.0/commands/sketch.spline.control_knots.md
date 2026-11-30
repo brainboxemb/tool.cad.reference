@@ -14,14 +14,14 @@
 
 Draw a control point spline with its own knots and weights (\`sketch.spline.control\_knots\`): the clamped B-spline of \`degree\` over its points, with exactly the knots it is given (#19524).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` degree ` | ` integer ` | Yes | The degree: 1 to 9. minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
-| ` knots ` | ` array ` of (` number `) | Yes | The clamped knot vector: points + degree + 1 non-decreasing numbers, the first and last degree + 1 equal to the domain's ends, no interior knot repeated more than degree times. |
-| ` points ` | [` SplinePoints `](#input-json-schema-type-splinepoints) | Yes | The control points. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` weights ` | ` array \| null ` | No | One positive weight per point; none: all 1. A weighted spline must have degree 2 (a rational quadratic, exact as conics). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` degree ` | ` integer ` | Yes | The degree: 1 to 9. | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` knots ` | ` array ` of (` number `) | Yes | The clamped knot vector: points + degree + 1 non-decreasing numbers, the first and last degree + 1 equal to the domain's ends, no interior knot repeated more than degree times. |  |
+| ` points ` | [` SplinePoints `](#input-json-schema-type-splinepoints) | Yes | The control points. |  |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` weights ` | ` array \| null ` | No | One positive weight per point; none: all 1. A weighted spline must have degree 2 (a rational quadratic, exact as conics). |  |
 
 
 ### Structure: ` knots `
@@ -365,13 +365,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

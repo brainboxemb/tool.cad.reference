@@ -14,12 +14,12 @@ Run Plugin
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |
-| ` entry ` | ` string ` | Yes |  |
-| ` path ` | ` string ` | Yes |  |
-| ` params ` | ` not specified ` | No | default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |  |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` params ` | ` not specified ` | No |  | default: ` {} ` |
 
 
 ### Exact Input JSON Schema
@@ -57,11 +57,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` result ` | ` any ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` result ` | ` any ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |  |
 
 
 ### Structure: ` param_warnings `

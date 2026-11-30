@@ -20,10 +20,10 @@ Commands \> Timeline and parameters
 
 Takes a timeline group away; its features stay. Its reference: model\_reference \{"command": "ungroup"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "ungroup" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The timeline group by its name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "ungroup" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The timeline group by its name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

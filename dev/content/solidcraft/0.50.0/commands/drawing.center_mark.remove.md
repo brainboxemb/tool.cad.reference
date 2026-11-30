@@ -14,9 +14,9 @@ Remove Center Mark
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mark ` | [` DrawingCentreMarkId `](#input-json-schema-type-drawingcentremarkid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mark ` | [` DrawingCentreMarkId `](#input-json-schema-type-drawingcentremarkid) | Yes |  |  |
 
 
 ### Referenced types
@@ -58,12 +58,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of (` string `) | Yes |  |
-| ` mark ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes |  |  |
+| ` mark ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` changed `

@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.template.list\` returns: the built-in templates, ISO A4 to A0 for a part and for an assembly.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` templates ` | ` array ` of ([` TemplateEntry `](#output-json-schema-type-templateentry)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` templates ` | ` array ` of ([` TemplateEntry `](#output-json-schema-type-templateentry)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -56,13 +56,13 @@ What \`drawing.template.list\` returns: the built-in templates, ISO A4 to A0 for
 
 One template a drawing can start from.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` assembly ` | ` boolean ` | Yes | Whether it is an assembly's: the general tolerances it carries are an assembly's. |
-| ` default ` | ` boolean ` | Yes | Whether \`drawing.create\` starts from it for this design when no template is named. |
-| ` name ` | ` string ` | Yes | Its name, as \`drawing.create\`'s \`template\` takes it. |
-| ` title ` | ` string ` | Yes | What the app calls it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` assembly ` | ` boolean ` | Yes | Whether it is an assembly's: the general tolerances it carries are an assembly's. |  |
+| ` default ` | ` boolean ` | Yes | Whether \`drawing.create\` starts from it for this design when no template is named. |  |
+| ` name ` | ` string ` | Yes | Its name, as \`drawing.create\`'s \`template\` takes it. |  |
+| ` title ` | ` string ` | Yes | What the app calls it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

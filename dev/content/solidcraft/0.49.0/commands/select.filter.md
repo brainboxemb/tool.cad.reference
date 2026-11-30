@@ -14,9 +14,9 @@
 
 \`select.filter\`: the pick granularity the window uses. \`mode\` is optional in the type, so the check leaves its refusal to the handler, and required in the schema, because the handler refuses a call without it. The headless engine only echoes the mode; the window keeps it as its own state.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` SelectMode `](#input-json-schema-type-selectmode) | Yes | How fine a click picks: a whole body, one of its faces, or one placed component. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` SelectMode `](#input-json-schema-type-selectmode) | Yes | How fine a click picks: a whole body, one of its faces, or one placed component. |  |
 
 
 ### Referenced types
@@ -80,11 +80,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.filter\` returns: the mode it was given.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` SelectMode `](#output-json-schema-type-selectmode) | Yes | The mode the window picks at now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` SelectMode `](#output-json-schema-type-selectmode) | Yes | The mode the window picks at now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

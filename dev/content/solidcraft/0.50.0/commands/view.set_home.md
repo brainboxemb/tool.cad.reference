@@ -14,9 +14,9 @@
 
 Make the camera the design's Home view: Home goes to it instead of framing the model from the iso view (#19972). One undo step. A Home view set before is replaced.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` camera ` | [` ViewCamera `](#input-json-schema-type-viewcamera) | Yes | The camera Home goes to: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?, roll?, up?\}\`, finite, with a distance above 0. Up is "z" or "y". |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` camera ` | [` ViewCamera `](#input-json-schema-type-viewcamera) | Yes | The camera Home goes to: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?, roll?, up?\}\`, finite, with a distance above 0. Up is "z" or "y". |  |
 
 
 ### Referenced types
@@ -27,15 +27,15 @@ Make the camera the design's Home view: Home goes to it instead of framing the m
 
 An orbit camera. Angles are in radians, about the up axis.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
-| ` pitch ` | ` number ` | Yes | Elevation of the eye above the ground plane. |
-| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 ` |
-| ` roll ` | ` number ` | No | Rotation about the view direction, in radians. Default: 0. default: ` 0.0 ` |
-| ` up ` | ` string ` | No | The world axis pointing up. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. | exclusiveMinimum: ` 0 ` |
+| ` pitch ` | ` number ` | Yes | Elevation of the eye above the ground plane. |  |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |  |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. | default: ` 0.0 ` |
+| ` roll ` | ` number ` | No | Rotation about the view direction, in radians. Default: 0. | default: ` 0.0 ` |
+| ` up ` | ` string ` | No | The world axis pointing up. Default: z. | default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Input JSON Schema
@@ -120,11 +120,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.set\_home\` and \`view.reset\_home\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` home ` | [` ViewEntry `](#output-json-schema-type-viewentry) \| ` null ` | Yes | The camera Home goes to now; none: the iso view framing the model. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` home ` | [` ViewEntry `](#output-json-schema-type-viewentry) \| ` null ` | Yes | The camera Home goes to now; none: the iso view framing the model. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` home `
@@ -144,17 +144,17 @@ What \`view.set\_home\` and \`view.reset\_home\` return.
 
 A named view, as \`view.list\` gives it. Only its schema is described here: the reply carries the design's own \[\`solidcraft\_doc::NamedView\`\] values.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. format: ` "double" ` |
-| ` fov ` | ` number ` | Yes | Vertical field of view in radians; 0 is orthographic. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The view's name. |
-| ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians. format: ` "double" ` |
-| ` roll ` | ` number ` | Yes | Rotation about the view direction in radians. format: ` "double" ` |
-| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` up ` | ` string ` | Yes | World axis pointing up, serialized as "z" or "y". |
-| ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. | format: ` "double" ` |
+| ` fov ` | ` number ` | Yes | Vertical field of view in radians; 0 is orthographic. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The view's name. |  |
+| ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians. | format: ` "double" ` |
+| ` roll ` | ` number ` | Yes | Rotation about the view direction in radians. | format: ` "double" ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` up ` | ` string ` | Yes | World axis pointing up, serialized as "z" or "y". |  |
+| ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

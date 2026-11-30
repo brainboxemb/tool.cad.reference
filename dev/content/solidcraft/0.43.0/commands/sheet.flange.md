@@ -14,31 +14,31 @@
 
 Add a sheet metal flange: a base flange from sketch profiles, a contour flange along an open chain of sketch lines and tangent arcs, or edge flanges on a sheet's edges. Thickness, K-factor, bend radius and reliefs come from the sheet metal rule (\`sheet.manage\_rules\`), so those keys are refused; an edge flange may set its own \`radius\` and corner relief. \`participants\` changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Edge: the bend angle, more than 0 and at most 180° (an edge's own \`angle\` replaces it). Default: 90 deg. |
-| ` body ` | ` string \| null ` | No | Edge: the sheet metal body. Default: the sheet with an edge nearest the first point. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` corner_relief ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: the size across of a round or rectangular corner relief, in place of the rule's. Refused on a base or contour flange. |
-| ` corner_relief_shape ` | [` ReliefShape `](#input-json-schema-type-reliefshape) \| ` null ` | No | Edge: the shape of the relief cut where these flanges meet at a corner, in place of the rule's. Refused on a base or contour flange. |
-| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Contour: the open chain's lines and arcs (curve ids), 1 to 1000. An arc is a bend of its own radius; it must meet the curves beside it tangentially. |
-| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Contour: how far the flange runs from the sketch plane, positive. |
-| ` edges ` | [` FlangeEdges `](#input-json-schema-type-flangeedges) | No | Edge: the edges that get a flange. |
-| ` flip ` | ` boolean \| null ` | No | Base: the thickness goes to the other side of the sketch plane. Contour: the material goes to the other side of the chain. Edge: the flanges bend the other way. Default: false. default: ` null ` |
-| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: each flange's height, along the flange to its far edge, from where \`height\_from\` says (an edge's own \`height\` replaces it). Required for an edge flange. |
-| ` height_from ` | [` HeightFrom `](#input-json-schema-type-heightfrom) \| ` null ` | No | Edge: where the height is measured from: the outer virtual sharp (outer), the inner virtual sharp (inner), or past 90° the line square to the flange touching the bend's outside (tangent; up to 90° the outer sharp). Default: outer. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` position ` | [` FlangePosition `](#input-json-schema-type-flangeposition) \| ` null ` | No | Edge: where the bend starts: inside (the outer virtual sharp on the edge), outside or bend\_outside (the bend starting at the edge), middle (half-way), material\_outside (the inner virtual sharp on the edge) or tangent (the bend's outer face tangent to the edge's face; below 90° the bend's end on that face). Default: inside. |
-| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Base: which of the sketch's profiles become the sheet. Default: all of them. |
-| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: the inner bend radius. Default: the sheet's rule's. |
-| ` reverse ` | ` boolean \| null ` | No | Contour: the flange runs from the sketch plane the other way. Default: false. default: ` null ` |
-| ` rule ` | ` string \| null ` | No | Base and contour: the sheet metal rule, by name. Default: the active rule. Ignored by an edge flange, which takes its sheet's. default: ` null ` |
-| ` segments ` | ` not specified ` | No | Edge: segments belong inside an \`edges\` item (\`\{point, segments\}\`), not here. A top-level \`segments\` is refused, naming where it goes, rather than ignored as an unknown key. default: ` null ` |
-| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | Base and contour: the sketch, by id or name. A base flange's default is the active sketch, else the last one; a contour flange needs it. |
-| ` then ` | [` ThenSteps `](#input-json-schema-type-thensteps) \| ` null ` | No | Edge: further bends, each a flange on the far edge of the one before (at most 16). Refused on a base or contour flange. |
-| ` type ` | [` FlangeType `](#input-json-schema-type-flangetype) \| ` null ` | No | Which flange: base, edge or contour, in any case. Default: edge when \`edges\` is given, else contour when \`curves\` is given, else base. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Edge: the bend angle, more than 0 and at most 180° (an edge's own \`angle\` replaces it). Default: 90 deg. |  |
+| ` body ` | ` string \| null ` | No | Edge: the sheet metal body. Default: the sheet with an edge nearest the first point. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` corner_relief ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: the size across of a round or rectangular corner relief, in place of the rule's. Refused on a base or contour flange. |  |
+| ` corner_relief_shape ` | [` ReliefShape `](#input-json-schema-type-reliefshape) \| ` null ` | No | Edge: the shape of the relief cut where these flanges meet at a corner, in place of the rule's. Refused on a base or contour flange. |  |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Contour: the open chain's lines and arcs (curve ids), 1 to 1000. An arc is a bend of its own radius; it must meet the curves beside it tangentially. |  |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Contour: how far the flange runs from the sketch plane, positive. |  |
+| ` edges ` | [` FlangeEdges `](#input-json-schema-type-flangeedges) | No | Edge: the edges that get a flange. |  |
+| ` flip ` | ` boolean \| null ` | No | Base: the thickness goes to the other side of the sketch plane. Contour: the material goes to the other side of the chain. Edge: the flanges bend the other way. Default: false. | default: ` null ` |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: each flange's height, along the flange to its far edge, from where \`height\_from\` says (an edge's own \`height\` replaces it). Required for an edge flange. |  |
+| ` height_from ` | [` HeightFrom `](#input-json-schema-type-heightfrom) \| ` null ` | No | Edge: where the height is measured from: the outer virtual sharp (outer), the inner virtual sharp (inner), or past 90° the line square to the flange touching the bend's outside (tangent; up to 90° the outer sharp). Default: outer. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` position ` | [` FlangePosition `](#input-json-schema-type-flangeposition) \| ` null ` | No | Edge: where the bend starts: inside (the outer virtual sharp on the edge), outside or bend\_outside (the bend starting at the edge), middle (half-way), material\_outside (the inner virtual sharp on the edge) or tangent (the bend's outer face tangent to the edge's face; below 90° the bend's end on that face). Default: inside. |  |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Base: which of the sketch's profiles become the sheet. Default: all of them. |  |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: the inner bend radius. Default: the sheet's rule's. |  |
+| ` reverse ` | ` boolean \| null ` | No | Contour: the flange runs from the sketch plane the other way. Default: false. | default: ` null ` |
+| ` rule ` | ` string \| null ` | No | Base and contour: the sheet metal rule, by name. Default: the active rule. Ignored by an edge flange, which takes its sheet's. | default: ` null ` |
+| ` segments ` | ` not specified ` | No | Edge: segments belong inside an \`edges\` item (\`\{point, segments\}\`), not here. A top-level \`segments\` is refused, naming where it goes, rather than ignored as an unknown key. | default: ` null ` |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | Base and contour: the sketch, by id or name. A base flange's default is the active sketch, else the last one; a contour flange needs it. |  |
+| ` then ` | [` ThenSteps `](#input-json-schema-type-thensteps) \| ` null ` | No | Edge: further bends, each a flange on the far edge of the one before (at most 16). Refused on a base or contour flange. |  |
+| ` type ` | [` FlangeType `](#input-json-schema-type-flangetype) \| ` null ` | No | Which flange: base, edge or contour, in any case. Default: edge when \`edges\` is given, else contour when \`curves\` is given, else base. |  |
 
 
 ### Structure: ` angle `
@@ -1019,18 +1019,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -1066,11 +1066,11 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -1079,11 +1079,11 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 ### Exact Output JSON Schema

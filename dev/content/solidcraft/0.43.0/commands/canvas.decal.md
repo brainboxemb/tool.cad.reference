@@ -14,19 +14,19 @@
 
 Put an image on a planar face of the model, like a sticker, kept in the design. Give the image as \`path\` or as base64 \`data\`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` face ` | [` DecalFace `](#input-json-schema-type-decalface) | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |
-| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. default: ` null `; format: ` "double" ` |
-| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point. |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the face's plane, in mm. Default: \`at\`, or the picked point. |
-| ` data ` | ` string \| null ` | No | The image itself, a PNG or JPEG, as base64. Wins over \`path\`. default: ` null ` |
-| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. default: ` null ` |
-| ` name ` | ` string \| null ` | No | Its name. Default: "Decal" and the first number no canvas's name has. default: ` null ` |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the face's plane this far along its normal (mm or a length expression). |
-| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 1. default: ` null `; format: ` "double" ` |
-| ` path ` | ` string \| null ` | No | A PNG or JPEG file to read (not blank, under 4096 characters). Used when \`data\` is not given. default: ` null ` |
-| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` face ` | [` DecalFace `](#input-json-schema-type-decalface) | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |  |
+| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. | default: ` null `; format: ` "double" ` |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point. |  |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the face's plane, in mm. Default: \`at\`, or the picked point. |  |
+| ` data ` | ` string \| null ` | No | The image itself, a PNG or JPEG, as base64. Wins over \`path\`. | default: ` null ` |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | Its name. Default: "Decal" and the first number no canvas's name has. | default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the face's plane this far along its normal (mm or a length expression). |  |
+| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 1. | default: ` null `; format: ` "double" ` |
+| ` path ` | ` string \| null ` | No | A PNG or JPEG file to read (not blank, under 4096 characters). Used when \`data\` is not given. | default: ` null ` |
+| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |  |
 
 
 ### Structure: ` at `
@@ -378,12 +378,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.insert\` and \`canvas.decal\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The new canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The new canvas's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

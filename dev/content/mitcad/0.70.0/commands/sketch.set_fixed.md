@@ -20,12 +20,12 @@ Sketch commands
 
 Fixes points and curves where they are, or frees them. Its reference: model\_reference \{"command": "sketch.set\_fixed"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.set_fixed" ` | Yes |  |
-| ` entities ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` fixed ` | ` boolean ` | No | Fixed; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.set_fixed" ` | Yes |  |  |
+| ` entities ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` fixed ` | ` boolean ` | No | Fixed | default: ` true ` |
 
 
 ### Structure: ` entities `

@@ -14,10 +14,10 @@
 
 Remove the stage from a render setup in one undo step. The design's geometry and the setup's lighting stay as they are.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` set ` | ` object ` | No | Changes to the setup made with the removal, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
+| ` set ` | ` object ` | No | Changes to the setup made with the removal, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. | default: ` {} ` |
 
 
 ### Exact Input JSON Schema
@@ -53,18 +53,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clearance ` | ` string ` | Yes | How the product's clearance from the panels is checked. |
-| ` engineering_geometry_unchanged ` | ` boolean ` | Yes | Always true: the design's bodies don't change. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` stage_only ` | ` boolean ` | Yes | Always true: the panels exist only in renders. |
-| ` camera_preserved ` | ` boolean \| null ` | No | A backdrop: always true, the setup's camera stays as it is. |
-| ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |
-| ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |
-| ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clearance ` | ` string ` | Yes | How the product's clearance from the panels is checked. |  |
+| ` engineering_geometry_unchanged ` | ` boolean ` | Yes | Always true: the design's bodies don't change. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` stage_only ` | ` boolean ` | Yes | Always true: the panels exist only in renders. |  |
+| ` camera_preserved ` | ` boolean \| null ` | No | A backdrop: always true, the setup's camera stays as it is. |  |
+| ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |  |
+| ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |  |
+| ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` limitations `

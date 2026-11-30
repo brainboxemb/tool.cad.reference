@@ -14,12 +14,12 @@
 
 \`appearance.paste\` takes the targets of \`appearance.assign\` and no look of its own: it applies what \`appearance.copy\` put in the session's look clipboard. Naming a look here (\`appearance\`, \`color\`, \`opacity\`, \`name\` or \`pbr\`) is refused rather than dropped in silence, and the reply is the same object \`appearance.assign\` answers with.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |
-| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there. default: ` null ` |
-| ` components ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |
-| ` faces ` | [` FaceSpots `](#input-json-schema-type-facespots) \| ` null ` | No | Faces, by a point on each, at most 10000. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |  |
+| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there. | default: ` null ` |
+| ` components ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |  |
+| ` faces ` | [` FaceSpots `](#input-json-schema-type-facespots) \| ` null ` | No | Faces, by a point on each, at most 10000. |  |
 
 
 ### Structure: ` bodies `
@@ -218,14 +218,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`appearance.assign\` returns: the targets, and the look they got (\`null\`: cleared).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |
-| ` bodies ` | ` array ` of (` string `) | Yes |  |
-| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |
-| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |  |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |  |
+| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |  |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` appearance `
@@ -257,11 +257,11 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 
 A face with a look of its own: its body and the point on it the look was given at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LookReply
@@ -270,13 +270,13 @@ A face with a look of its own: its body and the point on it the look was given a
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -285,12 +285,12 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

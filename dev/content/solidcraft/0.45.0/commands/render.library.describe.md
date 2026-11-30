@@ -14,10 +14,10 @@
 
 Describe one resource of a catalog of the built-in render library: the resource as its source holds it, and what the app can do with it. A described concept is not a preset the app can run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes | The resource's exact id, as \`render.library.list\` gives it: 1 to 128 ASCII letters, digits, hyphens or underscores. |
-| ` kind ` | ` string ` | Yes | The catalog, as \`render.library.list\` takes it. enum: ` ["capabilities", "environments", "hdr", "lighting", "materials", "native_scenes", "physical_profiles", "quality", "rigs", "scenes", "selene_appearances", "selene_shots", "surface_manifest", "surfaces"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | The resource's exact id, as \`render.library.list\` gives it: 1 to 128 ASCII letters, digits, hyphens or underscores. |  |
+| ` kind ` | ` string ` | Yes | The catalog, as \`render.library.list\` takes it. | enum: ` ["capabilities", "environments", "hdr", "lighting", "materials", "native_scenes", "physical_profiles", "quality", "rigs", "scenes", "selene_appearances", "selene_shots", "surface_manifest", "surfaces"] ` |
 
 
 ### Exact Input JSON Schema
@@ -79,14 +79,14 @@ What \`render.library.describe\` returns: a resource of a catalog, or a physical
 
 A resource of a catalog, described.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | ` string ` | Yes | The catalog. |
-| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` resource ` | ` object ` | Yes | The resource as its catalog holds it, unchanged. |
-| ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true: describing a resource leaves its catalog as it is. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` physical_references ` | [` PhysicalReferences `](#output-json-schema-type-physicalreferences) \| ` null ` | No | For a material or a surface: the physical profiles that may suit it, which nothing assigns by itself. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` string ` | Yes | The catalog. |  |
+| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |  |
+| ` resource ` | ` object ` | Yes | The resource as its catalog holds it, unchanged. |  |
+| ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true: describing a resource leaves its catalog as it is. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` physical_references ` | [` PhysicalReferences `](#output-json-schema-type-physicalreferences) \| ` null ` | No | For a material or a surface: the physical profiles that may suit it, which nothing assigns by itself. |  |
 
 
 #### Output JSON Schema type PhysicalReferences
@@ -95,12 +95,12 @@ A resource of a catalog, described.
 
 The physical profiles that may suit a material or a surface.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` auto_assign ` | ` boolean ` | Yes | Always false: no profile is assigned by itself. |
-| ` candidate_profiles ` | ` array ` of ([` ProfileSummary `](#output-json-schema-type-profilesummary)) | Yes | The profiles that meet it, as a page lists them. |
-| ` specifications ` | ` array ` of (` object `) | Yes | What the material or surface asks of a physical material, from the bindings catalog. |
-| ` unknown_is_zero ` | ` boolean ` | Yes | Always false: a property a profile doesn't give is unknown, not zero. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` auto_assign ` | ` boolean ` | Yes | Always false: no profile is assigned by itself. |  |
+| ` candidate_profiles ` | ` array ` of ([` ProfileSummary `](#output-json-schema-type-profilesummary)) | Yes | The profiles that meet it, as a page lists them. |  |
+| ` specifications ` | ` array ` of (` object `) | Yes | What the material or surface asks of a physical material, from the bindings catalog. |  |
+| ` unknown_is_zero ` | ` boolean ` | Yes | Always false: a property a profile doesn't give is unknown, not zero. |  |
 
 
 #### Output JSON Schema type ProfileDescription
@@ -109,19 +109,19 @@ The physical profiles that may suit a material or a surface.
 
 A physical profile, described.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document_changed ` | ` boolean ` | Yes | Always false. |
-| ` kind ` | ` string ` | Yes | Always \`physical\_profiles\`. |
-| ` native_projection ` | ` object ` | Yes | The physical material card the profile becomes in the app. |
-| ` native_validation ` | ` not specified ` | Yes | That card's check. |
-| ` physical_assignment ` | ` boolean ` | Yes | Always false: describing assigns nothing. |
-| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |
-| ` resource ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |
-| ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true. |
-| ` sources ` | ` array ` of (` object `) | Yes | The sources of the profile's properties. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document_changed ` | ` boolean ` | Yes | Always false. |  |
+| ` kind ` | ` string ` | Yes | Always \`physical\_profiles\`. |  |
+| ` native_projection ` | ` object ` | Yes | The physical material card the profile becomes in the app. |  |
+| ` native_validation ` | ` not specified ` | Yes | That card's check. |  |
+| ` physical_assignment ` | ` boolean ` | Yes | Always false: describing assigns nothing. |  |
+| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |  |
+| ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |  |
+| ` resource ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |  |
+| ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true. |  |
+| ` sources ` | ` array ` of (` object `) | Yes | The sources of the profile's properties. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type ProfileReceipts
@@ -130,10 +130,10 @@ A physical profile, described.
 
 The SHA-256 digests of the physical profile data read.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` native_cards_sha256 ` | ` string ` | Yes |  |
-| ` profiles_sha256 ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` native_cards_sha256 ` | ` string ` | Yes |  |  |
+| ` profiles_sha256 ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type ProfileSummary
@@ -142,14 +142,14 @@ The SHA-256 digests of the physical profile data read.
 
 A physical profile, as a page lists it: a reference material's measured properties to choose from. It is never assigned to a body by itself.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | ` string ` | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes | Its designation. |
-| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` property_count ` | ` integer ` | Yes | How many properties it gives. minimum: ` 0 `; format: ` "uint" ` |
-| ` source_status ` | ` string ` | Yes | Always \`reference\_selection\_required\`: someone has to choose it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | ` string ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | Its designation. |  |
+| ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |  |
+| ` property_count ` | ` integer ` | Yes | How many properties it gives. | minimum: ` 0 `; format: ` "uint" ` |
+| ` source_status ` | ` string ` | Yes | Always \`reference\_selection\_required\`: someone has to choose it. |  |
 
 
 ### Exact Output JSON Schema

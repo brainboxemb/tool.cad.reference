@@ -14,9 +14,9 @@
 
 Read a library surface's original base-colour map, as PNG bytes checked against their recorded hash. This is the source picture, not a render of the material. It needs a build with the bundled render library.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes | The surface's id: \`SURF-\` and its number, as \`render.library.list\` gives it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | The surface's id: \`SURF-\` and its number, as \`render.library.list\` gives it. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,15 +46,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.preview\` returns: a surface's original base-colour map.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` array ` of (` integer `) | Yes | The PNG file's bytes, each 0 to 255. |
-| ` document_changed ` | ` boolean ` | Yes | Always false. |
-| ` fidelity ` | ` string ` | Yes | Always \`authored\_base\_color\_source\_map\_not\_a\_render\`: the source picture, not a render. |
-| ` id ` | ` string ` | Yes | The surface's id. |
-| ` mime ` | ` string ` | Yes | Always \`image/png\`. |
-| ` sha256 ` | ` string ` | Yes | The picture's SHA-256, in hex. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` array ` of (` integer `) | Yes | The PNG file's bytes, each 0 to 255. |  |
+| ` document_changed ` | ` boolean ` | Yes | Always false. |  |
+| ` fidelity ` | ` string ` | Yes | Always \`authored\_base\_color\_source\_map\_not\_a\_render\`: the source picture, not a render. |  |
+| ` id ` | ` string ` | Yes | The surface's id. |  |
+| ` mime ` | ` string ` | Yes | Always \`image/png\`. |  |
+| ` sha256 ` | ` string ` | Yes | The picture's SHA-256, in hex. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bytes `

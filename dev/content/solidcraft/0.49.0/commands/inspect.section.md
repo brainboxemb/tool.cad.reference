@@ -14,20 +14,20 @@ Section Analysis
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add the plane to the section instead of replacing it (at most 6 planes). |
-| ` at ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | World coordinate on a named plane's normal axis; mutually exclusive with offset. |
-| ` clear ` | ` boolean \| null ` | No |  |
-| ` flip ` | ` boolean \| null ` | No |  |
-| ` folder ` | ` boolean \| null ` | No | The Analysis folder's eye: false hides the planes on show until true brings them back. |
-| ` hatch ` | ` boolean \| null ` | No |  |
-| ` hide ` | [` PlaneIds `](#input-json-schema-type-planeids) \| ` null ` | No | Hide planes (by id): they stay in the section and cut nothing. |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Signed distance against the original plane normal (positive cuts more away), in design units or an expression. |
-| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | Required unless clearing. XY/XZ/YZ, construction name/id, or \{origin?,normal\}. |
-| ` remove ` | ` integer \| null ` | No | Take this plane (by id) out of the section. minimum: ` 0 `; format: ` "uint64" ` |
-| ` replace ` | ` integer \| null ` | No | Move this plane (by id) to \`plane\`, keeping the others. minimum: ` 0 `; format: ` "uint64" ` |
-| ` show ` | [` PlaneIds `](#input-json-schema-type-planeids) \| ` null ` | No | Show hidden planes (by id) again. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` boolean \| null ` | No | Add the plane to the section instead of replacing it (at most 6 planes). |  |
+| ` at ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | World coordinate on a named plane's normal axis; mutually exclusive with offset. |  |
+| ` clear ` | ` boolean \| null ` | No |  |  |
+| ` flip ` | ` boolean \| null ` | No |  |  |
+| ` folder ` | ` boolean \| null ` | No | The Analysis folder's eye: false hides the planes on show until true brings them back. |  |
+| ` hatch ` | ` boolean \| null ` | No |  |  |
+| ` hide ` | [` PlaneIds `](#input-json-schema-type-planeids) \| ` null ` | No | Hide planes (by id): they stay in the section and cut nothing. |  |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Signed distance against the original plane normal (positive cuts more away), in design units or an expression. |  |
+| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | Required unless clearing. XY/XZ/YZ, construction name/id, or \{origin?,normal\}. |  |
+| ` remove ` | ` integer \| null ` | No | Take this plane (by id) out of the section. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` replace ` | ` integer \| null ` | No | Move this plane (by id) to \`plane\`, keeping the others. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` show ` | [` PlaneIds `](#input-json-schema-type-planeids) \| ` null ` | No | Show hidden planes (by id) again. |  |
 
 
 ### Structure: ` at `
@@ -343,13 +343,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` folder ` | ` array \| null ` | Yes | While the Analysis folder is hidden: the ids that come back with it. |
-| ` planes ` | ` array ` of ([` SectionPlaneState `](#output-json-schema-type-sectionplanestate)) | Yes | Every plane of the section, by id. |
-| ` section ` | [` Section `](#output-json-schema-type-section) \| ` null ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` folder ` | ` array \| null ` | Yes | While the Analysis folder is hidden: the ids that come back with it. |  |
+| ` planes ` | ` array ` of ([` SectionPlaneState `](#output-json-schema-type-sectionplanestate)) | Yes | Every plane of the section, by id. |  |
+| ` section ` | [` Section `](#output-json-schema-type-section) \| ` null ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` folder `
@@ -377,15 +377,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` hatch ` | ` boolean ` | Yes |  |
-| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` at ` | ` number \| null ` | No | format: ` "double" ` |
-| ` axis ` | ` string \| null ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` hatch ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` normal ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` number \| null ` | No |  | format: ` "double" ` |
+| ` axis ` | ` string \| null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SectionPlaneState
@@ -394,13 +394,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` hidden ` | ` boolean ` | Yes |  |
-| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` hidden ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` normal ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

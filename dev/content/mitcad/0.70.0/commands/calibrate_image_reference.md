@@ -20,13 +20,13 @@ Image references
 
 Scales an image reference so that two points or two pixels lie a distance apart. Result: scale (a pixel's new size, mm). Its reference: model\_reference \{"command": "calibrate\_image\_reference"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "calibrate_image_reference" ` | Yes |  |
-| ` distance ` | ` number ` | Yes | Their distance, mm; exclusiveMinimum: ` 0 ` |
-| ` name ` | ` string ` | Yes | The image reference by its name (Image1); minLength: ` 1 ` |
-| ` pixels ` | ` array ` of (` array ` of (` number `)) | No | Instead of points: two pixels \[u, v\]; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` points ` | ` array ` of (` array ` of (` number `)) | No | Instead of pixels: two design points; minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "calibrate_image_reference" ` | Yes |  |  |
+| ` distance ` | ` number ` | Yes | Their distance, mm | exclusiveMinimum: ` 0 ` |
+| ` name ` | ` string ` | Yes | The image reference by its name (Image1) | minLength: ` 1 ` |
+| ` pixels ` | ` array ` of (` array ` of (` number `)) | No | Instead of points: two pixels \[u, v\] | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` points ` | ` array ` of (` array ` of (` number `)) | No | Instead of pixels: two design points | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` pixels `

@@ -14,9 +14,9 @@
 
 Delete a named view. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to delete, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to delete, by name. |  |
 
 
 ### Referenced types
@@ -61,11 +61,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` string ` | Yes | The name of the view that is gone. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` string ` | Yes | The name of the view that is gone. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

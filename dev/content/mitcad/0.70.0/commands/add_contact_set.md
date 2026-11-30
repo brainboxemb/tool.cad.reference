@@ -20,12 +20,12 @@ Motion studies and contact sets
 
 Adds a contact set: occurrences whose bodies stop each other's motion. Result: name. Its reference: model\_reference \{"command": "add\_contact\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_contact_set" ` | Yes |  |
-| ` occurrences ` | ` array ` of (` string `) | Yes | Its occurrences (paths of uids or names) |
-| ` name ` | ` string ` | No | Its name, unique; default the next Contact Set \<n\> |
-| ` suppressed ` | ` boolean ` | No | Suppressed; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_contact_set" ` | Yes |  |  |
+| ` occurrences ` | ` array ` of (` string `) | Yes | Its occurrences (paths of uids or names) |  |
+| ` name ` | ` string ` | No | Its name, unique; default the next Contact Set \<n\> |  |
+| ` suppressed ` | ` boolean ` | No | Suppressed | default: ` false ` |
 
 
 ### Structure: ` occurrences `

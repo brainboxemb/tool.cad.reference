@@ -20,22 +20,22 @@ Sheet process profiles \> Standard boxes
 
 Makes a board box of a standard style from its options: board rules, its blank and creases as sketches, a Face and a Fold at every crease, and its Flat Pattern, in one undo step (mitcad#1939). Result: rules, outline, creases, face, body, folds, component. Its reference: model\_reference \{"command": "add\_standard\_box"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_standard_box" ` | Yes |  |
-| ` height ` | ` number ` | Yes | Inside height, mm |
-| ` length ` | ` number ` | Yes | Inside length, mm |
-| ` style ` | ` string ` | Yes | fefco\_0201 (a slotted box) or ecma\_a20 (a reverse tuck end carton); enum: ` ["fefco_0201", "ecma_a20"] ` |
-| ` width ` | ` number ` | Yes | Inside width, mm |
-| ` board ` | ` string ` | No | A board of the board profile (the sheet\_process query's boards): its thickness, flute and crease deduction |
-| ` component ` | ` boolean ` | No | In a new component of its own, activated: a part to save into a library; default: ` false ` |
-| ` deduction ` | ` number ` | No | The measured deduction of a 90 degree crease, mm |
-| ` flute ` | ` string ` | No | The board's flute |
-| ` folded ` | ` boolean ` | No | Folded; false: the flat blank with its creases; default: ` true ` |
-| ` glue_flap ` | ` number ` | No | The glue flap's width, mm; 30 when left out |
-| ` radius ` | ` number ` | No | The creases' inside radius, mm; an eighth of the thickness when left out |
-| ` thickness ` | ` number ` | No | The board's thickness, mm (needed without a board) |
-| ` tuck ` | ` number ` | No | A tuck end's tuck depth, mm |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_standard_box" ` | Yes |  |  |
+| ` height ` | ` number ` | Yes | Inside height, mm |  |
+| ` length ` | ` number ` | Yes | Inside length, mm |  |
+| ` style ` | ` string ` | Yes | fefco\_0201 (a slotted box) or ecma\_a20 (a reverse tuck end carton) | enum: ` ["fefco_0201", "ecma_a20"] ` |
+| ` width ` | ` number ` | Yes | Inside width, mm |  |
+| ` board ` | ` string ` | No | A board of the board profile (the sheet\_process query's boards): its thickness, flute and crease deduction |  |
+| ` component ` | ` boolean ` | No | In a new component of its own, activated: a part to save into a library | default: ` false ` |
+| ` deduction ` | ` number ` | No | The measured deduction of a 90 degree crease, mm |  |
+| ` flute ` | ` string ` | No | The board's flute |  |
+| ` folded ` | ` boolean ` | No | Folded; false: the flat blank with its creases | default: ` true ` |
+| ` glue_flap ` | ` number ` | No | The glue flap's width, mm; 30 when left out |  |
+| ` radius ` | ` number ` | No | The creases' inside radius, mm; an eighth of the thickness when left out |  |
+| ` thickness ` | ` number ` | No | The board's thickness, mm (needed without a board) |  |
+| ` tuck ` | ` number ` | No | A tuck end's tuck depth, mm |  |
 
 
 ### Upstream examples (not replay-verified)

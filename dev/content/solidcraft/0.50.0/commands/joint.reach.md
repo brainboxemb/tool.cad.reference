@@ -14,17 +14,17 @@
 
 Move an occurrence's point to a place in the world by changing the values of the joints on its chain, from where they are to the nearest pose within their limits, through motion links and keeping closed loops closed as joint.drive does. With contact sets on, the joints stop where two parts of a set would pass into each other (\`stopped\_by\_contact\`). With \`z\` the occurrence's axis is turned to point that way too. Reaches as far as it can: the reply says how close it got and what stopped it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | The occurrence to move, by id or name. |
-| ` point ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | Yes | Where its point goes, in world coordinates (mm). |
-| ` at ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | No | The occurrence's point, in the world where it is now (mm). Default: the centre of the box around its bodies. |
-| ` axis ` | [` WorldDirection `](#input-json-schema-type-worlddirection) | No | The occurrence's axis, a direction in the world now, that \`z\` is the way it points. Default: its own z. Goes with \`z\`: refused without it. |
-| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false. default: ` null ` |
-| ` from ` | [` ReachStarts `](#input-json-schema-type-reachstarts) | No | The values some joints start from instead of the design's (at most 1000): the pose the last frame of a drag showed, so the one reach that applies the drag ends where the view showed it. With contact sets on, refused unless every value is already the design's, as the move to it would not be checked for contact. Default: every joint starts where the design has it. |
-| ` joints ` | [` JointKeyList `](#input-json-schema-type-jointkeylist) | No | Only these joints move toward the point, each by id or name (at most 1000); the other joints of a closed loop they are in follow. Default: every joint on its chain. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
-| ` z ` | [` WorldDirection `](#input-json-schema-type-worlddirection) | No | The way the occurrence's axis then points, a direction in the world. Without \`z\` the occurrence is not turned, only moved. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | The occurrence to move, by id or name. |  |
+| ` point ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | Yes | Where its point goes, in world coordinates (mm). |  |
+| ` at ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | No | The occurrence's point, in the world where it is now (mm). Default: the centre of the box around its bodies. |  |
+| ` axis ` | [` WorldDirection `](#input-json-schema-type-worlddirection) | No | The occurrence's axis, a direction in the world now, that \`z\` is the way it points. Default: its own z. Goes with \`z\`: refused without it. |  |
+| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false. | default: ` null ` |
+| ` from ` | [` ReachStarts `](#input-json-schema-type-reachstarts) | No | The values some joints start from instead of the design's (at most 1000): the pose the last frame of a drag showed, so the one reach that applies the drag ends where the view showed it. With contact sets on, refused unless every value is already the design's, as the move to it would not be checked for contact. Default: every joint starts where the design has it. |  |
+| ` joints ` | [` JointKeyList `](#input-json-schema-type-jointkeylist) | No | Only these joints move toward the point, each by id or name (at most 1000); the other joints of a closed loop they are in follow. Default: every joint on its chain. |  |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` z ` | [` WorldDirection `](#input-json-schema-type-worlddirection) | No | The way the occurrence's axis then points, a direction in the world. Without \`z\` the occurrence is not turned, only moved. |  |
 
 
 ### Referenced types
@@ -274,26 +274,26 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.reach\` returns: the solve, then how close the occurrence's point got.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` error_mm ` | ` number ` | Yes | How far that is from the target, in mm. format: ` "double" ` |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
-| ` occurrence ` | ` string ` | Yes | The occurrence moved, by name. |
-| ` point ` | ` array ` of (` number `) | Yes | Where its point is now, in world coordinates (mm). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` reached ` | ` boolean ` | Yes | Whether the point (and the axis, with \`z\`) is at the target, within tolerance. |
-| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | With contact sets on: the pair of a set that stopped it where they touch, as \`joint.drive\` says; \`null\` when none. |
-| ` stopped_by_limit ` | ` array \| null ` | Yes | The limits it rests on short of the point; \`null\` when none. |
-| ` stopped_by_loop ` | [` ReachLoopStop `](#output-json-schema-type-reachloopstop) \| ` null ` | Yes | The closed loop that stopped it (its chain alone gets closer); \`null\` when none. |
-| ` values ` | ` array ` of ([` ReachedJoint `](#output-json-schema-type-reachedjoint)) | Yes | The joints that moved, with their values now. |
-| ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` error_deg ` | ` number \| null ` | No | With \`z\`: how far the axis points from where it was asked to, in degrees. Left out without. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` reason ` | ` string \| null ` | No | Why nothing can move. Left out when the reach worked. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` error_mm ` | ` number ` | Yes | How far that is from the target, in mm. | format: ` "double" ` |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence moved, by name. |  |
+| ` point ` | ` array ` of (` number `) | Yes | Where its point is now, in world coordinates (mm). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` reached ` | ` boolean ` | Yes | Whether the point (and the axis, with \`z\`) is at the target, within tolerance. |  |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | With contact sets on: the pair of a set that stopped it where they touch, as \`joint.drive\` says; \`null\` when none. |  |
+| ` stopped_by_limit ` | ` array \| null ` | Yes | The limits it rests on short of the point; \`null\` when none. |  |
+| ` stopped_by_loop ` | [` ReachLoopStop `](#output-json-schema-type-reachloopstop) \| ` null ` | Yes | The closed loop that stopped it (its chain alone gets closer); \`null\` when none. |  |
+| ` values ` | ` array ` of ([` ReachedJoint `](#output-json-schema-type-reachedjoint)) | Yes | The joints that moved, with their values now. |  |
+| ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` error_deg ` | ` number \| null ` | No | With \`z\`: how far the axis points from where it was asked to, in degrees. Left out without. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` reason ` | ` string \| null ` | No | Why nothing can move. Left out when the reach worked. |  |
 
 
 ### Structure: ` conflicts `
@@ -346,12 +346,12 @@ What \`joint.reach\` returns: the solve, then how close the occurrence's point g
 
 Where contact stopped a drive.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | One of the bodies that touch. |
-| ` b ` | ` string ` | Yes | The other. |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | One of the bodies that touch. |  |
+| ` b ` | ` string ` | Yes | The other. |  |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JointProblem
@@ -360,12 +360,12 @@ Where contact stopped a drive.
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LimitSide
@@ -383,12 +383,12 @@ Which limit of a value a reach rests on.
 
 A limit a reach came to rest on, short of the point.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` string ` | Yes | The joint, by name. |
-| ` limit ` | [` LimitSide `](#output-json-schema-type-limitside) | Yes | Which limit. |
-| ` value ` | ` string \| null ` | Yes | The coordinate that rests on its limit (angle, distance, …), by name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` string ` | Yes | The joint, by name. |  |
+| ` limit ` | [` LimitSide `](#output-json-schema-type-limitside) | Yes | Which limit. |  |
+| ` value ` | ` string \| null ` | Yes | The coordinate that rests on its limit (angle, distance, …), by name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NamedValue
@@ -397,14 +397,14 @@ A limit a reach came to rest on, short of the point.
 
 One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dynamics ` | [` ValueDynamics `](#output-json-schema-type-valuedynamics) \| ` null ` | Yes | What a simulator reads for it (\`joint.dynamics\`), or \`null\` for none saved. |
-| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |
-| ` value ` | ` number ` | Yes | Its value, in \`unit\`. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dynamics ` | [` ValueDynamics `](#output-json-schema-type-valuedynamics) \| ` null ` | Yes | What a simulator reads for it (\`joint.dynamics\`), or \`null\` for none saved. |  |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |  |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |  |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -413,11 +413,11 @@ One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ReachLoopStop
@@ -426,10 +426,10 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 The closed loop that stopped a reach.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` string ` | Yes | The joint that closes the loop, by name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` string ` | Yes | The joint that closes the loop, by name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ReachedJoint
@@ -438,12 +438,12 @@ The closed loop that stopped a reach.
 
 A joint a reach moved.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values now, as joint.list gives them. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values now, as joint.list gives them. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ValueDynamics
@@ -452,13 +452,13 @@ A joint a reach moved.
 
 A joint value's saved dynamics, in SI (\`joint.dynamics\`); each \`null\` when not set.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` damping ` | ` number \| null ` | Yes | Damping, in N s/m or N m s/rad. format: ` "double" ` |
-| ` effort ` | ` number \| null ` | Yes | The most force or torque, in N or N m. format: ` "double" ` |
-| ` friction ` | ` number \| null ` | Yes | Friction, in N or N m. format: ` "double" ` |
-| ` velocity ` | ` number \| null ` | Yes | The highest speed, in m/s or rad/s. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` damping ` | ` number \| null ` | Yes | Damping, in N s/m or N m s/rad. | format: ` "double" ` |
+| ` effort ` | ` number \| null ` | Yes | The most force or torque, in N or N m. | format: ` "double" ` |
+| ` friction ` | ` number \| null ` | Yes | Friction, in N or N m. | format: ` "double" ` |
+| ` velocity ` | ` number \| null ` | Yes | The highest speed, in m/s or rad/s. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ValueUnit

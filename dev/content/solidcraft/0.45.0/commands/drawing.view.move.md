@@ -14,11 +14,11 @@
 
 What \`drawing.view.move\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` to_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where its centre is dragged to, in paper millimetres from the sheet's lower-left corner. |
-| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
-| ` break_alignment ` | ` boolean ` | No | A view lined up with its parent stays on its line unless this is true, and is then placed apart. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` to_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where its centre is dragged to, in paper millimetres from the sheet's lower-left corner. |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
+| ` break_alignment ` | ` boolean ` | No | A view lined up with its parent stays on its line unless this is true, and is then placed apart. | default: ` false ` |
 
 
 ### Referenced types
@@ -119,14 +119,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.view.move\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` centre_mm ` | ` array ` of (` number `) | Yes | Where its centre sits now. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` followers ` | ` array ` of (` string `) | Yes | The views lined up with it that went with it. |
-| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | Yes | Those of them, and it, now outside the sheet's drawing space. |
-| ` place ` | [` PlaceParam `](#output-json-schema-type-placeparam) | Yes | Its place now. |
-| ` view ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` centre_mm ` | ` array ` of (` number `) | Yes | Where its centre sits now. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` followers ` | ` array ` of (` string `) | Yes | The views lined up with it that went with it. |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | Yes | Those of them, and it, now outside the sheet's drawing space. |  |
+| ` place ` | [` PlaceParam `](#output-json-schema-type-placeparam) | Yes | Its place now. |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` centre_mm `
@@ -153,10 +153,10 @@ What \`drawing.view.move\` returns.
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult
@@ -165,11 +165,11 @@ A box on the sheet, in paper millimetres.
 
 A view whose boundary leaves its sheet's drawing space, and where it sits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |  |
 
 
 #### Output JSON Schema type PlaceParam

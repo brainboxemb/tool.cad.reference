@@ -14,13 +14,13 @@
 
 Make a group in a Browser folder, of the items given or empty. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | No | The folder: bodies, sketches or construction. Needed unless \`parent\` gives it. |
-| ` items ` | [` GroupedItems `](#input-json-schema-type-groupeditems) | No | The items to put in it, by key; they leave the other groups they were in. |
-| ` name ` | [` GroupName `](#input-json-schema-type-groupname) \| ` null ` | No | The group's name, at most 128 bytes. Default: "Group" and the next number in the folder. |
-| ` parent ` | [` GroupId `](#input-json-schema-type-groupid) \| ` null ` | No | The group the new one nests in, which gives it its component and folder (at most 8 levels). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | No | The folder: bodies, sketches or construction. Needed unless \`parent\` gives it. |  |
+| ` items ` | [` GroupedItems `](#input-json-schema-type-groupeditems) | No | The items to put in it, by key; they leave the other groups they were in. |  |
+| ` name ` | [` GroupName `](#input-json-schema-type-groupname) \| ` null ` | No | The group's name, at most 128 bytes. Default: "Group" and the next number in the folder. |  |
+| ` parent ` | [` GroupId `](#input-json-schema-type-groupid) \| ` null ` | No | The group the new one nests in, which gives it its component and folder (at most 8 levels). |  |
 
 
 ### Structure: ` name `
@@ -155,12 +155,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.group\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The new group's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` parent ` | ` integer \| null ` | Yes | The group it is in, or \`null\` at the folder's top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` integer ` | Yes | The new group's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` parent ` | ` integer \| null ` | Yes | The group it is in, or \`null\` at the folder's top level. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

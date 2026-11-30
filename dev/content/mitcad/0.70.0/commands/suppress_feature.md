@@ -20,12 +20,12 @@ Commands \> Timeline and parameters
 
 Suppresses a feature, takes the suppression away, or makes it follow a condition. Its reference: model\_reference \{"command": "suppress\_feature"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "suppress_feature" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` expression ` | ` string ` | No | Instead of suppressed: a condition the suppression follows (Holes = 'No'); "" removes it |
-| ` suppressed ` | ` boolean ` | No | true suppresses, false takes the suppression away; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "suppress_feature" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` expression ` | ` string ` | No | Instead of suppressed: a condition the suppression follows (Holes = 'No'); "" removes it |  |
+| ` suppressed ` | ` boolean ` | No | true suppresses, false takes the suppression away | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

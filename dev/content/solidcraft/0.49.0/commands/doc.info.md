@@ -33,15 +33,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`doc.info\` returns. In a plugin run: the design the run started on, as it was before the run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` disk ` | [` DiskStamp `](#output-json-schema-type-diskstamp) \| ` null ` | Yes | The file's size and time when the design was opened or last saved; null without a file, in the browser, or when they could not be read then. |
-| ` document_id ` | ` string ` | Yes | This open design's id, as \`document.revision\` gives it. |
-| ` path ` | ` string \| null ` | Yes | The design's file; null until it is first saved. |
-| ` read_only ` | ` boolean ` | Yes | Opened read-only: a save to its own file is refused. |
-| ` unsaved ` | ` boolean ` | Yes | It has changes its file does not hold (as \`document.inspect\`'s \`dirty\`). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` disk ` | [` DiskStamp `](#output-json-schema-type-diskstamp) \| ` null ` | Yes | The file's size and time when the design was opened or last saved; null without a file, in the browser, or when they could not be read then. |  |
+| ` document_id ` | ` string ` | Yes | This open design's id, as \`document.revision\` gives it. |  |
+| ` path ` | ` string \| null ` | Yes | The design's file; null until it is first saved. |  |
+| ` read_only ` | ` boolean ` | Yes | Opened read-only: a save to its own file is refused. |  |
+| ` unsaved ` | ` boolean ` | Yes | It has changes its file does not hold (as \`document.inspect\`'s \`dirty\`). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` disk `
@@ -61,11 +61,11 @@ What \`doc.info\` returns. In a plugin run: the design the run started on, as it
 
 A design file's size and time when the design was opened from it or last saved to it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` len ` | ` integer ` | Yes | The file's size in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` modified_ns ` | ` string \| null ` | Yes | Its modification time in nanoseconds since the Unix epoch, as a decimal string (larger than a JSON number holds exactly); null where the file system keeps no time. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` len ` | ` integer ` | Yes | The file's size in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` modified_ns ` | ` string \| null ` | Yes | Its modification time in nanoseconds since the Unix epoch, as a decimal string (larger than a JSON number holds exactly); null where the file system keeps no time. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

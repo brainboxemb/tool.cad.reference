@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Makes curves construction curves or ordinary ones. Its reference: model\_reference \{"command": "sketch3d.set\_construction"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.set_construction" ` | Yes |  |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves (c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` construction ` | ` boolean ` | No | Construction; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.set_construction" ` | Yes |  |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves (c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` construction ` | ` boolean ` | No | Construction | default: ` true ` |
 
 
 ### Structure: ` curves `

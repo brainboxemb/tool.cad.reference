@@ -14,24 +14,24 @@
 
 Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (\`from\`, \`to\`), a planar face picked by a point on it (\`from\_face\`, \`to\_face\`), a plane (\`from\_plane\`, \`to\_plane\`) or a frame (\`from\_frame\`, \`to\_frame\`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side's face against the second's, or with \`flip\` side by side); a point onto a plane moves along the plane's normal. \`axes\` keeps the move to some world axes and only goes with two points. Align makes no body, so \`body\_name\` and \`body\_names\` do nothing here (as for Remove), and \`participants\` changes nothing in the result.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies to move, by name: one, or a list of 1 to 10 000. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | A turn about the target's direction (a face's normal, a plane's normal or a frame's z) after the move, in degrees or an expression. Needs a face, a plane or a frame as the target. Default: none. |
-| ` axes ` | [` AlignAxes `](#input-json-schema-type-alignaxes) | No | Which world axes the offset moves along, with a point on each side: \[x, y, z\] booleans, at least one true. Default: all three. Refused with a face, plane or frame. |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` flip ` | ` boolean \| null ` | No | With faces, planes or frames: true turns the bodies so that the two normals point the same way, instead of facing each other. Default: false. default: ` null ` |
-| ` from ` | [` AlignPoint `](#input-json-schema-type-alignpoint) | No | Where the move starts, on the bodies. Not read when \`from\_face\` is a point; not with \`from\_plane\` or \`from\_frame\` (the handler refuses both). |
-| ` from_face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar face of the bodies to start from: the bodies turn so that the face meets the target's. When it is a point, \`from\` is not read. Not with \`from\_plane\` or \`from\_frame\`. |
-| ` from_frame ` | [` AlignFrame `](#input-json-schema-type-alignframe) | No | A frame to start from, in place of the point, face or plane; the bodies turn so that it meets the target. Not with \`from\`, \`from\_face\` or \`from\_plane\`. |
-| ` from_plane ` | [` Plane `](#input-json-schema-type-plane) | No | A plane to start from, kept as a plane so the bodies follow it when it moves; the bodies turn so that it meets the target. Not with \`from\`, \`from\_face\` or \`from\_frame\`. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` to ` | [` AlignPoint `](#input-json-schema-type-alignpoint) | No | Where the bodies go. Not read when \`to\_face\` is a point; not with \`to\_plane\` or \`to\_frame\`. |
-| ` to_face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar face to go to. When it is a point, \`to\` is not read. Not with \`to\_plane\` or \`to\_frame\`. |
-| ` to_frame ` | [` AlignFrame `](#input-json-schema-type-alignframe) | No | A frame to go to, in place of the point, face or plane. It must not be on a body that moves. Not with \`to\`, \`to\_face\` or \`to\_plane\`. |
-| ` to_plane ` | [` Plane `](#input-json-schema-type-plane) | No | A plane to go to, which may move later (the bodies follow); a point or a face goes onto it along its normal. Not with \`to\`, \`to\_face\` or \`to\_frame\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies to move, by name: one, or a list of 1 to 10 000. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | A turn about the target's direction (a face's normal, a plane's normal or a frame's z) after the move, in degrees or an expression. Needs a face, a plane or a frame as the target. Default: none. |  |
+| ` axes ` | [` AlignAxes `](#input-json-schema-type-alignaxes) | No | Which world axes the offset moves along, with a point on each side: \[x, y, z\] booleans, at least one true. Default: all three. Refused with a face, plane or frame. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` flip ` | ` boolean \| null ` | No | With faces, planes or frames: true turns the bodies so that the two normals point the same way, instead of facing each other. Default: false. | default: ` null ` |
+| ` from ` | [` AlignPoint `](#input-json-schema-type-alignpoint) | No | Where the move starts, on the bodies. Not read when \`from\_face\` is a point; not with \`from\_plane\` or \`from\_frame\` (the handler refuses both). |  |
+| ` from_face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar face of the bodies to start from: the bodies turn so that the face meets the target's. When it is a point, \`from\` is not read. Not with \`from\_plane\` or \`from\_frame\`. |  |
+| ` from_frame ` | [` AlignFrame `](#input-json-schema-type-alignframe) | No | A frame to start from, in place of the point, face or plane; the bodies turn so that it meets the target. Not with \`from\`, \`from\_face\` or \`from\_plane\`. |  |
+| ` from_plane ` | [` Plane `](#input-json-schema-type-plane) | No | A plane to start from, kept as a plane so the bodies follow it when it moves; the bodies turn so that it meets the target. Not with \`from\`, \`from\_face\` or \`from\_frame\`. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` to ` | [` AlignPoint `](#input-json-schema-type-alignpoint) | No | Where the bodies go. Not read when \`to\_face\` is a point; not with \`to\_plane\` or \`to\_frame\`. |  |
+| ` to_face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar face to go to. When it is a point, \`to\` is not read. Not with \`to\_plane\` or \`to\_frame\`. |  |
+| ` to_frame ` | [` AlignFrame `](#input-json-schema-type-alignframe) | No | A frame to go to, in place of the point, face or plane. It must not be on a body that moves. Not with \`to\`, \`to\_face\` or \`to\_plane\`. |  |
+| ` to_plane ` | [` Plane `](#input-json-schema-type-plane) | No | A plane to go to, which may move later (the bodies follow); a point or a face goes onto it along its normal. Not with \`to\`, \`to\_face\` or \`to\_frame\`. |  |
 
 
 ### Structure: ` angle `
@@ -1141,18 +1141,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -1188,11 +1188,11 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -1201,11 +1201,11 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 ### Exact Output JSON Schema

@@ -20,28 +20,28 @@ Annotations
 
 Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model\_reference \{"command": "add\_annotation"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` object ` | Yes | The first pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |
-| ` cmd ` | ` "add_annotation" ` | Yes |  |
-| ` at ` | ` array ` of (` number `) | No | A note's, datum's or frame's point as picked, in the pick's own coordinates; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` b ` | ` object ` | No | The second pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |
-| ` color ` | ` string ` | No | #rrggbb, or auto (the automatic colour) |
-| ` format ` | ` object ` | No | A dimension's format |
-| ` frame ` | ` object ` | No | A feature control frame's geometric tolerance (ISO 1101) |
-| ` group ` | ` string ` | No | A group's name (Manufacturing) |
-| ` kind ` | ` string ` | No | What it is; left out: what the picks give first, note when a text is given; enum: ` ["distance", "angle", "offset", "axis_distance", "center_distance", "radius", "diameter", "note", "datum", "frame", "hole_callout", "material", "process_note"] ` |
-| ` letter ` | ` string ` | No | A datum label's letter; default the next free one |
-| ` line_offset ` | ` number ` | No | A length's dimension line from its ends, mm, signed; an angle's arc radius; left out: placed automatically |
-| ` name ` | ` string ` | No | Its name; default the next free \<Kind\>\<n\> |
-| ` on ` | ` string ` | No | A frame: the dimension (its name) it stands under instead of a leader |
-| ` plane ` | ` object ` | No | The plane it lies in: \{"normal": \[x, y, z\]\} (with "x", the direction a note's or a diameter's text runs along), directions in the first pick's own coordinates; or \{"pick": \<pick\>\}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks |
-| ` preview ` | ` boolean ` | No | Only what it would add, nothing stored; default: ` false ` |
-| ` text ` | ` string ` | No | A note's text, lines split at \\n |
-| ` text_offset ` | ` array ` of (` number `) | No | \[along, across\], mm in its plane: the text from its default place (a note's from its arrow's point); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` tolerance ` | ` object ` | No | A dimension's tolerance, mm for lengths and degrees for angles: \{"type": "symmetric", "value"\}, \{"type": "deviations" or "limits", "upper", "lower"\}, or \{"type": "fit", "code" (ISO 286, H7, g6), "deviations"\} |
-| ` view ` | ` object ` | No | The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used) |
-| ` visible ` | ` boolean ` | No | Shown; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` object ` | Yes | The first pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |  |
+| ` cmd ` | ` "add_annotation" ` | Yes |  |  |
+| ` at ` | ` array ` of (` number `) | No | A note's, datum's or frame's point as picked, in the pick's own coordinates | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` b ` | ` object ` | No | The second pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |  |
+| ` color ` | ` string ` | No | #rrggbb, or auto (the automatic colour) |  |
+| ` format ` | ` object ` | No | A dimension's format |  |
+| ` frame ` | ` object ` | No | A feature control frame's geometric tolerance (ISO 1101) |  |
+| ` group ` | ` string ` | No | A group's name (Manufacturing) |  |
+| ` kind ` | ` string ` | No | What it is; left out: what the picks give first, note when a text is given | enum: ` ["distance", "angle", "offset", "axis_distance", "center_distance", "radius", "diameter", "note", "datum", "frame", "hole_callout", "material", "process_note"] ` |
+| ` letter ` | ` string ` | No | A datum label's letter; default the next free one |  |
+| ` line_offset ` | ` number ` | No | A length's dimension line from its ends, mm, signed; an angle's arc radius; left out: placed automatically |  |
+| ` name ` | ` string ` | No | Its name; default the next free \<Kind\>\<n\> |  |
+| ` on ` | ` string ` | No | A frame: the dimension (its name) it stands under instead of a leader |  |
+| ` plane ` | ` object ` | No | The plane it lies in: \{"normal": \[x, y, z\]\} (with "x", the direction a note's or a diameter's text runs along), directions in the first pick's own coordinates; or \{"pick": \<pick\>\}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks |  |
+| ` preview ` | ` boolean ` | No | Only what it would add, nothing stored | default: ` false ` |
+| ` text ` | ` string ` | No | A note's text, lines split at \\n |  |
+| ` text_offset ` | ` array ` of (` number `) | No | \[along, across\], mm in its plane: the text from its default place (a note's from its arrow's point) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` tolerance ` | ` object ` | No | A dimension's tolerance, mm for lengths and degrees for angles: \{"type": "symmetric", "value"\}, \{"type": "deviations" or "limits", "upper", "lower"\}, or \{"type": "fit", "code" (ISO 286, H7, g6), "deviations"\} |  |
+| ` view ` | ` object ` | No | The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used) |  |
+| ` visible ` | ` boolean ` | No | Shown | default: ` true ` |
 
 
 ### Structure: ` a `

@@ -14,10 +14,10 @@
 
 Change a render setup's fields, or make a new setup from the defaults with them; the fields left out keep their values. One undo step, none when nothing changes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The setup, by name: trimmed, at most 128 bytes, with no control characters. minLength: ` 1 `; maxLength: ` 128 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` set ` | ` object ` | Yes | The fields to change: at most 15 of the setup's fields, as \`render.settings.get\` gives them. \`job\`: \`null\` clears it, an object replaces it whole. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The setup, by name: trimmed, at most 128 bytes, with no control characters. | minLength: ` 1 `; maxLength: ` 128 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` set ` | ` object ` | Yes | The fields to change: at most 15 of the setup's fields, as \`render.settings.get\` gives them. \`job\`: \`null\` clears it, an object replaces it whole. |  |
 
 
 ### Structure: ` set `
@@ -92,12 +92,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.settings.set\` returns: the setup as saved.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` setup ` | ` object ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` setup ` | ` object ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

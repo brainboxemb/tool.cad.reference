@@ -14,9 +14,9 @@
 
 \`view.layout\`: the workspace layout, floating or compact. A display preference the app keeps; the design, the camera and the active tool are not changed, and it never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` LayoutMode `](#input-json-schema-type-layoutmode) | Yes | \`floating\` or \`compact\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` LayoutMode `](#input-json-schema-type-layoutmode) | Yes | \`floating\` or \`compact\`. |  |
 
 
 ### Referenced types
@@ -65,11 +65,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.layout\` returns: the layout asked for.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` LayoutMode `](#output-json-schema-type-layoutmode) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` LayoutMode `](#output-json-schema-type-layoutmode) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

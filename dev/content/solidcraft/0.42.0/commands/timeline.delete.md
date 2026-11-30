@@ -14,11 +14,11 @@
 
 Delete features, and the timeline folders given with their features, joints and nested folders, as one undo step. A sketch takes the features built on it with it, and a feature that owns a component takes the component's contents; later features that fail without a deleted one stay and are named in \`failing\`. Give at least one of \`feature\`, \`features\` and \`groups\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | One feature, by id or name. \`null\` is refused. |
-| ` features ` | [` FeatureKeys `](#input-json-schema-type-featurekeys) \| ` null ` | No | Features, by name or id: one name, or a list. \`null\` is read as absent. |
-| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Timeline folders, by id. Each goes with all its features, joints and nested folders. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | One feature, by id or name. \`null\` is refused. |  |
+| ` features ` | [` FeatureKeys `](#input-json-schema-type-featurekeys) \| ` null ` | No | Features, by name or id: one name, or a list. \`null\` is read as absent. |  |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Timeline folders, by id. Each goes with all its features, joints and nested folders. |  |
 
 
 ### Structure: ` features `
@@ -147,13 +147,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` array ` of (` integer `) | Yes | The features deleted, by id: those asked for, those that went with them and the features of the folders. |
-| ` failing ` | ` array \| null ` | No | Later features that worked before and fail now. Absent when there are none. |
-| ` groups ` | ` array \| null ` | No | The folders deleted, by id, nested ones included. Absent when there are none. |
-| ` joints ` | ` array \| null ` | No | The joints deleted with the folders, by id. Absent when there are none. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` array ` of (` integer `) | Yes | The features deleted, by id: those asked for, those that went with them and the features of the folders. |  |
+| ` failing ` | ` array \| null ` | No | Later features that worked before and fail now. Absent when there are none. |  |
+| ` groups ` | ` array \| null ` | No | The folders deleted, by id, nested ones included. Absent when there are none. |  |
+| ` joints ` | ` array \| null ` | No | The joints deleted with the folders, by id. Absent when there are none. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` deleted `
@@ -184,10 +184,10 @@ What \`timeline.delete\` returns.
 
 A feature that failed once something was deleted.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes | Why it fails. |
-| ` feature ` | ` string ` | Yes | The feature's name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it fails. |  |
+| ` feature ` | ` string ` | Yes | The feature's name. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,10 +14,10 @@
 
 What \`drawing.symbol.edit\` takes: the symbol, and what to change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` set ` | [` SymbolSet `](#input-json-schema-type-symbolset) | Yes |  |
-| ` symbol ` | [` DrawingSymbolId `](#input-json-schema-type-drawingsymbolid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` set ` | [` SymbolSet `](#input-json-schema-type-symbolset) | Yes |  |  |
+| ` symbol ` | [` DrawingSymbolId `](#input-json-schema-type-drawingsymbolid) | Yes |  |  |
 
 
 ### Referenced types
@@ -43,10 +43,10 @@ A symbol's pieces, in mm from its insertion point: \{stroke: \{path: \[segments\
 
 What \`drawing.symbol.edit\` changes, each only when given. The pieces are replaced whole.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | No |  |
-| ` pieces ` | [` DrawingSymbolPieces `](#input-json-schema-type-drawingsymbolpieces) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | No |  |  |
+| ` pieces ` | [` DrawingSymbolPieces `](#input-json-schema-type-drawingsymbolpieces) | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -105,11 +105,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.symbol.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
-| ` symbol ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |  |
+| ` symbol ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` changed `

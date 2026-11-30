@@ -14,17 +14,17 @@
 
 Draw a curve from formulas: x(t) and y(t) over a range of t, or y = f(x) over a range of x.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default false. default: ` null ` |
-| ` end ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable ends, as \`start\`. Required. |
-| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x): \`y\` is a formula of x and \`x\` is left out. Default false. default: ` null ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
-| ` start ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable starts: a number, an angle ("360 deg" is 2·pi) or a length (in the design's unit). Required. |
-| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) the curve may stray from its formulas. Default 0.01. |
-| ` variable_unit ` | [` EquationVariableUnit `](#input-json-schema-type-equationvariableunit) \| ` null ` | No | What the variable is in the formulas. Default "number". |
-| ` x ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | x(t), a formula of t. Leave it out with \`explicit: true\`. |
-| ` y ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | y(t), a formula of t; or f(x), a formula of x, with \`explicit: true\`. Required. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default false. | default: ` null ` |
+| ` end ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable ends, as \`start\`. Required. |  |
+| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x): \`y\` is a formula of x and \`x\` is left out. Default false. | default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
+| ` start ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable starts: a number, an angle ("360 deg" is 2·pi) or a length (in the design's unit). Required. |  |
+| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) the curve may stray from its formulas. Default 0.01. |  |
+| ` variable_unit ` | [` EquationVariableUnit `](#input-json-schema-type-equationvariableunit) \| ` null ` | No | What the variable is in the formulas. Default "number". |  |
+| ` x ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | x(t), a formula of t. Leave it out with \`explicit: true\`. |  |
+| ` y ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | y(t), a formula of t; or f(x), a formula of x, with \`explicit: true\`. Required. |  |
 
 
 ### Structure: ` end `
@@ -234,17 +234,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.equation\_curve\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |
-| ` curve ` | ` string ` | Yes | The new curve's id. |
-| ` curves ` | ` array ` of (` string `) | Yes | The new curve's id, as a list (as other drawing commands return it). |
-| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas. format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many points the spline goes through (a closed curve's start counted once). minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |  |
+| ` curve ` | ` string ` | Yes | The new curve's id. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The new curve's id, as a list (as other drawing commands return it). |  |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas. | format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points the spline goes through (a closed curve's start counted once). | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

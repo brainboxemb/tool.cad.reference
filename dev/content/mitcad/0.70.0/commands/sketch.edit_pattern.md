@@ -20,18 +20,18 @@ Sketch commands
 
 Changes a pattern; the copies follow. Its reference: model\_reference \{"command": "sketch.edit\_pattern"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.edit_pattern" ` | Yes |  |
-| ` pattern ` | ` string ` | Yes | The pattern (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle ` | ` number \| string ` | No | A circular pattern's angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | A circular pattern's centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` count ` | ` integer \| array ` | No | n, or \[n1, n2\] |
-| ` direction ` | ` array ` of (` number `) | No | A rectangular pattern's first direction; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` direction2 ` | ` array \| null ` | No | A rectangular pattern's second direction; null: a quarter turn from the first; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` entities ` | ` array ` of (` string `) | No | The originals |
-| ` spacing ` | ` array ` of (` number \| string `) | No | A rectangular pattern's spacing; minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.edit_pattern" ` | Yes |  |  |
+| ` pattern ` | ` string ` | Yes | The pattern (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle ` | ` number \| string ` | No | A circular pattern's angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | A circular pattern's centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` count ` | ` integer \| array ` | No | n, or \[n1, n2\] |  |
+| ` direction ` | ` array ` of (` number `) | No | A rectangular pattern's first direction | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` direction2 ` | ` array \| null ` | No | A rectangular pattern's second direction; null: a quarter turn from the first | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` entities ` | ` array ` of (` string `) | No | The originals |  |
+| ` spacing ` | ` array ` of (` number \| string `) | No | A rectangular pattern's spacing | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` center `

@@ -20,10 +20,10 @@ Center of Mass
 
 Shows or hides the Center of Mass marker. Its reference: model\_reference \{"command": "set\_center\_of\_mass\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_center_of_mass_visible" ` | Yes |  |
-| ` visible ` | ` boolean ` | Yes | Shown or hidden |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_center_of_mass_visible" ` | Yes |  |  |
+| ` visible ` | ` boolean ` | Yes | Shown or hidden |  |
 
 
 ### Upstream examples (not replay-verified)

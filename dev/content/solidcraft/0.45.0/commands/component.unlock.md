@@ -14,9 +14,9 @@
 
 Remove the rigid joints that hold a component's contents together (an imported assembly's rigid group), so its parts move and take joints one by one. Refused for the design and when nothing holds the contents together.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |  |
 
 
 ### Referenced types
@@ -64,12 +64,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.unlock\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` joints ` | ` array ` of (` integer `) | Yes | The rigid joints removed, by id (an import saved before rigid groups held its contents with these). |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` rigid_group ` | ` integer \| null ` | No | The rigid group removed, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` joints ` | ` array ` of (` integer `) | Yes | The rigid joints removed, by id (an import saved before rigid groups held its contents with these). |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` rigid_group ` | ` integer \| null ` | No | The rigid group removed, by id. | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Structure: ` joints `

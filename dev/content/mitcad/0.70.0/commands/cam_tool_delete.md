@@ -20,11 +20,11 @@ CAM: setups, operations and machines
 
 Deletes a tool from a machine's tool library. Its reference: model\_reference \{"command": "cam\_tool\_delete"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_tool_delete" ` | Yes |  |
-| ` machine ` | ` string ` | Yes | The machine's id; minLength: ` 1 ` |
-| ` number ` | ` integer ` | Yes | The tool's number; minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_tool_delete" ` | Yes |  |  |
+| ` machine ` | ` string ` | Yes | The machine's id | minLength: ` 1 ` |
+| ` number ` | ` integer ` | Yes | The tool's number | minimum: ` 0 ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,12 +20,12 @@ Sketch commands
 
 Makes a horizontal or vertical distance signed (b - a) or not; the point stays. Its reference: model\_reference \{"command": "sketch.set\_signed"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.set_signed" ` | Yes |  |
-| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` signed ` | ` boolean ` | No | Signed; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.set_signed" ` | Yes |  |  |
+| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` signed ` | ` boolean ` | No | Signed | default: ` true ` |
 
 
 ### Upstream examples (not replay-verified)

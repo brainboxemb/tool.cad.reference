@@ -14,10 +14,10 @@
 
 Remove a fit point spline's tangent handles: the curve runs through its fit points as if the handles had never been moved.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Referenced types
@@ -69,13 +69,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.spline.reset\_handles\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
-| ` removed ` | ` array ` of (` string `) | Yes | The removed handle point ids, in fit point order. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |  |
+| ` removed ` | ` array ` of (` string `) | Yes | The removed handle point ids, in fit point order. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,13 +20,13 @@ Gravity \> Commands
 
 Sets the design's direction of gravity, which Flex items hang toward: a vector, or a planar face or a plane (gravity pulls against its normal) or an axis (along it). An item that hangs goes on hanging toward the new direction. Result: as the gravity query (direction, source, source\_direction, hanging). model\_reference \{"section": "Gravity (mitcad#1713)"\}. Its reference: model\_reference \{"command": "gravity.set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "gravity.set" ` | Yes |  |
-| ` direction ` | ` array ` of (` number `) | No | The direction as \[x, y, z\], any length (not zero); not with geometry; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` geometry ` | ` string \| object ` | No | Instead of direction: a reference to a planar face, a plane (xy, xz, yz, a construction plane) or an axis (x, y, z, a construction axis, a straight edge, a sketch line) |
-| ` occurrence ` | ` string ` | No | With geometry: the occurrence path the geometry was picked at, from the root |
-| ` reverse ` | ` boolean ` | No | With geometry: the other way; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "gravity.set" ` | Yes |  |  |
+| ` direction ` | ` array ` of (` number `) | No | The direction as \[x, y, z\], any length (not zero); not with geometry | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` geometry ` | ` string \| object ` | No | Instead of direction: a reference to a planar face, a plane (xy, xz, yz, a construction plane) or an axis (x, y, z, a construction axis, a straight edge, a sketch line) |  |
+| ` occurrence ` | ` string ` | No | With geometry: the occurrence path the geometry was picked at, from the root |  |
+| ` reverse ` | ` boolean ` | No | With geometry: the other way | default: ` false ` |
 
 
 ### Structure: ` direction `

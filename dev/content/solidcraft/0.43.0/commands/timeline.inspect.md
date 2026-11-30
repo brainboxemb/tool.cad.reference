@@ -14,10 +14,10 @@
 
 Describe a timeline folder (\`group\`), or a feature (\`feature\`): its definition, the fields \`timeline.edit\` changes with their values, and its named inputs. Nothing is changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |
-| ` group ` | [` FolderId `](#input-json-schema-type-folderid) | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |  |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |  |
 
 
 ### Referenced types
@@ -91,9 +91,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.inspect\` returns: a folder, or a feature.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -108,19 +108,19 @@ What \`timeline.inspect\` returns: a folder, or a feature.
 
 A feature as \`timeline.inspect\` describes it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` definition ` | ` object ` | Yes | The fields \`timeline.edit\`'s \`set\` changes, with their values now. |
-| ` error ` | ` string \| null ` | Yes | Why the feature fails to build; null when it doesn't. |
-| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` inputs ` | ` array ` of ([` FeatureInput `](#output-json-schema-type-featureinput)) | Yes | The named inputs \`parameters.change\` can also set. |
-| ` name ` | ` string ` | Yes |  |
-| ` omitted ` | ` array ` of ([` OmittedField `](#output-json-schema-type-omittedfield)) | Yes | Fields left out of \`definition\` for their size, with what each holds. |
-| ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so it is not built. |
-| ` suppressed ` | ` boolean ` | Yes |  |
-| ` type ` | ` string ` | Yes | The feature's type key (as the command that made it names it). |
-| ` type_name ` | ` string ` | Yes | The type, in words. |
-| ` warning ` | ` string \| null ` | Yes | A warning the feature built with; null when there is none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` definition ` | ` object ` | Yes | The fields \`timeline.edit\`'s \`set\` changes, with their values now. |  |
+| ` error ` | ` string \| null ` | Yes | Why the feature fails to build; null when it doesn't. |  |
+| ` id ` | ` integer ` | Yes | The feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` inputs ` | ` array ` of ([` FeatureInput `](#output-json-schema-type-featureinput)) | Yes | The named inputs \`parameters.change\` can also set. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` omitted ` | ` array ` of ([` OmittedField `](#output-json-schema-type-omittedfield)) | Yes | Fields left out of \`definition\` for their size, with what each holds. |  |
+| ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so it is not built. |  |
+| ` suppressed ` | ` boolean ` | Yes |  |  |
+| ` type ` | ` string ` | Yes | The feature's type key (as the command that made it names it). |  |
+| ` type_name ` | ` string ` | Yes | The type, in words. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning the feature built with; null when there is none. |  |
 
 
 #### Output JSON Schema type FeatureInput
@@ -129,12 +129,12 @@ A feature as \`timeline.inspect\` describes it.
 
 One input of a feature.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expression ` | ` string ` | Yes | Its expression. |
-| ` label ` | ` string ` | Yes | What the input is, in words. |
-| ` param ` | ` string \| null ` | Yes | The parameter it is bound to; null when none. |
-| ` unit ` | ` string ` | Yes | The unit its number is read in. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expression ` | ` string ` | Yes | Its expression. |  |
+| ` label ` | ` string ` | Yes | What the input is, in words. |  |
+| ` param ` | ` string \| null ` | Yes | The parameter it is bound to; null when none. |  |
+| ` unit ` | ` string ` | Yes | The unit its number is read in. |  |
 
 
 #### Output JSON Schema type OmittedField
@@ -143,10 +143,10 @@ One input of a feature.
 
 A field \`timeline.inspect\` left out of a definition.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` field ` | ` string ` | Yes | The field's name. |
-| ` what ` | ` string ` | Yes | What it holds. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` field ` | ` string ` | Yes | The field's name. |  |
+| ` what ` | ` string ` | Yes | What it holds. |  |
 
 
 ### Exact Output JSON Schema

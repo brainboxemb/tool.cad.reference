@@ -14,11 +14,11 @@
 
 Export the occurrences' positions at evenly spaced steps of a motion study, as the reply or written to a file. It plays the study on a copy: the design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` path ` | ` string \| null ` | No | A file to write the samples to: CSV when it ends in \`.csv\` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples. default: ` null ` |
-| ` samples ` | ` number ` | No | How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000. minimum: ` 2 `; maximum: ` 10000.0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |  |
+| ` path ` | ` string \| null ` | No | A file to write the samples to: CSV when it ends in \`.csv\` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples. | default: ` null ` |
+| ` samples ` | ` number ` | No | How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000. | minimum: ` 2 `; maximum: ` 10000.0 ` |
 
 
 ### Exact Input JSON Schema
@@ -65,9 +65,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.export\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -82,11 +82,11 @@ What \`motion.export\` returns.
 
 Where contact stopped the joints: two parts touched.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | The two parts, by name. |
-| ` b ` | ` string ` | Yes |  |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | The two parts, by name. |  |
+| ` b ` | ` string ` | Yes |  |  |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. | format: ` "double" ` |
 
 
 #### Output JSON Schema type LoopStop
@@ -95,10 +95,10 @@ Where contact stopped the joints: two parts touched.
 
 Where a closed loop of joints could no longer close.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
-| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. | format: ` "double" ` |
+| ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |  |
 
 
 #### Output JSON Schema type PartPose
@@ -107,10 +107,10 @@ Where a closed loop of joints could no longer close.
 
 Where an occurrence is placed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` string ` | Yes | The occurrence, by name. |
-| ` pose ` | [` Pose `](#output-json-schema-type-pose) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` string ` | Yes | The occurrence, by name. |  |
+| ` pose ` | [` Pose `](#output-json-schema-type-pose) | Yes |  |  |
 
 
 #### Output JSON Schema type Pose
@@ -119,12 +119,12 @@ Where an occurrence is placed.
 
 A placement: its origin and axes, in world coordinates (mm).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type StudySample
@@ -133,12 +133,12 @@ A placement: its origin and axes, in world coordinates (mm).
 
 One sample of an exported study.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` positions ` | ` array ` of ([` PartPose `](#output-json-schema-type-partpose)) | Yes | Where every occurrence is at that step. |
-| ` step ` | ` number ` | Yes | The step played to. format: ` "double" ` |
-| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |
-| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` positions ` | ` array ` of ([` PartPose `](#output-json-schema-type-partpose)) | Yes | Where every occurrence is at that step. |  |
+| ` step ` | ` number ` | Yes | The step played to. | format: ` "double" ` |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |  |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |  |
 
 
 ### Exact Output JSON Schema

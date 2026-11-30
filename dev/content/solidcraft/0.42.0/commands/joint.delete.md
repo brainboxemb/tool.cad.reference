@@ -14,12 +14,12 @@
 
 Delete a joint (and the motion links it is in), a joint origin or a motion link. Give \`origin\` to delete a joint origin, or else \`link\` to delete a motion link, or else \`joint\`. With \`origin\` or \`link\` the other keys are not read. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The joint to delete, by id or name. Read only without \`origin\` and \`link\`. |
-| ` link ` | ` number \| null ` | No | The motion link to delete, by its index in \`joint.list\`'s \`links\` (a negative number is 0). Wins over \`joint\`; not read when \`origin\` is given. default: ` null `; format: ` "double" ` |
-| ` origin ` | ` string \| null ` | No | The joint origin to delete, by name. Wins over \`link\` and \`joint\`. default: ` null ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Read only when a joint is deleted. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The joint to delete, by id or name. Read only without \`origin\` and \`link\`. |  |
+| ` link ` | ` number \| null ` | No | The motion link to delete, by its index in \`joint.list\`'s \`links\` (a negative number is 0). Wins over \`joint\`; not read when \`origin\` is given. | default: ` null `; format: ` "double" ` |
+| ` origin ` | ` string \| null ` | No | The joint origin to delete, by name. Wins over \`link\` and \`joint\`. | default: ` null ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Read only when a joint is deleted. Default: false. | default: ` null ` |
 
 
 ### Referenced types
@@ -106,9 +106,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -123,11 +123,11 @@ What \`joint.delete\` returns.
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -136,10 +136,10 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

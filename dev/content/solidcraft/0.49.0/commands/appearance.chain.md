@@ -14,9 +14,9 @@
 
 \`appearance.chain\` takes one parameter: the body, face or component whose look chain to read. This is the same target \`appearance.copy\` and \`appearance.pick\_up\` take; reading a chain changes nothing, so unlike the pick-up it has no ask-the-UI form.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look chain to read. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look chain to read. |  |
 
 
 ### Referenced types
@@ -126,12 +126,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a chain request answers: the four levels in precedence order and the one that decides what the target shows. Nothing is written to the design. Imported paint is a display fallback outside these four steps, so a target with no look anywhere answers with four empty steps.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string \| null ` | Yes | Which step decides the target's look, \`null\` when none of them does. |
-| ` steps ` | ` array ` of ([` ChainStep `](#output-json-schema-type-chainstep)) | Yes | The four levels, in precedence order: face, body, component, material. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | Which step decides the target's look, \`null\` when none of them does. |  |
+| ` steps ` | ` array ` of ([` ChainStep `](#output-json-schema-type-chainstep)) | Yes | The four levels, in precedence order: face, body, component, material. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -150,11 +150,11 @@ What a chain request answers: the four levels in precedence order and the one th
 
 One level of a target's look chain and what is assigned there. The four levels are always reported, in precedence order, so a caller can see which assignment wins and which are empty.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The look assigned at this level, \`null\` when nothing is. A component's \`material\` step is the common default look of the bodies it owns directly, \`null\` when they differ or there are none. |
-| ` step ` | ` string ` | Yes | The level: \`face\`, \`body\`, \`component\` or \`material\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The look assigned at this level, \`null\` when nothing is. A component's \`material\` step is the common default look of the bodies it owns directly, \`null\` when they differ or there are none. |  |
+| ` step ` | ` string ` | Yes | The level: \`face\`, \`body\`, \`component\` or \`material\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LookReply
@@ -163,13 +163,13 @@ One level of a target's look chain and what is assigned there. The four levels a
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -178,12 +178,12 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

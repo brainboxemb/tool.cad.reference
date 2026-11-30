@@ -20,12 +20,12 @@ Options of inserted components
 
 Sets an inserted (library or linked) component's options. Result: component, name, part, moves, refused and its options as the library\_parts query gives them. Its reference: model\_reference \{"command": "set\_component\_parameters"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_component_parameters" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |
-| ` config ` | ` string ` | No | Another configuration row to start from (not for a BUILD part: build\_edit sets its row) |
-| ` parameters ` | ` object ` | No | \{option: an expression of this design's parameters or a number\}; null removes the component's own value, so the configuration row's holds; default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_component_parameters" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |  |
+| ` config ` | ` string ` | No | Another configuration row to start from (not for a BUILD part: build\_edit sets its row) |  |
+| ` parameters ` | ` object ` | No | \{option: an expression of this design's parameters or a number\}; null removes the component's own value, so the configuration row's holds | default: ` {} ` |
 
 
 ### Upstream examples (not replay-verified)

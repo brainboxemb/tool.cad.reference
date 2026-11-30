@@ -14,11 +14,11 @@
 
 The line under a point of one sheet of the open drawing. Read-only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` band_mm ` | ` number ` | No | How far from a line the point may be and still name it, in paper millimetres: 0 or more (1 when not given). default: ` 1.0 `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |  |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
+| ` band_mm ` | ` number ` | No | How far from a line the point may be and still name it, in paper millimetres: 0 or more (1 when not given). | default: ` 1.0 `; format: ` "double" ` |
 
 
 ### Referenced types
@@ -109,11 +109,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.scene.line\` returns: the line, or null when the point names none.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` line ` | [` LineHitResult `](#output-json-schema-type-linehitresult) \| ` null ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` line ` | [` LineHitResult `](#output-json-schema-type-linehitresult) \| ` null ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` line `
@@ -133,15 +133,15 @@ What \`drawing.scene.line\` returns: the line, or null when the point names none
 
 The line a point names: its view, what drew it in \`drawing.view.snapshot\`'s words, and how far the point is from it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | Its body's name in its definition. |
-| ` distance_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |
-| ` reference ` | ` boolean ` | Yes | Whether the body is a reference part. |
-| ` source ` | [` LineSourceResult `](#output-json-schema-type-linesourceresult) | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | Its body's name in its definition. |  |
+| ` distance_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |  |
+| ` reference ` | ` boolean ` | Yes | Whether the body is a reference part. |  |
+| ` source ` | [` LineSourceResult `](#output-json-schema-type-linesourceresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type LineSourceResult

@@ -20,10 +20,10 @@ Components and occurrences \> Component commands and queries
 
 Makes a component of each body, the body moved into it. Result: components (feature, component, name each). Its reference: model\_reference \{"command": "components\_from\_bodies"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |
-| ` cmd ` | ` "components_from_bodies" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |  |
+| ` cmd ` | ` "components_from_bodies" ` | Yes |  |  |
 
 
 ### Structure: ` bodies `

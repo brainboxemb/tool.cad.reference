@@ -14,9 +14,9 @@
 
 List the timeline features that built each body (#11945).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | One body, by name (a placed copy's name means the body it shows); every body when left out. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | One body, by name (a placed copy's name means the body it shows); every body when left out. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,11 +47,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`model.body\_features\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of ([` BodyFeatures `](#output-json-schema-type-bodyfeatures)) | Yes | The bodies, in the model's order (the one asked for alone). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of ([` BodyFeatures `](#output-json-schema-type-bodyfeatures)) | Yes | The bodies, in the model's order (the one asked for alone). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -70,11 +70,11 @@ What \`model.body\_features\` returns.
 
 A timeline feature.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name in the timeline. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | The feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name in the timeline. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type BodyFeatures
@@ -83,11 +83,11 @@ A timeline feature.
 
 A body and the features that built it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name. |
-| ` features ` | ` array ` of ([` BodyFeature `](#output-json-schema-type-bodyfeature)) | Yes | In timeline order: the feature that created it, every later one that changed its geometry, and those of the bodies consumed into it (a Combine's tools, a body joined in). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name. |  |
+| ` features ` | ` array ` of ([` BodyFeature `](#output-json-schema-type-bodyfeature)) | Yes | In timeline order: the feature that created it, every later one that changed its geometry, and those of the bodies consumed into it (a Combine's tools, a body joined in). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

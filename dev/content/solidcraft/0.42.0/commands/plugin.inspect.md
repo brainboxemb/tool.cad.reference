@@ -14,9 +14,9 @@ Inspect Plugin
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | Package folder containing plugin.json and its component; subject to the caller's file scope. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | Package folder containing plugin.json and its component; subject to the caller's file scope. |  |
 
 
 ### Exact Input JSON Schema
@@ -43,14 +43,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` approval ` | ` string ` | Yes | SHA-256 of the exact manifest bytes and component. Review the manifest before using it. |
-| ` host_limits ` | [` HostLimits `](#output-json-schema-type-hostlimits) | Yes |  |
-| ` manifest ` | [` Manifest `](#output-json-schema-type-manifest) | Yes |  |
-| ` within_host_limits ` | ` boolean ` | Yes | Whether the requested resources fit the current user ceilings; not an execution grant. |
-| ` limits_error ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` approval ` | ` string ` | Yes | SHA-256 of the exact manifest bytes and component. Review the manifest before using it. |  |
+| ` host_limits ` | [` HostLimits `](#output-json-schema-type-hostlimits) | Yes |  |  |
+| ` manifest ` | [` Manifest `](#output-json-schema-type-manifest) | Yes |  |  |
+| ` within_host_limits ` | ` boolean ` | Yes | Whether the requested resources fit the current user ceilings; not an execution grant. |  |
+| ` limits_error ` | ` string \| null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `
@@ -72,12 +72,12 @@ enum: ` ["read", "edit"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` input_schema ` | ` any ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |  |
+| ` input_schema ` | ` any ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |  |
 
 
 #### Output JSON Schema type FilePermission
@@ -86,11 +86,11 @@ enum: ` ["read", "edit"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` read ` | ` boolean ` | Yes | default: ` false ` |
-| ` write ` | ` boolean ` | Yes | default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` read ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` write ` | ` boolean ` | Yes |  | default: ` false ` |
 
 
 #### Output JSON Schema type HostLimits
@@ -99,10 +99,10 @@ enum: ` ["read", "edit"] `
 
 User-owned ceilings, separate from the package's exact content-approved request.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max_fuel ` | ` integer ` | Yes | default: ` 100000000000 `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` max_memory_mib ` | ` integer ` | Yes | default: ` 128 `; minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max_fuel ` | ` integer ` | Yes |  | default: ` 100000000000 `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` max_memory_mib ` | ` integer ` | Yes |  | default: ` 128 `; minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type Limits
@@ -111,11 +111,11 @@ User-owned ceilings, separate from the package's exact content-approved request.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deadline_ms ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` fuel ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` memory_mib ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deadline_ms ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` fuel ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` memory_mib ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type Manifest
@@ -124,14 +124,14 @@ User-owned ceilings, separate from the package's exact content-approved request.
 
 Metadata is inert; executing its runtime still requires the app's explicit approval.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` capabilities ` | ` array ` of (` string `) | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. default: ` [] ` |
-| ` description ` | ` string ` | Yes | default: ` "" ` |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` version ` | ` string ` | Yes |  |
-| ` runtime ` | [` RuntimeManifest `](#output-json-schema-type-runtimemanifest) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` capabilities ` | ` array ` of (` string `) | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. | default: ` [] ` |
+| ` description ` | ` string ` | Yes |  | default: ` "" ` |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` version ` | ` string ` | Yes |  |  |
+| ` runtime ` | [` RuntimeManifest `](#output-json-schema-type-runtimemanifest) \| ` null ` | No |  |  |
 
 
 #### Output JSON Schema type Permissions
@@ -140,12 +140,12 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
-| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
-| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clock ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. | default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes |  | default: ` [] ` |
+| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. | default: ` false ` |
 
 
 #### Output JSON Schema type RuntimeManifest
@@ -154,13 +154,13 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` commands ` | ` array ` of (` string `) | Yes | Exact app command ids, intersected with the app catalog by the runtime. |
-| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes |  |
-| ` limits ` | [` Limits `](#output-json-schema-type-limits) | Yes | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
-| ` module ` | ` string ` | Yes | A single file name within the package, never a directory or absolute path. |
-| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | default: ` {"clock": false, "command_groups": [], "files": [], "net": false} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` commands ` | ` array ` of (` string `) | Yes | Exact app command ids, intersected with the app catalog by the runtime. |  |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes |  |  |
+| ` limits ` | [` Limits `](#output-json-schema-type-limits) | Yes |  | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
+| ` module ` | ` string ` | Yes | A single file name within the package, never a directory or absolute path. |  |
+| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes |  | default: ` {"clock": false, "command_groups": [], "files": [], "net": false} ` |
 
 
 #### Output JSON Schema type UiSlot

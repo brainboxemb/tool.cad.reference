@@ -20,14 +20,14 @@ Cut sheets
 
 Renames a cut sheet and changes its material's size. Its reference: model\_reference \{"command": "edit\_cut\_sheet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_cut_sheet" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |
-| ` height ` | ` number ` | No | The material's height, mm |
-| ` kerf ` | ` number ` | No | The cutting beam's width, mm (0 to 10; 0: none) |
-| ` name ` | ` string ` | No | Its new name |
-| ` width ` | ` number ` | No | The material's width, mm |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_cut_sheet" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |  |
+| ` height ` | ` number ` | No | The material's height, mm |  |
+| ` kerf ` | ` number ` | No | The cutting beam's width, mm (0 to 10; 0: none) |  |
+| ` name ` | ` string ` | No | Its new name |  |
+| ` width ` | ` number ` | No | The material's width, mm |  |
 
 
 ### Upstream examples (not replay-verified)

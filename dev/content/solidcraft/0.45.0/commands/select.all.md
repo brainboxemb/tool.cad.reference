@@ -14,9 +14,9 @@
 
 \`select.all\`: in an open sketch it selects every curve of that sketch, construction curves too, and every point of it that is on no curve; projected geometry and the sketch's origin are left out. With a drawing open and the model not focused it selects the views, dimensions, balloons and notes on one of its sheets. Otherwise it selects every shown body. It replaces the selection; refused when that would be more than 10,000 items. Not an undo step. Ctrl+A (Cmd+A).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string \| null ` | No | With a drawing open and the model not focused: the sheet, by its id or its one name. Default: the drawing's first sheet. Refused otherwise. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string \| null ` | No | With a drawing open and the model not focused: the sheet, by its id or its one name. Default: the drawing's first sheet. Refused otherwise. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,10 +47,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.set\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

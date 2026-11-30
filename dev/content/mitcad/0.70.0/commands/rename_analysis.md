@@ -20,11 +20,11 @@ Commands \> Analyses
 
 Renames an analysis. Its reference: model\_reference \{"command": "rename\_analysis"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_analysis" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The analysis by its name; minLength: ` 1 ` |
-| ` new_name ` | ` string ` | Yes | Its new name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_analysis" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The analysis by its name | minLength: ` 1 ` |
+| ` new_name ` | ` string ` | Yes | Its new name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

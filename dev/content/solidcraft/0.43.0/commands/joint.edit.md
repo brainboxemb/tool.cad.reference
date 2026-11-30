@@ -14,18 +14,18 @@
 
 Edit a joint in place. The sides \`a\` and \`b\` take a joint origin as joint.create does; a side left out keeps its place, and the two must stay on different occurrences. The joint re-solves and keeps its limits, its drive and the expressions it follows; a relation's values start again where its parts are when its sides, type, offset, angle or flip change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The joint, by id or name. |
-| ` a ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | Side a: a joint origin, as joint.create takes it. Default: a keeps its place. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The turn about that distance: an angle, or an expression the joint follows. |
-| ` b ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | Side b: a joint origin, as joint.create takes it. Default: b keeps its place. |
-| ` flip ` | ` boolean \| null ` | No | Whether b's z lies along a's instead of against it, as joint.create's \`flip\`. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The joint's new name. default: ` null ` |
-| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance from a's frame to b's along z: a length, or an expression the joint follows. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply. default: ` null ` |
-| ` suppressed ` | ` boolean \| null ` | No | Suppress the joint (true) or bring it back (false). default: ` null ` |
-| ` type ` | ` string \| null ` | No | The joint's type, as joint.create takes it (rigid, revolute, slider, ...). default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The joint, by id or name. |  |
+| ` a ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | Side a: a joint origin, as joint.create takes it. Default: a keeps its place. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The turn about that distance: an angle, or an expression the joint follows. |  |
+| ` b ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | Side b: a joint origin, as joint.create takes it. Default: b keeps its place. |  |
+| ` flip ` | ` boolean \| null ` | No | Whether b's z lies along a's instead of against it, as joint.create's \`flip\`. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The joint's new name. | default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance from a's frame to b's along z: a length, or an expression the joint follows. |  |
+| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply. | default: ` null ` |
+| ` suppressed ` | ` boolean \| null ` | No | Suppress the joint (true) or bring it back (false). | default: ` null ` |
+| ` type ` | ` string \| null ` | No | The joint's type, as joint.create takes it (rigid, revolute, slider, ...). | default: ` null ` |
 
 
 ### Structure: ` a `
@@ -248,13 +248,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.edit\` returns: the joints that disagree with the solved placement, and those the solve could not apply. Unless \`quiet\`, also each occurrence's degrees of freedom and the occurrences fixed in place.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |
-| ` dof ` | ` array \| null ` | No |  |
-| ` fixed ` | ` array \| null ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |  |
+| ` dof ` | ` array \| null ` | No |  |  |
+| ` fixed ` | ` array \| null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` conflicts `
@@ -285,11 +285,11 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -298,10 +298,10 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

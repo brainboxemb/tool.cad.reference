@@ -14,17 +14,17 @@
 
 Change the open drawing's own settings: one undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` font ` | ` string ` | No | The font family its text is set in, by name, never a file ("": the built-in font). |
-| ` language ` | ` string ` | No | Its content language, a BCP 47 tag. |
-| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) | No | The ISO 128 line group its lines are drawn in; a sheet or a view may choose another. |
-| ` name ` | ` string ` | No |  |
-| ` projection ` | ` string ` | No | Which every projected view follows. enum: ` ["first", "third"] ` |
-| ` revision_numbering ` | ` object ` | No | The number new revisions count from: rows already there stay as typed. |
-| ` units ` | ` string ` | No | "follow\_model" (the model's unit), or one length unit such as "mm". |
-| ` updates ` | ` string ` | No | When its views follow a changed model: automatic, or deferred (only on drawing.update). enum: ` ["automatic", "deferred"] ` |
-| ` view_letters_reuse ` | ` boolean ` | No | Whether a deleted view's letter is given again (true) or never (false). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` font ` | ` string ` | No | The font family its text is set in, by name, never a file ("": the built-in font). |  |
+| ` language ` | ` string ` | No | Its content language, a BCP 47 tag. |  |
+| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) | No | The ISO 128 line group its lines are drawn in; a sheet or a view may choose another. |  |
+| ` name ` | ` string ` | No |  |  |
+| ` projection ` | ` string ` | No | Which every projected view follows. | enum: ` ["first", "third"] ` |
+| ` revision_numbering ` | ` object ` | No | The number new revisions count from: rows already there stay as typed. |  |
+| ` units ` | ` string ` | No | "follow\_model" (the model's unit), or one length unit such as "mm". |  |
+| ` updates ` | ` string ` | No | When its views follow a changed model: automatic, or deferred (only on drawing.update). | enum: ` ["automatic", "deferred"] ` |
+| ` view_letters_reuse ` | ` boolean ` | No | Whether a deleted view's letter is given again (true) or never (false). |  |
 
 
 ### Structure: ` revision_numbering `

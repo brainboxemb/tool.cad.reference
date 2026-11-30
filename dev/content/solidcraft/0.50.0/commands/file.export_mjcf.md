@@ -14,9 +14,9 @@
 
 Export the whole assembly as a MuJoCo model (MJCF, docs/mjcf.md), with an STL mesh for each body written next to it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The \`.xml\` file to write; the meshes go in its folder. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The \`.xml\` file to write; the meshes go in its folder. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,17 +46,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.export\_mjcf\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies (not counting the world), joints and equality constraints the model has. minimum: ` 0 `; format: ` "uint" ` |
-| ` equalities ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.xml\` last. |
-| ` format ` | ` string ` | Yes | Always Mjcf. |
-| ` joints ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` path ` | ` string ` | Yes | The \`.xml\` file written. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes | How many bodies (not counting the world), joints and equality constraints the model has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` equalities ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.xml\` last. |  |
+| ` format ` | ` string ` | Yes | Always Mjcf. |  |
+| ` joints ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` string ` | Yes | The \`.xml\` file written. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` files `

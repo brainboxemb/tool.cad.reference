@@ -14,10 +14,10 @@
 
 List the parameters: the user's, the sketch dimensions' and the feature inputs', favourites first, with each one's expression, value, uses and users, and any cycles. Changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` favorites ` | ` boolean \| null ` | No | Only the favourites. When true, \`filter\` isn't read. Default: false. default: ` null ` |
-| ` filter ` | ` string \| null ` | No | Which parameters, ignoring case: \`all\`, \`user\`, \`sketch\` (dimensions), \`feature\` (inputs), \`model\` (every one but the user's) or \`favorites\`. Anything else lists all. Default: all. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` favorites ` | ` boolean \| null ` | No | Only the favourites. When true, \`filter\` isn't read. Default: false. | default: ` null ` |
+| ` filter ` | ` string \| null ` | No | Which parameters, ignoring case: \`all\`, \`user\`, \`sketch\` (dimensions), \`feature\` (inputs), \`model\` (every one but the user's) or \`favorites\`. Anything else lists all. Default: all. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,12 +56,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.list\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | How many there are. minimum: ` 0 `; format: ` "uint" ` |
-| ` cycles ` | ` array ` of (` string `) | Yes | The names whose expressions refer to themselves, directly or through others. |
-| ` parameters ` | ` array ` of ([` ParameterRow `](#output-json-schema-type-parameterrow)) | Yes | The parameters listed, favourites first. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes | How many there are. | minimum: ` 0 `; format: ` "uint" ` |
+| ` cycles ` | ` array ` of (` string `) | Yes | The names whose expressions refer to themselves, directly or through others. |  |
+| ` parameters ` | ` array ` of ([` ParameterRow `](#output-json-schema-type-parameterrow)) | Yes | The parameters listed, favourites first. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` cycles `
@@ -84,22 +84,22 @@ What \`parameters.list\` returns.
 
 One row of the parameters table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` comment ` | ` string ` | Yes |  |
-| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit, as the Parameters window shows it. format: ` "double" ` |
-| ` error ` | ` string \| null ` | Yes | Why it can't be worked out, when it can't. |
-| ` expression ` | ` string ` | Yes |  |
-| ` favorite ` | ` boolean ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` source ` | ` string ` | Yes | \`user\`, \`sketch\` (a dimension) or \`feature\` (a feature's named input). |
-| ` unit ` | ` string ` | Yes | Its unit; \`""\` for none, \`text\` for a text parameter. |
-| ` used_by ` | ` array ` of (` string `) | Yes | The names whose expressions use it. |
-| ` uses ` | ` array ` of (` string `) | Yes | The names its expression uses. |
-| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, whatever its own unit; \`null\` if it can't be worked out (a text parameter has none). format: ` "double" ` |
-| ` feature ` | ` string \| null ` | No | For a feature input: the feature. |
-| ` input ` | ` string \| null ` | No | For a feature input: the input's label. |
-| ` text ` | ` string \| null ` | No | A text parameter's text. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` comment ` | ` string ` | Yes |  |  |
+| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit, as the Parameters window shows it. | format: ` "double" ` |
+| ` error ` | ` string \| null ` | Yes | Why it can't be worked out, when it can't. |  |
+| ` expression ` | ` string ` | Yes |  |  |
+| ` favorite ` | ` boolean ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` source ` | ` string ` | Yes | \`user\`, \`sketch\` (a dimension) or \`feature\` (a feature's named input). |  |
+| ` unit ` | ` string ` | Yes | Its unit; \`""\` for none, \`text\` for a text parameter. |  |
+| ` used_by ` | ` array ` of (` string `) | Yes | The names whose expressions use it. |  |
+| ` uses ` | ` array ` of (` string `) | Yes | The names its expression uses. |  |
+| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, whatever its own unit; \`null\` if it can't be worked out (a text parameter has none). | format: ` "double" ` |
+| ` feature ` | ` string \| null ` | No | For a feature input: the feature. |  |
+| ` input ` | ` string \| null ` | No | For a feature input: the input's label. |  |
+| ` text ` | ` string \| null ` | No | A text parameter's text. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,10 +14,10 @@
 
 Give a fit point spline a tangent handle at each fit point, where the curve already runs.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Referenced types
@@ -69,12 +69,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.spline.handles\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
-| ` handles ` | ` array ` of (` string `) | Yes | The handle point ids, in fit point order. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |  |
+| ` handles ` | ` array ` of (` string `) | Yes | The handle point ids, in fit point order. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` handles `

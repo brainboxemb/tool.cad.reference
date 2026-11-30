@@ -14,11 +14,11 @@
 
 Change design properties in one undo step: \`key\` and \`value\`, or \`values\` for several at once (all or nothing). A change that sets what is already there makes no undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string \| null ` | No | The property to set: one of SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists), which take text, or another tool's reverse-DNS key such as \`com.example.tool\`, which takes an object. \`bom\_type\` is a component's property and is refused here. Needs \`value\`; not with \`values\`. default: ` null ` |
-| ` value ` | ` not specified ` | No | The value for \`key\`: text for SolidCraft's keys, an object for another tool's. \`""\` or null removes the key. Required with \`key\`. default: ` null ` |
-| ` values ` | ` object \| null ` | No | Several properties at once, \`\{key: value, …\}\`, at most 256 keys, each as \`key\` and \`value\` take them. Not with \`key\`. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string \| null ` | No | The property to set: one of SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists), which take text, or another tool's reverse-DNS key such as \`com.example.tool\`, which takes an object. \`bom\_type\` is a component's property and is refused here. Needs \`value\`; not with \`values\`. | default: ` null ` |
+| ` value ` | ` not specified ` | No | The value for \`key\`: text for SolidCraft's keys, an object for another tool's. \`""\` or null removes the key. Required with \`key\`. | default: ` null ` |
+| ` values ` | ` object \| null ` | No | Several properties at once, \`\{key: value, …\}\`, at most 256 keys, each as \`key\` and \`value\` take them. Not with \`key\`. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -62,11 +62,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`document.metadata.set\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of (` string `) | Yes | The keys whose value changed, in key order. |
-| ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes | The keys whose value changed, in key order. |  |
+| ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` changed `

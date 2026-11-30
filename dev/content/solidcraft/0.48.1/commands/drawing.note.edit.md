@@ -14,10 +14,10 @@
 
 What \`drawing.note.edit\` takes: the note, and what to change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |
-| ` set ` | [` NoteSet `](#input-json-schema-type-noteset) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |  |
+| ` set ` | [` NoteSet `](#input-json-schema-type-noteset) | Yes |  |  |
 
 
 ### Referenced types
@@ -39,10 +39,10 @@ Another leader of a note on a view, picked as its anchor's edge or corner is.
 
 The branches an edit takes out and adds, as a dimension set's targets edit does.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` array ` of ([` BranchParam `](#input-json-schema-type-branchparam)) | No | Branches added after those that stay. |
-| ` remove ` | ` array ` of (` integer `) | No | Branches taken out, by their numbers from 0 as the list is now; each once. default: ` [] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` array ` of ([` BranchParam `](#input-json-schema-type-branchparam)) | No | Branches added after those that stay. |  |
+| ` remove ` | ` array ` of (` integer `) | No | Branches taken out, by their numbers from 0 as the list is now; each once. | default: ` [] ` |
 
 
 #### Input JSON Schema type DrawingDimensionCorner
@@ -87,13 +87,13 @@ What a note says: plain text, or a list of \{text\} and \{field: \{source: compo
 
 What \`drawing.note.edit\` changes, each only when given. What a note belongs to isn't one of them: to point at something else, add a new one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` align ` | ` string ` | No | Which end of its text sits at its place: \`left\`, \`centre\` or \`right\`. enum: ` ["left", "centre", "center", "right"] ` |
-| ` at ` | ` array ` of (` number `) | No | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` branches ` | [` BranchesSet `](#input-json-schema-type-branchesset) | No |  |
-| ` cap_mm ` | ` number \| null ` | No | Its text height, or \`null\` for the drawing's. format: ` "double" ` |
-| ` content ` | [` NoteContent `](#input-json-schema-type-notecontent) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` align ` | ` string ` | No | Which end of its text sits at its place: \`left\`, \`centre\` or \`right\`. | enum: ` ["left", "centre", "center", "right"] ` |
+| ` at ` | ` array ` of (` number `) | No |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` branches ` | [` BranchesSet `](#input-json-schema-type-branchesset) | No |  |  |
+| ` cap_mm ` | ` number \| null ` | No | Its text height, or \`null\` for the drawing's. | format: ` "double" ` |
+| ` content ` | [` NoteContent `](#input-json-schema-type-notecontent) | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -270,12 +270,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.note.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
-| ` note ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |  |
+| ` note ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` changed `

@@ -14,14 +14,14 @@
 
 Set or clear what a simulator reads for one value of a joint. URDF export writes these; the joint solver does not use them. Give none of the four to clear the value's dynamics.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The joint, by id or name. |
-| ` damping ` | ` number \| null ` | No | Damping, in N s/m or N m s/rad. 0 or more. default: ` null `; format: ` "double" ` |
-| ` effort ` | ` number \| null ` | No | The most force or torque, in N or N m. Above 0. default: ` null `; format: ` "double" ` |
-| ` friction ` | ` number \| null ` | No | Friction, in N or N m. 0 or more. default: ` null `; format: ` "double" ` |
-| ` index ` | ` integer \| null ` | No | Which of the joint's values. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
-| ` velocity ` | ` number \| null ` | No | The highest speed, in m/s or rad/s. Above 0. default: ` null `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The joint, by id or name. |  |
+| ` damping ` | ` number \| null ` | No | Damping, in N s/m or N m s/rad. 0 or more. | default: ` null `; format: ` "double" ` |
+| ` effort ` | ` number \| null ` | No | The most force or torque, in N or N m. Above 0. | default: ` null `; format: ` "double" ` |
+| ` friction ` | ` number \| null ` | No | Friction, in N or N m. 0 or more. | default: ` null `; format: ` "double" ` |
+| ` index ` | ` integer \| null ` | No | Which of the joint's values. Default: 0. | default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
+| ` velocity ` | ` number \| null ` | No | The highest speed, in m/s or rad/s. Above 0. | default: ` null `; format: ` "double" ` |
 
 
 ### Referenced types
@@ -115,16 +115,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.dynamics\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` damping ` | ` number \| null ` | Yes | The damping now saved. format: ` "double" ` |
-| ` effort ` | ` number \| null ` | Yes | The effort now saved. format: ` "double" ` |
-| ` friction ` | ` number \| null ` | Yes | The friction now saved. format: ` "double" ` |
-| ` index ` | ` integer ` | Yes | The value set. minimum: ` 0 `; format: ` "uint" ` |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` velocity ` | ` number \| null ` | Yes | The velocity now saved. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` damping ` | ` number \| null ` | Yes | The damping now saved. | format: ` "double" ` |
+| ` effort ` | ` number \| null ` | Yes | The effort now saved. | format: ` "double" ` |
+| ` friction ` | ` number \| null ` | Yes | The friction now saved. | format: ` "double" ` |
+| ` index ` | ` integer ` | Yes | The value set. | minimum: ` 0 `; format: ` "uint" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` velocity ` | ` number \| null ` | Yes | The velocity now saved. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

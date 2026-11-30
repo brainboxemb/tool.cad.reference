@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Renames a group of user parameters: its subgroups and the parameters in them follow. Refused when another group has the new path. Result: group (the new path). Its reference: model\_reference \{"command": "rename\_parameter\_group"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_parameter_group" ` | Yes |  |
-| ` group ` | ` string ` | Yes | The group's path; minLength: ` 1 ` |
-| ` new_group ` | ` string ` | Yes | Its whole new path (Cabinet/Fronts); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_parameter_group" ` | Yes |  |  |
+| ` group ` | ` string ` | Yes | The group's path | minLength: ` 1 ` |
+| ` new_group ` | ` string ` | Yes | Its whole new path (Cabinet/Fronts) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

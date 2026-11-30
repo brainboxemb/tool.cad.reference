@@ -20,13 +20,13 @@ Print profiles
 
 Deletes the design's profile (or, with library, that library's item). Result: owners (the components, occurrences and bodies that chose it; with library: path, kept, removed). Its reference: model\_reference \{"command": "delete\_print\_profile"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_print_profile" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The profile |
-| ` kind ` | ` string ` | No | With library: which, when the library has a printer and a process of the id; enum: ` ["printer", "process"] ` |
-| ` library ` | ` string ` | No | user or project: that library's item is deleted; enum: ` ["user", "project"] ` |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_print_profile" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The profile |  |
+| ` kind ` | ` string ` | No | With library: which, when the library has a printer and a process of the id | enum: ` ["printer", "process"] ` |
+| ` library ` | ` string ` | No | user or project: that library's item is deleted | enum: ` ["user", "project"] ` |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
 
 
 ### Upstream examples (not replay-verified)

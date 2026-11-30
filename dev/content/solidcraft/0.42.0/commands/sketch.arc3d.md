@@ -14,12 +14,12 @@
 
 Draw an exact circular arc through three world points: it starts at \`start\`, bends through \`through\` and ends at \`end\`. Needs 3D Sketch on for the sketch (\`sketch.options\` with \`sketch\_3d: true\`). One undo step. Three points on one line, or two that are the same point, stay the handler's to refuse.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` end ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The arc's other end, as a world point \[x, y, z\] in mm. |
-| ` start ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The arc's first end, as a world point \[x, y, z\] in mm. |
-| ` through ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point the arc bends through, between its two ends, as a world point \[x, y, z\] in mm. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or its name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` end ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The arc's other end, as a world point \[x, y, z\] in mm. |  |
+| ` start ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The arc's first end, as a world point \[x, y, z\] in mm. |  |
+| ` through ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point the arc bends through, between its two ends, as a world point \[x, y, z\] in mm. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or its name. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -153,12 +153,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.line3d\`, \`sketch.spline3d\` and \`sketch.arc3d\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn: one per segment for a line, one for a spline or an arc. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn: one per segment for a line, one for a spline or an arc. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` created `
@@ -182,13 +182,13 @@ What \`sketch.line3d\`, \`sketch.spline3d\` and \`sketch.arc3d\` return.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

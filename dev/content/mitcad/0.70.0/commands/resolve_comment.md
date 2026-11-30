@@ -20,10 +20,10 @@ Comments
 
 Resolves a comment (from open or addressed). Its reference: model\_reference \{"command": "resolve\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "resolve_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "resolve_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

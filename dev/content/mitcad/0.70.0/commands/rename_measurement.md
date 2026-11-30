@@ -20,11 +20,11 @@ Measurement objects
 
 Renames a measurement. Its reference: model\_reference \{"command": "rename\_measurement"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_measurement" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
-| ` new_name ` | ` string ` | Yes | Its new name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_measurement" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
+| ` new_name ` | ` string ` | Yes | Its new name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

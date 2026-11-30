@@ -14,12 +14,12 @@
 
 Make two points coincident, put a point on a curve or a sketch axis, make two lines collinear, or put one circle or arc on another (concentric and equal).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` CoincidentOperand `](#input-json-schema-type-coincidentoperand) | Yes | A point, a curve or axis (\`x\` / \`y\`: the sketch's own axes, unless a curve has that id; an axis becomes a linked construction line on it, reported in \`created\`), a line's middle \`\{midpoint: line\_id\}\` or a model edge or vertex. |
-| ` b ` | [` CoincidentOperand `](#input-json-schema-type-coincidentoperand) | Yes | The other one, as \`a\`. Two lines become collinear; two circles or arcs make the second lie on the first. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when a constraint is added for a point and a point, a point and a curve or two lines, and it turns out redundant. default: ` null ` |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` CoincidentOperand `](#input-json-schema-type-coincidentoperand) | Yes | A point, a curve or axis (\`x\` / \`y\`: the sketch's own axes, unless a curve has that id; an axis becomes a linked construction line on it, reported in \`created\`), a line's middle \`\{midpoint: line\_id\}\` or a model edge or vertex. |  |
+| ` b ` | [` CoincidentOperand `](#input-json-schema-type-coincidentoperand) | Yes | The other one, as \`a\`. Two lines become collinear; two circles or arcs make the second lie on the first. |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when a constraint is added for a point and a point, a point and a curve or two lines, and it turns out redundant. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -243,10 +243,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.coincident\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -261,13 +261,13 @@ What \`sketch.constraint.coincident\` returns.
 
 What a command that adds one constraint returns: the constraint, the sketch's solve and, when the sketch already determined the constraint, what determines it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The new constraint's id. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
 
 
 ### Exact Output JSON Schema

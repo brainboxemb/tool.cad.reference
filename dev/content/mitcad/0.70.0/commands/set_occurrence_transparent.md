@@ -20,11 +20,11 @@ Commands \> Visibility and display \> Transparent bodies and occurrences
 
 Draws an occurrence, with what it contains, see-through or opaque. Its reference: model\_reference \{"command": "set\_occurrence\_transparent"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_occurrence_transparent" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` transparent ` | ` boolean ` | Yes | true see-through, false opaque |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_occurrence_transparent" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` transparent ` | ` boolean ` | Yes | true see-through, false opaque |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,19 +14,19 @@
 
 Add a joint between two occurrences, mated at two joint origins, and re-solve. A relation type (parallel, perpendicular, angle, point\_on\_plane, point\_on\_line, line\_on\_plane) ties only some directions or points and is made where the parts are. An expression given for \`offset\`, \`angle\` or a value is kept with the joint and worked out again whenever the design changes. The joint starts at its values inside its limits, and a part moved to a limit is said so in \`warnings\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side a: a joint origin, as an object in world coordinates or a joint origin's name. The two sides must be on different occurrences. |
-| ` b ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side b: a joint origin, as \`a\`. |
-| ` type ` | [` JointType `](#input-json-schema-type-jointtype) | Yes | The joint's type. |
-| ` angle ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The turn about that distance, in degrees or an expression; for an angle relation, its tilt from mated. Default: none, or a half turn where that turns b less, so faces that already meet stay as they are. |
-| ` flip ` | ` boolean \| null ` | No | Whether b's z lies along a's instead of against it. Default: false (the origins are mated, b's z against a's as two faces meet); true keeps two origins given at one point with the same z and x as they are. A point origin without x takes its x from z, so give x on both, or use joint.as\_built, to keep a turned part where it is. default: ` null ` |
-| ` limits ` | [` JointLimits `](#input-json-schema-type-jointlimits) \| ` null ` | No | The limits of each value: \[min, max\] pairs, with null for a value without limits. Default: none. |
-| ` name ` | ` string \| null ` | No | The joint's name. Default: its type, \`Joint\` and the first number no joint's name has. Blank text gives the default. default: ` null ` |
-| ` offset ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The distance from a's frame to b's along z, in mm or an expression. Default: 0. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
-| ` value ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | One value, for the joint's first coordinate, when \`values\` is not a list. Ignored (and not checked) when \`values\` is a list. |
-| ` values ` | [` JointValues `](#input-json-schema-type-jointvalues) \| ` null ` | No | The joint's values to start at: one per coordinate (angles in degrees, distances in mm, or expressions the joint then follows). Default: 0 for each, or for a relation or a joint that closes a loop, where the parts are. Wins over \`value\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side a: a joint origin, as an object in world coordinates or a joint origin's name. The two sides must be on different occurrences. |  |
+| ` b ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side b: a joint origin, as \`a\`. |  |
+| ` type ` | [` JointType `](#input-json-schema-type-jointtype) | Yes | The joint's type. |  |
+| ` angle ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The turn about that distance, in degrees or an expression; for an angle relation, its tilt from mated. Default: none, or a half turn where that turns b less, so faces that already meet stay as they are. |  |
+| ` flip ` | ` boolean \| null ` | No | Whether b's z lies along a's instead of against it. Default: false (the origins are mated, b's z against a's as two faces meet); true keeps two origins given at one point with the same z and x as they are. A point origin without x takes its x from z, so give x on both, or use joint.as\_built, to keep a turned part where it is. | default: ` null ` |
+| ` limits ` | [` JointLimits `](#input-json-schema-type-jointlimits) \| ` null ` | No | The limits of each value: \[min, max\] pairs, with null for a value without limits. Default: none. |  |
+| ` name ` | ` string \| null ` | No | The joint's name. Default: its type, \`Joint\` and the first number no joint's name has. Blank text gives the default. | default: ` null ` |
+| ` offset ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The distance from a's frame to b's along z, in mm or an expression. Default: 0. |  |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` value ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | One value, for the joint's first coordinate, when \`values\` is not a list. Ignored (and not checked) when \`values\` is a list. |  |
+| ` values ` | [` JointValues `](#input-json-schema-type-jointvalues) \| ` null ` | No | The joint's values to start at: one per coordinate (angles in degrees, distances in mm, or expressions the joint then follows). Default: 0 for each, or for a relation or a joint that closes a loop, where the parts are. Wins over \`value\`. |  |
 
 
 ### Structure: ` limits `
@@ -687,16 +687,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` joint ` | ` integer ` | Yes | The new joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` joint ` | ` integer ` | Yes | The new joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |  |
 
 
 ### Structure: ` conflicts `
@@ -731,11 +731,11 @@ What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint 
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -744,10 +744,10 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

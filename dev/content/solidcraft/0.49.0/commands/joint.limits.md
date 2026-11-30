@@ -14,13 +14,13 @@
 
 Set one of a joint's value limits, or clear it. A value already past the new limit moves to it. Give \`min\` and \`max\` together, or neither to clear.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. |
-| ` index ` | ` number \| null ` | No | Which value, counted from zero (0 for a revolute joint's angle); a negative number is 0. Default: 0. default: ` null `; format: ` "double" ` |
-| ` max ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The highest the value goes, as \`min\`. |
-| ` min ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The lowest the value goes, in degrees or mm, or an expression. With \`max\`; leave both out to clear the limit. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. |  |
+| ` index ` | ` number \| null ` | No | Which value, counted from zero (0 for a revolute joint's angle); a negative number is 0. Default: 0. | default: ` null `; format: ` "double" ` |
+| ` max ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The highest the value goes, as \`min\`. |  |
+| ` min ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The lowest the value goes, in degrees or mm, or an expression. With \`max\`; leave both out to clear the limit. |  |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
 
 
 ### Referenced types
@@ -123,15 +123,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.limits\` and \`joint.solve\` return: the solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` omitted ` | [` Omitted `](#output-json-schema-type-omitted) \| ` null ` | No | With \`dof\_free\_only\`: how many occurrences were left out of \`dof\`. Left out when none were. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` omitted ` | [` Omitted `](#output-json-schema-type-omitted) \| ` null ` | No | With \`dof\_free\_only\`: how many occurrences were left out of \`dof\`. Left out when none were. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` conflicts `
@@ -167,12 +167,12 @@ What \`joint.limits\` and \`joint.solve\` return: the solve.
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -181,11 +181,11 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Omitted
@@ -194,13 +194,13 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 The rows a filter left out of a reply, counted so that a caller knows they are there.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by_type ` | ` object ` | No | Those joints by type (as \`type\` names them). |
-| ` dof ` | ` integer ` | No | How many occurrences were left out of \`dof\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` floating ` | ` integer ` | No | How many floating chains were left out. minimum: ` 0 `; format: ` "uint" ` |
-| ` joints ` | ` integer ` | No | How many joints were left out. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by_type ` | ` object ` | No | Those joints by type (as \`type\` names them). |  |
+| ` dof ` | ` integer ` | No | How many occurrences were left out of \`dof\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` floating ` | ` integer ` | No | How many floating chains were left out. | minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | No | How many joints were left out. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Output JSON Schema

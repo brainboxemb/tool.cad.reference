@@ -20,16 +20,16 @@ Sketch commands
 
 Adds a planar sketch at the timeline marker. Result: uid, name. Its reference: model\_reference \{"command": "sketch.create"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.create" ` | Yes |  |
-| ` context ` | ` string ` | No | Where the active component is seen (its first occurrence path when left out) |
-| ` frame ` | ` object ` | No | Its own frame on the plane |
-| ` name ` | ` string ` | No | Its name; default the next Sketch\<n\> |
-| ` occurrence ` | ` string ` | No | Where the plane was picked: the occurrence path of another component's plane |
-| ` plane ` | ` string \| object ` | No | Its plane: xy (the default), xz, yz, a construction plane "F5", a planar face \{"face", "body"\}, or a curved face \{"face", "body", "developed": \{"angle"\}\} |
-| ` project_face ` | ` boolean ` | No | On a planar face: its outline projected into the sketch, linked (result: projected); default: ` false ` |
-| ` upright ` | ` boolean ` | No | Without frame: the frame that shows the design upright; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.create" ` | Yes |  |  |
+| ` context ` | ` string ` | No | Where the active component is seen (its first occurrence path when left out) |  |
+| ` frame ` | ` object ` | No | Its own frame on the plane |  |
+| ` name ` | ` string ` | No | Its name; default the next Sketch\<n\> |  |
+| ` occurrence ` | ` string ` | No | Where the plane was picked: the occurrence path of another component's plane |  |
+| ` plane ` | ` string \| object ` | No | Its plane: xy (the default), xz, yz, a construction plane "F5", a planar face \{"face", "body"\}, or a curved face \{"face", "body", "developed": \{"angle"\}\} |  |
+| ` project_face ` | ` boolean ` | No | On a planar face: its outline projected into the sketch, linked (result: projected) | default: ` false ` |
+| ` upright ` | ` boolean ` | No | Without frame: the frame that shows the design upright | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

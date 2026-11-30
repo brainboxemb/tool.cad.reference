@@ -14,9 +14,9 @@
 
 Delete one of the calling plugin's files: one undoable edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 ### Exact Input JSON Schema
@@ -45,11 +45,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`storage.delete\_blob\` did.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` boolean ` | Yes | False when there was no such file. |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` boolean ` | Yes | False when there was no such file. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

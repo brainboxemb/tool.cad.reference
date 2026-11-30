@@ -14,11 +14,11 @@ Edit Sheet Fill
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fill ` | ` string ` | Yes |  |
-| ` boundary ` | [` Boundary `](#input-json-schema-type-boundary) \| ` null ` | No |  |
-| ` paint ` | [` Paint `](#input-json-schema-type-paint) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fill ` | ` string ` | Yes |  |  |
+| ` boundary ` | [` Boundary `](#input-json-schema-type-boundary) \| ` null ` | No |  |  |
+| ` paint ` | [` Paint `](#input-json-schema-type-paint) \| ` null ` | No |  |  |
 
 
 ### Structure: ` boundary `
@@ -39,10 +39,10 @@ Edit Sheet Fill
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
-| ` outer ` | ` array ` of (` string `) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |  |
 
 
 #### Input JSON Schema type Paint
@@ -167,10 +167,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawing ` | ` string ` | Yes |  |
-| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |  |
 
 
 ### Structure: ` fills `
@@ -185,10 +185,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
-| ` outer ` | ` array ` of (` string `) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |  |
 
 
 #### Output JSON Schema type Paint
@@ -210,15 +210,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary ` | [` Boundary `](#output-json-schema-type-boundary) | Yes |  |
-| ` fill ` | ` string ` | Yes |  |
-| ` paint ` | [` Paint `](#output-json-schema-type-paint) | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` status ` | [` Status `](#output-json-schema-type-status) | Yes |  |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary ` | [` Boundary `](#output-json-schema-type-boundary) | Yes |  |  |
+| ` fill ` | ` string ` | Yes |  |  |
+| ` paint ` | [` Paint `](#output-json-schema-type-paint) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` status ` | [` Status `](#output-json-schema-type-status) | Yes |  |  |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type Status

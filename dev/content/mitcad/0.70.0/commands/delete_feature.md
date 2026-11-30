@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Deletes a feature. Result: deleted (uids in timeline order). Its reference: model\_reference \{"command": "delete\_feature"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_feature" ` | Yes |  |
-| ` uid ` | ` string ` | Yes | The feature; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` dependents ` | ` boolean ` | No | Also delete the features that depend on it; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_feature" ` | Yes |  |  |
+| ` uid ` | ` string ` | Yes | The feature | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` dependents ` | ` boolean ` | No | Also delete the features that depend on it | default: ` false ` |
 
 
 ### Upstream examples (not replay-verified)

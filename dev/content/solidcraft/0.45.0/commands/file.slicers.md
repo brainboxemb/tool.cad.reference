@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.slicers\` returns: the slicers found on this machine, known ones in a fixed order (empty in the browser). Pass an entry's \`id\`, its \`name\` or its \`program\` as \`file.send\_to\_slicer\`'s or \`file.save\_mesh\`'s \`slicer\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` slicers ` | ` array ` of ([` SlicerInfo `](#output-json-schema-type-slicerinfo)) | Yes | The slicers installed on this machine. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` slicers ` | ` array ` of ([` SlicerInfo `](#output-json-schema-type-slicerinfo)) | Yes | The slicers installed on this machine. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -55,12 +55,12 @@ What \`file.slicers\` returns: the slicers found on this machine, known ones in 
 
 One installed slicer.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` icon ` | ` string \| null ` | Yes | The path of the application's icon file (a PNG, a macOS \`.icns\` file or a Windows program); null when none was found. |
-| ` id ` | ` string ` | Yes | \`prusa\`, \`bambu\`, … for the known ones, \`custom\` for a program the user picked. When one slicer is installed more than once, each install has its own id (\`prusa#\<where it was found\>\`). |
-| ` name ` | ` string ` | Yes | The name to show, which says which install it is when there are several. |
-| ` program ` | ` string \| null ` | Yes | The program that is started, as a path or a command name; null when there is none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` icon ` | ` string \| null ` | Yes | The path of the application's icon file (a PNG, a macOS \`.icns\` file or a Windows program); null when none was found. |  |
+| ` id ` | ` string ` | Yes | \`prusa\`, \`bambu\`, … for the known ones, \`custom\` for a program the user picked. When one slicer is installed more than once, each install has its own id (\`prusa#\<where it was found\>\`). |  |
+| ` name ` | ` string ` | Yes | The name to show, which says which install it is when there are several. |  |
+| ` program ` | ` string \| null ` | Yes | The program that is started, as a path or a command name; null when there is none. |  |
 
 
 ### Exact Output JSON Schema

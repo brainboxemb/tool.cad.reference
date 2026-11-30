@@ -20,11 +20,11 @@ Sheet process profiles \> Cut sheets: kerf compensation and nesting
 
 Places every part of a cut sheet by simple automatic nesting: each turned so its longer side lies along the sheet's width, in rows from the lower left corner, the tallest first (mitcad#1939). Result: drawing, warnings. Its reference: model\_reference \{"command": "nest\_cut\_sheet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "nest_cut_sheet" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |
-| ` gap ` | ` number ` | No | The room between parts and from the edges, mm; 5 when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "nest_cut_sheet" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |  |
+| ` gap ` | ` number ` | No | The room between parts and from the edges, mm; 5 when left out |  |
 
 
 ### Upstream examples (not replay-verified)

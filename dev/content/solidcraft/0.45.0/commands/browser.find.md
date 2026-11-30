@@ -14,10 +14,10 @@
 
 Search the Browser by name, as its search field does. Give \`text\`, \`kinds\` or both. Read-only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kinds ` | [` FindKinds `](#input-json-schema-type-findkinds) \| ` null ` | No | The kinds of thing to list. Default: every kind. |
-| ` text ` | [` FindText `](#input-json-schema-type-findtext) \| ` null ` | No | What the names hold. Default: every name of the \`kinds\` given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kinds ` | [` FindKinds `](#input-json-schema-type-findkinds) \| ` null ` | No | The kinds of thing to list. Default: every kind. |  |
+| ` text ` | [` FindText `](#input-json-schema-type-findtext) \| ` null ` | No | What the names hold. Default: every name of the \`kinds\` given. |  |
 
 
 ### Structure: ` kinds `
@@ -110,12 +110,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.find\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` found ` | ` array ` of ([` Found `](#output-json-schema-type-found)) | Yes | The matches in browser order (folders, then joints, then placements, each placement's contents after it), at most 10000 (\`MAX\_LISTED\`). |
-| ` incomplete ` | ` boolean ` | Yes | The search stopped at 100000 placements (\`MAX\_PLACEMENTS\`): there may be more. |
-| ` total ` | ` integer ` | Yes | Every match, listed or not. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` found ` | ` array ` of ([` Found `](#output-json-schema-type-found)) | Yes | The matches in browser order (folders, then joints, then placements, each placement's contents after it), at most 10000 (\`MAX\_LISTED\`). |  |
+| ` incomplete ` | ` boolean ` | Yes | The search stopped at 100000 placements (\`MAX\_PLACEMENTS\`): there may be more. |  |
+| ` total ` | ` integer ` | Yes | Every match, listed or not. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` found `
@@ -134,13 +134,13 @@ What \`browser.find\` returns.
 
 One thing a search found, as the browser lists it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string ` | Yes | The browser's key for it: a body's name in its component, a sketch's or construction feature's id, a placement's occurrence id, a joint's id. |
-| ` kind ` | [` Kind `](#output-json-schema-type-kind) | Yes |  |
-| ` name ` | ` string ` | Yes | The name it is listed under. |
-| ` path ` | ` array ` of (` integer `) | Yes | The placement it is listed in, or a component's own placement (empty: the design itself). |
-| ` item ` | ` object \| null ` | No | What \`select.set\` takes for it (none for a joint). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string ` | Yes | The browser's key for it: a body's name in its component, a sketch's or construction feature's id, a placement's occurrence id, a joint's id. |  |
+| ` kind ` | [` Kind `](#output-json-schema-type-kind) | Yes |  |  |
+| ` name ` | ` string ` | Yes | The name it is listed under. |  |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement it is listed in, or a component's own placement (empty: the design itself). |  |
+| ` item ` | ` object \| null ` | No | What \`select.set\` takes for it (none for a joint). |  |
 
 
 #### Output JSON Schema type Kind

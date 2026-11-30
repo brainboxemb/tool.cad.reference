@@ -14,15 +14,15 @@
 
 Bind a body of a render setup to optical numbers (glass, tinted media, subsurface scattering), for the CPU or GPU renderer, in one undo step. The design's geometry and engineering materials don't change. The setup may render on the CPU or GPU.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body_index ` | ` integer ` | Yes | The body's place in the render scene, from 0, as \`render.library.targets\` gives it. minimum: ` 0 `; format: ` "uint" ` |
-| ` body_name ` | ` string ` | Yes | The body's name at that place; a body that moved in the list is refused. |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` optics ` | ` object ` | Yes | The body's optical numbers, for the CPU or GPU renderer. Each field has a default: \`\{\}\` is clear glass with a refractive index of 1.5. These are render-only numbers, not an engineering material. |
-| ` replace ` | ` boolean ` | No | Replace optics the body already has. Without it, such a body is refused. default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body_index ` | ` integer ` | Yes | The body's place in the render scene, from 0, as \`render.library.targets\` gives it. | minimum: ` 0 `; format: ` "uint" ` |
+| ` body_name ` | ` string ` | Yes | The body's name at that place; a body that moved in the list is refused. |  |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
+| ` optics ` | ` object ` | Yes | The body's optical numbers, for the CPU or GPU renderer. Each field has a default: \`\{\}\` is clear glass with a refractive index of 1.5. These are render-only numbers, not an engineering material. |  |
+| ` replace ` | ` boolean ` | No | Replace optics the body already has. Without it, such a body is refused. | default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` optics `
@@ -271,13 +271,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.optics.bind\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` certification ` | ` string ` | Yes | What the image producer checks before it draws the body: closed topology and nested containment. |
-| ` geometry_and_engineering_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and engineering data don't change. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` certification ` | ` string ` | Yes | What the image producer checks before it draws the body: closed topology and nested containment. |  |
+| ` geometry_and_engineering_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and engineering data don't change. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

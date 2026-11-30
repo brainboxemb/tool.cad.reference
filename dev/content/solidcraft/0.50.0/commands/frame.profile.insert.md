@@ -14,14 +14,14 @@
 
 Draw a built-in profile into a sketch as lines and arcs, placed by its anchor and turned about it. A tube's inside is drawn too, so the wall is one profile. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | Yes | The profile, as \`frame.profile.list\` describes the kinds. |
-| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point that is placed on \`at\`. Default: origin. |
-| ` angle ` | [` Radians `](#input-json-schema-type-radians) \| ` null ` | No | How far the profile turns about the anchor, in radians counter-clockwise (not degrees). Default: 0. |
-| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the anchor goes, in sketch mm. Default: the origin. |
-| ` fixed ` | ` boolean \| null ` | No | Lock the curves, so that solving the sketch keeps the shape. Default: true. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in, by id or name. Default: the sketch being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | Yes | The profile, as \`frame.profile.list\` describes the kinds. |  |
+| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point that is placed on \`at\`. Default: origin. |  |
+| ` angle ` | [` Radians `](#input-json-schema-type-radians) \| ` null ` | No | How far the profile turns about the anchor, in radians counter-clockwise (not degrees). Default: 0. |  |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the anchor goes, in sketch mm. Default: the origin. |  |
+| ` fixed ` | ` boolean \| null ` | No | Lock the curves, so that solving the sketch keeps the shape. Default: true. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in, by id or name. Default: the sketch being edited. |  |
 
 
 ### Structure: ` anchor `
@@ -851,13 +851,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`frame.profile.insert\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` created ` | [` CreatedIds `](#output-json-schema-type-createdids) | Yes | What the insertion added to the sketch. |
-| ` section ` | [` ProfileSection `](#output-json-schema-type-profilesection) | Yes | The inserted profile's section, as \`frame.profile.properties\` reports it. |
-| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve, or null when it was not solved again. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` created ` | [` CreatedIds `](#output-json-schema-type-createdids) | Yes | What the insertion added to the sketch. |  |
+| ` section ` | [` ProfileSection `](#output-json-schema-type-profilesection) | Yes | The inserted profile's section, as \`frame.profile.properties\` reports it. |  |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve, or null when it was not solved again. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -877,14 +877,14 @@ What \`frame.profile.insert\` returns.
 
 The ids of what a sketch edit added, stable and never reused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added, dimensions apart. |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves added. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | The dimensions added. |
-| ` points ` | ` array ` of (` string `) | Yes | The points added. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array ` of (` string `) | No | The wires added. Left out when there are none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added, dimensions apart. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves added. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | The dimensions added. |  |
+| ` points ` | ` array ` of (` string `) | Yes | The points added. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` wires ` | ` array ` of (` string `) | No | The wires added. Left out when there are none. |  |
 
 
 #### Output JSON Schema type ProfileOut
@@ -949,19 +949,19 @@ A built-in profile: \{"kind", …its dimensions\}, each in mm but a channel's \`
 
 A profile's section, as \`frame.profile.properties\` and \`frame.profile.insert\` report it. Lengths are in mm, areas in mm² and second moments in mm⁴.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | The section's area, mm². format: ` "double" ` |
-| ` centroid ` | ` array ` of (` number `) | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` height ` | ` number ` | Yes | The bounding box's height, mm. format: ` "double" ` |
-| ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴. format: ` "double" ` |
-| ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴. format: ` "double" ` |
-| ` iyy ` | ` number ` | Yes | ∫ x² dA about the centroid: bending about the y axis, mm⁴. format: ` "double" ` |
-| ` profile ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | The profile with every default filled in. |
-| ` width ` | ` number ` | Yes | The bounding box's width, mm. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` mass_per_m ` | ` number \| null ` | No | With a \`density\`: the mass of a metre of the profile, kg/m. format: ` "double" ` |
-| ` size ` | ` string \| null ` | No | The standard size it is, by name, when it was given as one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area ` | ` number ` | Yes | The section's area, mm². | format: ` "double" ` |
+| ` centroid ` | ` array ` of (` number `) | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` height ` | ` number ` | Yes | The bounding box's height, mm. | format: ` "double" ` |
+| ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴. | format: ` "double" ` |
+| ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴. | format: ` "double" ` |
+| ` iyy ` | ` number ` | Yes | ∫ x² dA about the centroid: bending about the y axis, mm⁴. | format: ` "double" ` |
+| ` profile ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | The profile with every default filled in. |  |
+| ` width ` | ` number ` | Yes | The bounding box's width, mm. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` mass_per_m ` | ` number \| null ` | No | With a \`density\`: the mass of a metre of the profile, kg/m. | format: ` "double" ` |
+| ` size ` | ` string \| null ` | No | The standard size it is, by name, when it was given as one. |  |
 
 
 #### Output JSON Schema type SketchSolve
@@ -970,13 +970,13 @@ A profile's section, as \`frame.profile.properties\` and \`frame.profile.insert\
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |  |
 
 
 ### Exact Output JSON Schema

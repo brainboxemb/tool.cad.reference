@@ -14,14 +14,14 @@
 
 Draw an axis-aligned rectangle from two opposite corners, its four corners rounded alike, as one undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` p0 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | One corner of the rectangle before rounding, as \`sketch.rectangle.two\_point\` takes it. |
-| ` p1 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The opposite corner. It must differ from \`p0\` in both x and y. |
-| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The corner radius, in mm: a number or an expression over the design's parameters. Positive and less than half the shorter side. One radius dimension holds it; the other arcs are equal to it. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` p0 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | One corner of the rectangle before rounding, as \`sketch.rectangle.two\_point\` takes it. |  |
+| ` p1 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The opposite corner. It must differ from \`p0\` in both x and y. |  |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The corner radius, in mm: a number or an expression over the design's parameters. Positive and less than half the shorter side. One radius dimension holds it; the other arcs are equal to it. |  |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -215,18 +215,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.rectangle.rounded\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` arcs ` | ` array ` of (` string `) | Yes | The corner arcs: bottom-left, bottom-right, top-right, top-left. |
-| ` centre ` | ` string \| null ` | Yes | The point held at the midpoint of the construction diagonal. |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: the rectangle's, then the fillet's (tangencies and the arcs equal to the first). |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides, then the four corner arcs. |
-| ` diagonal ` | ` string \| null ` | Yes | The construction diagonal between opposite corner-arc centres. |
-| ` param ` | ` string ` | Yes | The parameter that holds the corner radius. |
-| ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place. They end at the arcs now; there are no sharp corners to name. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve after the rounding: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` arcs ` | ` array ` of (` string `) | Yes | The corner arcs: bottom-left, bottom-right, top-right, top-left. |  |
+| ` centre ` | ` string \| null ` | Yes | The point held at the midpoint of the construction diagonal. |  |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: the rectangle's, then the fillet's (tangencies and the arcs equal to the first). |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides, then the four corner arcs. |  |
+| ` diagonal ` | ` string \| null ` | Yes | The construction diagonal between opposite corner-arc centres. |  |
+| ` param ` | ` string ` | Yes | The parameter that holds the corner radius. |  |
+| ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place. They end at the arcs now; there are no sharp corners to name. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve after the rounding: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` arcs `
@@ -258,13 +258,13 @@ What \`sketch.rectangle.rounded\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 #### Output JSON Schema type RectSides
@@ -273,12 +273,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 An axis-aligned rectangle's sides by place, as line ids.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom ` | ` string \| null ` | Yes | The bottom side (least y). |
-| ` left ` | ` string \| null ` | Yes | The left side (least x). |
-| ` right ` | ` string \| null ` | Yes | The right side (greatest x). |
-| ` top ` | ` string \| null ` | Yes | The top side (greatest y). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom ` | ` string \| null ` | Yes | The bottom side (least y). |  |
+| ` left ` | ` string \| null ` | Yes | The left side (least x). |  |
+| ` right ` | ` string \| null ` | Yes | The right side (greatest x). |  |
+| ` top ` | ` string \| null ` | Yes | The top side (greatest y). |  |
 
 
 ### Exact Output JSON Schema

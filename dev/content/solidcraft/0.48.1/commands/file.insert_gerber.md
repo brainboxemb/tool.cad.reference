@@ -14,19 +14,19 @@
 
 Insert a printed circuit board from its fabrication files into a new component named after the board, in the active component: the board outline layer (Gerber, RS-274X) and any drill files (Excellon) become a sketch \`Outline\` on XY with the outline and every drilled hole and routed slot, and one extrude of the board by its thickness as the body \`Board\`. Closed loops inside the outline are cut-outs. A hole or slot that is not wholly inside the board is skipped with a warning; holes may overlap. The component's properties say which file was which layer (\`pcb.outline\`, \`pcb.drills\`, \`pcb.\<layer\>\`) and the thickness (\`pcb.thickness\`). Copper, solder-mask and silkscreen layers (Gerber files) are optional. Each is read exactly into hidden sketches in the component (\`Top copper\`, \`Bottom mask\`...: the area the layer covers, top layers on the top face, bottom ones on the bottom face, as seen from above), kept for later work such as machining. The board is also given each side's printed look, as an image on the face (\`Top print\`, \`Bottom print\`): solder mask, copper under it, bare copper in the chosen finish and the print. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drills ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Excellon drill files, by path: one or a list of up to 16 (plated and non-plated holes often come in separate files). Default: none. |
-| ` drills_text ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Excellon drill files' text, instead of or as well as \`drills\`: one or a list of up to 16. |
-| ` finish ` | ` enum ` | No | How copper the solder mask leaves bare looks: \`hasl\` (tin, silver-grey; the default) or \`enig\` (gold). default: ` null `; enum: ` ["hasl", "enig", null] ` |
-| ` layers ` | [` Layers `](#input-json-schema-type-layers) \| ` null ` | No | Copper, solder-mask and silkscreen Gerber files, by path. Default: none. |
-| ` layers_text ` | [` Layers `](#input-json-schema-type-layers) \| ` null ` | No | The same layers' Gerber text, instead of files; a layer is given once, here or in \`layers\`. |
-| ` name ` | ` string \| null ` | No | The new component's name. Default: the outline file's name without its extension, or \`Board\` for \`outline\_text\`. default: ` null ` |
-| ` origin ` | ` enum ` | No | Where the board goes: \`file\` (the default) keeps the coordinates the files give; \`corner\` moves the board so the lower-left corner of the box around its outline is at the origin. default: ` null `; enum: ` ["file", "corner", null] ` |
-| ` outline ` | ` string \| null ` | No | The board outline layer, a Gerber file: its path. Give this or \`outline\_text\`. default: ` null ` |
-| ` outline_text ` | ` string \| null ` | No | The board outline layer's Gerber text, instead of a file. Give this or \`outline\`. default: ` null ` |
-| ` set ` | ` string \| null ` | No | A board's files as one: a zip, a folder, or any file in the board's folder. Each file's layer is found from what it says (Gerber X2 attributes, an Excellon header), the job file (\`.gbrjob\`, which also gives the thickness and finish when they aren't given) and its name. With a set, \`outline\`, \`drills\` and \`layers\` name files in it, to use instead of those found. default: ` null ` |
-| ` thickness ` | ` number \| null ` | No | The board's thickness, in mm: more than 0, at most 20. Default: 1.6. default: ` null `; maximum: ` 20 `; exclusiveMinimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drills ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Excellon drill files, by path: one or a list of up to 16 (plated and non-plated holes often come in separate files). Default: none. |  |
+| ` drills_text ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Excellon drill files' text, instead of or as well as \`drills\`: one or a list of up to 16. |  |
+| ` finish ` | ` enum ` | No | How copper the solder mask leaves bare looks: \`hasl\` (tin, silver-grey; the default) or \`enig\` (gold). | default: ` null `; enum: ` ["hasl", "enig", null] ` |
+| ` layers ` | [` Layers `](#input-json-schema-type-layers) \| ` null ` | No | Copper, solder-mask and silkscreen Gerber files, by path. Default: none. |  |
+| ` layers_text ` | [` Layers `](#input-json-schema-type-layers) \| ` null ` | No | The same layers' Gerber text, instead of files; a layer is given once, here or in \`layers\`. |  |
+| ` name ` | ` string \| null ` | No | The new component's name. Default: the outline file's name without its extension, or \`Board\` for \`outline\_text\`. | default: ` null ` |
+| ` origin ` | ` enum ` | No | Where the board goes: \`file\` (the default) keeps the coordinates the files give; \`corner\` moves the board so the lower-left corner of the box around its outline is at the origin. | default: ` null `; enum: ` ["file", "corner", null] ` |
+| ` outline ` | ` string \| null ` | No | The board outline layer, a Gerber file: its path. Give this or \`outline\_text\`. | default: ` null ` |
+| ` outline_text ` | ` string \| null ` | No | The board outline layer's Gerber text, instead of a file. Give this or \`outline\`. | default: ` null ` |
+| ` set ` | ` string \| null ` | No | A board's files as one: a zip, a folder, or any file in the board's folder. Each file's layer is found from what it says (Gerber X2 attributes, an Excellon header), the job file (\`.gbrjob\`, which also gives the thickness and finish when they aren't given) and its name. With a set, \`outline\`, \`drills\` and \`layers\` name files in it, to use instead of those found. | default: ` null ` |
+| ` thickness ` | ` number \| null ` | No | The board's thickness, in mm: more than 0, at most 20. Default: 1.6. | default: ` null `; maximum: ` 20 `; exclusiveMinimum: ` 0 ` |
 
 
 ### Structure: ` drills `
@@ -57,14 +57,14 @@ Insert a printed circuit board from its fabrication files into a new component n
 
 A board's image layers, each optional: a Gerber file's path (or text, in \`layers\_text\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bottom_copper ` | ` string \| null ` | No | The bottom copper layer. default: ` null ` |
-| ` bottom_mask ` | ` string \| null ` | No | The bottom solder-mask layer. default: ` null ` |
-| ` bottom_silk ` | ` string \| null ` | No | The bottom silkscreen layer. default: ` null ` |
-| ` top_copper ` | ` string \| null ` | No | The top copper layer. default: ` null ` |
-| ` top_mask ` | ` string \| null ` | No | The top solder-mask layer (what it draws is where the mask is left open). default: ` null ` |
-| ` top_silk ` | ` string \| null ` | No | The top silkscreen (legend) layer. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bottom_copper ` | ` string \| null ` | No | The bottom copper layer. | default: ` null ` |
+| ` bottom_mask ` | ` string \| null ` | No | The bottom solder-mask layer. | default: ` null ` |
+| ` bottom_silk ` | ` string \| null ` | No | The bottom silkscreen layer. | default: ` null ` |
+| ` top_copper ` | ` string \| null ` | No | The top copper layer. | default: ` null ` |
+| ` top_mask ` | ` string \| null ` | No | The top solder-mask layer (what it draws is where the mask is left open). | default: ` null ` |
+| ` top_silk ` | ` string \| null ` | No | The top silkscreen (legend) layer. | default: ` null ` |
 
 
 #### Input JSON Schema type StringList
@@ -273,25 +273,25 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.insert\_gerber\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body the extrude made: one per separate board in the outline, usually just one. |
-| ` body ` | ` string ` | Yes | The board body's name. |
-| ` component ` | ` integer ` | Yes | The new component's id: the board's sketch, extrude and body are in it. minimum: ` 0 `; format: ` "uint64" ` |
-| ` component_name ` | ` string ` | Yes | The new component's name: the board's name. |
-| ` feature ` | ` integer ` | Yes | The extrude's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` holes ` | ` integer ` | Yes | How many drilled holes the board has (vias not counted). minimum: ` 0 `; format: ` "uint" ` |
-| ` offset ` | ` array ` of (` number `) | Yes | What was added to the files' coordinates to place the board, \[x, y\] in mm: \[0, 0\] with \`origin: file\`. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` sketch ` | ` integer ` | Yes | The new sketch's id (\`Outline\`): the outline, holes and slots. minimum: ` 0 `; format: ` "uint64" ` |
-| ` skipped ` | ` integer ` | Yes | How many holes and slots were left out (outside the board, across its edge, or repeated). minimum: ` 0 `; format: ` "uint" ` |
-| ` slots ` | ` integer ` | Yes | How many routed slots the board has. minimum: ` 0 `; format: ` "uint" ` |
-| ` thickness ` | ` number ` | Yes | The board's thickness, in mm. format: ` "double" ` |
-| ` vias ` | ` integer ` | Yes | How many vias (holes the drill file marks as vias, or unmarked plated ones of 0.5 mm or less). They are still holes to drill, each at its size, in the hidden sketch \`Vias\`; the body only shows them on its look, not cut, so it stays quick to build. default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the readers and the import noticed, worded for a person (things skipped or guessed). |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` layer_sketches ` | ` array ` of (` integer `) | No | The layers' hidden sketches, by id, in the order the layers were given (a large layer fills more than one). |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` prints ` | ` array ` of (` string `) | No | The images laid on the board for its look (\`Top print\`, \`Bottom print\`). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body the extrude made: one per separate board in the outline, usually just one. |  |
+| ` body ` | ` string ` | Yes | The board body's name. |  |
+| ` component ` | ` integer ` | Yes | The new component's id: the board's sketch, extrude and body are in it. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` component_name ` | ` string ` | Yes | The new component's name: the board's name. |  |
+| ` feature ` | ` integer ` | Yes | The extrude's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` holes ` | ` integer ` | Yes | How many drilled holes the board has (vias not counted). | minimum: ` 0 `; format: ` "uint" ` |
+| ` offset ` | ` array ` of (` number `) | Yes | What was added to the files' coordinates to place the board, \[x, y\] in mm: \[0, 0\] with \`origin: file\`. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sketch ` | ` integer ` | Yes | The new sketch's id (\`Outline\`): the outline, holes and slots. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` skipped ` | ` integer ` | Yes | How many holes and slots were left out (outside the board, across its edge, or repeated). | minimum: ` 0 `; format: ` "uint" ` |
+| ` slots ` | ` integer ` | Yes | How many routed slots the board has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` thickness ` | ` number ` | Yes | The board's thickness, in mm. | format: ` "double" ` |
+| ` vias ` | ` integer ` | Yes | How many vias (holes the drill file marks as vias, or unmarked plated ones of 0.5 mm or less). They are still holes to drill, each at its size, in the hidden sketch \`Vias\`; the body only shows them on its look, not cut, so it stays quick to build. | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the readers and the import noticed, worded for a person (things skipped or guessed). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` layer_sketches ` | ` array ` of (` integer `) | No | The layers' hidden sketches, by id, in the order the layers were given (a large layer fills more than one). |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` prints ` | ` array ` of (` string `) | No | The images laid on the board for its look (\`Top print\`, \`Bottom print\`). |  |
 
 
 ### Structure: ` bodies `

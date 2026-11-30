@@ -20,12 +20,12 @@ Sketch commands
 
 Mirrored copies with symmetric constraints. Its reference: model\_reference \{"command": "sketch.mirror"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | ` string ` | Yes | A line (c\<n\>), or the sketch's own axis "x" or "y" |
-| ` cmd ` | ` "sketch.mirror" ` | Yes |  |
-| ` entities ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | ` string ` | Yes | A line (c\<n\>), or the sketch's own axis "x" or "y" |  |
+| ` cmd ` | ` "sketch.mirror" ` | Yes |  |  |
+| ` entities ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` entities `

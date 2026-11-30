@@ -20,10 +20,10 @@ Commands \> Analyses
 
 Deletes an analysis. Its reference: model\_reference \{"command": "delete\_analysis"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_analysis" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The analysis by its name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_analysis" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The analysis by its name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

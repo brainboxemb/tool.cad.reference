@@ -14,11 +14,11 @@
 
 Delete one autosaved design, or all of them.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` all ` | ` boolean \| null ` | No | Delete every entry left by an app that is no longer running. Default: false. default: ` null ` |
-| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. default: ` null ` |
-| ` id ` | ` string \| null ` | No | The entry to delete: an \`id\` from \`doc.recovery\_list\`. Needed unless \`all\` is true, and ignored then. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` all ` | ` boolean \| null ` | No | Delete every entry left by an app that is no longer running. Default: false. | default: ` null ` |
+| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. | default: ` null ` |
+| ` id ` | ` string \| null ` | No | The entry to delete: an \`id\` from \`doc.recovery\_list\`. Needed unless \`all\` is true, and ignored then. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -65,11 +65,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`doc.recovery\_discard\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` discarded ` | ` array ` of (` string `) | Yes | The ids deleted. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` discarded ` | ` array ` of (` string `) | Yes | The ids deleted. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` discarded `

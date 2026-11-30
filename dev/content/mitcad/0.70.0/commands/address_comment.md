@@ -20,12 +20,12 @@ Comments
 
 Marks an open comment addressed, saying what was done; put it in the same model\_command array as the change. Resolving is left to the user. Its reference: model\_reference \{"command": "address\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "address_comment" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The comment (C3); minLength: ` 1 ` |
-| ` resolution ` | ` string ` | Yes | What was done, briefly; minLength: ` 1 ` |
-| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "address_comment" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The comment (C3) | minLength: ` 1 ` |
+| ` resolution ` | ` string ` | Yes | What was done, briefly | minLength: ` 1 ` |
+| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |  |
 
 
 ### Upstream examples (not replay-verified)

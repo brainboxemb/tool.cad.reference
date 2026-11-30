@@ -14,9 +14,9 @@
 
 Pause or resume the current document's live Render preview without saving a setup.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` paused ` | ` boolean ` | Yes | True pauses refinement; false resumes it using the current visual settings. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` paused ` | ` boolean ` | Yes | True pauses refinement; false resumes it using the current visual settings. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,9 +46,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Pause or resume the current document's live Render preview without saving a setup.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` paused ` | ` boolean ` | Yes | True pauses refinement; false resumes it using the current visual settings. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` paused ` | ` boolean ` | Yes | True pauses refinement; false resumes it using the current visual settings. |  |
 
 
 ### Exact Output JSON Schema

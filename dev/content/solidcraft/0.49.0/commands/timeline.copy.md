@@ -14,9 +14,9 @@
 
 Copy features to the session's clipboard, and a snapshot of them for pasting into another design. The features stay where they are; the clipboard replaces what was copied before. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | [` FeatureKeys `](#input-json-schema-type-featurekeys) | Yes | The features to copy, by name or id: one name, or 1 to 1000 names and ids. Pasted in timeline order whatever the order given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | [` FeatureKeys `](#input-json-schema-type-featurekeys) | Yes | The features to copy, by name or id: one name, or 1 to 1000 names and ids. Pasted in timeline order whatever the order given. |  |
 
 
 ### Referenced types
@@ -86,11 +86,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.copy\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` copied ` | ` array ` of (` string `) | Yes | The names of the features copied, in timeline order. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` copied ` | ` array ` of (` string `) | Yes | The names of the features copied, in timeline order. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` copied `

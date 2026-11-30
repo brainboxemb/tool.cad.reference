@@ -20,12 +20,12 @@ CAM: setups, operations and machines
 
 Adds an operation to a CAM setup. Result: operation (its id). Its reference: model\_reference \{"command": "cam\_operation\_add"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_operation_add" ` | Yes |  |
-| ` operation ` | ` object ` | Yes | The operation's fields: kind and tool needed; the optional values null to clear (model\_reference \{"section": "CAM: setups, operations and machines"\}) |
-| ` setup ` | ` integer \| string ` | Yes | The setup: its id (a number) or its name |
-| ` index ` | ` integer ` | No | Its place in the setup's order; last when left out; minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_operation_add" ` | Yes |  |  |
+| ` operation ` | ` object ` | Yes | The operation's fields: kind and tool needed; the optional values null to clear (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |
+| ` setup ` | ` integer \| string ` | Yes | The setup: its id (a number) or its name |  |
+| ` index ` | ` integer ` | No | Its place in the setup's order; last when left out | minimum: ` 0 ` |
 
 
 ### Structure: ` operation `

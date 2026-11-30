@@ -20,11 +20,11 @@ CAM: setups, operations and machines
 
 Moves a CAM setup in the order. Its reference: model\_reference \{"command": "cam\_setup\_move"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_setup_move" ` | Yes |  |
-| ` index ` | ` integer ` | Yes | Its place in the order, from 0; minimum: ` 0 ` |
-| ` setup ` | ` integer \| string ` | Yes | The setup: its id (a number) or its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_setup_move" ` | Yes |  |  |
+| ` index ` | ` integer ` | Yes | Its place in the order, from 0 | minimum: ` 0 ` |
+| ` setup ` | ` integer \| string ` | Yes | The setup: its id (a number) or its name |  |
 
 
 ### Upstream examples (not replay-verified)

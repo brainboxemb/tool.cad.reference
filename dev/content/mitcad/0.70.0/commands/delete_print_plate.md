@@ -20,10 +20,10 @@ Print plates
 
 Deletes a print plate; what was on it goes on no plate (the first one's). Its reference: model\_reference \{"command": "delete\_print\_plate"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_print_plate" ` | Yes |  |
-| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_print_plate" ` | Yes |  |  |
+| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

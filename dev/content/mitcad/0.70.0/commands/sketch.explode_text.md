@@ -20,11 +20,11 @@ Sketch commands
 
 Explode Text: a text or QR code becomes plain, unconstrained sketch curves where it is laid out now, one line per straight piece of its outlines and one spline (degree 2 or 3, by its control points) per Bezier piece, the pieces of a contour sharing their end points; its frame or path curve stays. Later features' names of its pieces (regions, side faces, edges) are rewritten to the new curves; a name that cannot be mapped is a warning. Result: the editing commands' fields, made (the new curves in order), rewritten (\{uid, name\} of each feature), warnings. Its reference: model\_reference \{"command": "sketch.explode\_text"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.explode_text" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` text ` | ` string ` | Yes | The text (t\<n\>, the sketch query's texts); pattern: ` "^t[0-9]+$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.explode_text" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` text ` | ` string ` | Yes | The text (t\<n\>, the sketch query's texts) | pattern: ` "^t[0-9]+$" ` |
 
 
 ### Upstream examples (not replay-verified)

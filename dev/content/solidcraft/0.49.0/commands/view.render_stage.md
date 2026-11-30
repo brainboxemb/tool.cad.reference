@@ -14,9 +14,9 @@
 
 \`view.render\_stage\`: show one of the four Render stages. Per-document UI state: the design is not changed or evaluated, nothing is added to undo, and no dialog opens.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` stage ` | [` RenderStage `](#input-json-schema-type-renderstage) | Yes | \`look\`, \`light\`, \`frame\` or \`output\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` stage ` | [` RenderStage `](#input-json-schema-type-renderstage) | Yes | \`look\`, \`light\`, \`frame\` or \`output\`. |  |
 
 
 ### Referenced types
@@ -67,10 +67,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.render\_stage\` returns: the stage the window shows. The command reads its one key itself and refuses anything else, so no reply carries \`param\_warnings\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` stage ` | [` RenderStage `](#output-json-schema-type-renderstage) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` stage ` | [` RenderStage `](#output-json-schema-type-renderstage) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Referenced types

@@ -14,11 +14,11 @@
 
 Plan a material from a built-in physical reference profile, without making it: a \`material.create\` call that carries the profile's density and its native card, the receipts of the sources it came from, and what the card leaves out. Nothing is created or assigned. A profile with no single supported density is refused: nothing is guessed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` acknowledge_reference ` | ` true ` | Yes | Must be true: the profile is a reference to review, not a grade to rely on. |
-| ` id ` | ` string ` | Yes | The physical profile, as \`render.library.list\` gives it with \`kind\` \`physical\_profiles\`. pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` name ` | ` string ` | Yes | The name for the material: trimmed, 1 to 128 bytes, without control characters. minLength: ` 1 `; maxLength: ` 128 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` acknowledge_reference ` | ` true ` | Yes | Must be true: the profile is a reference to review, not a grade to rely on. |  |
+| ` id ` | ` string ` | Yes | The physical profile, as \`render.library.list\` gives it with \`kind\` \`physical\_profiles\`. | pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` name ` | ` string ` | Yes | The name for the material: trimmed, 1 to 128 bytes, without control characters. | minLength: ` 1 `; maxLength: ` 128 ` |
 
 
 ### Exact Input JSON Schema
@@ -62,19 +62,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.physical.prepare\` returns: a plan, not a change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` assigned_bodies ` | ` array ` of (` string `) | Yes | Always empty: no body is assigned. |
-| ` command ` | [` PlannedCommand `](#output-json-schema-type-plannedcommand) | Yes | The \`material.create\` call that would make the material. |
-| ` document_changed ` | ` boolean ` | Yes | Always false. |
-| ` extended_profile ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |
-| ` native_validation ` | ` not specified ` | Yes | The native card's check. |
-| ` not_projected ` | ` not specified ` | Yes | The profile's properties the card leaves out, each with why. |
-| ` profile_id ` | ` string ` | Yes | The profile's id. |
-| ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |
-| ` requirements ` | ` array ` of (` string `) | Yes | What to do before running it. |
-| ` status ` | ` string ` | Yes | Always \`plan\_only\_not\_executed\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` assigned_bodies ` | ` array ` of (` string `) | Yes | Always empty: no body is assigned. |  |
+| ` command ` | [` PlannedCommand `](#output-json-schema-type-plannedcommand) | Yes | The \`material.create\` call that would make the material. |  |
+| ` document_changed ` | ` boolean ` | Yes | Always false. |  |
+| ` extended_profile ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |  |
+| ` native_validation ` | ` not specified ` | Yes | The native card's check. |  |
+| ` not_projected ` | ` not specified ` | Yes | The profile's properties the card leaves out, each with why. |  |
+| ` profile_id ` | ` string ` | Yes | The profile's id. |  |
+| ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |  |
+| ` requirements ` | ` array ` of (` string `) | Yes | What to do before running it. |  |
+| ` status ` | ` string ` | Yes | Always \`plan\_only\_not\_executed\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` assigned_bodies `
@@ -97,10 +97,10 @@ What \`render.library.physical.prepare\` returns: a plan, not a change.
 
 A command to run, not run yet.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | Always \`material.create\`. |
-| ` params ` | [` PlannedMaterial `](#output-json-schema-type-plannedmaterial) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | Always \`material.create\`. |  |
+| ` params ` | [` PlannedMaterial `](#output-json-schema-type-plannedmaterial) | Yes |  |  |
 
 
 #### Output JSON Schema type PlannedMaterial
@@ -109,11 +109,11 @@ A command to run, not run yet.
 
 \`material.create\`'s parameters, as planned.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` density_g_cm3 ` | ` number ` | Yes | The profile's density, in g/cm³. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The name asked for. |
-| ` physical_card ` | ` object ` | Yes | The profile's native physical material card. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` density_g_cm3 ` | ` number ` | Yes | The profile's density, in g/cm³. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The name asked for. |  |
+| ` physical_card ` | ` object ` | Yes | The profile's native physical material card. |  |
 
 
 #### Output JSON Schema type ProfileReceipts
@@ -122,10 +122,10 @@ A command to run, not run yet.
 
 The SHA-256 digests of the physical profile data read.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` native_cards_sha256 ` | ` string ` | Yes |  |
-| ` profiles_sha256 ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` native_cards_sha256 ` | ` string ` | Yes |  |  |
+| ` profiles_sha256 ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

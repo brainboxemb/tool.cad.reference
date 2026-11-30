@@ -14,12 +14,12 @@
 
 The isoparametric curves of faces, u = const and v = const of each face's surface, cut to its trims; \`faces\` unless \`clear\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Keep the faces already shown. default: ` null ` |
-| ` clear ` | ` boolean \| null ` | No | Turn the analysis off. default: ` null ` |
-| ` count ` | ` integer \| null ` | No | How many curves each way (default 8; 1 to 100). default: ` null `; minimum: ` 1 `; maximum: ` 100 ` |
-| ` faces ` | ` array \| null ` | No | minItems: ` 1 `; maxItems: ` 100 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` boolean \| null ` | No | Keep the faces already shown. | default: ` null ` |
+| ` clear ` | ` boolean \| null ` | No | Turn the analysis off. | default: ` null ` |
+| ` count ` | ` integer \| null ` | No | How many curves each way (default 8; 1 to 100). | default: ` null `; minimum: ` 1 `; maximum: ` 100 ` |
+| ` faces ` | ` array \| null ` | No |  | minItems: ` 1 `; maxItems: ` 100 ` |
 
 
 ### Structure: ` faces `
@@ -151,11 +151,11 @@ What \`inspect.isocurve\` returns: the curves, or the analysis turned off.
 
 What a view analysis's \`clear\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` analysis ` | ` string ` | Yes | The analysis turned off. |
-| ` cleared ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis ` | ` string ` | Yes | The analysis turned off. |  |
+| ` cleared ` | ` boolean ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type IsoFace
@@ -164,13 +164,13 @@ What a view analysis's \`clear\` returns.
 
 One face whose isocurves are shown.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body, by name. |
-| ` count ` | ` integer ` | Yes | Curves asked for each way. minimum: ` 0 `; format: ` "uint" ` |
-| ` face ` | ` integer ` | Yes | The face's index in the body. minimum: ` 0 `; format: ` "uint" ` |
-| ` u_curves ` | ` integer ` | Yes | Curves along u (v = const) and along v (u = const), as cut to the face. minimum: ` 0 `; format: ` "uint" ` |
-| ` v_curves ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body, by name. |  |
+| ` count ` | ` integer ` | Yes | Curves asked for each way. | minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer ` | Yes | The face's index in the body. | minimum: ` 0 `; format: ` "uint" ` |
+| ` u_curves ` | ` integer ` | Yes | Curves along u (v = const) and along v (u = const), as cut to the face. | minimum: ` 0 `; format: ` "uint" ` |
+| ` v_curves ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type Isocurves
@@ -179,11 +179,11 @@ One face whose isocurves are shown.
 
 The isocurves of the faces \`inspect.isocurve\` picked.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each isoparametric curve as points along it, \`count\` each way per face. |
-| ` faces ` | ` array ` of ([` IsoFace `](#output-json-schema-type-isoface)) | Yes | Each face picked. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each isoparametric curve as points along it, \`count\` each way per face. |  |
+| ` faces ` | ` array ` of ([` IsoFace `](#output-json-schema-type-isoface)) | Yes | Each face picked. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Exact Output JSON Schema

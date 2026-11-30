@@ -20,12 +20,12 @@ Flex \> Commands
 
 Sets a node's twist: radians the section is turned about the route there, right hand about the route's direction (a half turn of a flat cable is pi). Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.set\_twist"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.set_twist" ` | Yes |  |
-| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` node ` | ` string ` | Yes | The node (n\<k\>); minLength: ` 1 ` |
-| ` twist ` | ` number ` | Yes | The twist, radians |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.set_twist" ` | Yes |  |  |
+| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` node ` | ` string ` | Yes | The node (n\<k\>) | minLength: ` 1 ` |
+| ` twist ` | ` number ` | Yes | The twist, radians |  |
 
 
 ### Upstream examples (not replay-verified)

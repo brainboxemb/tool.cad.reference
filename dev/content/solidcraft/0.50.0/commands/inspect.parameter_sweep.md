@@ -14,13 +14,13 @@
 
 Rebuild the design in a copy at each value of a parameter and report what fails, turns over or loses its reference there, against the design as it is. The design itself isn't changed. Give \`values\`, or \`from\` and \`to\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` parameter ` | ` string ` | Yes | The parameter, by name, as \`parameters.list\` lists it. |
-| ` from ` | ` number ` | No | The first value of an even sweep (used only with \`to\`). minimum: ` -1000000000.0 `; maximum: ` 1000000000.0 ` |
-| ` steps ` | ` number \| null ` | No | With \`from\` and \`to\`: how many steps between them (default 10), so \`steps + 1\` values. default: ` null `; minimum: ` 1 `; maximum: ` 199 ` |
-| ` to ` | ` number ` | No | The last value of an even sweep (used only with \`from\`). minimum: ` -1000000000.0 `; maximum: ` 1000000000.0 ` |
-| ` values ` | ` array ` of (` number ` \| ` string `) | No | The values to sweep, each a number or an expression (at most 1000 bytes, not blank), set as the parameter's expression in turn. minItems: ` 1 `; maxItems: ` 200 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` parameter ` | ` string ` | Yes | The parameter, by name, as \`parameters.list\` lists it. |  |
+| ` from ` | ` number ` | No | The first value of an even sweep (used only with \`to\`). | minimum: ` -1000000000.0 `; maximum: ` 1000000000.0 ` |
+| ` steps ` | ` number \| null ` | No | With \`from\` and \`to\`: how many steps between them (default 10), so \`steps + 1\` values. | default: ` null `; minimum: ` 1 `; maximum: ` 199 ` |
+| ` to ` | ` number ` | No | The last value of an even sweep (used only with \`from\`). | minimum: ` -1000000000.0 `; maximum: ` 1000000000.0 ` |
+| ` values ` | ` array ` of (` number ` \| ` string `) | No | The values to sweep, each a number or an expression (at most 1000 bytes, not blank), set as the parameter's expression in turn. | minItems: ` 1 `; maxItems: ` 200 ` |
 
 
 ### Structure: ` values `
@@ -98,13 +98,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.parameter\_sweep\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` parameter ` | ` string ` | Yes | The parameter swept. |
-| ` results ` | ` array ` of ([` SweepResult `](#output-json-schema-type-sweepresult)) | Yes | One result per value, in order. |
-| ` summary ` | [` SweepSummary `](#output-json-schema-type-sweepsummary) | Yes | How many values show each kind of change. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` parameter ` | ` string ` | Yes | The parameter swept. |  |
+| ` results ` | ` array ` of ([` SweepResult `](#output-json-schema-type-sweepresult)) | Yes | One result per value, in order. |  |
+| ` summary ` | [` SweepSummary `](#output-json-schema-type-sweepsummary) | Yes | How many values show each kind of change. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -123,12 +123,12 @@ What \`inspect.parameter\_sweep\` returns.
 
 A feature that fails at this value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes |  |
-| ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes |  |  |
+| ` feature ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FeatureWarned
@@ -137,12 +137,12 @@ A feature that fails at this value.
 
 A feature that warns at this value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` warning ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` warning ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JointFlipped
@@ -151,13 +151,13 @@ A feature that warns at this value.
 
 A joint origin whose z axis turned over.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` degrees ` | ` number ` | Yes | How far it turned, to 0.1°. format: ` "double" ` |
-| ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` degrees ` | ` number ` | Yes | How far it turned, to 0.1°. | format: ` "double" ` |
+| ` joint ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JointLost
@@ -166,13 +166,13 @@ A joint origin whose z axis turned over.
 
 A joint that loses an origin (\`origin\`), or that the joint solve can no longer apply (no \`origin\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` why ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` why ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) \| ` null ` | No |  |  |
 
 
 #### Output JSON Schema type JointSide
@@ -188,13 +188,13 @@ Which origin of a joint. enum: ` ["a", "b"] `
 
 A sketch whose solve fails or folds at this value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` failing ` | ` array ` of (` string `) | Yes | The constraints its solve can't meet. |
-| ` folded ` | ` array ` of (` string `) | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |
-| ` name ` | ` string ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` failing ` | ` array ` of (` string `) | Yes | The constraints its solve can't meet. |  |
+| ` folded ` | ` array ` of (` string `) | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SketchFlipped
@@ -203,12 +203,12 @@ A sketch whose solve fails or folds at this value.
 
 A sketch whose plane turned over.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` degrees ` | ` number ` | Yes | How far its normal turned, to 0.1°. format: ` "double" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` degrees ` | ` number ` | Yes | How far its normal turned, to 0.1°. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type SweepResult
@@ -217,19 +217,19 @@ A sketch whose plane turned over.
 
 The design at one value: what changed against the design as it is, or why the parameter takes no such value.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` ms ` | ` number ` | Yes | How long the rebuild took (ms). format: ` "double" ` |
-| ` ok ` | ` boolean ` | Yes | Whether nothing failed, was lost or turned over at this value. |
-| ` value ` | ` number ` \| ` string ` | Yes | The value: the number or expression given, or the number an even sweep reached. |
-| ` error ` | ` string \| null ` | No | Why the parameter takes no such value; then there are no changes. |
-| ` failed ` | ` array ` of ([` FeatureFailed `](#output-json-schema-type-featurefailed)) | No | Features that build now and fail at this value. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` joints_flipped ` | ` array ` of ([` JointFlipped `](#output-json-schema-type-jointflipped)) | No | Joints with an origin whose z axis turned more than 90° on its own part. |
-| ` joints_lost ` | ` array ` of ([` JointLost `](#output-json-schema-type-jointlost)) | No | Joints that lose an origin, or that the joint solve can no longer apply. |
-| ` sketches_failed ` | ` array ` of ([` SketchFailed `](#output-json-schema-type-sketchfailed)) | No | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |
-| ` sketches_flipped ` | ` array ` of ([` SketchFlipped `](#output-json-schema-type-sketchflipped)) | No | Sketches whose plane's normal turned more than 90°. |
-| ` warned ` | ` array ` of ([` FeatureWarned `](#output-json-schema-type-featurewarned)) | No | Features that warn at this value, with a warning they don't have now. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` ms ` | ` number ` | Yes | How long the rebuild took (ms). | format: ` "double" ` |
+| ` ok ` | ` boolean ` | Yes | Whether nothing failed, was lost or turned over at this value. |  |
+| ` value ` | ` number ` \| ` string ` | Yes | The value: the number or expression given, or the number an even sweep reached. |  |
+| ` error ` | ` string \| null ` | No | Why the parameter takes no such value; then there are no changes. |  |
+| ` failed ` | ` array ` of ([` FeatureFailed `](#output-json-schema-type-featurefailed)) | No | Features that build now and fail at this value. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` joints_flipped ` | ` array ` of ([` JointFlipped `](#output-json-schema-type-jointflipped)) | No | Joints with an origin whose z axis turned more than 90° on its own part. |  |
+| ` joints_lost ` | ` array ` of ([` JointLost `](#output-json-schema-type-jointlost)) | No | Joints that lose an origin, or that the joint solve can no longer apply. |  |
+| ` sketches_failed ` | ` array ` of ([` SketchFailed `](#output-json-schema-type-sketchfailed)) | No | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |  |
+| ` sketches_flipped ` | ` array ` of ([` SketchFlipped `](#output-json-schema-type-sketchflipped)) | No | Sketches whose plane's normal turned more than 90°. |  |
+| ` warned ` | ` array ` of ([` FeatureWarned `](#output-json-schema-type-featurewarned)) | No | Features that warn at this value, with a warning they don't have now. |  |
 
 
 #### Output JSON Schema type SweepSummary
@@ -238,17 +238,17 @@ The design at one value: what changed against the design as it is, or why the pa
 
 How many values show each kind of change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` failed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` joints_flipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` joints_lost ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` ok ` | ` integer ` | Yes | How many were ok. minimum: ` 0 `; format: ` "uint" ` |
-| ` sketches_failed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` sketches_flipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` slowest_ms ` | ` number ` | Yes | The slowest rebuild (ms). format: ` "double" ` |
-| ` values ` | ` integer ` | Yes | How many values were swept. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` failed ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` joints_flipped ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` joints_lost ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` ok ` | ` integer ` | Yes | How many were ok. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketches_failed ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketches_flipped ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` slowest_ms ` | ` number ` | Yes | The slowest rebuild (ms). | format: ` "double" ` |
+| ` values ` | ` integer ` | Yes | How many values were swept. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

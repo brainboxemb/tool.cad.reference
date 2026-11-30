@@ -14,9 +14,9 @@
 
 List the standard part families, or one family's sizes with their dimensions (mm).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | ` string \| null ` | No | One family, as the list names it (default: every family). default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | ` string \| null ` | No | One family, as the list names it (default: every family). | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,16 +47,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parts.library\` returns: every family, or the one asked for.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` families ` | ` array \| null ` | No | Without \`family\`: every family. |
-| ` family ` | ` string ` | No | Its id, as \`parts.insert\` takes it. |
-| ` lengths ` | ` array \| null ` | No | The standard lengths (mm), for the families that have one; else \`null\`. |
-| ` name ` | ` string ` | No |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` sizes ` | ` array ` of (` object `) | No | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |
-| ` standard ` | ` string ` | No | The standard its sizes follow. |
-| ` system ` | ` string ` | No | \`metric\` or \`inch\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` families ` | ` array \| null ` | No | Without \`family\`: every family. |  |
+| ` family ` | ` string ` | No | Its id, as \`parts.insert\` takes it. |  |
+| ` lengths ` | ` array \| null ` | No | The standard lengths (mm), for the families that have one; else \`null\`. |  |
+| ` name ` | ` string ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` sizes ` | ` array ` of (` object `) | No | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |  |
+| ` standard ` | ` string ` | No | The standard its sizes follow. |  |
+| ` system ` | ` string ` | No | \`metric\` or \`inch\`. |  |
 
 
 ### Structure: ` families `
@@ -84,14 +84,14 @@ What \`parts.library\` returns: every family, or the one asked for.
 
 A standard part family.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` family ` | ` string ` | Yes | Its id, as \`parts.insert\` takes it. |
-| ` lengths ` | ` array \| null ` | Yes | The standard lengths (mm), for the families that have one; else \`null\`. |
-| ` name ` | ` string ` | Yes |  |
-| ` sizes ` | ` array ` of (` object `) | Yes | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |
-| ` standard ` | ` string ` | Yes | The standard its sizes follow. |
-| ` system ` | ` string ` | Yes | \`metric\` or \`inch\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` family ` | ` string ` | Yes | Its id, as \`parts.insert\` takes it. |  |
+| ` lengths ` | ` array \| null ` | Yes | The standard lengths (mm), for the families that have one; else \`null\`. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` sizes ` | ` array ` of (` object `) | Yes | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |  |
+| ` standard ` | ` string ` | Yes | The standard its sizes follow. |  |
+| ` system ` | ` string ` | Yes | \`metric\` or \`inch\`. |  |
 
 
 ### Exact Output JSON Schema

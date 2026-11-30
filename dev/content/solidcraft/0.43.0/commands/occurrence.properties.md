@@ -14,12 +14,12 @@
 
 Measure an occurrence where its placement puts it, in world coordinates, with what is inside it unless \`descendants\` is false: material-aware mass and centre of mass, and volume, density and inertia for closed, consistently oriented bodies, with totals and principal moments. Pending moves are included. The design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |
-| ` about ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point in mm, also given the total inertia about it (\`total.inertia\_about\`). |
-| ` descendants ` | ` boolean ` | No | Include the placements inside it. Default: \`true\`. |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. Needed when it is nested under several instances. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |  |
+| ` about ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point in mm, also given the total inertia about it (\`total.inertia\_about\`). |  |
+| ` descendants ` | ` boolean ` | No | Include the placements inside it. Default: \`true\`. |  |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. Needed when it is nested under several instances. |  |
 
 
 ### Structure: ` about `
@@ -163,18 +163,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`occurrence.properties\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of ([` BodyProperties `](#output-json-schema-type-bodyproperties)) | Yes |  |
-| ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` coordinate_frame ` | ` string ` | Yes | Always \`world\`. |
-| ` descendants ` | ` boolean ` | Yes | Whether what is inside the placement is included. |
-| ` name ` | ` string \| null ` | Yes | Its name. |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array ` of (` integer `) | Yes | The placement measured, as occurrence ids from the top; empty for the design. |
-| ` placement_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` total ` | [` TotalProperties `](#output-json-schema-type-totalproperties) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of ([` BodyProperties `](#output-json-schema-type-bodyproperties)) | Yes |  |  |
+| ` body_count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` coordinate_frame ` | ` string ` | Yes | Always \`world\`. |  |
+| ` descendants ` | ` boolean ` | Yes | Whether what is inside the placement is included. |  |
+| ` name ` | ` string \| null ` | Yes | Its name. |  |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement measured, as occurrence ids from the top; empty for the design. |  |
+| ` placement_count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` total ` | [` TotalProperties `](#output-json-schema-type-totalproperties) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -197,20 +197,20 @@ What \`occurrence.properties\` returns.
 
 One body's measurements at one placement. Volume, density, mass, centre of mass and inertia are null for a body that is not closed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area_mm2 ` | ` number ` | Yes | format: ` "double" ` |
-| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) | Yes |  |
-| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass, in world coordinates (mm). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` closed ` | ` boolean ` | Yes | Whether it is closed and consistently oriented. |
-| ` component ` | ` integer ` | Yes | The component it belongs to, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` density_g_cm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about its centre of mass, in world axes (g·mm²). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` mass_g ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` material ` | ` string ` | Yes | Its material's name. |
-| ` name ` | ` string ` | Yes |  |
-| ` path ` | ` array ` of (` integer `) | Yes | The placement it is measured at, as occurrence ids from the top. |
-| ` volume_mm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area_mm2 ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) | Yes |  |  |
+| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass, in world coordinates (mm). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` closed ` | ` boolean ` | Yes | Whether it is closed and consistently oriented. |  |
+| ` component ` | ` integer ` | Yes | The component it belongs to, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` density_g_cm3 ` | ` number \| null ` | Yes |  | format: ` "double" ` |
+| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about its centre of mass, in world axes (g·mm²). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` mass_g ` | ` number \| null ` | Yes |  | format: ` "double" ` |
+| ` material ` | ` string ` | Yes | Its material's name. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement it is measured at, as occurrence ids from the top. |  |
+| ` volume_mm3 ` | ` number \| null ` | Yes |  | format: ` "double" ` |
 
 
 #### Output JSON Schema type BoundingBox
@@ -219,10 +219,10 @@ One body's measurements at one placement. Volume, density, mass, centre of mass 
 
 A body's box, in world coordinates (mm).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type InertiaAbout
@@ -231,10 +231,10 @@ A body's box, in world coordinates (mm).
 
 The inertia about the point \`about\` asked for.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The total inertia tensor about it (g·mm²); null when it is not known. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array ` of (` number `) | Yes | The point, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The total inertia tensor about it (g·mm²); null when it is not known. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | The point, in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type TotalProperties
@@ -243,22 +243,22 @@ The inertia about the point \`about\` asked for.
 
 The totals of a physical-properties measurement, over the closed bodies unless said.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area_mm2 ` | ` number ` | Yes | The area of all bodies, closed or not. format: ` "double" ` |
-| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) \| ` null ` | Yes | The box around all bodies; null when there are none. |
-| ` center_of_mass ` | ` array \| null ` | Yes | The centre of mass (mm); null when the mass is zero. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` edges ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` faces ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` first_moment_g_mm ` | ` array ` of (` number `) | Yes | Mass times centre of mass (g·mm). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about the centre of mass, in world axes (g·mm²); null when it is not known. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` mass_g ` | ` number ` | Yes | format: ` "double" ` |
-| ` open_bodies_skipped ` | ` integer ` | Yes | How many open bodies are left out of the volume and mass totals. minimum: ` 0 `; format: ` "uint" ` |
-| ` principal_axes ` | ` array \| null ` | Yes | The principal axes: unit vectors, right-handed. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` principal_moments_g_mm2 ` | ` array \| null ` | Yes | The principal moments, smallest first (g·mm²). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` vertices ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` volume_mm3 ` | ` number ` | Yes | format: ` "double" ` |
-| ` inertia_about ` | [` InertiaAbout `](#output-json-schema-type-inertiaabout) \| ` null ` | No | With \`about\`: the inertia about that point. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area_mm2 ` | ` number ` | Yes | The area of all bodies, closed or not. | format: ` "double" ` |
+| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) \| ` null ` | Yes | The box around all bodies; null when there are none. |  |
+| ` center_of_mass ` | ` array \| null ` | Yes | The centre of mass (mm); null when the mass is zero. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` edges ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` faces ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` first_moment_g_mm ` | ` array ` of (` number `) | Yes | Mass times centre of mass (g·mm). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about the centre of mass, in world axes (g·mm²); null when it is not known. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` mass_g ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` open_bodies_skipped ` | ` integer ` | Yes | How many open bodies are left out of the volume and mass totals. | minimum: ` 0 `; format: ` "uint" ` |
+| ` principal_axes ` | ` array \| null ` | Yes | The principal axes: unit vectors, right-handed. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` principal_moments_g_mm2 ` | ` array \| null ` | Yes | The principal moments, smallest first (g·mm²). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` vertices ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` volume_mm3 ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` inertia_about ` | [` InertiaAbout `](#output-json-schema-type-inertiaabout) \| ` null ` | No | With \`about\`: the inertia about that point. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,20 +14,20 @@
 
 Convert to Sheet Metal (#6748): surfaces become the rule's sheet. The surfaces are the faces of a solid or a surface body: every face but the \`skip\`ped ones, or with \`face\` (and \`faces\`) those and every face a bend joins to them, each a panel however thin the body (Recognize reads a body that is sheet metal already). The sharp edges at \`bends\` become bends, and every other sharp edge between two faces of the sheet is cut open with the rule's gap; a cylinder modelled between two planes is a bend, and other cylinders and cones are rolls. The faces of a recess picked to \`engrave\` are a pocket of the panel round it. The thickness, radius and reliefs are the rule's, whatever the body's; the material lies on the faces' \`direction\` side, and panels whose material would overlap are refused. \`participants\` changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body to convert: a solid or a surface body. |
-| ` bends ` | [` SheetPoints `](#input-json-schema-type-sheetpoints) \| ` null ` | No | The sharp edges that become bends of the rule's radius at their virtual sharp. A point on a bend modelled with its radius (a cylinder tangent to two flat faces) picks that bend. Default: none. |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` direction ` | [` MaterialSide `](#input-json-schema-type-materialside) \| ` null ` | No | The side of the faces the material lies on: inside (default) or outside. |
-| ` engrave ` | ` array \| null ` | No | The walls and floors of recesses in faces of the sheet, kept as engravings: each recess a pocket of the panel round it, as deep as its floor lies, not panels of its own. Default: none (a recess's faces are panels). |
-| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) \| ` null ` | No | A face of the sheet: the sheet is this face, \`faces\`, and every face a bend joins to them. Default: every face but \`skip\`. |
-| ` faces ` | ` array \| null ` | No | More faces of the sheet, with \`face\`. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` rule ` | ` string \| null ` | No | The sheet metal rule, by name. Default: the active rule. default: ` null ` |
-| ` skip ` | ` array \| null ` | No | The faces left out of the sheet, where no face is picked. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body to convert: a solid or a surface body. |  |
+| ` bends ` | [` SheetPoints `](#input-json-schema-type-sheetpoints) \| ` null ` | No | The sharp edges that become bends of the rule's radius at their virtual sharp. A point on a bend modelled with its radius (a cylinder tangent to two flat faces) picks that bend. Default: none. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` direction ` | [` MaterialSide `](#input-json-schema-type-materialside) \| ` null ` | No | The side of the faces the material lies on: inside (default) or outside. |  |
+| ` engrave ` | ` array \| null ` | No | The walls and floors of recesses in faces of the sheet, kept as engravings: each recess a pocket of the panel round it, as deep as its floor lies, not panels of its own. Default: none (a recess's faces are panels). |  |
+| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) \| ` null ` | No | A face of the sheet: the sheet is this face, \`faces\`, and every face a bend joins to them. Default: every face but \`skip\`. |  |
+| ` faces ` | ` array \| null ` | No | More faces of the sheet, with \`face\`. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` rule ` | ` string \| null ` | No | The sheet metal rule, by name. Default: the active rule. | default: ` null ` |
+| ` skip ` | ` array \| null ` | No | The faces left out of the sheet, where no face is picked. |  |
 
 
 ### Structure: ` bends `
@@ -367,18 +367,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -414,11 +414,11 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -427,11 +427,11 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 ### Exact Output JSON Schema

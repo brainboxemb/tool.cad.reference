@@ -20,15 +20,15 @@ Blend Curve in a sketch
 
 Blend Curve: a spline from the end of curve1 nearest at1 to the end of curve2 nearest at2 (both on one open curve allowed), its ends the curves' end points, with a tangent (degree 3) or smooth, curvature-continuous (degree 5) constraint at each end that keeps it attached. Lines, arcs, elliptical arcs and open splines; refused for closed curves, one end picked twice and ends that already meet. Result: made (the spline), constraints. Its reference: model\_reference \{"command": "sketch.blend\_curve"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at1 ` | ` array ` of (` number `) | Yes | Near the end of curve1 to join: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` at2 ` | ` array ` of (` number `) | Yes | Near the end of curve2 to join: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cmd ` | ` "sketch.blend_curve" ` | Yes |  |
-| ` curve1 ` | ` string ` | Yes | The first curve (c\<n\>) |
-| ` curve2 ` | ` string ` | Yes | The second curve (c\<n\>), or curve1 again |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` continuity ` | ` string ` | No | tangent (G1, the default) or curvature (G2); enum: ` ["tangent", "curvature"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at1 ` | ` array ` of (` number `) | Yes | Near the end of curve1 to join: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at2 ` | ` array ` of (` number `) | Yes | Near the end of curve2 to join: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cmd ` | ` "sketch.blend_curve" ` | Yes |  |  |
+| ` curve1 ` | ` string ` | Yes | The first curve (c\<n\>) |  |
+| ` curve2 ` | ` string ` | Yes | The second curve (c\<n\>), or curve1 again |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` continuity ` | ` string ` | No | tangent (G1, the default) or curvature (G2) | enum: ` ["tangent", "curvature"] ` |
 
 
 ### Structure: ` at1 `

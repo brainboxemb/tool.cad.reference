@@ -14,9 +14,9 @@
 
 What \`drawing.note.inspect\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |  |
 
 
 ### Referenced types
@@ -60,20 +60,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A note as the model has it now.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |
-| ` note ` | ` string ` | Yes |  |
-| ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
-| ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. A note that points at nothing is always \`ok\`. |
-| ` text ` | ` string ` | Yes | What it says now, each field read for its sheet: a field with no value says nothing. |
-| ` branches ` | ` array ` of ([` BranchResult `](#output-json-schema-type-branchresult)) | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
-| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
-| ` fields ` | ` array ` of ([` FieldResult `](#output-json-schema-type-fieldresult)) | No | Each field it reads, in order, as its sheet reads it now. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` warnings ` | ` array ` of (` string `) | No | What to know about it: a view edited since to leave out what its leader points at. |
-| ` why ` | ` string \| null ` | No | Why it is lost. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |  |
+| ` note ` | ` string ` | Yes |  |  |
+| ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |  |
+| ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. A note that points at nothing is always \`ok\`. |  |
+| ` text ` | ` string ` | Yes | What it says now, each field read for its sheet: a field with no value says nothing. |  |
+| ` branches ` | ` array ` of ([` BranchResult `](#output-json-schema-type-branchresult)) | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |  |
+| ` fields ` | ` array ` of ([` FieldResult `](#output-json-schema-type-fieldresult)) | No | Each field it reads, in order, as its sheet reads it now. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` warnings ` | ` array ` of (` string `) | No | What to know about it: a view edited since to leave out what its leader points at. |  |
+| ` why ` | ` string \| null ` | No | Why it is lost. |  |
 
 
 ### Structure: ` branches `
@@ -108,13 +108,13 @@ A note as the model has it now.
 
 One branch of a note, as the model has it now.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |
-| ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. |
-| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` why ` | ` string \| null ` | No | Why it is lost. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |  |
+| ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |  |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` why ` | ` string \| null ` | No | Why it is lost. |  |
 
 
 #### Output JSON Schema type CandidateResult
@@ -141,13 +141,13 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
 
 One field a note reads.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string ` | Yes |  |
-| ` source ` | ` string ` | Yes | \`component\`, \`drawing\`, \`sheet\` or \`revision\`. |
-| ` state ` | ` string ` | Yes | \`shown\`; \`empty\`: its source has no value for it; \`lost\`: its sheet documents a component the design no longer has; or \`unknown\`: its source has no such field. |
-| ` value ` | ` string \| null ` | No | What it shows, when shown. |
-| ` why ` | ` string \| null ` | No | Why it is unknown. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string ` | Yes |  |  |
+| ` source ` | ` string ` | Yes | \`component\`, \`drawing\`, \`sheet\` or \`revision\`. |  |
+| ` state ` | ` string ` | Yes | \`shown\`; \`empty\`: its source has no value for it; \`lost\`: its sheet documents a component the design no longer has; or \`unknown\`: its source has no such field. |  |
+| ` value ` | ` string \| null ` | No | What it shows, when shown. |  |
+| ` why ` | ` string \| null ` | No | Why it is unknown. |  |
 
 
 ### Exact Output JSON Schema

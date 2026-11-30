@@ -14,9 +14,9 @@
 
 Read a plugin's data in the open design. A plugin reads its own and leaves \`plugin\` out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,17 +47,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A plugin's data in the open design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` blobs ` | ` array ` of ([` BlobInfo `](#output-json-schema-type-blobinfo)) | Yes |  |
-| ` document ` | ` not specified ` | Yes | The main document; \`null\` when there is none. |
-| ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data. minimum: ` 0 `; format: ` "uint32" ` |
-| ` name ` | ` string ` | Yes | The plugin's name as its data records it ("" when unknown). |
-| ` plugin ` | ` string ` | Yes |  |
-| ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |
-| ` read_only ` | ` boolean ` | Yes | Whether the data can't be changed from here: written by a newer version of the plugin. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` plugin_format ` | ` integer \| null ` | No | The format the running plugin writes, inside a plugin's run. A saved \`format\` lower than this is data to migrate (the plugin's next \`storage.set\` saves it in this format); higher is data from a newer version of the plugin, which this one only reads. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` blobs ` | ` array ` of ([` BlobInfo `](#output-json-schema-type-blobinfo)) | Yes |  |  |
+| ` document ` | ` not specified ` | Yes | The main document; \`null\` when there is none. |  |
+| ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` name ` | ` string ` | Yes | The plugin's name as its data records it ("" when unknown). |  |
+| ` plugin ` | ` string ` | Yes |  |  |
+| ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |  |
+| ` read_only ` | ` boolean ` | Yes | Whether the data can't be changed from here: written by a newer version of the plugin. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` plugin_format ` | ` integer \| null ` | No | The format the running plugin writes, inside a plugin's run. A saved \`format\` lower than this is data to migrate (the plugin's next \`storage.set\` saves it in this format); higher is data from a newer version of the plugin, which this one only reads. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Structure: ` blobs `
@@ -72,12 +72,12 @@ A plugin's data in the open design.
 
 One of a plugin's files in the design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` cache ` | ` boolean ` | Yes | A file the plugin can make again, which a save may drop. |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` cache ` | ` boolean ` | Yes | A file the plugin can make again, which a save may drop. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

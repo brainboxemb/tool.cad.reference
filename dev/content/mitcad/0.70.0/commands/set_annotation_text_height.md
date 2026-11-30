@@ -20,10 +20,10 @@ Annotations' look: text height, Auto colour and placement
 
 Sets the height of the annotations' texts in the design. Its reference: model\_reference \{"command": "set\_annotation\_text\_height"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_annotation_text_height" ` | Yes |  |
-| ` text_height ` | ` number \| null ` | No | mm, or null (left out) for the automatic height by the size of what is annotated; minimum: ` 0.1 `; maximum: ` 1000 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_annotation_text_height" ` | Yes |  |  |
+| ` text_height ` | ` number \| null ` | No | mm, or null (left out) for the automatic height by the size of what is annotated | minimum: ` 0.1 `; maximum: ` 1000 ` |
 
 
 ### Upstream examples (not replay-verified)

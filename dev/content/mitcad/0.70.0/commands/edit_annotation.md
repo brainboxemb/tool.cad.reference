@@ -20,28 +20,28 @@ Annotations
 
 Changes one annotation (name) or several (names); null sets a field back to its default. Result: changed. Its reference: model\_reference \{"command": "edit\_annotation"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_annotation" ` | Yes |  |
-| ` a ` | ` object ` | No | The first pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |
-| ` at ` | ` array ` of (` number `) \| ` null ` | No | A note's point; null: the default |
-| ` b ` | ` object ` \| ` null ` | No | The second pick; null: none |
-| ` color ` | ` string ` | No | #rrggbb, or auto (the automatic colour) |
-| ` format ` | ` object ` | No | A dimension's format; only the fields given change, null sets one back |
-| ` frame ` | ` object ` | No | A feature control frame's geometric tolerance (ISO 1101) |
-| ` group ` | ` string \| null ` | No | A group's name; null: none |
-| ` kind ` | ` string ` | No | What it is; enum: ` ["distance", "angle", "offset", "axis_distance", "center_distance", "radius", "diameter", "note", "datum", "frame", "hole_callout", "material", "process_note"] ` |
-| ` letter ` | ` string ` | No | A datum label's letter |
-| ` line_offset ` | ` number \| null ` | No | The dimension line's offset or an angle's arc radius, mm; null: automatic |
-| ` name ` | ` string ` | No | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
-| ` names ` | ` array ` of (` string `) | No | Several annotations by their names |
-| ` new_name ` | ` string ` | No | Its new name |
-| ` on ` | ` string \| null ` | No | A frame's dimension it stands under; null: a leader again |
-| ` plane ` | ` object ` \| ` null ` | No | Its plane; null: chosen from the picks |
-| ` text ` | ` string ` | No | A note's text |
-| ` text_offset ` | ` array ` of (` number `) \| ` null ` | No | \[along, across\], mm; null: the default place |
-| ` tolerance ` | ` object ` \| ` null ` | No | Its tolerance; null: none |
-| ` visible ` | ` boolean ` | No | Shown |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_annotation" ` | Yes |  |  |
+| ` a ` | ` object ` | No | The first pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |  |
+| ` at ` | ` array ` of (` number `) \| ` null ` | No | A note's point; null: the default |  |
+| ` b ` | ` object ` \| ` null ` | No | The second pick; null: none |  |
+| ` color ` | ` string ` | No | #rrggbb, or auto (the automatic colour) |  |
+| ` format ` | ` object ` | No | A dimension's format; only the fields given change, null sets one back |  |
+| ` frame ` | ` object ` | No | A feature control frame's geometric tolerance (ISO 1101) |  |
+| ` group ` | ` string \| null ` | No | A group's name; null: none |  |
+| ` kind ` | ` string ` | No | What it is | enum: ` ["distance", "angle", "offset", "axis_distance", "center_distance", "radius", "diameter", "note", "datum", "frame", "hole_callout", "material", "process_note"] ` |
+| ` letter ` | ` string ` | No | A datum label's letter |  |
+| ` line_offset ` | ` number \| null ` | No | The dimension line's offset or an angle's arc radius, mm; null: automatic |  |
+| ` name ` | ` string ` | No | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
+| ` names ` | ` array ` of (` string `) | No | Several annotations by their names |  |
+| ` new_name ` | ` string ` | No | Its new name |  |
+| ` on ` | ` string \| null ` | No | A frame's dimension it stands under; null: a leader again |  |
+| ` plane ` | ` object ` \| ` null ` | No | Its plane; null: chosen from the picks |  |
+| ` text ` | ` string ` | No | A note's text |  |
+| ` text_offset ` | ` array ` of (` number `) \| ` null ` | No | \[along, across\], mm; null: the default place |  |
+| ` tolerance ` | ` object ` \| ` null ` | No | Its tolerance; null: none |  |
+| ` visible ` | ` boolean ` | No | Shown |  |
 
 
 ### Structure: ` a `

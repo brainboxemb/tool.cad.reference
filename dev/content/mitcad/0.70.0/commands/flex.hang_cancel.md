@@ -20,9 +20,9 @@ Hanging cables
 
 Ends the hanging session and puts the item back as it was; the design does not change. Result: cancelled (whether an item hung). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_cancel"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.hang_cancel" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.hang_cancel" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

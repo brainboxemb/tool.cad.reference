@@ -14,9 +14,9 @@
 
 Write the drawing open as a template file: its sheets, borders, title blocks and the text typed over their cells, its projection, units, language and properties, and nothing it draws or documents.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The file to write: a .json path, at most 4096 bytes long. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The file to write: a .json path, at most 4096 bytes long. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,11 +46,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.template.save\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | How many bytes it holds. minimum: ` 0 `; format: ` "uint" ` |
-| ` path ` | ` string ` | Yes | The file written. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | How many bytes it holds. | minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` string ` | Yes | The file written. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

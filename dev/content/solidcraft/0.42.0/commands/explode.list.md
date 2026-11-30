@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`explode.list\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` views ` | ` array ` of ([` ExplodedViewInfo `](#output-json-schema-type-explodedviewinfo)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` views ` | ` array ` of ([` ExplodedViewInfo `](#output-json-schema-type-explodedviewinfo)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -55,11 +55,11 @@ What \`explode.list\` returns.
 
 An exploded view, as the design saves it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` moves ` | ` array ` of (` array<not specified> `) | Yes | \[occurrence id, translation in mm\] pairs. |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` moves ` | ` array ` of (` array<not specified> `) | Yes | \[occurrence id, translation in mm\] pairs. |  |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

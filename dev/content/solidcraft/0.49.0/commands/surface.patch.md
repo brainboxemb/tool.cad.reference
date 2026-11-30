@@ -14,20 +14,20 @@
 
 A planar face on a sketch's regions or on its planar 3D-sketch loops, or one face on a closed loop of a body's edges. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | The body whose edges \`edges\` picks. Default: the only body, else the last one. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` continuity ` | ` string ` \| ` array ` of (` object `) \| ` object ` | No | How the patch meets the faces beside the loop (a patch on a loop of edges only): one word for every edge — g0 (the default), g1 their tangent planes, g2 also their curvature, g3 also its rate of change, g4 the change of that rate —, a list of \{"edge": a point on it, "g": the word\} for those edges (the rest g0), or \{"all": the word, "edges": that list\}. |
-| ` crown ` | ` number ` | No | How much fuller a fitted patch's middle is made, -0.9 flattest to 3 fullest (a patch on a loop of edges only). The bump vanishes on the loop. Default: 0. minimum: ` -0.9 `; maximum: ` 3.0 ` |
-| ` edges ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null ` | No | Points on a closed loop of a body's edges: one face on them, planar when the loop is, else a smooth B-spline surface. Up to 10 000. With \`edges\`, \`sketch\`, \`profiles\` and \`profiles\_3d\` do nothing. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` points ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | No | Points the patch passes through: at most 64 (a patch on a loop of edges only). maxItems: ` 64 ` |
-| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's planar regions to patch. Default: all of them — unless \`profiles\_3d\` is given without \`profiles\`, which leaves the sketch's own-plane profiles untouched. |
-| ` profiles_3d ` | ` array ` of (` integer `) | No | Indices of the sketch's planar 3D-sketch loops to patch, each in its own plane, as \`sketch.inspect\` lists them under \`profiles\_3d\`: 1 to 128. Without \`profiles\`, the sketch's own-plane profiles stay untouched. minItems: ` 1 `; maxItems: ` 128 ` |
-| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch to patch, by id or name. Default: the active sketch, else the last sketch. Ignored when \`edges\` is given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | The body whose edges \`edges\` picks. Default: the only body, else the last one. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` continuity ` | ` string ` \| ` array ` of (` object `) \| ` object ` | No | How the patch meets the faces beside the loop (a patch on a loop of edges only): one word for every edge — g0 (the default), g1 their tangent planes, g2 also their curvature, g3 also its rate of change, g4 the change of that rate —, a list of \{"edge": a point on it, "g": the word\} for those edges (the rest g0), or \{"all": the word, "edges": that list\}. |  |
+| ` crown ` | ` number ` | No | How much fuller a fitted patch's middle is made, -0.9 flattest to 3 fullest (a patch on a loop of edges only). The bump vanishes on the loop. Default: 0. | minimum: ` -0.9 `; maximum: ` 3.0 ` |
+| ` edges ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null ` | No | Points on a closed loop of a body's edges: one face on them, planar when the loop is, else a smooth B-spline surface. Up to 10 000. With \`edges\`, \`sketch\`, \`profiles\` and \`profiles\_3d\` do nothing. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` points ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | No | Points the patch passes through: at most 64 (a patch on a loop of edges only). | maxItems: ` 64 ` |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's planar regions to patch. Default: all of them — unless \`profiles\_3d\` is given without \`profiles\`, which leaves the sketch's own-plane profiles untouched. |  |
+| ` profiles_3d ` | ` array ` of (` integer `) | No | Indices of the sketch's planar 3D-sketch loops to patch, each in its own plane, as \`sketch.inspect\` lists them under \`profiles\_3d\`: 1 to 128. Without \`profiles\`, the sketch's own-plane profiles stay untouched. | minItems: ` 1 `; maxItems: ` 128 ` |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch to patch, by id or name. Default: the active sketch, else the last sketch. Ignored when \`edges\` is given. |  |
 
 
 ### Structure: ` body_names `
@@ -625,21 +625,21 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown and continuity the patch was built with.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` continuity ` | ` object ` | Yes | How the patch meets the faces beside its loop: \`all\` when it is not g0, and the edges picked with their own \`g\`; \`\{\}\` when every edge is g0. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` crown ` | ` number ` | Yes | How much fuller a fitted patch's middle was made (the call's \`crown\`, 0 by default). format: ` "double" ` |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` continuity ` | ` object ` | Yes | How the patch meets the faces beside its loop: \`all\` when it is not g0, and the edges picked with their own \`g\`; \`\{\}\` when every edge is g0. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` crown ` | ` number ` | Yes | How much fuller a fitted patch's middle was made (the call's \`crown\`, 0 by default). | format: ` "double" ` |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -683,12 +683,12 @@ What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown a
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -697,12 +697,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Point3

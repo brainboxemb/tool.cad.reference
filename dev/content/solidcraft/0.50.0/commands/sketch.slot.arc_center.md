@@ -14,14 +14,14 @@
 
 Draw a slot along an arc from its centre, the start of its centre arc and its end or sweep. Returns \`centre\_arc\`: the construction arc along the slot's middle.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre of the arcs, \[x, y\] in mm. |
-| ` start ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's start, \[x, y\] in mm; its distance from \`center\` is the arc's radius. |
-| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
-| ` end ` | [` Point2 `](#input-json-schema-type-point2) | No | Without \`sweep\`: a point in the direction of the centre arc's end from \`center\` (the arc runs counter-clockwise from \`start\` to it), \[x, y\] in mm. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` sweep ` | [` Sweep `](#input-json-schema-type-sweep) | No | How far the centre arc turns counter-clockwise, in degrees (0 to 360, not including either). Wins over \`end\`, which is then not read. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre of the arcs, \[x, y\] in mm. |  |
+| ` start ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's start, \[x, y\] in mm; its distance from \`center\` is the arc's radius. |  |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |  |
+| ` end ` | [` Point2 `](#input-json-schema-type-point2) | No | Without \`sweep\`: a point in the direction of the centre arc's end from \`center\` (the arc runs counter-clockwise from \`start\` to it), \[x, y\] in mm. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` sweep ` | [` Sweep `](#input-json-schema-type-sweep) | No | How far the centre arc turns counter-clockwise, in degrees (0 to 360, not including either). Wins over \`end\`, which is then not read. |  |
 
 
 ### Structure: ` sketch `
@@ -206,16 +206,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |  |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`model.threads\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` threads ` | ` array ` of ([` ModelThread `](#output-json-schema-type-modelthread)) | Yes | The cosmetic threads, in timeline order. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` threads ` | ` array ` of ([` ModelThread `](#output-json-schema-type-modelthread)) | Yes | The cosmetic threads, in timeline order. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -56,23 +56,23 @@ What \`model.threads\` returns.
 
 A cosmetic thread: on which cylinder, its size, and the threaded part of the axis.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | ` array ` of (` number `) | Yes | The axis direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` axis_point ` | ` array ` of (` number `) | Yes | A point on the axis, which \`start\` and \`end\` are measured from. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` body ` | ` string ` | Yes | The body it is on. |
-| ` designation ` | ` string ` | Yes | Its size, such as \`M6x1\`. |
-| ` end ` | ` number ` | Yes | Where it ends (mm). format: ` "double" ` |
-| ` feature ` | ` integer ` | Yes | The id of the thread feature. minimum: ` 0 `; format: ` "uint64" ` |
-| ` form ` | [` ThreadForm `](#output-json-schema-type-threadform) | Yes | Its form. |
-| ` hand ` | [` ThreadHand `](#output-json-schema-type-threadhand) | Yes | Which way it turns. |
-| ` internal ` | ` boolean ` | Yes | Whether it is cut into a hole rather than on a shaft. |
-| ` major_diameter ` | ` number ` | Yes | Its major diameter (mm). format: ` "double" ` |
-| ` pitch ` | ` number ` | Yes | Its pitch (mm). format: ` "double" ` |
-| ` radius ` | ` number ` | Yes | The radius of the cylindrical face it is on (mm). format: ` "double" ` |
-| ` start ` | ` number ` | Yes | Where the threaded part starts along the axis from \`axis\_point\` (mm). format: ` "double" ` |
-| ` starts ` | ` integer ` | Yes | How many starts it has. minimum: ` 0 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | ` array ` of (` number `) | Yes | The axis direction, a unit vector. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis_point ` | ` array ` of (` number `) | Yes | A point on the axis, which \`start\` and \`end\` are measured from. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` body ` | ` string ` | Yes | The body it is on. |  |
+| ` designation ` | ` string ` | Yes | Its size, such as \`M6x1\`. |  |
+| ` end ` | ` number ` | Yes | Where it ends (mm). | format: ` "double" ` |
+| ` feature ` | ` integer ` | Yes | The id of the thread feature. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` form ` | [` ThreadForm `](#output-json-schema-type-threadform) | Yes | Its form. |  |
+| ` hand ` | [` ThreadHand `](#output-json-schema-type-threadhand) | Yes | Which way it turns. |  |
+| ` internal ` | ` boolean ` | Yes | Whether it is cut into a hole rather than on a shaft. |  |
+| ` major_diameter ` | ` number ` | Yes | Its major diameter (mm). | format: ` "double" ` |
+| ` pitch ` | ` number ` | Yes | Its pitch (mm). | format: ` "double" ` |
+| ` radius ` | ` number ` | Yes | The radius of the cylindrical face it is on (mm). | format: ` "double" ` |
+| ` start ` | ` number ` | Yes | Where the threaded part starts along the axis from \`axis\_point\` (mm). | format: ` "double" ` |
+| ` starts ` | ` integer ` | Yes | How many starts it has. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ThreadForm

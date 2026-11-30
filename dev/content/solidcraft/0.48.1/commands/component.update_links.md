@@ -14,10 +14,10 @@
 
 Read the linked designs again and replace the bodies of the components whose file changed, as one undo step. Without \`component\` or \`components\`, every linked component is read. A component that is not linked is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One linked component, by id or name. Not with \`components\`. |
-| ` components ` | [` ComponentList `](#input-json-schema-type-componentlist) | No | Linked components, by id or name. Not with \`component\`. With a list, an update goes on past a design it cannot read: that component keeps its bodies, is named in \`failed\` and gets a warning. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One linked component, by id or name. Not with \`components\`. |  |
+| ` components ` | [` ComponentList `](#input-json-schema-type-componentlist) | No | Linked components, by id or name. Not with \`component\`. With a list, an update goes on past a design it cannot read: that component keeps its bodies, is named in \`failed\` and gets a warning. |  |
 
 
 ### Referenced types
@@ -89,14 +89,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.update\_links\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` failed ` | ` array ` of ([` LinkFailure `](#output-json-schema-type-linkfailure)) | Yes | With a \`components\` list: the designs that could not be read. |
-| ` unchanged ` | ` array ` of (` string `) | Yes | The components read whose bodies did not change, by name. |
-| ` updated ` | ` array ` of (` string `) | Yes | The components whose bodies changed, by name. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the update noticed, also joints whose faces are gone or that no longer solve. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` failed ` | ` array ` of ([` LinkFailure `](#output-json-schema-type-linkfailure)) | Yes | With a \`components\` list: the designs that could not be read. |  |
+| ` unchanged ` | ` array ` of (` string `) | Yes | The components read whose bodies did not change, by name. |  |
+| ` updated ` | ` array ` of (` string `) | Yes | The components whose bodies changed, by name. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the update noticed, also joints whose faces are gone or that no longer solve. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` failed `
@@ -127,12 +127,12 @@ What \`component.update\_links\` returns.
 
 A linked design \`component.update\_links\` could not read: its component keeps its bodies.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` error ` | ` string ` | Yes | Why the design could not be read. |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` error ` | ` string ` | Yes | Why the design could not be read. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

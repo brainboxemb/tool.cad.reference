@@ -14,17 +14,17 @@
 
 Change an equation curve's formulas, range or tolerance.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | [` EquationCurveId `](#input-json-schema-type-equationcurveid) \| ` null ` | No | The equation curve. Required. |
-| ` end ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable ends. Kept when left out. |
-| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x). Kept when left out; false needs \`x\` (given or kept). default: ` null ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
-| ` start ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable starts. Kept when left out. |
-| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) the curve may stray from its formulas. Kept when left out. |
-| ` variable_unit ` | [` EquationVariableUnit `](#input-json-schema-type-equationvariableunit) \| ` null ` | No | What the variable is in the formulas. Kept when left out. |
-| ` x ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | x(t). Kept when left out; \`explicit: true\` drops it. |
-| ` y ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | y(t), or f(x) for an explicit curve. Kept when left out. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | [` EquationCurveId `](#input-json-schema-type-equationcurveid) \| ` null ` | No | The equation curve. Required. |  |
+| ` end ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable ends. Kept when left out. |  |
+| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x). Kept when left out; false needs \`x\` (given or kept). | default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
+| ` start ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable starts. Kept when left out. |  |
+| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) the curve may stray from its formulas. Kept when left out. |  |
+| ` variable_unit ` | [` EquationVariableUnit `](#input-json-schema-type-equationvariableunit) \| ` null ` | No | What the variable is in the formulas. Kept when left out. |  |
+| ` x ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | x(t). Kept when left out; \`explicit: true\` drops it. |  |
+| ` y ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | y(t), or f(x) for an explicit curve. Kept when left out. |  |
 
 
 ### Structure: ` curve `
@@ -253,16 +253,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.equation\_curve.edit\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |
-| ` curve ` | ` string ` | Yes | The curve's id (unchanged). |
-| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas. format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many points the spline now goes through (a closed curve's start counted once). minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What the edit added (the new points in between): \`\{points, curves, constraints, dimensions\}\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |  |
+| ` curve ` | ` string ` | Yes | The curve's id (unchanged). |  |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas. | format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points the spline now goes through (a closed curve's start counted once). | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What the edit added (the new points in between): \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

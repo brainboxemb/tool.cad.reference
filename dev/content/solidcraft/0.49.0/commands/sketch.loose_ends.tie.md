@@ -14,10 +14,10 @@
 
 Tie each untied end to what it touches: coincident with another curve's end, or on another curve. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` points ` | [` PointIds `](#input-json-schema-type-pointids) \| ` null ` | No | The untied ends to tie, by point id (default: every untied end). An id that isn't an untied end is left as it is. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` points ` | [` PointIds `](#input-json-schema-type-pointids) \| ` null ` | No | The untied ends to tie, by point id (default: every untied end). An id that isn't an untied end is left as it is. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No |  |  |
 
 
 ### Structure: ` points `
@@ -112,13 +112,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.loose\_ends.tie\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added, one per end tied. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` untied ` | ` array ` of ([` UntiedEnd `](#output-json-schema-type-untiedend)) | Yes | The untied ends left. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added, one per end tied. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` untied ` | ` array ` of ([` UntiedEnd `](#output-json-schema-type-untiedend)) | Yes | The untied ends left. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -154,13 +154,13 @@ What an untied end touches.
 
 An end that touches another curve only by position.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` curve ` | ` string \| null ` | Yes | The curve it ends. |
-| ` point ` | ` string \| null ` | Yes | The end's point id. |
-| ` touches ` | [` Touches `](#output-json-schema-type-touches) | Yes | What it touches: another curve's end, or a curve. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curve ` | ` string \| null ` | Yes | The curve it ends. |  |
+| ` point ` | ` string \| null ` | Yes | The end's point id. |  |
+| ` touches ` | [` Touches `](#output-json-schema-type-touches) | Yes | What it touches: another curve's end, or a curve. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

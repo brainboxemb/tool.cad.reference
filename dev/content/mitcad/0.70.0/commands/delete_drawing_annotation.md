@@ -20,12 +20,12 @@ Annotations on drawing views
 
 Deletes annotations (one, or several at once). Its reference: model\_reference \{"command": "delete\_drawing\_annotation"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_drawing_annotation" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` annotation ` | ` integer ` | No | One annotation by its id |
-| ` annotations ` | ` array ` of (` integer `) | No | Instead of annotation: several by their ids |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_drawing_annotation" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` annotation ` | ` integer ` | No | One annotation by its id |  |
+| ` annotations ` | ` array ` of (` integer `) | No | Instead of annotation: several by their ids |  |
 
 
 ### Structure: ` annotations `

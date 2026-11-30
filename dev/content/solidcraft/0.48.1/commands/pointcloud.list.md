@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`pointcloud.list\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clouds ` | ` array ` of ([` PointCloudInfo `](#output-json-schema-type-pointcloudinfo)) | Yes | Every point cloud in the design. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clouds ` | ` array ` of ([` PointCloudInfo `](#output-json-schema-type-pointcloudinfo)) | Yes | Every point cloud in the design. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` clouds `
@@ -56,10 +56,10 @@ What \`pointcloud.list\` returns.
 
 A filter on one of a point cloud's properties.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` property ` | ` string ` | Yes | The property it filters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` property ` | ` string ` | Yes | The property it filters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PointCloudInfo
@@ -68,30 +68,30 @@ A filter on one of a point cloud's properties.
 
 One point cloud, as the design keeps it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cloud ` | ` integer ` | Yes | The cloud's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` color ` | ` array \| null ` | Yes | The one colour of every point, with \`color\_by: single\`; null means the plain one. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` color_by ` | ` string ` | Yes | How the points are coloured: \`file\`, \`single\`, \`height\` or a property's name. |
-| ` color_range ` | ` array \| null ` | Yes | The colour ramp's range now, exact over what the filters keep; null when it is not a ramp. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` colored ` | ` boolean ` | Yes | Whether the file carries a colour of each point. |
-| ` file ` | ` string ` | Yes | The file it was read from (its name only). |
-| ` filters ` | ` array ` of ([` PointCloudFilter `](#output-json-schema-type-pointcloudfilter)) | Yes | The filters on its properties: only what every filter keeps is shown. |
-| ` height_auto ` | ` boolean ` | Yes | Whether the ramp's range is worked out from the points. |
-| ` height_range ` | ` array \| null ` | Yes | The ramp's own range, or the automatic one by height; null when it is worked out. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` matrix ` | ` array ` of (` number `) | Yes | Where the cloud sits: a rigid row-major 3×4 matrix, 12 numbers, row by row. |
-| ` name ` | ` string ` | Yes | Its name in the design. |
-| ` point_size ` | ` number ` | Yes | Size of a point on screen (pixels). format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many points it has now. minimum: ` 0 `; format: ` "uint" ` |
-| ` properties ` | ` array ` of ([` PointCloudProperty `](#output-json-schema-type-pointcloudproperty)) | Yes | The properties the file carries, the point coordinates first. |
-| ` segments ` | ` integer ` | Yes | How many segments it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` source ` | ` string ` | Yes | The path \`pointcloud.reload\` reads it again from; empty when the file was not kept. |
-| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). minimum: ` 0 `; format: ` "uint64" ` |
-| ` triangles ` | ` integer ` | Yes | How many triangles it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` units ` | ` string ` | Yes | The file's length unit: \`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\`. |
-| ` visible ` | ` boolean ` | Yes | Whether it is drawn. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cloud ` | ` integer ` | Yes | The cloud's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` color ` | ` array \| null ` | Yes | The one colour of every point, with \`color\_by: single\`; null means the plain one. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` color_by ` | ` string ` | Yes | How the points are coloured: \`file\`, \`single\`, \`height\` or a property's name. |  |
+| ` color_range ` | ` array \| null ` | Yes | The colour ramp's range now, exact over what the filters keep; null when it is not a ramp. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` colored ` | ` boolean ` | Yes | Whether the file carries a colour of each point. |  |
+| ` file ` | ` string ` | Yes | The file it was read from (its name only). |  |
+| ` filters ` | ` array ` of ([` PointCloudFilter `](#output-json-schema-type-pointcloudfilter)) | Yes | The filters on its properties: only what every filter keeps is shown. |  |
+| ` height_auto ` | ` boolean ` | Yes | Whether the ramp's range is worked out from the points. |  |
+| ` height_range ` | ` array \| null ` | Yes | The ramp's own range, or the automatic one by height; null when it is worked out. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` matrix ` | ` array ` of (` number `) | Yes | Where the cloud sits: a rigid row-major 3×4 matrix, 12 numbers, row by row. |  |
+| ` name ` | ` string ` | Yes | Its name in the design. |  |
+| ` point_size ` | ` number ` | Yes | Size of a point on screen (pixels). | format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points it has now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` properties ` | ` array ` of ([` PointCloudProperty `](#output-json-schema-type-pointcloudproperty)) | Yes | The properties the file carries, the point coordinates first. |  |
+| ` segments ` | ` integer ` | Yes | How many segments it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` source ` | ` string ` | Yes | The path \`pointcloud.reload\` reads it again from; empty when the file was not kept. |  |
+| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` units ` | ` string ` | Yes | The file's length unit: \`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\`. |  |
+| ` visible ` | ` boolean ` | Yes | Whether it is drawn. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PointCloudProperty
@@ -100,13 +100,13 @@ One point cloud, as the design keeps it.
 
 One property a point cloud's file carries.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` integer ` | ` boolean ` | Yes | Whether its values are whole numbers, which a colour ramp takes as a palette. |
-| ` name ` | ` string ` | Yes | Its name; \`x\`, \`y\` and \`z\` are the coordinates of each point in the design. |
-| ` names ` | ` array \| null ` | Yes | The names of whole-number values, \`\[number, name\]\`, as the file gives them; null when it gives none. |
-| ` span ` | ` array \| null ` | Yes | Its smallest and largest value, the coordinates in the design; null when it has no values. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` integer ` | ` boolean ` | Yes | Whether its values are whole numbers, which a colour ramp takes as a palette. |  |
+| ` name ` | ` string ` | Yes | Its name; \`x\`, \`y\` and \`z\` are the coordinates of each point in the design. |  |
+| ` names ` | ` array \| null ` | Yes | The names of whole-number values, \`\[number, name\]\`, as the file gives them; null when it gives none. |  |
+| ` span ` | ` array \| null ` | Yes | Its smallest and largest value, the coordinates in the design; null when it has no values. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

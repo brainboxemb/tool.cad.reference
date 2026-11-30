@@ -14,12 +14,12 @@
 
 Replace the contents of a sketch with a copy of another sketch's, in one undo step. The sketch keeps its plane, its place in the timeline and the features built on it. Its new curves and points get new ids, so a feature that names an old curve or point (such as an extrude side face \`\<Extrude\>:side:l6\`) must be reselected, unless \`keep\_ids\` is true.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | [` SketchRef `](#input-json-schema-type-sketchref) | Yes | The sketch whose curves, points, constraints, dimensions and texts take its place. |
-| ` file ` | ` string \| null ` | No | A design file \`from\` is in (default: this design). default: ` null ` |
-| ` keep_ids ` | ` boolean ` | No | Give the new curves and points the ids they have in \`from\` (default: new ids, so nothing that named the old contents finds a new, unrelated curve). Use it to bring an edited copy of the same sketch back, so the features built on its curves still find them. default: ` false ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch to replace (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | [` SketchRef `](#input-json-schema-type-sketchref) | Yes | The sketch whose curves, points, constraints, dimensions and texts take its place. |  |
+| ` file ` | ` string \| null ` | No | A design file \`from\` is in (default: this design). | default: ` null ` |
+| ` keep_ids ` | ` boolean ` | No | Give the new curves and points the ids they have in \`from\` (default: new ids, so nothing that named the old contents finds a new, unrelated curve). Use it to bring an edited copy of the same sketch back, so the features built on its curves still find them. | default: ` false ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch to replace (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -96,18 +96,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.replace\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Its new constraints' and dimensions' ids. |
-| ` curves ` | ` array ` of (` string `) | Yes | The sketch's new curves' ids. |
-| ` from ` | ` string ` | Yes | The sketch the contents came from. |
-| ` ids ` | ` object ` | Yes | Each curve and point id of \`from\` with the id its copy has in this sketch. |
-| ` points ` | ` array ` of (` string `) | Yes | Its new lone points' ids. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` sketch_id ` | ` integer ` | Yes | The replaced sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` file ` | ` string \| null ` | No | The design file it is in, when not this design. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Its new constraints' and dimensions' ids. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The sketch's new curves' ids. |  |
+| ` from ` | ` string ` | Yes | The sketch the contents came from. |  |
+| ` ids ` | ` object ` | Yes | Each curve and point id of \`from\` with the id its copy has in this sketch. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Its new lone points' ids. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` sketch_id ` | ` integer ` | Yes | The replaced sketch's feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` file ` | ` string \| null ` | No | The design file it is in, when not this design. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

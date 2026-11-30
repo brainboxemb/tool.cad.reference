@@ -14,13 +14,13 @@
 
 Add a row to the configuration table, change one, rename it or delete it. A new row starts from \`from\`'s cells, or the design's current values; \`values\` then sets cells. Rows are checked against the table's rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row's values until a row is activated. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` \| ` integer ` | Yes | The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the table doesn't have adds a row (at most 2000); an id must be one of its rows. |
-| ` delete ` | ` boolean \| null ` | No | Delete the row instead; \`from\`, \`values\` and \`rename\` are then not used. The last row can't be deleted while the table has rules. Default: false. default: ` null ` |
-| ` from ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | A row to copy the cells of, by name or id. Default: the row's own cells, or the design's current values for a new row. |
-| ` rename ` | ` string ` | No | A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row's. minLength: ` 1 `; maxLength: ` 128 ` |
-| ` values ` | ` object ` | No | Cells to set, by column key as \`config.table\` lists it (\`param:W\`, \`suppress:Block\`, \`material:Body1\`…), or by a parameter's or a suppressed feature's name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material's name for a material column, and a look's name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` \| ` integer ` | Yes | The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the table doesn't have adds a row (at most 2000); an id must be one of its rows. |  |
+| ` delete ` | ` boolean \| null ` | No | Delete the row instead; \`from\`, \`values\` and \`rename\` are then not used. The last row can't be deleted while the table has rules. Default: false. | default: ` null ` |
+| ` from ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | A row to copy the cells of, by name or id. Default: the row's own cells, or the design's current values for a new row. |  |
+| ` rename ` | ` string ` | No | A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row's. | minLength: ` 1 `; maxLength: ` 128 ` |
+| ` values ` | ` object ` | No | Cells to set, by column key as \`config.table\` lists it (\`param:W\`, \`suppress:Block\`, \`material:Body1\`…), or by a parameter's or a suppressed feature's name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material's name for a material column, and a look's name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has. |  |
 
 
 ### Structure: ` from `
@@ -132,17 +132,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`config.table\` and \`config.rules\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
-| ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |
-| ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
-| ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
-| ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |  |
+| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |  |
+| ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |  |
+| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |  |
+| ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |  |
+| ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |  |
+| ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |  |
+| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` columns `
@@ -177,11 +177,11 @@ What \`config.table\` and \`config.rules\` return.
 
 One row of the table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` values ` | ` object ` | Yes | Its cell for each column, by column key. |  |
 
 
 #### Output JSON Schema type ConfigTarget
@@ -190,11 +190,11 @@ One row of the table.
 
 One column of the table.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string ` | Yes |  |
-| ` label ` | ` string ` | Yes | What to show for it, such as \`Component: Bracket\`. |
-| ` target ` | ` not specified ` | Yes | What it drives, as the design file saves it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string ` | Yes |  |  |
+| ` label ` | ` string ` | Yes | What to show for it, such as \`Component: Bracket\`. |  |
+| ` target ` | ` not specified ` | Yes | What it drives, as the design file saves it. |  |
 
 
 ### Exact Output JSON Schema

@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The rule list and effective active name.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string ` | Yes |  |
-| ` rules ` | ` array ` of ([` ListedRule `](#output-json-schema-type-listedrule)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string ` | Yes |  |  |
+| ` rules ` | ` array ` of ([` ListedRule `](#output-json-schema-type-listedrule)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` param_warnings `
@@ -56,10 +56,10 @@ The rule list and effective active name.
 
 A rule and its evaluated values, or null values if its expressions no longer evaluate.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` rule ` | [` RuleReply `](#output-json-schema-type-rulereply) | Yes |  |
-| ` values ` | [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) \| ` null ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` rule ` | [` RuleReply `](#output-json-schema-type-rulereply) | Yes |  |  |
+| ` values ` | [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) \| ` null ` | Yes |  |  |
 
 
 #### Output JSON Schema type RuleReply
@@ -68,19 +68,19 @@ A rule and its evaluated values, or null values if its expressions no longer eva
 
 A saved rule's expressions, including the default bend-angle display which the saved design omits. These are expressions, not evaluated values.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_display ` | ` string ` | Yes |  |
-| ` bend_radius ` | ` string ` | Yes |  |
-| ` corner_relief ` | ` string ` | Yes |  |
-| ` corner_relief_shape ` | ` string ` | Yes |  |
-| ` gap ` | ` string ` | Yes |  |
-| ` hem_gap ` | ` string ` | Yes |  |
-| ` k_factor ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` relief_depth ` | ` string ` | Yes |  |
-| ` relief_width ` | ` string ` | Yes |  |
-| ` thickness ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |  |
+| ` bend_radius ` | ` string ` | Yes |  |  |
+| ` corner_relief ` | ` string ` | Yes |  |  |
+| ` corner_relief_shape ` | ` string ` | Yes |  |  |
+| ` gap ` | ` string ` | Yes |  |  |
+| ` hem_gap ` | ` string ` | Yes |  |  |
+| ` k_factor ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` relief_depth ` | ` string ` | Yes |  |  |
+| ` relief_width ` | ` string ` | Yes |  |  |
+| ` thickness ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type RuleValuesReply
@@ -89,18 +89,18 @@ A saved rule's expressions, including the default bend-angle display which the s
 
 Evaluated rule values: lengths in millimetres, dimensionless K-factor and canonical choices.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_display ` | ` string ` | Yes |  |
-| ` bend_radius ` | ` number ` | Yes | format: ` "double" ` |
-| ` corner_relief ` | ` number ` | Yes | format: ` "double" ` |
-| ` corner_relief_shape ` | ` string ` | Yes |  |
-| ` gap ` | ` number ` | Yes | format: ` "double" ` |
-| ` hem_gap ` | ` number ` | Yes | format: ` "double" ` |
-| ` k_factor ` | ` number ` | Yes | format: ` "double" ` |
-| ` relief_depth ` | ` number ` | Yes | format: ` "double" ` |
-| ` relief_width ` | ` number ` | Yes | format: ` "double" ` |
-| ` thickness ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |  |
+| ` bend_radius ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` corner_relief ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` corner_relief_shape ` | ` string ` | Yes |  |  |
+| ` gap ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` hem_gap ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` k_factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` relief_depth ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` relief_width ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

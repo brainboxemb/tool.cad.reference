@@ -20,10 +20,10 @@ Filling a closed table
 
 Imports the configuration table's rows from CSV text. Result: what it did (as the configuration\_rows\_csv\_preview query), moves. Its reference: model\_reference \{"command": "import\_configuration\_rows\_csv"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "import_configuration_rows_csv" ` | Yes |  |
-| ` csv ` | ` string ` | Yes | The CSV text, read as a table CSV: the first column of values is the key option; Name, Designation, Part Number and Supplier URL fill the rows' fields |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "import_configuration_rows_csv" ` | Yes |  |  |
+| ` csv ` | ` string ` | Yes | The CSV text, read as a table CSV: the first column of values is the key option; Name, Designation, Part Number and Supplier URL fill the rows' fields |  |
 
 
 ### Upstream examples (not replay-verified)

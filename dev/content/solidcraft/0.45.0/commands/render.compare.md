@@ -25,9 +25,9 @@ Compare Images
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |  |
 
 
 #### Input JSON Schema type ComparePair
@@ -36,10 +36,10 @@ Compare Images
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` left ` | [` CompareSide `](#input-json-schema-type-compareside) | Yes |  |
-| ` right ` | [` CompareSide `](#input-json-schema-type-compareside) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` left ` | [` CompareSide `](#input-json-schema-type-compareside) | Yes |  |  |
+| ` right ` | [` CompareSide `](#input-json-schema-type-compareside) | Yes |  |  |
 
 
 #### Input JSON Schema type CompareSide
@@ -141,9 +141,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |  |
 
 
 #### Output JSON Schema type ComparePair
@@ -152,10 +152,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` left ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |
-| ` right ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` left ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |  |
+| ` right ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |  |
 
 
 #### Output JSON Schema type CompareSide

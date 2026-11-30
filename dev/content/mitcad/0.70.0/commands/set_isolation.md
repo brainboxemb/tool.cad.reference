@@ -20,10 +20,10 @@ Commands \> Visibility and display
 
 Isolates the view to bodies and occurrences; none (an empty list) shows everything again. Its reference: model\_reference \{"command": "set\_isolation"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_isolation" ` | Yes |  |
-| ` items ` | ` array ` of (` object `) | No | What stays shown; default: ` [] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_isolation" ` | Yes |  |  |
+| ` items ` | ` array ` of (` object `) | No | What stays shown | default: ` [] ` |
 
 
 ### Structure: ` items `

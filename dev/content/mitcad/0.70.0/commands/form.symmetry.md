@@ -20,13 +20,13 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Makes the cage symmetric about a plane, or takes the symmetry away; refused when a face crosses the plane. Its reference: model\_reference \{"command": "form.symmetry"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "form.symmetry" ` | Yes |  |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` center ` | ` array ` of (` number `) | No | Where an axis name puts the plane; left out: the middle of the cage's box; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` plane ` | ` string ` \| ` object ` \| ` null ` | No | The plane; null (or left out): none, the mirrored half becomes the cage's own |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "form.symmetry" ` | Yes |  |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` center ` | ` array ` of (` number `) | No | Where an axis name puts the plane; left out: the middle of the cage's box | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` plane ` | ` string ` \| ` object ` \| ` null ` | No | The plane; null (or left out): none, the mirrored half becomes the cage's own |  |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
 
 
 ### Structure: ` center `

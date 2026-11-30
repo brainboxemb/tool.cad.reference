@@ -14,10 +14,10 @@
 
 Remove design properties in one undo step: \`key\`, or \`keys\` for several. Any key can go, also one another tool wrote; a key that isn't there is left out of \`removed\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` key ` | ` string \| null ` | No | The property to remove. Not with \`keys\`. default: ` null ` |
-| ` keys ` | ` array \| null ` | No | The properties to remove, at most 256. Not with \`key\`. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` key ` | ` string \| null ` | No | The property to remove. Not with \`keys\`. | default: ` null ` |
+| ` keys ` | ` array \| null ` | No | The properties to remove, at most 256. Not with \`key\`. | default: ` null ` |
 
 
 ### Structure: ` keys `
@@ -63,11 +63,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`document.metadata.remove\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
-| ` removed ` | ` array ` of (` string `) | Yes | The keys that were there and are removed, each once, in the order asked. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |  |
+| ` removed ` | ` array ` of (` string `) | Yes | The keys that were there and are removed, each once, in the order asked. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

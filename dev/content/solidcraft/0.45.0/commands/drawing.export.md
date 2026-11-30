@@ -14,14 +14,14 @@
 
 Write one sheet of the open drawing to a file, or return it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` colour ` | [` ExportColour `](#input-json-schema-type-exportcolour) | No | PNG only: how it stores its pixels (grey when not given). |
-| ` dpi ` | ` number ` | No | PNG only: its resolution in dots per inch, 25 to 2400 (the sheet's own when not given). format: ` "double" ` |
-| ` format ` | [` ExportFormat `](#input-json-schema-type-exportformat) | No | The file format (svg when not given). DXF is not supported yet. default: ` "svg" ` |
-| ` paper ` | [` ExportPaper `](#input-json-schema-type-exportpaper) | No | The paper (white when not given), which the lines, dimensions and text suit. A blue paper's PNG is rgb. default: ` "white" ` |
-| ` path ` | ` string ` | No | The file to write, ending in the format's extension (the reply holds the document when not given). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
+| ` colour ` | [` ExportColour `](#input-json-schema-type-exportcolour) | No | PNG only: how it stores its pixels (grey when not given). |  |
+| ` dpi ` | ` number ` | No | PNG only: its resolution in dots per inch, 25 to 2400 (the sheet's own when not given). | format: ` "double" ` |
+| ` format ` | [` ExportFormat `](#input-json-schema-type-exportformat) | No | The file format (svg when not given). DXF is not supported yet. | default: ` "svg" ` |
+| ` paper ` | [` ExportPaper `](#input-json-schema-type-exportpaper) | No | The paper (white when not given), which the lines, dimensions and text suit. A blue paper's PNG is rgb. | default: ` "white" ` |
+| ` path ` | ` string ` | No | The file to write, ending in the format's extension (the reply holds the document when not given). |  |
 
 
 ### Referenced types
@@ -160,24 +160,24 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.export\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The document's size in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` dimensions ` | ` array ` of ([` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)) | Yes | Each dimension of a view on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |
-| ` fills ` | ` array ` of ([` SheetSceneFill `](#output-json-schema-type-sheetscenefill)) | Yes | Each fill and its boundary/expansion status, as drawing.scene reports it. |
-| ` format ` | [` ExportFormat `](#output-json-schema-type-exportformat) | Yes |  |
-| ` report ` | [` ExportReport `](#output-json-schema-type-exportreport) | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketches ` | ` array ` of ([` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)) | Yes | Each sheet sketch on the sheet, in id order, as \`drawing.scene\` reports it. |
-| ` tables ` | ` array ` of ([` SheetSceneTable `](#output-json-schema-type-sheetscenetable)) | Yes | Each table on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |
-| ` views ` | ` array ` of ([` SheetSceneView `](#output-json-schema-type-sheetsceneview)) | Yes | Each view on the sheet, in id order, as \`drawing.scene\` reports it. |
-| ` balloons ` | ` array ` of ([` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)) | No | Each balloon of a view on the sheet, as \`drawing.scene\` reports it. |
-| ` data ` | ` string \| null ` | No | The document as base64 when no path was given and it is binary (PNG). |
-| ` notes ` | ` array ` of ([` SheetSceneNote `](#output-json-schema-type-sheetscenenote)) | No | Each note on the sheet or its views, as \`drawing.scene\` reports it. |
-| ` out_of_date ` | ` array ` of (` string `) | No | What a deferred drawing wrote as it last was, as \`drawing.scene\` reports it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` path ` | ` string \| null ` | No | The file written, when a path was given. |
-| ` svg ` | ` string \| null ` | No | The SVG's text when no path was given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The document's size in bytes. | minimum: ` 0 `; format: ` "uint" ` |
+| ` dimensions ` | ` array ` of ([` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)) | Yes | Each dimension of a view on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |  |
+| ` fills ` | ` array ` of ([` SheetSceneFill `](#output-json-schema-type-sheetscenefill)) | Yes | Each fill and its boundary/expansion status, as drawing.scene reports it. |  |
+| ` format ` | [` ExportFormat `](#output-json-schema-type-exportformat) | Yes |  |  |
+| ` report ` | [` ExportReport `](#output-json-schema-type-exportreport) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketches ` | ` array ` of ([` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)) | Yes | Each sheet sketch on the sheet, in id order, as \`drawing.scene\` reports it. |  |
+| ` tables ` | ` array ` of ([` SheetSceneTable `](#output-json-schema-type-sheetscenetable)) | Yes | Each table on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |  |
+| ` views ` | ` array ` of ([` SheetSceneView `](#output-json-schema-type-sheetsceneview)) | Yes | Each view on the sheet, in id order, as \`drawing.scene\` reports it. |  |
+| ` balloons ` | ` array ` of ([` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)) | No | Each balloon of a view on the sheet, as \`drawing.scene\` reports it. |  |
+| ` data ` | ` string \| null ` | No | The document as base64 when no path was given and it is binary (PNG). |  |
+| ` notes ` | ` array ` of ([` SheetSceneNote `](#output-json-schema-type-sheetscenenote)) | No | Each note on the sheet or its views, as \`drawing.scene\` reports it. |  |
+| ` out_of_date ` | ` array ` of (` string `) | No | What a deferred drawing wrote as it last was, as \`drawing.scene\` reports it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` path ` | ` string \| null ` | No | The file written, when a path was given. |  |
+| ` svg ` | ` string \| null ` | No | The SVG's text when no path was given. |  |
 
 
 ### Structure: ` balloons `
@@ -231,11 +231,11 @@ A sheet export's file format. enum: ` ["svg", "png", "dxf"] `
 
 What a writer did that the scene didn't say.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` pieces_merged ` | ` integer ` | Yes | Pieces too short for the nanometre grid, merged into the next. minimum: ` 0 `; format: ` "uint" ` |
-| ` widths_snapped ` | ` integer ` | Yes | Stroke widths under half a nanometre, written as one nanometre. minimum: ` 0 `; format: ` "uint" ` |
-| ` pixels ` | ` array \| null ` | No | A PNG's width and height in pixels. minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` pieces_merged ` | ` integer ` | Yes | Pieces too short for the nanometre grid, merged into the next. | minimum: ` 0 `; format: ` "uint" ` |
+| ` widths_snapped ` | ` integer ` | Yes | Stroke widths under half a nanometre, written as one nanometre. | minimum: ` 0 `; format: ` "uint" ` |
+| ` pixels ` | ` array \| null ` | No | A PNG's width and height in pixels. | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type LinesStatsResult
@@ -244,15 +244,15 @@ What a writer did that the scene didn't say.
 
 What working out the lines cost, as the view DXF reports it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` occlusion_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` prepare_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` projection_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` segments ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` shared_meshes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` occlusion_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` prepare_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` projection_ms ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` segments ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` shared_meshes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type SheetSceneBalloon
@@ -261,15 +261,15 @@ What working out the lines cost, as the view DXF reports it.
 
 One balloon of a view on the sheet: where the edge its arrow ends on stands with the model, in \`drawing.dimension.inspect\`'s words; what it reads of its parts list, in \`drawing.balloon.inspect\`'s words, and its number when it has one; and whether it is in the scene, with why not, or what of it is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` balloon ` | ` string ` | Yes |  |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` row_status ` | ` string ` | Yes | \`ok\`, \`no\_list\`, \`not\_found\`, \`reference\`, \`no\_row\` or \`unread\` (its list's design can't be read). |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` item ` | ` string \| null ` | No |  |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` balloon ` | ` string ` | Yes |  |  |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` row_status ` | ` string ` | Yes | \`ok\`, \`no\_list\`, \`not\_found\`, \`reference\`, \`no\_row\` or \`unread\` (its list's design can't be read). |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` item ` | ` string \| null ` | No |  |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneDimension
@@ -278,13 +278,13 @@ One balloon of a view on the sheet: where the edge its arrow ends on stands with
 
 One dimension of a view on the sheet: where it stands with the model, in \`drawing.dimension.inspect\`'s words, and whether its lines are in the scene, with why not.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimension ` | ` string ` | Yes |  |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimension ` | ` string ` | Yes |  |  |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneFill
@@ -293,12 +293,12 @@ One dimension of a view on the sheet: where it stands with the model, in \`drawi
 
 A fill retains its saved last region when its exact boundary is lost. Failed expansion draws nothing. Both conditions prevent export.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fill ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes | enum: ` ["drawn", "lost_boundary", "failed"] ` |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fill ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  | enum: ` ["drawn", "lost_boundary", "failed"] ` |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneHatch
@@ -307,13 +307,13 @@ A fill retains its saved last region when its exact boundary is lost. Failed exp
 
 One body's hatching in a section view: its lines' angle on paper (45 or 135 degrees) and spacing, or painted solid when its cut faces are too thin to hatch.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_deg ` | ` number ` | Yes | format: ` "double" ` |
-| ` body ` | ` string ` | Yes |  |
-| ` filled ` | ` boolean ` | Yes |  |
-| ` spacing_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` strokes ` | ` integer ` | Yes | How many hatch lines it drew: none when it is filled. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_deg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` body ` | ` string ` | Yes |  |  |
+| ` filled ` | ` boolean ` | Yes |  |  |
+| ` spacing_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` strokes ` | ` integer ` | Yes | How many hatch lines it drew: none when it is filled. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type SheetSceneLabel
@@ -322,10 +322,10 @@ One body's hatching in a section view: its lines' angle on paper (45 or 135 degr
 
 A view's label on the sheet: whether it is in the scene, with why not, or why its text is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneNote
@@ -334,13 +334,13 @@ A view's label on the sheet: whether it is in the scene, with why not, or why it
 
 One note of the sheet: on a view (or what it shows) or on the sheet itself; where what it points at stands with the model, in \`drawing.dimension.inspect\`'s words (ok when it points at nothing); and whether it is in the scene, with why not, or what of it is left out.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` note ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string \| null ` | No | The view it moves with; none for a note on the sheet. |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` note ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string \| null ` | No | The view it moves with; none for a note on the sheet. |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneSketch
@@ -349,11 +349,11 @@ One note of the sheet: on a view (or what it shows) or on the sheet itself; wher
 
 One sheet sketch, in id order. \`drawn\` admits exact scene geometry; a selected writer can still refuse that geometry. A failed sketch draws nothing and reports why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketch ` | ` string ` | Yes |  |
-| ` status ` | ` string ` | Yes | enum: ` ["drawn", "failed"] ` |
-| ` reason ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  | enum: ` ["drawn", "failed"] ` |
+| ` reason ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneTable
@@ -362,12 +362,12 @@ One sheet sketch, in id order. \`drawn\` admits exact scene geometry; a selected
 
 One table on the sheet: \`ok\`, or \`failed\` when it can't be read or laid out, and whether its lines are in the scene, with why not. The rest of the sheet still draws.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawn ` | ` boolean ` | Yes |  |
-| ` status ` | ` string ` | Yes |  |
-| ` table ` | ` string ` | Yes |  |
-| ` why ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawn ` | ` boolean ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` table ` | ` string ` | Yes |  |  |
+| ` why ` | ` string \| null ` | No |  |  |
 
 
 #### Output JSON Schema type SheetSceneView
@@ -376,14 +376,14 @@ One table on the sheet: \`ok\`, or \`failed\` when it can't be read or laid out,
 
 One view on the sheet: \`drawn\`, \`placeholder\` (nothing to measure, so no lines) or \`failed\`, with why. A drawn view can say why too, as a note does: its position names joints that are gone.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` status ` | ` string ` | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` hatches ` | ` array ` of ([` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)) | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |
-| ` label ` | [` SheetSceneLabel `](#output-json-schema-type-sheetscenelabel) \| ` null ` | No | Its label, when it draws one (a view placed apart from its projection place). |
-| ` reason ` | ` string \| null ` | No |  |
-| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) \| ` null ` | No | What working out its lines cost, when they were. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` status ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` hatches ` | ` array ` of ([` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)) | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |  |
+| ` label ` | [` SheetSceneLabel `](#output-json-schema-type-sheetscenelabel) \| ` null ` | No | Its label, when it draws one (a view placed apart from its projection place). |  |
+| ` reason ` | ` string \| null ` | No |  |  |
+| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) \| ` null ` | No | What working out its lines cost, when they were. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,15 +14,15 @@
 
 Move, turn or copy sketch curves and points: turned by \`angle\` about \`center\`, then moved by \`translate\`. A rotation turns the constraints tied to the sketch axes when all their geometry moves (horizontal and vertical relations and dimensions swap at odd quarter turns and stay at half turns, line angles turn with the line) and removes the horizontal and vertical ones that cannot hold at other angles. Picking a text outline or linked point moves its whole text source once, and copies of text stay editable. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to move or copy, by id (one id is taken as a list of one). With \`copy\`, also drawn 3D curves, which keep their exact arcs and height above the plane. |
-| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What the turn is about: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
-| ` copy ` | ` boolean \| null ` | No | Make copies and leave the originals where they are. Default: false. default: ` null ` |
-| ` rotate_constraints ` | ` boolean \| null ` | No | Turn the constraints tied to the sketch axes with the geometry; false keeps constraints unchanged. Default: true. Not used with \`copy\`. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | The move, \`\[dx, dy\]\` in mm. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to move or copy, by id (one id is taken as a list of one). With \`copy\`, also drawn 3D curves, which keep their exact arcs and height above the plane. |  |
+| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0. | exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What the turn is about: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |  |
+| ` copy ` | ` boolean \| null ` | No | Make copies and leave the originals where they are. Default: false. | default: ` null ` |
+| ` rotate_constraints ` | ` boolean \| null ` | No | Turn the constraints tied to the sketch axes with the geometry; false keeps constraints unchanged. Default: true. Not used with \`copy\`. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | The move, \`\[dx, dy\]\` in mm. Default: none. |  |
 
 
 ### Structure: ` sketch `
@@ -214,14 +214,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.move\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves moved, or with \`copy\` the copies made, by id. |
-| ` released ` | ` array<any> ` | Yes | The constraints tying the moved geometry to what stays that the move let go, as \`\{id, kind\}\`. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` added ` | ` array<any> ` | No | The parallel and perpendicular relations a rotation put in place of the horizontal and vertical ones it could not keep, as \`\{id, kind\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves moved, or with \`copy\` the copies made, by id. |  |
+| ` released ` | ` array<any> ` | Yes | The constraints tying the moved geometry to what stays that the move let go, as \`\{id, kind\}\`. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` added ` | ` array<any> ` | No | The parallel and perpendicular relations a rotation put in place of the horizontal and vertical ones it could not keep, as \`\{id, kind\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` added `
@@ -253,13 +253,13 @@ What \`sketch.move\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

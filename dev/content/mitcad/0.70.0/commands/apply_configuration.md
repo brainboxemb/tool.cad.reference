@@ -20,10 +20,10 @@ Configurations: options, rows and rules \> Commands and queries
 
 Applies a configuration row. Result: changed (parameters whose values changed), moves. Its reference: model\_reference \{"command": "apply\_configuration"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "apply_configuration" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The row |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "apply_configuration" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The row |  |
 
 
 ### Upstream examples (not replay-verified)

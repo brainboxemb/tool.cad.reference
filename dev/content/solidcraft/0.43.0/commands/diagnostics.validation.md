@@ -14,9 +14,9 @@
 
 Read, or set, when SMLib's full check runs on the features computed from now on.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` ValidationMode `](#input-json-schema-type-validationmode) \| ` null ` | No | The mode to compute features under from now on. Default: leave it as it is. The results already there stand until their features are computed again (\`timeline.compute\_all\`). default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` ValidationMode `](#input-json-schema-type-validationmode) \| ` null ` | No | The mode to compute features under from now on. Default: leave it as it is. The results already there stand until their features are computed again (\`timeline.compute\_all\`). | default: ` null ` |
 
 
 ### Structure: ` mode `
@@ -90,10 +90,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The reply of \`diagnostics.validation\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` ValidationMode `](#output-json-schema-type-validationmode) | Yes | The mode features are computed under now. |
-| ` previous ` | [` ValidationMode `](#output-json-schema-type-validationmode) | Yes | The mode before this call. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` ValidationMode `](#output-json-schema-type-validationmode) | Yes | The mode features are computed under now. |  |
+| ` previous ` | [` ValidationMode `](#output-json-schema-type-validationmode) | Yes | The mode before this call. |  |
 
 
 ### Referenced types

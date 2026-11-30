@@ -14,9 +14,9 @@ Copy Render Check Report
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. minLength: ` 1 `; maxLength: ` 65536 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. | minLength: ` 1 `; maxLength: ` 65536 ` |
 
 
 ### Exact Input JSON Schema
@@ -45,9 +45,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. minLength: ` 1 `; maxLength: ` 65536 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. | minLength: ` 1 `; maxLength: ` 65536 ` |
 
 
 ### Exact Output JSON Schema

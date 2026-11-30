@@ -14,11 +14,11 @@
 
 Trim every piece a path drawn across the sketch crosses, as \`sketch.trim\` removes the piece at each crossing, in the order the path crosses them. A piece crossed again after it is gone is not trimmed twice. Projected geometry, infinite lines, offset outputs other than a single line's, and pieces \`sketch.trim\` refuses are passed over (the reply's \`skipped\` says why). One undo step; with \`dry\_run\`, nothing changes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | Yes | The path: 2 to 2000 positions in mm. minItems: ` 2 `; maxItems: ` 2000 ` |
-| ` dry_run ` | ` boolean \| null ` | No | Report what would be trimmed without changing the design. Default: false. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | Yes | The path: 2 to 2000 positions in mm. | minItems: ` 2 `; maxItems: ` 2000 ` |
+| ` dry_run ` | ` boolean \| null ` | No | Report what would be trimmed without changing the design. Default: false. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` points `
@@ -152,15 +152,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.trim.path\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` removed ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each removed piece as a polyline of \[x, y\] points, in the same order. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` skipped ` | ` array ` of (` string `) | Yes | Why crossings were passed over, each reason once. |
-| ` trimmed ` | ` array ` of ([` TrimOutcome `](#output-json-schema-type-trimoutcome)) | Yes | Each trim's result, in the order the path crossed the pieces. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` dry_run ` | ` boolean \| null ` | No | \`true\` for a \`dry\_run\`, which changed nothing; left out otherwise. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` removed ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each removed piece as a polyline of \[x, y\] points, in the same order. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` skipped ` | ` array ` of (` string `) | Yes | Why crossings were passed over, each reason once. |  |
+| ` trimmed ` | ` array ` of ([` TrimOutcome `](#output-json-schema-type-trimoutcome)) | Yes | Each trim's result, in the order the path crossed the pieces. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` dry_run ` | ` boolean \| null ` | No | \`true\` for a \`dry\_run\`, which changed nothing; left out otherwise. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` created `
@@ -194,13 +194,13 @@ What \`sketch.trim.path\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 #### Output JSON Schema type TrimOutcome

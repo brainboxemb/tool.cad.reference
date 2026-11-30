@@ -14,9 +14,9 @@
 
 List the designs that apps which crashed, or closed with unsaved changes, autosaved. Nothing is changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,12 +47,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`doc.recovery\_list\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` designs ` | ` array ` of ([` RecoveredDesign `](#output-json-schema-type-recovereddesign)) | Yes | The designs, the newest first (at most 1000). |
-| ` dir ` | ` string ` | Yes | The recovery folder that was read. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` designs ` | ` array ` of ([` RecoveredDesign `](#output-json-schema-type-recovereddesign)) | Yes | The designs, the newest first (at most 1000). |  |
+| ` dir ` | ` string ` | Yes | The recovery folder that was read. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` designs `
@@ -71,14 +71,14 @@ What \`doc.recovery\_list\` returns.
 
 One autosaved design that can be recovered.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` integer ` | Yes | How many features the design had. minimum: ` 0 `; format: ` "uint" ` |
-| ` id ` | ` string ` | Yes | The entry's id, for \`doc.recover\` and \`doc.recovery\_discard\`. |
-| ` name ` | ` string ` | Yes | The design's name. |
-| ` path ` | ` string \| null ` | Yes | The design's file, or null when it never had one. |
-| ` saved_at ` | ` integer ` | Yes | When it was autosaved (Unix seconds). minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` integer ` | Yes | How many features the design had. | minimum: ` 0 `; format: ` "uint" ` |
+| ` id ` | ` string ` | Yes | The entry's id, for \`doc.recover\` and \`doc.recovery\_discard\`. |  |
+| ` name ` | ` string ` | Yes | The design's name. |  |
+| ` path ` | ` string \| null ` | Yes | The design's file, or null when it never had one. |  |
+| ` saved_at ` | ` integer ` | Yes | When it was autosaved (Unix seconds). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

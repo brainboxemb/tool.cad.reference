@@ -14,9 +14,9 @@
 
 List a body's edges or faces, with what picks each one.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body, by name. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,12 +46,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`model.faces\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name. |
-| ` faces ` | ` array ` of ([` ModelFace `](#output-json-schema-type-modelface)) | Yes | Its faces, in the kernel's order. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name. |  |
+| ` faces ` | ` array ` of ([` ModelFace `](#output-json-schema-type-modelface)) | Yes | Its faces, in the kernel's order. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` faces `
@@ -70,12 +70,12 @@ What \`model.faces\` returns.
 
 A cylindrical face's axis and radius.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | ` array ` of (` number `) | Yes | The axis direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array ` of (` number `) | Yes | A point on the axis. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` radius ` | ` number ` | Yes | The radius (mm). format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | ` array ` of (` number `) | Yes | The axis direction, a unit vector. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | A point on the axis. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` radius ` | ` number ` | Yes | The radius (mm). | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ModelFace
@@ -84,17 +84,17 @@ A cylindrical face's axis and radius.
 
 One face of a body.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | Its area (mm²). format: ` "double" ` |
-| ` centroid ` | ` array ` of (` number `) | Yes | Its centroid, which isn't always on the face. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` exact ` | ` boolean ` | Yes | Whether the name follows the face's exact history; \`false\` when it was worked out from the geometry, which an edit earlier in the timeline can fool. |
-| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently. minimum: ` 0 `; format: ` "uint" ` |
-| ` name ` | ` string \| null ` | Yes | Its name: what \`face.delete\`, \`sheet.convert\`'s \`face\`, \`solid.shell\` and others take in place of a point. \`null\` when it has none. |
-| ` plane_normal ` | ` array \| null ` | Yes | Its outward unit normal if it is planar, else \`null\`. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array \| null ` | Yes | A point on the face that picks it; \`null\` when none was found. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` cylinder ` | [` FaceCylinder `](#output-json-schema-type-facecylinder) \| ` null ` | No | For a cylindrical face: its axis and radius. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` area ` | ` number ` | Yes | Its area (mm²). | format: ` "double" ` |
+| ` centroid ` | ` array ` of (` number `) | Yes | Its centroid, which isn't always on the face. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` exact ` | ` boolean ` | Yes | Whether the name follows the face's exact history; \`false\` when it was worked out from the geometry, which an edit earlier in the timeline can fool. |  |
+| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently. | minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string \| null ` | Yes | Its name: what \`face.delete\`, \`sheet.convert\`'s \`face\`, \`solid.shell\` and others take in place of a point. \`null\` when it has none. |  |
+| ` plane_normal ` | ` array \| null ` | Yes | Its outward unit normal if it is planar, else \`null\`. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array \| null ` | Yes | A point on the face that picks it; \`null\` when none was found. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` cylinder ` | [` FaceCylinder `](#output-json-schema-type-facecylinder) \| ` null ` | No | For a cylindrical face: its axis and radius. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

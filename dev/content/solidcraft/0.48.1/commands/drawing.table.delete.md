@@ -14,9 +14,9 @@
 
 What \`drawing.table.delete\` takes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` table ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` table ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | Yes |  |  |
 
 
 ### Referenced types
@@ -61,11 +61,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.table.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` table ` | ` string ` | Yes |  |
-| ` balloons ` | ` array ` of (` string `) | No | The balloons that named it, which name no list now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` table ` | ` string ` | Yes |  |  |
+| ` balloons ` | ` array ` of (` string `) | No | The balloons that named it, which name no list now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` balloons `

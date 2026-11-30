@@ -20,11 +20,11 @@ Components and occurrences \> Component commands and queries
 
 Renames a component; its only body, default-named, is renamed with it. Result: renamed\_body (uid, name) or null. Its reference: model\_reference \{"command": "rename\_component"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_component" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |
-| ` name ` | ` string ` | Yes | Its new name (unique); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_component" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The component: its uid (C2; C0 the root) or name |  |
+| ` name ` | ` string ` | Yes | Its new name (unique) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

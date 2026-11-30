@@ -20,12 +20,12 @@ Sketch commands
 
 Changes a dimension's value; a driven one becomes driving. Its reference: model\_reference \{"command": "sketch.set\_dimension"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.set_dimension" ` | Yes |  |
-| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` value ` | ` number \| string ` | Yes | Its value: a number, a parameter's name, an expression, or name = expression: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.set_dimension" ` | Yes |  |  |
+| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` value ` | ` number \| string ` | Yes | Its value: a number, a parameter's name, an expression, or name = expression: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Upstream examples (not replay-verified)

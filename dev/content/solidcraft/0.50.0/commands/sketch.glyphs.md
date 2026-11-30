@@ -14,9 +14,9 @@
 
 List every constraint of a sketch with where its glyph is drawn (sketch coordinates), what it is and whether it fails or is redundant, with the sketch's freedom. Changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -80,16 +80,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.glyphs\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of (` string `) | Yes | The ids of the constraints that fail. |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
-| ` fully_constrained ` | ` boolean ` | Yes | Whether nothing is left free. |
-| ` glyphs ` | ` array ` of ([` Glyph `](#output-json-schema-type-glyph)) | Yes | Its constraints, in order. |
-| ` planar_dof ` | ` integer ` | Yes | The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608). minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of (` string `) | Yes | The ids of the constraints that fail. |  |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left. | minimum: ` 0 `; format: ` "uint" ` |
+| ` fully_constrained ` | ` boolean ` | Yes | Whether nothing is left free. |  |
+| ` glyphs ` | ` array ` of ([` Glyph `](#output-json-schema-type-glyph)) | Yes | Its constraints, in order. |  |
+| ` planar_dof ` | ` integer ` | Yes | The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` conflicts `
@@ -112,18 +112,18 @@ What \`sketch.glyphs\` returns.
 
 One constraint of \`sketch.glyphs\`, with where its glyph goes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where to draw the glyph, \[x, y\] in sketch coordinates; \`null\` when it has no place. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` dimension ` | ` boolean ` | Yes | Whether it is a dimension. |
-| ` driven ` | ` boolean ` | Yes | Whether it is driven (it measures; it does not constrain). |
-| ` failing ` | ` boolean ` | Yes | Whether it is one of the constraints the solver could not satisfy. |
-| ` id ` | ` string ` | Yes | The constraint's id. |
-| ` name ` | ` string ` | Yes | Its kind, such as \`Horizontal\` or \`Radius\`. |
-| ` param ` | ` string \| null ` | Yes | The parameter a driving dimension takes its value from; \`null\` for none. |
-| ` redundant ` | ` boolean ` | Yes | Whether the others imply it (it removes no freedom) though it holds: shown dimmed. |
-| ` value ` | ` number \| null ` | Yes | A dimension's value (mm, or radians for an angle); \`null\` for another constraint. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where to draw the glyph, \[x, y\] in sketch coordinates; \`null\` when it has no place. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` dimension ` | ` boolean ` | Yes | Whether it is a dimension. |  |
+| ` driven ` | ` boolean ` | Yes | Whether it is driven (it measures; it does not constrain). |  |
+| ` failing ` | ` boolean ` | Yes | Whether it is one of the constraints the solver could not satisfy. |  |
+| ` id ` | ` string ` | Yes | The constraint's id. |  |
+| ` name ` | ` string ` | Yes | Its kind, such as \`Horizontal\` or \`Radius\`. |  |
+| ` param ` | ` string \| null ` | Yes | The parameter a driving dimension takes its value from; \`null\` for none. |  |
+| ` redundant ` | ` boolean ` | Yes | Whether the others imply it (it removes no freedom) though it holds: shown dimmed. |  |
+| ` value ` | ` number \| null ` | Yes | A dimension's value (mm, or radians for an angle); \`null\` for another constraint. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

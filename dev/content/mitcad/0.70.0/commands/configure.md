@@ -20,10 +20,10 @@ Configurations: options, rows and rules \> Commands and queries
 
 Chooses option values, with the rules' cascade. Result: changed, moves, row (or null), refused (null, or the rule that refused the change: nothing changed). Its reference: model\_reference \{"command": "configure"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "configure" ` | Yes |  |
-| ` values ` | ` object ` | Yes | Values by option: a number (mm or radians), an expression, or a text parameter's text |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "configure" ` | Yes |  |  |
+| ` values ` | ` object ` | Yes | Values by option: a number (mm or radians), an expression, or a text parameter's text |  |
 
 
 ### Upstream examples (not replay-verified)

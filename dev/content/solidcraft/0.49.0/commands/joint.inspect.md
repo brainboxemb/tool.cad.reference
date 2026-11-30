@@ -14,14 +14,14 @@
 
 Say what a joint is defined by and attached to: its two origins (the snap as saved, and the feature, face, edge or sketch curve each name refers to), whether each is found today and why not, its type, offset, angle, flip, values, expressions and motion links. Reads only: nothing changes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` exclude_rigid ` | ` boolean \| null ` | No | As \`joint.list\`'s: leave out every rigid joint. Not used with \`joint\`. default: ` null ` |
-| ` exclude_rigid_groups ` | ` boolean \| null ` | No | As \`joint.list\`'s: leave out the rigid joints that hold a component's contents together. Not used with \`joint\`. default: ` null ` |
-| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) \| ` null ` | No | The joint, by id or name. Default: every joint the filters keep. |
-| ` kinds ` | ` array \| null ` | No | As \`joint.list\`'s: only joints of these types. Not used with \`joint\`. |
-| ` moving_only ` | ` boolean \| null ` | No | As \`joint.list\`'s: leave out rigid and suppressed joints. Not used with \`joint\`. default: ` null ` |
-| ` occurrences ` | ` array \| null ` | No | As \`joint.list\`'s: only joints with an end at (or inside) one of these occurrences. Not used with \`joint\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` exclude_rigid ` | ` boolean \| null ` | No | As \`joint.list\`'s: leave out every rigid joint. Not used with \`joint\`. | default: ` null ` |
+| ` exclude_rigid_groups ` | ` boolean \| null ` | No | As \`joint.list\`'s: leave out the rigid joints that hold a component's contents together. Not used with \`joint\`. | default: ` null ` |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) \| ` null ` | No | The joint, by id or name. Default: every joint the filters keep. |  |
+| ` kinds ` | ` array \| null ` | No | As \`joint.list\`'s: only joints of these types. Not used with \`joint\`. |  |
+| ` moving_only ` | ` boolean \| null ` | No | As \`joint.list\`'s: leave out rigid and suppressed joints. Not used with \`joint\`. | default: ` null ` |
+| ` occurrences ` | ` array \| null ` | No | As \`joint.list\`'s: only joints with an end at (or inside) one of these occurrences. Not used with \`joint\`. |  |
 
 
 ### Structure: ` joint `
@@ -176,12 +176,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.inspect\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joints ` | ` array ` of ([` InspectedJoint `](#output-json-schema-type-inspectedjoint)) | Yes | The joint asked for, or every joint the filters keep. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` omitted ` | [` Omitted `](#output-json-schema-type-omitted) \| ` null ` | No | What the filters left out. Left out when nothing was. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joints ` | ` array ` of ([` InspectedJoint `](#output-json-schema-type-inspectedjoint)) | Yes | The joint asked for, or every joint the filters keep. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` omitted ` | [` Omitted `](#output-json-schema-type-omitted) \| ` null ` | No | What the filters left out. Left out when nothing was. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` joints `
@@ -205,13 +205,13 @@ What \`joint.inspect\` returns.
 
 A cam's follower travel over one turn of the cam.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` number ` | Yes | Its highest value. format: ` "double" ` |
-| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`. format: ` "double" ` |
-| ` rise ` | ` number ` | Yes | \`max\` less \`min\`. format: ` "double" ` |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` number ` | Yes | Its highest value. | format: ` "double" ` |
+| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`. | format: ` "double" ` |
+| ` rise ` | ` number ` | Yes | \`max\` less \`min\`. | format: ` "double" ` |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Coupling
@@ -220,10 +220,10 @@ A cam's follower travel over one turn of the cam.
 
 What the link's ratio is worked out from: \`type\` is gear (ra, rb, internal?, reverse?), rack\_pinion (radius, reverse?), screw (pitch, reverse?) or cam (profile, follower, tip?, reverse?), with the keys that type holds.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` type ` | ` enum ` | Yes | enum: ` ["gear", "rack_pinion", "screw", "cam"] ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` type ` | ` enum ` | Yes |  | enum: ` ["gear", "rack_pinion", "screw", "cam"] ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type EdgeReference
@@ -232,12 +232,12 @@ What the link's ratio is worked out from: \`type\` is gear (ra, rb, internal?, r
 
 What an edge's persistent name refers to: its two faces.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` faces ` | ` array ` of ([` FaceReference `](#output-json-schema-type-facereference)) | Yes | What each of the edge's faces refers to. |
-| ` name ` | ` string ` | Yes | The persistent name, as saved. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` unverified ` | ` boolean \| null ` | No | A name saved before exact names. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` faces ` | ` array ` of ([` FaceReference `](#output-json-schema-type-facereference)) | Yes | What each of the edge's faces refers to. |  |
+| ` name ` | ` string ` | Yes | The persistent name, as saved. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` unverified ` | ` boolean \| null ` | No | A name saved before exact names. |  |
 
 
 #### Output JSON Schema type FaceReference
@@ -246,14 +246,14 @@ What an edge's persistent name refers to: its two faces.
 
 What a face's persistent name refers to.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The persistent name, as saved. |
-| ` feature ` | [` MadeBy `](#output-json-schema-type-madeby) \| ` null ` | No | The feature that made the face. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` role_in_feature ` | ` string \| null ` | No | What the face is in the feature that made it (top, side:c1, …). |
-| ` sketch ` | [` SweptFrom `](#output-json-schema-type-sweptfrom) \| ` null ` | No | The sketch curve a side face was swept from. |
-| ` unverified ` | ` boolean \| null ` | No | A name saved before exact names, so it may not be found again. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The persistent name, as saved. |  |
+| ` feature ` | [` MadeBy `](#output-json-schema-type-madeby) \| ` null ` | No | The feature that made the face. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` role_in_feature ` | ` string \| null ` | No | What the face is in the feature that made it (top, side:c1, …). |  |
+| ` sketch ` | [` SweptFrom `](#output-json-schema-type-sweptfrom) \| ` null ` | No | The sketch curve a side face was swept from. |  |
+| ` unverified ` | ` boolean \| null ` | No | A name saved before exact names, so it may not be found again. |  |
 
 
 #### Output JSON Schema type InspectedJoint
@@ -262,27 +262,27 @@ What a face's persistent name refers to.
 
 A joint as \`joint.inspect\` gives it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` JointSide `](#output-json-schema-type-jointside) | Yes | Side a. |
-| ` angle ` | ` number ` | Yes | The turn about that distance, in degrees. format: ` "double" ` |
-| ` b ` | [` JointSide `](#output-json-schema-type-jointside) | Yes | Side b. |
-| ` conflicts ` | ` array ` of (` string `) | Yes | Where it disagrees with the placement found through other joints. |
-| ` dofs ` | ` array ` of (` string `) | Yes | The names of its coordinates. |
-| ` errors ` | ` array ` of (` string `) | Yes | Why the solve could not apply it. |
-| ` flip ` | ` boolean ` | Yes | Whether b's z lies along a's. |
-| ` id ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` links ` | ` array ` of ([` JointLink `](#output-json-schema-type-jointlink)) | Yes | The motion links it takes part in. |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` offset ` | ` number ` | Yes | The distance from a's frame to b's along z, in mm. format: ` "double" ` |
-| ` offset_xy ` | ` array ` of (` number `) | Yes | The offsets along a's frame x and y, in mm, before the joint's motion. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` suppressed ` | ` boolean ` | Yes | Whether the joint is suppressed. |
-| ` type ` | [` JointKindName `](#output-json-schema-type-jointkindname) | Yes | Its type. |
-| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values as the solver places them, as joint.list gives them. |
-| ` visible ` | ` boolean ` | Yes | Whether the joint is shown in the viewport. |
-| ` constraint ` | ` string \| null ` | No | The assembly constraint it was made as (mate, flush…). Left out for a joint made as a joint. |
-| ` expressions ` | [` JointExpressions `](#output-json-schema-type-jointexpressions) | No | The expressions it follows. Left out when it has none. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` JointSide `](#output-json-schema-type-jointside) | Yes | Side a. |  |
+| ` angle ` | ` number ` | Yes | The turn about that distance, in degrees. | format: ` "double" ` |
+| ` b ` | [` JointSide `](#output-json-schema-type-jointside) | Yes | Side b. |  |
+| ` conflicts ` | ` array ` of (` string `) | Yes | Where it disagrees with the placement found through other joints. |  |
+| ` dofs ` | ` array ` of (` string `) | Yes | The names of its coordinates. |  |
+| ` errors ` | ` array ` of (` string `) | Yes | Why the solve could not apply it. |  |
+| ` flip ` | ` boolean ` | Yes | Whether b's z lies along a's. |  |
+| ` id ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` links ` | ` array ` of ([` JointLink `](#output-json-schema-type-jointlink)) | Yes | The motion links it takes part in. |  |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` offset ` | ` number ` | Yes | The distance from a's frame to b's along z, in mm. | format: ` "double" ` |
+| ` offset_xy ` | ` array ` of (` number `) | Yes | The offsets along a's frame x and y, in mm, before the joint's motion. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` suppressed ` | ` boolean ` | Yes | Whether the joint is suppressed. |  |
+| ` type ` | [` JointKindName `](#output-json-schema-type-jointkindname) | Yes | Its type. |  |
+| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values as the solver places them, as joint.list gives them. |  |
+| ` visible ` | ` boolean ` | Yes | Whether the joint is shown in the viewport. |  |
+| ` constraint ` | ` string \| null ` | No | The assembly constraint it was made as (mate, flush…). Left out for a joint made as a joint. |  |
+| ` expressions ` | [` JointExpressions `](#output-json-schema-type-jointexpressions) | No | The expressions it follows. Left out when it has none. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type JointExpressions
@@ -291,15 +291,15 @@ A joint as \`joint.inspect\` gives it.
 
 The expressions a joint's numbers follow, over the design's parameters.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle ` | ` string \| null ` | No | The angle's expression. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` limits ` | ` array ` of (` array ` of (` string \| null `)) | No | The expressions of each value's limits by index, as \`\[minimum, maximum\]\`, \`null\` for an end that is a number. |
-| ` offset ` | ` string \| null ` | No | The offset's expression. |
-| ` offset_x ` | ` string \| null ` | No | The lateral x offset's expression. |
-| ` offset_y ` | ` string \| null ` | No | The lateral y offset's expression. |
-| ` values ` | ` array ` of (` string \| null `) | No | The expression of each value by index, \`null\` for a value that is a number. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle ` | ` string \| null ` | No | The angle's expression. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` limits ` | ` array ` of (` array ` of (` string \| null `)) | No | The expressions of each value's limits by index, as \`\[minimum, maximum\]\`, \`null\` for an end that is a number. |  |
+| ` offset ` | ` string \| null ` | No | The offset's expression. |  |
+| ` offset_x ` | ` string \| null ` | No | The lateral x offset's expression. |  |
+| ` offset_y ` | ` string \| null ` | No | The lateral y offset's expression. |  |
+| ` values ` | ` array ` of (` string \| null `) | No | The expression of each value by index, \`null\` for a value that is a number. |  |
 
 
 #### Output JSON Schema type JointKindName
@@ -315,21 +315,21 @@ A joint's type as the replies name it. enum: ` ["rigid", "revolute", "slider", "
 
 A motion link a joint takes part in.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` integer ` | Yes | The driving joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` b ` | ` integer ` | Yes | The driven joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ia ` | ` integer ` | Yes | The driving value's index. minimum: ` 0 `; format: ` "uint" ` |
-| ` ib ` | ` integer ` | Yes | The driven value's index. minimum: ` 0 `; format: ` "uint" ` |
-| ` index ` | ` integer ` | Yes | The link's index. minimum: ` 0 `; format: ` "uint" ` |
-| ` offset ` | ` number ` | Yes | In b's units (\`unit\`). format: ` "double" ` |
-| ` role ` | [` LinkRole `](#output-json-schema-type-linkrole) | Yes | Whether the joint drives it or is driven by it. |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | b's unit. |
-| ` coupling ` | [` Coupling `](#output-json-schema-type-coupling) | No | What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam. |
-| ` error ` | ` string \| null ` | No | Why the coupling can't be worked out now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` lift ` | [` CamLift `](#output-json-schema-type-camlift) \| ` null ` | No | A cam's follower travel: \`null\` when its table is not whole (a hand-edited file). Only for a cam. |
-| ` ratio ` | ` number \| null ` | No | b's units per a's, per degree: b = ratio · a + offset. A cam has a \`lift\` instead. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` integer ` | Yes | The driving joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` b ` | ` integer ` | Yes | The driven joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ia ` | ` integer ` | Yes | The driving value's index. | minimum: ` 0 `; format: ` "uint" ` |
+| ` ib ` | ` integer ` | Yes | The driven value's index. | minimum: ` 0 `; format: ` "uint" ` |
+| ` index ` | ` integer ` | Yes | The link's index. | minimum: ` 0 `; format: ` "uint" ` |
+| ` offset ` | ` number ` | Yes | In b's units (\`unit\`). | format: ` "double" ` |
+| ` role ` | [` LinkRole `](#output-json-schema-type-linkrole) | Yes | Whether the joint drives it or is driven by it. |  |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | b's unit. |  |
+| ` coupling ` | [` Coupling `](#output-json-schema-type-coupling) | No | What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam. |  |
+| ` error ` | ` string \| null ` | No | Why the coupling can't be worked out now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` lift ` | [` CamLift `](#output-json-schema-type-camlift) \| ` null ` | No | A cam's follower travel: \`null\` when its table is not whole (a hand-edited file). Only for a cam. |  |
+| ` ratio ` | ` number \| null ` | No | b's units per a's, per degree: b = ratio · a + offset. A cam has a \`lift\` instead. | format: ` "double" ` |
 
 
 #### Output JSON Schema type JointSide
@@ -338,20 +338,20 @@ A motion link a joint takes part in.
 
 One of a joint's origins.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component it places, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` component_name ` | ` string ` | Yes | The component's name (\`root\` for the root). |
-| ` occurrence ` | ` integer ` | Yes | The occurrence the origin is on, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrence_name ` | ` string ` | Yes | Its name (\`root\` for the root). |
-| ` path ` | ` string ` | Yes | The occurrence names from the top of the assembly down, with \`/\` between. |
-| ` references ` | ` array ` of ([` Reference `](#output-json-schema-type-reference)) | Yes | The persistent names the snap holds. |
-| ` resolves ` | ` boolean ` | Yes | Whether the origin is found now. |
-| ` snap ` | [` Snap `](#output-json-schema-type-snap) | Yes | The snap as saved, in the component's coordinates. |
-| ` error ` | ` string \| null ` | No | Why the origin is lost. Left out when it is found. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` frame ` | [` WorldFrame `](#output-json-schema-type-worldframe) \| ` null ` | No | Where it is in the world. Left out when it is not found. |
-| ` inside ` | ` array ` of (` integer `) | No | The occurrences inside it down to the part the snap is on, by id: set for an origin on a part in a later copy of a sub-assembly. Left out when there are none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component it places, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` component_name ` | ` string ` | Yes | The component's name (\`root\` for the root). |  |
+| ` occurrence ` | ` integer ` | Yes | The occurrence the origin is on, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence_name ` | ` string ` | Yes | Its name (\`root\` for the root). |  |
+| ` path ` | ` string ` | Yes | The occurrence names from the top of the assembly down, with \`/\` between. |  |
+| ` references ` | ` array ` of ([` Reference `](#output-json-schema-type-reference)) | Yes | The persistent names the snap holds. |  |
+| ` resolves ` | ` boolean ` | Yes | Whether the origin is found now. |  |
+| ` snap ` | [` Snap `](#output-json-schema-type-snap) | Yes | The snap as saved, in the component's coordinates. |  |
+| ` error ` | ` string \| null ` | No | Why the origin is lost. Left out when it is found. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` frame ` | [` WorldFrame `](#output-json-schema-type-worldframe) \| ` null ` | No | Where it is in the world. Left out when it is not found. |  |
+| ` inside ` | ` array ` of (` integer `) | No | The occurrences inside it down to the part the snap is on, by id: set for an origin on a part in a later copy of a sub-assembly. Left out when there are none. |  |
 
 
 #### Output JSON Schema type LinkRole
@@ -385,14 +385,14 @@ What a face reference says about the feature that made the face.
 
 One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dynamics ` | [` ValueDynamics `](#output-json-schema-type-valuedynamics) \| ` null ` | Yes | What a simulator reads for it (\`joint.dynamics\`), or \`null\` for none saved. |
-| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |
-| ` value ` | ` number ` | Yes | Its value, in \`unit\`. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dynamics ` | [` ValueDynamics `](#output-json-schema-type-valuedynamics) \| ` null ` | Yes | What a simulator reads for it (\`joint.dynamics\`), or \`null\` for none saved. |  |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |  |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |  |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Omitted
@@ -401,13 +401,13 @@ One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
 The rows a filter left out of a reply, counted so that a caller knows they are there.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by_type ` | ` object ` | No | Those joints by type (as \`type\` names them). |
-| ` dof ` | ` integer ` | No | How many occurrences were left out of \`dof\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` floating ` | ` integer ` | No | How many floating chains were left out. minimum: ` 0 `; format: ` "uint" ` |
-| ` joints ` | ` integer ` | No | How many joints were left out. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by_type ` | ` object ` | No | Those joints by type (as \`type\` names them). |  |
+| ` dof ` | ` integer ` | No | How many occurrences were left out of \`dof\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` floating ` | ` integer ` | No | How many floating chains were left out. | minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | No | How many joints were left out. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type Reference
@@ -416,10 +416,10 @@ The rows a filter left out of a reply, counted so that a caller knows they are t
 
 A persistent name a joint origin holds, with what it refers to.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` role ` | [` ReferenceRole `](#output-json-schema-type-referencerole) | Yes | The part of the snap that holds the name. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` role ` | [` ReferenceRole `](#output-json-schema-type-referencerole) | Yes | The part of the snap that holds the name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ReferenceRole
@@ -440,20 +440,20 @@ What part of the snap a reference is.
 
 Where a joint origin sits on its component's geometry, as saved: \`type\` is frame, face\_center, circle\_center, edge or point, with the keys that type holds: origin, pick, point, z or x as \[x, y, z\] (x may also be a face reference), face, end, edge and corner as persistent names, and for an edge origin its axis.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` type ` | ` enum ` | Yes | enum: ` ["frame", "face_center", "circle_center", "edge", "point"] ` |
-| ` axis ` | ` object ` | No |  |
-| ` corner ` | ` string ` | No |  |
-| ` edge ` | ` string ` | No |  |
-| ` end ` | ` string ` | No |  |
-| ` face ` | ` string ` | No |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` origin ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` pick ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` not specified ` | No | A direction \[x, y, z\], or \{face, pick?\}: a face the turn is taken from. |
-| ` z ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` type ` | ` enum ` | Yes |  | enum: ` ["frame", "face_center", "circle_center", "edge", "point"] ` |
+| ` axis ` | ` object ` | No |  |  |
+| ` corner ` | ` string ` | No |  |  |
+| ` edge ` | ` string ` | No |  |  |
+| ` end ` | ` string ` | No |  |  |
+| ` face ` | ` string ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` origin ` | ` array ` of (` number `) | No |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` pick ` | ` array ` of (` number `) | No |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | No |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` not specified ` | No | A direction \[x, y, z\], or \{face, pick?\}: a face the turn is taken from. |  |
+| ` z ` | ` array ` of (` number `) | No |  | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type SweptFrom
@@ -479,13 +479,13 @@ The sketch curve a face was swept from.
 
 A joint value's saved dynamics, in SI (\`joint.dynamics\`); each \`null\` when not set.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` damping ` | ` number \| null ` | Yes | Damping, in N s/m or N m s/rad. format: ` "double" ` |
-| ` effort ` | ` number \| null ` | Yes | The most force or torque, in N or N m. format: ` "double" ` |
-| ` friction ` | ` number \| null ` | Yes | Friction, in N or N m. format: ` "double" ` |
-| ` velocity ` | ` number \| null ` | Yes | The highest speed, in m/s or rad/s. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` damping ` | ` number \| null ` | Yes | Damping, in N s/m or N m s/rad. | format: ` "double" ` |
+| ` effort ` | ` number \| null ` | Yes | The most force or torque, in N or N m. | format: ` "double" ` |
+| ` friction ` | ` number \| null ` | Yes | Friction, in N or N m. | format: ` "double" ` |
+| ` velocity ` | ` number \| null ` | Yes | The highest speed, in m/s or rad/s. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ValueUnit
@@ -503,12 +503,12 @@ The unit of a joint value.
 
 A joint origin's frame in the world.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` origin ` | ` array ` of (` number `) | Yes | The origin \[x, y, z\], in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array ` of (` number `) | Yes | The x axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array ` of (` number `) | Yes | The z axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` origin ` | ` array ` of (` number `) | Yes | The origin \[x, y, z\], in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes | The x axis \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes | The z axis \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -20,12 +20,12 @@ Sketch commands
 
 Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model\_reference \{"command": "sketch.extend"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | Near the end to extend: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cmd ` | ` "sketch.extend" ` | Yes |  |
-| ` curve ` | ` string ` | Yes | The curve (c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes | Near the end to extend: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cmd ` | ` "sketch.extend" ` | Yes |  |  |
+| ` curve ` | ` string ` | Yes | The curve (c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` at `

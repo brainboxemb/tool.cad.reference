@@ -14,9 +14,9 @@
 
 Check that crash reports work, by crashing on purpose. Only when the SOLIDCRAFT\_CRASH\_TEST environment variable is set.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mode ` | [` CrashTestMode `](#input-json-schema-type-crashtestmode) | Yes | What to break. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mode ` | [` CrashTestMode `](#input-json-schema-type-crashtestmode) | Yes | What to break. |  |
 
 
 ### Referenced types

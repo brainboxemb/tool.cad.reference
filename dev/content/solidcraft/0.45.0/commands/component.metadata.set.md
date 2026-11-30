@@ -14,18 +14,18 @@
 
 Change a component's part properties in one undo step (all or nothing): \`part\_number\`, \`description\`, \`revision\` and \`bom\_type\`, \`values\` for several keys at once (also another tool's reverse-DNS keys), and \`properties\` for free properties. Not the design's own (\`document.metadata.set\`). Give at least one of them. A change that sets what is already there makes no undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` number \| string ` | Yes | The component, by id or name (0 or "root": the design itself). |
-| ` bom_quantity ` | ` string \| null ` | No | What one placement means in a bill of materials, as an expression: a number of pieces (\`4\`) or a length (\`2.5 m\`), above 0. Empty text or null removes it (one piece). |
-| ` bom_type ` | ` string \| null ` | No | How the component counts in the bill of materials: \`normal\`, \`phantom\`, \`reference\`, \`purchased\` or \`inseparable\`. Empty text or null: \`normal\`. |
-| ` description ` | ` string \| null ` | No | The description: text of at most 4096 bytes. Empty text or null removes it. |
-| ` material ` | ` string \| null ` | No | A static material: what its bill of materials rows say it is made of, in place of its bodies' materials (the mass stays). Empty text or null clears it. |
-| ` part_number ` | ` string \| null ` | No | The part number: text of at most 4096 bytes. Empty text or null removes it. |
-| ` properties ` | ` object ` | No | Free properties, \{name: text, …\}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. |
-| ` revision ` | ` string \| null ` | No | The revision: text of at most 4096 bytes. Empty text or null removes it. |
-| ` values ` | ` object ` | No | Several properties at once, \{key: value, …\}, at most 256 keys: SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists) and \`bom\_type\`, which take text, or a reverse-DNS key such as \`com.example.tool\`, which takes an object. Each key reads its value as the parameter of the same name does (\`part\_number\`, \`bom\_type\`, …): for a text key, empty text or null removes it; for \`bom\_type\` it means \`normal\`. |
-| ` virtual ` | ` boolean \| null ` | No | A component with no geometry (grease, a label): it can't be the active component or hold bodies, sketches or components. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` number \| string ` | Yes | The component, by id or name (0 or "root": the design itself). |  |
+| ` bom_quantity ` | ` string \| null ` | No | What one placement means in a bill of materials, as an expression: a number of pieces (\`4\`) or a length (\`2.5 m\`), above 0. Empty text or null removes it (one piece). |  |
+| ` bom_type ` | ` string \| null ` | No | How the component counts in the bill of materials: \`normal\`, \`phantom\`, \`reference\`, \`purchased\` or \`inseparable\`. Empty text or null: \`normal\`. |  |
+| ` description ` | ` string \| null ` | No | The description: text of at most 4096 bytes. Empty text or null removes it. |  |
+| ` material ` | ` string \| null ` | No | A static material: what its bill of materials rows say it is made of, in place of its bodies' materials (the mass stays). Empty text or null clears it. |  |
+| ` part_number ` | ` string \| null ` | No | The part number: text of at most 4096 bytes. Empty text or null removes it. |  |
+| ` properties ` | ` object ` | No | Free properties, \{name: text, …\}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. |  |
+| ` revision ` | ` string \| null ` | No | The revision: text of at most 4096 bytes. Empty text or null removes it. |  |
+| ` values ` | ` object ` | No | Several properties at once, \{key: value, …\}, at most 256 keys: SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists) and \`bom\_type\`, which take text, or a reverse-DNS key such as \`com.example.tool\`, which takes an object. Each key reads its value as the parameter of the same name does (\`part\_number\`, \`bom\_type\`, …): for a text key, empty text or null removes it; for \`bom\_type\` it means \`normal\`. |  |
+| ` virtual ` | ` boolean \| null ` | No | A component with no geometry (grease, a label): it can't be the active component or hold bodies, sketches or components. |  |
 
 
 ### Exact Input JSON Schema
@@ -125,13 +125,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.metadata.set\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changed ` | ` array ` of (` string `) | Yes | What changed: the keys whose value changed, and \`properties.\<name\>\` for each free property. Empty when nothing did (and then nothing was added to undo). |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` metadata ` | ` object ` | Yes | Its metadata object after the change. |
-| ` properties ` | ` object ` | Yes | Its free properties after the change. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes | What changed: the keys whose value changed, and \`properties.\<name\>\` for each free property. Empty when nothing did (and then nothing was added to undo). |  |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` metadata ` | ` object ` | Yes | Its metadata object after the change. |  |
+| ` properties ` | ` object ` | Yes | Its free properties after the change. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` changed `

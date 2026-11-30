@@ -14,13 +14,13 @@ Run Plugin
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |
-| ` entry ` | ` string ` | Yes |  |
-| ` path ` | ` string ` | Yes |  |
-| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import. default: ` false ` |
-| ` params ` | ` not specified ` | No | default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |  |
+| ` entry ` | ` string ` | Yes |  |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import. | default: ` false ` |
+| ` params ` | ` not specified ` | No |  | default: ` {} ` |
 
 
 ### Exact Input JSON Schema
@@ -63,12 +63,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` result ` | ` any ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
-| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
-| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` result ` | ` any ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |  |
+| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |  |
 
 
 ### Structure: ` param_warnings `

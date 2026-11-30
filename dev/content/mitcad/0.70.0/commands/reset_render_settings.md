@@ -20,9 +20,9 @@ Commands \> Render settings
 
 Gives the render settings their defaults. Result: changed. Its reference: model\_reference \{"command": "reset\_render\_settings"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "reset_render_settings" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "reset_render_settings" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

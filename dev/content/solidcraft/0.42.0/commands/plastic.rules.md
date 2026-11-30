@@ -33,12 +33,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`plastic.rules\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string \| null ` | Yes | The active rule, if any. |
-| ` assigned ` | ` object ` | Yes | Each body with a rule of its own: body name to rule name. |
-| ` rules ` | ` array ` of ([` RuleInfo `](#output-json-schema-type-ruleinfo)) | Yes | The library's rules, as this design has edited them, then the design's own. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | The active rule, if any. |  |
+| ` assigned ` | ` object ` | Yes | Each body with a rule of its own: body name to rule name. |  |
+| ` rules ` | ` array ` of ([` RuleInfo `](#output-json-schema-type-ruleinfo)) | Yes | The library's rules, as this design has edited them, then the design's own. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -57,18 +57,18 @@ What \`plastic.rules\` returns.
 
 A rule's values as written: numbers or expressions, as text.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clearance ` | ` string ` | Yes |  |
-| ` draft ` | ` string ` | Yes |  |
-| ` knife_edge ` | ` string ` | Yes |  |
-| ` max_thickness ` | ` string ` | Yes |  |
-| ` min_draft ` | ` string ` | Yes |  |
-| ` min_thickness ` | ` string ` | Yes |  |
-| ` nominal_radius ` | ` string ` | Yes |  |
-| ` reveal_height ` | ` string ` | Yes |  |
-| ` thickness ` | ` string ` | Yes |  |
-| ` thickness_variation ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clearance ` | ` string ` | Yes |  |  |
+| ` draft ` | ` string ` | Yes |  |  |
+| ` knife_edge ` | ` string ` | Yes |  |  |
+| ` max_thickness ` | ` string ` | Yes |  |  |
+| ` min_draft ` | ` string ` | Yes |  |  |
+| ` min_thickness ` | ` string ` | Yes |  |  |
+| ` nominal_radius ` | ` string ` | Yes |  |  |
+| ` reveal_height ` | ` string ` | Yes |  |  |
+| ` thickness ` | ` string ` | Yes |  |  |
+| ` thickness_variation ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type RuleInfo
@@ -77,13 +77,13 @@ A rule's values as written: numbers or expressions, as text.
 
 A plastic rule, as the rule commands give it back.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expressions ` | [` RuleExpressions `](#output-json-schema-type-ruleexpressions) | Yes |  |
-| ` library ` | ` boolean ` | Yes | Whether the rule is one of the library's (edited in this design, or not). |
-| ` material ` | ` string ` | Yes | The material the rule is for, as a note; may be empty. |
-| ` name ` | ` string ` | Yes |  |
-| ` values ` | [` RuleValuesOrError `](#output-json-schema-type-rulevaluesorerror) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expressions ` | [` RuleExpressions `](#output-json-schema-type-ruleexpressions) | Yes |  |  |
+| ` library ` | ` boolean ` | Yes | Whether the rule is one of the library's (edited in this design, or not). |  |
+| ` material ` | ` string ` | Yes | The material the rule is for, as a note; may be empty. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` values ` | [` RuleValuesOrError `](#output-json-schema-type-rulevaluesorerror) | Yes |  |  |
 
 
 #### Output JSON Schema type RuleValues
@@ -92,18 +92,18 @@ A plastic rule, as the rule commands give it back.
 
 A rule's values, evaluated: lengths in mm, angles in degrees.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` clearance ` | ` number ` | Yes | format: ` "double" ` |
-| ` draft_deg ` | ` number ` | Yes | format: ` "double" ` |
-| ` knife_edge ` | ` number ` | Yes | format: ` "double" ` |
-| ` max_thickness ` | ` number ` | Yes | format: ` "double" ` |
-| ` min_draft_deg ` | ` number ` | Yes | format: ` "double" ` |
-| ` min_thickness ` | ` number ` | Yes | format: ` "double" ` |
-| ` nominal_radius ` | ` number ` | Yes | format: ` "double" ` |
-| ` reveal_height ` | ` number ` | Yes | format: ` "double" ` |
-| ` thickness ` | ` number ` | Yes | format: ` "double" ` |
-| ` thickness_variation ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` clearance ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` draft_deg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` knife_edge ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` max_thickness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` min_draft_deg ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` min_thickness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` nominal_radius ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` reveal_height ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` thickness_variation ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 #### Output JSON Schema type RuleValuesOrError

@@ -20,15 +20,15 @@ Auto Constrain of a sketch
 
 Auto Constrain: adds the relations the geometry has within the tolerances (joined ends, points on curves, tangents, horizontal and vertical, parallel, perpendicular, equal, concentric, symmetric, the origin and axes), then driving dimensions with the current values for what is left free. Result: the editing commands' fields, added (by type), relations, joined, dof, summary. Its reference: model\_reference \{"command": "sketch.auto\_constrain"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.auto_constrain" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle_tolerance ` | ` number ` | No | How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out) |
-| ` dimensions ` | ` boolean ` | No | Phase 2: dimensions for the degrees of freedom left; default: ` true ` |
-| ` entities ` | ` array ` of (` string `) | No | The curves and points to constrain (c3, p4); the whole sketch when left out |
-| ` length_tolerance ` | ` number ` | No | How far apart two places may be and still count as one, and how far a point may move (mm; 0.01 when left out) |
-| ` relations ` | ` boolean ` | No | Phase 1: the relations the geometry has; default: ` true ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.auto_constrain" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle_tolerance ` | ` number ` | No | How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out) |  |
+| ` dimensions ` | ` boolean ` | No | Phase 2: dimensions for the degrees of freedom left | default: ` true ` |
+| ` entities ` | ` array ` of (` string `) | No | The curves and points to constrain (c3, p4); the whole sketch when left out |  |
+| ` length_tolerance ` | ` number ` | No | How far apart two places may be and still count as one, and how far a point may move (mm; 0.01 when left out) |  |
+| ` relations ` | ` boolean ` | No | Phase 1: the relations the geometry has | default: ` true ` |
 
 
 ### Structure: ` entities `

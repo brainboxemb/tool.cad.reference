@@ -14,10 +14,10 @@
 
 Move the history marker right after a feature, or to a number of features from the start, or to the end: the features after it are not built, and the selection is cleared. \`timeline.rollback\` does the same.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | Put the marker right after this feature, by id or name. When given, \`position\` is ignored; \`null\` is refused. |
-| ` position ` | [` MarkerPosition `](#input-json-schema-type-markerposition) \| ` null ` | No | How many features stay active, or "end". Default: end, also when \`null\`. Ignored when \`feature\` is given. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | Put the marker right after this feature, by id or name. When given, \`position\` is ignored; \`null\` is refused. |  |
+| ` position ` | [` MarkerPosition `](#input-json-schema-type-markerposition) \| ` null ` | No | How many features stay active, or "end". Default: end, also when \`null\`. Ignored when \`feature\` is given. |  |
 
 
 ### Structure: ` position `
@@ -101,11 +101,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.rollback\` and \`timeline.roll\_to\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` integer ` | Yes | How many features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
-| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` integer ` | Yes | How many features the timeline holds. | minimum: ` 0 `; format: ` "uint" ` |
+| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,11 +14,11 @@
 
 Make every pending occurrence move a timeline \`CapturePosition\` feature and save every moving joint's current values for Revert Position, or record explicit moves and joints (\`timeline.redefine\`). The exploded view is shown, never captured: it stays shown, and the design keeps its placements.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joints ` | ` array \| null ` | No | Explicit non-rigid joint snapshots to record instead of reading current joints. |
-| ` moves ` | ` array \| null ` | No | Explicit occurrence moves to record instead of draining pending moves. |
-| ` name ` | ` string \| null ` | No | Optional timeline feature name. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joints ` | ` array \| null ` | No | Explicit non-rigid joint snapshots to record instead of reading current joints. |  |
+| ` moves ` | ` array \| null ` | No | Explicit occurrence moves to record instead of draining pending moves. |  |
+| ` name ` | ` string \| null ` | No | Optional timeline feature name. | default: ` null ` |
 
 
 ### Structure: ` joints `
@@ -46,11 +46,11 @@ An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 One non-rigid joint snapshot in explicit \[\`CapturePositionParams::joints\`\] (used by \`timeline.redefine\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The non-rigid joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` exprs ` | ` array ` of (` string \| null `) | No | Optional expressions per DOF. default: ` [] ` |
-| ` values ` | ` array ` of (` number `) | No | Captured DOF values (mm for translations, radians for angles). default: ` [] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The non-rigid joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` exprs ` | ` array ` of (` string \| null `) | No | Optional expressions per DOF. | default: ` [] ` |
+| ` values ` | ` array ` of (` number `) | No | Captured DOF values (mm for translations, radians for angles). | default: ` [] ` |
 
 
 #### Input JSON Schema type CapturedMoveParam
@@ -59,16 +59,16 @@ One non-rigid joint snapshot in explicit \[\`CapturePositionParams::joints\`\] (
 
 One occurrence move in explicit \[\`CapturePositionParams::moves\`\] (used by \`timeline.redefine\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Optional rotation angle (degrees if numeric, or angle expression like \`"30 deg"\`). |
-| ` origin ` | ` array \| null ` | No | Optional rotation pivot \[x, y, z\] as length numbers or expressions. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) \| ` null ` | No | Optional placement path from root to \`occurrence\` for nested \`world\` moves. |
-| ` rotate_axis ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | Optional rotation axis \`\[x, y, z\]\` (default \`\[0, 0, 1\]\`). |
-| ` rotation ` | ` array \| null ` | No | Optional column-major 4×4 pure rotation matrix (\`col 3 == \[0, 0, 0, 1\]\`). default: ` null `; minItems: ` 4 `; maxItems: ` 4 ` |
-| ` space ` | [` MoveSpace `](#input-json-schema-type-movespace) \| ` null ` | No | Frame for \`translate\` and \`rotate\_axis\`: \`local\` (default) or \`world\`. |
-| ` translate ` | ` array \| null ` | No | Translation \[x, y, z\] as length numbers (design unit) or expressions. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Optional rotation angle (degrees if numeric, or angle expression like \`"30 deg"\`). |  |
+| ` origin ` | ` array \| null ` | No | Optional rotation pivot \[x, y, z\] as length numbers or expressions. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) \| ` null ` | No | Optional placement path from root to \`occurrence\` for nested \`world\` moves. |  |
+| ` rotate_axis ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | Optional rotation axis \`\[x, y, z\]\` (default \`\[0, 0, 1\]\`). |  |
+| ` rotation ` | ` array \| null ` | No | Optional column-major 4×4 pure rotation matrix (\`col 3 == \[0, 0, 0, 1\]\`). | default: ` null `; minItems: ` 4 `; maxItems: ` 4 ` |
+| ` space ` | [` MoveSpace `](#input-json-schema-type-movespace) \| ` null ` | No | Frame for \`translate\` and \`rotate\_axis\`: \`local\` (default) or \`world\`. |  |
+| ` translate ` | ` array \| null ` | No | Translation \[x, y, z\] as length numbers (design unit) or expressions. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Input JSON Schema type LengthExpr
@@ -388,13 +388,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.capture\_position\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. minimum: ` 0 `; format: ` "uint" ` |
-| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. minimum: ` 0 `; format: ` "uint" ` |
-| ` feature ` | ` integer \| null ` | No | The timeline feature created, when at least one move or joint was captured. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. | minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. | minimum: ` 0 `; format: ` "uint" ` |
+| ` feature ` | ` integer \| null ` | No | The timeline feature created, when at least one move or joint was captured. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

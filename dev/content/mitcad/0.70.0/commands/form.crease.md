@@ -20,14 +20,14 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Creases cage edges and makes vertices corners, or smooths them again; undo step Crease in \<Form\>. Its reference: model\_reference \{"command": "form.crease"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "form.crease" ` | Yes |  |
-| ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` edges ` | ` array ` of (` array ` of (` integer `)) | No | The edges creased |
-| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
-| ` sharpness ` | ` number \| null ` | No | Left out or null: sharp for good; a number: sharp for that many subdivision steps; 0: smooth again (the vertices no longer corners); minimum: ` 0 ` |
-| ` vertices ` | ` array ` of (` integer `) | No | The vertices made corners: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "form.crease" ` | Yes |  |  |
+| ` form ` | ` string ` | Yes | The Form (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` edges ` | ` array ` of (` array ` of (` integer `)) | No | The edges creased |  |
+| ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag | default: ` false ` |
+| ` sharpness ` | ` number \| null ` | No | Left out or null: sharp for good; a number: sharp for that many subdivision steps; 0: smooth again (the vertices no longer corners) | minimum: ` 0 ` |
+| ` vertices ` | ` array ` of (` integer `) | No | The vertices made corners: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |  |
 
 
 ### Structure: ` edges `

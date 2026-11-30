@@ -20,10 +20,10 @@ Selection sets
 
 Deletes a selection set; its items stay. Its reference: model\_reference \{"command": "delete\_selection\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_selection_set" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The set |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_selection_set" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The set |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,9 +14,9 @@
 
 \`appearance.list\` takes one parameter, \`body\`, optional.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | A body (or a placed copy's name, \`KB (K:2)\`, for the body it shows): the reply adds \`body\`, its resolved look and its faces' looks. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | A body (or a placed copy's name, \`KB (K:2)\`, for the body it shows): the reply adds \`body\`, its resolved look and its faces' looks. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,14 +47,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`appearance.list\` returns: the looks the design assigns, by look and by target.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` object ` | Yes | The bodies with a look of their own, by name. |
-| ` components ` | ` array ` of ([` ComponentLookReply `](#output-json-schema-type-componentlookreply)) | Yes | The components with a look of their own. |
-| ` faces ` | ` array ` of ([` FaceLookReply `](#output-json-schema-type-facelookreply)) | Yes | The faces with a look of their own. |
-| ` in_design ` | ` array ` of ([` LookInDesign `](#output-json-schema-type-lookindesign)) | Yes | Each look the design uses, with where it is used. |
-| ` body ` | [` BodyLooks `](#output-json-schema-type-bodylooks) \| ` null ` | No | With \`body\`: that body's resolved look and its faces'. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` object ` | Yes | The bodies with a look of their own, by name. |  |
+| ` components ` | ` array ` of ([` ComponentLookReply `](#output-json-schema-type-componentlookreply)) | Yes | The components with a look of their own. |  |
+| ` faces ` | ` array ` of ([` FaceLookReply `](#output-json-schema-type-facelookreply)) | Yes | The faces with a look of their own. |  |
+| ` in_design ` | ` array ` of ([` LookInDesign `](#output-json-schema-type-lookindesign)) | Yes | Each look the design uses, with where it is used. |  |
+| ` body ` | [` BodyLooks `](#output-json-schema-type-bodylooks) \| ` null ` | No | With \`body\`: that body's resolved look and its faces'. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` body `
@@ -86,12 +86,12 @@ What \`appearance.list\` returns: the looks the design assigns, by look and by t
 
 A body's resolved look and its faces' looks.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The look it shows (its own, else its component's, else its material's), or \`null\`. |
-| ` color ` | ` array \| null ` | Yes | The colour it is drawn in, \`\[r, g, b\]\` from 0 to 1, or \`null\` for the default. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` faces ` | ` array ` of ([` FaceIndexLook `](#output-json-schema-type-faceindexlook)) | Yes | Its faces with a look (their own or imported), by face index. |
-| ` name ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The look it shows (its own, else its component's, else its material's), or \`null\`. |  |
+| ` color ` | ` array \| null ` | Yes | The colour it is drawn in, \`\[r, g, b\]\` from 0 to 1, or \`null\` for the default. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` faces ` | ` array ` of ([` FaceIndexLook `](#output-json-schema-type-faceindexlook)) | Yes | Its faces with a look (their own or imported), by face index. |  |
+| ` name ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type ComponentLookReply
@@ -100,10 +100,10 @@ A body's resolved look and its faces' looks.
 
 A component's own look.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |
-| ` component ` | ` integer ` | Yes | The component's id. minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |  |
+| ` component ` | ` integer ` | Yes | The component's id. | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type FaceIndexLook
@@ -112,10 +112,10 @@ A component's own look.
 
 A face's look, by the face's index in \`model.faces\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |
-| ` face ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |  |
+| ` face ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
 
 
 #### Output JSON Schema type FaceLookReply
@@ -124,11 +124,11 @@ A face's look, by the face's index in \`model.faces\`.
 
 A face's own look.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |
-| ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm: the point the look was given at. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |  |
+| ` body ` | ` string ` | Yes |  |  |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm: the point the look was given at. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type FaceSpot
@@ -137,10 +137,10 @@ A face's own look.
 
 A face with a look of its own: its body and the point on it the look was given at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type LookInDesign
@@ -149,15 +149,15 @@ A face with a look of its own: its body and the point on it the look was given a
 
 A look the design uses, and the bodies, faces and components it is given to.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes |  |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` components ` | ` array ` of (` integer `) | Yes | Components, by id. |
-| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |  |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` components ` | ` array ` of (` integer `) | Yes | Components, by id. |  |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type LookReply
@@ -166,12 +166,12 @@ A look the design uses, and the bodies, faces and components it is given to.
 
 A look, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
-| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |  |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |  |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). | format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |  |
 
 
 #### Output JSON Schema type PbrReply
@@ -180,11 +180,11 @@ A look, as the appearance commands report it.
 
 A look's PBR response, as the appearance commands report it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
-| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
-| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

@@ -20,12 +20,12 @@ Components and occurrences \> Component commands and queries
 
 Shows or hides an occurrence, or makes its visibility follow a condition. Its reference: model\_reference \{"command": "set\_occurrence\_visible"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_occurrence_visible" ` | Yes |  |
-| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` expression ` | ` string ` | No | Instead of visible: a condition it is shown while it holds (Holes = 'Yes'); "" removes it |
-| ` visible ` | ` boolean ` | No | Shown or hidden |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_occurrence_visible" ` | Yes |  |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |  |
+| ` expression ` | ` string ` | No | Instead of visible: a condition it is shown while it holds (Holes = 'Yes'); "" removes it |  |
+| ` visible ` | ` boolean ` | No | Shown or hidden |  |
 
 
 ### Upstream examples (not replay-verified)

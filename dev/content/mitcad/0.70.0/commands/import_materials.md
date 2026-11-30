@@ -20,14 +20,14 @@ Material properties
 
 Imports materials from a JSON or CSV file's text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model\_reference \{"command": "import\_materials"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "import_materials" ` | Yes |  |
-| ` format ` | ` string ` | Yes | The file's format; enum: ` ["json", "csv"] ` |
-| ` text ` | ` string ` | Yes | The file's text (the application reads the file) |
-| ` conflict ` | ` string ` | No | On a name that is there already: keep (the default), replace, keep\_both, or ask (nothing imported, conflicts named); enum: ` ["keep", "replace", "keep_both", "ask"] ` |
-| ` library ` | ` string ` | No | user or project: into that library; the design when left out; enum: ` ["user", "project"] ` |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "import_materials" ` | Yes |  |  |
+| ` format ` | ` string ` | Yes | The file's format | enum: ` ["json", "csv"] ` |
+| ` text ` | ` string ` | Yes | The file's text (the application reads the file) |  |
+| ` conflict ` | ` string ` | No | On a name that is there already: keep (the default), replace, keep\_both, or ask (nothing imported, conflicts named) | enum: ` ["keep", "replace", "keep_both", "ask"] ` |
+| ` library ` | ` string ` | No | user or project: into that library; the design when left out | enum: ` ["user", "project"] ` |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
 
 
 ### Upstream examples (not replay-verified)

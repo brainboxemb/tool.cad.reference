@@ -14,17 +14,17 @@
 
 Drive a follower from a cam: the cam's turn sets the follower's travel (a slider, a translating follower) or turn (a revolute, an oscillating one) from the cam's outline, and the follower keeps where it is. The link is read again whenever the design changes.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The cam's joint, a revolute one, by id or name. |
-| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The follower's joint, by id or name: a slider (a translating follower) or a revolute (an oscillating one). Driven by \`a\`. |
-| ` profile ` | [` CamProfile `](#input-json-schema-type-camprofile) | Yes | The cam's outline: \{sketch, index?\} or \{edges, occurrence?\}. |
-| ` flip ` | ` boolean \| null ` | No | Ride the cam from the other side than the one the follower is on now. Default: false. default: ` null ` |
-| ` follower ` | [` CamFollower `](#input-json-schema-type-camfollower) \| ` null ` | No | The follower's kind: knife, roller or flat (a face square to a slider's line). Default: knife. default: ` null ` |
-| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. minimum: ` 0 `; format: ` "uint64" ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
-| ` radius ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | No | The roller's radius: mm, an expression, or the roller's round face (which is its tip too). Read only for a roller, which needs it. |
-| ` tip ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | No | A joint origin where the follower touches: its knife's point or its roller's centre, such as \{circle: \[x, y, z\]\} on the roller. An oscillating follower needs it (unless its roller's \`radius\` is a round face); a translating follower's line runs through it, by default along its slider's axis. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The cam's joint, a revolute one, by id or name. |  |
+| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The follower's joint, by id or name: a slider (a translating follower) or a revolute (an oscillating one). Driven by \`a\`. |  |
+| ` profile ` | [` CamProfile `](#input-json-schema-type-camprofile) | Yes | The cam's outline: \{sketch, index?\} or \{edges, occurrence?\}. |  |
+| ` flip ` | ` boolean \| null ` | No | Ride the cam from the other side than the one the follower is on now. Default: false. | default: ` null ` |
+| ` follower ` | [` CamFollower `](#input-json-schema-type-camfollower) \| ` null ` | No | The follower's kind: knife, roller or flat (a face square to a slider's line). Default: knife. | default: ` null ` |
+| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` radius ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | No | The roller's radius: mm, an expression, or the roller's round face (which is its tip too). Read only for a roller, which needs it. |  |
+| ` tip ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | No | A joint origin where the follower touches: its knife's point or its roller's centre, such as \{circle: \[x, y, z\]\} on the roller. An oscillating follower needs it (unless its roller's \`radius\` is a round face); a translating follower's line runs through it, by default along its slider's axis. |  |
 
 
 ### Structure: ` follower `
@@ -795,17 +795,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`joint.cam\` returns: the solve, then the motion link made and the follower's travel.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` lift ` | [` CamLift `](#output-json-schema-type-camlift) \| ` null ` | Yes | The follower's travel over one turn of the cam; \`null\` when the link's table is not whole. |
-| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` reverse ` | ` boolean ` | Yes | Whether the follower rides the cam from the side \`flip\` chose, which the cam's direction of turn decides. |
-| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
-| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` follower_offset ` | ` number \| null ` | No | For a translating follower: how far its line passes from the cam's axis, in mm. Left out for an oscillating one. format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` lift ` | [` CamLift `](#output-json-schema-type-camlift) \| ` null ` | Yes | The follower's travel over one turn of the cam; \`null\` when the link's table is not whole. |  |
+| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. | minimum: ` 0 `; format: ` "uint" ` |
+| ` reverse ` | ` boolean ` | Yes | Whether the follower rides the cam from the side \`flip\` chose, which the cam's direction of turn decides. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` follower_offset ` | ` number \| null ` | No | For a translating follower: how far its line passes from the cam's axis, in mm. Left out for an oscillating one. | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` conflicts `
@@ -841,12 +841,12 @@ What \`joint.cam\` returns: the solve, then the motion link made and the followe
 
 A cam's follower travel over one turn of the cam.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` number ` | Yes | Its highest value. format: ` "double" ` |
-| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`. format: ` "double" ` |
-| ` rise ` | ` number ` | Yes | \`max\` less \`min\`. format: ` "double" ` |
-| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` number ` | Yes | Its highest value. | format: ` "double" ` |
+| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`. | format: ` "double" ` |
+| ` rise ` | ` number ` | Yes | \`max\` less \`min\`. | format: ` "double" ` |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |  |
 
 
 #### Output JSON Schema type JointProblem
@@ -855,11 +855,11 @@ A cam's follower travel over one turn of the cam.
 
 A joint the solve reports: its id, name and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | The joint's name. |
-| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
 
 
 #### Output JSON Schema type OccurrenceDof
@@ -868,10 +868,10 @@ A joint the solve reports: its id, name and why.
 
 The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type ValueUnit

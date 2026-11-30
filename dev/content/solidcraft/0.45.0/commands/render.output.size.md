@@ -14,11 +14,11 @@
 
 \`render.output.size\`: the Render workspace's output-size draft. The command answers with what it was given, so this one type describes the call and the answer, as \[\`ResultIndex\`\] does for the retained-result commands. The range is what the command accepts and refuses; it is stated here for the caller, and the handler keeps its own message for a size outside it, in both parameter-check modes, because the check does not read ranges.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
-| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
-| ` custom ` | ` boolean ` | No | The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves the key out unless it is true. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. | minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range. | minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` custom ` | ` boolean ` | No | The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves the key out unless it is true. |  |
 
 
 ### Exact Input JSON Schema
@@ -63,11 +63,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 \`render.output.size\`: the Render workspace's output-size draft. The command answers with what it was given, so this one type describes the call and the answer, as \[\`ResultIndex\`\] does for the retained-result commands. The range is what the command accepts and refuses; it is stated here for the caller, and the handler keeps its own message for a size outside it, in both parameter-check modes, because the check does not read ranges.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
-| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
-| ` custom ` | ` boolean ` | No | The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves the key out unless it is true. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. | minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range. | minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` custom ` | ` boolean ` | No | The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves the key out unless it is true. |  |
 
 
 ### Exact Output JSON Schema

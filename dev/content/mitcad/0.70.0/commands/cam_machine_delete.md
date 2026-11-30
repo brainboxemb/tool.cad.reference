@@ -20,10 +20,10 @@ CAM: setups, operations and machines
 
 Deletes one of the design's machines; refused while a setup uses it. Its reference: model\_reference \{"command": "cam\_machine\_delete"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_machine_delete" ` | Yes |  |
-| ` machine ` | ` string ` | Yes | The machine's id; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_machine_delete" ` | Yes |  |  |
+| ` machine ` | ` string ` | Yes | The machine's id | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

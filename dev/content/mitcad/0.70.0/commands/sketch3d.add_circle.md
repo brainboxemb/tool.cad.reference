@@ -20,20 +20,20 @@ Commands · headless MCP
 
 A circle with a driving radius dimension. Its reference: model\_reference \{"command": "sketch3d.add\_circle"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` cmd ` | ` "sketch3d.add_circle" ` | Yes |  |
-| ` radius ` | ` number \| string ` | Yes | Its radius (with diameter: its diameter): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` construction ` | ` boolean ` | No | A construction circle; default: ` false ` |
-| ` diameter ` | ` boolean ` | No | The dimension and radius a diameter; default: ` false ` |
-| ` dimension ` | ` boolean ` | No | A driving radius dimension; false: radius is a number that only starts the solve; default: ` true ` |
-| ` normal ` | ` array ` of (` number `) | No | Its normal: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
-| ` normal_axis ` | ` string ` | No | Its normal kept along this frame axis; enum: ` ["x", "y", "z"] ` |
-| ` normal_sense ` | ` string ` | No | The normal's sense; default: ` "positive" `; enum: ` ["positive", "negative"] ` |
-| ` plane ` | ` string ` \| ` object ` | No | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
-| ` through ` | ` array ` of (` string `) | No | Existing points held on it (p\<n\>) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` cmd ` | ` "sketch3d.add_circle" ` | Yes |  |  |
+| ` radius ` | ` number \| string ` | Yes | Its radius (with diameter: its diameter): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` construction ` | ` boolean ` | No | A construction circle | default: ` false ` |
+| ` diameter ` | ` boolean ` | No | The dimension and radius a diameter | default: ` false ` |
+| ` dimension ` | ` boolean ` | No | A driving radius dimension; false: radius is a number that only starts the solve | default: ` true ` |
+| ` normal ` | ` array ` of (` number `) | No | Its normal: \[x, y, z\] in the sketch's frame (numbers only) | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal_axis ` | ` string ` | No | Its normal kept along this frame axis | enum: ` ["x", "y", "z"] ` |
+| ` normal_sense ` | ` string ` | No | The normal's sense | default: ` "positive" `; enum: ` ["positive", "negative"] ` |
+| ` plane ` | ` string ` \| ` object ` | No | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |  |
+| ` through ` | ` array ` of (` string `) | No | Existing points held on it (p\<n\>) |  |
 
 
 ### Structure: ` center `

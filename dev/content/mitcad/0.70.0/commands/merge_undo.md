@@ -20,11 +20,11 @@ Commands \> Undo, revisions and the saved state
 
 Merges the undo steps made since an undo depth into one step with this label. Result: undo\_depth. Its reference: model\_reference \{"command": "merge\_undo"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "merge_undo" ` | Yes |  |
-| ` depth ` | ` integer ` | Yes | The undo depth before the steps (at most the current depth); minimum: ` 0 ` |
-| ` label ` | ` string ` | Yes | The merged step's label |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "merge_undo" ` | Yes |  |  |
+| ` depth ` | ` integer ` | Yes | The undo depth before the steps (at most the current depth) | minimum: ` 0 ` |
+| ` label ` | ` string ` | Yes | The merged step's label |  |
 
 
 ### Upstream examples (not replay-verified)

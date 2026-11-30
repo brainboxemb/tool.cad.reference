@@ -14,13 +14,13 @@
 
 Move items and groups in a Browser folder: into a group or to the folder's top level, before an item or group or at the end. A group can't go into itself or past 8 levels. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | Yes |  |
-| ` items ` | [` MovedEntries `](#input-json-schema-type-movedentries) | Yes | What to move: item keys (strings) and group ids (numbers), at least one. |
-| ` before ` | [` BeforeEntry `](#input-json-schema-type-beforeentry) \| ` null ` | No | Put them before this item key or group id, in the list they go into. Default: the end. |
-| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` group ` | [` GroupId `](#input-json-schema-type-groupid) \| ` null ` | No | The group to move them into. Default: the folder's top level. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | Yes |  |  |
+| ` items ` | [` MovedEntries `](#input-json-schema-type-movedentries) | Yes | What to move: item keys (strings) and group ids (numbers), at least one. |  |
+| ` before ` | [` BeforeEntry `](#input-json-schema-type-beforeentry) \| ` null ` | No | Put them before this item key or group id, in the list they go into. Default: the end. |  |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | [` GroupId `](#input-json-schema-type-groupid) \| ` null ` | No | The group to move them into. Default: the folder's top level. |  |
 
 
 ### Structure: ` before `
@@ -178,11 +178,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.move\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` group ` | ` integer \| null ` | Yes | The group they went into, or \`null\` for the folder's top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` items ` | ` array ` of ([` EntryKey `](#output-json-schema-type-entrykey)) | Yes | What was moved, as given. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` integer \| null ` | Yes | The group they went into, or \`null\` for the folder's top level. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` items ` | ` array ` of ([` EntryKey `](#output-json-schema-type-entrykey)) | Yes | What was moved, as given. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` items `

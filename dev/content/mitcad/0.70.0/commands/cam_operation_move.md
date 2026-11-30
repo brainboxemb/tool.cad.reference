@@ -20,12 +20,12 @@ CAM: setups, operations and machines
 
 Moves a CAM operation in its setup's order, or into another setup. Its reference: model\_reference \{"command": "cam\_operation\_move"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "cam_operation_move" ` | Yes |  |
-| ` index ` | ` integer ` | Yes | Its place in the setup's order, from 0; minimum: ` 0 ` |
-| ` operation ` | ` integer ` | Yes | The operation's id; minimum: ` 0 ` |
-| ` setup ` | ` integer \| string ` | No | Another setup to move it into; its own when left out: its id (a number) or its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "cam_operation_move" ` | Yes |  |  |
+| ` index ` | ` integer ` | Yes | Its place in the setup's order, from 0 | minimum: ` 0 ` |
+| ` operation ` | ` integer ` | Yes | The operation's id | minimum: ` 0 ` |
+| ` setup ` | ` integer \| string ` | No | Another setup to move it into; its own when left out: its id (a number) or its name |  |
 
 
 ### Upstream examples (not replay-verified)

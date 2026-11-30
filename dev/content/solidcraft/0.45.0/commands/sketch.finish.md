@@ -14,9 +14,9 @@ Finish Sketch
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` restore_marker ` | ` boolean ` | No | Restore the temporary editor marker (default true). False transfers it directly to another editor without rebuilding the intermediate timeline. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` restore_marker ` | ` boolean ` | No | Restore the temporary editor marker (default true). False transfers it directly to another editor without rebuilding the intermediate timeline. |  |
 
 
 ### Exact Input JSON Schema
@@ -53,11 +53,11 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` profiles ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer \| null ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 #### Output JSON Schema type Point
@@ -66,11 +66,11 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` fixed ` | ` boolean ` | Yes |  |
-| ` id ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` fixed ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type Reading
@@ -79,18 +79,18 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes |  |
-| ` curves ` | ` array ` of (` string `) | Yes |  |
-| ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` drawing ` | ` string ` | Yes |  |
-| ` editing ` | ` boolean ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` solved ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |  |
+| ` dof ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` editing ` | ` boolean ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` solved ` | ` boolean ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

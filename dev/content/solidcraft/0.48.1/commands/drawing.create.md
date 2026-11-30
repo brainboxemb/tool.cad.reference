@@ -14,20 +14,20 @@
 
 Make a drawing of the design from a template, with ids of its own, and open it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` first_sheet_name ` | ` string ` | No | The first sheet's name, overriding the template's name when supplied. |
-| ` first_sheet_paper ` | [` SnapshotSheet `](#input-json-schema-type-snapshotsheet) | No | The first sheet's paper size, orientation and DPI when supplied. |
-| ` font ` | ` string ` | No | The font family its text is set in, by name, never a file ("": the built-in font). |
-| ` language ` | ` string ` | No | Its content language, a BCP 47 tag (the template's when not given). |
-| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) | No | The ISO 128 line group its lines are drawn in (the template's when not given). |
-| ` name ` | ` string ` | No | The drawing's name (the design's when not given). |
-| ` omit_first_sheet_title_block ` | ` boolean ` | No | Starts the first sheet without a title block when true. default: ` false ` |
-| ` projection ` | ` string ` | No | First or third angle projection. enum: ` ["first", "third"] ` |
-| ` source ` | ` string ` | No | Another design file to draw instead of this design, which may then be empty: a design file's path, at most 4096 bytes. |
-| ` standard_views ` | ` boolean ` | No | Place front, top, right and isometric views on the first sheet at a fitted scale. default: ` false ` |
-| ` template ` | ` string ` | No | A built-in's name (\`drawing.template.list\`) or a .json or .scdwg template file (\`drawing.template.save\`): the design's kind's built-in when not given. |
-| ` units ` | ` string ` | No | "follow\_model" (the model's unit), or one length unit such as "mm". |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` first_sheet_name ` | ` string ` | No | The first sheet's name, overriding the template's name when supplied. |  |
+| ` first_sheet_paper ` | [` SnapshotSheet `](#input-json-schema-type-snapshotsheet) | No | The first sheet's paper size, orientation and DPI when supplied. |  |
+| ` font ` | ` string ` | No | The font family its text is set in, by name, never a file ("": the built-in font). |  |
+| ` language ` | ` string ` | No | Its content language, a BCP 47 tag (the template's when not given). |  |
+| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) | No | The ISO 128 line group its lines are drawn in (the template's when not given). |  |
+| ` name ` | ` string ` | No | The drawing's name (the design's when not given). |  |
+| ` omit_first_sheet_title_block ` | ` boolean ` | No | Starts the first sheet without a title block when true. | default: ` false ` |
+| ` projection ` | ` string ` | No | First or third angle projection. | enum: ` ["first", "third"] ` |
+| ` source ` | ` string ` | No | Another design file to draw instead of this design, which may then be empty: a design file's path, at most 4096 bytes. |  |
+| ` standard_views ` | ` boolean ` | No | Place front, top, right and isometric views on the first sheet at a fitted scale. | default: ` false ` |
+| ` template ` | ` string ` | No | A built-in's name (\`drawing.template.list\`) or a .json or .scdwg template file (\`drawing.template.save\`): the design's kind's built-in when not given. |  |
+| ` units ` | ` string ` | No | "follow\_model" (the model's unit), or one length unit such as "mm". |  |
 
 
 ### Referenced types
@@ -45,11 +45,11 @@ An ISO 128 line group, by its wide line in millimetres. enum: ` ["0.25", "0.35",
 
 The page the view fits and centres on (A3 landscape at 300 dpi when not given).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dpi ` | ` number ` | No | minimum: ` 25.0 `; maximum: ` 2400.0 ` |
-| ` orientation ` | ` string ` | No | enum: ` ["landscape", "portrait"] ` |
-| ` size ` | ` object ` \| ` object ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dpi ` | ` number ` | No |  | minimum: ` 25.0 `; maximum: ` 2400.0 ` |
+| ` orientation ` | ` string ` | No |  | enum: ` ["landscape", "portrait"] ` |
+| ` size ` | ` object ` \| ` object ` | No |  |  |
 
 
 ### Exact Input JSON Schema

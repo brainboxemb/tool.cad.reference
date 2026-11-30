@@ -14,12 +14,12 @@
 
 Export Render Image (\`render.export\`).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The file to write. At most 4096 bytes, with no control characters, ending in the format's extension (\`.png\` or \`.exr\`, in any case), and within the paths this session may write. |
-| ` format ` | [` ExportFormat `](#input-json-schema-type-exportformat) | No | The file format. Default: \`png\`. default: ` "png" ` |
-| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose image to write. Without it, or with \`null\`: the selected result. |
-| ` overwrite ` | ` boolean ` | No | Replace a file already at \`path\`. Default: false, which refuses one. Either way the file is written whole or not at all. default: ` false ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The file to write. At most 4096 bytes, with no control characters, ending in the format's extension (\`.png\` or \`.exr\`, in any case), and within the paths this session may write. |  |
+| ` format ` | [` ExportFormat `](#input-json-schema-type-exportformat) | No | The file format. Default: \`png\`. | default: ` "png" ` |
+| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose image to write. Without it, or with \`null\`: the selected result. |  |
+| ` overwrite ` | ` boolean ` | No | Replace a file already at \`path\`. Default: false, which refuses one. Either way the file is written whole or not at all. | default: ` false ` |
 
 
 ### Structure: ` job `
@@ -42,11 +42,11 @@ The file format Export Render Image writes: \`png\`, the finished image as shown
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
 
 
 ### Exact Input JSON Schema
@@ -135,20 +135,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.export\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` alpha ` | ` string ` | Yes | The file's alpha: \`straight\` for a colour PNG, \`coverage\_premultiplied\` for an EXR, or \`opaque\` for a guide mask. |
-| ` bytes ` | ` integer ` | Yes | How many bytes were written. minimum: ` 0 `; format: ` "uint" ` |
-| ` denoise_mask ` | ` object \| null ` | Yes | The guide mask the job kept, including its PNG byte count, dimensions and SHA, or \`null\`. |
-| ` encoding ` | ` string ` | Yes | The file's colour encoding: \`srgb\` for a colour PNG, \`scene\_linear\_srgb\_d65\` for an EXR, or \`categorical\_srgb\` for a guide mask. |
-| ` format ` | [` ExportFormat `](#output-json-schema-type-exportformat) | Yes |  |
-| ` frame ` | [` Frame `](#output-json-schema-type-frame) | Yes | The parent finished colour image, including its colour PNG hash when a guide mask is exported. The separate mask metadata describes the exported mask bytes. |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |
-| ` linear_master ` | ` object \| null ` | Yes | The linear master the job kept, as the render crate describes it, or \`null\`. |
-| ` path ` | ` string ` | Yes | The file written, as given. |
-| ` presentation ` | ` object \| null ` | Yes | How a regraded image was presented, as the render crate describes it, or \`null\` for an image rendered directly. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` alpha ` | ` string ` | Yes | The file's alpha: \`straight\` for a colour PNG, \`coverage\_premultiplied\` for an EXR, or \`opaque\` for a guide mask. |  |
+| ` bytes ` | ` integer ` | Yes | How many bytes were written. | minimum: ` 0 `; format: ` "uint" ` |
+| ` denoise_mask ` | ` object \| null ` | Yes | The guide mask the job kept, including its PNG byte count, dimensions and SHA, or \`null\`. |  |
+| ` encoding ` | ` string ` | Yes | The file's colour encoding: \`srgb\` for a colour PNG, \`scene\_linear\_srgb\_d65\` for an EXR, or \`categorical\_srgb\` for a guide mask. |  |
+| ` format ` | [` ExportFormat `](#output-json-schema-type-exportformat) | Yes |  |  |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) | Yes | The parent finished colour image, including its colour PNG hash when a guide mask is exported. The separate mask metadata describes the exported mask bytes. |  |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |  |
+| ` linear_master ` | ` object \| null ` | Yes | The linear master the job kept, as the render crate describes it, or \`null\`. |  |
+| ` path ` | ` string ` | Yes | The file written, as given. |  |
+| ` presentation ` | ` object \| null ` | Yes | How a regraded image was presented, as the render crate describes it, or \`null\` for an image rendered directly. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -170,19 +170,19 @@ The file format Export Render Image writes: \`png\`, the finished image as shown
 
 A finished image.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |
-| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |
-| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |
-| ` executor ` | ` string ` | Yes |  |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |
-| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` integer ` | Yes | Its size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` alpha ` | ` string ` | Yes | Its PNG's alpha: \`straight\`. |  |
+| ` backend ` | ` string ` | Yes | The render backend and executor that made it (\`builtin\`, \`cpu-raytrace\`, …). |  |
+| ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |  |
+| ` executor ` | ` string ` | Yes |  |  |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |  |
+| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |  |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` integer ` | Yes | Its size, in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type RenderJob
@@ -191,12 +191,12 @@ A finished image.
 
 A render job, exactly as \`render.start\` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` generation ` | ` integer ` | Yes | The job's render generation. | minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. | minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. | minimum: ` 0 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

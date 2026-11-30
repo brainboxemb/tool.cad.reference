@@ -14,9 +14,9 @@
 
 List this computer's crash reports, newest first. They stay on this computer and are never sent anywhere. Read one with \`diagnostics.crash\_report\`; reproduce one with \`solidcraft-cli crashes replay \<id\>\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` limit ` | ` integer \| null ` | No | How many reports to list, newest first. Default: 20; at most 1000 are listed, whatever the limit. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` limit ` | ` integer \| null ` | No | How many reports to list, newest first. Default: 20; at most 1000 are listed, whatever the limit. | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Input JSON Schema
@@ -49,12 +49,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`diagnostics.crash\_reports\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dir ` | ` string ` | Yes | The crash report folder on this computer. |
-| ` reports ` | ` array ` of ([` Summary `](#output-json-schema-type-summary)) | Yes | The reports, newest first. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dir ` | ` string ` | Yes | The crash report folder on this computer. |  |
+| ` reports ` | ` array ` of ([` Summary `](#output-json-schema-type-summary)) | Yes | The reports, newest first. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -73,18 +73,18 @@ What \`diagnostics.crash\_reports\` returns.
 
 One report, as listed (and as \`diagnostics.crash\_reports\` describes it, #10909).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string \| null ` | Yes | The command running when it happened, if one was. |
-| ` count ` | ` integer ` | Yes | Times it happened. minimum: ` 0 `; format: ` "uint64" ` |
-| ` id ` | ` string ` | Yes | The report's id, which \`diagnostics.crash\_report\` reads. |
-| ` kind ` | ` string ` | Yes | \`command\_panic\`, \`panic\`, \`kernel\_panic\_recovered\` or \`unclean\_exit\`. |
-| ` message ` | ` string ` | Yes | The internal error's message. |
-| ` path ` | ` string ` | Yes | The report's folder. |
-| ` replayable ` | ` boolean ` | Yes | \`replay.json\` and the design (\`design.sc\`) are there: the crash can be replayed. |
-| ` time ` | ` string ` | Yes | When the report was first recorded (UTC). Unclean exits are recorded at a later launch, which may be days after the session ended, rather than at the exact exit time. |
-| ` version ` | ` string ` | Yes | The version of SolidCraft it happened in. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string \| null ` | Yes | The command running when it happened, if one was. |  |
+| ` count ` | ` integer ` | Yes | Times it happened. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` string ` | Yes | The report's id, which \`diagnostics.crash\_report\` reads. |  |
+| ` kind ` | ` string ` | Yes | \`command\_panic\`, \`panic\`, \`kernel\_panic\_recovered\` or \`unclean\_exit\`. |  |
+| ` message ` | ` string ` | Yes | The internal error's message. |  |
+| ` path ` | ` string ` | Yes | The report's folder. |  |
+| ` replayable ` | ` boolean ` | Yes | \`replay.json\` and the design (\`design.sc\`) are there: the crash can be replayed. |  |
+| ` time ` | ` string ` | Yes | When the report was first recorded (UTC). Unclean exits are recorded at a later launch, which may be days after the session ended, rather than at the exact exit time. |  |
+| ` version ` | ` string ` | Yes | The version of SolidCraft it happened in. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

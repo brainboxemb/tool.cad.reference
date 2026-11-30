@@ -14,13 +14,13 @@
 
 What \`drawing.view.standard\` takes: the sheet, and how its standard views are drawn and spaced.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` gap_mm ` | ` number ` | No | The paper gap between neighbouring views, 0 to 1000 mm (20 when not given). format: ` "double" ` |
-| ` iso ` | ` boolean ` | No | Whether an isometric view goes in the fourth corner (true when not given). |
-| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) | No | The scale they are all drawn at (when not given, the largest preset at which all of them lie inside the sheet's drawing space and off its title block); saved either way. |
-| ` view ` | [` DrawingView `](#input-json-schema-type-drawingview) | No | Which way the main view looks (front when not given); the other two are projected from it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
+| ` gap_mm ` | ` number ` | No | The paper gap between neighbouring views, 0 to 1000 mm (20 when not given). | format: ` "double" ` |
+| ` iso ` | ` boolean ` | No | Whether an isometric view goes in the fourth corner (true when not given). |  |
+| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) | No | The scale they are all drawn at (when not given, the largest preset at which all of them lie inside the sheet's drawing space and off its title block); saved either way. |  |
+| ` view ` | [` DrawingView `](#input-json-schema-type-drawingview) | No | Which way the main view looks (front when not given); the other two are projected from it. |  |
 
 
 ### Referenced types
@@ -153,16 +153,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.view.standard\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` right ` | ` string ` | Yes | The view beside it, lined up with it: its right view in the drawing's projection. |
-| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale they all draw at. |
-| ` sheet ` | ` string ` | Yes |  |
-| ` top ` | ` string ` | Yes | The view above or below it, lined up with it: its top view in the drawing's projection. |
-| ` view ` | ` string ` | Yes | The main view, a base view. |
-| ` iso ` | ` string \| null ` | No | The isometric view, a base view of its own, when one was asked for. |
-| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | Those whose boundary leaves the sheet's drawing space or lies over its title block, at a given scale that doesn't fit; none is moved back in. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` right ` | ` string ` | Yes | The view beside it, lined up with it: its right view in the drawing's projection. |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale they all draw at. |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` top ` | ` string ` | Yes | The view above or below it, lined up with it: its top view in the drawing's projection. |  |
+| ` view ` | ` string ` | Yes | The main view, a base view. |  |
+| ` iso ` | ` string \| null ` | No | The isometric view, a base view of its own, when one was asked for. |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | Those whose boundary leaves the sheet's drawing space or lies over its title block, at a given scale that doesn't fit; none is moved back in. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` outside `
@@ -181,10 +181,10 @@ What \`drawing.view.standard\` returns.
 
 A box on the sheet, in paper millimetres.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult
@@ -193,11 +193,11 @@ A box on the sheet, in paper millimetres.
 
 A view whose boundary leaves its sheet's drawing space, and where it sits.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
-| ` view ` | ` string ` | Yes |  |
-| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |  |
 
 
 #### Output JSON Schema type ScaleResult
@@ -206,11 +206,11 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 The scale the view was drawn at.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` factor ` | ` number ` | Yes | format: ` "double" ` |
-| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |
-| ` text ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |  |
+| ` text ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

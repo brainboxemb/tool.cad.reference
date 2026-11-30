@@ -20,14 +20,14 @@ Motion studies and contact sets
 
 Keys a joint's motion at a step of a study (Add Key). Result: joint, motion, step, value. Its reference: model\_reference \{"command": "set\_study\_key"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_study_key" ` | Yes |  |
-| ` joint ` | ` string ` | Yes | A joint by its uid or name |
-| ` motion ` | ` string ` | Yes | The joint's motion; enum: ` ["tx", "ty", "tz", "rx", "ry", "rz"] ` |
-| ` step ` | ` number ` | Yes | The step |
-| ` study ` | ` string ` | Yes | The motion study by its name |
-| ` value ` | ` number \| string ` | No | The value; where the joint is when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_study_key" ` | Yes |  |  |
+| ` joint ` | ` string ` | Yes | A joint by its uid or name |  |
+| ` motion ` | ` string ` | Yes | The joint's motion | enum: ` ["tx", "ty", "tz", "rx", "ry", "rz"] ` |
+| ` step ` | ` number ` | Yes | The step |  |
+| ` study ` | ` string ` | Yes | The motion study by its name |  |
+| ` value ` | ` number \| string ` | No | The value; where the joint is when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Upstream examples (not replay-verified)

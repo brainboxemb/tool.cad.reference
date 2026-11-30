@@ -25,9 +25,9 @@ Render Browser
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |  |
 
 
 #### Input JSON Schema type RenderBrowserControls
@@ -36,11 +36,11 @@ Render Browser
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by_look ` | ` boolean \| null ` | No |  |
-| ` query ` | ` string \| null ` | No |  |
-| ` search ` | ` boolean \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by_look ` | ` boolean \| null ` | No |  |  |
+| ` query ` | ` string \| null ` | No |  |  |
+| ` search ` | ` boolean \| null ` | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -114,9 +114,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |  |
 
 
 #### Output JSON Schema type RenderBrowserControls
@@ -125,11 +125,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` by_look ` | ` boolean \| null ` | No |  |
-| ` query ` | ` string \| null ` | No |  |
-| ` search ` | ` boolean \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` by_look ` | ` boolean \| null ` | No |  |  |
+| ` query ` | ` string \| null ` | No |  |  |
+| ` search ` | ` boolean \| null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

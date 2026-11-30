@@ -14,9 +14,9 @@
 
 Save, apply or remove a layout by name. The checked request is also the reply.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | 1 to 64 characters after trimming, without control characters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | 1 to 64 characters after trimming, without control characters. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,10 +46,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Save, apply or remove a layout by name. The checked request is also the reply.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | 1 to 64 characters after trimming, without control characters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | 1 to 64 characters after trimming, without control characters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,18 +14,18 @@
 
 Offset a chain of sketch curves by a distance, as new curves driven by one dimension (a parameter, \`param\`). The chain is the connected curves through the ones picked (\`chain\`). A corner is trimmed back to the crossing when the offset runs past it, and extended until the offset curves intersect when the corner falls short. Each side is its own offset association, listed in the reply's \`sides\`. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves to offset, 1 to 500 ids (one id is taken as a list of one). |
-| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The distance: a number in mm or a length expression (it creates an editable dimension). Positive is left of the chain, or toward \`side\`; negative is the other way. |
-| ` chain ` | ` boolean \| null ` | No | Offset the whole connected chain, ends that only coincide included. Default: true. default: ` null ` |
-| ` direction ` | ` string \| null ` | No | \`one\_side\` (the default) or \`symmetric\` (the same distance each way; no \`side\`). Read without regard to case. Text that is not one of these, and \`negative\`, \`reverse\` and \`flip\`, which mean nothing here, are refused; a value that is not text is ignored. default: ` null ` |
-| ` distance2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | An independent distance the other way, as for \`solid.extrude\`: a number in mm or a positive length expression. Not with \`symmetric\`. |
-| ` flip ` | ` boolean \| null ` | No | Reverse the primary side. Default: false. default: ` null ` |
-| ` instances ` | ` number ` \| ` string ` \| ` null ` | No | How many offsets stand one behind the other, 1 to 100 (a whole number or a unitless expression). Each instance after the first offsets the one before it by the same distance again. Default: 1. default: ` null ` |
-| ` side ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | A point on the side to offset toward, in mm. Not with \`symmetric\`. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` symmetric ` | ` boolean \| null ` | No | The same distance each way, as \`direction: symmetric\` does; read unless \`direction\` is \`symmetric\`. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves to offset, 1 to 500 ids (one id is taken as a list of one). |  |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The distance: a number in mm or a length expression (it creates an editable dimension). Positive is left of the chain, or toward \`side\`; negative is the other way. |  |
+| ` chain ` | ` boolean \| null ` | No | Offset the whole connected chain, ends that only coincide included. Default: true. | default: ` null ` |
+| ` direction ` | ` string \| null ` | No | \`one\_side\` (the default) or \`symmetric\` (the same distance each way; no \`side\`). Read without regard to case. Text that is not one of these, and \`negative\`, \`reverse\` and \`flip\`, which mean nothing here, are refused; a value that is not text is ignored. | default: ` null ` |
+| ` distance2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | An independent distance the other way, as for \`solid.extrude\`: a number in mm or a positive length expression. Not with \`symmetric\`. |  |
+| ` flip ` | ` boolean \| null ` | No | Reverse the primary side. Default: false. | default: ` null ` |
+| ` instances ` | ` number ` \| ` string ` \| ` null ` | No | How many offsets stand one behind the other, 1 to 100 (a whole number or a unitless expression). Each instance after the first offsets the one before it by the same distance again. Default: 1. | default: ` null ` |
+| ` side ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | A point on the side to offset toward, in mm. Not with \`symmetric\`. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` symmetric ` | ` boolean \| null ` | No | The same distance each way, as \`direction: symmetric\` does; read unless \`direction\` is \`symmetric\`. Default: false. | default: ` null ` |
 
 
 ### Structure: ` instances `
@@ -272,19 +272,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.offset\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Every constraint it added. |
-| ` curves ` | ` array ` of (` string `) | Yes | Every curve the offset made, side by side and instance by instance. |
-| ` instances ` | ` integer ` | Yes | How many instances were made. minimum: ` 0 `; format: ` "uint" ` |
-| ` param ` | ` string \| null ` | Yes | The parameter that drives the primary distance; \`null\` when only trimmed offsets were made. |
-| ` sides ` | ` array ` of ([` OffsetSide `](#output-json-schema-type-offsetside)) | Yes | Each side of each instance. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` association ` | ` string \| null ` | No | The offset association, when the offset made one side only and has one; with two sides or several instances each side of \`sides\` has its own. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param2 ` | ` string \| null ` | No | The parameter that drives \`distance2\`, when it was given and drives something. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warning ` | ` string \| null ` | No | Set when a distance that names a parameter drives nothing, because the offset was trimmed and so is not linked to its source (#12294). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Every constraint it added. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Every curve the offset made, side by side and instance by instance. |  |
+| ` instances ` | ` integer ` | Yes | How many instances were made. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param ` | ` string \| null ` | Yes | The parameter that drives the primary distance; \`null\` when only trimmed offsets were made. |  |
+| ` sides ` | ` array ` of ([` OffsetSide `](#output-json-schema-type-offsetside)) | Yes | Each side of each instance. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` association ` | ` string \| null ` | No | The offset association, when the offset made one side only and has one; with two sides or several instances each side of \`sides\` has its own. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param2 ` | ` string \| null ` | No | The parameter that drives \`distance2\`, when it was given and drives something. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warning ` | ` string \| null ` | No | Set when a distance that names a parameter drives nothing, because the offset was trimmed and so is not linked to its source (#12294). |  |
 
 
 ### Structure: ` constraints `
@@ -316,13 +316,13 @@ What \`sketch.offset\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 #### Output JSON Schema type OffsetSide
@@ -331,13 +331,13 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 One side of an offset.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves it made. |
-| ` distance ` | ` number ` | Yes | The signed distance of this side, in mm. format: ` "double" ` |
-| ` instance ` | ` integer ` | Yes | Which instance it belongs to, counting from 1. minimum: ` 0 `; format: ` "uint" ` |
-| ` param ` | ` string \| null ` | Yes | The parameter that drives it; \`null\` for a trimmed offset, which is not linked to its source and has no distance to drive. |
-| ` association ` | ` string \| null ` | No | Its offset association, when the boundary has one. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves it made. |  |
+| ` distance ` | ` number ` | Yes | The signed distance of this side, in mm. | format: ` "double" ` |
+| ` instance ` | ` integer ` | Yes | Which instance it belongs to, counting from 1. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param ` | ` string \| null ` | Yes | The parameter that drives it; \`null\` for a trimmed offset, which is not linked to its source and has no distance to drive. |  |
+| ` association ` | ` string \| null ` | No | Its offset association, when the boundary has one. |  |
 
 
 ### Exact Output JSON Schema

@@ -14,18 +14,18 @@ Import Surface Maps
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` body_name ` | ` string ` | Yes |  |
-| ` frame ` | [` SurfaceFrame `](#input-json-schema-type-surfaceframe) | Yes |  |
-| ` maps ` | [` TextureFiles `](#input-json-schema-type-texturefiles) | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` provenance ` | [` Provenance `](#input-json-schema-type-provenance) | Yes |  |
-| ` flip_v ` | ` boolean ` | No | default: ` false ` |
-| ` normal_strength ` | ` number ` | No | default: ` 1.0 `; format: ` "double" ` |
-| ` replace ` | ` boolean ` | No | default: ` false ` |
-| ` set ` | ` not specified ` | No | default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body_index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` body_name ` | ` string ` | Yes |  |  |
+| ` frame ` | [` SurfaceFrame `](#input-json-schema-type-surfaceframe) | Yes |  |  |
+| ` maps ` | [` TextureFiles `](#input-json-schema-type-texturefiles) | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` provenance ` | [` Provenance `](#input-json-schema-type-provenance) | Yes |  |  |
+| ` flip_v ` | ` boolean ` | No |  | default: ` false ` |
+| ` normal_strength ` | ` number ` | No |  | default: ` 1.0 `; format: ` "double" ` |
+| ` replace ` | ` boolean ` | No |  | default: ` false ` |
+| ` set ` | ` not specified ` | No |  | default: ` {} ` |
 
 
 ### Referenced types
@@ -36,11 +36,11 @@ Import Surface Maps
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` author ` | ` string ` | Yes |  |
-| ` license ` | ` string ` | Yes | User-declared license or ownership; does not certify permission. |
-| ` source ` | ` string ` | Yes | Inert source locator; importing never fetches this address. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` author ` | ` string ` | Yes |  |  |
+| ` license ` | ` string ` | Yes | User-declared license or ownership; does not certify permission. |  |
+| ` source ` | ` string ` | Yes | Inert source locator; importing never fetches this address. |  |
 
 
 #### Input JSON Schema type SurfaceFrame
@@ -49,11 +49,11 @@ Import Surface Maps
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` u ` | ` array ` of (` number `) | Yes | One physical repeat in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` v ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` u ` | ` array ` of (` number `) | Yes | One physical repeat in world millimetres. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` v ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Input JSON Schema type TextureFile
@@ -62,10 +62,10 @@ Import Surface Maps
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | Scoped local image path, read once and never saved in the design. |
-| ` expected_sha256 ` | ` string \| null ` | No | Optional lowercase SHA-256 from an earlier selection or inspection. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | Scoped local image path, read once and never saved in the design. |  |
+| ` expected_sha256 ` | ` string \| null ` | No | Optional lowercase SHA-256 from an earlier selection or inspection. |  |
 
 
 #### Input JSON Schema type TextureFiles
@@ -74,12 +74,12 @@ Import Surface Maps
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` base_color_srgb ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No | Encoded sRGB color; normalized before interpolation. |
-| ` metallic_linear ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No |  |
-| ` normal_opengl ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No | OpenGL tangent normal; linear data, never a color image. |
-| ` roughness_linear ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` base_color_srgb ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No | Encoded sRGB color; normalized before interpolation. |  |
+| ` metallic_linear ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No |  |  |
+| ` normal_opengl ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No | OpenGL tangent normal; linear data, never a color image. |  |
+| ` roughness_linear ` | [` TextureFile `](#input-json-schema-type-texturefile) \| ` null ` | No |  |  |
 
 
 ### Exact Input JSON Schema
@@ -274,14 +274,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` mapping_space ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` resources ` | ` array ` of (` string `) | Yes |  |
-| ` self_contained ` | ` boolean ` | Yes |  |
-| ` setup ` | ` any ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` mapping_space ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` resources ` | ` array ` of (` string `) | Yes |  |  |
+| ` self_contained ` | ` boolean ` | Yes |  |  |
+| ` setup ` | ` any ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` resources `

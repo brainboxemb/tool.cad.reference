@@ -20,14 +20,14 @@ Sketch blocks
 
 Create Block: a sketch's points and curves become a named block of the design and an instance of it in place (keeping their ids); the block's own constraints and dimensions leave the sketch. Projected geometry and texts are refused. Result: the sketch edit's fields, block, name, sketch, instance. Its reference: model\_reference \{"command": "add\_sketch\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_sketch_block" ` | Yes |  |
-| ` items ` | ` array ` of (` string `) | Yes | Its points and curves (p3, c4) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle ` | ` number ` | No | Its base direction from the sketch's x axis, radians; default: ` 0 ` |
-| ` base ` | ` array ` of (` number `) | No | Its base point, \[x, y\] in the sketch; the first item's first point when left out; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` name ` | ` string ` | No | Its name; Block\<n\> when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_sketch_block" ` | Yes |  |  |
+| ` items ` | ` array ` of (` string `) | Yes | Its points and curves (p3, c4) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle ` | ` number ` | No | Its base direction from the sketch's x axis, radians | default: ` 0 ` |
+| ` base ` | ` array ` of (` number `) | No | Its base point, \[x, y\] in the sketch; the first item's first point when left out | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | No | Its name; Block\<n\> when left out |  |
 
 
 ### Structure: ` base `

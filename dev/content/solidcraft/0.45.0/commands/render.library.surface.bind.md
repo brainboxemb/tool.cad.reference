@@ -14,12 +14,12 @@
 
 Bind a body of a render setup to a library surface's authored maps, for the CPU or GPU renderer, in one undo step. The binding keeps the maps' exact source hashes and the body's identity, mapped in the body's own millimetres, so it follows the body when it moves. Needs a build with the bundled render library and a CPU or GPU setup.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` surface ` | ` object ` | Yes | The library surface and where it goes on the body, as \`render.library.surface.prepare\` takes it. |
-| ` replace ` | ` boolean ` | No | Replace a binding the body already has. Without it, such a body is refused. default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. default: ` {} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
+| ` surface ` | ` object ` | Yes | The library surface and where it goes on the body, as \`render.library.surface.prepare\` takes it. |  |
+| ` replace ` | ` boolean ` | No | Replace a binding the body already has. Without it, such a body is refused. | default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. | default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -157,13 +157,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.surface.bind\` and \`render.library.surface.unbind\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` geometry_and_physical_materials_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and physical materials don't change. |
-| ` mapping_space ` | ` string ` | Yes | Always \`definition\_local\_mm\`: the maps are placed in the body's own millimetres. |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` geometry_and_physical_materials_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and physical materials don't change. |  |
+| ` mapping_space ` | ` string ` | Yes | Always \`definition\_local\_mm\`: the maps are placed in the body's own millimetres. |  |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,9 +14,9 @@
 
 Replace the calling plugin's main document: one undoable edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` document ` | ` not specified ` | Yes | Any JSON, at most 16 MiB written out. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` document ` | ` not specified ` | Yes | Any JSON, at most 16 MiB written out. |  |
 
 
 ### Exact Input JSON Schema
@@ -45,11 +45,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a write left.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The main document's size, written out. minimum: ` 0 `; format: ` "uint64" ` |
-| ` format ` | ` integer ` | Yes | The format the data is now saved in: the running plugin's. minimum: ` 0 `; format: ` "uint32" ` |
-| ` plugin ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The main document's size, written out. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` format ` | ` integer ` | Yes | The format the data is now saved in: the running plugin's. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` plugin ` | ` string ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

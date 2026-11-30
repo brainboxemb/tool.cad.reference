@@ -20,14 +20,14 @@ Materials
 
 Sets a component's default material for its bodies without one of their own. Its reference: model\_reference \{"command": "set\_component\_material"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_component_material" ` | Yes |  |
-| ` component ` | ` string ` | Yes | The component by uid (C0 the root) or name |
-| ` appearance_id ` | ` string ` | No | One of the material's appearances for its bodies without one of their own; left out: the material's default |
-| ` library ` | ` string ` | No | The material is that library's item, copied into the design (or its copy reused) in the same undo step; enum: ` ["base", "user", "project"] ` |
-| ` material ` | ` string \| null ` | No | A material's id (with library: that library's item); null or left out: none of its own |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_component_material" ` | Yes |  |  |
+| ` component ` | ` string ` | Yes | The component by uid (C0 the root) or name |  |
+| ` appearance_id ` | ` string ` | No | One of the material's appearances for its bodies without one of their own; left out: the material's default |  |
+| ` library ` | ` string ` | No | The material is that library's item, copied into the design (or its copy reused) in the same undo step | enum: ` ["base", "user", "project"] ` |
+| ` material ` | ` string \| null ` | No | A material's id (with library: that library's item); null or left out: none of its own |  |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
 
 
 ### Upstream examples (not replay-verified)

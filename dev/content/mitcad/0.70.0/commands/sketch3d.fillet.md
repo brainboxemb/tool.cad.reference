@@ -20,14 +20,14 @@ Commands · headless MCP
 
 Rounds corners between lines. Its reference: model\_reference \{"command": "sketch3d.fillet"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.fillet" ` | Yes |  |
-| ` radius ` | ` number \| string ` | Yes | The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` a ` | ` string ` | No | A line of the corner (c\<n\>) |
-| ` b ` | ` string ` | No | The other line |
-| ` points ` | ` array ` of (` string `) | No | Corners: points where two ordinary lines end |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.fillet" ` | Yes |  |  |
+| ` radius ` | ` number \| string ` | Yes | The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` a ` | ` string ` | No | A line of the corner (c\<n\>) |  |
+| ` b ` | ` string ` | No | The other line |  |
+| ` points ` | ` array ` of (` string `) | No | Corners: points where two ordinary lines end |  |
 
 
 ### Structure: ` points `

@@ -14,11 +14,11 @@
 
 What is under a point of one sheet of the open drawing. Read-only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |
-| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` band_mm ` | ` number ` | No | How near a box's edge counts as on it, in paper millimetres: 0 or more (0 when not given). default: ` 0.0 `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |  |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |  |
+| ` band_mm ` | ` number ` | No | How near a box's edge counts as on it, in paper millimetres: 0 or more (0 when not given). | default: ` 0.0 `; format: ` "double" ` |
 
 
 ### Referenced types
@@ -109,10 +109,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.scene.hit\` returns: the object, or null when the point hits nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` hit ` | [` HitResult `](#output-json-schema-type-hitresult) \| ` null ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` hit ` | [` HitResult `](#output-json-schema-type-hitresult) \| ` null ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` hit `
@@ -132,11 +132,11 @@ What \`drawing.scene.hit\` returns: the object, or null when the point hits noth
 
 The object a point hit, with its kind as \`drawing.scene\`'s objects give it, and whether the point is on its box's edge.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | ` string ` | Yes |  |
-| ` object ` | ` string ` | Yes |  |
-| ` on_edge ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` string ` | Yes |  |  |
+| ` object ` | ` string ` | Yes |  |  |
+| ` on_edge ` | ` boolean ` | Yes |  |  |
 
 
 ### Exact Output JSON Schema

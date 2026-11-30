@@ -14,9 +14,9 @@
 
 Move sketches to the part whose face they are drawn on (\`component.move\_sketches.to\_parts\`), in one undo step. A sketch whose plane is an exactly attached face of a part's body goes to that part, staying where it is on the face; the others stay where they are.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketches ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | No | The sketches to look at, by id or name. Default: every sketch in the design. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketches ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | No | The sketches to look at, by id or name. Default: every sketch in the design. |  |
 
 
 ### Structure: ` sketches `
@@ -68,13 +68,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.move\_sketches.to\_parts\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kept ` | ` array ` of ([` SketchKeptInPlace `](#output-json-schema-type-sketchkeptinplace)) | Yes | The sketches that stayed, each with the reason. |
-| ` moved ` | ` integer ` | Yes | How many sketches moved, and how many stayed. minimum: ` 0 `; format: ` "uint" ` |
-| ` sketches ` | ` array ` of ([` SketchMovedToPart `](#output-json-schema-type-sketchmovedtopart)) | Yes | The sketches that moved, each with the part it went to. |
-| ` stayed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kept ` | ` array ` of ([` SketchKeptInPlace `](#output-json-schema-type-sketchkeptinplace)) | Yes | The sketches that stayed, each with the reason. |  |
+| ` moved ` | ` integer ` | Yes | How many sketches moved, and how many stayed. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketches ` | ` array ` of ([` SketchMovedToPart `](#output-json-schema-type-sketchmovedtopart)) | Yes | The sketches that moved, each with the part it went to. |  |
+| ` stayed ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` kept `
@@ -97,12 +97,12 @@ What \`component.move\_sketches.to\_parts\` returns.
 
 A sketch \`component.move\_sketches.to\_parts\` left where it was, and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` code ` | ` string ` | Yes | Why, as a code: \`not\_on\_face\`, \`no\_exact\_attachment\`, \`design\_body\`, \`part\_missing\` or \`already\_in\_part\`; and in words. |
-| ` name ` | ` string ` | Yes |  |
-| ` reason ` | ` string ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` code ` | ` string ` | Yes | Why, as a code: \`not\_on\_face\`, \`no\_exact\_attachment\`, \`design\_body\`, \`part\_missing\` or \`already\_in\_part\`; and in words. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` reason ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type SketchMovedToPart
@@ -111,12 +111,12 @@ A sketch \`component.move\_sketches.to\_parts\` left where it was, and why.
 
 A sketch \`component.move\_sketches.to\_parts\` moved.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The part it went to: its component id and name. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` part ` | ` string ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The part it went to: its component id and name. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` part ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

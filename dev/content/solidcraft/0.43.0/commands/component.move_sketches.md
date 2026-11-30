@@ -14,10 +14,10 @@
 
 Move sketches into another component. They keep their own coordinates (\`component.move\_features\` keeps them where they are in the world), except that a sketch on an exactly attached face stays where it is on the face.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |
-| ` sketches ` | ` string ` \| ` array ` of (` string ` \| ` integer `) | Yes | The sketches: one name, or a list of 1 to 10000 names and ids. A number is an id; a string is an exact name, then an id. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |  |
+| ` sketches ` | ` string ` \| ` array ` of (` string ` \| ` integer `) | Yes | The sketches: one name, or a list of 1 to 10000 names and ids. A number is an id; a string is an exact name, then an id. |  |
 
 
 ### Structure: ` sketches `
@@ -98,11 +98,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.move\_sketches\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component they went to, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` sketches ` | ` array ` of (` integer `) | Yes | The sketches that moved, by feature id. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component they went to, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketches ` | ` array ` of (` integer `) | Yes | The sketches that moved, by feature id. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,12 +14,12 @@
 
 Bring the model's own dimensions into a view.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
-| ` body ` | ` string ` | No | Only dimensions of this body, by name. |
-| ` feature ` | ` string ` | No | Only this feature's own dimensions and its sketch's, by id or name. |
-| ` sketch ` | ` string ` | No | Only this sketch's dimensions, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
+| ` body ` | ` string ` | No | Only dimensions of this body, by name. |  |
+| ` feature ` | ` string ` | No | Only this feature's own dimensions and its sketch's, by id or name. |  |
+| ` sketch ` | ` string ` | No | Only this sketch's dimensions, by id or name. |  |
 
 
 ### Referenced types
@@ -76,11 +76,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`drawing.dimension.from\_model\` returns, each list in timeline order, then in the sketch's own order of dimensions.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` added ` | ` array ` of ([` Added `](#output-json-schema-type-added)) | Yes |  |
-| ` skipped ` | ` array ` of ([` Skipped `](#output-json-schema-type-skipped)) | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` added ` | ` array ` of ([` Added `](#output-json-schema-type-added)) | Yes |  |  |
+| ` skipped ` | ` array ` of ([` Skipped `](#output-json-schema-type-skipped)) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` added `
@@ -103,10 +103,10 @@ What \`drawing.dimension.from\_model\` returns, each list in timeline order, the
 
 A model dimension brought in.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimension ` | ` string ` | Yes | The new dimension, by id. |
-| ` from ` | [` ModelSource `](#output-json-schema-type-modelsource) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimension ` | ` string ` | Yes | The new dimension, by id. |  |
+| ` from ` | [` ModelSource `](#output-json-schema-type-modelsource) | Yes |  |  |
 
 
 #### Output JSON Schema type ModelSource
@@ -115,13 +115,13 @@ A model dimension brought in.
 
 A model dimension: a sketch and its constraint's id, or a feature and its parameter's label.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kind ` | [` SourceKind `](#output-json-schema-type-sourcekind) | Yes |  |
-| ` constraint ` | ` string \| null ` | No | The constraint's id, for a sketch's dimension. |
-| ` feature ` | ` integer \| null ` | No | The feature's id, for a feature's parameter. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param ` | ` string \| null ` | No | The parameter's label, for a feature's parameter. |
-| ` sketch ` | ` integer \| null ` | No | The sketch's feature id, for a sketch's dimension. minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | [` SourceKind `](#output-json-schema-type-sourcekind) | Yes |  |  |
+| ` constraint ` | ` string \| null ` | No | The constraint's id, for a sketch's dimension. |  |
+| ` feature ` | ` integer \| null ` | No | The feature's id, for a feature's parameter. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param ` | ` string \| null ` | No | The parameter's label, for a feature's parameter. |  |
+| ` sketch ` | ` integer \| null ` | No | The sketch's feature id, for a sketch's dimension. | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type SkipReason
@@ -146,12 +146,12 @@ Why a model dimension wasn't brought in. A closed list, so a script can act on i
 
 A model dimension left out, and why.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | [` ModelSource `](#output-json-schema-type-modelsource) | Yes |  |
-| ` reason ` | [` SkipReason `](#output-json-schema-type-skipreason) | Yes |  |
-| ` why ` | ` string ` | Yes | Why, in words. |
-| ` shown_as ` | ` string \| null ` | No | The dimension that already shows it, by id. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | [` ModelSource `](#output-json-schema-type-modelsource) | Yes |  |  |
+| ` reason ` | [` SkipReason `](#output-json-schema-type-skipreason) | Yes |  |  |
+| ` why ` | ` string ` | Yes | Why, in words. |  |
+| ` shown_as ` | ` string \| null ` | No | The dimension that already shows it, by id. |  |
 
 
 #### Output JSON Schema type SourceKind

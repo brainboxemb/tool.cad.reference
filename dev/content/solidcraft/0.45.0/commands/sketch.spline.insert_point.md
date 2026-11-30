@@ -14,12 +14,12 @@
 
 Add a point to a fit point spline, where the curve passes nearest to it, between its neighbours; or make it the spline's new first or last point with \`end\`. The curve still runs through the new point and all its old ones, and the constraints on those stay. Refused for a control point spline, and for an \`end\` joined to other geometry.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where the curve is to run through the new point: \`\[x, y\]\` or \`\{x, y\}\` in mm. Without \`end\`, the nearest place along the curve; with it, the new end's place. |
-| ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` end ` | ` enum ` | No | \`start\` or \`end\`: \`at\` becomes the spline's new first or last point instead, and the curve runs on to it. enum: ` ["start", "end"] ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where the curve is to run through the new point: \`\[x, y\]\` or \`\{x, y\}\` in mm. Without \`end\`, the nearest place along the curve; with it, the new end's place. |  |
+| ` curve ` | ` string ` | Yes | The spline's curve id. |  |
+| ` end ` | ` enum ` | No | \`start\` or \`end\`: \`at\` becomes the spline's new first or last point instead, and the curve runs on to it. | enum: ` ["start", "end"] ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Referenced types
@@ -129,12 +129,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.spline.insert\_point\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
-| ` point ` | ` string ` | Yes | The new point's id. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |  |
+| ` point ` | ` string ` | Yes | The new point's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

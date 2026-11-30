@@ -14,12 +14,12 @@
 
 Make a motion study, which drives joints along a timeline of steps: each key gives one value of one joint at some steps, linear in between and held before the first and after the last. With \`study\`, change that study instead. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` keys ` | ` array ` of (` object `) | No | The study's keys, replacing any it has (at most 1000). Each drives one value of one joint: \`joint\` by id or name, \`index\` the value (0 for a revolute's angle; default 0), and \`points\` as \[step, value\] pairs (1 to 10 000), a value being degrees for an angle and mm for a distance, or an expression. maxItems: ` 1000 ` |
-| ` name ` | ` string \| null ` | No | The study's name; blank text keeps it. Default for a new one: "Motion Study" and the first number no study's name has. default: ` null ` |
-| ` steps ` | ` number ` | No | How many steps the timeline has: 1 to 100 000 (a fraction rounds). Default for a new one: 100. minimum: ` 1 `; maximum: ` 100000 `; format: ` "double" ` |
-| ` study ` | ` number \| string ` | No | A study to change, by id (a number) or name; left out, a new one is made. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` keys ` | ` array ` of (` object `) | No | The study's keys, replacing any it has (at most 1000). Each drives one value of one joint: \`joint\` by id or name, \`index\` the value (0 for a revolute's angle; default 0), and \`points\` as \[step, value\] pairs (1 to 10 000), a value being degrees for an angle and mm for a distance, or an expression. | maxItems: ` 1000 ` |
+| ` name ` | ` string \| null ` | No | The study's name; blank text keeps it. Default for a new one: "Motion Study" and the first number no study's name has. | default: ` null ` |
+| ` steps ` | ` number ` | No | How many steps the timeline has: 1 to 100 000 (a fraction rounds). Default for a new one: 100. | minimum: ` 1 `; maximum: ` 100000 `; format: ` "double" ` |
+| ` study ` | ` number \| string ` | No | A study to change, by id (a number) or name; left out, a new one is made. |  |
 
 
 ### Structure: ` keys `
@@ -127,13 +127,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`motion.study\` returns: the study made or changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` keys ` | ` integer ` | Yes | How many keys it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` name ` | ` string ` | Yes |  |
-| ` steps ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` study ` | ` integer ` | Yes | The study's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` keys ` | ` integer ` | Yes | How many keys it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string ` | Yes |  |  |
+| ` steps ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` study ` | ` integer ` | Yes | The study's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,11 +20,11 @@ Image references
 
 Renames an image reference. Its reference: model\_reference \{"command": "rename\_image\_reference"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_image_reference" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The image reference by its name (Image1); minLength: ` 1 ` |
-| ` new_name ` | ` string ` | Yes | Its new name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_image_reference" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The image reference by its name (Image1) | minLength: ` 1 ` |
+| ` new_name ` | ` string ` | Yes | Its new name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

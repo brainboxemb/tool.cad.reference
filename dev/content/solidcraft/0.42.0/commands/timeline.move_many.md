@@ -14,13 +14,13 @@
 
 Move features and folders (with everything in them) to a place in the timeline and into a folder, together, as one block and one undo step. The block keeps the order its features had. Give at least one of \`features\` and \`groups\`. Refused when a feature that worked would fail.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |
-| ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |
-| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |
-| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |
-| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id, with their features and nested folders. A folder can't go into itself or one of its own folders. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |  |
+| ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |  |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |  |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |  |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id, with their features and nested folders. A folder can't go into itself or one of its own folders. Default: none. |  |
 
 
 ### Structure: ` group `
@@ -170,13 +170,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.move\_many\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |
-| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |
-| ` position ` | ` integer ` | Yes | The slot asked for, as a whole number of at least 0. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |  |
+| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |  |
+| ` position ` | ` integer ` | Yes | The slot asked for, as a whole number of at least 0. | minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` features `

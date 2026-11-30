@@ -14,14 +14,14 @@
 
 Scale, turn and move sketch curves and points in one step: the selection is scaled about \`center\`, then turned about it, then moved by \`translate\`. Circles and arcs scale their radii, an ellipse takes its axis lines along, and a fixed or projected point cannot move. The constraints tied to the sketch axes turn with the geometry, and the driving lengths wholly inside the selection scale with it. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to transform, by id (one id is taken as a list of one). |
-| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What the scale and the turn keep in place: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
-| ` factor ` | ` number ` | No | The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is. exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
-| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | The move, \`\[dx, dy\]\` in mm, applied after the scale and the turn. Default: none. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to transform, by id (one id is taken as a list of one). |  |
+| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0. | exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What the scale and the turn keep in place: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |  |
+| ` factor ` | ` number ` | No | The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is. | exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | The move, \`\[dx, dy\]\` in mm, applied after the scale and the turn. Default: none. |  |
 
 
 ### Structure: ` sketch `
@@ -203,12 +203,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.transform\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves that moved, by id (an ellipse's axes come with it). |
-| ` released ` | ` array<any> ` | Yes | The constraints tying the transformed geometry to what stays that the transform let go, as \`\{id, kind\}\`. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves that moved, by id (an ellipse's axes come with it). |  |
+| ` released ` | ` array<any> ` | Yes | The constraints tying the transformed geometry to what stays that the transform let go, as \`\{id, kind\}\`. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

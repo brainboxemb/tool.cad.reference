@@ -14,10 +14,10 @@
 
 Measure a body as sheet metal (#6748), as Recognize reads it. Reads only.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body to measure. |
-| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) \| ` null ` | No | A face whose side is the sheet's surface. Default: the body's largest face's side. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body to measure. |  |
+| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) \| ` null ` | No | A face whose side is the sheet's surface. Default: the body's largest face's side. |  |
 
 
 ### Structure: ` face `
@@ -155,12 +155,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A body measured as sheet metal (#6748): its own thickness, the inside radius of each bend modelled with its radius, and a point on a face of its surface side.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bend_radii_mm ` | ` array ` of (` number `) | Yes |  |
-| ` surface ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` thickness_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bend_radii_mm ` | ` array ` of (` number `) | Yes |  |  |
+| ` surface ` | ` array ` of (` number `) | Yes |  | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` thickness_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 ### Structure: ` bend_radii_mm `

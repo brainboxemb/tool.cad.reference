@@ -20,9 +20,9 @@ Gravity \> Commands
 
 Takes the design's direction of gravity away; an item that hangs is let go (put back as it was). Result: as the gravity query. model\_reference \{"section": "Gravity (mitcad#1713)"\}. Its reference: model\_reference \{"command": "gravity.clear"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "gravity.clear" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "gravity.clear" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

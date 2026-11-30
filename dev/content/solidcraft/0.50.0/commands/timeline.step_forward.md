@@ -33,12 +33,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.rollback\` and \`timeline.roll\_to\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` integer ` | Yes | How many features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
-| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` integer ` | Yes | How many features the timeline holds. | minimum: ` 0 `; format: ` "uint" ` |
+| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

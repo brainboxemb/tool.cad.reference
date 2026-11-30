@@ -20,10 +20,10 @@ Commands \> Render lights
 
 Deletes a light of the render settings. Its reference: model\_reference \{"command": "delete\_render\_light"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_render_light" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The light (light1) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_render_light" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The light (light1) |  |
 
 
 ### Upstream examples (not replay-verified)

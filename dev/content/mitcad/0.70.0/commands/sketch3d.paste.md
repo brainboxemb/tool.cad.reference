@@ -20,13 +20,13 @@ Copy and paste of 3D sketch geometry
 
 Pastes copied sketch geometry (a sketch\_fragment answer's fragment, of a 3D or a planar sketch). Its reference: model\_reference \{"command": "sketch3d.paste"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.paste" ` | Yes |  |
-| ` fragment ` | ` object ` | Yes | The fragment |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` at ` | ` array ` of (` number `) | No | Where the copy's base point goes: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
-| ` plane ` | ` string ` | No | The frame plane a planar copy lies on, through at; enum: ` ["xy", "yz", "zx"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.paste" ` | Yes |  |  |
+| ` fragment ` | ` object ` | Yes | The fragment |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` at ` | ` array ` of (` number `) | No | Where the copy's base point goes: \[x, y, z\] in the sketch's frame (numbers only) | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` plane ` | ` string ` | No | The frame plane a planar copy lies on, through at | enum: ` ["xy", "yz", "zx"] ` |
 
 
 ### Structure: ` at `

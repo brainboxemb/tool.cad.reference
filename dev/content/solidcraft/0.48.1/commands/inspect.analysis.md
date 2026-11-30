@@ -14,9 +14,9 @@
 
 Say which view analysis is on (zebra, draft, curvature map, environment map, accessibility, continuity, isocurves or curvature combs: one at a time), or turn it off.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` off ` | ` boolean \| null ` | No | Turn the view analysis on now off. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` off ` | ` boolean \| null ` | No | Turn the view analysis on now off. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,10 +47,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.analysis\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string \| null ` | Yes | The command id of the view analysis on (after \`off\`), or null when none is. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | The command id of the view analysis on (after \`off\`), or null when none is. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

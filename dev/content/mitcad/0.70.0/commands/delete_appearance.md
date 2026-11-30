@@ -20,10 +20,10 @@ Commands \> Appearances
 
 Deletes a document appearance; bodies and faces that used it get the default look. Result: bodies, faces. Its reference: model\_reference \{"command": "delete\_appearance"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_appearance" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The appearance |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_appearance" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The appearance |  |
 
 
 ### Upstream examples (not replay-verified)

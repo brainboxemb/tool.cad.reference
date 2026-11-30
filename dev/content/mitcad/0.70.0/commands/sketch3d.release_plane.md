@@ -20,11 +20,11 @@ Commands · headless MCP
 
 Frees plane-bound arcs' and circles' normals. Its reference: model\_reference \{"command": "sketch3d.release\_plane"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.release_plane" ` | Yes |  |
-| ` curves ` | ` array ` of (` string `) | Yes | The curves (c\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.release_plane" ` | Yes |  |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves (c\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 
 ### Structure: ` curves `

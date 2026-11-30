@@ -14,11 +14,11 @@
 
 Switch a circle's or an arc's dimension between its radius and its diameter.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The radius or diameter dimension's constraint id. |
-| ` diameter ` | ` boolean \| null ` | No | \`true\` for a diameter, \`false\` for a radius (default: the other one). default: ` null ` |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The radius or diameter dimension's constraint id. |  |
+| ` diameter ` | ` boolean \| null ` | No | \`true\` for a diameter, \`false\` for a radius (default: the other one). | default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |  |
 
 
 ### Referenced types
@@ -78,12 +78,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.toggle\_diameter\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The dimension's constraint id (unchanged). |
-| ` diameter ` | ` boolean ` | Yes | Whether it now holds the diameter. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The dimension's constraint id (unchanged). |  |
+| ` diameter ` | ` boolean ` | Yes | Whether it now holds the diameter. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

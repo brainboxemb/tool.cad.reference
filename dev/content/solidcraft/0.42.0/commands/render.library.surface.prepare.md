@@ -14,15 +14,15 @@
 
 Prepare a library surface's original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source \`render.library.surface.bind\` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body_index ` | ` integer ` | Yes | The body's place in the render scene, as \`render.library.targets\` gives it, from 0. minimum: ` 0 `; format: ` "uint" ` |
-| ` body_name ` | ` string ` | Yes | The body's exact name, which must be the one at \`body\_index\`. |
-| ` id ` | ` string ` | Yes | The surface, as \`render.library.list\` gives its id (\`SURF-…\`). pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` origin ` | ` array ` of (` number `) \| ` null ` | No | The point the maps start from, in mm. Default: the centre of the body's bounds. |
-| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | The plane the maps lie in. Default: xy. default: ` "xy" ` |
-| ` rotation_rad ` | ` number ` | No | The grain's rotation about the plane's normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. default: ` 0.0 `; minimum: ` -1000000.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
-| ` scale ` | ` number ` | No | The repeat scale: 0.001 to 1000. Default: 1. default: ` 1.0 `; minimum: ` 0.001 `; maximum: ` 1000.0 `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body_index ` | ` integer ` | Yes | The body's place in the render scene, as \`render.library.targets\` gives it, from 0. | minimum: ` 0 `; format: ` "uint" ` |
+| ` body_name ` | ` string ` | Yes | The body's exact name, which must be the one at \`body\_index\`. |  |
+| ` id ` | ` string ` | Yes | The surface, as \`render.library.list\` gives its id (\`SURF-…\`). | pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` origin ` | ` array ` of (` number `) \| ` null ` | No | The point the maps start from, in mm. Default: the centre of the body's bounds. |  |
+| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | The plane the maps lie in. Default: xy. | default: ` "xy" ` |
+| ` rotation_rad ` | ` number ` | No | The grain's rotation about the plane's normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. | default: ` 0.0 `; minimum: ` -1000000.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
+| ` scale ` | ` number ` | No | The repeat scale: 0.001 to 1000. Default: 1. | default: ` 1.0 `; minimum: ` 0.001 `; maximum: ` 1000.0 `; format: ` "double" ` |
 
 
 ### Structure: ` origin `
@@ -144,20 +144,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.surface.prepare\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` compatible_saved_methods ` | ` array ` of (` string `) | Yes | The setups the maps can be saved in: both in a build with the bundled render library, none without. |
-| ` cpu_maps ` | ` string ` | Yes | What a saved CPU setup does with the maps. |
-| ` dielectric_ior ` | ` string ` | Yes | Always \`captured\_body\_value\`: the body's own refractive index is used. |
-| ` executor ` | ` string ` | Yes | Always \`gpu-path\`. |
-| ` id ` | ` string ` | Yes | The surface's id. |
-| ` omitted ` | ` array ` of (` string `) | Yes | What the binding leaves out. |
-| ` persistence ` | ` string ` | Yes | Always says the binding is a request's, not saved. |
-| ` revision ` | ` integer ` | Yes | The design's revision the body was read at. minimum: ` 0 `; format: ` "uint64" ` |
-| ` source_maps ` | ` object ` | Yes | The surface's source maps by role (\`base\_color\`, \`normal\_open\_gl\`, \`roughness\`, \`metallic\`, \`height\`): the file, size, encoding and hashes the library records. |
-| ` texture ` | [` PreparedTexture `](#output-json-schema-type-preparedtexture) | Yes | The binding, as \`render.library.surface.bind\` and the GPU render take it. |
-| ` variant ` | ` string ` | Yes | Always \`gpu\_planar\_maps\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` compatible_saved_methods ` | ` array ` of (` string `) | Yes | The setups the maps can be saved in: both in a build with the bundled render library, none without. |  |
+| ` cpu_maps ` | ` string ` | Yes | What a saved CPU setup does with the maps. |  |
+| ` dielectric_ior ` | ` string ` | Yes | Always \`captured\_body\_value\`: the body's own refractive index is used. |  |
+| ` executor ` | ` string ` | Yes | Always \`gpu-path\`. |  |
+| ` id ` | ` string ` | Yes | The surface's id. |  |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the binding leaves out. |  |
+| ` persistence ` | ` string ` | Yes | Always says the binding is a request's, not saved. |  |
+| ` revision ` | ` integer ` | Yes | The design's revision the body was read at. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` source_maps ` | ` object ` | Yes | The surface's source maps by role (\`base\_color\`, \`normal\_open\_gl\`, \`roughness\`, \`metallic\`, \`height\`): the file, size, encoding and hashes the library records. |  |
+| ` texture ` | [` PreparedTexture `](#output-json-schema-type-preparedtexture) | Yes | The binding, as \`render.library.surface.bind\` and the GPU render take it. |  |
+| ` variant ` | ` string ` | Yes | Always \`gpu\_planar\_maps\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` compatible_saved_methods `
@@ -180,18 +180,18 @@ What \`render.library.surface.prepare\` returns.
 
 A planar binding of a surface's maps to a body.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` base_color_mode ` | ` string ` | Yes | Always \`replace\`: the map is the base colour. |
-| ` base_color_srgb ` | ` string ` | Yes | The base-colour map, by its built-in address. |
-| ` body_index ` | ` integer ` | Yes | The body's place in the render scene. minimum: ` 0 `; format: ` "uint" ` |
-| ` body_name ` | ` string ` | Yes | The body's name. |
-| ` flip_v ` | ` boolean ` | Yes | Always true: image v increases downward. |
-| ` frame ` | ` object ` | Yes | The maps' origin and the two repeat vectors, in world mm. |
-| ` metallic_linear ` | ` string ` | Yes | The metallic map, linear. |
-| ` normal_opengl ` | ` string ` | Yes | The normal map, OpenGL convention. |
-| ` normal_strength ` | ` number ` | Yes | Always 1. format: ` "double" ` |
-| ` roughness_linear ` | ` string ` | Yes | The roughness map, linear. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` base_color_mode ` | ` string ` | Yes | Always \`replace\`: the map is the base colour. |  |
+| ` base_color_srgb ` | ` string ` | Yes | The base-colour map, by its built-in address. |  |
+| ` body_index ` | ` integer ` | Yes | The body's place in the render scene. | minimum: ` 0 `; format: ` "uint" ` |
+| ` body_name ` | ` string ` | Yes | The body's name. |  |
+| ` flip_v ` | ` boolean ` | Yes | Always true: image v increases downward. |  |
+| ` frame ` | ` object ` | Yes | The maps' origin and the two repeat vectors, in world mm. |  |
+| ` metallic_linear ` | ` string ` | Yes | The metallic map, linear. |  |
+| ` normal_opengl ` | ` string ` | Yes | The normal map, OpenGL convention. |  |
+| ` normal_strength ` | ` number ` | Yes | Always 1. | format: ` "double" ` |
+| ` roughness_linear ` | ` string ` | Yes | The roughness map, linear. |  |
 
 
 ### Exact Output JSON Schema

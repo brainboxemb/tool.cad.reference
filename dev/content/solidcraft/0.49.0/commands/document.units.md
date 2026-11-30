@@ -14,9 +14,9 @@
 
 Change the units the design shows lengths in, and reads a bare number in. Values keep their meaning: a unit-less parameter holding a bare number that lengths read is written with the old unit (\`10\` becomes \`10 mm\`) when that keeps those lengths where they were. One undo step; the same units again changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` units ` | [` DesignUnits `](#input-json-schema-type-designunits) | Yes | The design's new units: mm, cm, m, in or ft. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` units ` | [` DesignUnits `](#input-json-schema-type-designunits) | Yes | The design's new units: mm, cm, m, in or ft. |  |
 
 
 ### Referenced types
@@ -68,12 +68,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`document.units\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kept ` | ` array ` of (` string `) | Yes | The unit-less parameters now written with the old unit, so the lengths that read them stay where they were. Empty when nothing needed it, or the units didn't change. |
-| ` units ` | ` string ` | Yes | The design's units now. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kept ` | ` array ` of (` string `) | Yes | The unit-less parameters now written with the old unit, so the lengths that read them stay where they were. Empty when nothing needed it, or the units didn't change. |  |
+| ` units ` | ` string ` | Yes | The design's units now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` kept `

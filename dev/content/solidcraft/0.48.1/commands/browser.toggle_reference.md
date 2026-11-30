@@ -33,14 +33,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`browser.visibility\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` visibility ` | [` VisibilityState `](#output-json-schema-type-visibilitystate) | Yes | What is hidden and shown now. |
-| ` visible ` | ` boolean ` | Yes | What was asked for. |
-| ` changed ` | ` integer \| null ` | No | How many targets were changed. Not given by an isolate. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` isolated ` | [` Isolated `](#output-json-schema-type-isolated) \| ` null ` | No | What an isolate kept. Only given by an isolate. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` visibility ` | [` VisibilityState `](#output-json-schema-type-visibilitystate) | Yes | What is hidden and shown now. |  |
+| ` visible ` | ` boolean ` | Yes | What was asked for. |  |
+| ` changed ` | ` integer \| null ` | No | How many targets were changed. Not given by an isolate. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` isolated ` | [` Isolated `](#output-json-schema-type-isolated) \| ` null ` | No | What an isolate kept. Only given by an isolate. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` isolated `
@@ -72,21 +72,21 @@ What an isolate kept.
 
 What the browser hides and shows, as the design saves it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` hidden_bodies ` | ` array ` of (` string `) | Yes | Bodies hidden, by name. |
-| ` hidden_occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes | Placements hidden with all their descendants, by occurrence path. |
-| ` hidden_origin ` | ` array ` of (` string `) | Yes | Origin items and construction geometry hidden, by name. |
-| ` hidden_sketches ` | ` array ` of (` integer `) | Yes | Sketches hidden, by feature id. |
-| ` shown_sketches ` | ` array ` of (` integer `) | Yes | Finished sketches shown although a feature uses them, by feature id. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` hidden_folders ` | ` array ` of (` string `) | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |
-| ` hidden_joints ` | ` array ` of (` integer `) | No | Joints whose glyphs are hidden, by id. Present when there are any. |
-| ` hidden_profiles ` | ` array ` of (` integer `) | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |
-| ` locked_bodies ` | ` array ` of (` string `) | No | Bodies locked in the browser, by name. Present when there are any. |
-| ` origin_hidden ` | ` boolean \| null ` | No | Whether the Origin folder is hidden. Present when set. |
-| ` shown_component_origins ` | ` array ` of (` array ` of (` integer `)) | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |
-| ` shown_dimensions ` | ` array ` of (` integer `) | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` hidden_bodies ` | ` array ` of (` string `) | Yes | Bodies hidden, by name. |  |
+| ` hidden_occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes | Placements hidden with all their descendants, by occurrence path. |  |
+| ` hidden_origin ` | ` array ` of (` string `) | Yes | Origin items and construction geometry hidden, by name. |  |
+| ` hidden_sketches ` | ` array ` of (` integer `) | Yes | Sketches hidden, by feature id. |  |
+| ` shown_sketches ` | ` array ` of (` integer `) | Yes | Finished sketches shown although a feature uses them, by feature id. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` hidden_folders ` | ` array ` of (` string `) | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |  |
+| ` hidden_joints ` | ` array ` of (` integer `) | No | Joints whose glyphs are hidden, by id. Present when there are any. |  |
+| ` hidden_profiles ` | ` array ` of (` integer `) | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |  |
+| ` locked_bodies ` | ` array ` of (` string `) | No | Bodies locked in the browser, by name. Present when there are any. |  |
+| ` origin_hidden ` | ` boolean \| null ` | No | Whether the Origin folder is hidden. Present when set. |  |
+| ` shown_component_origins ` | ` array ` of (` array ` of (` integer `)) | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |  |
+| ` shown_dimensions ` | ` array ` of (` integer `) | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |  |
 
 
 ### Exact Output JSON Schema

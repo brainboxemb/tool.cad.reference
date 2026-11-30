@@ -14,17 +14,17 @@
 
 Draw an arc round a centre, from a start point to an end point or through a sweep.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The centre of the arc. |
-| ` start ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | Where the arc starts. Its distance from \`center\` is the radius. |
-| ` clockwise ` | ` boolean \| null ` | No | With \`end\`: go clockwise from \`start\` to \`end\`. Default: false, counter-clockwise. default: ` null ` |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
-| ` end ` | [` SnapPoint `](#input-json-schema-type-snappoint) | No | A point in the direction of the arc's end from \`center\`: the arc ends on the ray through it, at the radius. Give \`end\` or \`sweep\`; \`sweep\` wins. |
-| ` id ` | [` DrawId `](#input-json-schema-type-drawid) \| ` null ` | No | An id for the arc. Default: one of the sketch's own. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
-| ` sweep ` | [` Sweep `](#input-json-schema-type-sweep) \| ` null ` | No | The angle to turn through from \`start\`, in degrees, instead of \`end\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The centre of the arc. |  |
+| ` start ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | Where the arc starts. Its distance from \`center\` is the radius. |  |
+| ` clockwise ` | ` boolean \| null ` | No | With \`end\`: go clockwise from \`start\` to \`end\`. Default: false, counter-clockwise. | default: ` null ` |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. | default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. | default: ` null ` |
+| ` end ` | [` SnapPoint `](#input-json-schema-type-snappoint) | No | A point in the direction of the arc's end from \`center\`: the arc ends on the ray through it, at the radius. Give \`end\` or \`sweep\`; \`sweep\` wins. |  |
+| ` id ` | [` DrawId `](#input-json-schema-type-drawid) \| ` null ` | No | An id for the arc. Default: one of the sketch's own. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |  |
+| ` sweep ` | [` Sweep `](#input-json-schema-type-sweep) \| ` null ` | No | The angle to turn through from \`start\`, in degrees, instead of \`end\`. |  |
 
 
 ### Structure: ` id `
@@ -396,14 +396,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a drawing command returns for a line, a circle, an arc or a slot.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `
@@ -431,14 +431,14 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

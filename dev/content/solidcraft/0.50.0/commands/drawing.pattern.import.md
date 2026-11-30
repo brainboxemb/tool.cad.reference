@@ -112,11 +112,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawing ` | ` string ` | Yes |  |
-| ` patterns ` | ` array ` of ([` PatternReading `](#output-json-schema-type-patternreading)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` patterns ` | ` array ` of ([` PatternReading `](#output-json-schema-type-patternreading)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` patterns `
@@ -131,14 +131,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle ` | ` number ` | Yes | format: ` "double" ` |
-| ` dashes ` | ` array ` of (` number `) | Yes |  |
-| ` delta_x ` | ` number ` | Yes | format: ` "double" ` |
-| ` delta_y ` | ` number ` | Yes | format: ` "double" ` |
-| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` dashes ` | ` array ` of (` number `) | Yes |  |  |
+| ` delta_x ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` delta_y ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` origin ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PatternReading
@@ -147,13 +147,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` description ` | ` string ` | Yes |  |
-| ` families ` | ` array ` of ([` Family `](#output-json-schema-type-family)) | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` description ` | ` string ` | Yes |  |  |
+| ` families ` | ` array ` of ([` Family `](#output-json-schema-type-family)) | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

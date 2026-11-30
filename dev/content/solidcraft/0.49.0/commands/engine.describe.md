@@ -14,9 +14,9 @@
 
 Which command to describe.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id, such as \`solid.extrude\`. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id, such as \`solid.extrude\`. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,15 +46,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`engine.describe\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` input ` | ` not specified ` | Yes | The parameters' JSON Schema, or \`null\` when the command has no contract yet. |
-| ` label ` | ` string ` | Yes |  |
-| ` output ` | ` not specified ` | Yes | The successful result's JSON Schema, or \`null\` when not described yet. |
-| ` params ` | ` string ` | Yes | The command's parameter documentation, as prose. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` input ` | ` not specified ` | Yes | The parameters' JSON Schema, or \`null\` when the command has no contract yet. |  |
+| ` label ` | ` string ` | Yes |  |  |
+| ` output ` | ` not specified ` | Yes | The successful result's JSON Schema, or \`null\` when not described yet. |  |
+| ` params ` | ` string ` | Yes | The command's parameter documentation, as prose. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -14,9 +14,9 @@
 
 Write the design's history as a command script that rebuilds it (\`solidcraft-cli eval\` and \`run\` replay it): one step per setting and feature, and a list of what the script leaves out. A design with components or joints is refused for now. The design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string \| null ` | No | A file to write the script to, as JSON. Default: none, the script is only returned. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string \| null ` | No | A file to write the script to, as JSON. Default: none, the script is only returned. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,16 +46,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.export\_script\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` omitted ` | ` array ` of (` string `) | Yes | What the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments…). |
-| ` path ` | ` string \| null ` | Yes | The file written, as the call's \`path\` gave it, or null. |
-| ` script ` | [` Script `](#output-json-schema-type-script) | Yes | The script. |
-| ` steps ` | ` integer ` | Yes | How many steps it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` absolute_path ` | ` string \| null ` | No | With \`path\`: the file written as an absolute path (a relative \`path\` resolved against the folder SolidCraft runs in; on Linux and macOS a \`..\` is kept, as a symbolic link before it would make removing it name another file). Left out when it can't be worked out: in browser storage, or when that folder's name isn't valid UTF-8. |
-| ` bytes ` | ` integer \| null ` | No | With \`path\`: the size of the file written, in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments…). |  |
+| ` path ` | ` string \| null ` | Yes | The file written, as the call's \`path\` gave it, or null. |  |
+| ` script ` | [` Script `](#output-json-schema-type-script) | Yes | The script. |  |
+| ` steps ` | ` integer ` | Yes | How many steps it has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` absolute_path ` | ` string \| null ` | No | With \`path\`: the file written as an absolute path (a relative \`path\` resolved against the folder SolidCraft runs in; on Linux and macOS a \`..\` is kept, as a symbolic link before it would make removing it name another file). Left out when it can't be worked out: in browser storage, or when that folder's name isn't valid UTF-8. |  |
+| ` bytes ` | ` integer \| null ` | No | With \`path\`: the size of the file written, in bytes. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` omitted `
@@ -74,11 +74,11 @@ What \`timeline.export\_script\` returns.
 
 A command script. Fields stay in alphabetical order (see \[\`ScriptAbout\`\]).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` about ` | [` ScriptAbout `](#output-json-schema-type-scriptabout) | Yes |  |
-| ` commands ` | ` array ` of ([` ScriptStep `](#output-json-schema-type-scriptstep)) | Yes | The steps that rebuild the design on an empty one. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` about ` | [` ScriptAbout `](#output-json-schema-type-scriptabout) | Yes |  |  |
+| ` commands ` | ` array ` of ([` ScriptStep `](#output-json-schema-type-scriptstep)) | Yes | The steps that rebuild the design on an empty one. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ScriptAbout
@@ -87,13 +87,13 @@ A command script. Fields stay in alphabetical order (see \[\`ScriptAbout\`\]).
 
 Where a script came from and how to replay it. Fields stay in alphabetical order: a script file is written from this type, and its keys have always been sorted.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` design ` | ` string ` | Yes | The design's name. |
-| ` format ` | ` string ` | Yes | The design file format the \`timeline.add\` steps hold features in. |
-| ` replay ` | ` string ` | Yes | How to replay the script. |
-| ` version ` | ` string ` | Yes | The version of SolidCraft that wrote it. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` design ` | ` string ` | Yes | The design's name. |  |
+| ` format ` | ` string ` | Yes | The design file format the \`timeline.add\` steps hold features in. |  |
+| ` replay ` | ` string ` | Yes | How to replay the script. |  |
+| ` version ` | ` string ` | Yes | The version of SolidCraft that wrote it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ScriptStep
@@ -102,11 +102,11 @@ Where a script came from and how to replay it. Fields stay in alphabetical order
 
 One step of a command script.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command the step runs. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command the step runs. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

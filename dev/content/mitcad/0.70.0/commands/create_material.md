@@ -20,28 +20,28 @@ Materials
 
 Adds a material to the design (or, with library, to that library). Result: id (with library also library, version, path, warnings). Its reference: model\_reference \{"command": "create\_material"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "create_material" ` | Yes |  |
-| ` appearance ` | ` string \| null ` | No | Its default appearance's id (null: none) |
-| ` appearances ` | ` array ` of (` string `) | No | Every appearance it offers, in order, in the place of its list |
-| ` based_on ` | ` string ` \| ` object ` | No | create\_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |
-| ` class ` | ` string ` | No | Its class; enum: ` ["metal", "plastic", "fdm_plastic", "resin", "wood", "other"] ` |
-| ` dataset ` | ` string ` | No | create\_material only: the bundled material dataset's entry it starts from (aluminum/6061/t6) |
-| ` density ` | ` number ` | No | Density, g/cm³ |
-| ` filament ` | ` object ` | No | Print Filament values by key in the key map's JSON form (model\_reference \{"query": "print\_keys"\}); in edit\_material a key's null removes it |
-| ` id ` | ` string ` | No | create: its id (the next free custom\<n\> when left out); edit: the material changed (needed: the API refuses an edit without it) |
-| ` library ` | ` string ` | No | user or project: the command works on that library's item instead of the design's material (base is read-only); enum: ` ["user", "project"] ` |
-| ` name ` | ` string ` | No | Its name (Material \<n\> when left out on create) |
-| ` origin ` | ` object \| null ` | No | The library item it was copied from, \{library, id, version, declined\} (null: none) |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
-| ` properties ` | ` object ` | No | Mechanical and thermal properties given (a null takes one away; model\_reference \{"section": "Material properties"\}) |
-| ` reference ` | ` object \| null ` | No | Where its values came from (null takes it away) |
-| ` sheet_process ` | ` string \| null ` | No | The sheet process its sheet parts default to (mitcad#1939); null: its class's; enum: ` ["metal", "board", "laser_sheet", null] ` |
-| ` slicer ` | ` object ` | No | A slicer's own keys by slicer id (\{"\<slicer\>": \{"\<key\>": value\}\}); a key's null removes it |
-| ` variant ` | ` object ` | No | One variant set (made when missing; a filament key's null removed) or removed (remove: true), after variants |
-| ` variants ` | ` array ` of (` object `) | No | Every variant (values for one printer and nozzle), in the place of those it has |
-| ` version ` | ` integer \| null ` | No | The library version it was copied at (null: none); minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "create_material" ` | Yes |  |  |
+| ` appearance ` | ` string \| null ` | No | Its default appearance's id (null: none) |  |
+| ` appearances ` | ` array ` of (` string `) | No | Every appearance it offers, in order, in the place of its list |  |
+| ` based_on ` | ` string ` \| ` object ` | No | create\_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |  |
+| ` class ` | ` string ` | No | Its class | enum: ` ["metal", "plastic", "fdm_plastic", "resin", "wood", "other"] ` |
+| ` dataset ` | ` string ` | No | create\_material only: the bundled material dataset's entry it starts from (aluminum/6061/t6) |  |
+| ` density ` | ` number ` | No | Density, g/cm³ |  |
+| ` filament ` | ` object ` | No | Print Filament values by key in the key map's JSON form (model\_reference \{"query": "print\_keys"\}); in edit\_material a key's null removes it |  |
+| ` id ` | ` string ` | No | create: its id (the next free custom\<n\> when left out); edit: the material changed (needed: the API refuses an edit without it) |  |
+| ` library ` | ` string ` | No | user or project: the command works on that library's item instead of the design's material (base is read-only) | enum: ` ["user", "project"] ` |
+| ` name ` | ` string ` | No | Its name (Material \<n\> when left out on create) |  |
+| ` origin ` | ` object \| null ` | No | The library item it was copied from, \{library, id, version, declined\} (null: none) |  |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |  |
+| ` properties ` | ` object ` | No | Mechanical and thermal properties given (a null takes one away; model\_reference \{"section": "Material properties"\}) |  |
+| ` reference ` | ` object \| null ` | No | Where its values came from (null takes it away) |  |
+| ` sheet_process ` | ` string \| null ` | No | The sheet process its sheet parts default to (mitcad#1939); null: its class's | enum: ` ["metal", "board", "laser_sheet", null] ` |
+| ` slicer ` | ` object ` | No | A slicer's own keys by slicer id (\{"\<slicer\>": \{"\<key\>": value\}\}); a key's null removes it |  |
+| ` variant ` | ` object ` | No | One variant set (made when missing; a filament key's null removed) or removed (remove: true), after variants |  |
+| ` variants ` | ` array ` of (` object `) | No | Every variant (values for one printer and nozzle), in the place of those it has |  |
+| ` version ` | ` integer \| null ` | No | The library version it was copied at (null: none) | minimum: ` 0 ` |
 
 
 ### Structure: ` appearances `

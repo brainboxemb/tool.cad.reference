@@ -14,14 +14,14 @@ Preview View Breaks
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` angle_rad ` | ` number ` | Yes | Angle of all break lines, anticlockwise in radians. format: ` "double" ` |
-| ` scale ` | ` string ` | Yes | Paper:model scale, such as 1:2. |
-| ` breaks ` | ` array ` of ([` BreakBand `](#input-json-schema-type-breakband)) | No | At most 64 disjoint bands along the cut normal; gaps are paper mm along the shortening axis. default: ` [] ` |
-| ` lines ` | ` array ` of (` array ` of (` array ` of (` number `))) | No | At most 2,000 original straight segments. Curves must not be silently approximated. default: ` [] ` |
-| ` paper_points ` | ` array ` of (` array ` of (` number `)) | No | At most 2,000 displayed points to map back for picking; gaps return null. default: ` [] ` |
-| ` shortening_axis ` | ` array ` of (` number `) | No | Alignment/shortening axis, normalized by the map. Defaults to horizontal. default: ` [1.0, 0.0] `; minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` angle_rad ` | ` number ` | Yes | Angle of all break lines, anticlockwise in radians. | format: ` "double" ` |
+| ` scale ` | ` string ` | Yes | Paper:model scale, such as 1:2. |  |
+| ` breaks ` | ` array ` of ([` BreakBand `](#input-json-schema-type-breakband)) | No | At most 64 disjoint bands along the cut normal; gaps are paper mm along the shortening axis. | default: ` [] ` |
+| ` lines ` | ` array ` of (` array ` of (` array ` of (` number `))) | No | At most 2,000 original straight segments. Curves must not be silently approximated. | default: ` [] ` |
+| ` paper_points ` | ` array ` of (` array ` of (` number `)) | No | At most 2,000 displayed points to map back for picking; gaps return null. | default: ` [] ` |
+| ` shortening_axis ` | ` array ` of (` number `) | No | Alignment/shortening axis, normalized by the map. Defaults to horizontal. | default: ` [1.0, 0.0] `; minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` breaks `
@@ -51,11 +51,11 @@ Preview View Breaks
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` end ` | ` number ` | Yes | format: ` "double" ` |
-| ` gap_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` start ` | ` number ` | Yes | format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` end ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` gap_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` start ` | ` number ` | Yes |  | format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -168,16 +168,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` breaks ` | ` array ` of ([` BreakBand `](#output-json-schema-type-breakband)) | Yes |  |
-| ` gaps ` | ` array ` of (` array ` of (` number `)) | Yes | Displayed intervals along \`normal\`, rather than distances along \`shortening\_axis\`. |
-| ` lines ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes |  |
-| ` model_points ` | ` array ` of (` array \| null `) | Yes |  |
-| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` shortening_axis ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` shortening_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` breaks ` | ` array ` of ([` BreakBand `](#output-json-schema-type-breakband)) | Yes |  |  |
+| ` gaps ` | ` array ` of (` array ` of (` number `)) | Yes | Displayed intervals along \`normal\`, rather than distances along \`shortening\_axis\`. |  |
+| ` lines ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes |  |  |
+| ` model_points ` | ` array ` of (` array \| null `) | Yes |  |  |
+| ` normal ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` shortening_axis ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` shortening_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` breaks `
@@ -216,12 +216,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` end ` | ` number ` | Yes | format: ` "double" ` |
-| ` gap_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` start ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` end ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` gap_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` start ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

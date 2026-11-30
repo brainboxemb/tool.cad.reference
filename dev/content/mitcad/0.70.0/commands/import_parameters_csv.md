@@ -20,10 +20,10 @@ Parameters as CSV
 
 Imports parameters from CSV text. Result: what it did (as the parameters\_csv\_preview query), moves. Its reference: model\_reference \{"command": "import\_parameters\_csv"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "import_parameters_csv" ` | Yes |  |
-| ` csv ` | ` string ` | Yes | The CSV text: MitCad's table (name,kind,unit,expression,value,comment,favorite,min,max,step,strict; name and expression needed) or the .f3d application's parameter table |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "import_parameters_csv" ` | Yes |  |  |
+| ` csv ` | ` string ` | Yes | The CSV text: MitCad's table (name,kind,unit,expression,value,comment,favorite,min,max,step,strict; name and expression needed) or the .f3d application's parameter table |  |
 
 
 ### Upstream examples (not replay-verified)

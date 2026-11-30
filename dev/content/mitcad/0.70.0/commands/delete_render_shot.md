@@ -20,10 +20,10 @@ Commands \> Render shots
 
 Deletes a shot of the Render workspace. Its reference: model\_reference \{"command": "delete\_render\_shot"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_render_shot" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The shot (shot1) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_render_shot" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The shot (shot1) |  |
 
 
 ### Upstream examples (not replay-verified)

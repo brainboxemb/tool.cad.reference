@@ -14,12 +14,12 @@
 
 Paste the copied features as independent copies at the timeline marker: sketches get their own dimension parameters, features their own names, and references inside the copied set point at the copies. Body transfers are left out. One undo step. With \`from\_design\`, only sketch features are pasted, from the snapshot another design's copy left. Every key reads the same either way.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copies go into, by id or name. Default: the active one. |
-| ` component_path ` | [` PastePath `](#input-json-schema-type-pastepath) | No | The placement of that component the copies are authored in, as occurrence ids. Default: the active placement for the active component, else the component's only placement. |
-| ` from_design ` | ` boolean ` | No | True pastes the sketch features of the clipboard snapshot of another design, with their parameters. Default: false, the features copied in this design. |
-| ` translate ` | [` PasteTranslation `](#input-json-schema-type-pastetranslation) | No | Move the copies' geometry by this much, in mm. Default: not moved. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copies go into, by id or name. Default: the active one. |  |
+| ` component_path ` | [` PastePath `](#input-json-schema-type-pastepath) | No | The placement of that component the copies are authored in, as occurrence ids. Default: the active placement for the active component, else the component's only placement. |  |
+| ` from_design ` | ` boolean ` | No | True pastes the sketch features of the clipboard snapshot of another design, with their parameters. Default: false, the features copied in this design. |  |
+| ` translate ` | [` PasteTranslation `](#input-json-schema-type-pastetranslation) | No | Move the copies' geometry by this much, in mm. Default: not moved. |  |
 
 
 ### Referenced types
@@ -146,12 +146,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.paste\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` errors ` | ` array ` of ([` PasteError `](#output-json-schema-type-pasteerror)) | Yes | The pasted features that did not rebuild. |
-| ` notices ` | ` array ` of (` string `) | Yes | What the paste left out or kept (body transfers, external face attachments). |
-| ` pasted ` | ` array ` of ([` Pasted `](#output-json-schema-type-pasted)) | Yes | The features made, in timeline order. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` errors ` | ` array ` of ([` PasteError `](#output-json-schema-type-pasteerror)) | Yes | The pasted features that did not rebuild. |  |
+| ` notices ` | ` array ` of (` string `) | Yes | What the paste left out or kept (body transfers, external face attachments). |  |
+| ` pasted ` | ` array ` of ([` Pasted `](#output-json-schema-type-pasted)) | Yes | The features made, in timeline order. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` errors `
@@ -178,10 +178,10 @@ What \`timeline.paste\` returns.
 
 A pasted feature that did not rebuild.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` error ` | ` string ` | Yes | Why it did not rebuild. |
-| ` feature ` | ` integer ` | Yes | The pasted feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it did not rebuild. |  |
+| ` feature ` | ` integer ` | Yes | The pasted feature, by id. | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type Pasted
@@ -190,11 +190,11 @@ A pasted feature that did not rebuild.
 
 A feature a paste made.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` from ` | ` string ` | Yes | The name of the feature it is a copy of. |
-| ` id ` | ` integer ` | Yes | The new feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` name ` | ` string ` | Yes | Its name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` from ` | ` string ` | Yes | The name of the feature it is a copy of. |  |
+| ` id ` | ` integer ` | Yes | The new feature, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
 
 
 ### Exact Output JSON Schema

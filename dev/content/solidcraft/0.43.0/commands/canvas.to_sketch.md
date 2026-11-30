@@ -14,10 +14,10 @@
 
 Trace a canvas or decal image into a new sketch lying exactly on its plane: the drawing is told from the background, its outlines become lines and cubic splines, and its holes stay holes. The picture is read at up to 512 pixels on a side, at most 40 megapixels.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` number \| string \| null ` | No | The canvas, by id or name. Default: the last canvas in the design. |
-| ` name ` | ` string \| null ` | No | The new sketch's name. Default: \`\<the canvas's name\> sketch\`. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` number \| string \| null ` | No | The canvas, by id or name. Default: the last canvas in the design. |  |
+| ` name ` | ` string \| null ` | No | The new sketch's name. Default: \`\<the canvas's name\> sketch\`. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,16 +56,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`canvas.to\_sketch\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The canvas that was traced, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` curves ` | ` integer ` | Yes | How many curves the sketch was given. minimum: ` 0 `; format: ` "uint" ` |
-| ` holes ` | ` integer ` | Yes | How many of them were holes. minimum: ` 0 `; format: ` "uint" ` |
-| ` info ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve: \`\{solved, dof\}\`; null when it was not solved again. |
-| ` name ` | ` string ` | Yes | Its name. |
-| ` outlines ` | ` integer ` | Yes | How many outlines the image held. minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The canvas that was traced, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` curves ` | ` integer ` | Yes | How many curves the sketch was given. | minimum: ` 0 `; format: ` "uint" ` |
+| ` holes ` | ` integer ` | Yes | How many of them were holes. | minimum: ` 0 `; format: ` "uint" ` |
+| ` info ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve: \`\{solved, dof\}\`; null when it was not solved again. |  |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` outlines ` | ` integer ` | Yes | How many outlines the image held. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` info `
@@ -85,10 +85,10 @@ What \`canvas.to\_sketch\` returns.
 
 The sketch's solve after an edit.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
-| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left. | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
 
 
 ### Exact Output JSON Schema

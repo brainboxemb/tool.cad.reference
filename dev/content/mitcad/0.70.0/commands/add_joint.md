@@ -20,21 +20,21 @@ Joints \> Commands and queries
 
 Adds a joint: origin a on geometry of one occurrence joined to origin b on another's. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_joint"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` object ` | Yes | The first origin (the occurrence that moves) |
-| ` b ` | ` object ` | Yes | The second origin |
-| ` cmd ` | ` "add_joint" ` | Yes |  |
-| ` kind ` | ` string ` | Yes | The joint's kind: its free motions; enum: ` ["rigid", "revolute", "slider", "cylindrical", "pin_slot", "planar", "ball"] ` |
-| ` angle ` | ` number \| string ` | No | An angle about the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` flip ` | ` boolean ` | No | Flips the joint's z axis; default: ` false ` |
-| ` limits ` | ` object ` | No | The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"): \{"min", "max", "rest"\} each, all optional |
-| ` name ` | ` string ` | No | Its name; default the next Joint\<n\> |
-| ` offset ` | ` number \| string ` | No | An offset along the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` position ` | ` object ` | No | The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") |
-| ` slide_axis ` | ` string ` | No | A slider's axis in the joint's frame; default: ` "z" `; enum: ` ["x", "y", "z"] ` |
-| ` start ` | ` object ` | No | The motions' values where the joint starts, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") (numbers only) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` object ` | Yes | The first origin (the occurrence that moves) |  |
+| ` b ` | ` object ` | Yes | The second origin |  |
+| ` cmd ` | ` "add_joint" ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes | The joint's kind: its free motions | enum: ` ["rigid", "revolute", "slider", "cylindrical", "pin_slot", "planar", "ball"] ` |
+| ` angle ` | ` number \| string ` | No | An angle about the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |  |
+| ` flip ` | ` boolean ` | No | Flips the joint's z axis | default: ` false ` |
+| ` limits ` | ` object ` | No | The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"): \{"min", "max", "rest"\} each, all optional |  |
+| ` name ` | ` string ` | No | Its name; default the next Joint\<n\> |  |
+| ` offset ` | ` number \| string ` | No | An offset along the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` position ` | ` object ` | No | The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") |  |
+| ` slide_axis ` | ` string ` | No | A slider's axis in the joint's frame | default: ` "z" `; enum: ` ["x", "y", "z"] ` |
+| ` start ` | ` object ` | No | The motions' values where the joint starts, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") (numbers only) |  |
 
 
 ### Structure: ` a `

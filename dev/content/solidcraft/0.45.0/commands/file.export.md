@@ -14,21 +14,21 @@
 
 Export bodies, or the whole design, to a file. \`format\` names the format; without it the path's extension does. STL, OBJ and 3MF take \`quality\` (and 3MF \`objects\`); URDF takes \`mesh\_prefix\`, \`effort\` and \`velocity\` and exports the whole assembly; SDF takes \`name\`, \`static\`, \`model\_uris\` and \`quality\` and writes a model folder; design JSON the complete document.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string \| null ` | Yes | The file to write. default: ` null ` |
-| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. Design JSON and URDF export the complete design, so they refuse a list. |
-| ` effort ` | ` number \| null ` | No | URDF only: each joint's effort limit, a positive number. Default: 1000. default: ` null `; format: ` "double" ` |
-| ` format ` | ` string \| null ` | No | The format: stl, stla, obj, step, 3mf, 3mf-tagged, glb, urdf, sdf or json, or a file name whose extension names it. Default: from the path's extension. default: ` null ` |
-| ` images ` | ` boolean \| null ` | No | URDF only: also write each picture shown on the model as a textured visual. Default: false. default: ` null ` |
-| ` lay_on_print_faces ` | ` boolean \| null ` | No | STL and 3MF only: true writes each body with a print face laid on it, as \`file.export\_stl\` has it; refused for the other formats. Default: false. Not read for URDF. default: ` null ` |
-| ` mesh_prefix ` | ` string \| null ` | No | URDF only: put before each mesh file name, such as \`package://robot/meshes/\`. Default: none. default: ` null ` |
-| ` model_uris ` | ` boolean \| null ` | No | SDF only: true names each file as \`model://\<name\>/\<file\>\`. Default: false. default: ` null ` |
-| ` name ` | ` string \| null ` | No | SDF only: the model's name. Default: the folder's name. default: ` null ` |
-| ` objects ` | [` ObjectsParam `](#input-json-schema-type-objectsparam) \| ` null ` | No | What each object in a 3MF file holds. Default: body; \`component\` is refused for the other formats. Not read for URDF. |
-| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the mesh follows curved faces (STL, OBJ, 3MF and GLB). Default: standard. Not read for URDF. |
-| ` static ` | ` boolean \| null ` | No | SDF only: true for scenery Gazebo never moves, false gives the link its mass. Default: true. default: ` null ` |
-| ` velocity ` | ` number \| null ` | No | URDF only: each joint's velocity limit, a positive number. Default: 10. default: ` null `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string \| null ` | Yes | The file to write. | default: ` null ` |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. Design JSON and URDF export the complete design, so they refuse a list. |  |
+| ` effort ` | ` number \| null ` | No | URDF only: each joint's effort limit, a positive number. Default: 1000. | default: ` null `; format: ` "double" ` |
+| ` format ` | ` string \| null ` | No | The format: stl, stla, obj, step, 3mf, 3mf-tagged, glb, urdf, sdf or json, or a file name whose extension names it. Default: from the path's extension. | default: ` null ` |
+| ` images ` | ` boolean \| null ` | No | URDF only: also write each picture shown on the model as a textured visual. Default: false. | default: ` null ` |
+| ` lay_on_print_faces ` | ` boolean \| null ` | No | STL and 3MF only: true writes each body with a print face laid on it, as \`file.export\_stl\` has it; refused for the other formats. Default: false. Not read for URDF. | default: ` null ` |
+| ` mesh_prefix ` | ` string \| null ` | No | URDF only: put before each mesh file name, such as \`package://robot/meshes/\`. Default: none. | default: ` null ` |
+| ` model_uris ` | ` boolean \| null ` | No | SDF only: true names each file as \`model://\<name\>/\<file\>\`. Default: false. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | SDF only: the model's name. Default: the folder's name. | default: ` null ` |
+| ` objects ` | [` ObjectsParam `](#input-json-schema-type-objectsparam) \| ` null ` | No | What each object in a 3MF file holds. Default: body; \`component\` is refused for the other formats. Not read for URDF. |  |
+| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the mesh follows curved faces (STL, OBJ, 3MF and GLB). Default: standard. Not read for URDF. |  |
+| ` static ` | ` boolean \| null ` | No | SDF only: true for scenery Gazebo never moves, false gives the link its mass. Default: true. | default: ` null ` |
+| ` velocity ` | ` number \| null ` | No | URDF only: each joint's velocity limit, a positive number. Default: 10. | default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` bodies `
@@ -279,16 +279,16 @@ What \`file.export\` returns: what the export command of the format returns.
 
 What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`file.export\_obj\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design and Glb). |
-| ` path ` | ` string ` | Yes | The file written. |
-| ` files ` | ` array ` of (` string `) | No | OBJ only: every file written, the material library first and the mesh file last. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
-| ` skipped ` | ` array ` of (` string `) | No | Bodies that could not be meshed and were skipped in the export (#18780). |
-| ` warnings ` | ` array ` of (` string `) | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. | minimum: ` 0 `; format: ` "uint" ` |
+| ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design and Glb). |  |
+| ` path ` | ` string ` | Yes | The file written. |  |
+| ` files ` | ` array ` of (` string `) | No | OBJ only: every file written, the material library first and the mesh file last. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` print_faces ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |  |
+| ` skipped ` | ` array ` of (` string `) | No | Bodies that could not be meshed and were skipped in the export (#18780). |  |
+| ` warnings ` | ` array ` of (` string `) | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |  |
 
 
 #### Output JSON Schema type SdfExportResult
@@ -297,16 +297,16 @@ What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`fil
 
 What \`file.export\_sdf\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. minimum: ` 0 `; format: ` "uint" ` |
-| ` decals ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
-| ` format ` | ` string ` | Yes | Always Sdf. |
-| ` name ` | ` string ` | Yes | The model's name. |
-| ` path ` | ` string ` | Yes | The model folder written. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. | minimum: ` 0 `; format: ` "uint" ` |
+| ` decals ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |  |
+| ` format ` | ` string ` | Yes | Always Sdf. |  |
+| ` name ` | ` string ` | Yes | The model's name. |  |
+| ` path ` | ` string ` | Yes | The model folder written. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 #### Output JSON Schema type UrdfExportResult
@@ -315,15 +315,15 @@ What \`file.export\_sdf\` returns.
 
 What \`file.export\_urdf\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.urdf\` last. |
-| ` format ` | ` string ` | Yes | Always Urdf. |
-| ` joints ` | ` integer ` | Yes | How many joints the robot has. minimum: ` 0 `; format: ` "uint" ` |
-| ` links ` | ` integer ` | Yes | How many links the robot has. minimum: ` 0 `; format: ` "uint" ` |
-| ` path ` | ` string ` | Yes | The \`.urdf\` file written. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.urdf\` last. |  |
+| ` format ` | ` string ` | Yes | Always Urdf. |  |
+| ` joints ` | ` integer ` | Yes | How many joints the robot has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` links ` | ` integer ` | Yes | How many links the robot has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` string ` | Yes | The \`.urdf\` file written. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Exact Output JSON Schema

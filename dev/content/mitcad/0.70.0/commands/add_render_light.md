@@ -20,24 +20,24 @@ Commands \> Render lights
 
 Adds a light of the render settings with the fields given (all optional). Result: id. Its reference: model\_reference \{"command": "add\_render\_light"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_render_light" ` | Yes |  |
-| ` angle ` | ` number ` | No | Sun: the angular diameter of the sun's disc, radians (0: sharp shadows) |
-| ` color ` | ` array ` of (` number `) | No | Its colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` direction ` | ` array ` of (` number `) | No | Where it shines (spot, area, sun), a vector; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` enabled ` | ` boolean ` | No | Off: kept but not lighting; default: ` true ` |
-| ` id ` | ` string ` | No | Its id (the next free light\<n\> when left out) |
-| ` name ` | ` string ` | No | Its name (Light\<n\> when left out) |
-| ` position ` | ` array ` of (` number `) | No | Where the light is, mm (not for sun); minItems: ` 3 `; maxItems: ` 3 ` |
-| ` power ` | ` number ` | No | Point, spot, area: watts; sun: W/m² where it falls straight |
-| ` shape ` | ` string ` | No | Area: a rectangle or a disc; enum: ` ["rectangle", "disc"] ` |
-| ` size ` | ` number ` | No | Point, spot: the ball's diameter (0: hard shadows); area: the rectangle's width or the disc's diameter, mm |
-| ` size_y ` | ` number ` | No | Area: the rectangle's height, mm |
-| ` space ` | ` string ` | No | Where position and direction are given: in the design (world, the default) or relative to the camera, following the view; enum: ` ["world", "camera"] ` |
-| ` spot_angle ` | ` number ` | No | Spot: the cone's full angle, radians |
-| ` spot_blend ` | ` number ` | No | Spot: how softly the cone's edge fades, 0 (sharp) to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` type ` | ` string ` | No | Its kind (point, the default): sets the default power; enum: ` ["point", "spot", "area", "sun"] ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_render_light" ` | Yes |  |  |
+| ` angle ` | ` number ` | No | Sun: the angular diameter of the sun's disc, radians (0: sharp shadows) |  |
+| ` color ` | ` array ` of (` number `) | No | Its colour: sRGB \[r, g, b\], each in \[0, 1\] | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | No | Where it shines (spot, area, sun), a vector | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` enabled ` | ` boolean ` | No | Off: kept but not lighting | default: ` true ` |
+| ` id ` | ` string ` | No | Its id (the next free light\<n\> when left out) |  |
+| ` name ` | ` string ` | No | Its name (Light\<n\> when left out) |  |
+| ` position ` | ` array ` of (` number `) | No | Where the light is, mm (not for sun) | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` power ` | ` number ` | No | Point, spot, area: watts; sun: W/m² where it falls straight |  |
+| ` shape ` | ` string ` | No | Area: a rectangle or a disc | enum: ` ["rectangle", "disc"] ` |
+| ` size ` | ` number ` | No | Point, spot: the ball's diameter (0: hard shadows); area: the rectangle's width or the disc's diameter, mm |  |
+| ` size_y ` | ` number ` | No | Area: the rectangle's height, mm |  |
+| ` space ` | ` string ` | No | Where position and direction are given: in the design (world, the default) or relative to the camera, following the view | enum: ` ["world", "camera"] ` |
+| ` spot_angle ` | ` number ` | No | Spot: the cone's full angle, radians |  |
+| ` spot_blend ` | ` number ` | No | Spot: how softly the cone's edge fades, 0 (sharp) to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` type ` | ` string ` | No | Its kind (point, the default): sets the default power | enum: ` ["point", "spot", "area", "sun"] ` |
 
 
 ### Structure: ` color `

@@ -44,15 +44,15 @@ The checked request from the engine or the current windows from its host.
 
 The geometry of a native window in logical points.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` fullscreen ` | ` boolean ` | Yes |  |
-| ` h ` | ` number ` | Yes | format: ` "float" ` |
-| ` maximised ` | ` boolean ` | Yes |  |
-| ` w ` | ` number ` | Yes | format: ` "float" ` |
-| ` x ` | ` number ` | Yes | format: ` "float" ` |
-| ` y ` | ` number ` | Yes | format: ` "float" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` fullscreen ` | ` boolean ` | Yes |  |  |
+| ` h ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` maximised ` | ` boolean ` | Yes |  |  |
+| ` w ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` x ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` y ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type TabWindowInfo
@@ -61,17 +61,17 @@ The geometry of a native window in logical points.
 
 One window in \`tab.window.list\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` display ` | ` string \| null ` | Yes |  |
-| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` layout ` | ` string ` | Yes | The layout name, or \`custom\` for a layout that is not a preset. |
-| ` level ` | ` string ` | Yes | The window's chrome level. |
-| ` placement ` | [` TabWindowGeometry `](#output-json-schema-type-tabwindowgeometry) \| ` null ` | Yes |  |
-| ` tool_window ` | ` boolean ` | Yes |  |
-| ` views ` | ` array ` of (` integer `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` display ` | ` string \| null ` | Yes |  |  |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` layout ` | ` string ` | Yes | The layout name, or \`custom\` for a layout that is not a preset. |  |
+| ` level ` | ` string ` | Yes | The window's chrome level. |  |
+| ` placement ` | [` TabWindowGeometry `](#output-json-schema-type-tabwindowgeometry) \| ` null ` | Yes |  |  |
+| ` tool_window ` | ` boolean ` | Yes |  |  |
+| ` views ` | ` array ` of (` integer `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type TabWindowListParams
@@ -80,9 +80,9 @@ One window in \`tab.window.list\`.
 
 List the windows of the active design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type TabWindowListResult
@@ -91,10 +91,10 @@ List the windows of the active design.
 
 The windows that currently belong to the active design.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` windows ` | ` array ` of ([` TabWindowInfo `](#output-json-schema-type-tabwindowinfo)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` windows ` | ` array ` of ([` TabWindowInfo `](#output-json-schema-type-tabwindowinfo)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

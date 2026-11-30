@@ -20,11 +20,11 @@ Print plates
 
 Moves a print plate in the order. Its reference: model\_reference \{"command": "move\_print\_plate"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "move_print_plate" ` | Yes |  |
-| ` index ` | ` integer ` | Yes | Its place in the order, from 0; minimum: ` 0 ` |
-| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "move_print_plate" ` | Yes |  |  |
+| ` index ` | ` integer ` | Yes | Its place in the order, from 0 | minimum: ` 0 ` |
+| ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

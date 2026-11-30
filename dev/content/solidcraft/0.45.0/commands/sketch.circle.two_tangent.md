@@ -14,13 +14,13 @@
 
 Draw a circle tangent to two curves, with a radius or a diameter, near a point; the radius is held by a dimension.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | [` CurveIds2 `](#input-json-schema-type-curveids2) | Yes | The two curves, by id: lines, circles or arcs of the sketch. |
-| ` near ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |
-| ` diameter ` | [` Diameter `](#input-json-schema-type-diameter) | No | The diameter in mm, a number; used when there is no \`radius\`. |
-| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The radius: a number in mm or a length expression. Wins over \`diameter\`. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` CurveIds2 `](#input-json-schema-type-curveids2) | Yes | The two curves, by id: lines, circles or arcs of the sketch. |  |
+| ` near ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |  |
+| ` diameter ` | [` Diameter `](#input-json-schema-type-diameter) | No | The diameter in mm, a number; used when there is no \`radius\`. |  |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The radius: a number in mm or a length expression. Wins over \`diameter\`. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` radius `
@@ -234,13 +234,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

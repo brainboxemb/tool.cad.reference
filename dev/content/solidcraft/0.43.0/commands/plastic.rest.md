@@ -14,22 +14,22 @@
 
 Add a rest: a pad standing on a face for another part to rest on, round or rectangular, solid or hollow. It joins the body it stands on. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the pad stands out of the face, at least 0.01 mm. |
-| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point in mm on the face the feature stands on: \[x, y, z\] or \{"x", "y", "z"\}. |
-| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The pad's width at the face: a round rest's diameter. |
-| ` along ` | [` Point3 `](#input-json-schema-type-point3) | No | The direction of a rectangular rest's \`length\`: across \`direction\`, not zero. |
-| ` body ` | ` string \| null ` | No | The body it stands on, by name. Default: the body at \`position\`. default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
-| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` direction ` | [` Point3 `](#input-json-schema-type-point3) | No | The direction the feature stands out of the face, not zero. Default: square out of the face at \`position\`, which must then be planar. |
-| ` draft ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The pad's draft, under 57°: it narrows towards its top by this angle. Default: the body's plastic rule's draft, or none. |
-| ` length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | A rectangular rest's length, along \`along\`. Default: a round rest. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | A hollow rest's wall thickness. Default: a solid rest. |
-| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the pad stands out of the face, at least 0.01 mm. |  |
+| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point in mm on the face the feature stands on: \[x, y, z\] or \{"x", "y", "z"\}. |  |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The pad's width at the face: a round rest's diameter. |  |
+| ` along ` | [` Point3 `](#input-json-schema-type-point3) | No | The direction of a rectangular rest's \`length\`: across \`direction\`, not zero. |  |
+| ` body ` | ` string \| null ` | No | The body it stands on, by name. Default: the body at \`position\`. | default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` direction ` | [` Point3 `](#input-json-schema-type-point3) | No | The direction the feature stands out of the face, not zero. Default: square out of the face at \`position\`, which must then be planar. |  |
+| ` draft ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The pad's draft, under 57°: it narrows towards its top by this angle. Default: the body's plastic rule's draft, or none. |  |
+| ` length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | A rectangular rest's length, along \`along\`. Default: a round rest. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | A hollow rest's wall thickness. Default: a solid rest. |  |
+| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |  |
 
 
 ### Structure: ` body_names `
@@ -344,18 +344,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -391,11 +391,11 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -404,11 +404,11 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
 
 
 ### Exact Output JSON Schema

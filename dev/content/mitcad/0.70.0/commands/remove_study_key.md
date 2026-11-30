@@ -20,13 +20,13 @@ Motion studies and contact sets
 
 Removes a joint motion's key at a step, or every key of the motion. Its reference: model\_reference \{"command": "remove\_study\_key"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "remove_study_key" ` | Yes |  |
-| ` joint ` | ` string ` | Yes | A joint by its uid or name |
-| ` motion ` | ` string ` | Yes | The joint's motion; enum: ` ["tx", "ty", "tz", "rx", "ry", "rz"] ` |
-| ` study ` | ` string ` | Yes | The motion study by its name |
-| ` step ` | ` number ` | No | The step; every key of the motion when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "remove_study_key" ` | Yes |  |  |
+| ` joint ` | ` string ` | Yes | A joint by its uid or name |  |
+| ` motion ` | ` string ` | Yes | The joint's motion | enum: ` ["tx", "ty", "tz", "rx", "ry", "rz"] ` |
+| ` study ` | ` string ` | Yes | The motion study by its name |  |
+| ` step ` | ` number ` | No | The step; every key of the motion when left out |  |
 
 
 ### Upstream examples (not replay-verified)

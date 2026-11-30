@@ -14,9 +14,9 @@
 
 Read a sheet's flat pattern: its size, outline, cut-outs, pockets, bends and perforations, in flat coordinates (mm, in the sheet's flat: the plane its surface is laid out in, where the feature that made the sheet put it, its sketch's plane or the converted face's). Refused while a feature that is not sheet metal (a fillet, a join) has changed the body.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,24 +47,24 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sheet.flat\_pattern\` returns: the sheet's flat pattern in flat coordinates (mm, in the sheet's flat: the plane its surface is laid out in, where the feature that made the sheet put it, its sketch's plane or the converted face's). The \`json\` form of \`sheet.export\_bend\_table\` is this as text.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bend_zones ` | ` array ` of (` array ` of (` number `)) | Yes | Each bend zone's bounding box, \`\[min x, max x, min y, max y\]\` in mm. |
-| ` bends ` | ` array ` of ([` FlatBend `](#output-json-schema-type-flatbend)) | Yes |  |
-| ` body ` | ` string ` | Yes | The sheet metal body. |
-| ` cutout_shapes ` | ` array ` of ([` FlatShape `](#output-json-schema-type-flatshape)) | Yes | The same cut-outs exactly, in the same order. |
-| ` cutouts ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | The cut-outs through the sheet, as points within 0.001 mm. |
-| ` flat_size_mm ` | ` array ` of (` number `) | Yes | The flat pattern's width and height (its bounding box) and its thickness, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` k_factor ` | ` number ` | Yes | The K-factor its bends unfold with. format: ` "double" ` |
-| ` outline ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | The outer contours, one per piece, as points within 0.001 mm. |
-| ` perforations ` | ` array ` of ([` FlatPerforation `](#output-json-schema-type-flatperforation)) | Yes |  |
-| ` pockets ` | ` array ` of ([` FlatPocket `](#output-json-schema-type-flatpocket)) | Yes |  |
-| ` rule ` | ` string ` | Yes | Its sheet metal rule, by name. |
-| ` thickness ` | ` number ` | Yes | The sheet's thickness, in mm. format: ` "double" ` |
-| ` unfolded ` | ` boolean ` | Yes | Whether the sheet is unfolded now. |
-| ` bores ` | ` array ` of ([` FlatBore `](#output-json-schema-type-flatbore)) | No | Left out when there are none. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bend_zones ` | ` array ` of (` array ` of (` number `)) | Yes | Each bend zone's bounding box, \`\[min x, max x, min y, max y\]\` in mm. |  |
+| ` bends ` | ` array ` of ([` FlatBend `](#output-json-schema-type-flatbend)) | Yes |  |  |
+| ` body ` | ` string ` | Yes | The sheet metal body. |  |
+| ` cutout_shapes ` | ` array ` of ([` FlatShape `](#output-json-schema-type-flatshape)) | Yes | The same cut-outs exactly, in the same order. |  |
+| ` cutouts ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | The cut-outs through the sheet, as points within 0.001 mm. |  |
+| ` flat_size_mm ` | ` array ` of (` number `) | Yes | The flat pattern's width and height (its bounding box) and its thickness, in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` k_factor ` | ` number ` | Yes | The K-factor its bends unfold with. | format: ` "double" ` |
+| ` outline ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | The outer contours, one per piece, as points within 0.001 mm. |  |
+| ` perforations ` | ` array ` of ([` FlatPerforation `](#output-json-schema-type-flatperforation)) | Yes |  |  |
+| ` pockets ` | ` array ` of ([` FlatPocket `](#output-json-schema-type-flatpocket)) | Yes |  |  |
+| ` rule ` | ` string ` | Yes | Its sheet metal rule, by name. |  |
+| ` thickness ` | ` number ` | Yes | The sheet's thickness, in mm. | format: ` "double" ` |
+| ` unfolded ` | ` boolean ` | Yes | Whether the sheet is unfolded now. |  |
+| ` bores ` | ` array ` of ([` FlatBore `](#output-json-schema-type-flatbore)) | No | Left out when there are none. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bend_zones `
@@ -127,18 +127,18 @@ Which way a bend folds: up toward the flat's top face (+z), down toward its bott
 
 A bend of the flat pattern.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` allowance ` | ` number ` | Yes | The bend allowance (the bend zone's width in the flat), in mm. format: ` "double" ` |
-| ` angle_deg ` | ` number ` | Yes | The bend angle, in degrees. format: ` "double" ` |
-| ` bend ` | ` integer ` | Yes | The bend's number, from 1. The stretches that cut-outs leave of one bend each have a row, with the same number. minimum: ` 0 `; format: ` "uint" ` |
-| ` direction ` | [` BendDirection `](#output-json-schema-type-benddirection) | Yes |  |
-| ` end ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` included_angle_deg ` | ` number ` | Yes | The angle left between the bend's sides, in degrees: 180 less \`angle\_deg\`. format: ` "double" ` |
-| ` length ` | ` number ` | Yes | The length of this stretch of the bend's centre line, in mm. format: ` "double" ` |
-| ` radius ` | ` number ` | Yes | The inner bend radius, in mm. format: ` "double" ` |
-| ` start ` | ` array ` of (` number `) | Yes | The bend's centre line, from \`start\` to \`end\`. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` allowance ` | ` number ` | Yes | The bend allowance (the bend zone's width in the flat), in mm. | format: ` "double" ` |
+| ` angle_deg ` | ` number ` | Yes | The bend angle, in degrees. | format: ` "double" ` |
+| ` bend ` | ` integer ` | Yes | The bend's number, from 1. The stretches that cut-outs leave of one bend each have a row, with the same number. | minimum: ` 0 `; format: ` "uint" ` |
+| ` direction ` | [` BendDirection `](#output-json-schema-type-benddirection) | Yes |  |  |
+| ` end ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` included_angle_deg ` | ` number ` | Yes | The angle left between the bend's sides, in degrees: 180 less \`angle\_deg\`. | format: ` "double" ` |
+| ` length ` | ` number ` | Yes | The length of this stretch of the bend's centre line, in mm. | format: ` "double" ` |
+| ` radius ` | ` number ` | Yes | The inner bend radius, in mm. | format: ` "double" ` |
+| ` start ` | ` array ` of (` number `) | Yes | The bend's centre line, from \`start\` to \`end\`. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FlatBore
@@ -147,13 +147,13 @@ A bend of the flat pattern.
 
 A hole drilled along a panel into its rim, drilled after cutting and not in the outline.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` axis ` | ` array ` of (` number `) | Yes | Its direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` diameter ` | ` number ` | Yes | Its diameter and length, in mm. format: ` "double" ` |
-| ` length ` | ` number ` | Yes | format: ` "double" ` |
-| ` start ` | ` array ` of (` number `) | Yes | Where it starts, in flat coordinates with z up from the bottom face, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` axis ` | ` array ` of (` number `) | Yes | Its direction, a unit vector. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` diameter ` | ` number ` | Yes | Its diameter and length, in mm. | format: ` "double" ` |
+| ` length ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` start ` | ` array ` of (` number `) | Yes | Where it starts, in flat coordinates with z up from the bottom face, in mm. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FlatCircle
@@ -162,11 +162,11 @@ A hole drilled along a panel into its rim, drilled after cutting and not in the 
 
 A circle's centre and radius, in mm.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` radius ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` center ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` radius ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FlatPerforation
@@ -175,16 +175,16 @@ A circle's centre and radius, in mm.
 
 A perforation field: round holes in the flat pattern, not cut into the solid.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | How many holes the field has. minimum: ` 0 `; format: ` "uint" ` |
-| ` diameter ` | ` number ` | Yes | The holes' diameter, the distance between their centres and how far they stay clear of edges, cut-outs and bends, in mm. format: ` "double" ` |
-| ` feature ` | ` integer ` | Yes | The \`sheet.perforate\` feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` margin ` | ` number ` | Yes | format: ` "double" ` |
-| ` open_area_mm2 ` | ` number ` | Yes | The holes' area together, in mm². format: ` "double" ` |
-| ` pattern ` | [` FlatPerforationPattern `](#output-json-schema-type-flatperforationpattern) | Yes |  |
-| ` pitch ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes | How many holes the field has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` diameter ` | ` number ` | Yes | The holes' diameter, the distance between their centres and how far they stay clear of edges, cut-outs and bends, in mm. | format: ` "double" ` |
+| ` feature ` | ` integer ` | Yes | The \`sheet.perforate\` feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` margin ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` open_area_mm2 ` | ` number ` | Yes | The holes' area together, in mm². | format: ` "double" ` |
+| ` pattern ` | [` FlatPerforationPattern `](#output-json-schema-type-flatperforationpattern) | Yes |  |  |
+| ` pitch ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FlatPerforationPattern
@@ -202,16 +202,16 @@ How a perforation field lays out its holes.
 
 A pocket: material machined to a depth, not through the sheet.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cutout_shapes ` | ` array ` of ([` FlatShape `](#output-json-schema-type-flatshape)) | Yes | The same islands exactly, in the same order. |
-| ` cutouts ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Islands inside it that keep their material, as points within 0.001 mm. |
-| ` depth_mm ` | ` number ` | Yes | \`z1\_mm\` less \`z0\_mm\`. format: ` "double" ` |
-| ` outline ` | ` array ` of (` array ` of (` number `)) | Yes | Its outer contour, as points within 0.001 mm. |
-| ` side ` | [` PocketSide `](#output-json-schema-type-pocketside) | Yes |  |
-| ` z0_mm ` | ` number ` | Yes | The pocket's bottom and top, measured from the flat's bottom face, in mm. format: ` "double" ` |
-| ` z1_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cutout_shapes ` | ` array ` of ([` FlatShape `](#output-json-schema-type-flatshape)) | Yes | The same islands exactly, in the same order. |  |
+| ` cutouts ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Islands inside it that keep their material, as points within 0.001 mm. |  |
+| ` depth_mm ` | ` number ` | Yes | \`z1\_mm\` less \`z0\_mm\`. | format: ` "double" ` |
+| ` outline ` | ` array ` of (` array ` of (` number `)) | Yes | Its outer contour, as points within 0.001 mm. |  |
+| ` side ` | [` PocketSide `](#output-json-schema-type-pocketside) | Yes |  |  |
+| ` z0_mm ` | ` number ` | Yes | The pocket's bottom and top, measured from the flat's bottom face, in mm. | format: ` "double" ` |
+| ` z1_mm ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type FlatSegment

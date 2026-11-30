@@ -14,11 +14,11 @@
 
 Make an exploded view: occurrences moved apart, shown with \`explode.show\`. The design keeps its placements. One undo step. With \`moves\`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly's centre by \`scale\` times its offset.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` moves ` | ` array ` of (` object `) | No | The moves, instead of the automatic view (at most 10 000): each an \`occurrence\` (by id or name, or a component's name for its first occurrence) and its \`translate\`, in mm, as \[x, y, z\] or \{x, y, z\}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: ` 10000 ` |
-| ` name ` | ` string \| null ` | No | The view's name. Default: "Exploded View" and the first number no view's name has. default: ` null ` |
-| ` scale ` | ` number ` | No | For the automatic view: how far each occurrence is pushed away from the assembly's centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when \`moves\` is given. minimum: ` -100 `; maximum: ` 100 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` moves ` | ` array ` of (` object `) | No | The moves, instead of the automatic view (at most 10 000): each an \`occurrence\` (by id or name, or a component's name for its first occurrence) and its \`translate\`, in mm, as \[x, y, z\] or \{x, y, z\}, less than 1e7 in length. An occurrence named twice is moved by the last. | maxItems: ` 10000 ` |
+| ` name ` | ` string \| null ` | No | The view's name. Default: "Exploded View" and the first number no view's name has. | default: ` null ` |
+| ` scale ` | ` number ` | No | For the automatic view: how far each occurrence is pushed away from the assembly's centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when \`moves\` is given. | minimum: ` -100 `; maximum: ` 100 ` |
 
 
 ### Structure: ` moves `
@@ -126,13 +126,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`explode.create\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` moves ` | ` array ` of ([` ExplodeMoveInfo `](#output-json-schema-type-explodemoveinfo)) | Yes |  |
-| ` name ` | ` string ` | Yes |  |
-| ` view ` | ` integer ` | Yes | The new view's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` moves ` | ` array ` of ([` ExplodeMoveInfo `](#output-json-schema-type-explodemoveinfo)) | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` view ` | ` integer ` | Yes | The new view's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` moves `
@@ -151,11 +151,11 @@ What \`explode.create\` returns.
 
 One move of an exploded view.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` translate ` | ` array ` of (` number `) | Yes | How far it moves, in mm (world). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` translate ` | ` array ` of (` number `) | Yes | How far it moves, in mm (world). | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

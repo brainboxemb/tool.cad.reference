@@ -20,19 +20,19 @@ Sketch commands
 
 A circle. Its reference: model\_reference \{"command": "sketch.circle"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.circle" ` | Yes |  |
-| ` mode ` | ` string ` | Yes | center (center, radius), two\_point (a, b: a diameter), three\_point (a, b, c), two\_tangent (lines \[2\], radius, near), three\_tangent (lines \[3\]); enum: ` ["center", "two_point", "three_point", "two_tangent", "three_tangent"] ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` a ` | ` string ` \| ` array ` of (` number \| string `) | No | A point it passes; an existing point is held on it: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` b ` | ` string ` \| ` array ` of (` number \| string `) | No | A point it passes: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` c ` | ` string ` \| ` array ` of (` number \| string `) | No | A point it passes: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: the centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` construction ` | ` boolean ` | No | A construction circle; default: ` false ` |
-| ` lines ` | ` array ` of (` string `) | No | The lines it touches (c\<n\>) |
-| ` near ` | ` array ` of (` number `) | No | two\_tangent: which of the solutions: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` radius ` | ` number ` | No | The radius, mm (a number: dimension it afterwards) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.circle" ` | Yes |  |  |
+| ` mode ` | ` string ` | Yes | center (center, radius), two\_point (a, b: a diameter), three\_point (a, b, c), two\_tangent (lines \[2\], radius, near), three\_tangent (lines \[3\]) | enum: ` ["center", "two_point", "three_point", "two_tangent", "three_tangent"] ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` a ` | ` string ` \| ` array ` of (` number \| string `) | No | A point it passes; an existing point is held on it: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` b ` | ` string ` \| ` array ` of (` number \| string `) | No | A point it passes: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` c ` | ` string ` \| ` array ` of (` number \| string `) | No | A point it passes: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: the centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` construction ` | ` boolean ` | No | A construction circle | default: ` false ` |
+| ` lines ` | ` array ` of (` string `) | No | The lines it touches (c\<n\>) |  |
+| ` near ` | ` array ` of (` number `) | No | two\_tangent: which of the solutions: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` radius ` | ` number ` | No | The radius, mm (a number: dimension it afterwards) |  |
 
 
 ### Structure: ` a `

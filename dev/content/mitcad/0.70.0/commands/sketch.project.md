@@ -20,16 +20,16 @@ Sketch commands
 
 Projects edges, faces, vertices or another sketch's geometry into the sketch as fixed reference entities. Its reference: model\_reference \{"command": "sketch.project"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.project" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` body ` | ` string ` | No | The body of a topological source (F2.b0) |
-| ` context ` | ` string ` | No | Where the active component is seen |
-| ` linked ` | ` boolean ` | No | Follows its source when the model changes; default: ` false ` |
-| ` occurrence ` | ` string ` | No | Another component's geometry: the occurrence path that shows it |
-| ` section ` | ` boolean ` | No | Where the sketch's plane cuts the source instead; default: ` false ` |
-| ` source ` | ` string \| object ` | No | An edge, face or vertex name of a body before the sketch, \{"sketch": "F1", "curve": "c4"\}, \{"sketch": "F1", "point": "p3"\}, \{"sketch": "F1"\} or \{"feature": "F5"\}; left out only for a whole body's section |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.project" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` body ` | ` string ` | No | The body of a topological source (F2.b0) |  |
+| ` context ` | ` string ` | No | Where the active component is seen |  |
+| ` linked ` | ` boolean ` | No | Follows its source when the model changes | default: ` false ` |
+| ` occurrence ` | ` string ` | No | Another component's geometry: the occurrence path that shows it |  |
+| ` section ` | ` boolean ` | No | Where the sketch's plane cuts the source instead | default: ` false ` |
+| ` source ` | ` string \| object ` | No | An edge, face or vertex name of a body before the sketch, \{"sketch": "F1", "curve": "c4"\}, \{"sketch": "F1", "point": "p3"\}, \{"sketch": "F1"\} or \{"feature": "F5"\}; left out only for a whole body's section |  |
 
 
 ### Upstream examples (not replay-verified)

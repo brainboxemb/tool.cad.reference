@@ -14,12 +14,12 @@
 
 Intersect the sketch plane with model bodies, faces, edges and other sketches' curves, and bring the section curves (or points) into the active sketch as linked reference geometry. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |
-| ` projection_link ` | ` boolean ` | No | Keep the geometry linked to its source (true), or make it normal sketch geometry at once (false: the reply's \`link\` is then null). Default: true. |
-| ` ref ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | The same as \`refs\`, used only when \`refs\` is not given. |
-| ` refs ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | What to intersect with the sketch plane: one reference or a list (\`\{body\}\`, \`\{face\}\`, \`\{edge\}\` or \`\{sketch, curve\}\` are the forms that make sense here). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |  |
+| ` projection_link ` | ` boolean ` | No | Keep the geometry linked to its source (true), or make it normal sketch geometry at once (false: the reply's \`link\` is then null). Default: true. |  |
+| ` ref ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | The same as \`refs\`, used only when \`refs\` is not given. |  |
+| ` refs ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | What to intersect with the sketch plane: one reference or a list (\`\{body\}\`, \`\{face\}\`, \`\{edge\}\` or \`\{sketch, curve\}\` are the forms that make sense here). |  |
 
 
 ### Referenced types
@@ -310,13 +310,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` links ` | ` array ` of ([` ProjectedLink `](#output-json-schema-type-projectedlink)) | Yes | One entry for each reference that added something, in order. |
-| ` already_projected ` | ` array ` of (` string `) | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` links ` | ` array ` of ([` ProjectedLink `](#output-json-schema-type-projectedlink)) | Yes | One entry for each reference that added something, in order. |  |
+| ` already_projected ` | ` array ` of (` string `) | No | What was left out because the sketch shows it already (\`sketch.project\` only). |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` already_projected `
@@ -339,12 +339,12 @@ What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
 One link a projection made, and what it brought into the sketch.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
-| ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |
-| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |  |
+| ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |  |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

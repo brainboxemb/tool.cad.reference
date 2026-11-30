@@ -14,12 +14,12 @@
 
 The links a link command works on, in the sketch being edited or the one named. Give \`link\`, \`links\` or \`entities\` (any of them together).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |
-| ` link ` | ` string \| null ` | No | One link, by id. default: ` null ` |
-| ` links ` | [` IdList `](#input-json-schema-type-idlist) | No | Links, by id. |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |  |
+| ` link ` | ` string \| null ` | No | One link, by id. | default: ` null ` |
+| ` links ` | [` IdList `](#input-json-schema-type-idlist) | No | Links, by id. |  |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited. |  |
 
 
 ### Structure: ` sketch `
@@ -107,12 +107,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.resume\_link\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` resumed ` | ` array ` of (` string `) | Yes | The links resumed. |
-| ` warnings ` | ` array ` of (` string `) | Yes | What reading them where their sources are now reported. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` resumed ` | ` array ` of (` string `) | Yes | The links resumed. |  |
+| ` warnings ` | ` array ` of (` string `) | Yes | What reading them where their sources are now reported. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

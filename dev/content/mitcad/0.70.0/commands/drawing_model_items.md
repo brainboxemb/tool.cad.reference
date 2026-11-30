@@ -20,14 +20,14 @@ The model's items in drawing views
 
 The given views of a sheet (all its views when none are) retrieve the sketch dimensions and the model's annotations they see square on; true switches each on, false leaves it. One undo step. Its reference: model\_reference \{"command": "drawing\_model\_items"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "drawing_model_items" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` model_annotations ` | ` boolean ` | No | The model's annotations; default: ` true ` |
-| ` sheet ` | ` integer ` | No | The sheet, from 0 (default 0); minimum: ` 0 ` |
-| ` sketch_dimensions ` | ` boolean ` | No | Sketch dimensions; default: ` true ` |
-| ` views ` | ` array ` of (` integer `) | No | The views by their ids; all the sheet's when left out |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "drawing_model_items" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` model_annotations ` | ` boolean ` | No | The model's annotations | default: ` true ` |
+| ` sheet ` | ` integer ` | No | The sheet, from 0 (default 0) | minimum: ` 0 ` |
+| ` sketch_dimensions ` | ` boolean ` | No | Sketch dimensions | default: ` true ` |
+| ` views ` | ` array ` of (` integer `) | No | The views by their ids; all the sheet's when left out |  |
 
 
 ### Structure: ` views `

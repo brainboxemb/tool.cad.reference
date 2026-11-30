@@ -20,13 +20,13 @@ Commands · headless MCP
 
 Adds a dimension, driving or driven. Result: made. Its reference: model\_reference \{"command": "sketch3d.add\_dimension"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.add_dimension" ` | Yes |  |
-| ` dimension ` | ` object ` | Yes | What it measures, as in the definition without id and value |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` driven ` | ` boolean ` | No | Only measures (takes no value); default: ` false ` |
-| ` value ` | ` number \| string ` | No | Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.add_dimension" ` | Yes |  |  |
+| ` dimension ` | ` object ` | Yes | What it measures, as in the definition without id and value |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` driven ` | ` boolean ` | No | Only measures (takes no value) | default: ` false ` |
+| ` value ` | ` number \| string ` | No | Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Structure: ` dimension `

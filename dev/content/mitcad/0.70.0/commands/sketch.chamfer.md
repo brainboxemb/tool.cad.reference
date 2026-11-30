@@ -20,15 +20,15 @@ Sketch commands
 
 A line across a corner with its distance (and distance or angle) dimensions. Its reference: model\_reference \{"command": "sketch.chamfer"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | ` string ` | Yes | A line of the corner (c\<n\>) |
-| ` b ` | ` string ` | Yes | The other line |
-| ` cmd ` | ` "sketch.chamfer" ` | Yes |  |
-| ` distance ` | ` number \| string ` | Yes | The distance along a: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` angle ` | ` number \| string ` | No | Instead of distance2: the angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` distance2 ` | ` number \| string ` | No | The distance along b: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | A line of the corner (c\<n\>) |  |
+| ` b ` | ` string ` | Yes | The other line |  |
+| ` cmd ` | ` "sketch.chamfer" ` | Yes |  |  |
+| ` distance ` | ` number \| string ` | Yes | The distance along a: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` angle ` | ` number \| string ` | No | Instead of distance2: the angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` distance2 ` | ` number \| string ` | No | The distance along b: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Upstream examples (not replay-verified)

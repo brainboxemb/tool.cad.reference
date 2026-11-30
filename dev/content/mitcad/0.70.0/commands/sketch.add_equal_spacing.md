@@ -20,18 +20,18 @@ Equal spacing in sketches
 
 Holds anchors equally spaced, with a common spacing dimension when asked. Its reference: model\_reference \{"command": "sketch.add\_equal\_spacing"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` anchors ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |
-| ` cmd ` | ` "sketch.add_equal_spacing" ` | Yes |  |
-| ` mode ` | ` string ` | Yes | What the intervals measure; enum: ` ["horizontal", "vertical", "along", "point_to_point"] ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` dimension ` | ` boolean ` | No | A common spacing dimension; default: ` false ` |
-| ` direction ` | ` string ` | No | along: the line (c\<n\>) |
-| ` driven ` | ` boolean ` | No | The dimension only measures; default: ` false ` |
-| ` keep_order ` | ` boolean ` | No | Keep the anchors' order; default: ` false ` |
-| ` spacing ` | ` number \| string ` | No | Its value (driving): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` text ` | ` array ` of (` number `) | No | Where its value is shown: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` anchors ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |  |
+| ` cmd ` | ` "sketch.add_equal_spacing" ` | Yes |  |  |
+| ` mode ` | ` string ` | Yes | What the intervals measure | enum: ` ["horizontal", "vertical", "along", "point_to_point"] ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` dimension ` | ` boolean ` | No | A common spacing dimension | default: ` false ` |
+| ` direction ` | ` string ` | No | along: the line (c\<n\>) |  |
+| ` driven ` | ` boolean ` | No | The dimension only measures | default: ` false ` |
+| ` keep_order ` | ` boolean ` | No | Keep the anchors' order | default: ` false ` |
+| ` spacing ` | ` number \| string ` | No | Its value (driving): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` text ` | ` array ` of (` number `) | No | Where its value is shown: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` anchors `

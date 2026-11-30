@@ -20,14 +20,14 @@ Design properties
 
 Sets the design's summary; a field left out keeps its value, an empty text removes it. Result: changed, summary. Its reference: model\_reference \{"command": "set\_design\_summary"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_design_summary" ` | Yes |  |
-| ` author ` | ` string ` | No | Its author |
-| ` comments ` | ` string ` | No | Its comments |
-| ` keywords ` | ` string ` | No | Its keywords |
-| ` subject ` | ` string ` | No | Its subject |
-| ` title ` | ` string ` | No | Its title |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_design_summary" ` | Yes |  |  |
+| ` author ` | ` string ` | No | Its author |  |
+| ` comments ` | ` string ` | No | Its comments |  |
+| ` keywords ` | ` string ` | No | Its keywords |  |
+| ` subject ` | ` string ` | No | Its subject |  |
+| ` title ` | ` string ` | No | Its title |  |
 
 
 ### Upstream examples (not replay-verified)

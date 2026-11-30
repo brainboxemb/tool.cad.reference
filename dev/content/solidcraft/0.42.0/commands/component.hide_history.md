@@ -14,9 +14,9 @@
 
 Keep a component's features in the design but out of the History bar (\`component.hide\_history\`), or put them back (\`component.show\_history\`). A component inside one that is hidden is left out of the bar too; the design itself never is, and its features always show.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |  |
 
 
 ### Referenced types
@@ -64,11 +64,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What both commands return: the component they changed and how its history sits now.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` history_hidden ` | ` boolean ` | Yes | Whether its features are left out of the History bar now. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` history_hidden ` | ` boolean ` | Yes | Whether its features are left out of the History bar now. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

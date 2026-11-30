@@ -20,9 +20,9 @@ Commands \> Undo, revisions and the saved state
 
 Redoes the last undone step. Result: label (null when there was none). Its reference: model\_reference \{"command": "redo"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "redo" ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "redo" ` | Yes |  |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,12 +20,12 @@ Motion studies and contact sets
 
 Adds a motion study: joints' motions keyed at steps. Result: name. Its reference: model\_reference \{"command": "add\_motion\_study"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_motion_study" ` | Yes |  |
-| ` keys ` | ` array ` of (` object `) | No | Its keys; default: ` [] ` |
-| ` name ` | ` string ` | No | Its name, unique; default Study\<n\> |
-| ` steps ` | ` integer ` | No | Its number of steps; default the standard count; minimum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_motion_study" ` | Yes |  |  |
+| ` keys ` | ` array ` of (` object `) | No | Its keys | default: ` [] ` |
+| ` name ` | ` string ` | No | Its name, unique; default Study\<n\> |  |
+| ` steps ` | ` integer ` | No | Its number of steps; default the standard count | minimum: ` 1 ` |
 
 
 ### Structure: ` keys `

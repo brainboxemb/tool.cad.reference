@@ -30,10 +30,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` kinds ` | ` array ` of ([` PanelSpec `](#output-json-schema-type-panelspec)) | Yes |  |
-| ` state ` | [` LayoutReply `](#output-json-schema-type-layoutreply) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kinds ` | ` array ` of ([` PanelSpec `](#output-json-schema-type-panelspec)) | Yes |  |  |
+| ` state ` | [` LayoutReply `](#output-json-schema-type-layoutreply) | Yes |  |  |
 
 
 ### Structure: ` kinds `
@@ -60,11 +60,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` width ` | ` number ` | Yes | format: ` "float" ` |
-| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` width ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |  |
 
 
 #### Output JSON Schema type DockReturn
@@ -73,20 +73,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Native return destinations never recursively contain another native host.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collapsed ` | ` boolean ` | Yes |  |
-| ` column ` | ` string \| null ` | Yes | default: ` null ` |
-| ` column_index ` | ` integer ` | Yes | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
-| ` column_width ` | ` number \| null ` | Yes | default: ` null `; format: ` "float" ` |
-| ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` join ` | [` ReturnTab `](#output-json-schema-type-returntab) \| ` null ` | Yes | Restore a former tab group when it still occupies the recorded dock. Missing/reparented groups use the nonrecursive dock fallback above. default: ` null ` |
-| ` section ` | ` string \| null ` | Yes | default: ` null ` |
-| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` weight ` | ` number ` | Yes | default: ` 1.0 `; format: ` "float" ` |
-| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
-| ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` preferred_extent ` | ` number \| null ` | No | format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collapsed ` | ` boolean ` | Yes |  |  |
+| ` column ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` column_index ` | ` integer ` | Yes |  | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
+| ` column_width ` | ` number \| null ` | Yes |  | default: ` null `; format: ` "float" ` |
+| ` index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` join ` | [` ReturnTab `](#output-json-schema-type-returntab) \| ` null ` | Yes | Restore a former tab group when it still occupies the recorded dock. Missing/reparented groups use the nonrecursive dock fallback above. | default: ` null ` |
+| ` section ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` weight ` | ` number ` | Yes |  | default: ` 1.0 `; format: ` "float" ` |
+| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |  |
+| ` extent_priority ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` preferred_extent ` | ` number \| null ` | No |  | format: ` "float" ` |
 
 
 #### Output JSON Schema type EdgeRule
@@ -102,11 +102,11 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` icon ` | ` string ` | Yes |  |
-| ` id ` | ` string ` | Yes |  |
-| ` label_key ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` icon ` | ` string ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` label_key ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type HostCapabilities
@@ -115,11 +115,11 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max_native_hosts ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` native_windows ` | ` boolean ` | Yes |  |
-| ` persistence ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max_native_hosts ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` native_windows ` | ` boolean ` | Yes |  |  |
+| ` persistence ` | ` boolean ` | Yes |  |  |
 
 
 #### Output JSON Schema type HostEffect
@@ -158,10 +158,10 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` focused ` | ` string \| null ` | Yes |  |
-| ` peek ` | ` string \| null ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` focused ` | ` string \| null ` | Yes |  |  |
+| ` peek ` | ` string \| null ` | Yes |  |  |
 
 
 #### Output JSON Schema type Layout
@@ -170,13 +170,13 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` columns ` | ` array ` of ([` Column `](#output-json-schema-type-column)) | Yes | Outer-to-inner within each side, including retained dormant identities. default: ` [] ` |
-| ` instances ` | ` array ` of ([` PanelInstance `](#output-json-schema-type-panelinstance)) | Yes |  |
-| ` sections ` | ` array ` of ([` Section `](#output-json-schema-type-section)) | Yes | Stable order, outermost first within each logical dock edge. |
-| ` version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` workspace ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` columns ` | ` array ` of ([` Column `](#output-json-schema-type-column)) | Yes | Outer-to-inner within each side, including retained dormant identities. | default: ` [] ` |
+| ` instances ` | ` array ` of ([` PanelInstance `](#output-json-schema-type-panelinstance)) | Yes |  |  |
+| ` sections ` | ` array ` of ([` Section `](#output-json-schema-type-section)) | Yes | Stable order, outermost first within each logical dock edge. |  |
+| ` version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` workspace ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type LayoutReply
@@ -185,15 +185,15 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` api_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` availability ` | ` object ` | Yes |  |
-| ` capabilities ` | [` HostCapabilities `](#output-json-schema-type-hostcapabilities) | Yes |  |
-| ` effects ` | ` array ` of ([` HostEffect `](#output-json-schema-type-hosteffect)) | Yes |  |
-| ` interaction ` | [` InteractionState `](#output-json-schema-type-interactionstate) | Yes |  |
-| ` layout ` | [` Layout `](#output-json-schema-type-layout) | Yes |  |
-| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` api_version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` availability ` | ` object ` | Yes |  |  |
+| ` capabilities ` | [` HostCapabilities `](#output-json-schema-type-hostcapabilities) | Yes |  |  |
+| ` effects ` | ` array ` of ([` HostEffect `](#output-json-schema-type-hosteffect)) | Yes |  |  |
+| ` interaction ` | [` InteractionState `](#output-json-schema-type-interactionstate) | Yes |  |  |
+| ` layout ` | [` Layout `](#output-json-schema-type-layout) | Yes |  |  |
+| ` revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 #### Output JSON Schema type PanelFeatures
@@ -202,14 +202,14 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` closable ` | ` boolean ` | Yes |  |
-| ` collapsible ` | ` boolean ` | Yes |  |
-| ` hot_closable ` | ` boolean ` | Yes | default: ` false ` |
-| ` multi_instance ` | ` boolean ` | Yes |  |
-| ` popout ` | ` boolean ` | Yes |  |
-| ` tabbable ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` closable ` | ` boolean ` | Yes |  |  |
+| ` collapsible ` | ` boolean ` | Yes |  |  |
+| ` hot_closable ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` multi_instance ` | ` boolean ` | Yes |  |  |
+| ` popout ` | ` boolean ` | Yes |  |  |
+| ` tabbable ` | ` boolean ` | Yes |  |  |
 
 
 #### Output JSON Schema type PanelInstance
@@ -218,12 +218,12 @@ enum: ` ["none", "pin_outer"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` kind ` | ` string ` | Yes |  |
-| ` memory ` | [` PlacementMemory `](#output-json-schema-type-placementmemory) | Yes |  |
-| ` requested_open ` | ` boolean ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes |  |  |
+| ` memory ` | [` PlacementMemory `](#output-json-schema-type-placementmemory) | Yes |  |  |
+| ` requested_open ` | ` boolean ` | Yes |  |  |
 
 
 #### Output JSON Schema type PanelSpec
@@ -232,23 +232,23 @@ enum: ` ["none", "pin_outer"] `
 
 Immutable registration metadata. No callbacks, content state or model references.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` allowed_zones ` | ` array ` of ([` Zone `](#output-json-schema-type-zone)) | Yes | default: ` ["left", "right", "bottom", "floating", "window"] ` |
-| ` default_size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` default_zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
-| ` edge_rule ` | [` EdgeRule `](#output-json-schema-type-edgerule) | Yes |  |
-| ` features ` | [` PanelFeatures `](#output-json-schema-type-panelfeatures) | Yes | default: ` {"closable": true, "collapsible": true, "hot_closable": false, "multi_instance": false, "popout": true, "tabbable": true} ` |
-| ` fixed_bottom_height ` | ` number \| null ` | Yes | A rigid, expanded Bottom row. Other zones retain their ordinary bounds and collapse capability. The declared height must satisfy those bounds. default: ` null `; format: ` "float" ` |
-| ` header_actions ` | ` array ` of ([` HeaderActionSpec `](#output-json-schema-type-headeractionspec)) | Yes | default: ` [] ` |
-| ` icon ` | ` string ` | Yes |  |
-| ` kind ` | ` string ` | Yes |  |
-| ` max_size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` min_size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` side_height_policy ` | [` SideHeightPolicy `](#output-json-schema-type-sideheightpolicy) | Yes | default: ` "content" ` |
-| ` surface ` | [` PanelSurface `](#output-json-schema-type-panelsurface) | Yes |  |
-| ` text_heavy ` | ` boolean ` | Yes | default: ` false ` |
-| ` title_key ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` allowed_zones ` | ` array ` of ([` Zone `](#output-json-schema-type-zone)) | Yes |  | default: ` ["left", "right", "bottom", "floating", "window"] ` |
+| ` default_size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` default_zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |  |
+| ` edge_rule ` | [` EdgeRule `](#output-json-schema-type-edgerule) | Yes |  |  |
+| ` features ` | [` PanelFeatures `](#output-json-schema-type-panelfeatures) | Yes |  | default: ` {"closable": true, "collapsible": true, "hot_closable": false, "multi_instance": false, "popout": true, "tabbable": true} ` |
+| ` fixed_bottom_height ` | ` number \| null ` | Yes | A rigid, expanded Bottom row. Other zones retain their ordinary bounds and collapse capability. The declared height must satisfy those bounds. | default: ` null `; format: ` "float" ` |
+| ` header_actions ` | ` array ` of ([` HeaderActionSpec `](#output-json-schema-type-headeractionspec)) | Yes |  | default: ` [] ` |
+| ` icon ` | ` string ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes |  |  |
+| ` max_size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` min_size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` side_height_policy ` | [` SideHeightPolicy `](#output-json-schema-type-sideheightpolicy) | Yes |  | default: ` "content" ` |
+| ` surface ` | [` PanelSurface `](#output-json-schema-type-panelsurface) | Yes |  |  |
+| ` text_heavy ` | ` boolean ` | Yes |  | default: ` false ` |
+| ` title_key ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type PanelSurface
@@ -264,20 +264,20 @@ enum: ` ["follow_zone", "opaque", "translucent"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collapsed ` | ` boolean ` | Yes |  |
-| ` column ` | ` string \| null ` | Yes | default: ` null ` |
-| ` column_index ` | ` integer ` | Yes | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
-| ` column_width ` | ` number \| null ` | Yes | default: ` null `; format: ` "float" ` |
-| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |
-| ` section ` | ` string ` | Yes |  |
-| ` section_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` tab_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` weight ` | ` number ` | Yes | default: ` 1.0 `; format: ` "float" ` |
-| ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` preferred_extent ` | ` number \| null ` | No | format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collapsed ` | ` boolean ` | Yes |  |  |
+| ` column ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` column_index ` | ` integer ` | Yes |  | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
+| ` column_width ` | ` number \| null ` | Yes |  | default: ` null `; format: ` "float" ` |
+| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |  |
+| ` section ` | ` string ` | Yes |  |  |
+| ` section_index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` tab_index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` weight ` | ` number ` | Yes |  | default: ` 1.0 `; format: ` "float" ` |
+| ` extent_priority ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` preferred_extent ` | ` number \| null ` | No |  | format: ` "float" ` |
 
 
 #### Output JSON Schema type Point
@@ -286,10 +286,10 @@ enum: ` ["follow_zone", "opaque", "translucent"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` x ` | ` number ` | Yes | format: ` "float" ` |
-| ` y ` | ` number ` | Yes | format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` x ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` y ` | ` number ` | Yes |  | format: ` "float" ` |
 
 
 #### Output JSON Schema type ReturnTab
@@ -298,10 +298,10 @@ enum: ` ["follow_zone", "opaque", "translucent"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` section ` | ` string ` | Yes |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` section ` | ` string ` | Yes |  |  |
 
 
 #### Output JSON Schema type Section
@@ -310,18 +310,18 @@ enum: ` ["follow_zone", "opaque", "translucent"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string ` | Yes |  |
-| ` collapsed ` | ` boolean ` | Yes |  |
-| ` column ` | ` string \| null ` | Yes | default: ` null ` |
-| ` id ` | ` string ` | Yes |  |
-| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |
-| ` size ` | [` Size `](#output-json-schema-type-size) | Yes | Desired outer dimensions; overflow resolution never modifies these. |
-| ` tabs ` | ` array ` of (` string `) | Yes |  |
-| ` weight ` | ` number ` | Yes | Saved expansion proportion. Collapse and transient allocation retain it. default: ` 1.0 `; format: ` "float" ` |
-| ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` preferred_extent ` | ` number \| null ` | No | Explicit dock stack-axis request, independent of surplus proportions. format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string ` | Yes |  |  |
+| ` collapsed ` | ` boolean ` | Yes |  |  |
+| ` column ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` id ` | ` string ` | Yes |  |  |
+| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |  |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes | Desired outer dimensions; overflow resolution never modifies these. |  |
+| ` tabs ` | ` array ` of (` string `) | Yes |  |  |
+| ` weight ` | ` number ` | Yes | Saved expansion proportion. Collapse and transient allocation retain it. | default: ` 1.0 `; format: ` "float" ` |
+| ` extent_priority ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` preferred_extent ` | ` number \| null ` | No | Explicit dock stack-axis request, independent of surplus proportions. | format: ` "float" ` |
 
 
 #### Output JSON Schema type SectionLocation
@@ -355,10 +355,10 @@ enum: ` ["content", "fill"] `
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` number ` | Yes | format: ` "float" ` |
-| ` width ` | ` number ` | Yes | format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` width ` | ` number ` | Yes |  | format: ` "float" ` |
 
 
 #### Output JSON Schema type Zone

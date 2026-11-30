@@ -14,10 +14,10 @@
 
 Move timeline features (sketches too) into a component. Their ids, names and timeline order stay, the geometry stays where it is in the world, and the bodies they made move with them. Nothing changes when the move would break a feature, while the timeline is rolled back, or for a component placed more than once.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` features ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | Yes | The features to move, by id or name. |
-| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | Yes | The features to move, by id or name. |  |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |  |
 
 
 ### Structure: ` component `
@@ -88,12 +88,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.move\_features\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved with them. |
-| ` component ` | ` integer ` | Yes | The component they went to. minimum: ` 0 `; format: ` "uint64" ` |
-| ` moved ` | ` array ` of (` string `) | Yes | The names of the features that moved. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved with them. |  |
+| ` component ` | ` integer ` | Yes | The component they went to. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` moved ` | ` array ` of (` string `) | Yes | The names of the features that moved. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `

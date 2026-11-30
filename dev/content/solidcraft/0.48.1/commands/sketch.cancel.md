@@ -14,9 +14,9 @@ Cancel Sketch
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` restore_marker ` | ` boolean ` | No | Restore the temporary editor marker (default true). False transfers it directly to another editor without rebuilding the intermediate timeline. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` restore_marker ` | ` boolean ` | No | Restore the temporary editor marker (default true). False transfers it directly to another editor without rebuilding the intermediate timeline. |  |
 
 
 ### Exact Input JSON Schema
@@ -53,12 +53,12 @@ The one Cancel command reports the active receiver's existing reply, without con
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` removed ` | ` boolean ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` removed ` | ` boolean ` | Yes |  |  |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
 
 
 #### Output JSON Schema type Cancelled
@@ -67,14 +67,14 @@ The one Cancel command reports the active receiver's existing reply, without con
 
 The sheet Cancel reply names its exact drawing, sheet, view (a view's sketch only) and sketch by encoded ids.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` drawing ` | ` string ` | Yes |  |
-| ` removed ` | ` boolean ` | Yes |  |
-| ` sheet ` | ` string ` | Yes |  |
-| ` sketch ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` view ` | ` string \| null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` removed ` | ` boolean ` | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` view ` | ` string \| null ` | No |  |  |
 
 
 ### Exact Output JSON Schema

@@ -20,10 +20,10 @@ Commands \> Timeline and parameters
 
 Recomputes the design. Result: notices (when an older design's drawings were pinned to what they show); with all, changed (whether it made the undo step Recompute All). Its reference: model\_reference \{"command": "recompute"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "recompute" ` | Yes |  |
-| ` all ` | ` boolean ` | No | Every feature evaluated again from the start, without cached or stored results |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "recompute" ` | Yes |  |  |
+| ` all ` | ` boolean ` | No | Every feature evaluated again from the start, without cached or stored results |  |
 
 
 ### Upstream examples (not replay-verified)

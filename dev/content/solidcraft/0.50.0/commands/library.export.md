@@ -14,14 +14,14 @@
 
 Write the looks assigned in this design and its own physical materials to a library file. The design is never changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | Where to write it: a \`.json\` file. |
-| ` format ` | ` string ` | No | The file format. \`solidcraft-library/1\` refuses a design whose looks or materials have PBR or physical cards, before writing anything. default: ` "solidcraft-library/2" `; enum: ` ["solidcraft-library/2", "solidcraft-library/1"] ` |
-| ` id ` | ` string ` | No | The library's id, which qualifies each entry's id: lowercase letters, digits, \`.\`, \`\_\` and \`-\`, starting with a letter, at most 64. default: ` "user.local" ` |
-| ` name ` | ` string ` | No | The library's name: 1 to 128 bytes, without surrounding spaces or control characters. default: ` "My library" ` |
-| ` overwrite ` | ` boolean ` | No | Replace the file if it exists. Without it, an existing file is refused and left as it is. default: ` false ` |
-| ` provenance ` | ` object ` | No | Where the entries come from, saved with each entry. default: ` {"license": "LicenseRef-User-Provided"} ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | Where to write it: a \`.json\` file. |  |
+| ` format ` | ` string ` | No | The file format. \`solidcraft-library/1\` refuses a design whose looks or materials have PBR or physical cards, before writing anything. | default: ` "solidcraft-library/2" `; enum: ` ["solidcraft-library/2", "solidcraft-library/1"] ` |
+| ` id ` | ` string ` | No | The library's id, which qualifies each entry's id: lowercase letters, digits, \`.\`, \`\_\` and \`-\`, starting with a letter, at most 64. | default: ` "user.local" ` |
+| ` name ` | ` string ` | No | The library's name: 1 to 128 bytes, without surrounding spaces or control characters. | default: ` "My library" ` |
+| ` overwrite ` | ` boolean ` | No | Replace the file if it exists. Without it, an existing file is refused and left as it is. | default: ` false ` |
+| ` provenance ` | ` object ` | No | Where the entries come from, saved with each entry. | default: ` {"license": "LicenseRef-User-Provided"} ` |
 
 
 ### Structure: ` provenance `
@@ -106,14 +106,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`library.export\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` catalog ` | ` object ` | Yes | The library as written. |
-| ` entries ` | ` integer ` | Yes | How many entries it holds. minimum: ` 0 `; format: ` "uint" ` |
-| ` path ` | ` string ` | Yes | The file written. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. | minimum: ` 0 `; format: ` "uint" ` |
+| ` catalog ` | ` object ` | Yes | The library as written. |  |
+| ` entries ` | ` integer ` | Yes | How many entries it holds. | minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` string ` | Yes | The file written. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` catalog `

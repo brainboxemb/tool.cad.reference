@@ -33,9 +33,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the two framing commands answer: nothing, because the window frames its own view and has nothing to report back. A call with a key either command doesn't read is refused by the command itself, so no reply carries \`param\_warnings\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

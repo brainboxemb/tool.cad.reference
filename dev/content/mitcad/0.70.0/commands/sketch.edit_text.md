@@ -20,32 +20,32 @@ Sketch commands
 
 Changes a text; the fields left out stay. Its reference: model\_reference \{"command": "sketch.edit\_text"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.edit_text" ` | Yes |  |
-| ` id ` | ` string ` | Yes | The text (t\<n\>) |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` align ` | ` string ` | No | Horizontal alignment; enum: ` ["left", "center", "right"] ` |
-| ` angle ` | ` number ` | No | Its angle, radians |
-| ` at ` | ` array ` of (` number `) | No | Where it starts: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` bold ` | ` boolean ` | No |  |
-| ` cap_height ` | ` boolean ` | No |  |
-| ` flip_x ` | ` boolean ` | No |  |
-| ` flip_y ` | ` boolean ` | No |  |
-| ` font ` | ` string ` | No | An installed font's family |
-| ` font_file ` | ` string ` | No | A font file's path; "" leaves the file for font |
-| ` height ` | ` number ` | No | Its height, mm |
-| ` ink_top ` | ` boolean ` | No |  |
-| ` italic ` | ` boolean ` | No |  |
-| ` line_spacing ` | ` number ` | No | Line spacing |
-| ` no_kerning ` | ` boolean ` | No |  |
-| ` path ` | ` object ` | No | Along a curve: \{"curve", "above", "fit"\} |
-| ` pen_align ` | ` boolean ` | No |  |
-| ` spacing ` | ` number ` | No | Extra letter spacing |
-| ` text ` | ` string ` | No | Its new text |
-| ` valign ` | ` string ` | No | Vertical alignment; enum: ` ["baseline", "bottom", "middle", "top"] ` |
-| ` value ` | ` number \| string ` | No | A text parameter or expression to follow; "" stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` wrap ` | ` boolean ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.edit_text" ` | Yes |  |  |
+| ` id ` | ` string ` | Yes | The text (t\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` align ` | ` string ` | No | Horizontal alignment | enum: ` ["left", "center", "right"] ` |
+| ` angle ` | ` number ` | No | Its angle, radians |  |
+| ` at ` | ` array ` of (` number `) | No | Where it starts: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` bold ` | ` boolean ` | No |  |  |
+| ` cap_height ` | ` boolean ` | No |  |  |
+| ` flip_x ` | ` boolean ` | No |  |  |
+| ` flip_y ` | ` boolean ` | No |  |  |
+| ` font ` | ` string ` | No | An installed font's family |  |
+| ` font_file ` | ` string ` | No | A font file's path; "" leaves the file for font |  |
+| ` height ` | ` number ` | No | Its height, mm |  |
+| ` ink_top ` | ` boolean ` | No |  |  |
+| ` italic ` | ` boolean ` | No |  |  |
+| ` line_spacing ` | ` number ` | No | Line spacing |  |
+| ` no_kerning ` | ` boolean ` | No |  |  |
+| ` path ` | ` object ` | No | Along a curve: \{"curve", "above", "fit"\} |  |
+| ` pen_align ` | ` boolean ` | No |  |  |
+| ` spacing ` | ` number ` | No | Extra letter spacing |  |
+| ` text ` | ` string ` | No | Its new text |  |
+| ` valign ` | ` string ` | No | Vertical alignment | enum: ` ["baseline", "bottom", "middle", "top"] ` |
+| ` value ` | ` number \| string ` | No | A text parameter or expression to follow; "" stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` wrap ` | ` boolean ` | No |  |  |
 
 
 ### Structure: ` at `

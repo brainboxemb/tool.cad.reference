@@ -20,10 +20,10 @@ Image references
 
 Deletes an image reference. Its reference: model\_reference \{"command": "delete\_image\_reference"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_image_reference" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The image reference by its name (Image1); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_image_reference" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The image reference by its name (Image1) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

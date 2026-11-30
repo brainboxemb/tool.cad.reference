@@ -14,31 +14,31 @@
 
 Lay structural members along the lines of a frame sketch and between pairs of points: one body per line or pair, from its start to its end, its cross-section square to it. The section is a built-in \`profile\` or the profiles of a \`profile\_sketch\`, one of them. Each member keeps its name when other lines or pairs are added or deleted. Returns the feature and the bodies it made.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point that sits on each line. Default: origin. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | How far the profile turns about the line, a number of degrees or an expression. Default: 0, which puts its y as near world up as the line allows (a vertical member's x along world X). |
-| ` body_name ` | [` MemberName `](#input-json-schema-type-membername) \| ` null ` | No | What the members are named after, then numbered: \`Rail\`, \`Rail (2)\`… Default: the standard size's name (\`RSC 203x89\`), the profile's description (\`Rect Tube 40x40x3\`), or the profile sketch's name. |
-| ` coped ` | ` boolean \| null ` | No | Every butt joint cut to the other tube's real shape (its outline, radii kept, hole filled): butts, ends on a tube's middle, crossings, overlaps and fitted ends. Mitres stay mitres; not under \`none\`. Default: false. default: ` null ` |
-| ` corner ` | [` CornerParam `](#input-json-schema-type-cornerparam) \| ` null ` | No | How two members ending at one point are cut: \`none\` (ends square to their lines), \`mitre\`, \`butt\` or \`auto\` (each corner by its angle). Default: none. An older script's \`coped\_butt\` reads as \`butt\` with \`coped\`. |
-| ` corners ` | [` CornersParam `](#input-json-schema-type-cornersparam) \| ` null ` | No | Corners finished their own way, each named by its members' (2 to 1000) line or pair ids. |
-| ` exact_regions ` | ` boolean \| null ` | No | With \`profile\_sketch\`: each index or point pick in \`profiles\` is exactly the region it names, where it would otherwise take the whole drawn profile a face's projected outline cuts into regions. Default: false. Not used with \`profile\`. default: ` null ` |
-| ` fit_ends ` | ` boolean \| null ` | No | Free ends are fitted to the tubes of earlier Frame Members. Default: false. default: ` null ` |
-| ` flip ` | ` boolean \| null ` | No | With a butt: the other member runs through. Default: false. default: ` null ` |
-| ` gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The weld gap left at every welded end (0 to 1000 mm, a length or an expression): each mitre plane moves half of it back along its member, a butting end stops this far off the member it meets, and every fitted or coped end, a crossing's pieces' included, stands this far off; through members keep their length, and tubes notched where they overlap take none. A corner's own \`gap\` takes precedence. Default: 0. |
-| ` groups ` | [` MemberGroups `](#input-json-schema-type-membergroups) \| ` null ` | No | Independently placed groups sharing the profile. Multi-group frames currently need sketch lines with corner none and no corner overrides, point pairs or finishing options. |
-| ` lines ` | [` LineIds `](#input-json-schema-type-lineids) \| ` null ` | No | The lines to lay members along, by curve id, one member each. Default: every straight line drawn in the sketch that isn't construction, projected or otherwise linked, or of no length. |
-| ` locate ` | ` array \| null ` | No | The profile point that sits on each line, \[x, y\] in mm from the profile's own origin (a bar's or an angle's bottom-left corner, a channel's web back at mid-height, the centre of other profiles). Takes precedence over \`anchor\`; the member stays attached at that point when the profile's size changes. default: ` null `; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` mirror ` | ` boolean \| null ` | No | The profile mirrored across its y axis, before it turns. Default: false. default: ` null ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
-| ` names ` | [` MemberNames `](#input-json-schema-type-membernames) \| ` null ` | No | Names to keep, by line id, as Edit Feature keeps them. A line not listed gets a name from \`body\_name\`. |
-| ` next_pair ` | [` NextPair `](#input-json-schema-type-nextpair) \| ` null ` | No | The number the next new pair's id takes, which Edit Feature gives back so that a removed pair's id is never given again. Default: one past the highest id given. |
-| ` pairs ` | [` MemberPairs `](#input-json-schema-type-memberpairs) \| ` null ` | No | Members between two points, one each, after the lines' members; each point is found again whenever the design changes, so the member follows it. Give it, \`sketch\` or both. |
-| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, which every feature records; each an existing body or \`\*\`. Members are new bodies, whatever this lists. |
-| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | No | The section as a built-in profile. Give it or \`profile\_sketch\`, not both. |
-| ` profile_sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The section as a sketch: its profiles, in the sketch's own x and y around its origin. It can't be the frame sketch. Give it or \`profile\`, not both. |
-| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | With \`profile\_sketch\`: which of its profiles are the section, as \`solid.extrude\` takes them. Default: its material, nested loops alternating, so two circles make a tube. Not used with \`profile\`. |
-| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The frame sketch, 2D or 3D, by id or name. Give it, \`pairs\` or both. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point that sits on each line. Default: origin. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | How far the profile turns about the line, a number of degrees or an expression. Default: 0, which puts its y as near world up as the line allows (a vertical member's x along world X). |  |
+| ` body_name ` | [` MemberName `](#input-json-schema-type-membername) \| ` null ` | No | What the members are named after, then numbered: \`Rail\`, \`Rail (2)\`… Default: the standard size's name (\`RSC 203x89\`), the profile's description (\`Rect Tube 40x40x3\`), or the profile sketch's name. |  |
+| ` coped ` | ` boolean \| null ` | No | Every butt joint cut to the other tube's real shape (its outline, radii kept, hole filled): butts, ends on a tube's middle, crossings, overlaps and fitted ends. Mitres stay mitres; not under \`none\`. Default: false. | default: ` null ` |
+| ` corner ` | [` CornerParam `](#input-json-schema-type-cornerparam) \| ` null ` | No | How two members ending at one point are cut: \`none\` (ends square to their lines), \`mitre\`, \`butt\` or \`auto\` (each corner by its angle). Default: none. An older script's \`coped\_butt\` reads as \`butt\` with \`coped\`. |  |
+| ` corners ` | [` CornersParam `](#input-json-schema-type-cornersparam) \| ` null ` | No | Corners finished their own way, each named by its members' (2 to 1000) line or pair ids. |  |
+| ` exact_regions ` | ` boolean \| null ` | No | With \`profile\_sketch\`: each index or point pick in \`profiles\` is exactly the region it names, where it would otherwise take the whole drawn profile a face's projected outline cuts into regions. Default: false. Not used with \`profile\`. | default: ` null ` |
+| ` fit_ends ` | ` boolean \| null ` | No | Free ends are fitted to the tubes of earlier Frame Members. Default: false. | default: ` null ` |
+| ` flip ` | ` boolean \| null ` | No | With a butt: the other member runs through. Default: false. | default: ` null ` |
+| ` gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The weld gap left at every welded end (0 to 1000 mm, a length or an expression): each mitre plane moves half of it back along its member, a butting end stops this far off the member it meets, and every fitted or coped end, a crossing's pieces' included, stands this far off; through members keep their length, and tubes notched where they overlap take none. A corner's own \`gap\` takes precedence. Default: 0. |  |
+| ` groups ` | [` MemberGroups `](#input-json-schema-type-membergroups) \| ` null ` | No | Independently placed groups sharing the profile. Multi-group frames currently need sketch lines with corner none and no corner overrides, point pairs or finishing options. |  |
+| ` lines ` | [` LineIds `](#input-json-schema-type-lineids) \| ` null ` | No | The lines to lay members along, by curve id, one member each. Default: every straight line drawn in the sketch that isn't construction, projected or otherwise linked, or of no length. |  |
+| ` locate ` | ` array \| null ` | No | The profile point that sits on each line, \[x, y\] in mm from the profile's own origin (a bar's or an angle's bottom-left corner, a channel's web back at mid-height, the centre of other profiles). Takes precedence over \`anchor\`; the member stays attached at that point when the profile's size changes. | default: ` null `; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` mirror ` | ` boolean \| null ` | No | The profile mirrored across its y axis, before it turns. Default: false. | default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` names ` | [` MemberNames `](#input-json-schema-type-membernames) \| ` null ` | No | Names to keep, by line id, as Edit Feature keeps them. A line not listed gets a name from \`body\_name\`. |  |
+| ` next_pair ` | [` NextPair `](#input-json-schema-type-nextpair) \| ` null ` | No | The number the next new pair's id takes, which Edit Feature gives back so that a removed pair's id is never given again. Default: one past the highest id given. |  |
+| ` pairs ` | [` MemberPairs `](#input-json-schema-type-memberpairs) \| ` null ` | No | Members between two points, one each, after the lines' members; each point is found again whenever the design changes, so the member follows it. Give it, \`sketch\` or both. |  |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, which every feature records; each an existing body or \`\*\`. Members are new bodies, whatever this lists. |  |
+| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | No | The section as a built-in profile. Give it or \`profile\_sketch\`, not both. |  |
+| ` profile_sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The section as a sketch: its profiles, in the sketch's own x and y around its origin. It can't be the frame sketch. Give it or \`profile\`, not both. |  |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | With \`profile\_sketch\`: which of its profiles are the section, as \`solid.extrude\` takes them. Default: its material, nested loops alternating, so two circles make a tube. Not used with \`profile\`. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The frame sketch, 2D or 3D, by id or name. Give it, \`pairs\` or both. |  |
 
 
 ### Structure: ` anchor `
@@ -202,14 +202,14 @@ Curve ids of the frame sketch's lines, each once. minItems: ` 1 `; maxItems: ` 1
 
 One group's explicit lines and independent placement, in the feature's shared section.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` lines ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The frame sketch's line ids, each once; a group must list its lines. |
-| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point on each line. Default: origin. |
-| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The profile's rotation about each line. Default: zero. |
-| ` body_name ` | [` MemberName `](#input-json-schema-type-membername) \| ` null ` | No | The base name of this group's members. Default: the profile's description. |
-| ` locate ` | ` null ` \| ` array ` of (` number `) | No | The profile point on each line, \[x, y\] in mm from the profile's own origin. Takes precedence over \`anchor\`. default: ` null ` |
-| ` mirror ` | ` boolean \| null ` | No | Mirror the section before turning it. Default: false. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` lines ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The frame sketch's line ids, each once; a group must list its lines. |  |
+| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point on each line. Default: origin. |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The profile's rotation about each line. Default: zero. |  |
+| ` body_name ` | [` MemberName `](#input-json-schema-type-membername) \| ` null ` | No | The base name of this group's members. Default: the profile's description. |  |
+| ` locate ` | ` null ` \| ` array ` of (` number `) | No | The profile point on each line, \[x, y\] in mm from the profile's own origin. Takes precedence over \`anchor\`. | default: ` null ` |
+| ` mirror ` | ` boolean \| null ` | No | Mirror the section before turning it. Default: false. | default: ` null ` |
 
 
 #### Input JSON Schema type MemberGroups
@@ -240,11 +240,11 @@ Names to keep, by line id. A name is text that isn't blank, at most 128 characte
 
 One member between two points: from \`a\` to \`b\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | Where the member starts: a vertex, a sketch point (a 3D sketch node as \`wire:index\`), a construction point, a snap point or the origin. Not a fixed point. |
-| ` b ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | Where it ends, somewhere else; a point as \`a\` is. |
-| ` id ` | ` string \| null ` | No | The pair's id (\`pair\<N\>\`, below \`next\_pair\`) as the feature has it, which Edit Feature gives back for each pair it keeps. Default: the next free one. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | Where the member starts: a vertex, a sketch point (a 3D sketch node as \`wire:index\`), a construction point, a snap point or the origin. Not a fixed point. |  |
+| ` b ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | Where it ends, somewhere else; a point as \`a\` is. |  |
+| ` id ` | ` string \| null ` | No | The pair's id (\`pair\<N\>\`, below \`next\_pair\`) as the feature has it, which Edit Feature gives back for each pair it keeps. Default: the next free one. | default: ` null ` |
 
 
 #### Input JSON Schema type MemberPairs
@@ -2253,19 +2253,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What a feature command returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
-| ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
-| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` bodies `
@@ -2301,12 +2301,12 @@ What a feature command returns.
 
 Something a feature's result tells the user without stopping them, with an action to take.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
-| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
-| ` message ` | ` string ` | Yes | The text to show. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type NoticeAction
@@ -2315,12 +2315,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 A command a notice offers to run.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | The command's id. |
-| ` label ` | ` string ` | Yes | The action's label. |
-| ` params ` | ` not specified ` | Yes | Its parameters. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

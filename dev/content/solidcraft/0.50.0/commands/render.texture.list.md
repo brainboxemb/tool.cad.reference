@@ -30,11 +30,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` encoded_bytes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` resources ` | ` array ` of ([` ResourceInfo `](#output-json-schema-type-resourceinfo)) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` encoded_bytes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` resources ` | ` array ` of ([` ResourceInfo `](#output-json-schema-type-resourceinfo)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` resources `
@@ -49,14 +49,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` dimensions ` | ` array ` of (` integer `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` encoded_bytes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` provenance ` | ` any ` | Yes |  |
-| ` sha256 ` | ` string ` | Yes |  |
-| ` users ` | ` array ` of (` string `) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dimensions ` | ` array ` of (` integer `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` encoded_bytes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` provenance ` | ` any ` | Yes |  |  |
+| ` sha256 ` | ` string ` | Yes |  |  |
+| ` users ` | ` array ` of (` string `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

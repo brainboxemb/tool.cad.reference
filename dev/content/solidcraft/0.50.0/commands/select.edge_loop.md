@@ -14,12 +14,12 @@
 
 Select the closed loop of edges around a face that holds one edge (#18094): the edges of that face's boundary loop, read from the body's exact topology, not from its mesh. \`body\` and \`edge\` name the edge together; without them, the last selected edge. \`face\` says which of the edge's faces gives the loop. Without it, a flat face comes before a curved one (a fillet or a hole's wall), then a face with more than one loop (the edge bounds a pocket, a hole or a boss on it), then the face with the lowest index. The loop follows the face, so a vertex where three or more edges meet does not make the choice ambiguous. A mesh body has no edge loops and is refused. Not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add the loop to the current selection instead of replacing it. Default: false. |
-| ` body ` | ` string \| null ` | No | The name of a body in the design. Given with \`edge\`; default: the body of the last selected edge. |
-| ` edge ` | ` integer \| null ` | No | The index of an edge of that body. Given with \`body\`; default: the last selected edge. minimum: ` 0 `; format: ` "uint" ` |
-| ` face ` | ` integer \| null ` | No | The index of the face whose loop is selected: one of the edge's faces. minimum: ` 0 `; format: ` "uint" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` add ` | ` boolean \| null ` | No | Add the loop to the current selection instead of replacing it. Default: false. |  |
+| ` body ` | ` string \| null ` | No | The name of a body in the design. Given with \`edge\`; default: the body of the last selected edge. |  |
+| ` edge ` | ` integer \| null ` | No | The index of an edge of that body. Given with \`body\`; default: the last selected edge. | minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer \| null ` | No | The index of the face whose loop is selected: one of the edge's faces. | minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Input JSON Schema
@@ -74,13 +74,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`select.edge\_loop\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` edges ` | ` array ` of (` integer `) | Yes | The loop's edges, in the order the loop runs, each once. |
-| ` face ` | ` integer ` | Yes | The face whose loop was selected. minimum: ` 0 `; format: ` "uint" ` |
-| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` edges ` | ` array ` of (` integer `) | Yes | The loop's edges, in the order the loop runs, each once. |  |
+| ` face ` | ` integer ` | Yes | The face whose loop was selected. | minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` edges `

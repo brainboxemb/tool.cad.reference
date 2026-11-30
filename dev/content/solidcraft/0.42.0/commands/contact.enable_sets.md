@@ -14,9 +14,9 @@
 
 Turn contact sets on or off: while on, driving a joint or playing a motion study stops where bodies in one contact set would pass through each other. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean \| null ` | No | Whether contact sets are on. Default: true. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean \| null ` | No | Whether contact sets are on. Default: true. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,11 +47,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`contact.enable\_sets\`, \`contact.enable\_all\` and \`contact.disable\_all\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
-| ` all ` | ` boolean \| null ` | No | From \`contact.enable\_all\`: always true, every occurrence takes part. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes | Whether contact is on. |  |
+| ` all ` | ` boolean \| null ` | No | From \`contact.enable\_all\`: always true, every occurrence takes part. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

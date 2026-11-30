@@ -14,12 +14,12 @@
 
 Split a curve in two or more, at the boundaries around the pick (\`at\`) or at given positions (\`points\`). At a point where the curve ends and another curve meets, the curve gets its own end there and the two are no longer joined. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curve ` | ` string ` | Yes | The curve to break, by id. |
-| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | A point on the piece to split out, in mm. Each side ends at the nearest crossing or point constrained onto the curve. Used when \`points\` is not given. |
-| ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | No | Positions to break at, 1 to 1000, in mm, projected onto the curve; duplicates are merged. When this key is there, \`at\` is not used. maxItems: ` 1000 ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The curve to break, by id. |  |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | A point on the piece to split out, in mm. Each side ends at the nearest crossing or point constrained onto the curve. Used when \`points\` is not given. |  |
+| ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | No | Positions to break at, 1 to 1000, in mm, projected onto the curve; duplicates are merged. When this key is there, \`at\` is not used. | maxItems: ` 1000 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` points `
@@ -164,12 +164,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.break\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The curve's id and its new pieces' ids, in order along it. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The curve's id and its new pieces' ids, in order along it. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` created `
@@ -193,13 +193,13 @@ What \`sketch.break\` returns.
 
 What a command added to its sketch: the ids that the sketch has now and did not before.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
-| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
-| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
-| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |  |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |  |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |  |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |  |
 
 
 ### Exact Output JSON Schema

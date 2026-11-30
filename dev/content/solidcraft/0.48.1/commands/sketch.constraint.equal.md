@@ -14,13 +14,13 @@
 
 Make two curves equal (two lines the same length, two circles or arcs the same radius), or each of a list of curves equal to the first, in one undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | A line, circle or arc, or a model edge. Read when \`curves\` is not given. |
-| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The other line, circle or arc, as \`a\`. Read when \`curves\` is not given. |
-| ` curves ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | 2 to 200 lines, circles or arcs (ids), each made equal to the first. When the key is given (\`null\` too), \`a\` and \`b\` are ignored, and so is \`if\_redundant\`. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only with \`a\` and \`b\`, and when the constraint turns out redundant. default: ` null ` |
-| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | A line, circle or arc, or a model edge. Read when \`curves\` is not given. |  |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The other line, circle or arc, as \`a\`. Read when \`curves\` is not given. |  |
+| ` curves ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | 2 to 200 lines, circles or arcs (ids), each made equal to the first. When the key is given (\`null\` too), \`a\` and \`b\` are ignored, and so is \`if\_redundant\`. |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only with \`a\` and \`b\`, and when the constraint turns out redundant. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` curves `
@@ -255,10 +255,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.constraint.equal\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -273,13 +273,13 @@ What \`sketch.constraint.equal\` returns.
 
 What a command that adds one constraint returns: the constraint, the sketch's solve and, when the sketch already determined the constraint, what determines it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraint ` | ` string ` | Yes | The new constraint's id. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
 
 
 ### Exact Output JSON Schema

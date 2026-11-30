@@ -14,11 +14,11 @@
 
 Include model edges, vertices, and other sketches' curves and points in the active sketch as linked geometry; curves out of the sketch plane are flattened onto it. Takes the references of \`sketch.project\`, and always keeps the link. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |
-| ` ref ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | The same as \`refs\`, used only when \`refs\` is not given. |
-| ` refs ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | What to include: one reference or a list. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |  |
+| ` ref ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | The same as \`refs\`, used only when \`refs\` is not given. |  |
+| ` refs ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | What to include: one reference or a list. |  |
 
 
 ### Referenced types
@@ -305,12 +305,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` links ` | ` array ` of ([` ProjectedLink `](#output-json-schema-type-projectedlink)) | Yes | One entry for each reference that added something, in order. |
-| ` already_projected ` | ` array ` of (` string `) | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` links ` | ` array ` of ([` ProjectedLink `](#output-json-schema-type-projectedlink)) | Yes | One entry for each reference that added something, in order. |  |
+| ` already_projected ` | ` array ` of (` string `) | No | What was left out because the sketch shows it already (\`sketch.project\` only). |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` already_projected `
@@ -333,11 +333,11 @@ What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
 One link a projection made, and what it brought into the sketch.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
-| ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |
-| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |  |
+| ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |  |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |  |
 
 
 ### Exact Output JSON Schema

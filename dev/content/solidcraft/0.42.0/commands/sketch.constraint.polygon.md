@@ -14,10 +14,10 @@
 
 Make a closed chain of lines a regular polygon: the sides equal and every corner on one (construction) circle, which is added.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` lines ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | Yes | The ids of the lines of the closed chain: 3 to 200 of them, each a line whose end points are shared with its neighbours. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` lines ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | Yes | The ids of the lines of the closed chain: 3 to 200 of them, each a line whose end points are shared with its neighbours. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` lines `
@@ -125,12 +125,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the polygon constraint returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The new constraints' ids: equal sides, then the corners on the circle. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The new constraints' ids: equal sides, then the corners on the circle. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

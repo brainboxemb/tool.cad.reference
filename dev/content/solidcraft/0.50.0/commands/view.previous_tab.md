@@ -33,11 +33,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.next\_tab\` and \`view.previous\_tab\` return. The window shows the design tab \`step\` places along the strip, going round at either end; the design is not changed and nothing is added to undo.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` step ` | ` integer ` | Yes | 1: the tab to the right; -1: the tab to the left. minimum: ` -128 `; maximum: ` 127 `; format: ` "int8" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` step ` | ` integer ` | Yes | 1: the tab to the right; -1: the tab to the left. | minimum: ` -128 `; maximum: ` 127 `; format: ` "int8" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

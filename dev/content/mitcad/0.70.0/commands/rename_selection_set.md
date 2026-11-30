@@ -20,11 +20,11 @@ Selection sets
 
 Renames a selection set; a name another set has is refused. Result: name. Its reference: model\_reference \{"command": "rename\_selection\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_selection_set" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The set |
-| ` new_name ` | ` string ` | Yes | Its new name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_selection_set" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The set |  |
+| ` new_name ` | ` string ` | Yes | Its new name |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,18 +20,18 @@ Properties
 
 Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited. Its reference: model\_reference \{"command": "set\_property"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_property" ` | Yes |  |
-| ` key ` | ` string ` | Yes | The key (Mark), without / |
-| ` owner ` | ` string ` | Yes | The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0); minLength: ` 1 ` |
-| ` set ` | ` string ` | Yes | The property set (Identity); case does not matter |
-| ` library ` | ` string ` | No | The profile of Print Printer or Print Process as a library's item: copied in, or the design's copy reused; enum: ` ["base", "user", "project"] ` |
-| ` project ` | ` string ` | No | The project's folder, when the design is in one |
-| ` source ` | ` string ` | No | Where the value came from; default user (never computed); enum: ` ["user", "rvt", "ifc", "ipt", "f3d", "library", "3mf"] ` |
-| ` type ` | ` string ` | No | Its type: text, integer, number, length, area, volume, mass, angle, boolean (yes/no) or date, or an own type's name; left out: the property's, else what the value is |
-| ` unit ` | ` string ` | No | A quantity's unit a number or bare text is in; a number's label |
-| ` value ` | ` number \| string \| boolean ` | No | The value; optional with a type that has a default, or for an existing property: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own ("1.2 m", "500 g") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_property" ` | Yes |  |  |
+| ` key ` | ` string ` | Yes | The key (Mark), without / |  |
+| ` owner ` | ` string ` | Yes | The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0) | minLength: ` 1 ` |
+| ` set ` | ` string ` | Yes | The property set (Identity); case does not matter |  |
+| ` library ` | ` string ` | No | The profile of Print Printer or Print Process as a library's item: copied in, or the design's copy reused | enum: ` ["base", "user", "project"] ` |
+| ` project ` | ` string ` | No | The project's folder, when the design is in one |  |
+| ` source ` | ` string ` | No | Where the value came from; default user (never computed) | enum: ` ["user", "rvt", "ifc", "ipt", "f3d", "library", "3mf"] ` |
+| ` type ` | ` string ` | No | Its type: text, integer, number, length, area, volume, mass, angle, boolean (yes/no) or date, or an own type's name; left out: the property's, else what the value is |  |
+| ` unit ` | ` string ` | No | A quantity's unit a number or bare text is in; a number's label |  |
+| ` value ` | ` number \| string \| boolean ` | No | The value; optional with a type that has a default, or for an existing property: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own ("1.2 m", "500 g") |  |
 
 
 ### Upstream examples (not replay-verified)

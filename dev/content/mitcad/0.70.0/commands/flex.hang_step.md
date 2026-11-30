@@ -20,11 +20,11 @@ Hanging cables
 
 Simulates the hanging item for a time, optionally with a point of it held by the pointer; changes only the session (no undo step). Result: the hanging item (flex, length, segment, at\_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_step"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.hang_step" ` | Yes |  |
-| ` grab ` | ` object ` | No | A point of the chain held by the pointer: where it took the chain and where the pointer is now; left out, it is let go |
-| ` seconds ` | ` number ` | No | The seconds to simulate (1/30 when left out, at most 10); default: ` 0.0333 `; maximum: ` 10 `; exclusiveMinimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.hang_step" ` | Yes |  |  |
+| ` grab ` | ` object ` | No | A point of the chain held by the pointer: where it took the chain and where the pointer is now; left out, it is let go |  |
+| ` seconds ` | ` number ` | No | The seconds to simulate (1/30 when left out, at most 10) | default: ` 0.0333 `; maximum: ` 10 `; exclusiveMinimum: ` 0 ` |
 
 
 ### Structure: ` grab `

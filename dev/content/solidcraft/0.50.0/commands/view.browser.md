@@ -14,9 +14,9 @@
 
 \`view.browser\`: show or hide the Browser tree panel, the design's tree of components, bodies and sketches. A window setting the app keeps: not saved with the design, not an undo step, and it never opens a dialog.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` visible ` | ` boolean ` | No | True shows the Browser tree panel, false hides it; omitted toggles it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` visible ` | ` boolean ` | No | True shows the Browser tree panel, false hides it; omitted toggles it. |  |
 
 
 ### Exact Input JSON Schema
@@ -43,11 +43,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.browser\` returns: the request echoed. The window applies it to the Browser tree panel and the design is not changed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` visible ` | ` boolean \| null ` | No | The requested state; absent when the call asked to toggle it. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` visible ` | ` boolean \| null ` | No | The requested state; absent when the call asked to toggle it. |  |
 
 
 ### Structure: ` param_warnings `

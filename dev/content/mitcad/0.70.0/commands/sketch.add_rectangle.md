@@ -20,13 +20,13 @@ Sketch commands
 
 A dimensioned rectangle: a fixed first corner, horizontal and vertical sides, width and height dimensions. Its reference: model\_reference \{"command": "sketch.add\_rectangle"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.add_rectangle" ` | Yes |  |
-| ` corner ` | ` array ` of (` number `) | Yes | The first corner, a new fixed point: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` height ` | ` number \| string ` | Yes | The height: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` width ` | ` number \| string ` | Yes | The width: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.add_rectangle" ` | Yes |  |  |
+| ` corner ` | ` array ` of (` number `) | Yes | The first corner, a new fixed point: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` height ` | ` number \| string ` | Yes | The height: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` width ` | ` number \| string ` | Yes | The width: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Structure: ` corner `

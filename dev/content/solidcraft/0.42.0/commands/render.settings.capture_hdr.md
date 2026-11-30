@@ -14,16 +14,16 @@
 
 Copy an HDR file's bytes into the design and save a render setup that lights the product with them, in one undo step. The design keeps the bytes, so the setup still renders when the file is gone. No render device is needed.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` path ` | ` string ` | Yes | The HDR file, as \`render.hdr.inspect\` takes it. |
-| ` set ` | ` object ` | Yes | Changes to the setup the HDR is saved into, as \`render.settings.set\` takes them: at most 15 of the setup's fields. The setup they make (a saved one keeps the fields left out) must have a \`job\` with method \`cpu\_raytrace\` or \`gpu\_path\`, without an \`hdr\` or an \`environment\`. |
-| ` assume_linear_srgb ` | ` boolean \| null ` | No | The GPU path tracer only: treat a file that declares no primaries as linear sRGB. Default: false. Refused for the CPU raytracer, even as \`null\`; the CPU raytracer needs primaries the file declares. default: ` null ` |
-| ` expected_sha256 ` | ` string \| null ` | No | The file's SHA-256 as \`render.hdr.inspect\` gave it: 64 lowercase hex digits. A file whose bytes changed since is refused, so the saved setup uses the file the caller checked. Default: no check. default: ` null `; pattern: ` "^[0-9a-f]{64}$" ` |
-| ` intensity ` | ` number ` | No | How bright the environment is, linear: 0 to 64 for the CPU raytracer, 0 to 100 for the GPU path tracer. Default: 1. default: ` 1.0 `; format: ` "double" ` |
-| ` rotation_rad ` | ` number ` | No | The environment's turn about the up axis (radians): at most 1000000 in size. Default: 0. default: ` 0.0 `; format: ` "double" ` |
-| ` samples ` | ` integer \| null ` | No | The CPU raytracer's environment samples: 1, 4, 16 or 64. Default: 16. Refused for the GPU path tracer, even as \`null\`. default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
+| ` path ` | ` string ` | Yes | The HDR file, as \`render.hdr.inspect\` takes it. |  |
+| ` set ` | ` object ` | Yes | Changes to the setup the HDR is saved into, as \`render.settings.set\` takes them: at most 15 of the setup's fields. The setup they make (a saved one keeps the fields left out) must have a \`job\` with method \`cpu\_raytrace\` or \`gpu\_path\`, without an \`hdr\` or an \`environment\`. |  |
+| ` assume_linear_srgb ` | ` boolean \| null ` | No | The GPU path tracer only: treat a file that declares no primaries as linear sRGB. Default: false. Refused for the CPU raytracer, even as \`null\`; the CPU raytracer needs primaries the file declares. | default: ` null ` |
+| ` expected_sha256 ` | ` string \| null ` | No | The file's SHA-256 as \`render.hdr.inspect\` gave it: 64 lowercase hex digits. A file whose bytes changed since is refused, so the saved setup uses the file the caller checked. Default: no check. | default: ` null `; pattern: ` "^[0-9a-f]{64}$" ` |
+| ` intensity ` | ` number ` | No | How bright the environment is, linear: 0 to 64 for the CPU raytracer, 0 to 100 for the GPU path tracer. Default: 1. | default: ` 1.0 `; format: ` "double" ` |
+| ` rotation_rad ` | ` number ` | No | The environment's turn about the up axis (radians): at most 1000000 in size. Default: 0. | default: ` 0.0 `; format: ` "double" ` |
+| ` samples ` | ` integer \| null ` | No | The CPU raytracer's environment samples: 1, 4, 16 or 64. Default: 16. Refused for the GPU path tracer, even as \`null\`. | default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Structure: ` set `
@@ -139,12 +139,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.settings.capture\_hdr\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The render setup. |
-| ` resource ` | [` HdrSourceInfo `](#output-json-schema-type-hdrsourceinfo) | Yes | The HDR the design now keeps. |
-| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it, with its \`hdr\` set. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The render setup. |  |
+| ` resource ` | [` HdrSourceInfo `](#output-json-schema-type-hdrsourceinfo) | Yes | The HDR the design now keeps. |  |
+| ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it, with its \`hdr\` set. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `
@@ -159,13 +159,13 @@ What \`render.settings.capture\_hdr\` returns.
 
 An HDR file as \`render.hdr.inspect\` reads it, and as \`render.settings.capture\_hdr\` saves it.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` encoded_bytes ` | ` integer ` | Yes | The file's size in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` primaries ` | ` array \| null ` | Yes | The colour primaries the file declares (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy); \`null\` when it declares none. minItems: ` 8 `; maxItems: ` 8 ` |
-| ` sha256 ` | ` string ` | Yes | Its SHA-256: 64 lowercase hex digits. |
-| ` width ` | ` integer ` | Yes | Its size in pixels. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` encoded_bytes ` | ` integer ` | Yes | The file's size in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` primaries ` | ` array \| null ` | Yes | The colour primaries the file declares (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy); \`null\` when it declares none. | minItems: ` 8 `; maxItems: ` 8 ` |
+| ` sha256 ` | ` string ` | Yes | Its SHA-256: 64 lowercase hex digits. |  |
+| ` width ` | ` integer ` | Yes | Its size in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

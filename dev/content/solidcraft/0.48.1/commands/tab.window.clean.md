@@ -14,10 +14,10 @@
 
 Show or hide a design window's chrome for presentation.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` on ` | ` boolean \| null ` | No | True enters presentation mode. If omitted, toggle the current mode. |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` on ` | ` boolean \| null ` | No | True enters presentation mode. If omitted, toggle the current mode. |  |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -56,11 +56,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Show or hide a design window's chrome for presentation.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` on ` | ` boolean \| null ` | No | True enters presentation mode. If omitted, toggle the current mode. |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` on ` | ` boolean \| null ` | No | True enters presentation mode. If omitted, toggle the current mode. |  |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

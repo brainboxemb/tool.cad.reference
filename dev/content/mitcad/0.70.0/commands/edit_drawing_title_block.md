@@ -20,12 +20,12 @@ Drawing templates of one's own: sizes, images and the title block
 
 Sets a sheet's title block as the title block editor leaves it: its size, lines, fields and images, kept in the sheet's copy of its template. Its reference: model\_reference \{"command": "edit\_drawing\_title\_block"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_drawing_title_block" ` | Yes |  |
-| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
-| ` title_block ` | ` object ` | Yes | The title block in the frame's lower right corner, mm from its lower left corner (model\_reference \{"section": "Drawing templates of one's own: sizes, images and the title block (mitcad#1625)"\}) |
-| ` sheet ` | ` integer ` | No | The sheet, from 0 (default 0); minimum: ` 0 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_drawing_title_block" ` | Yes |  |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |  |
+| ` title_block ` | ` object ` | Yes | The title block in the frame's lower right corner, mm from its lower left corner (model\_reference \{"section": "Drawing templates of one's own: sizes, images and the title block (mitcad#1625)"\}) |  |
+| ` sheet ` | ` integer ` | No | The sheet, from 0 (default 0) | minimum: ` 0 ` |
 
 
 ### Structure: ` title_block `

@@ -20,13 +20,13 @@ Comments
 
 Pins a comment to the model. Result: id, and attachments (the images' ids) when it has images. Its reference: model\_reference \{"command": "add\_comment"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "add_comment" ` | Yes |  |
-| ` target ` | ` object ` | Yes | What the comment is pinned to: \{"feature"\}, \{"body"\} with face, edge or vertex, \{"sketch"\} with curve, point, constraint or dimension, \{"parameter"\}, \{"at": \[x, y, z\]\} (mm in its component's coordinates) with component, or \{"design": true\} (the whole design, also an empty one); occurrence places a body or a point's component |
-| ` text ` | ` string ` | Yes | The comment |
-| ` attachments ` | ` array ` of (` object `) | No | Images to attach: a picture of the place or of the result; comment\_attachment gives one back |
-| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "add_comment" ` | Yes |  |  |
+| ` target ` | ` object ` | Yes | What the comment is pinned to: \{"feature"\}, \{"body"\} with face, edge or vertex, \{"sketch"\} with curve, point, constraint or dimension, \{"parameter"\}, \{"at": \[x, y, z\]\} (mm in its component's coordinates) with component, or \{"design": true\} (the whole design, also an empty one); occurrence places a body or a point's component |  |
+| ` text ` | ` string ` | Yes | The comment |  |
+| ` attachments ` | ` array ` of (` object `) | No | Images to attach: a picture of the place or of the result; comment\_attachment gives one back |  |
+| ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |  |
 
 
 ### Structure: ` attachments `

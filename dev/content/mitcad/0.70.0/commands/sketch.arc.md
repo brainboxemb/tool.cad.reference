@@ -20,19 +20,19 @@ Sketch commands
 
 An arc, counter-clockwise unless clockwise. Its reference: model\_reference \{"command": "sketch.arc"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.arc" ` | Yes |  |
-| ` mode ` | ` string ` | Yes | three\_point (start, through, end), center (center, start, end, clockwise), tangent (from, end) or normal (from, end, toward); enum: ` ["three_point", "center", "tangent", "normal"] ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` clockwise ` | ` boolean ` | No | center: clockwise; default: ` false ` |
-| ` construction ` | ` boolean ` | No | A construction arc; default: ` false ` |
-| ` end ` | ` string ` \| ` array ` of (` number \| string `) | No | Its end; center mode: the direction of the end, a position \[x, y\] of numbers: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` from ` | ` string ` | No | tangent, normal: the end point of a curve it continues (p\<n\>) |
-| ` start ` | ` string ` \| ` array ` of (` number \| string `) | No | Its start: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` through ` | ` string ` \| ` array ` of (` number \| string `) | No | three\_point: a point it passes; a position makes no point (numbers only), an existing point is held on it: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` toward ` | ` array ` of (` number `) | No | normal: the side the arc leaves to: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.arc" ` | Yes |  |  |
+| ` mode ` | ` string ` | Yes | three\_point (start, through, end), center (center, start, end, clockwise), tangent (from, end) or normal (from, end, toward) | enum: ` ["three_point", "center", "tangent", "normal"] ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: its centre: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` clockwise ` | ` boolean ` | No | center: clockwise | default: ` false ` |
+| ` construction ` | ` boolean ` | No | A construction arc | default: ` false ` |
+| ` end ` | ` string ` \| ` array ` of (` number \| string `) | No | Its end; center mode: the direction of the end, a position \[x, y\] of numbers: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` from ` | ` string ` | No | tangent, normal: the end point of a curve it continues (p\<n\>) |  |
+| ` start ` | ` string ` \| ` array ` of (` number \| string `) | No | Its start: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` through ` | ` string ` \| ` array ` of (` number \| string `) | No | three\_point: a point it passes; a position makes no point (numbers only), an existing point is held on it: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |  |
+| ` toward ` | ` array ` of (` number `) | No | normal: the side the arc leaves to: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` center `

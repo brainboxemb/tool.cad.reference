@@ -20,12 +20,12 @@ Hanging cables
 
 Changes the hanging item's pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at\_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_set"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.hang_set" ` | Yes |  |
-| ` damping ` | ` number ` | No | How strongly the air holds it back, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
-| ` length ` | ` number ` | No | The item's length, mm; exclusiveMinimum: ` 0 ` |
-| ` pins ` | ` array ` of (` string `) | No | The nodes pinned; the others are let go |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.hang_set" ` | Yes |  |  |
+| ` damping ` | ` number ` | No | How strongly the air holds it back, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` length ` | ` number ` | No | The item's length, mm | exclusiveMinimum: ` 0 ` |
+| ` pins ` | ` array ` of (` string `) | No | The nodes pinned; the others are let go |  |
 
 
 ### Structure: ` pins `

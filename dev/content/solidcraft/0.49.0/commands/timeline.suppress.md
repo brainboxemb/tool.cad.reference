@@ -14,12 +14,12 @@
 
 Suppress features (and the joints of the folders given), or bring them back, as one undo step. A suppressed feature is skipped when the design is built. Give at least one of \`feature\`, \`features\` and \`groups\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) \| ` null ` | No | One feature, by id or name. \`null\` is read as absent. |
-| ` features ` | [` FeatureSelection `](#input-json-schema-type-featureselection) \| ` null ` | No | Features, by id or name: one, or a list. \`null\` is read as absent. |
-| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Timeline folders, by id: every feature and joint in them and in their nested folders. With no \`feature\` or \`features\`, only those. \`null\` is refused. |
-| ` suppressed ` | ` boolean \| null ` | No | True to suppress, false to bring back. Default: toggle: all of them are suppressed unless all already are, then all are brought back. \`null\` is read as absent. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) \| ` null ` | No | One feature, by id or name. \`null\` is read as absent. |  |
+| ` features ` | [` FeatureSelection `](#input-json-schema-type-featureselection) \| ` null ` | No | Features, by id or name: one, or a list. \`null\` is read as absent. |  |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Timeline folders, by id: every feature and joint in them and in their nested folders. With no \`feature\` or \`features\`, only those. \`null\` is refused. |  |
+| ` suppressed ` | ` boolean \| null ` | No | True to suppress, false to bring back. Default: toggle: all of them are suppressed unless all already are, then all are brought back. \`null\` is read as absent. |  |
 
 
 ### Structure: ` feature `
@@ -163,10 +163,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.suppress\` returns: one feature given alone is named by \`feature\`; folders add \`joints\` and \`groups\`.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

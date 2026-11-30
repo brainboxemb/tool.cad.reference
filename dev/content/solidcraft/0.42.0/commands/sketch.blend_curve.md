@@ -14,12 +14,12 @@
 
 Join the end points of two curves with a blend curve: a tangent spline (g1), or one Bézier that also matches the curves' curvature and more (g2 to g4).
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` a ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | The end point of the first curve, by id (\`l1.end\`). |
-| ` b ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | The end point of the second curve, by id (\`a2.start\`); not the same place as \`a\`. |
-| ` continuity ` | [` BlendContinuity `](#input-json-schema-type-blendcontinuity) \| ` null ` | No | g1 (the default), g2, g3 or g4. |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | The end point of the first curve, by id (\`l1.end\`). |  |
+| ` b ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | The end point of the second curve, by id (\`a2.start\`); not the same place as \`a\`. |  |
+| ` continuity ` | [` BlendContinuity `](#input-json-schema-type-blendcontinuity) \| ` null ` | No | g1 (the default), g2, g3 or g4. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` continuity `
@@ -254,13 +254,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

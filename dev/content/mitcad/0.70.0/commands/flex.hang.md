@@ -20,12 +20,12 @@ Hanging cables
 
 Lets a Flex item hang toward the design's direction of gravity: a session that changes nothing in the design until flex.hang\_lock. Refused without a direction of gravity, or for an item without a route. Result: the hanging item (flex, length, segment, at\_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "flex.hang" ` | Yes |  |
-| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` damping ` | ` number ` | No | How strongly the air holds it back, 0 to 1 (0.5 when left out); minimum: ` 0 `; maximum: ` 1 ` |
-| ` pins ` | ` array ` of (` string `) | No | The nodes that stay where they are; left out: both ends and every node attached to a face, an edge, a point or a port |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "flex.hang" ` | Yes |  |  |
+| ` flex ` | ` string ` | Yes | The Flex item (the feature's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` damping ` | ` number ` | No | How strongly the air holds it back, 0 to 1 (0.5 when left out) | minimum: ` 0 `; maximum: ` 1 ` |
+| ` pins ` | ` array ` of (` string `) | No | The nodes that stay where they are; left out: both ends and every node attached to a face, an edge, a point or a port |  |
 
 
 ### Structure: ` pins `

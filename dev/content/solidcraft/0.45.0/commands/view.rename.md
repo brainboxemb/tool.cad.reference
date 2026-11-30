@@ -14,10 +14,10 @@
 
 Rename a named view. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other view may have it. |
-| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to rename, by name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other view may have it. |  |
+| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to rename, by name. |  |
 
 
 ### Referenced types
@@ -78,10 +78,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.rename\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` view ` | ` string ` | Yes | The view's name now, without surrounding spaces. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | ` string ` | Yes | The view's name now, without surrounding spaces. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

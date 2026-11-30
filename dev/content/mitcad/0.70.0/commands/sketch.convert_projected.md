@@ -20,12 +20,12 @@ Sketch commands
 
 Makes projected curves and points ordinary free sketch geometry; of profiles, the projected curves of their boundaries and the face's edges that bound them. Its reference: model\_reference \{"command": "sketch.convert\_projected"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.convert_projected" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` entities ` | ` array ` of (` string `) | No | The curves and points (c\<n\>, p\<n\>) |
-| ` profiles ` | ` array ` of (` string `) | No | Region keys of the sketch's profiles (r\{...\}) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.convert_projected" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` entities ` | ` array ` of (` string `) | No | The curves and points (c\<n\>, p\<n\>) |  |
+| ` profiles ` | ` array ` of (` string `) | No | Region keys of the sketch's profiles (r\{...\}) |  |
 
 
 ### Structure: ` entities `

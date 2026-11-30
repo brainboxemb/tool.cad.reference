@@ -20,11 +20,11 @@ Commands \> Timeline and parameters
 
 Renames a timeline group. Its reference: model\_reference \{"command": "rename\_group"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_group" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The timeline group by its name; minLength: ` 1 ` |
-| ` new_name ` | ` string ` | Yes | Its new name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_group" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The timeline group by its name | minLength: ` 1 ` |
+| ` new_name ` | ` string ` | Yes | Its new name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

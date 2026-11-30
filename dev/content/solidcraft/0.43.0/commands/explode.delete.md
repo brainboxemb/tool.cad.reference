@@ -14,9 +14,9 @@
 
 Delete an exploded view. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` view ` | [` ViewRef `](#input-json-schema-type-viewref) | Yes | The view to delete, by id (a number) or name. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | [` ViewRef `](#input-json-schema-type-viewref) | Yes | The view to delete, by id (a number) or name. |  |
 
 
 ### Referenced types
@@ -64,10 +64,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`explode.delete\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` deleted ` | ` string ` | Yes | The deleted view's name. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` string ` | Yes | The deleted view's name. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

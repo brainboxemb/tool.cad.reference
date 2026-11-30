@@ -14,9 +14,9 @@
 
 Choose whether a sketch created on a face projects that face's edges into it at once, or toggle the choice. A setting the session keeps: not an undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` value ` | ` boolean \| null ` | No | True to project, false not to. Default: the opposite of what it is now. Anything but true or false is read as left out. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` value ` | ` boolean \| null ` | No | True to project, false not to. Default: the opposite of what it is now. Anything but true or false is read as left out. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -47,12 +47,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.auto\_project\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` auto_project ` | ` boolean ` | Yes | Whether a sketch created on a face projects its edges now. |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` auto_project ` | ` boolean ` | Yes | Whether a sketch created on a face projects its edges now. |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

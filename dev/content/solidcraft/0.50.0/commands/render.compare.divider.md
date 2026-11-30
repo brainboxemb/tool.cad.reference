@@ -14,9 +14,9 @@ Move Render Comparison Divider
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95. format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95. | format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -44,10 +44,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95. format: ` "double" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95. | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

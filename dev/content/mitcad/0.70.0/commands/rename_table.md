@@ -20,11 +20,11 @@ Tables
 
 Renames a table; the expressions that use it follow. Its reference: model\_reference \{"command": "rename\_table"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "rename_table" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The table |
-| ` new_name ` | ` string ` | Yes | Its new name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "rename_table" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The table |  |
+| ` new_name ` | ` string ` | Yes | Its new name |  |
 
 
 ### Upstream examples (not replay-verified)

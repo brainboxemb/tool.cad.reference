@@ -14,9 +14,9 @@
 
 Read an HDR file and check it: its size in pixels, its byte count, its SHA-256 and the colour primaries it declares. Nothing is saved, and the design doesn't change.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The HDR file, in a folder the session may read: 1 to 4096 bytes, without control characters. At most 16 MiB. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The HDR file, in a folder the session may read: 1 to 4096 bytes, without control characters. At most 16 MiB. |  |
 
 
 ### Exact Input JSON Schema
@@ -46,14 +46,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.hdr.inspect\` returns: the file's \[\`HdrSourceInfo\`\] at the top level.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` encoded_bytes ` | ` integer ` | Yes | The file's size in bytes. minimum: ` 0 `; format: ` "uint64" ` |
-| ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` primaries ` | ` array \| null ` | Yes | The colour primaries the file declares (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy); \`null\` when it declares none. minItems: ` 8 `; maxItems: ` 8 ` |
-| ` sha256 ` | ` string ` | Yes | Its SHA-256: 64 lowercase hex digits. |
-| ` width ` | ` integer ` | Yes | Its size in pixels. minimum: ` 0 `; format: ` "uint32" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` encoded_bytes ` | ` integer ` | Yes | The file's size in bytes. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` height ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` primaries ` | ` array \| null ` | Yes | The colour primaries the file declares (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy); \`null\` when it declares none. | minItems: ` 8 `; maxItems: ` 8 ` |
+| ` sha256 ` | ` string ` | Yes | Its SHA-256: 64 lowercase hex digits. |  |
+| ` width ` | ` integer ` | Yes | Its size in pixels. | minimum: ` 0 `; format: ` "uint32" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

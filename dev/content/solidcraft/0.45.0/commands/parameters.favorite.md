@@ -14,10 +14,10 @@
 
 Mark a parameter as a favourite, listed first, or unmark it. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The parameter, by name. minLength: ` 1 ` |
-| ` favorite ` | ` boolean \| null ` | No | Whether it's a favourite. Default: true. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The parameter, by name. | minLength: ` 1 ` |
+| ` favorite ` | ` boolean \| null ` | No | Whether it's a favourite. Default: true. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,11 +56,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`parameters.favorite\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` favorite ` | ` boolean ` | Yes | Whether it's now a favourite. |
-| ` name ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` favorite ` | ` boolean ` | Yes | Whether it's now a favourite. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

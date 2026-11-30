@@ -14,12 +14,12 @@
 
 Read part of a plugin's file.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes |  |
-| ` len ` | ` integer \| null ` | No | The most bytes to return, 1 to 524288 (512 KiB). Default 524288. default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
-| ` offset ` | ` integer ` | No | Where to start, in bytes. Default 0. default: ` 0 `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. default: ` null ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes |  |  |
+| ` len ` | ` integer \| null ` | No | The most bytes to return, 1 to 524288 (512 KiB). Default 524288. | default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
+| ` offset ` | ` integer ` | No | Where to start, in bytes. Default 0. | default: ` 0 `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. | default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -73,13 +73,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Part of a plugin's file.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The whole file's size. minimum: ` 0 `; format: ` "uint64" ` |
-| ` cache ` | ` boolean ` | Yes |  |
-| ` data ` | ` string ` | Yes | The bytes from \`offset\`, base64; empty past the end. |
-| ` name ` | ` string ` | Yes |  |
-| ` offset ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | The whole file's size. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` cache ` | ` boolean ` | Yes |  |  |
+| ` data ` | ` string ` | Yes | The bytes from \`offset\`, base64; empty past the end. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` offset ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

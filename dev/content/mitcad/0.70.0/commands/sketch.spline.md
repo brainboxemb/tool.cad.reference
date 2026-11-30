@@ -20,14 +20,14 @@ Sketch commands
 
 A spline through its points, or with degree by its control points. Its reference: model\_reference \{"command": "sketch.spline"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.spline" ` | Yes |  |
-| ` points ` | ` array ` of (` string ` \| ` array ` of (` number \| string `)) | Yes | Its points in order; minItems: ` 2 ` |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` closed ` | ` boolean ` | No | Fit points only: closed and smooth through the first point; default: ` false ` |
-| ` construction ` | ` boolean ` | No | A construction spline; default: ` false ` |
-| ` degree ` | ` integer ` | No | A B-spline by these control points; left out: a cubic through them; minimum: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.spline" ` | Yes |  |  |
+| ` points ` | ` array ` of (` string ` \| ` array ` of (` number \| string `)) | Yes | Its points in order | minItems: ` 2 ` |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` closed ` | ` boolean ` | No | Fit points only: closed and smooth through the first point | default: ` false ` |
+| ` construction ` | ` boolean ` | No | A construction spline | default: ` false ` |
+| ` degree ` | ` integer ` | No | A B-spline by these control points; left out: a cubic through them | minimum: ` 1 ` |
 
 
 ### Structure: ` points `

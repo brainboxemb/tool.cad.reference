@@ -20,10 +20,10 @@ Measurement objects
 
 Deletes a measurement. Its reference: model\_reference \{"command": "delete\_measurement"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_measurement" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_measurement" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The annotation (measurement) by its name (Distance1) | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

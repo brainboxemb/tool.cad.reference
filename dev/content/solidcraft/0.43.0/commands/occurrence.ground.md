@@ -14,11 +14,11 @@
 
 Ground a placement, or let it go (a grounded part stays where it is when joints move things). Without \`grounded\` it toggles.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |
-| ` grounded ` | ` boolean \| null ` | No | \`true\` grounds it, \`false\` frees it. Default: toggle. default: ` null ` |
-| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. It is only checked. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |  |
+| ` grounded ` | ` boolean \| null ` | No | \`true\` grounds it, \`false\` frees it. Default: toggle. | default: ` null ` |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. It is only checked. |  |
 
 
 ### Referenced types
@@ -97,11 +97,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`occurrence.ground\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` grounded ` | ` boolean ` | Yes | Whether it is grounded now. |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` grounded ` | ` boolean ` | Yes | Whether it is grounded now. |  |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

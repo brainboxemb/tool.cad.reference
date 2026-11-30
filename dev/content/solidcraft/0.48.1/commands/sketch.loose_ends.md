@@ -14,9 +14,9 @@
 
 The ends of a sketch's profile curves (not construction, projected or text curves) that can make a profile fail.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No |  |  |
 
 
 ### Structure: ` sketch `
@@ -79,12 +79,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.loose\_ends\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` open ` | ` array ` of ([` OpenEnd `](#output-json-schema-type-openend)) | Yes | Ends that touch no other profile curve: no profile runs through them. |
-| ` untied ` | ` array ` of ([` UntiedEnd `](#output-json-schema-type-untiedend)) | Yes | Ends that touch another curve only by position: the profile closes now, but nothing keeps it closed when a dimension changes. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` open ` | ` array ` of ([` OpenEnd `](#output-json-schema-type-openend)) | Yes | Ends that touch no other profile curve: no profile runs through them. |  |
+| ` untied ` | ` array ` of ([` UntiedEnd `](#output-json-schema-type-untiedend)) | Yes | Ends that touch another curve only by position: the profile closes now, but nothing keeps it closed when a dimension changes. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` open `
@@ -107,12 +107,12 @@ What \`sketch.loose\_ends\` returns.
 
 An end that touches nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` curve ` | ` string \| null ` | Yes | The profile curve it ends. |
-| ` point ` | ` string \| null ` | Yes | The end's point id. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curve ` | ` string \| null ` | Yes | The profile curve it ends. |  |
+| ` point ` | ` string \| null ` | Yes | The end's point id. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Touches
@@ -134,13 +134,13 @@ What an untied end touches.
 
 An end that touches another curve only by position.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` curve ` | ` string \| null ` | Yes | The curve it ends. |
-| ` point ` | ` string \| null ` | Yes | The end's point id. |
-| ` touches ` | [` Touches `](#output-json-schema-type-touches) | Yes | What it touches: another curve's end, or a curve. |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curve ` | ` string \| null ` | Yes | The curve it ends. |  |
+| ` point ` | ` string \| null ` | Yes | The end's point id. |  |
+| ` touches ` | [` Touches `](#output-json-schema-type-touches) | Yes | What it touches: another curve's end, or a curve. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Exact Output JSON Schema

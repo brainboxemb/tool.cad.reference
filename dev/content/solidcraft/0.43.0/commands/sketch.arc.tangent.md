@@ -14,12 +14,12 @@
 
 Draw an arc that leaves the end of a line, arc or spline tangent to it, and ends at \`end\`, held by a tangent constraint.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` end ` | [` ArcEnd `](#input-json-schema-type-arcend) | Yes | Where it ends. |
-| ` start ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | Where the arc starts: the end point of a drawn line, arc or spline, by id (\`l1.end\`). |
-| ` curve ` | ` string \| null ` | No | The curve to be tangent to. Default: the first drawn curve that ends at \`start\`. default: ` null ` |
-| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` end ` | [` ArcEnd `](#input-json-schema-type-arcend) | Yes | Where it ends. |  |
+| ` start ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | Where the arc starts: the end point of a drawn line, arc or spline, by id (\`l1.end\`). |  |
+| ` curve ` | ` string \| null ` | No | The curve to be tangent to. Default: the first drawn curve that ends at \`start\`. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
 
 
 ### Structure: ` sketch `
@@ -254,13 +254,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the creation commands return: what they made and the sketch's solve.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
-| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |  |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` constraints `

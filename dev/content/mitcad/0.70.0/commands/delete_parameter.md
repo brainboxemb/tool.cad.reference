@@ -20,10 +20,10 @@ Commands \> Timeline and parameters
 
 Deletes a user parameter no expression uses. Its reference: model\_reference \{"command": "delete\_parameter"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "delete_parameter" ` | Yes |  |
-| ` name ` | ` string ` | Yes | The parameter by its name; minLength: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_parameter" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The parameter by its name | minLength: ` 1 ` |
 
 
 ### Upstream examples (not replay-verified)

@@ -20,11 +20,11 @@ CAM: setups, operations and machines
 
 Changes a CAM setup's fields; \{"visible"\} alone shows or hides its toolpaths. Its reference: model\_reference \{"command": "cam\_setup\_edit"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` changes ` | ` object ` | Yes | The fields to set; each field optional, those given are set (model\_reference \{"section": "CAM: setups, operations and machines"\}) |
-| ` cmd ` | ` "cam_setup_edit" ` | Yes |  |
-| ` setup ` | ` integer \| string ` | Yes | The setup: its id (a number) or its name |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changes ` | ` object ` | Yes | The fields to set; each field optional, those given are set (model\_reference \{"section": "CAM: setups, operations and machines"\}) |  |
+| ` cmd ` | ` "cam_setup_edit" ` | Yes |  |  |
+| ` setup ` | ` integer \| string ` | Yes | The setup: its id (a number) or its name |  |
 
 
 ### Structure: ` changes `

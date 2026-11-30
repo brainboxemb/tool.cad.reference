@@ -14,12 +14,12 @@
 
 Set or clear the mass values robot exports use for a component's own bodies (a bought motor modelled as a solid block). Its nested components keep theirs. Give none to clear them. Properties and the bill of materials keep the mass worked out from the bodies.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The component, by id or name. Not the root design. |
-| ` com ` | ` array \| null ` | No | Centre of mass in mm, in the component's frame. Default: worked out from its bodies. default: ` null `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` inertia ` | ` array \| null ` | No | Inertia about the centre of mass, kg m², along the component's axes: xx, yy, zz, xy, xz, yz. Default: worked out from its bodies, scaled by the mass. default: ` null `; minItems: ` 6 `; maxItems: ` 6 ` |
-| ` mass ` | ` number \| null ` | No | Mass in kg. Required with \`com\` or \`inertia\`. default: ` null `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The component, by id or name. Not the root design. |  |
+| ` com ` | ` array \| null ` | No | Centre of mass in mm, in the component's frame. Default: worked out from its bodies. | default: ` null `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia ` | ` array \| null ` | No | Inertia about the centre of mass, kg m², along the component's axes: xx, yy, zz, xy, xz, yz. Default: worked out from its bodies, scaled by the mass. | default: ` null `; minItems: ` 6 `; maxItems: ` 6 ` |
+| ` mass ` | ` number \| null ` | No | Mass in kg. Required with \`com\` or \`inertia\`. | default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` com `
@@ -112,12 +112,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`component.physical\_override\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` mass ` | ` number \| null ` | No | The mass now saved in kg. Absent when cleared. format: ` "double" ` |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` mass ` | ` number \| null ` | No | The mass now saved in kg. Absent when cleared. | format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

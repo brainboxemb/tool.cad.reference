@@ -20,12 +20,12 @@ Sketch commands
 
 Projects anew a linked projection that stopped following its source. Its reference: model\_reference \{"command": "sketch.project\_again"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.project_again" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` projection ` | ` integer \| string ` | No | Its index, an entity of it (c4) or its source's name; all that do not follow when left out |
-| ` successor ` | ` string ` | No | For one whose source edge is gone: one of its candidates |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.project_again" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` projection ` | ` integer \| string ` | No | Its index, an entity of it (c4) or its source's name; all that do not follow when left out |  |
+| ` successor ` | ` string ` | No | For one whose source edge is gone: one of its candidates |  |
 
 
 ### Upstream examples (not replay-verified)

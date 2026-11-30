@@ -14,11 +14,11 @@ Activate Panel Tab
 
 ## Input JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` expected_revision ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint64" ` |
-| ` id ` | ` string \| null ` | No | Compatibility selector: exact instance, or a single-instance canonical kind. |
-| ` target ` | [` Target `](#input-json-schema-type-target) \| ` null ` | No |  |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` expected_revision ` | ` integer \| null ` | No |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` string \| null ` | No | Compatibility selector: exact instance, or a single-instance canonical kind. |  |
+| ` target ` | [` Target `](#input-json-schema-type-target) \| ` null ` | No |  |  |
 
 
 ### Structure: ` target `
@@ -183,16 +183,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` api_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` availability ` | ` object ` | Yes |  |
-| ` capabilities ` | [` HostCapabilities `](#output-json-schema-type-hostcapabilities) | Yes |  |
-| ` effects ` | ` array ` of ([` HostEffect `](#output-json-schema-type-hosteffect)) | Yes |  |
-| ` interaction ` | [` InteractionState `](#output-json-schema-type-interactionstate) | Yes |  |
-| ` layout ` | [` Layout `](#output-json-schema-type-layout) | Yes |  |
-| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` api_version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` availability ` | ` object ` | Yes |  |  |
+| ` capabilities ` | [` HostCapabilities `](#output-json-schema-type-hostcapabilities) | Yes |  |  |
+| ` effects ` | ` array ` of ([` HostEffect `](#output-json-schema-type-hosteffect)) | Yes |  |  |
+| ` interaction ` | [` InteractionState `](#output-json-schema-type-interactionstate) | Yes |  |  |
+| ` layout ` | [` Layout `](#output-json-schema-type-layout) | Yes |  |  |
+| ` revision ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 ### Structure: ` effects `
@@ -221,12 +221,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` width ` | ` number ` | Yes | format: ` "float" ` |
-| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` width ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type DockReturn
@@ -235,21 +235,21 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Native return destinations never recursively contain another native host.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collapsed ` | ` boolean ` | Yes |  |
-| ` column ` | ` string \| null ` | Yes | default: ` null ` |
-| ` column_index ` | ` integer ` | Yes | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
-| ` column_width ` | ` number \| null ` | Yes | default: ` null `; format: ` "float" ` |
-| ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` join ` | [` ReturnTab `](#output-json-schema-type-returntab) \| ` null ` | Yes | Restore a former tab group when it still occupies the recorded dock. Missing/reparented groups use the nonrecursive dock fallback above. default: ` null ` |
-| ` section ` | ` string \| null ` | Yes | default: ` null ` |
-| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` weight ` | ` number ` | Yes | default: ` 1.0 `; format: ` "float" ` |
-| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
-| ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` preferred_extent ` | ` number \| null ` | No | format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collapsed ` | ` boolean ` | Yes |  |  |
+| ` column ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` column_index ` | ` integer ` | Yes |  | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
+| ` column_width ` | ` number \| null ` | Yes |  | default: ` null `; format: ` "float" ` |
+| ` index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` join ` | [` ReturnTab `](#output-json-schema-type-returntab) \| ` null ` | Yes | Restore a former tab group when it still occupies the recorded dock. Missing/reparented groups use the nonrecursive dock fallback above. | default: ` null ` |
+| ` section ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` weight ` | ` number ` | Yes |  | default: ` 1.0 `; format: ` "float" ` |
+| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |  |
+| ` extent_priority ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` preferred_extent ` | ` number \| null ` | No |  | format: ` "float" ` |
 
 
 #### Output JSON Schema type HostCapabilities
@@ -258,12 +258,12 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` max_native_hosts ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` native_windows ` | ` boolean ` | Yes |  |
-| ` persistence ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max_native_hosts ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` native_windows ` | ` boolean ` | Yes |  |  |
+| ` persistence ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type HostEffect
@@ -309,11 +309,11 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` focused ` | ` string \| null ` | Yes |  |
-| ` peek ` | ` string \| null ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` focused ` | ` string \| null ` | Yes |  |  |
+| ` peek ` | ` string \| null ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Layout
@@ -322,14 +322,14 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` columns ` | ` array ` of ([` Column `](#output-json-schema-type-column)) | Yes | Outer-to-inner within each side, including retained dormant identities. default: ` [] ` |
-| ` instances ` | ` array ` of ([` PanelInstance `](#output-json-schema-type-panelinstance)) | Yes |  |
-| ` sections ` | ` array ` of ([` Section `](#output-json-schema-type-section)) | Yes | Stable order, outermost first within each logical dock edge. |
-| ` version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` workspace ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` columns ` | ` array ` of ([` Column `](#output-json-schema-type-column)) | Yes | Outer-to-inner within each side, including retained dormant identities. | default: ` [] ` |
+| ` instances ` | ` array ` of ([` PanelInstance `](#output-json-schema-type-panelinstance)) | Yes |  |  |
+| ` sections ` | ` array ` of ([` Section `](#output-json-schema-type-section)) | Yes | Stable order, outermost first within each logical dock edge. |  |
+| ` version ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |
+| ` workspace ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PanelInstance
@@ -338,13 +338,13 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` id ` | ` string ` | Yes |  |
-| ` kind ` | ` string ` | Yes |  |
-| ` memory ` | [` PlacementMemory `](#output-json-schema-type-placementmemory) | Yes |  |
-| ` requested_open ` | ` boolean ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes |  |  |
+| ` memory ` | [` PlacementMemory `](#output-json-schema-type-placementmemory) | Yes |  |  |
+| ` requested_open ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type PlacementMemory
@@ -353,21 +353,21 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` collapsed ` | ` boolean ` | Yes |  |
-| ` column ` | ` string \| null ` | Yes | default: ` null ` |
-| ` column_index ` | ` integer ` | Yes | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
-| ` column_width ` | ` number \| null ` | Yes | default: ` null `; format: ` "float" ` |
-| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |
-| ` section ` | ` string ` | Yes |  |
-| ` section_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
-| ` tab_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` weight ` | ` number ` | Yes | default: ` 1.0 `; format: ` "float" ` |
-| ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` preferred_extent ` | ` number \| null ` | No | format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` collapsed ` | ` boolean ` | Yes |  |  |
+| ` column ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` column_index ` | ` integer ` | Yes |  | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
+| ` column_width ` | ` number \| null ` | Yes |  | default: ` null `; format: ` "float" ` |
+| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |  |
+| ` section ` | ` string ` | Yes |  |  |
+| ` section_index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |  |
+| ` tab_index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` weight ` | ` number ` | Yes |  | default: ` 1.0 `; format: ` "float" ` |
+| ` extent_priority ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` preferred_extent ` | ` number \| null ` | No |  | format: ` "float" ` |
 
 
 #### Output JSON Schema type Point
@@ -376,11 +376,11 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` x ` | ` number ` | Yes | format: ` "float" ` |
-| ` y ` | ` number ` | Yes | format: ` "float" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` x ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` y ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type ReturnTab
@@ -389,11 +389,11 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` section ` | ` string ` | Yes |  |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` section ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Section
@@ -402,19 +402,19 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` active ` | ` string ` | Yes |  |
-| ` collapsed ` | ` boolean ` | Yes |  |
-| ` column ` | ` string \| null ` | Yes | default: ` null ` |
-| ` id ` | ` string ` | Yes |  |
-| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |
-| ` size ` | [` Size `](#output-json-schema-type-size) | Yes | Desired outer dimensions; overflow resolution never modifies these. |
-| ` tabs ` | ` array ` of (` string `) | Yes |  |
-| ` weight ` | ` number ` | Yes | Saved expansion proportion. Collapse and transient allocation retain it. default: ` 1.0 `; format: ` "float" ` |
-| ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` preferred_extent ` | ` number \| null ` | No | Explicit dock stack-axis request, independent of surplus proportions. format: ` "float" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string ` | Yes |  |  |
+| ` collapsed ` | ` boolean ` | Yes |  |  |
+| ` column ` | ` string \| null ` | Yes |  | default: ` null ` |
+| ` id ` | ` string ` | Yes |  |  |
+| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |  |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes | Desired outer dimensions; overflow resolution never modifies these. |  |
+| ` tabs ` | ` array ` of (` string `) | Yes |  |  |
+| ` weight ` | ` number ` | Yes | Saved expansion proportion. Collapse and transient allocation retain it. | default: ` 1.0 `; format: ` "float" ` |
+| ` extent_priority ` | ` integer ` | No |  | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` preferred_extent ` | ` number \| null ` | No | Explicit dock stack-axis request, independent of surplus proportions. | format: ` "float" ` |
 
 
 #### Output JSON Schema type SectionLocation
@@ -444,11 +444,11 @@ Native return destinations never recursively contain another native host.
 
 
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` height ` | ` number ` | Yes | format: ` "float" ` |
-| ` width ` | ` number ` | Yes | format: ` "float" ` |
-| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` height ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` width ` | ` number ` | Yes |  | format: ` "float" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
 
 
 #### Output JSON Schema type Zone

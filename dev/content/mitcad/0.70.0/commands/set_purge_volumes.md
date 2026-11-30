@@ -20,10 +20,10 @@ Purge volumes
 
 Sets the purge volumes of pairs of materials by hand, or resets pairs to their computed volumes. Its reference: model\_reference \{"command": "set\_purge\_volumes"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "set_purge_volumes" ` | Yes |  |
-| ` volumes ` | ` array ` of (` object `) | Yes | One entry per pair; minItems: ` 1 ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "set_purge_volumes" ` | Yes |  |  |
+| ` volumes ` | ` array ` of (` object `) | Yes | One entry per pair | minItems: ` 1 ` |
 
 
 ### Structure: ` volumes `

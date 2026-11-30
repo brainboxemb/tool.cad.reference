@@ -20,21 +20,21 @@ Sheet process profiles \> Standard boxes
 
 Changes a standard box's options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model\_reference \{"command": "edit\_standard\_box"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "edit_standard_box" ` | Yes |  |
-| ` rules ` | ` string ` | Yes | The box's sheet rules; pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` board ` | ` string \| null ` | No | A board of the board profile (the sheet\_process query's boards) |
-| ` deduction ` | ` number \| null ` | No | The measured deduction of a 90 degree crease, mm |
-| ` flute ` | ` string \| null ` | No | The board's flute |
-| ` glue_flap ` | ` number \| null ` | No | The glue flap's width, mm |
-| ` height ` | ` number \| null ` | No | Inside height, mm |
-| ` length ` | ` number \| null ` | No | Inside length, mm |
-| ` radius ` | ` number \| null ` | No | The creases' inside radius, mm |
-| ` style ` | ` string ` | No | Its style; another style is refused; enum: ` ["fefco_0201", "ecma_a20"] ` |
-| ` thickness ` | ` number \| null ` | No | The board's thickness, mm |
-| ` tuck ` | ` number \| null ` | No | A tuck end's tuck depth, mm |
-| ` width ` | ` number \| null ` | No | Inside width, mm |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_standard_box" ` | Yes |  |  |
+| ` rules ` | ` string ` | Yes | The box's sheet rules | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` board ` | ` string \| null ` | No | A board of the board profile (the sheet\_process query's boards) |  |
+| ` deduction ` | ` number \| null ` | No | The measured deduction of a 90 degree crease, mm |  |
+| ` flute ` | ` string \| null ` | No | The board's flute |  |
+| ` glue_flap ` | ` number \| null ` | No | The glue flap's width, mm |  |
+| ` height ` | ` number \| null ` | No | Inside height, mm |  |
+| ` length ` | ` number \| null ` | No | Inside length, mm |  |
+| ` radius ` | ` number \| null ` | No | The creases' inside radius, mm |  |
+| ` style ` | ` string ` | No | Its style; another style is refused | enum: ` ["fefco_0201", "ecma_a20"] ` |
+| ` thickness ` | ` number \| null ` | No | The board's thickness, mm |  |
+| ` tuck ` | ` number \| null ` | No | A tuck end's tuck depth, mm |  |
+| ` width ` | ` number \| null ` | No | Inside width, mm |  |
 
 
 ### Upstream examples (not replay-verified)

@@ -14,11 +14,11 @@
 
 What a click at a point in the sketch being edited would snap to or infer, best first: a point, a line's midpoint, a point on a curve, and horizontal or vertical alignment with the previous click. Changes nothing.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | Yes | The click, \[x, y\] in the sketch's coordinates, in mm. |
-| ` from ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The previous click, \[x, y\]: horizontal and vertical alignment with it is offered. Default: none. |
-| ` radius ` | ` number \| null ` | No | The snap distance in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1. default: ` null `; format: ` "double" ` |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | Yes | The click, \[x, y\] in the sketch's coordinates, in mm. |  |
+| ` from ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The previous click, \[x, y\]: horizontal and vertical alignment with it is offered. Default: none. |  |
+| ` radius ` | ` number \| null ` | No | The snap distance in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1. | default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` at `
@@ -135,10 +135,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.snap\` returns.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` snaps ` | ` array ` of ([` Snap `](#output-json-schema-type-snap)) | Yes | At most eight, best first: the first is what a click would use. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` snaps ` | ` array ` of ([` Snap `](#output-json-schema-type-snap)) | Yes | At most eight, best first: the first is what a click would use. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` param_warnings `

@@ -20,23 +20,23 @@ Import and export \> Point files into sketches
 
 Insert Points (mitcad#2232): x y coordinates, one point per line (two numbers separated by spaces, tabs, commas or semicolons; other lines skipped), into the sketch as one smooth spline or as points. Up to 30 points: a fit point spline through each; more: a cubic spline fitted by least squares within tolerance (at most 60 control points, a warning when that stops it). An airfoil (x in about 0 to 1, the Selig or Lednicer layout) is detected: one open spline from the trailing edge round the leading edge, chord along +X from the leading edge at at, a line across a blunt trailing edge, a point at the leading edge. One undo step. Result: curves, points, spline, closing\_line, leading\_edge, fit (through, least\_squares or null), control\_points, fit\_points, closed, airfoil, airfoil\_name, tolerance, deviation (mm), warnings. Its reference: model\_reference \{"command": "sketch.import\_points"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch.import_points" ` | Yes |  |
-| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` airfoil ` | ` boolean ` | No | Read as an airfoil; default: when the points are one; false reads an airfoil as plain points |
-| ` angle ` | ` number ` | No | An airfoil's angle of attack, radians; positive raises the leading edge |
-| ` as ` | ` string ` | No | One spline (the default) or one sketch point per point; enum: ` ["spline", "points"] ` |
-| ` at ` | ` array ` of (` number `) | No | Where the numbers' origin goes (an airfoil's leading edge, or its pivot): \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` chord ` | ` number ` | No | An airfoil's chord length, mm (default 100) |
-| ` close_trailing_edge ` | ` boolean ` | No | A line between a blunt trailing edge's two ends; default: ` true ` |
-| ` closed ` | ` boolean ` | No | The spline runs on from the last point to the first; default: when the first and last points coincide; never for an airfoil |
-| ` flip ` | ` boolean ` | No | An airfoil mirrored across its chord; default: ` false ` |
-| ` path ` | ` string ` | No | The .csv, .txt or .dat file to read (refused through MCP: give text) |
-| ` pivot ` | ` number ` | No | The share of the chord at places and angle turns about: 0 the leading edge (default), 0.25 the quarter chord |
-| ` scale ` | ` number ` | No | The numbers in the design's length unit times this (default 1; not for an airfoil) |
-| ` text ` | ` string ` | No | The points' text instead of path, as a file would hold it |
-| ` tolerance ` | ` number ` | No | The largest distance of a point from a fitted spline, mm; default the larger of 0.01 mm and half the last decimal place times the scale (chord) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.import_points" ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` airfoil ` | ` boolean ` | No | Read as an airfoil; default: when the points are one; false reads an airfoil as plain points |  |
+| ` angle ` | ` number ` | No | An airfoil's angle of attack, radians; positive raises the leading edge |  |
+| ` as ` | ` string ` | No | One spline (the default) or one sketch point per point | enum: ` ["spline", "points"] ` |
+| ` at ` | ` array ` of (` number `) | No | Where the numbers' origin goes (an airfoil's leading edge, or its pivot): \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` chord ` | ` number ` | No | An airfoil's chord length, mm (default 100) |  |
+| ` close_trailing_edge ` | ` boolean ` | No | A line between a blunt trailing edge's two ends | default: ` true ` |
+| ` closed ` | ` boolean ` | No | The spline runs on from the last point to the first; default: when the first and last points coincide; never for an airfoil |  |
+| ` flip ` | ` boolean ` | No | An airfoil mirrored across its chord | default: ` false ` |
+| ` path ` | ` string ` | No | The .csv, .txt or .dat file to read (refused through MCP: give text) |  |
+| ` pivot ` | ` number ` | No | The share of the chord at places and angle turns about: 0 the leading edge (default), 0.25 the quarter chord |  |
+| ` scale ` | ` number ` | No | The numbers in the design's length unit times this (default 1; not for an airfoil) |  |
+| ` text ` | ` string ` | No | The points' text instead of path, as a file would hold it |  |
+| ` tolerance ` | ` number ` | No | The largest distance of a point from a fitted spline, mm; default the larger of 0.01 mm and half the last decimal place times the scale (chord) |  |
 
 
 ### Structure: ` at `

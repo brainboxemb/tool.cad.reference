@@ -14,11 +14,11 @@
 
 Add the curve of constant u or v through a point of a face to the active sketch, as a linked 3D curve. One undo step.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point \[x, y, z\] in mm on the face: the curve passes through it. |
-| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out. default: ` null ` |
-| ` direction ` | [` IsoDirection `](#input-json-schema-type-isodirection) | No | Which way the curve runs: u or v, or a direction \[x, y, z\]. Default: u. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point \[x, y, z\] in mm on the face: the curve passes through it. |  |
+| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out. | default: ` null ` |
+| ` direction ` | [` IsoDirection `](#input-json-schema-type-isodirection) | No | Which way the curve runs: u or v, or a direction \[x, y, z\]. Default: u. |  |
 
 
 ### Referenced types
@@ -143,14 +143,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isoparametric\_curve\` return.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
-| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
-| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
-| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |  |
+| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |  |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |  |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |  |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
 
 
 ### Structure: ` curves `

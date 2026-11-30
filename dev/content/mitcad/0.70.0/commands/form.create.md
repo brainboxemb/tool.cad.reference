@@ -20,15 +20,15 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half's counts), closed, error when the Form failed. Its reference: model\_reference \{"command": "form.create"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "form.create" ` | Yes |  |
-| ` primitive ` | ` object ` | Yes | The cage it starts from, by its type: box \{size \[x, y, z\], segments \[nx, ny, nz\] (default 1 each)\}, cylinder about z \{diameter, height, segments (round, default 8), rows (default 1)\}, sphere \{diameter, segments (default 2)\}, plane facing +z \{size \[x, y\], segments \[nx, ny\]\}, face \{body, face, thickness\} (a planar face's outline; with thickness a slab), cage \{cage\} (a cage given whole), kept\_cage \{body\} (the cage kept with an imported body); sizes in mm |
-| ` center ` | ` array ` of (` number `) | No | Where a box, cylinder, sphere or plane is centred, mm (a face's outline stays where it is); default: ` [0, 0, 0] `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` name ` | ` string ` | No | Its name; default the next Form\<n\> |
-| ` operation ` | ` string ` | No | What it does with the bodies (an open cage: new\_body only); default: ` "new_body" `; enum: ` ["new_body", "join", "cut", "intersect", "new_component"] ` |
-| ` participants ` | ` array ` of (` string `) | No | The bodies (F2.b0) a join, cut or intersect acts on |
-| ` symmetry ` | ` string ` \| ` object ` | No | A symmetry plane; with an axis name the primitive's segments along it are made even so that vertices lie on it: "x", "y" or "z" (the plane square to that axis through center), or \{"origin": \[x, y, z\], "normal": \[x, y, z\]\} (the half on the side the normal points to is kept) |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "form.create" ` | Yes |  |  |
+| ` primitive ` | ` object ` | Yes | The cage it starts from, by its type: box \{size \[x, y, z\], segments \[nx, ny, nz\] (default 1 each)\}, cylinder about z \{diameter, height, segments (round, default 8), rows (default 1)\}, sphere \{diameter, segments (default 2)\}, plane facing +z \{size \[x, y\], segments \[nx, ny\]\}, face \{body, face, thickness\} (a planar face's outline; with thickness a slab), cage \{cage\} (a cage given whole), kept\_cage \{body\} (the cage kept with an imported body); sizes in mm |  |
+| ` center ` | ` array ` of (` number `) | No | Where a box, cylinder, sphere or plane is centred, mm (a face's outline stays where it is) | default: ` [0, 0, 0] `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` name ` | ` string ` | No | Its name; default the next Form\<n\> |  |
+| ` operation ` | ` string ` | No | What it does with the bodies (an open cage: new\_body only) | default: ` "new_body" `; enum: ` ["new_body", "join", "cut", "intersect", "new_component"] ` |
+| ` participants ` | ` array ` of (` string `) | No | The bodies (F2.b0) a join, cut or intersect acts on |  |
+| ` symmetry ` | ` string ` \| ` object ` | No | A symmetry plane; with an axis name the primitive's segments along it are made even so that vertices lie on it: "x", "y" or "z" (the plane square to that axis through center), or \{"origin": \[x, y, z\], "normal": \[x, y, z\]\} (the half on the side the normal points to is kept) |  |
 
 
 ### Structure: ` center `

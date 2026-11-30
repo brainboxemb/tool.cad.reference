@@ -20,12 +20,12 @@ Commands · headless MCP
 
 Changes a dimension's value; a driven one becomes driving. Its reference: model\_reference \{"command": "sketch3d.set\_dimension"\}.
 
-| Field | Type | Required here | Description / constraints |
-| --- | --- | --- | --- |
-| ` cmd ` | ` "sketch3d.set_dimension" ` | Yes |  |
-| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |
-| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` value ` | ` number \| string ` | Yes | Its value: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "sketch3d.set_dimension" ` | Yes |  |  |
+| ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |  |
+| ` sketch ` | ` string ` | Yes | The 3D sketch (its uid) | pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` value ` | ` number \| string ` | Yes | Its value: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |  |
 
 
 ### Upstream examples (not replay-verified)
