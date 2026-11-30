@@ -14,12 +14,26 @@ Render selection
 
 ## Input JSON Schema
 
-- ` oneOf 1 ` — ` object `
-    - ` id ` — ` null `
-    - ` kind ` — ` string ` (required in this object): enum: ` ["nothing", "environment", "lighting", "output", "wear", "sampling", "effects", "check"] `
-- ` oneOf 2 ` — ` object `
-    - ` id ` — ` string ` (required in this object): A nonblank identity, at most 1024 UTF-8 bytes. minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` kind ` — ` string ` (required in this object): enum: ` ["light", "shot"] `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` oneOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### oneOf variant 1
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` string ` | Yes |  | enum: ` ["nothing", "environment", "lighting", "output", "wear", "sampling", "effects", "check"] ` |
+| ` id ` | ` null ` | No |  |  |
+
+
+### oneOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | A nonblank identity, at most 1024 UTF-8 bytes. | minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` kind ` | ` string ` | Yes |  | enum: ` ["light", "shot"] ` |
+
+
 
 ### Exact Input JSON Schema
 
@@ -85,14 +99,28 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-- ` oneOf 1 ` — ` object `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` id ` — ` null `
-    - ` kind ` — ` string ` (required in this object): enum: ` ["nothing", "environment", "lighting", "output", "wear", "sampling", "effects", "check"] `
-- ` oneOf 2 ` — ` object `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` id ` — ` string ` (required in this object): A nonblank identity, at most 1024 UTF-8 bytes. minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` kind ` — ` string ` (required in this object): enum: ` ["light", "shot"] `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` oneOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### oneOf variant 1
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` string ` | Yes |  | enum: ` ["nothing", "environment", "lighting", "output", "wear", "sampling", "effects", "check"] ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` id ` | ` null ` | No |  |  |
+
+
+### oneOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes | A nonblank identity, at most 1024 UTF-8 bytes. | minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` kind ` | ` string ` | Yes |  | enum: ` ["light", "shot"] ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
 
 ### Exact Output JSON Schema
 

@@ -421,21 +421,31 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 A successful rule edit or deletion, preserving the existing reply alternatives.
 
-- ` anyOf 1 ` — ` object `
-    - ` errors ` — ` array ` of ([` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)) (required in this object)
-        - ` Array item ` — [` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` notes ` — ` array ` of (` string `): What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum.
-        - ` Array item ` — ` string `
-    - ` param_warnings ` — ` array ` of (` string `)
-        - ` Array item ` — ` string `
-    - ` rule ` — [` RuleReply `](#output-json-schema-type-rulereply) (required in this object)
-    - ` values ` — [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) (required in this object)
-- ` anyOf 2 ` — ` object `
-    - ` deleted ` — ` string ` (required in this object)
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array ` of (` string `)
-        - ` Array item ` — ` string `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` errors ` | ` array ` of ([` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)) | Yes |  |  |
+| ` rule ` | [` RuleReply `](#output-json-schema-type-rulereply) | Yes |  |  |
+| ` values ` | [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notes ` | ` array ` of (` string `) | No | What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+
+
+### anyOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+
+
 
 ### Referenced types
 
