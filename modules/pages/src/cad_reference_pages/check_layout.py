@@ -106,7 +106,19 @@ def verify(site, out):
                     appearance.scroll_into_view_if_needed()
                     page.screenshot(path=str(out / f"{size}-appearance-clauses.png"), animations="disabled")
                     visit("solidcraft/0.50.0/commands/appearance.assign.html", "appearance-command")
-                    assert page.locator("#input .field-table").first.locator("tbody tr").count() == 9
+                    fields = page.locator("#input .field-table-separated").first
+                    assert fields.locator("tbody tr").count() == 9
+                    assert fields.locator("th").all_text_contents() == ["Field", "Type", "Description", "Constraints"]
+                    opacity = fields.locator("tbody tr").filter(has=page.locator("td:first-child code", has_text="opacity"))
+                    assert opacity.count() == 1
+                    assert "Default: 1" in opacity.locator("td").nth(2).inner_text()
+                    assert "default: null" in opacity.locator(".field-constraints").inner_text()
+                    assert "format:" in opacity.locator(".field-constraints").inner_text()
+                    assert opacity.locator(".optional-badge").inner_text() == "Optional"
+                    if size == "mobile":
+                        assert opacity.locator("td").nth(3).bounding_box()["y"] >= opacity.locator("td").nth(2).bounding_box()["y"]
+                    fields.scroll_into_view_if_needed()
+                    page.screenshot(path=str(out / f"{size}-appearance-fields.png"), animations="disabled")
                     registry = page.locator("#registry")
                     registry.locator(":scope > summary").click()
                     reading = registry.locator(".parameter-reading")

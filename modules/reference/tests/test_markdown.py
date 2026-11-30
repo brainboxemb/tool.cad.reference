@@ -35,10 +35,28 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn("[` LengthExpr `](#input-json-schema-type-lengthexpr)", body)
         self.assertIn("#### Input JSON Schema type LengthExpr", body)
         self.assertEqual(body.count("](#input-json-schema-type-lengthexpr)"), 1)
-        self.assertIn("Length. default:", body)
+        self.assertIn("Length. | default: ` 1 ` |", body)
         self.assertNotIn("Length.;", body)
         output = "\n".join(schema_markdown(schema, "Output JSON Schema"))
         self.assertIn("#output-json-schema-type-lengthexpr", output)
+
+    def test_declared_constraints_are_separate_from_native_prose(self):
+        from cad_reference.schema_markdown import field_table
+        rows = field_table({
+            "properties": {
+                "opacity": {"type": ["number", "null"], "description": "Default: 1 in the plain-color case.",
+                            "default": None, "minimum": 0, "maximum": 1},
+                "other": {"type": "number", "description": "No declared default."},
+                "nullable_required": {"type": ["number", "null"]},
+            },
+            "required": ["nullable_required"],
+        })
+        self.assertEqual(rows[0], "| Field | Type | Required here | Description | Constraints |")
+        self.assertIn("| Yes |  |  |", rows[2])
+        opacity = next(row for row in rows if row.startswith("| ` opacity `"))
+        self.assertIn("| No | Default: 1 in the plain-color case. | default: ` null `; minimum: ` 0 `; maximum: ` 1 ` |", opacity)
+        other = next(row for row in rows if row.startswith("| ` other `"))
+        self.assertIn("| No | No declared default. |  |", other)
 
     def test_array_type_markup(self):
         from cad_reference.schema_markdown import type_markdown

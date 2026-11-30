@@ -57,14 +57,21 @@ def type_markdown(schema, refs):
     return code(type_text(schema))
 
 
-def description(schema):
+def constraint_notes(schema):
     if not isinstance(schema, dict):
-        return ""
+        return []
     notes = []
-    prose = text(schema.get("description", ""))
     for key in ("default", "enum", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "minLength", "maxLength", "minItems", "maxItems", "format", "pattern"):
         if key in schema:
             notes.append(f"{key}: " + code(json.dumps(schema[key], ensure_ascii=False)))
+    return notes
+
+
+def description(schema):
+    if not isinstance(schema, dict):
+        return ""
+    prose = text(schema.get("description", ""))
+    notes = constraint_notes(schema)
     if not notes:
         return prose
     return (prose + (" " if prose.endswith((".", "!", "?")) else "; ") if prose else "") + "; ".join(notes)
@@ -74,9 +81,12 @@ def field_table(schema, refs=None):
     if not isinstance(schema, dict) or not isinstance(schema.get("properties"), dict):
         return []
     required = set(schema.get("required", []))
-    rows = [(code(name), type_markdown(field, refs or {}), "Yes" if name in required else "No", description(field))
-            for name, field in sorted(schema["properties"].items(), key=lambda row: (row[0] not in required, row[0]))]
-    return table(("Field", "Type", "Required here", "Description / constraints"), rows) if rows else []
+    rows = []
+    for name, field in sorted(schema["properties"].items(), key=lambda row: (row[0] not in required, row[0])):
+        prose = text(field.get("description", "")) if isinstance(field, dict) else ""
+        rows.append((code(name), type_markdown(field, refs or {}), "Yes" if name in required else "No",
+                     prose, "; ".join(constraint_notes(field))))
+    return table(("Field", "Type", "Required here", "Description", "Constraints"), rows) if rows else []
 
 
 def children(schema):
